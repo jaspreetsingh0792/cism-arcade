@@ -47,6 +47,14 @@ Published daily quizzes stay at the old addresses:
 
 Answering there records an attempt in the same store as the dashboard.
 
+## Exams
+
+CISM, CISA and CISSP are built in. Pick one from the menu at the top, or link to it directly with `?exam=cism`, `?exam=cisa` or `?exam=cissp`; the app remembers the last one used. Each exam keeps its own stats, mocks and private banks. Attempts saved before exams existed count as CISM.
+
+CISM ships with 103 original questions. CISA and CISSP have none yet (`data/exams/*.json`), so until a bank is added they work with banks you import.
+
+To add an exam, add an entry to `EXAMS` in [`js/domains.js`](js/domains.js) (outline, weights that sum to 1, question count and minutes, the owner's trademark line and score scale) and a bank file under `data/exams/`. `npm test` checks every entry.
+
 ## Accounts (optional)
 
 Guest mode is the default and needs nothing from you. Accounts use [Supabase](https://supabase.com) because the free tier includes Auth, Postgres, and Row Level Security, and the site stays a static frontend. The anon key is public in the browser. Privacy is the database policies, not a hidden key. Do not put the `service_role` key in this repo.
@@ -57,7 +65,7 @@ Guest mode is the default and needs nothing from you. Accounts use [Supabase](ht
    - `http://127.0.0.1:8080/`
    - `http://localhost:8080/`
 3. **Authentication → Providers.** Email (magic link) works once the URL allow-list includes your site. Turn on GitHub and/or Google only if you want those buttons; if a provider is off, the button shows Supabase’s error and guest mode is unchanged. The free email sender is rate-limited.
-4. Open **SQL Editor** and run [`supabase/migrations/001_init.sql`](supabase/migrations/001_init.sql). That creates `attempts`, `sessions`, `banks`, and `srs_states`, enables and forces Row Level Security, and grants `authenticated` access only to the signed-in user’s own rows. `anon` gets nothing. There is no policy that lets one person read another person’s bank.
+4. Open **SQL Editor** and run [`supabase/migrations/001_init.sql`](supabase/migrations/001_init.sql), then [`supabase/migrations/002_exam.sql`](supabase/migrations/002_exam.sql), which tags rows with their exam. That creates `attempts`, `sessions`, `banks`, and `srs_states`, enables and forces Row Level Security, and grants `authenticated` access only to the signed-in user’s own rows. `anon` gets nothing. There is no policy that lets one person read another person’s bank.
 5. In **Project Settings → API**, copy the project URL and the **anon public** key into [`js/config.js`](js/config.js):
 
 ```js

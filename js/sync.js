@@ -14,7 +14,8 @@ function rowAttempt(row) {
     tags: row.tags || [],
     changed: row.changed,
     skipped: row.skipped,
-    sessionId: row.session_id
+    sessionId: row.session_id,
+    exam: row.exam || 'cism'
   };
 }
 
@@ -35,7 +36,8 @@ export function attemptToRow(attempt, userId) {
     tags: attempt.tags || [],
     changed: Boolean(attempt.changed),
     skipped: Boolean(attempt.skipped),
-    session_id: attempt.sessionId
+    session_id: attempt.sessionId,
+    exam: attempt.exam || 'cism'
   };
 }
 
@@ -50,7 +52,8 @@ function rowSession(row) {
     correct: row.correct,
     timeMs: row.time_ms,
     allottedMs: row.allotted_ms,
-    bank: row.bank
+    bank: row.bank,
+    exam: row.exam || 'cism'
   };
 }
 
@@ -66,7 +69,8 @@ export function sessionToRow(session, userId) {
     correct: session.correct,
     time_ms: session.timeMs,
     allotted_ms: session.allottedMs,
-    bank: session.bank || null
+    bank: session.bank || null,
+    exam: session.exam || 'cism'
   };
 }
 
@@ -74,6 +78,7 @@ function rowBank(row) {
   return {
     id: row.id,
     name: row.name,
+    exam: row.exam || 'cism',
     questions: row.questions || [],
     createdAt: row.created_at,
     updatedAt: row.updated_at
@@ -85,6 +90,7 @@ export function bankToRow(bank, userId) {
     id: bank.id,
     user_id: userId,
     name: bank.name,
+    exam: bank.exam || 'cism',
     questions: bank.questions,
     created_at: bank.createdAt,
     updated_at: bank.updatedAt || new Date().toISOString()

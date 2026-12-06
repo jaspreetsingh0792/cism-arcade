@@ -113,6 +113,19 @@ b, strong { font-weight: 650; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.exam-pick select {
+  min-height: 44px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  appearance: none;
+  cursor: pointer;
+}
+.exam-pick select:disabled { opacity: 0.6; cursor: default; }
 .theme-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 2px; gap: 2px; }
 .theme-switch button {
   min-height: 40px;
@@ -583,6 +596,8 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 @media (max-width: 420px) {
   .top-brand em { display: none; }
   .who { display: none; }
+  .top-right { gap: 8px; }
+  .theme-switch button { min-width: 48px; padding: 0 8px; }
 }
 
 @media (min-width: 640px) {

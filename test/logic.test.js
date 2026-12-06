@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { summarize, median } from '../js/analytics.js';
-import { domainQuotas } from '../js/domains.js';
+import { DOMAINS, EXAMS, SEC_PER_QUESTION, domainFromInput, domainQuotas, examOf, setExam } from '../js/domains.js';
 import { parseBankCsv, parseBankFile, parseBankJson } from '../js/import-bank.js';
 import { buildQueue, pickMock } from '../js/queue.js';
 import { reviewCard } from '../js/srs.js';
 import { checkAnswer, closeMock, createSession, nextMock, selectOption } from '../js/session.js';
 import { applyDelta, createMemoryStorage, deltaCount, emptyStore, exportPayload, guestDelta, loadStore, mergeStores, payloadToDelta, saveStore, scheduleAttempt, withAttempt, withBank } from '../js/store.js';
-import { attemptToRow, pullAll, pushDelta, sessionToRow } from '../js/sync.js';
+import { attemptToRow, bankToRow, pullAll, pushDelta, sessionToRow } from '../js/sync.js';
 
 const q = (id, domain, answer = 0, topic = 'Topic') => ({
   id, bank: 'public', domain, topic, tags: [topic], stem: `Stem ${id}`,
@@ -311,4 +311,55 @@ test('sql migration locks every table to the signed-in user', () => {
   assert.match(sql, /revoke all on table public\.banks from anon, public/i);
   assert.doesNotMatch(sql, /for select to anon/i);
   assert.doesNotMatch(sql, /service_role/);
+});
+
+test('every exam outline is numbered 1..n, has colours, and its weights sum to 1', () => {
+  assert.deepEqual(EXAMS.map((exam) => exam.id), ['cism', 'cisa', 'cissp']);
+  for (const exam of EXAMS) {
+    const total = exam.domains.reduce((sum, d) => sum + d.weight, 0);
+    assert.ok(Math.abs(total - 1) < 1e-9, `${exam.id} weights sum to ${total}`);
+    assert.deepEqual(exam.domains.map((d) => d.id), exam.domains.map((_, i) => i + 1));
+    for (const d of exam.domains) assert.ok(d.color && d.deep, `${exam.id} ${d.short} colours`);
+    assert.ok(exam.org && exam.mark && exam.scale && exam.data && exam.publicBank, `${exam.id} copy`);
+    const bank = JSON.parse(readFileSync(new URL(`../${exam.data}`, import.meta.url), 'utf8'));
+    assert.ok(Array.isArray(bank.questions), `${exam.id} bank file`);
+  }
+});
+
+test('setExam switches the live outline, pace, and import matching', () => {
+  try {
+    setExam('cissp');
+    assert.equal(DOMAINS.length, 8);
+    assert.equal(SEC_PER_QUESTION, 72);
+    assert.equal(domainQuotas(150).reduce((sum, row) => sum + row.n, 0), 150);
+    assert.equal(domainFromInput('Identity and Access Management'), 5);
+    assert.equal(domainFromInput('Security Operations'), 7);
+    assert.equal(domainFromInput('Software Development Security'), 8);
+    assert.equal(domainFromInput('8'), 8);
+    setExam('cisa');
+    assert.equal(DOMAINS.length, 5);
+    assert.equal(domainFromInput('Protection of Information Assets'), 5);
+    assert.equal(domainFromInput('Information System Auditing Process'), 1);
+    assert.equal(setExam('nope').id, 'cism');
+    assert.equal(domainFromInput('5'), null);
+    assert.equal(domainFromInput('incident'), 4);
+  } finally {
+    setExam('cism');
+  }
+});
+
+test('records without an exam belong to CISM and sync keeps the exam', () => {
+  assert.equal(examOf({}), 'cism');
+  assert.equal(examOf({ exam: 'cissp' }), 'cissp');
+  assert.equal(attemptToRow({ id: 'a', correct: true }, 'u').exam, 'cism');
+  assert.equal(attemptToRow({ id: 'a', correct: true, exam: 'cisa' }, 'u').exam, 'cisa');
+  assert.equal(sessionToRow({ id: 's', exam: 'cissp' }, 'u').exam, 'cissp');
+  assert.equal(bankToRow({ id: 'b', name: 'n', questions: [] }, 'u').exam, 'cism');
+});
+
+test('exam migration adds the exam column to attempts, sessions and banks', () => {
+  const sql = readFileSync(new URL('../supabase/migrations/002_exam.sql', import.meta.url), 'utf8');
+  for (const table of ['attempts', 'sessions', 'banks']) {
+    assert.match(sql, new RegExp(`alter table public\\.${table} add column if not exists exam text not null default 'cism'`));
+  }
 });
