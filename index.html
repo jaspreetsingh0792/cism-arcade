@@ -13,7 +13,8 @@
     body { min-height:100%; }
     #app { position:relative; max-width:560px; margin:0 auto; padding:16px 16px 40px; }
     h1,h2,p { margin:0; }
-    button { font-family:inherit; }
+    button, a.btn { font-family:inherit; }
+    a.btn { display:block; text-decoration:none; color:#fff; }
     .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:var(--muted); }
     .title { font-size:22px; font-weight:800; line-height:1.2; }
@@ -371,11 +372,12 @@
           '<div class="thin"><i style="width:' + pct + '%;background:' + THEME[t].bg + '"></i></div></button>';
       });
       return header() +
-        '<p class="lead">103 exam-style questions. Practice untimed with instant feedback, or sit a 25-question mock with a real-exam pace. Memory hooks on every card.</p>' +
+        '<p class="lead">103 exam-style questions. Start with Today’s 5, practice untimed with instant feedback, or sit a 25-question mock with a real-exam pace. Memory hooks on every card.</p>' +
         (weak ? '<div class="weakbox"><div style="font-weight:800">Weak spot: ' + THEME[weak].emoji + ' ' + weak + '</div>' +
           '<div class="muted" style="margin:6px 0 12px;font-size:14px">More misses here. Drill it while it’s fresh.</div>' +
           '<button class="btn" type="button" data-act="practice-topic" data-topic="' + weak + '" style="background:' + THEME[weak].bg + '">Practice ' + weak + '</button></div>' : '') +
         '<div class="stack">' +
+          '<a class="btn" href="daily/today.html" style="background:#E11D48">🎯 Today\'s 5 — daily Domain 1 quiz</a>' +
           '<button class="btn" type="button" data-act="practice" style="background:#7C3AED">📝 Practice — untimed, instant feedback</button>' +
           '<button class="btn" type="button" data-act="mock" style="background:#DB2777">📋 Mock exam — 25 questions, 40 minutes</button>' +
           '<button class="btn" type="button" data-act="review" style="background:#0D9488">🃏 Review — flip cards &amp; rate</button>' +

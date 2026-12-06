@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12081F" />
+  <meta name="description" content="CISM Daily Day 1 — five exam-style Domain 1 (Governance) questions with instant feedback." />
+  <title>CISM Daily – Day 1</title>
+  <style>
+    :root { --bg:#12081F; --panel:#1C1233; --ink:#F8F4FF; --muted:#C4B5E0; --card:#2A1848; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { min-height:100%; }
+    #app { position:relative; max-width:560px; margin:0 auto; padding:16px 16px 48px; }
+    h1,h2,p { margin:0; }
+    button, a.btn { font-family:inherit; }
+    a.btn { display:block; text-decoration:none; color:#fff; }
+    .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:var(--muted); }
+    .title { font-size:22px; font-weight:800; line-height:1.2; }
+    .pts { font-size:18px; font-weight:800; text-align:right; }
+    .muted { color:var(--muted); font-size:13px; }
+    .panel { background:var(--panel); border-radius:14px; padding:10px 12px; margin-top:12px; }
+    .bar { height:10px; border-radius:999px; background:#2A1848; overflow:hidden; }
+    .bar > i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); transition:width .25s ease; }
+    .note { margin-top:12px; background:#FBBF24; color:#1C0A0A; border-radius:14px; padding:12px; font-weight:800; font-size:16px; }
+    .btn { background:#2A1848; color:#fff; border:none; border-radius:14px; padding:14px 16px; font-size:16px; font-weight:700; width:100%; min-height:48px; cursor:pointer; text-align:center; white-space:normal; line-height:1.35; }
+    .btn.left { text-align:left; font-weight:600; font-size:15px; display:flex; gap:10px; align-items:flex-start; }
+    .btn:disabled { cursor:default; }
+    .letter { flex:0 0 28px; width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,.15); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; margin-top:1px; }
+    .stack { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+    .wrap { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; display:inline-block; color:#fff; }
+    .card { color:#fff; border-radius:24px; padding:22px; min-height:160px; box-shadow:0 12px 32px rgba(0,0,0,.35); }
+    .q { font-size:20px; font-weight:800; line-height:1.35; }
+    .hook { margin-top:16px; background:rgba(255,255,255,.12); border-radius:16px; padding:14px; font-size:16px; line-height:1.45; font-weight:700; color:#fff; }
+    .hook-lab, .trap label { font-size:11px; font-weight:800; letter-spacing:.6px; opacity:.85; margin-bottom:6px; display:block; }
+    .fb { margin-top:12px; background:var(--panel); border-radius:16px; padding:16px; animation:pop .28s ease; }
+    .ok { color:#34D399; font-weight:800; font-size:18px; }
+    .bad { color:#FB7185; font-weight:800; font-size:18px; }
+    .trap { margin-top:12px; font-size:14px; line-height:1.45; color:#FECACA; }
+    .expl { margin-top:10px; font-size:15px; line-height:1.45; }
+    #confetti { position:absolute; top:0; left:0; width:100%; height:320px; pointer-events:none; z-index:20; }
+    .lead { margin-top:16px; color:var(--muted); font-size:15px; line-height:1.45; }
+    .result { margin-top:24px; background:var(--panel); border-radius:24px; padding:22px; animation:pop .3s ease; }
+    .scorebig { font-size:56px; font-weight:800; line-height:1; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .codebox { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16px; font-weight:700; letter-spacing:.3px; word-break:break-word; }
+    .review { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; }
+    .pulse { animation:pulse .45s ease; }
+    @keyframes pop { from { transform:scale(.96); opacity:0; } to { transform:scale(1); opacity:1; } }
+    @keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.015); } 100% { transform:scale(1); } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const DAY = 1;
+    const THEME = {
+      Strategy: { bg:'#7C3AED', emoji:'🚀' },
+      Governance: { bg:'#2563EB', emoji:'🏛️' },
+      Roles: { bg:'#DB2777', emoji:'👥' },
+      Policy: { bg:'#059669', emoji:'📜' },
+      Metrics: { bg:'#D97706', emoji:'📊' },
+      Culture: { bg:'#E11D48', emoji:'🧬' },
+      EA: { bg:'#0D9488', emoji:'🏗️' },
+      Legal: { bg:'#EA580C', emoji:'⚖️' }
+    };
+    const QUESTIONS = [{"id": 17, "n": 1, "k": "FIRST", "t": "Culture", "q": "A newly appointed CISO finds that business units do not follow security policies consistently. What should she do FIRST?", "choices": ["Immediately impose discipline so non-compliance has consequences.", "Find out why the policies are not being followed.", "Rewrite the policies to be stricter and more detailed.", "Launch generic company-wide awareness training without diagnosing the cause."], "answer": "B", "x": "FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training.", "b": "Find out why the policies are not being followed. Module 1 treats culture as foundational: behavior is shaped by norms, awareness, usability, incentives, and fear of reporting. Governance cannot be enforced effectively until you understand whether the gap is cultural, educational, conflicting process, or lack of leadership tone. Then you can target the real cause.", "m": "🔍 FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training."}, {"id": 14, "n": 2, "k": "MOST", "t": "Governance", "q": "A new CISO inherits a well-funded tool stack, but security work is reactive, poorly aligned with business plans, and roles are unclear. What is the MOST important gap?", "choices": ["Insufficient control coverage, so the next investment should be more tools.", "A lack of awareness training, which should be launched before strategy and roles are clarified.", "Absence of effective information security governance.", "Outdated standards, which should be rewritten before direction and accountability are fixed."], "answer": "C", "x": "Tools and funding do not substitute for direction, accountability, and alignment. Buying more controls, rewriting standards, or launching awareness first misses the governance gap.", "b": "Absence of effective information security governance. Module 1: without governance, security is reactive, misaligned, and inefficient. Governance is the system that directs and controls information security so it supports business objectives, manages risk, and delivers value. Tools and funding do not substitute for strategy, roles, and oversight.", "m": "🏎️ A well-funded tool stack with no governance is a sports car with no steering wheel."}, {"id": 51, "n": 3, "k": "FIRST", "t": "Legal", "q": "The enterprise is expanding into a new country. Product teams want to reuse the existing security control set unchanged to move faster. What must the security strategy address FIRST?", "choices": ["Data sovereignty and the new legal/regulatory obligations in that market.", "Assume the home-country control set is automatically sufficient and launch first.", "Delay legal analysis until after launch so the product is not slowed down.", "Copy a peer company’s control set in the new market without identifying which obligations apply."], "answer": "A", "x": "New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set, and not “legal later.”", "b": "Data sovereignty and the new legal/regulatory obligations that apply in that market (and any new partnerships). Module 1: if the business expands into new markets, security must address data sovereignty and regulatory risks. Identifying applicable regulations based on region and partnerships is the first integration step. Alignment with business goals does not mean ignoring new legal constraints.", "m": "🌍 New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set."}, {"id": 88, "n": 4, "k": "Scenario", "t": "Metrics", "q": "A SOC dashboard tracks millions of firewall events and IDS alerts each week. The CISO presents that volume to the board as evidence the program is effective. What is wrong, and what should be presented instead?", "choices": ["Nothing is wrong: “we generate a lot of telemetry” is assurance.", "The board should receive even more raw logs so nothing is hidden.", "Volume of events is the preferred governance KGI for program effectiveness.", "The board is being given low-value, undistilled technical data — distill it into decision-relevant indicators."], "answer": "D", "x": "Millions of alerts are not assurance. Distill before you brief the board. Equating “we generate a lot of telemetry” with assurance is the trap.", "b": "The board is being given low-value, undistilled technical data. Volume of events is not a governance metric. Develop processes to distill technical data. Present decision-relevant indicators (e.g., high-priority incidents per quarter, time to detect/contain, risk changes affecting objectives, progress to plan/budget, audit and compliance status).", "m": "🧪 Millions of alerts are not assurance. Distill before you brief the board."}, {"id": 74, "n": 5, "k": "Scenario", "t": "EA", "q": "IT is migrating applications to the cloud on a 24-month plan. Security is running a separate 24-month zero-trust program. Milestones are not cross-referenced. What is the governance problem?", "choices": ["There is no problem: the security program should stay “independent” from the IT road map.", "The IT-performance track and the information-security track are not kept in sync.", "The only issue is that both plans are too long; duration, not alignment, is the governance gap.", "Zero-trust should be cancelled so the cloud migration can finish first."], "answer": "B", "x": "Two tracks, one clock: the IT-performance road map and the security road map must stay in sync. Declaring security “independent” of the IT road map is the trap.", "b": "The IT-performance track and the information-security track are not kept in sync. Module 1: strategies should be approved together so budgets align; road-map milestones should be cross-referenced (e.g., migrate an app only after a required security edge is live). Requirements also feed each other (encryption adds load that IT must size for). The CISM ensures alignment between business goals and security strategy and consistency across IT and security governance layers.", "m": "⏰ Two tracks, one clock: the IT-performance road map and the security road map must stay in sync."}];
+    const KEY = 'cismDaily_v1';
+    const $app = document.getElementById('app');
+
+    function todayStr() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+      return parts; // YYYY-MM-DD
+    }
+    function yesterday(t) {
+      const d = new Date(t + 'T12:00:00');
+      d.setDate(d.getDate()-1);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function emptyStore() {
+      return { points:0, streak:0, lastActive:'', completedDays:{} };
+    }
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return emptyStore();
+        const s = JSON.parse(raw);
+        return {
+          points: s.points || 0,
+          streak: s.streak || 0,
+          lastActive: s.lastActive || '',
+          completedDays: s.completedDays && typeof s.completedDays === 'object' ? s.completedDays : {}
+        };
+      } catch (e) { return emptyStore(); }
+    }
+    function saveStore() {
+      try { localStorage.setItem(KEY, JSON.stringify(state.store)); } catch (e) {}
+    }
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    const state = {
+      mode: 'intro',
+      ix: 0,
+      picked: null,
+      answers: [],
+      store: loadStore(),
+      note: '',
+      copied: false
+    };
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const w = rect.width, h = rect.height;
+      const colors = ['#7C3AED','#2563EB','#DB2777','#059669','#D97706','#E11D48','#0D9488','#EA580C','#FBBF24','#F8F4FF'];
+      const parts = [];
+      for (let i = 0; i < 90; i++) parts.push({ x:w/2, y:h*0.22, vx:(Math.random()-0.5)*9, vy:Math.random()*-9-2, c:colors[i%colors.length], s:4+Math.random()*5, life:70+Math.random()*40 });
+      let frame = 0;
+      const tick = () => {
+        ctx.clearRect(0,0,w,h);
+        let alive = false;
+        parts.forEach(p => {
+          p.life -= 1; if (p.life <= 0) return;
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.2;
+          ctx.globalAlpha = Math.max(0, p.life/90);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.s, p.s*0.7);
+        });
+        ctx.globalAlpha = 1;
+        frame += 1;
+        if (alive && frame < 140) requestAnimationFrame(tick);
+        else ctx.clearRect(0,0,w,h);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function resultsCode() {
+      return 'Day ' + DAY + ': ' + state.answers.map((letter, i) => (i+1) + letter).join(' ');
+    }
+    function scoreCount() {
+      return state.answers.reduce((n, letter, i) => n + (letter === QUESTIONS[i].answer ? 1 : 0), 0);
+    }
+    function finishQuiz() {
+      const t = todayStr();
+      const score = scoreCount();
+      const already = !!state.store.completedDays[String(DAY)];
+      const prev = state.store;
+      let streak = prev.streak || 0;
+      let points = prev.points || 0;
+      if (!already) {
+        points += score * 20;
+        if (score === QUESTIONS.length) points += 25;
+        if (prev.lastActive === t) {
+          // same calendar day, keep streak
+        } else if (prev.lastActive && prev.lastActive === yesterday(t)) {
+          streak = (streak || 0) + 1;
+        } else {
+          streak = 1;
+        }
+      }
+      const completedDays = Object.assign({}, prev.completedDays);
+      completedDays[String(DAY)] = { date: t, score: score, code: resultsCode() };
+      state.store = { points: points, streak: streak, lastActive: already ? prev.lastActive : t, completedDays: completedDays };
+      saveStore();
+      state.mode = 'result';
+      if (score === QUESTIONS.length) state.note = 'Perfect 5/5 — manager mindset unlocked!';
+      else if (score >= 4) state.note = 'Strong work — almost a clean sweep.';
+      else if (score >= 3) state.note = 'Solid start. Check the traps and try again tomorrow.';
+      else state.note = 'Good attempt. The hooks below will help these stick.';
+      render();
+      if (score >= 4) fireConfetti();
+    }
+
+    function header() {
+      const done = state.mode === 'intro' ? 0 : (state.mode === 'result' ? QUESTIONS.length : state.ix + (state.picked ? 1 : 0));
+      return '<canvas id="confetti"></canvas>' +
+        '<div class="row"><div><div class="kicker">CISM DOMAIN 1 · DAILY</div><div class="title">Day ' + DAY + ' — Today\'s 5</div></div>' +
+        '<div><div class="pts">' + state.store.points + ' pts</div><div class="muted">🔥 ' + state.store.streak + ' day streak</div></div></div>' +
+        '<div class="panel"><div class="row" style="align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:700">' +
+        (state.mode === 'intro' ? '5 exam-style questions' : (state.mode === 'result' ? 'Complete' : 'Question ' + (state.ix+1) + ' of ' + QUESTIONS.length)) +
+        '</span><span style="font-size:13px;font-weight:700">' + done + '/' + QUESTIONS.length + '</span></div>' +
+        '<div class="bar"><i style="width:' + (done/QUESTIONS.length*100) + '%"></i></div></div>' +
+        (state.note ? '<div class="note">' + esc(state.note) + '</div>' : '');
+    }
+
+    function renderIntro() {
+      return header() +
+        '<p class="lead">Five Domain 1 questions in exam style — mostly FIRST / BEST / MOST scenarios. Tap an answer to see instantly whether you are right, plus the explanation, the trap, and a memory hook.</p>' +
+        '<div class="stack">' +
+          '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 5 questions</button>' +
+          '<a class="btn" href="../index.html" style="background:#2A1848">← Back to the Arcade</a>' +
+        '</div>';
+    }
+
+    function renderQuestion() {
+      const card = QUESTIONS[state.ix];
+      const th = THEME[card.t];
+      let opts = '';
+      card.choices.forEach((opt, i) => {
+        const letter = String.fromCharCode(65+i);
+        let bg = '#2A1848';
+        let extra = '';
+        if (state.picked !== null) {
+          if (letter === card.answer) { bg = '#059669'; extra = ' pulse'; }
+          else if (letter === state.picked) bg = '#E11D48';
+        }
+        opts += '<button class="btn left' + extra + '" type="button" data-act="pick" data-letter="' + letter + '" style="background:' + bg + '"' +
+          (state.picked !== null ? ' disabled' : '') + '>' +
+          '<span class="letter">' + letter + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      const ok = state.picked === card.answer;
+      let fb = '';
+      if (state.picked !== null) {
+        fb = '<div class="fb">' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Yes — that’s the ISACA-preferred call.' : 'Not this one. The BEST answer is ' + card.answer + '.') + '</div>' +
+          '<div class="expl">' + esc(card.b) + '</div>' +
+          '<div class="hook"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div>' +
+          (card.x ? '<div class="trap"><label>TRAP</label>' + esc(card.x) + '</div>' : '') +
+          '</div>' +
+          '<button class="btn" type="button" data-act="next" style="background:#7C3AED;margin-top:14px">' +
+          (state.ix === QUESTIONS.length-1 ? 'See my score' : 'Next question') + '</button>';
+      }
+      return header() +
+        '<div style="margin-top:16px">' +
+        '<div class="card" style="background:' + th.bg + '"><div class="wrap" style="margin-bottom:12px">' +
+          '<span class="pill" style="background:rgba(0,0,0,.22)">' + th.emoji + ' ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:rgba(255,255,255,.18)">' + esc(card.k) + '</span>' +
+        '</div><div class="q">' + esc(card.q) + '</div></div>' +
+        '<div class="stack" style="margin-top:12px">' + opts + '</div>' +
+        fb +
+        '</div>';
+    }
+
+    function renderResult() {
+      const score = scoreCount();
+      let review = '';
+      QUESTIONS.forEach((card, i) => {
+        const th = THEME[card.t];
+        const letter = state.answers[i];
+        const ok = letter === card.answer;
+        review += '<div class="review"><div class="wrap" style="margin-bottom:8px">' +
+          '<span class="pill" style="background:' + th.bg + '">' + th.emoji + ' Q' + (i+1) + ' · ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:' + (ok ? '#059669' : '#E11D48') + '">' + (ok ? 'Correct · ' + letter : 'You picked ' + letter + ' · BEST is ' + card.answer) + '</span>' +
+          '</div><div style="font-weight:700;margin-bottom:8px;line-height:1.4">' + esc(card.q) + '</div>' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '" style="font-size:14px;margin-bottom:8px">BEST answer: ' + esc(card.choices[card.answer.charCodeAt(0)-65]) + '</div>' +
+          '<div class="hook" style="margin-top:8px;background:rgba(255,255,255,.06)"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div></div>';
+      });
+      const code = resultsCode();
+      return header() +
+        '<div class="result">' +
+          '<div class="kicker">YOUR SCORE</div>' +
+          '<div class="scorebig">' + score + '/' + QUESTIONS.length + '</div>' +
+          '<p class="lead" style="margin-top:10px">' + (score === 5 ? 'Clean sweep. That is the manager mindset.' : 'Review the misses, keep the hooks, and come back for Day 2.') + '</p>' +
+          '<div class="muted" style="margin-top:14px;font-weight:700">RESULTS CODE — copy this if you want tomorrow’s set focused on weak spots</div>' +
+          '<div class="codebox" id="results-code">' + esc(code) + '</div>' +
+          '<div class="stack">' +
+            '<button class="btn" type="button" data-act="copy" style="background:#059669">' + (state.copied ? 'Copied!' : 'Copy results code') + '</button>' +
+            '<button class="btn" type="button" data-act="retry" style="background:#2A1848">Try Day 1 again</button>' +
+            '<a class="btn" href="../index.html" style="background:#7C3AED">More practice in the Arcade</a>' +
+          '</div>' +
+          '<div style="margin-top:22px;font-weight:800;font-size:16px">Question review</div>' +
+          review +
+        '</div>';
+    }
+
+    function render() {
+      const html = state.mode === 'intro' ? renderIntro() : (state.mode === 'result' ? renderResult() : renderQuestion());
+      $app.innerHTML = html;
+    }
+
+    $app.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      if (act === 'start') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+      } else if (act === 'pick') {
+        if (state.picked !== null) return;
+        const letter = btn.getAttribute('data-letter');
+        state.picked = letter;
+        const card = QUESTIONS[state.ix];
+        const ok = letter === card.answer;
+        state.note = ok ? 'Nice — that’s the call.' : 'Trap sprung — read the hook, then go again.';
+        render();
+        if (ok) fireConfetti();
+      } else if (act === 'next') {
+        state.answers[state.ix] = state.picked;
+        state.note = '';
+        if (state.ix === QUESTIONS.length - 1) finishQuiz();
+        else {
+          state.ix += 1;
+          state.picked = null;
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (act === 'copy') {
+        const code = resultsCode();
+        const done = function () {
+          state.copied = true;
+          render();
+          setTimeout(function () { state.copied = false; render(); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = code; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = code; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      } else if (act === 'retry') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
