@@ -1,0 +1,123 @@
+name: Question submission
+description: Submit an original CISM practice question for the public bank
+title: "Question: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing a question. The public bank only accepts original items.
+        Do not paste text from the ISACA CISM Review Manual, QAE, an exam dump, or a commercial course.
+
+        This app is unofficial and is not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark.
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      description: Outline effective 3 November 2026.
+      options:
+        - "1 — Information Security Governance (18%)"
+        - "2 — Information Security Risk Management (20%)"
+        - "3 — Information Security Program (33%)"
+        - "4 — Incident Management (29%)"
+    validations:
+      required: true
+
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: Short tag, such as "Risk acceptance" or "Incident communication".
+      placeholder: Risk acceptance
+    validations:
+      required: true
+
+  - type: textarea
+    id: stem
+    attributes:
+      label: Stem
+      description: The question, in your own words. Prefer a manager decision (BEST, MOST, FIRST) over a definition recital.
+      placeholder: A business owner asks the information security manager to…
+    validations:
+      required: true
+
+  - type: textarea
+    id: option_a
+    attributes:
+      label: Option A
+    validations:
+      required: true
+  - type: textarea
+    id: option_b
+    attributes:
+      label: Option B
+    validations:
+      required: true
+  - type: textarea
+    id: option_c
+    attributes:
+      label: Option C
+    validations:
+      required: true
+  - type: textarea
+    id: option_d
+    attributes:
+      label: Option D
+    validations:
+      required: true
+
+  - type: dropdown
+    id: answer
+    attributes:
+      label: Best answer
+      options:
+        - A
+        - B
+        - C
+        - D
+    validations:
+      required: true
+
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explanation
+      description: Teach the principle. Say why the best option is best.
+    validations:
+      required: true
+
+  - type: textarea
+    id: trap
+    attributes:
+      label: Trap
+      description: Name the tempting wrong idea in a sentence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: hook
+    attributes:
+      label: Memory hook
+      description: One short line a candidate can reuse.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationales
+    attributes:
+      label: Why the other options fail
+      description: Optional. One line per wrong option.
+      placeholder: |
+        A — …
+        C — …
+        D — …
+
+  - type: checkboxes
+    id: original
+    attributes:
+      label: Originality
+      options:
+        - label: I wrote this question myself. It is not copied from ISACA publications, the QAE, the Review Manual, a prep course, or an exam dump.
+          required: true
+        - label: I am fine with this question being MIT-licensed in the public bank if it is accepted.
+          required: true

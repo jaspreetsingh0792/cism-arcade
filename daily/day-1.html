@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#12081F" />
+  <link rel="icon" href="../favicon.ico" />
   <meta name="description" content="CISM Daily Day 1 — five exam-style Domain 1 (Governance) questions with instant feedback." />
   <title>CISM Daily – Day 1</title>
   <style>
@@ -53,6 +54,8 @@
 </head>
 <body>
   <div id="app"></div>
+  <!-- Keep this script and the CISMDaily.onAnswer call so attempts feed the practice dashboard. -->
+  <script src="../js/daily-bridge.js"></script>
   <script>
     const DAY = 1;
     const THEME = {
@@ -108,7 +111,8 @@
       answers: [],
       store: loadStore(),
       note: '',
-      copied: false
+      copied: false,
+      qShownAt: 0
     };
 
     function fireConfetti() {
@@ -198,7 +202,7 @@
         '<p class="lead">Five Domain 1 questions in exam style — mostly FIRST / BEST / MOST scenarios. Tap an answer to see instantly whether you are right, plus the explanation, the trap, and a memory hook.</p>' +
         '<div class="stack">' +
           '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 5 questions</button>' +
-          '<a class="btn" href="../index.html" style="background:#2A1848">← Back to the Arcade</a>' +
+          '<a class="btn" href="../index.html" style="background:#2A1848">← Back to practice</a>' +
         '</div>';
     }
 
@@ -266,7 +270,7 @@
           '<div class="stack">' +
             '<button class="btn" type="button" data-act="copy" style="background:#059669">' + (state.copied ? 'Copied!' : 'Copy results code') + '</button>' +
             '<button class="btn" type="button" data-act="retry" style="background:#2A1848">Try Day 1 again</button>' +
-            '<a class="btn" href="../index.html" style="background:#7C3AED">More practice in the Arcade</a>' +
+            '<a class="btn" href="../index.html" style="background:#7C3AED">More practice</a>' +
           '</div>' +
           '<div style="margin-top:22px;font-weight:800;font-size:16px">Question review</div>' +
           review +
@@ -289,6 +293,7 @@
         state.answers = [];
         state.note = '';
         state.copied = false;
+        state.qShownAt = Date.now();
         render();
       } else if (act === 'pick') {
         if (state.picked !== null) return;
@@ -301,11 +306,27 @@
         if (ok) fireConfetti();
       } else if (act === 'next') {
         state.answers[state.ix] = state.picked;
+        if (window.CISMDaily && window.CISMDaily.onAnswer) {
+          var card = QUESTIONS[state.ix];
+          var choice = state.picked.charCodeAt(0) - 65;
+          window.CISMDaily.onAnswer({
+            legacyId: card.id,
+            choice: choice,
+            choiceText: card.choices[choice],
+            correct: state.picked === card.answer,
+            timeMs: Date.now() - (state.qShownAt || Date.now()),
+            domain: 1,
+            topic: card.t,
+            tags: [card.t],
+            changed: false
+          });
+        }
         state.note = '';
         if (state.ix === QUESTIONS.length - 1) finishQuiz();
         else {
           state.ix += 1;
           state.picked = null;
+          state.qShownAt = Date.now();
           render();
           window.scrollTo(0, 0);
         }
@@ -338,6 +359,7 @@
         state.answers = [];
         state.note = '';
         state.copied = false;
+        state.qShownAt = Date.now();
         render();
         window.scrollTo(0, 0);
       }
