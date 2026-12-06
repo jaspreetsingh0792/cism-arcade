@@ -1,0 +1,2970 @@
+{
+  "bank": "public",
+  "name": "Original Domain 1 practice",
+  "disclaimer": "Original practice questions. Not from the ISACA CISM QAE or Review Manual.",
+  "questions": [
+    {
+      "id": "d1-001",
+      "legacyId": 1,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes information security governance (ISACA wording)?",
+      "options": [
+        "An IT workstream that selects and implements frameworks such as ISO 27001 and NIST CSF.",
+        "The set of responsibilities and practices exercised by the board and executive management to provide strategic direction, ensure objectives are achieved, ascertain that risk is managed appropriately, and verify that enterprise resources are used responsibly.",
+        "A compliance program whose primary purpose is to complete regulatory checklists.",
+        "The operational planning and day-to-day control of security tools and procedures by the CISO and security managers."
+      ],
+      "answer": 1,
+      "explanation": "The set of responsibilities and practices exercised by the board and executive management to: provide strategic direction, ensure objectives are achieved, ascertain that risk is managed appropriately, and verify that enterprise resources are used responsibly.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Do not confuse governance (board/executive direction and oversight) with management operations, an IT workstream, or a compliance checklist.",
+      "hook": "🧭 SOAR: Strategic direction, Objectives achieved, Appropriate risk, Resources used responsibly — and the board/execs own it.",
+      "source": "original"
+    },
+    {
+      "id": "d1-002",
+      "legacyId": 2,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "What is enterprise governance (ISACA wording), and how does it relate to information security governance?",
+      "options": [
+        "Enterprise governance is an IT steering function; information security governance is independent and should be designed first so the business can align to it.",
+        "Information security governance sits outside enterprise governance so it can remain independent of business strategy.",
+        "Enterprise governance and information security governance are interchangeable terms for the same CISO-owned program.",
+        "Enterprise governance is the same board/executive practice set—strategic direction, objective achievement, appropriate risk management, and responsible resource use—applied to the whole enterprise. Information security governance is a subset and must mirror and support it."
+      ],
+      "answer": 3,
+      "explanation": "Enterprise governance is the same board/executive practice set—strategic direction, objective achievement, appropriate risk management, and responsible resource use—applied to the whole enterprise. Information security governance is a subset of enterprise governance. It must mirror and support enterprise governance; otherwise it becomes disconnected and ineffective.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Information security governance is a zoomed-in lens of enterprise governance, not a separate or superior system. It must mirror the whole.",
+      "hook": "🔍 Information security governance is a zoomed-in lens of enterprise governance: same four duties, smaller frame. It must mirror the whole.",
+      "source": "original"
+    },
+    {
+      "id": "d1-003",
+      "legacyId": 3,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Roles"
+      ],
+      "style": "Compare",
+      "stem": "Which distinction between governance and management does CISM/COBIT expect?",
+      "options": [
+        "Governance is the CISO’s operational control of tools and tickets; management is the board’s annual policy approval.",
+        "Governance asks “Are we doing the right things?” (Evaluate–Direct–Monitor) and is owned by the board and executive leadership. Management asks “Are we doing things right?” (Plan–Build–Run–Monitor) and is performed by senior managers, including the CISO, under governance guidance.",
+        "Governance is Plan–Build–Run–Monitor; management is Evaluate–Direct–Monitor.",
+        "Governance and management are the same function, distinguished only by whether work is done in IT or in the business."
+      ],
+      "answer": 1,
+      "explanation": "Governance · Management · Focus · Strategic direction, risk, value delivery · Operational planning and control · Owner · Board / executive leadership · Senior managers, including the CISO, under governance guidance · Activities · Evaluate, Direct, Monitor · Plan, Build, Run, Monitor · Question · “Are we doing the right things?” · “Are we doing things right?”",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Swap EDM and PBRM, or assign operational management to the board and governance to the CISO, and you have the distinction backwards.",
+      "hook": "🎯 Governance asks “Are we doing the right things?” (Evaluate–Direct–Monitor). 🛠️ Management asks “Are we doing things right?” (Plan–Build–Run–Monitor).",
+      "source": "original"
+    },
+    {
+      "id": "d1-004",
+      "legacyId": 4,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "What does GRC stand for, and what is it in practice?",
+      "options": [
+        "General Risk Compliance—a legal department process that sits outside information security.",
+        "Governance, Regulations, and Controls—a checklist used only by internal audit.",
+        "Governance, Resilience, and Continuity—a disaster-recovery planning framework.",
+        "Governance, Risk Management, and Compliance—an integrated assurance approach that links strategy, execution, and compliance."
+      ],
+      "answer": 3,
+      "explanation": "Governance, Risk Management, and Compliance—an integrated assurance approach that links strategy, execution, and compliance. Governance sets ethical/effective direction; risk management identifies and treats risk proactively; compliance demonstrates adherence to legal, regulatory, and internal requirements. Information security is a key part of the GRC ecosystem, even if practices sit in legal, IT, HR, or finance.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "GRC is Governance, Risk Management, and Compliance, and it is integrated assurance—not an audit-only checklist or a DR framework.",
+      "hook": "🛞 GRC: Govern the direction, manage the Risk, Comply and prove it — one integrated assurance wheel.",
+      "source": "original"
+    },
+    {
+      "id": "d1-005",
+      "legacyId": 5,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "Which six primary objectives/outcomes of information security governance should a CISM be able to list?",
+      "options": [
+        "Policy, standard, procedure, guideline, baseline, and playbook.",
+        "Plan, build, run, monitor, evaluate, and direct.",
+        "Strategic alignment, risk management, value delivery, resource optimization, performance measurement, and assurance process integration (A-R-V-R-P-A).",
+        "Confidentiality, integrity, availability, authenticity, non-repudiation, and privacy."
+      ],
+      "answer": 2,
+      "explanation": "- Strategic alignment — security supports enterprise objectives • Risk management — reduce impact to an acceptable level / enforce risk appetite • Value delivery — security investments justified by business value (e.g., ROSI) • Resource optimization — efficient use of people, tools, and infrastructure • Performance measurement — metrics/KPIs to confirm objectives are achieved • Assurance process integration — audit, compliance, legal and security are not siloed",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "CIA and documentation hierarchy are important, but they are not the six governance outcomes. Remember A-R-V-R-P-A: Align, Risk, Value, Resources, Performance, Assurance.",
+      "hook": "🧩 Six outcomes = A-R-V-R-P-A: Align, Risk, Value, Resources, Performance, Assurance.",
+      "source": "original"
+    },
+    {
+      "id": "d1-006",
+      "legacyId": 6,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Compare",
+      "stem": "What are the four key elements of value creation in information security governance?",
+      "options": [
+        "Confidentiality, integrity, availability, and non-repudiation.",
+        "Evaluate, direct, monitor, and assure.",
+        "Benefit realization, risk optimization (not elimination), resource optimization, and stakeholder alignment.",
+        "Zero residual risk, maximum control coverage, lowest tool cost, and annual audit clearance."
+      ],
+      "answer": 2,
+      "explanation": "- Benefit realization — investments deliver measurable business value, not just technical outcomes • Risk optimization — risk is not eliminated; it is brought to an acceptable level aligned with risk appetite • Resource optimization — budget, people, and technology go to high-impact areas • Stakeholder alignment — expectations become security priorities",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Value creation is not “eliminate all risk” or “implement every control.” Risk is optimized to an acceptable level, not driven to zero.",
+      "hook": "💎 Value creation: Benefit realized, Risk optimized (not zero), Resources optimized, Stakeholders aligned.",
+      "source": "original"
+    },
+    {
+      "id": "d1-007",
+      "legacyId": 7,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Policy"
+      ],
+      "style": "Definition",
+      "stem": "Which six components make up an effective information security governance framework?",
+      "options": [
+        "The CISO charter, the IT budget, vendor SLAs, access reviews, patch SLAs, and incident severity levels.",
+        "ISO 27001 certification, a business continuity plan, cyber insurance, a red-team, a SOC, and a risk register.",
+        "A comprehensive security strategy aligned with business objectives; governing security policies; standards for each policy; an effective organizational structure; defined workflows and structures (e.g., RACI); and institutionalized metrics and monitoring.",
+        "A firewall standard, an endpoint tool, a SIEM, a ticketing system, a playbook, and a training video."
+      ],
+      "answer": 2,
+      "explanation": "- A comprehensive security strategy aligned with business objectives • Governing security policies • Standards for each policy (baselines; actionable requirements) • An effective organizational structure (authority, resources, clear reporting; avoid conflicts of interest) • Defined workflows and structures (e.g., RACI) • Institutionalized metrics and monitoring",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A framework is not a tool stack. The six blocks are Strategy, Policies, Standards, Structure, Workflows, and Metrics.",
+      "hook": "🧱 Six framework blocks: Strategy, Policies, Standards, Structure, Workflows, Metrics.",
+      "source": "original"
+    },
+    {
+      "id": "d1-008",
+      "legacyId": 8,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Legal"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "How do governance and compliance relate?",
+      "options": [
+        "Governance drives compliance; compliance demonstrates governance effectiveness. Compliance is the floor, not the ceiling.",
+        "Governance and compliance are independent tracks and should not be linked, to preserve audit objectivity.",
+        "Compliance checklists are the security strategy; governance is an optional overlay once audits are passed.",
+        "Compliance drives governance: once regulations are mapped, strategy and risk appetite automatically follow."
+      ],
+      "answer": 0,
+      "explanation": "Governance drives compliance. Compliance demonstrates governance effectiveness. Together they form the foundation of the security posture. Compliance is the floor, not the ceiling—a well-governed program meets and exceeds regulatory requirements while staying aligned with business objectives.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Treating compliance checklists as the security strategy inverts the relationship. Governance drives; compliance proves. Compliance is the floor, not the ceiling.",
+      "hook": "🏗️ Governance drives; compliance proves. Compliance is the floor, not the ceiling.",
+      "source": "original"
+    },
+    {
+      "id": "d1-009",
+      "legacyId": 9,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Legal"
+      ],
+      "style": "Compare",
+      "stem": "How do due care and due diligence differ (ISACA wording)?",
+      "options": [
+        "Due care and due diligence are interchangeable terms for signing the security policy.",
+        "Due care is a legal hold on records; due diligence is the retention schedule that replaces it.",
+        "Due care is the level of care expected from a reasonable person of similar competency under similar conditions (the standard of care you owe). Due diligence is the performance of the prudent, responsible, and necessary investigation, review, and/or analysis that shows you met that standard.",
+        "Due care is the investigative homework; due diligence is the standard of care you owe—the terms are reversed."
+      ],
+      "answer": 2,
+      "explanation": "Due care · Due diligence · The level of care expected from a reasonable person of similar competency under similar conditions. · The performance of those actions generally regarded as prudent, responsible and necessary to conduct a thorough and objective investigation, review and/or analysis. · In governance terms: due care is the standard of care you owe; due diligence is the investigative work that shows you met it. Module 1 lists both as practices set by security governance (with policies, standards, and procedures).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Do not reverse the pair. Due care = the standard you owe. Due diligence = the homework that shows you met it.",
+      "hook": "📋 Due care = the standard of care you owe. Due diligence = the homework that shows you met it.",
+      "source": "original"
+    },
+    {
+      "id": "d1-010",
+      "legacyId": 10,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Roles"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes accountability (ISACA wording)?",
+      "options": [
+        "A logging capability that records events without needing a named owner for the outcome.",
+        "The duty of the data custodian to store backups and apply patches.",
+        "The ability to map a given activity or event back to the responsible party—the individual, group, or entity ultimately responsible for a subject matter, process, or scope.",
+        "Shared ownership in which several people are equally Accountable for the same RACI task."
+      ],
+      "answer": 2,
+      "explanation": "The ability to map a given activity or event back to the responsible party. An accountable party is the individual, group, or entity ultimately responsible for a subject matter, process, or scope. Governance requires clearly defined and enforced roles so individuals and departments can be held accountable for security outcomes.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Accountability means you can point to who owns the outcome. Logging without a named owner, or listing several people as Accountable, is not the ISACA idea.",
+      "hook": "👉 Accountability: can you point to who did it? The accountable party owns the outcome.",
+      "source": "original"
+    },
+    {
+      "id": "d1-011",
+      "legacyId": 11,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes corporate governance (ISACA wording)?",
+      "options": [
+        "The IT operations model that delivers technology to run the business at agreed service levels.",
+        "The system by which enterprises are directed and controlled. The board of directors is responsible for the governance of their enterprise, through leadership, organizational structures, and processes that sustain and extend strategies and objectives.",
+        "A management framework used only in publicly traded companies to produce financial statements.",
+        "The CISO’s program for classifying data and approving firewall changes."
+      ],
+      "answer": 1,
+      "explanation": "The system by which enterprises are directed and controlled. The board of directors is responsible for the governance of their enterprise. It consists of the leadership and organizational structures and processes that ensure the enterprise sustains and extends strategies and objectives.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Corporate governance is the board directing and controlling the whole enterprise—not the CISO’s operational program or IT service delivery.",
+      "hook": "🏛️ Corporate governance: the board directs and controls the whole enterprise.",
+      "source": "original"
+    },
+    {
+      "id": "d1-012",
+      "legacyId": 12,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Where must information security governance always be rooted?",
+      "options": [
+        "In the latest control framework, so the program stays current with industry practice.",
+        "In the security team’s technical roadmap, because that is where controls are designed.",
+        "In senior management’s directives, so security stays aligned with business goals.",
+        "In the SOC’s detection use cases, so governance reflects real threats."
+      ],
+      "answer": 2,
+      "explanation": "In senior management’s directives, so security stays aligned with business goals. Senior management oversight sets expectations for performance, acceptable risk, outcomes, requirements, and strategic objectives. Governance that starts in IT rather than from those directives will drift.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Governance that starts in IT’s technical roadmap, a framework catalog, or the SOC will drift. It is rooted in senior management’s directives.",
+      "hook": "🌱 Governance is rooted in senior management’s directives — not in IT’s technical roadmap.",
+      "source": "original"
+    },
+    {
+      "id": "d1-013",
+      "legacyId": 13,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Policy"
+      ],
+      "style": "Compare",
+      "stem": "In the cascading governance model, what is the difference between a control objective and a control?",
+      "options": [
+        "A control objective is a policy; a control is a guideline and is therefore optional.",
+        "They are interchangeable terms for a CMMI maturity level.",
+        "A control is the desired result; a control objective is the tool or procedure used to get there—the terms are reversed.",
+        "A control objective is a statement of the desired result or purpose to be achieved (what must be achieved, e.g., confidentiality, integrity, availability). A control is how that objective is achieved (e.g., access control, encryption, incident response)."
+      ],
+      "answer": 3,
+      "explanation": "A control objective (ISACA) is a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process—what must be achieved (e.g., confidentiality, integrity, availability). A control is how that objective is achieved (e.g., access control, encryption, incident response). This is the bridge between policy/strategy and implementation/operations.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Control objective = WHAT must be achieved. Control = HOW you achieve it. Do not reverse the pair or treat them as policy-versus-guideline.",
+      "hook": "🎯 Control objective = WHAT must be achieved. 🧰 Control = HOW you achieve it.",
+      "source": "original"
+    },
+    {
+      "id": "d1-014",
+      "legacyId": 14,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance"
+      ],
+      "style": "Scenario",
+      "stem": "A new CISO inherits a well-funded tool stack, but security work is reactive, poorly aligned with business plans, and roles are unclear. What is the MOST important gap?",
+      "options": [
+        "Outdated standards, which should be rewritten before direction and accountability are fixed.",
+        "Insufficient control coverage, so the next investment should be more tools.",
+        "A lack of awareness training, which should be launched before strategy and roles are clarified.",
+        "Absence of effective information security governance."
+      ],
+      "answer": 3,
+      "explanation": "Absence of effective information security governance. Module 1: without governance, security is reactive, misaligned, and inefficient. Governance is the system that directs and controls information security so it supports business objectives, manages risk, and delivers value. Tools and funding do not substitute for strategy, roles, and oversight.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Tools and funding do not substitute for direction, accountability, and alignment. Buying more controls, rewriting standards, or launching awareness first misses the governance gap.",
+      "hook": "🏎️ A well-funded tool stack with no governance is a sports car with no steering wheel.",
+      "source": "original"
+    },
+    {
+      "id": "d1-015",
+      "legacyId": 15,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture"
+      ],
+      "style": "Definition",
+      "stem": "How does ISACA define culture, and why does it matter for Domain 1?",
+      "options": [
+        "A formal ethics code that, once signed, guarantees secure behavior.",
+        "A pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Information security is primarily influenced through transparency and accountability in the enterprise culture; technical controls alone are not enough.",
+        "The org chart and reporting lines, which fully determine how people behave.",
+        "The set of security tools and wallpaper branding used in awareness campaigns."
+      ],
+      "answer": 1,
+      "explanation": "A pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Module 1: information security is primarily influenced through transparency and accountability in the enterprise culture. Technical controls alone are not enough. Observable components include organizational behavior, structures, attitudes and norms, teamwork, and geographic/legal context.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Culture (ISACA) is a pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things—not a poster, an org chart, or a signed code. Tech controls alone are not enough.",
+      "hook": "🧬 Culture (ISACA) = a pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Tech controls alone are not enough.",
+      "source": "original"
+    },
+    {
+      "id": "d1-016",
+      "legacyId": 16,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Policy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the governance implication of “you can’t govern what the culture doesn’t support”?",
+      "options": [
+        "Once technical controls are enforced, unsupported behavior will automatically correct.",
+        "A new policy or tighter standard will change behavior on its own, so culture work can wait.",
+        "Culture is an HR topic only and should be kept out of the security governance program.",
+        "Culture is the multiplier or limiter of governance — embed security in how people think, behave, and decide."
+      ],
+      "answer": 3,
+      "explanation": "Information security governance must be embedded in how people think, behave, and make decisions—culture is the multiplier or limiter of governance. A CISM should work with HR, compliance, and executive leadership to shape a security-positive culture (AUP, awareness, and reporting without fear of retaliation).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A tighter policy will not change unsupported behavior by itself. Culture is the multiplier or limiter of governance.",
+      "hook": "✖️ Culture is the multiplier or limiter of governance — a tighter policy won’t change unsupported behavior.",
+      "source": "original"
+    },
+    {
+      "id": "d1-017",
+      "legacyId": 17,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Policy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "A newly appointed CISO finds that business units do not follow security policies consistently. What should she do FIRST?",
+      "options": [
+        "Launch generic company-wide awareness training without diagnosing the cause.",
+        "Rewrite the policies to be stricter and more detailed.",
+        "Find out why the policies are not being followed.",
+        "Immediately impose discipline so non-compliance has consequences."
+      ],
+      "answer": 2,
+      "explanation": "Find out why the policies are not being followed. Module 1 treats culture as foundational: behavior is shaped by norms, awareness, usability, incentives, and fear of reporting. Governance cannot be enforced effectively until you understand whether the gap is cultural, educational, conflicting process, or lack of leadership tone. Then you can target the real cause.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training.",
+      "hook": "🔍 FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training.",
+      "source": "original"
+    },
+    {
+      "id": "d1-018",
+      "legacyId": 18,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What cultural condition is required for timely incident and exception reporting?",
+      "options": [
+        "Reliance on monitoring tools alone, so people do not need to report.",
+        "A culture that punishes every self-reported mistake so people take reporting seriously.",
+        "An anonymous annual survey that replaces real-time incident notification.",
+        "A culture that encourages timely, transparent reporting without fear of retaliation."
+      ],
+      "answer": 3,
+      "explanation": "A culture that encourages timely, transparent reporting without fear of retaliation. An open reporting culture reduces dwell time and damage. Notification and reporting are called out as key cultural factors a CISM must address, alongside AUP and workforce education.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "People report only when there is no fear of retaliation. Punishing every self-report, or relying only on tools, suppresses reporting and increases dwell time.",
+      "hook": "🙊 People report only when there is no fear of retaliation — punish every self-report and the room goes silent.",
+      "source": "original"
+    },
+    {
+      "id": "d1-019",
+      "legacyId": 19,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "In ethics for information security governance, what must professionals do even when it is politically difficult?",
+      "options": [
+        "Delay unwelcome risk or incident news until a management-friendly narrative is ready.",
+        "Share only findings that will not affect this quarter’s objectives.",
+        "Leave uncomfortable disclosures to internal audit so security keeps stakeholder trust.",
+        "Be truthful and transparent in reporting risks, compliance gaps, or incidents."
+      ],
+      "answer": 3,
+      "explanation": "Be truthful and transparent in reporting risks, compliance gaps, or incidents. Ethical integrity ensures governance decisions are based on accurate and complete information. Other ethics pillars in Module 1: confidentiality and trust, accountability, avoidance of conflict of interest, and adherence to the ISACA Code of Professional Ethics (objectivity, due diligence, lawful/ethical service, ongoing competency).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Ethics: tell the ugly truth about risk and incidents even when it is politically hard. Soft-pedaling or deferring the truth undercuts governance decisions.",
+      "hook": "📣 Ethics: tell the ugly truth about risk and incidents even when it is politically hard.",
+      "source": "original"
+    },
+    {
+      "id": "d1-020",
+      "legacyId": 20,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Roles"
+      ],
+      "style": "Scenario",
+      "stem": "A security manager sits on a vendor-selection panel. A close family member works for one shortlisted vendor. What is the ethically correct action?",
+      "options": [
+        "Disclose the relationship and continue as usual, since disclosure alone is sufficient.",
+        "Recuse themselves from the selection process.",
+        "Stay on the panel but not vote, which is enough to cure the conflict.",
+        "Vote only if their technical recommendation is documented."
+      ],
+      "answer": 1,
+      "explanation": "Recuse themselves from the selection process. Ethical governance requires independence in control assessment, policy enforcement, and vendor selection. Decisions must be free of personal bias, favoritism, or self-interest.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Family at a shortlisted vendor? Recuse. Staying on the panel “but not voting,” or simply disclosing and continuing, does not cure the conflict.",
+      "hook": "🚪 Family at a shortlisted vendor? Recuse. Staying on the panel “but not voting” does not cure the conflict.",
+      "source": "original"
+    },
+    {
+      "id": "d1-021",
+      "legacyId": 21,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "How do awareness training and continuous education differ in security governance?",
+      "options": [
+        "Awareness is optional HR content; continuous education is a vendor-product certification path only.",
+        "Awareness is role-based depth for specialists; continuous education is a one-time orientation for all staff—the terms are reversed.",
+        "Awareness training gives all employees (especially non-technical users) a foundational understanding of risks, policies, and expected behavior. Continuous education is advanced or role-based skill development for IT/security staff and targeted business roles.",
+        "They are the same activity, and only the security team needs either one."
+      ],
+      "answer": 2,
+      "explanation": "Awareness training · Continuous education · Foundational understanding of risks, policies, and expected behavior for all employees (especially non-technical users). · Advanced or role-based skill development for IT/security staff and targeted business roles (e.g., HR handling personal data). · Both must be part of the strategy: planned, resourced, and tracked. Training turns policy into behavior. Design it to be simple, relevant, and repeatable so compliance is easier.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Awareness = everyone, foundational. Continuous education = role-based depth for specialists. Do not reverse them or treat training as optional HR filler.",
+      "hook": "🎓 Awareness = everyone, foundational. Continuous education = role-based depth for specialists.",
+      "source": "original"
+    },
+    {
+      "id": "d1-022",
+      "legacyId": 22,
+      "domain": 1,
+      "topic": "Culture",
+      "tags": [
+        "Culture",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Why must security awareness and training be treated as part of the strategy, not an optional HR activity?",
+      "options": [
+        "Only new hires need training; existing staff can rely on policy publication.",
+        "Training can sit solely with HR, with no link to actual risks, policies, or ownership.",
+        "Training must be planned, resourced, and tracked as part of the strategy.",
+        "A one-off annual video is sufficient if attendance is encouraged but not tracked."
+      ],
+      "answer": 2,
+      "explanation": "Governance mandates that training be planned, resourced, and tracked. It supports strategic alignment (people understand how security supports goals), risk management (reduces human error and insider threat), resource optimization (upskill vs. hire where practical), and assurance (evidence of mandated training).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Training is strategy: planned, resourced, and tracked — not a one-off annual video with no ownership or link to risk.",
+      "hook": "📅 Training is strategy: planned, resourced, and tracked — not a one-off annual video.",
+      "source": "original"
+    },
+    {
+      "id": "d1-023",
+      "legacyId": 23,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance"
+      ],
+      "style": "Compare",
+      "stem": "What are the board of directors’ information security governance responsibilities?",
+      "options": [
+        "Chairing the incident war room and selecting security vendors.",
+        "Ultimate oversight: the board approves security strategy and risk tolerance, holds senior management accountable for security performance, and treats cybersecurity as a strategic business risk, not just an IT issue.",
+        "Writing technical standards and approving individual firewall changes.",
+        "Delegating strategy approval and risk appetite entirely to the CISO or CIO."
+      ],
+      "answer": 1,
+      "explanation": "Ultimate oversight: approves security strategy and risk tolerance, holds senior management accountable for security performance, and ensures security aligns with enterprise value and legal obligations. The board must treat cybersecurity as a strategic business risk, not just an IT issue. ISACA also places information security governance with the board and executive management.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The board does not hand strategy approval and risk appetite to the CISO, and it does not operate the SOC. It oversees, approves, and holds management accountable. Cyber is a business risk, not “just IT.”",
+      "hook": "🏛️ The board approves security strategy and risk tolerance, and holds management accountable. Cyber is a business risk, not “just IT.”",
+      "source": "original"
+    },
+    {
+      "id": "d1-024",
+      "legacyId": 24,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "What is senior management’s role relative to the board in security governance?",
+      "options": [
+        "They replace the board by approving risk appetite without board involvement.",
+        "They execute SOC operations and write procedures, leaving strategy to the audit committee alone.",
+        "They only sponsor awareness posters; budget and mandates belong solely to the CISO.",
+        "They are the translators of board-level direction into organizational objectives: they allocate budget and resources, enforce accountability through policy and operational mandates, and set cultural tone and cross-departmental coordination."
+      ],
+      "answer": 3,
+      "explanation": "They are the translators of board-level direction into organizational objectives. They allocate budget and resources, enforce accountability through policy and operational mandates, and set cultural tone and cross-departmental coordination. Module 1: without senior management backing, security programs often fail for lack of funding or support.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Senior management are the translators: board direction → objectives, budget, tone, and mandates. They do not replace the board, and they are not “just the CISO’s cheerleaders.”",
+      "hook": "🗣️ Senior management are the translators: board direction → objectives, budget, tone, and mandates.",
+      "source": "original"
+    },
+    {
+      "id": "d1-025",
+      "legacyId": 25,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "What is the role of a security steering committee?",
+      "options": [
+        "It replaces the board as the body that approves strategy and risk tolerance.",
+        "A cross-functional governance advisory group that provides input and oversight across business units, coordinates strategic alignment among IT, business, and risk functions, and helps resolve conflicting priorities and build consensus.",
+        "It is an operational change-advisory board that approves every firewall rule.",
+        "It is another name for the CISO’s team that develops and executes strategy."
+      ],
+      "answer": 1,
+      "explanation": "A cross-functional governance advisory group that provides input and oversight across business units, coordinates strategic alignment among IT, business, and risk functions, and helps resolve conflicting priorities and build consensus. It is how you get enterprise-wide buy-in and policy harmonization. Distinct from the CISO, who develops and executes strategy, and from the board, which approves strategy and risk tolerance.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The steering committee is the cross-functional traffic cop for alignment, buy-in, and conflicting priorities—not the board, not the CISO function, and not a CAB.",
+      "hook": "🚦 Steering committee = cross-functional traffic cop: alignment, buy-in, and conflicting priorities.",
+      "source": "original"
+    },
+    {
+      "id": "d1-026",
+      "legacyId": 26,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes a CISO (ISACA wording) and what Module 1 expects of the role?",
+      "options": [
+        "A board director who personally approves risk appetite and signs the financial statements.",
+        "The person in charge of information security within the enterprise: develops, executes, and communicates security strategy and policy; advises senior leadership on emerging risks; and must have the authority and independence to act decisively—including the ability to halt a high-risk deployment if controls are not met.",
+        "A technical administrator who provisions access and reviews logs, without strategy or halt authority.",
+        "A project manager who implements tools chosen by IT operations, with no independence from the CIO."
+      ],
+      "answer": 1,
+      "explanation": "The person in charge of information security within the enterprise. Executive security leadership: develops, executes, and communicates security strategy and policy; advises senior leadership on emerging risks; leads incident response, compliance, and risk mitigation. The CISO must have the authority and independence to act decisively—including the ability to halt a high-risk deployment if controls are not met.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "CISO = the person in charge of information security — and must have the authority to halt a high-risk launch. It is not a junior admin role or a board seat.",
+      "hook": "🛑 CISO = the person in charge of information security — and must have the authority to halt a high-risk launch.",
+      "source": "original"
+    },
+    {
+      "id": "d1-027",
+      "legacyId": 27,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "To whom should the CISO ideally report, and why?",
+      "options": [
+        "To the CIO by default, because security is an IT function.",
+        "To procurement, because most security spend is on vendors.",
+        "To a role that preserves independence — typically the CRO, CEO, board, or audit committee — rather than the CIO.",
+        "To the SOC manager, so reporting stays close to operations."
+      ],
+      "answer": 2,
+      "explanation": "To a role that preserves independence—typically the CRO, CEO, board, or audit committee—rather than the CIO. Reporting into IT operations creates a conflict of interest: the CISO must be able to report security concerns objectively and challenge operational decisions. Module 1’s example: reporting directly to the audit committee improves transparency and avoids undue influence from IT operations.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Report for independence (CRO, CEO, board, or audit committee) — not to the CIO, where operations can muffle the message.",
+      "hook": "⚖️ Report for independence (CRO, CEO, board, or audit committee) — not to the CIO, where operations can muffle the message.",
+      "source": "original"
+    },
+    {
+      "id": "d1-028",
+      "legacyId": 28,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Policy"
+      ],
+      "style": "Compare",
+      "stem": "How do the data owner / business process owner and the data custodian differ?",
+      "options": [
+        "Ownership can rest solely with IT because security tools sit in IT.",
+        "The CISO or IT is the owner of business data and of residual risk; the business unit is only a user.",
+        "The custodian is accountable for classification and residual risk; the owner only stores the data—the terms are reversed.",
+        "The data owner (and business process owner) is accountable for the integrity, accurate reporting, use, and risk of the data, and must be senior enough to commit resources. The data custodian is responsible for storage and safeguarding of computerized data (typically IT)."
+      ],
+      "answer": 3,
+      "explanation": "Data owner (and business process owner) · Data custodian · Normally a manager or director with responsibility for the integrity, accurate reporting and use of the data. Process owners have operational accountability for information assets, own risk in their domain, ensure controls are implemented, and must be senior enough to commit resources. · The individual(s) or department(s) responsible for the storage and safeguarding of computerized data (typically IT). · Module 1 example: the security team may be responsible for monitoring, but business unit leaders are accountable for data classification. Security is a shared responsibility—ownership cannot rest solely with IT.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Data owner / process owner is accountable for use and risk. Custodian stores and safeguards (usually IT). Do not treat the CISO or IT as the owner of business data.",
+      "hook": "🗝️ Data owner / process owner is accountable for use and risk. 📦 Custodian stores and safeguards (usually IT).",
+      "source": "original"
+    },
+    {
+      "id": "d1-029",
+      "legacyId": 29,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Culture"
+      ],
+      "style": "Definition",
+      "stem": "What is the workforce’s role in security governance?",
+      "options": [
+        "They approve risk appetite and security strategy on behalf of the board.",
+        "They design enterprise architecture and select control frameworks.",
+        "Front-line users and the first line of defense: comply with policies and acceptable-use guidelines, participate in training, and report incidents and suspicious activity.",
+        "They have no governance role; security is solely a specialist function."
+      ],
+      "answer": 2,
+      "explanation": "Front-line users and the first line of defense: comply with policies and acceptable-use guidelines, participate in training, and report incidents and suspicious activity. An aware, engaged workforce significantly reduces human-centric risks such as phishing.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The workforce is the first line of defense: comply, train, and report. They do not set appetite or design EA, and they are not outside the program.",
+      "hook": "🛡️ The workforce is the first line of defense: comply, train, and report.",
+      "source": "original"
+    },
+    {
+      "id": "d1-030",
+      "legacyId": 30,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "In a RACI matrix, how many people should be Accountable for a given task, and what do the letters mean?",
+      "options": [
+        "Only one person should be Accountable per task. Responsible executes the work; Accountable owns the outcome; Consulted gives subject-matter input; Informed is kept updated.",
+        "RACI applies only inside IT and is not used for enterprise-wide security tasks.",
+        "Several people should be listed as Accountable “for shared ownership,” which strengthens buy-in.",
+        "Accountable does the hands-on work; Responsible owns the outcome—the letters are reversed."
+      ],
+      "answer": 0,
+      "explanation": "Only one person should be Accountable per task. Responsible = executes the work; Accountable = owns the outcome; Consulted = subject-matter input; Informed = kept updated. RACI clarifies who does what, strengthens accountability, and prevents gaps or duplication across the enterprise—not just within IT.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "RACI: only one Accountable. Listing several people as Accountable “for shared ownership” creates confusion. R does the work, A owns the outcome, C is consulted, I is informed.",
+      "hook": "1️⃣ RACI: only one Accountable. R does the work, A owns the outcome, C is consulted, I is informed.",
+      "source": "original"
+    },
+    {
+      "id": "d1-031",
+      "legacyId": 31,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "How do role, responsibility, and skills differ in a governance framework?",
+      "options": [
+        "Responsibilities are optional guidelines; only the role name is used for access and accountability.",
+        "A role is a designation assigned based on job function (what someone is permitted to do). Responsibility is the description of the tasks and obligations expected of the role holder. Skills are the training, expertise, and experience the individual brings in order to fulfill those responsibilities.",
+        "Skills define what someone is permitted to do; the role is only a training plan.",
+        "Role, responsibility, and skills are interchangeable labels for the job title."
+      ],
+      "answer": 1,
+      "explanation": "Role · A designation assigned based on job function; defines what someone is permitted to do (often used to control access by function, not identity). · Responsibility · The description of a procedure or function related to the role—tasks and obligations expected of the role holder. · Skills · Training, expertise, and experience the individual brings in order to fulfill those responsibilities. · Governance starts with this clarity. Skill gaps are closed by training or outsourcing depending on timeframe, cost, and strategic importance of the skill.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Role = the permitted hat. Responsibility = the expected work. Skills = whether they can actually do it. Do not collapse the three into a job title.",
+      "hook": "🎩 Role = the permitted hat. Responsibility = the expected work. Skills = whether they can actually do it.",
+      "source": "original"
+    },
+    {
+      "id": "d1-032",
+      "legacyId": 32,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance"
+      ],
+      "style": "Definition",
+      "stem": "Why does organizational structure in security governance require segregation of duties (SoD)?",
+      "options": [
+        "To reduce headcount by letting the same administrator provision, approve, and review access.",
+        "To satisfy a documentation preference that has no fraud or conflict-of-interest purpose.",
+        "To speed changes by having one team both approve and implement firewall rule changes.",
+        "To prevent conflict of interest and fraud by ensuring no one person has complete control over a critical security function—especially access provisioning and approval, change management, and incident response."
+      ],
+      "answer": 3,
+      "explanation": "To prevent conflict of interest and fraud by ensuring no one person has complete control over a critical security function. Especially important in access provisioning and approval, change management, and incident response. Example: one team approves firewall rule changes; another implements them.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Segregation of duties: two keys to the vault — the approver is not the implementer. Combining provision, approve, and review in one person is the failure SoD is meant to stop.",
+      "hook": "🔐🔐 Segregation of duties: two keys to the vault — the approver is not the implementer.",
+      "source": "original"
+    },
+    {
+      "id": "d1-033",
+      "legacyId": 33,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance",
+        "EA"
+      ],
+      "style": "Compare",
+      "stem": "How does a separated (siloed) security model compare with a converged model?",
+      "options": [
+        "Separation lets functions manage security independently, which fragments assurance and creates inconsistent language, metrics, and late integration. Convergence weaves security into enterprise architecture, strategy, and culture so legal, operational, reputational, and financial risks are treated together. Convergence is the mature governance approach.",
+        "Separation is the mature model because independent silos improve assurance quality.",
+        "The two models are equivalent as long as each team has its own tools and metrics.",
+        "Convergence means moving all security staff into IT operations and dropping business involvement."
+      ],
+      "answer": 0,
+      "explanation": "Separation · Convergence · Functions (IT, audit, compliance, business) manage security independently; fragmented assurance; inconsistent language and metrics; integration only after problems. · Security is woven into enterprise architecture, strategy, and culture; legal, operational, reputational, and financial risks are treated together; predictable operations and resource optimization. · Convergence is the mature governance approach and supports strategic alignment, risk management, and value delivery. Separation increases blind spots, duplicated effort, and cost.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Silos create blind spots, duplication, and cost. Convergence weaves security into enterprise architecture, strategy, and culture—it is not “security swallowed by IT ops.”",
+      "hook": "🕸️ Silos create blind spots. Convergence weaves security into enterprise architecture, strategy, and culture.",
+      "source": "original"
+    },
+    {
+      "id": "d1-034",
+      "legacyId": 34,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "When might a centralized security structure be preferred over a decentralized one?",
+      "options": [
+        "Once chosen, the structure should never change, even after mergers or new regulation.",
+        "Decentralization needs no governance oversight because local teams are closer to the risk.",
+        "Centralization always improves responsiveness, and decentralization always improves consistency—the pairing is reversed.",
+        "Centralization often improves consistency; decentralization may improve responsiveness. Either structure must still support accountability and governance oversight, and it must be able to evolve with growth, mergers, geography, and regulation."
+      ],
+      "answer": 3,
+      "explanation": "Centralization often improves consistency; decentralization may improve responsiveness. The structure must still support accountability and governance oversight, and it must be able to evolve with growth, mergers, geography, and regulation. Organizations may also embed security officers in business units as liaisons while keeping a central function.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Centralized often means consistency. Decentralized often means responsiveness. Oversight is required in both, and the structure must be able to evolve.",
+      "hook": "🎯 Centralized often means consistency. ⚡ Decentralized often means responsiveness. Oversight is required in both.",
+      "source": "original"
+    },
+    {
+      "id": "d1-035",
+      "legacyId": 35,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Strategy"
+      ],
+      "style": "Scenario",
+      "stem": "During strategy development, the CISO writes the information security strategy in isolation and asks the board only to sign it at the end. What is wrong with this approach?",
+      "options": [
+        "The board should have written the strategy alone, with no CISO input.",
+        "Nothing is wrong: security strategy is a purely technical document owned only by the CISO.",
+        "The only error is not also asking the SOC to sign; the board should not be involved.",
+        "Strategy is not dictated in isolation — senior management, the steering committee, and the CISO all play a part."
+      ],
+      "answer": 3,
+      "explanation": "Strategy is not dictated in isolation. Senior management initiates and approves business strategy and provides oversight; the steering committee / executive management translate it into risk and governance directives and work with the CISO; the CISO then develops and maintains the security strategy. The model is top-down and feedback-enabled. Every stakeholder plays a role in converting goals into secure outcomes.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Strategy is not a solo CISO signature exercise — senior management, the steering committee, and the CISO all play a part. It is also not a purely technical document.",
+      "hook": "🔄 Strategy is not a solo CISO signature exercise — senior management, the steering committee, and the CISO all play a part.",
+      "source": "original"
+    },
+    {
+      "id": "d1-036",
+      "legacyId": 36,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes a policy (ISACA wording)?",
+      "options": [
+        "A detailed, step-by-step description of how to perform a specific operation.",
+        "A document that records a high-level principle or course of action that has been decided on, intended to influence and guide present and future decision making so it stays in line with the enterprise’s philosophy, objectives, and strategic plans—and that describes consequences of non-compliance, how exceptions are handled, and how compliance will be checked and measured.",
+        "A recommended practice that is less prescriptive than a procedure and is optional to follow.",
+        "A baseline that states the mandatory “what” translated from a policy (e.g., password complexity)."
+      ],
+      "answer": 1,
+      "explanation": "A document that records a high-level principle or course of action that has been decided on, intended to influence and guide present and future decision making so it stays in line with the enterprise’s philosophy, objectives, and strategic plans. COBIT also: overall intention and direction as formally expressed by management. Scope note: policies also need to describe consequences of non-compliance, how exceptions are handled, and how compliance will be checked and measured. A security policy is a high-level document representing the enterprise’s information security philosophy and commitment.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Policy = high-level intent that guides decisions, plus consequences, exceptions, and how compliance will be checked. Do not write a policy at procedure or standard level, or treat it as a guideline.",
+      "hook": "📜 Policy = high-level intent that guides decisions, plus consequences, exceptions, and how compliance will be checked.",
+      "source": "original"
+    },
+    {
+      "id": "d1-037",
+      "legacyId": 37,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes security standards (ISACA wording) in the internal policy hierarchy?",
+      "options": [
+        "High-level management intent, including consequences and exception handling—the definition of a policy.",
+        "Formal documentation of the operational steps that specify how a standard is carried out.",
+        "Practices, directives, guidelines, principles or baselines that state what needs to be done; they translate issues already mentioned in the security policy into actionable, measurable requirements and establish security baselines.",
+        "Recommended, flexible practice that is less prescriptive than a procedure."
+      ],
+      "answer": 2,
+      "explanation": "Practices, directives, guidelines, principles or baselines that state what needs to be done; they are a translation of issues already mentioned in the security policy. Module 1: standards convert high-level policy into actionable, measurable requirements across people, process, and technology, and they establish security baselines (e.g., password complexity and MFA in an access-control standard). (Distinct from an external “Standard” published by a body such as ISO.)",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Security standards translate the policy into the mandatory “what” / baseline. Do not confuse them with the policy itself, a guideline, or a procedure.",
+      "hook": "📏 Security standards translate the policy into the mandatory “what” / baseline.",
+      "source": "original"
+    },
+    {
+      "id": "d1-038",
+      "legacyId": 38,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy"
+      ],
+      "style": "Definition",
+      "stem": "How do security procedures differ from guidelines?",
+      "options": [
+        "Procedures are formal documentation of operational steps that specify how the goals in the security policy and standards are to be achieved (mandatory how). A guideline is a less prescriptive, recommended practice where flexibility is allowed.",
+        "Guidelines are mandatory how; procedures are optional recommendations—the terms are reversed.",
+        "Procedures are optional; only guidelines can be audited for compliance.",
+        "Both are high-level management intent and have the same force as policy."
+      ],
+      "answer": 0,
+      "explanation": "Security procedures (ISACA): formal documentation of operational steps that specify how the goals in the security policy and standards are to be achieved. A procedure generally is a detailed description of the steps necessary to perform specific operations in conformance with applicable standards. A guideline (ISACA) is a description of a particular way of accomplishing something that is less prescriptive than a procedure—recommended practice where flexibility is allowed.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Procedures = mandatory how. Guidelines = recommended and flexible (less prescriptive than a procedure). Do not call a guideline mandatory or a procedure optional.",
+      "hook": "🧭 Procedures = mandatory how. Guidelines = recommended and flexible (less prescriptive than a procedure).",
+      "source": "original"
+    },
+    {
+      "id": "d1-039",
+      "legacyId": 39,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy",
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "What is the documentation hierarchy from direction to execution, and how do the layers differ in force?",
+      "options": [
+        "Policy (management intent, mandatory high-level direction) → standard (mandatory baseline / “what”) → procedure (mandatory steps / “how”) → guideline (recommended, flexible).",
+        "Policy and guideline are equally mandatory; standards and procedures are advisory.",
+        "Guideline → procedure → standard → policy, with guidelines being the most mandatory.",
+        "Standard (intent) → policy (how) → guideline (mandatory what) → procedure (optional)."
+      ],
+      "answer": 0,
+      "explanation": "Policy (management intent, mandatory high-level direction) → standard (mandatory baseline / “what”) → procedure (mandatory steps / “how”) → guideline (recommended, flexible). Module 1 also places policies and standards as proactive resources, and procedures and guidelines as operational resources used in day-to-day execution. The security strategy is guided by governance and then translated into policy, control, and operational design.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Pyramid of force: Policy (intent) → Standard (mandatory what) → Procedure (mandatory how) → Guideline (recommended). Calling a guideline mandatory, or writing a policy at procedure level, is the trap.",
+      "hook": "🔺 Pyramid of force: Policy (intent) → Standard (mandatory what) → Procedure (mandatory how) → Guideline (recommended).",
+      "source": "original"
+    },
+    {
+      "id": "d1-040",
+      "legacyId": 40,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy",
+        "Culture"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes an acceptable use policy (AUP) (ISACA wording), and why does Module 1 flag it?",
+      "options": [
+        "A procedure for wiping a laptop at termination.",
+        "An architecture blueprint for remote access (e.g., VPN and MFA).",
+        "A policy that establishes an agreement between users and the enterprise and defines, for all parties, the ranges of use that are approved before gaining access to a network or the Internet. Module 1 treats it as a key cultural/governance control so users understand the boundaries of technology use.",
+        "A technical standard that specifies encryption algorithms for data at rest."
+      ],
+      "answer": 2,
+      "explanation": "A policy that establishes an agreement between users and the enterprise and defines, for all parties, the ranges of use that are approved before gaining access to a network or the Internet. Module 1 treats the AUP as a key cultural/governance control so users understand the boundaries of technology use.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "AUP = the agreed ranges of use before anyone gets on the network. It is not a crypto standard, a wipe procedure, or an architecture design.",
+      "hook": "🤝 AUP = the agreed ranges of use before anyone gets on the network.",
+      "source": "original"
+    },
+    {
+      "id": "d1-041",
+      "legacyId": 41,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy",
+        "Roles"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is required for policy enforcement to be credible?",
+      "options": [
+        "Enforcing the policy only in IT, while business units remain exempt.",
+        "Senior management support.",
+        "Publishing a policy without a management mandate, which is enough if the wording is clear.",
+        "Outsourcing enforcement to a tool vendor so management does not need to sponsor it."
+      ],
+      "answer": 1,
+      "explanation": "Senior management support. Enforcement also needs consistent violation procedures, self-reporting channels, a voluntary-compliance culture, and risk-based prioritization of high-impact areas. Leadership buy-in is called out as essential for policy-enforcement credibility.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "No senior-management support, no credible policy enforcement. Publishing without a mandate, or enforcing only in IT, is not enough.",
+      "hook": "📣 No senior-management support, no credible policy enforcement.",
+      "source": "original"
+    },
+    {
+      "id": "d1-042",
+      "legacyId": 42,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Before security measures can be applied effectively, what must be done with information assets—and is classification only an operational task?",
+      "options": [
+        "Apply a uniform high-control baseline to all data so classification can be skipped.",
+        "Leave classification as an informal IT tagging exercise, because it is only operational.",
+        "Assets must be located and identified, then valued and classified — classification is a governance requirement.",
+        "Protect the tools first and classify assets later, after the first audit."
+      ],
+      "answer": 2,
+      "explanation": "Assets must be located and identified, then valued and classified. Classification is a governance requirement, not just an operational one, and must be consistently enforced enterprise-wide. Classification determines sensitivity/criticality so the right level of protection is applied (avoids over- and under-protection). Valuation assigns business value (tangible or intangible) and should inform classification. Data owners are accountable for classification.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Find it, value it, classify it — then protect it. Classification is a governance requirement, not an informal IT tag, and a uniform high-control baseline is not a substitute.",
+      "hook": "🏷️ Find it, value it, classify it — then protect it. Classification is a governance requirement, not an informal IT tag.",
+      "source": "original"
+    },
+    {
+      "id": "d1-043",
+      "legacyId": 43,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes a data classification scheme (ISACA wording)?",
+      "options": [
+        "An enterprise scheme for classifying data by factors such as criticality, sensitivity and ownership. The classification level indicates the value or importance of the data to the enterprise and is used to apply appropriate controls.",
+        "A records-retention schedule that only lists deletion dates.",
+        "A vendor-product feature that auto-tags files without enterprise ownership or criticality rules.",
+        "A network-zoning diagram used to place firewalls."
+      ],
+      "answer": 0,
+      "explanation": "An enterprise scheme for classifying data by factors such as criticality, sensitivity and ownership. The classification level indicates the value or importance of the data to the enterprise and is used to apply appropriate controls.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A classification scheme sorts data by criticality, sensitivity, and ownership so the right controls can be applied. It is not just a firewall diagram or a retention calendar.",
+      "hook": "📊 A classification scheme sorts data by criticality, sensitivity, and ownership.",
+      "source": "original"
+    },
+    {
+      "id": "d1-044",
+      "legacyId": 44,
+      "domain": 1,
+      "topic": "Policy",
+      "tags": [
+        "Policy",
+        "Governance"
+      ],
+      "style": "Scenario",
+      "stem": "Internal audit finds complete, well-written security policies, but they are outdated relative to the current strategy and applied inconsistently across regions. Why is this a governance problem?",
+      "options": [
+        "Only completeness of paperwork matters; currency and consistency are operational issues only.",
+        "Inconsistent application is acceptable if each region wrote its own excellent policy.",
+        "It is not a governance problem: “we have policies” is sufficient evidence of a mature program.",
+        "Policies must be documented, current, in sync with strategy, and applied consistently."
+      ],
+      "answer": 3,
+      "explanation": "Policies must be documented, current, and in sync with strategy, and policy governance must be standardized across the organization. Module 1 (CMMI/gap analysis): inconsistent or outdated policies are a major governance risk. Complete paperwork is not the same as complete and consistent policy governance.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "“We have policies” is not maturity. They must be current, in sync with strategy, and consistently applied. Complete paperwork is not complete policy governance.",
+      "hook": "📄 “We have policies” is not maturity. They must be current, in sync with strategy, and consistently applied.",
+      "source": "original"
+    },
+    {
+      "id": "d1-045",
+      "legacyId": 45,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal"
+      ],
+      "style": "Compare",
+      "stem": "Which four categories of regulatory and compliance obligations must a CISM integrate into governance?",
+      "options": [
+        "Internal audit findings, SOC ticket volumes, patch SLAs, and tool coverage metrics.",
+        "Only laws that carry criminal penalties; contracts and voluntary standards are out of scope.",
+        "Legal and statutory requirements; industry-specific regulations; contractual obligations; and standards and frameworks that may be voluntary or mandated (LICS).",
+        "Only ISO 27001 and NIST CSF, because they cover all legal and contractual duties automatically."
+      ],
+      "answer": 2,
+      "explanation": "- Legal and statutory requirements (e.g., GDPR, CCPA, national cybersecurity/breach-reporting laws) • Industry-specific regulations (e.g., HIPAA, PCI DSS, GLBA, NERC CIP) • Contractual obligations (security clauses, SLAs, NDAs, SOC 2 commitments) • Standards and frameworks that may be voluntary or mandated by regulators/stakeholders (ISO/IEC 27001, NIST CSF, COBIT) Failure can mean fines, lawsuits, reputational damage, or lost business relationships. Adopting standards also supports governance, audit readiness, and customer confidence even when not legally binding.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Four obligation buckets — LICS: Legal/statutory, Industry-specific, Contractual, Standards/frameworks. Do not ignore contracts or voluntary-but-expected standards.",
+      "hook": "📚 Four obligation buckets — LICS: Legal/statutory, Industry-specific, Contractual, Standards/frameworks.",
+      "source": "original"
+    },
+    {
+      "id": "d1-046",
+      "legacyId": 46,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal"
+      ],
+      "style": "Definition",
+      "stem": "How does ISACA define compliance?",
+      "options": [
+        "A one-time checklist completed at program launch.",
+        "Adherence alone, without evidence, audit trails, or reporting.",
+        "Meeting internal policy only; laws and contracts are outside the ISACA definition.",
+        "Adherence to, and the ability to demonstrate adherence to, mandated requirements defined by laws and regulations, as well as voluntary requirements resulting from contractual obligations and internal policies."
+      ],
+      "answer": 3,
+      "explanation": "Adherence to, and the ability to demonstrate adherence to, mandated requirements defined by laws and regulations, as well as voluntary requirements resulting from contractual obligations and internal policies. Demonstration matters: audit trails, reporting, and evidence. Module 1: compliance is not a one-time checklist—it must be monitored, measured, and maintained.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Compliance (ISACA) = adhere AND be able to demonstrate it (laws, contracts, and internal policies). It is not a one-time checklist, and demonstration matters.",
+      "hook": "🧾 Compliance (ISACA) = adhere AND be able to demonstrate it (laws, contracts, and internal policies).",
+      "source": "original"
+    },
+    {
+      "id": "d1-047",
+      "legacyId": 47,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the FIRST step in integrating regulatory requirements into security governance?",
+      "options": [
+        "Identify applicable regulations based on business type, region, and partnerships.",
+        "Copy another firm’s control set and map it later.",
+        "Write new policies first, then see which laws they happen to satisfy.",
+        "Buy a compliance tool before determining which obligations actually apply."
+      ],
+      "answer": 0,
+      "explanation": "Identify applicable regulations based on business type, region, and partnerships. Then embed compliance into security policies and control design, monitor via audits/dashboards/metrics, and report to leadership with timely corrective action.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "FIRST step: identify which regulations actually apply — by business type, region, and partnerships. Do not buy a tool or copy another firm’s controls first.",
+      "hook": "🗺️ FIRST step: identify which regulations actually apply — by business type, region, and partnerships.",
+      "source": "original"
+    },
+    {
+      "id": "d1-048",
+      "legacyId": 48,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Why are third-party contracts treated as security governance instruments, not just legal paperwork?",
+      "options": [
+        "A vendor’s marketing claims or a one-time questionnaire are sufficient, even with no contractual right to audit or notify.",
+        "Once the contract is signed, monitoring is unnecessary because the vendor is legally bound.",
+        "Contracts are legal documents only; security governance should not get involved in procurement.",
+        "If a requirement is not in the contract, you cannot enforce it — and if you don’t monitor it, it doesn’t matter."
+      ],
+      "answer": 3,
+      "explanation": "If a requirement is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter. Vendors introduce breach, access-control, regulatory, and supply-chain risk. CISM professionals should work with legal, procurement, and risk so contracts align with the security governance framework. Use a risk-based approach to the depth and frequency of third-party reviews.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "If it is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter. Marketing claims or a one-time questionnaire with no audit/notify rights are not enough.",
+      "hook": "✍️ If it is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter.",
+      "source": "original"
+    },
+    {
+      "id": "d1-049",
+      "legacyId": 49,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal"
+      ],
+      "style": "Compare",
+      "stem": "Which information-security provisions should appear in third-party contracts?",
+      "options": [
+        "A marketing one-pager and a promise to “follow industry best practice,” with no audit or notification rights.",
+        "A requirement that the customer’s CISO approves each of the vendor’s internal hires.",
+        "Confidentiality/NDA; specified security requirements; compliance clauses; right to audit; incident notification within defined timeframes; data ownership and sovereignty; security-related SLAs; termination (data return/destruction); and subcontractor management so downstream vendors meet the same standards.",
+        "Only a price and an uptime SLA, leaving security, data return, and subcontractors unaddressed."
+      ],
+      "answer": 2,
+      "explanation": "- Confidentiality / NDA • Specified information-security requirements (e.g., encryption, access management) • Compliance clauses (GDPR, HIPAA, PCI DSS, etc.) • Right to audit • Incident notification within defined timeframes (e.g., 24–72 hours) • Data ownership and sovereignty / cross-border consent • Security-related SLAs (uptime, patching) • Termination: data return/destruction • Subcontractor management (downstream vendors meet the same standards)",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Contract must-haves include right to audit, incident notification, subcontractor flow-down, and data return/destruction—not a vague “best practice” promise.",
+      "hook": "📑 Contract must-haves include right to audit, incident notification, subcontractor flow-down, and data return/destruction.",
+      "source": "original"
+    },
+    {
+      "id": "d1-050",
+      "legacyId": 50,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal",
+        "Policy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the governance balance in records retention, and what overrides normal deletion?",
+      "options": [
+        "Automatic deletion on a fixed schedule that ignores legal holds.",
+        "A single “keep everything” backup policy, which avoids the need for a retention decision.",
+        "Balance exposure vs. need; a legal hold overrides normal deletion.",
+        "Leaving retention entirely to individual users, with no policy or legal input."
+      ],
+      "answer": 2,
+      "explanation": "Keeping data too long increases breach exposure and cost; deleting too soon can cripple legal, audit, or operational needs. Governance must strike that balance. A legal hold overrides normal deletion in case of litigation or investigation. Governance defines retention policy from regulatory input and business risk; management implements it (records systems, DLP, awareness); monitoring and audit confirm compliance and exceptions.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Keep too long = more breach fuel; delete too soon = you cripple legal defense. A legal hold freezes the shredder. “Keep everything” or auto-delete that ignores legal holds is the trap.",
+      "hook": "❄️ Keep too long = more breach fuel; delete too soon = you cripple legal defense. A legal hold freezes the shredder.",
+      "source": "original"
+    },
+    {
+      "id": "d1-051",
+      "legacyId": 51,
+      "domain": 1,
+      "topic": "Legal",
+      "tags": [
+        "Legal",
+        "Strategy"
+      ],
+      "style": "Scenario",
+      "stem": "The enterprise is expanding into a new country. Product teams want to reuse the existing security control set unchanged to move faster. What must the security strategy address FIRST?",
+      "options": [
+        "Copy a peer company’s control set in the new market without identifying which obligations apply.",
+        "Delay legal analysis until after launch so the product is not slowed down.",
+        "Data sovereignty and the new legal/regulatory obligations in that market.",
+        "Assume the home-country control set is automatically sufficient and launch first."
+      ],
+      "answer": 2,
+      "explanation": "Data sovereignty and the new legal/regulatory obligations that apply in that market (and any new partnerships). Module 1: if the business expands into new markets, security must address data sovereignty and regulatory risks. Identifying applicable regulations based on region and partnerships is the first integration step. Alignment with business goals does not mean ignoring new legal constraints.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set, and not “legal later.”",
+      "hook": "🌍 New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set.",
+      "source": "original"
+    },
+    {
+      "id": "d1-052",
+      "legacyId": 52,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes an information security strategy?",
+      "options": [
+        "A high-level plan that defines how security will enable and protect enterprise objectives. It aligns security activities with business needs, risk posture, and resource constraints, and it is not a standalone document—it supports business strategy and defines priorities, sequencing, and resources.",
+        "A complete set of operational procedures for the SOC.",
+        "A list of security tools and a purchase schedule, independent of business objectives.",
+        "A one-time project plan that replaces the need for governance or a road map."
+      ],
+      "answer": 0,
+      "explanation": "A high-level plan that defines how security will enable and protect enterprise objectives. It aligns security activities with business needs, risk posture, and resource constraints. It is guided by governance principles and translates security goals into actionable direction for policy, control, and operational design. It is not a standalone document—it supports business strategy and defines priorities, sequencing, and resources.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A security strategy is a high-level plan for how security will enable and protect enterprise objectives—not a tool catalog, a SOP pack, or a substitute for governance.",
+      "hook": "🗺️ A security strategy is a high-level plan for how security will enable and protect enterprise objectives.",
+      "source": "original"
+    },
+    {
+      "id": "d1-053",
+      "legacyId": 53,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Is information security strategy development an IT function?",
+      "options": [
+        "It is jointly an audit and procurement function, with no governance role for the business.",
+        "Yes, because only IT has the skills to set risk appetite and business priorities.",
+        "No. It is a business governance function, not an IT function.",
+        "Yes. Hand strategy to architecture or SOC leadership as a purely technical plan."
+      ],
+      "answer": 2,
+      "explanation": "No. It is a business governance function. Security must know the business, speak the language of risk and value, and deliver results that matter to stakeholders. A successful strategy is aligned with enterprise goals, risk-driven, measurable, regularly reviewed, and embedded across functions.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Strategy development is a business governance function — not an IT workstream and not a purely technical plan.",
+      "hook": "💼 Strategy development is a business governance function — not an IT workstream.",
+      "source": "original"
+    },
+    {
+      "id": "d1-054",
+      "legacyId": 54,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Should an information security strategy aim for zero risk?",
+      "options": [
+        "Yes, because any residual risk means the strategy has failed.",
+        "No. The goal is acceptable risk at reasonable cost, not zero risk.",
+        "Risk can be accepted informally by the security team with no link to appetite or tolerance.",
+        "Yes. Propose maximum controls everywhere so residual risk is zero."
+      ],
+      "answer": 1,
+      "explanation": "No. The goal is acceptable risk at reasonable cost—balancing risk reduction with resource optimization while remaining business-enabling and compliant. This is risk optimization, one of the value-creation elements. Prioritize controls based on asset value and threat likelihood rather than locking down everything.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Aim for acceptable risk at reasonable cost, not zero risk. That is risk optimization. Informal acceptance with no link to appetite/tolerance is also wrong.",
+      "hook": "⚖️ Aim for acceptable risk at reasonable cost, not zero risk. That is risk optimization.",
+      "source": "original"
+    },
+    {
+      "id": "d1-055",
+      "legacyId": 55,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Metrics"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What must you know before you can build a security road map?",
+      "options": [
+        "Only a list of tool projects and a Gantt chart, without a destination or baseline.",
+        "The current state and the desired state, then the gap between them.",
+        "Only the current state; success can be defined after initiatives start.",
+        "Only the desired state; the current state can be assumed from last year’s audit."
+      ],
+      "answer": 1,
+      "explanation": "The current state and the desired state (start and end points), then the gap between them. Current state is assessed with risk assessments, maturity models, and gap analysis (posture, policy maturity, technology, culture). The desired state is the target maturity/risk posture/performance—measurable, time-bound, risk-appropriate, and aligned with business strategy. Without a desired state you cannot measure progress or define success.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "You cannot draw the road map without start and finish: current state, desired state, then the gap. Jumping straight to tools or a Gantt chart is the trap.",
+      "hook": "📍➡️🏁 You cannot draw the road map without start and finish: current state, desired state, then the gap.",
+      "source": "original"
+    },
+    {
+      "id": "d1-056",
+      "legacyId": 56,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "What is an information security road map, and what does it operationalize?",
+      "options": [
+        "A static annual document that replaces the need for an approved strategy.",
+        "The same thing as the security policy hierarchy.",
+        "A list of tools only, with no people, process, or time dimension.",
+        "A strategic plan of prioritized initiatives, resources, timelines, and milestones needed to achieve the security goals defined by governance—the project plan that turns strategy into action across people, processes, technologies, and other resources."
+      ],
+      "answer": 3,
+      "explanation": "A strategic plan of prioritized initiatives, resources, timelines, and milestones needed to achieve the security goals defined by governance. It is the project plan for governance execution—how strategy becomes action. It covers people, processes, technologies, and other resources (budget, training, third parties). It must be business-aligned, risk-based, communicated, monitored, and kept dynamic as risks and the business change. Tiers: strategic (alignment/appetite) → tactical (plans/milestones) → operational (day-to-day deployment).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The road map is the project plan that turns strategy into action (people, process, tech, time). It is not a static annual document or a substitute for an approved strategy.",
+      "hook": "🛣️ The road map is the project plan that turns strategy into action (people, process, tech, time).",
+      "source": "original"
+    },
+    {
+      "id": "d1-057",
+      "legacyId": 57,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "What are the key inputs to information security strategy development?",
+      "options": [
+        "SOC alert volume and the number of open tickets only.",
+        "A generic industry control catalog, with no business goals or desired state.",
+        "A vendor shortlist and last year’s tool budget only.",
+        "Business goals and objectives; security strategy objectives (ideally SMART); integration with business processes; current conditions; and the desired state—along with risk assessments, BIA, regulatory obligations, and resource constraints."
+      ],
+      "answer": 3,
+      "explanation": "Business goals and objectives; security strategy objectives (ideally SMART); integration with business processes; current conditions; and the desired state. Also cited: current vs. desired state, business processes/requirements, risk assessments, BIA, and regulatory obligations. Resources and constraints (budget, staffing, legacy technology) then shape the action plan.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Strategy inputs: business goals, SMART objectives, process integration, current conditions, and the desired state—not a vendor list or a ticket count.",
+      "hook": "🧩 Strategy inputs: business goals, SMART objectives, process integration, current conditions, and the desired state.",
+      "source": "original"
+    },
+    {
+      "id": "d1-058",
+      "legacyId": 58,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Metrics"
+      ],
+      "style": "Definition",
+      "stem": "What is the purpose of a maturity model in information security governance?",
+      "options": [
+        "To evaluate the effectiveness and maturity of processes and governance structures so leaders can see where they are, where they want to be, and how to close the gap (commonly described from COBIT 0, Nonexistent, to 5, Optimized).",
+        "To justify implementing every control in a framework regardless of risk.",
+        "To rank security products by feature count.",
+        "To produce a single pass/fail audit score that replaces the need for a desired state."
+      ],
+      "answer": 0,
+      "explanation": "To evaluate the effectiveness and maturity of processes and governance structures so leaders can see where they are, where they want to be, and how to close the gap. Maturity models support an integrated, repeatable governance approach. Module 1: COBIT levels are commonly described from 0 (Nonexistent) to 5 (Optimized). High maturity correlates with predictability, accountability, and improved ROI. CISMs use them to communicate gaps, prioritize funding, justify road-map initiatives, and show growth over time.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A maturity model shows where you are, where you want to be, and how to close the gap (COBIT 0 = nonexistent to 5 = optimized). It is not a product scorecard.",
+      "hook": "📶 A maturity model shows where you are, where you want to be, and how to close the gap (COBIT 0 = nonexistent to 5 = optimized).",
+      "source": "original"
+    },
+    {
+      "id": "d1-059",
+      "legacyId": 59,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Policy",
+        "Metrics"
+      ],
+      "style": "Compare",
+      "stem": "What is the typical strategy execution flow from strategy to feedback?",
+      "options": [
+        "Programs and operations with no policy layer and no feedback into strategy.",
+        "Metrics first, then a strategy written to match last quarter’s numbers.",
+        "Security strategy → security policies and standards → security programs formed from strategy outputs and risk requirements → operational implementation → achievement of security objectives → metrics, reporting, and trend analysis that feed back to refine strategy.",
+        "Tools first → policies later → strategy last, once the architecture is frozen."
+      ],
+      "answer": 2,
+      "explanation": "- Security strategy → security policies and standards • Security programs formed from strategy outputs and risk requirements • Programs implemented operationally • Security objectives achieved when implementation aligns with business expectations • Metrics, reporting, and trend analysis feed back to refine strategy",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Execution flow: Strategy → policies/standards → programs → operations → metrics feedback. Starting with tools, or skipping feedback, breaks the loop.",
+      "hook": "🔁 Execution flow: Strategy → policies/standards → programs → operations → metrics feedback.",
+      "source": "original"
+    },
+    {
+      "id": "d1-060",
+      "legacyId": 60,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "When executing strategy, which practical factors must governance account for so the plan is executable?",
+      "options": [
+        "Only the desired state, ignoring current projects, people, and budget.",
+        "Only tool licenses, because other constraints can be resolved later.",
+        "Current and desired states, planned projects, personnel and budgets, security objectives, and business-process change.",
+        "Only industry benchmarks, even if they conflict with current business initiatives."
+      ],
+      "answer": 2,
+      "explanation": "Current and desired states; current and planned projects (so security complements, not competes with, business initiatives); personnel and budgets; information security objectives; and business process reengineering impacts on data flows, access, and compliance boundaries. These consolidate into three outputs: the road map, resources, and constraints. Governance is also about accounting for reality.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Make it executable: current/desired states, planned projects, people and budget, objectives, and business-process change. Governance also accounts for reality.",
+      "hook": "🧱 Make it executable: current/desired states, planned projects, people and budget, objectives, and business-process change.",
+      "source": "original"
+    },
+    {
+      "id": "d1-061",
+      "legacyId": 61,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "Which constraints must be identified early in strategy and road-map planning?",
+      "options": [
+        "Organizational, human, and environmental constraints such as legal, physical, ethics, culture, personnel (skills/turnover), organizational structure, resources, capabilities, time, and risk appetite—plus road-map-specific constraints such as magnitude of effort, legacy systems, existing technologies/processes, and emerging technologies (e.g., AI).",
+        "Only technical constraints; legal, culture, and risk appetite are out of scope for a security strategy.",
+        "Only budget, because all other constraints can be ignored if funding is approved.",
+        "Constraints should be identified only after execution starts, so they stay realistic."
+      ],
+      "answer": 0,
+      "explanation": "Organizational / human / environmental: legal, physical, ethics, culture, personnel (skills/turnover), organizational structure, resources, capabilities, time, and risk appetite. Road-map-specific: magnitude of effort, legacy systems, existing technologies/processes, and emerging technologies (e.g., AI). Some constraints are known at the outset (legal, budget); others appear during execution. A strong strategy identifies, respects, and works within them rather than ignoring them.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Name the fences early: legal, culture, people, structure, money, time, and risk appetite — plus legacy and emerging tech. Do not ignore non-technical constraints or wait until mid-execution.",
+      "hook": "🚧 Name the fences early: legal, culture, people, structure, money, time, and risk appetite — plus legacy and emerging tech.",
+      "source": "original"
+    },
+    {
+      "id": "d1-062",
+      "legacyId": 62,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "What does an action plan do that a strategy and a road map do not do by themselves?",
+      "options": [
+        "It is a synonym for the security policy.",
+        "It lists only the tools to buy, without owners, timing, or measurement.",
+        "It replaces the need for a strategy; the action plan is the vision.",
+        "It translates strategy into concrete, measurable steps: the who, what, when, and how (goals, tasks, role assignment, timeline/milestones, resources, KPIs, implementation risks, and oversight)."
+      ],
+      "answer": 3,
+      "explanation": "It translates strategy into concrete, measurable steps: the who, what, when, and how. Typical components: goals/objectives, tasks, role assignment, timeline/milestones, resources, KPIs, implementation risks, and governance/oversight. A strategy without an action plan is just a vision.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "An action plan supplies the who, what, when, and how. A strategy without one is only a vision.",
+      "hook": "🗂️ An action plan supplies the who, what, when, and how. A strategy without one is only a vision.",
+      "source": "original"
+    },
+    {
+      "id": "d1-063",
+      "legacyId": 63,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Roles"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "How should a CISM present security needs so they get business support?",
+      "options": [
+        "Leading with control names, tool features, or industry benchmarks the business did not ask for.",
+        "In purely technical language so the proposal stays precise and audit-ready.",
+        "As “we need MFA because it is best practice,” with no link to trust or financial integrity.",
+        "In business language, framed as impact on trust, finance, or objectives — not as “best practice.”"
+      ],
+      "answer": 3,
+      "explanation": "In business language, framed as impact on trust, finance, or objectives—not as “best practice.” Module 1 example: not “we need MFA because it’s best practice,” but “MFA reduces account-takeover risk, which protects customer trust and financial integrity.” Security strategy must be written in the language of the business, or it becomes irrelevant or obstructive.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Speak business, not “best practice”: MFA protects customer trust and financial integrity, not a tool score. Leading with control names or benchmarks the business did not ask for loses support.",
+      "hook": "💬 Speak business, not “best practice”: MFA protects customer trust and financial integrity, not a tool score.",
+      "source": "original"
+    },
+    {
+      "id": "d1-064",
+      "legacyId": 64,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Culture"
+      ],
+      "style": "Compare",
+      "stem": "Which decision pitfalls and cognitive biases can undermine security governance, and how should they be mitigated?",
+      "options": [
+        "Pitfalls include overconfidence, optimism, anchoring, mental accounting, herding, and false consensus; biases include confirmation bias, selective recall, biased assimilation/evaluation, and groupthink. Mitigate with structured risk assessments and defined criteria, diverse decision teams, data and metrics over intuition, independent audits and peer review, and bias-awareness training.",
+        "Keep decision teams small and homogeneous so consensus is easier.",
+        "Rely on a single expert’s intuition, which is faster than structured criteria.",
+        "Avoid independent audit and peer review, which slow governance down."
+      ],
+      "answer": 0,
+      "explanation": "Pitfalls: overconfidence, optimism, anchoring, mental accounting, herding, false consensus. Biases: confirmation bias, selective recall, biased assimilation/evaluation, groupthink. Mitigate with structured risk assessments and defined criteria; diverse decision teams (technical, legal, business); data and metrics over intuition; independent audits and peer review; and bias-awareness training for security leadership.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Structured criteria and diverse teams beat groupthink, herding, and confirmation bias. Do not “just go with the room” or a single expert’s gut.",
+      "hook": "🧠 Structured criteria and diverse teams beat groupthink, herding, and confirmation bias.",
+      "source": "original"
+    },
+    {
+      "id": "d1-065",
+      "legacyId": 65,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Metrics"
+      ],
+      "style": "Compare",
+      "stem": "In gap analysis using CMMI-style methods, which three domains should be assessed?",
+      "options": [
+        "Only conceptual, logical, and physical architecture layers.",
+        "Only financial, customer, and internal-process scorecard perspectives.",
+        "Strategy elements (senior management acceptance; complete, consistent, standardized policies); security elements (designed/implemented controls; metrics and monitoring; BCP/DRP testing); and awareness and compliance (user training; third-party compliance; timely issue resolution).",
+        "Only tool coverage, only ticket volume, and only audit finding counts."
+      ],
+      "answer": 2,
+      "explanation": "- Strategy elements — senior management acceptance; complete, consistent, standardized policies • Security elements — designed/implemented controls; metrics and monitoring; BCP/DRP testing (existence is not effectiveness) • Awareness and compliance — user training; third-party compliance; timely issue resolution This map shows where the strategy is working or failing and supports prioritization and resource justification.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "CMMI-style gap analysis has three slices: Strategy, Security, and Awareness/compliance. Do not reduce it to a tool or ticket score, or confuse it with BSC or architecture layers.",
+      "hook": "🥪 CMMI-style gap analysis has three slices: Strategy, Security, and Awareness/compliance.",
+      "source": "original"
+    },
+    {
+      "id": "d1-066",
+      "legacyId": 66,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Policy"
+      ],
+      "style": "Compare",
+      "stem": "How does Module 1 categorize security resources across the program lifecycle?",
+      "options": [
+        "Only proactive policy work; operational and reactive resources are out of scope for governance.",
+        "Proactive (policies, standards, architectures, personnel security, assessments — reduce likelihood and set direction); Operational (procedures, guidelines, roles, structure, training — daily execution); and Reactive (post-incident actions, retraining, IR skills, audit, compliance enforcement — response, correction, assurance).",
+        "Only tools and licenses, because process and people are not “resources.”",
+        "Only reactive incident spend, because prevention cannot be planned."
+      ],
+      "answer": 1,
+      "explanation": "Proactive · Policies, standards, architectures, personnel security (e.g., vetting), assessments/analysis — reduce likelihood, set direction. · Operational · Procedures, guidelines, roles, organizational structure, training — daily execution. · Reactive · Post-incident personnel actions, education/retraining, IR skills, audit, compliance enforcement — response, correction, assurance. · Governance should invest across prevention, operation, and correction—not only in tools.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Resources across the lifecycle — POR: Proactive (direction), Operational (daily), Reactive (after the event). Governance should invest across all three, not only in tools.",
+      "hook": "⏱️ Resources across the lifecycle — POR: Proactive (direction), Operational (daily), Reactive (after the event).",
+      "source": "original"
+    },
+    {
+      "id": "d1-067",
+      "legacyId": 67,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Culture"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "A security strategy that addresses only perimeter and technical controls is incomplete. What else must it include, and why?",
+      "options": [
+        "Only additional perimeter products, because insiders are already covered by the firewall.",
+        "Nothing else: a list of security products is a complete strategy.",
+        "Only a cyber-insurance policy, which removes the need for cultural and process measures.",
+        "Controls for nontechnical attacks (insider misuse, social engineering, fraud), using process and cultural measures."
+      ],
+      "answer": 3,
+      "explanation": "Controls for nontechnical attacks—insider misuse, social engineering, and fraud—using process and cultural measures (e.g., RBAC, SoD, behavior monitoring, awareness, whistleblower channels). Insider threats are often underestimated; many breaches involve insiders. Strategy must include technical and nontechnical approaches.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A strategy of products is incomplete — include nontechnical attacks: insiders, social engineering, and fraud. Equating “strategy” with a product list is the trap.",
+      "hook": "👤 A strategy of products is incomplete — include nontechnical attacks: insiders, social engineering, and fraud.",
+      "source": "original"
+    },
+    {
+      "id": "d1-068",
+      "legacyId": 68,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes enterprise architecture (EA) (ISACA wording)?",
+      "options": [
+        "A data-classification label applied to a single file.",
+        "A description of the fundamental underlying design of the components of the business system, or of one element of the business system (e.g., technology), the relationships among them, and the manner in which they support the enterprise’s objectives.",
+        "A catalog of security tools and their vendors.",
+        "A project plan of dates and owners for security initiatives."
+      ],
+      "answer": 1,
+      "explanation": "A description of the fundamental underlying design of the components of the business system, or of one element of the business system (e.g., technology), the relationships among them, and the manner in which they support the enterprise’s objectives. EA for IT is the same idea applied to the IT components of the business. This topic sits in Domain 1 of the exam outline effective 3 Nov 2026 (Information Security Strategy → Enterprise Architecture).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "EA (ISACA) = the fundamental design of business-system components, their relationships, and how they support objectives—not a tool catalog, a road map, or a classification tag.",
+      "hook": "🏗️ EA (ISACA) = the fundamental design of business-system components, their relationships, and how they support objectives.",
+      "source": "original"
+    },
+    {
+      "id": "d1-069",
+      "legacyId": 69,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the CISM’s responsibility regarding security architecture and enterprise architecture?",
+      "options": [
+        "Freeze the security architecture so it never changes when the technology landscape changes.",
+        "Ensure alignment of security architecture to enterprise architecture, and keep it updated.",
+        "Design a standalone security stack that is not mapped to business processes, data, and the enterprise architecture.",
+        "Leave architecture to IT and only review it after a breach."
+      ],
+      "answer": 1,
+      "explanation": "Ensure alignment of security architecture to enterprise architecture (and keep it updated as the technology landscape changes). Module 1: architectural frameworks are the bridge between strategy and implementation. Security should be built in from the ground up through structured design—not bolted on. Governance must keep architecture aligned, consistent, and enforceable.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "CISM job: align security architecture to enterprise architecture — built in from the ground up, not bolted on, and kept current. A standalone security stack is the trap.",
+      "hook": "🧩 CISM job: align security architecture to enterprise architecture — built in from the ground up, not bolted on.",
+      "source": "original"
+    },
+    {
+      "id": "d1-070",
+      "legacyId": 70,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA"
+      ],
+      "style": "Compare",
+      "stem": "What are the four architecture implementation layers in Module 1’s governance cascade, from high-level to day-to-day?",
+      "options": [
+        "Policy, standard, procedure, and guideline.",
+        "Conceptual (high-level blueprint aligning security and IT with business functions); Logical (system relationships, flows, and components); Physical (hardware, infrastructure, and placements); and Operational (day-to-day processes and mechanisms).",
+        "Financial, customer, internal process, and learning and growth.",
+        "Evaluate, direct, plan, and build."
+      ],
+      "answer": 1,
+      "explanation": "- Conceptual — high-level blueprint aligning security and IT with business functions • Logical — system relationships, flows, and components • Physical — hardware, infrastructure, and placements • Operational — day-to-day processes and mechanisms that make the architecture work securely",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Four architecture layers, high to daily: Conceptual → Logical → Physical → Operational (CLPO). Do not confuse them with the policy pyramid, the balanced scorecard, or EDM/PBRM.",
+      "hook": "📚 Four architecture layers, high to daily: Conceptual → Logical → Physical → Operational (CLPO).",
+      "source": "original"
+    },
+    {
+      "id": "d1-071",
+      "legacyId": 71,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA"
+      ],
+      "style": "Compare",
+      "stem": "What typical components appear in a security architecture within an enterprise-architecture framework?",
+      "options": [
+        "Business architecture, information architecture, application architecture, technology architecture, and a security services layer (authentication, authorization, logging, audit)—BIATS.",
+        "Only conceptual and physical layers, with no information or application views.",
+        "Only technology architecture and a tool list; business and information architecture are out of scope.",
+        "Only the policy hierarchy and a RACI chart."
+      ],
+      "answer": 0,
+      "explanation": "- Business architecture — processes, stakeholders, objectives • Information architecture — structure and classification of information (data flows, ownership) • Application architecture — how applications interact securely • Technology architecture — infrastructure and security technologies • Security services layer — authentication, authorization, logging, audit",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Security architecture stack — BIATS: Business, Information, Application, Technology, Security services. A tool list is not a complete architecture.",
+      "hook": "🧱 Security architecture stack — BIATS: Business, Information, Application, Technology, Security services.",
+      "source": "original"
+    },
+    {
+      "id": "d1-072",
+      "legacyId": 72,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA"
+      ],
+      "style": "Compare",
+      "stem": "At the level CISM expects, what are TOGAF, Zachman, and SABSA used for?",
+      "options": [
+        "TOGAF is a widely adopted EA framework using ADM (a method). Zachman is a taxonomy organizing EA by perspectives (What, How, Who, When, Where, Why). SABSA is a security-specific architecture model based on business drivers and risk.",
+        "All three are certifiable ISMS standards interchangeable with ISO 27001.",
+        "All three are cybersecurity control catalogs interchangeable with NIST CSF.",
+        "TOGAF is a taxonomy of What/How/Who/When/Where/Why; Zachman is a risk-driven security design method; SABSA is the ADM method—the pairings are mixed up."
+      ],
+      "answer": 0,
+      "explanation": "TOGAF · Widely adopted EA framework using ADM (Architecture Development Method). Helps define security architecture as part of broader EA and supports strategic alignment. · Zachman · A taxonomy organizing EA by perspectives (What, How, Who, When, Where, Why). Helps structure complex environments and map responsibilities and controls. · SABSA · A security-specific architecture model based on business drivers and risk. Enables risk-driven design and links controls to business needs. · DoDAF/MODAF may appear in government/defense contexts. Architectural frameworks also include TOGAF and Zachman as ways to align business architecture with IT and security-by-design. You are not expected to design ADM phases in detail—know purpose and fit.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "TOGAF = method (ADM). Zachman = taxonomy (What/How/Who/When/Where/Why). SABSA = risk-driven security design. Do not mix the pairings or treat them as ISMS/control catalogs.",
+      "hook": "🧭 TOGAF = method (ADM). Zachman = taxonomy (What/How/Who/When/Where/Why). SABSA = risk-driven security design.",
+      "source": "original"
+    },
+    {
+      "id": "d1-073",
+      "legacyId": 73,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Why consider developing a security architecture when building the security road map?",
+      "options": [
+        "So tools can be put on the road map without a design that shows how they fit the business and existing architecture.",
+        "Because architecture replaces the need for a road map or a strategy.",
+        "Only to satisfy an audit checkbox, even if controls are not placed where they add value.",
+        "Because of complexity: architecture links business needs to the right controls and technology."
+      ],
+      "answer": 3,
+      "explanation": "Because of complexity: architecture gives a structured way to link business needs with technology and controls, and to understand business drivers, resource relationships, and process flows so the right controls are placed where they add value. Example: “Improve remote access security” may require an architectural design (e.g., VPN + MFA), HR onboarding alignment, and tool procurement—not just a purchase order.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Build a security architecture because of complexity — so the right controls sit where they add business value. Putting tools on the road map with no design is the trap.",
+      "hook": "🧩 Build a security architecture because of complexity — so the right controls sit where they add business value.",
+      "source": "original"
+    },
+    {
+      "id": "d1-074",
+      "legacyId": 74,
+      "domain": 1,
+      "topic": "EA",
+      "tags": [
+        "EA",
+        "Strategy",
+        "Governance"
+      ],
+      "style": "Scenario",
+      "stem": "IT is migrating applications to the cloud on a 24-month plan. Security is running a separate 24-month zero-trust program. Milestones are not cross-referenced. What is the governance problem?",
+      "options": [
+        "Zero-trust should be cancelled so the cloud migration can finish first.",
+        "The only issue is that both plans are too long; duration, not alignment, is the governance gap.",
+        "There is no problem: the security program should stay “independent” from the IT road map.",
+        "The IT-performance track and the information-security track are not kept in sync."
+      ],
+      "answer": 3,
+      "explanation": "The IT-performance track and the information-security track are not kept in sync. Module 1: strategies should be approved together so budgets align; road-map milestones should be cross-referenced (e.g., migrate an app only after a required security edge is live). Requirements also feed each other (encryption adds load that IT must size for). The CISM ensures alignment between business goals and security strategy and consistency across IT and security governance layers.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Two tracks, one clock: the IT-performance road map and the security road map must stay in sync. Declaring security “independent” of the IT road map is the trap.",
+      "hook": "⏰ Two tracks, one clock: the IT-performance road map and the security road map must stay in sync.",
+      "source": "original"
+    },
+    {
+      "id": "d1-075",
+      "legacyId": 75,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What are the main reasons to apply security frameworks (COBIT, ISO/IEC 27001, NIST CSF, etc.)?",
+      "options": [
+        "To be cost-effective, comprehensive, and to assure assets are protected relative to their value.",
+        "To avoid aligning the program with enterprise goals, because the framework is the goal.",
+        "To implement every control in a framework regardless of risk or value.",
+        "To replace professional judgment with a mandatory, unprioritized checklist."
+      ],
+      "answer": 0,
+      "explanation": "To develop a cost-effective program that supports enterprise goals; to guide a comprehensive program (control objectives, governance models, metrics); and to provide assurance that assets are protected relative to their value. Frameworks standardize, justify, and measure effort; they also aid regulatory alignment, peer benchmarking, audit readiness, and a common language with stakeholders. They don’t replace judgment—they enhance it.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Use frameworks to be cost-effective, comprehensive, and to assure protection relative to asset value — not to implement everything or to replace judgment.",
+      "hook": "📐 Use frameworks to be cost-effective, comprehensive, and to assure protection relative to asset value — not to implement everything.",
+      "source": "original"
+    },
+    {
+      "id": "d1-076",
+      "legacyId": 76,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Legal",
+        "Governance"
+      ],
+      "style": "Compare",
+      "stem": "How does the framework hierarchy run from most general to most specific?",
+      "options": [
+        "Controls → control objectives → governance frameworks → regulations, starting from the most specific.",
+        "Regulations (laws and legal mandates) → governance frameworks (enterprise GRC structures) → control objectives (what must be achieved) → controls (technical/procedural mechanisms).",
+        "A single control catalog at the top, with regulations as optional add-ons at the bottom.",
+        "Strategy is not an integration point; each layer is chosen independently with no traceability."
+      ],
+      "answer": 1,
+      "explanation": "Regulations · Laws and legal mandates (e.g., SOX, HIPAA, GLBA, FISMA). · Governance frameworks · Enterprise GRC structures (e.g., COSO, OCEG). · Control objectives · What must be achieved (e.g., COBIT, ISO 20000, CMM, ITIL). · Controls · Technical/procedural mechanisms (e.g., ISO/IEC 27001/27002, NIST SP 800-53). · The strategy is the integration point where business objectives become security objectives. A combination of methods may be required. Traceability should run from business requirements down to control implementation and back.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Framework ladder, general to specific: Regulations → Governance frameworks → Control objectives → Controls. The strategy is the integration point; do not invert the ladder.",
+      "hook": "🪜 Framework ladder, general to specific: Regulations → Governance frameworks → Control objectives → Controls.",
+      "source": "original"
+    },
+    {
+      "id": "d1-077",
+      "legacyId": 77,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Do COBIT, ISO 27001, and NIST CSF compete, and how should a CISM choose among frameworks?",
+      "options": [
+        "Force a single framework as a religion and ignore the others.",
+        "Pick the framework with the most controls, regardless of obligation or risk.",
+        "They complement each other. Choose by regulatory obligations, risk posture, and business needs.",
+        "Stack frameworks with no mapping, even if that creates duplicate controls and audit noise."
+      ],
+      "answer": 2,
+      "explanation": "They complement each other. The CISM’s role is to weave them into a unified, risk-aligned, value-driven strategy. Select frameworks based on regulatory obligations, risk posture, and business needs. Example: a healthcare firm may align HIPAA (regulation) with COBIT (governance/control objectives) and implement encryption/access controls from ISO 27001 or NIST guidance.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Frameworks complement each other. Choose by obligation, risk posture, and business need — don’t pick a religion or stack them unmapped.",
+      "hook": "🤝 Frameworks complement each other. Choose by obligation, risk posture, and business need — don’t pick a religion.",
+      "source": "original"
+    },
+    {
+      "id": "d1-078",
+      "legacyId": 78,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "Compare",
+      "stem": "At the level CISM expects, how do COBIT, ISO/IEC 27001, and NIST CSF differ?",
+      "options": [
+        "ISO 27001 governs enterprise IT; COBIT is a certifiable ISMS; NIST CSF is only a privacy law—the pairings are mixed up.",
+        "COBIT is a technical control catalog; ISO 27001 is a board-level risk appetite statement; NIST CSF is a records-retention law.",
+        "All three are interchangeable names for the same ISMS certification.",
+        "COBIT is a process/governance framework for enterprise IT. ISO/IEC 27001 is a certifiable Information Security Management System (ISMS) standard. NIST CSF is a cybersecurity framework used to structure security-specific controls, resilience, and outcomes."
+      ],
+      "answer": 3,
+      "explanation": "COBIT · A process/governance framework for enterprise IT (ISACA). Supports Evaluate/Direct/Monitor vs Plan/Build/Run/Monitor; useful for governance structures, control objectives, and management practices. Cited as a governance-framework example in the ISACA glossary. · ISO/IEC 27001 · An Information Security Management System (ISMS) standard, often with Annex A/27002 controls; commonly used for scope, certification, and customer trust. Module 1 example: implementing ISO 27001 to meet regulatory demands and customer trust. · NIST CSF · A cybersecurity framework used to structure security-specific controls, resilience, and compliance practices (alongside CIS Controls, NIST 800-53 at the control layer). · COBIT is about governing and managing enterprise IT; ISO 27001 is an ISMS you can certify; NIST CSF is a widely used cybersecurity control/outcome framework. Use them together when that fits the business.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "COBIT governs enterprise IT. ISO 27001 is a certifiable ISMS. NIST CSF structures cybersecurity outcomes/controls. Do not mix the pairings.",
+      "hook": "🧰 COBIT governs enterprise IT. ISO 27001 is a certifiable ISMS. NIST CSF structures cybersecurity outcomes/controls.",
+      "source": "original"
+    },
+    {
+      "id": "d1-079",
+      "legacyId": 79,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "EA",
+        "Metrics"
+      ],
+      "style": "Compare",
+      "stem": "Besides core security frameworks, which other framework types does Module 1 expect a CISM to integrate?",
+      "options": [
+        "Only vendor feature matrices and annual analyst magic quadrants.",
+        "Only one security model; integration with ERM or architecture is unnecessary.",
+        "Only programming standards and typography guides.",
+        "Architectural frameworks (TOGAF, Zachman, and SABSA for security-specific design); enterprise risk management (COSO ERM, ISO 31000); and the Balanced Scorecard, to measure and communicate performance in business terms."
+      ],
+      "answer": 3,
+      "explanation": "- Architectural — TOGAF, Zachman (and SABSA for security-specific design) • Enterprise risk management — COSO ERM, ISO 31000, to embed security in enterprise-level risk and appetite • Balanced scorecard — to measure and communicate performance in business terms True governance is built from integration, not from a single model.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Also integrate architectural frameworks, ERM (COSO / ISO 31000), and the Balanced Scorecard — one model is not enough.",
+      "hook": "🔗 Also integrate architectural frameworks, ERM (COSO / ISO 31000), and the Balanced Scorecard — one model is not enough.",
+      "source": "original"
+    },
+    {
+      "id": "d1-080",
+      "legacyId": 80,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "What is the Balanced Scorecard (BSC), and why do CISM professionals use it?",
+      "options": [
+        "A technical log dashboard that presents raw IDS events to the board.",
+        "A maturity model with levels 0 through 5.",
+        "A performance-management framework (Kaplan and Norton) with four perspectives: financial, customer, internal business process, and learning and growth (organizational capacity). It helps translate strategy into actionable objectives and report in terms executives understand.",
+        "A security-architecture taxonomy (What, How, Who, When, Where, Why)."
+      ],
+      "answer": 2,
+      "explanation": "A performance-management framework (Kaplan and Norton) that organizes measures into four perspectives: financial, customer, internal business process, and learning and growth (Module 1 also labels the last “organizational capacity”). It helps translate strategy into actionable objectives, align security with the business, and report in terms executives understand—not just technical or compliance wins. Examples: % of budget on risk-prioritized work; user satisfaction with security services; time to detect/respond; % of staff with current certifications.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Balanced Scorecard’s four lenses: Financial, Customer, Internal process, and Learning & growth (capacity). Do not confuse it with raw logs, COBIT maturity, or Zachman.",
+      "hook": "🎴 Balanced Scorecard’s four lenses: Financial, Customer, Internal process, and Learning & growth (capacity).",
+      "source": "original"
+    },
+    {
+      "id": "d1-081",
+      "legacyId": 81,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics"
+      ],
+      "style": "Compare",
+      "stem": "How do KGI, KPI, and KRI differ (ISACA wording and Module 1 use)?",
+      "options": [
+        "A KGI is a real-time leading control metric; a KPI is a lagging after-the-fact goal; a KRI is a customer-satisfaction score—the pairings are mixed up.",
+        "The three terms are interchangeable names for any security dashboard number.",
+        "Only technical KPIs should be reported to the board; KGIs and KRIs are operational and should stay in the SOC.",
+        "A KGI is a lag measure that tells management, after the fact, whether a process has achieved its business requirements (Did we hit the Goal?). A KPI is a lead indicator of how well the process is performing in enabling the goal. A KRI is a subset of risk indicators that are highly relevant and have a high probability of predicting or indicating important risk."
+      ],
+      "answer": 3,
+      "explanation": "KGI · A measure that tells management, after the fact, whether a process has achieved its business requirements (lag / “Did we succeed?”). Example: zero regulatory fines related to data protection in 12 months. · KPI · A measure of how well the process is performing in enabling the goal; a lead indicator of whether a goal will likely be reached. Example: % of staff completing phishing training in Q1. · KRI · A subset of risk indicators that are highly relevant and have a high probability of predicting or indicating important risk. Example: % of unpatched critical vulnerabilities older than 7 days. · Module 1 also uses CSFs (“What must go right?”)—conditions necessary for success, e.g., automated patch deployment must be in place. Effective governance triangulates: KGIs show success, KPIs show movement, CSFs define what is essential, KRIs warn of risk.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "🎯 KGI = did we hit the Goal (lag, after the fact)? 🏃 KPI = are we Performing (lead)? 🚨 KRI = is important Risk coming? Do not treat a lagging KGI as a real-time control metric, or report only technical KPIs to the board.",
+      "hook": "🎯 KGI = did we hit the Goal (lag, after the fact)? 🏃 KPI = are we Performing (lead)? 🚨 KRI = is important Risk coming?",
+      "source": "original"
+    },
+    {
+      "id": "d1-082",
+      "legacyId": 82,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics"
+      ],
+      "style": "Compare",
+      "stem": "Using patch management, which set correctly exemplifies a KGI, CSF, KPI, and KRI?",
+      "options": [
+        "All four are the same metric: number of patches installed, reported to the board as-is.",
+        "KGI: percent still unpatched after 7 days; KRI: 100% compliance in 7 days—the lag goal and the risk warning are reversed.",
+        "CSF: the raw number of patches released by vendors this week; KPI: whether automation exists.",
+        "KGI: maintain 100% critical-patch compliance across all servers within 7 days of release. CSF: automated patch deployment and verification processes are in place. KPI: percent of critical patches deployed within the 7-day SLA. KRI: percent of unpatched critical vulnerabilities older than 7 days."
+      ],
+      "answer": 3,
+      "explanation": "KGI · Maintain 100% critical-patch compliance across all servers within 7 days of release. · CSF · Automated patch deployment and verification processes are in place. · KPI · % of critical patches deployed within the 7-day SLA. · KRI · % of unpatched critical vulnerabilities older than 7 days.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Patch story: KGI = 100% in 7 days; CSF = automation in place; KPI = % inside the SLA; KRI = % still late. Do not reverse the lag goal and the risk warning.",
+      "hook": "🩹 Patch story: KGI = 100% in 7 days; CSF = automation in place; KPI = % inside the SLA; KRI = % still late.",
+      "source": "original"
+    },
+    {
+      "id": "d1-083",
+      "legacyId": 83,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What makes a security metric useful to governance?",
+      "options": [
+        "It is relevant to a decision, actionable, and aligned with business and risk objectives.",
+        "It is interesting to the SOC even if no executive decision depends on it.",
+        "It is collected because the tool can produce it, regardless of ownership or timeliness.",
+        "It equates volume of data, or number of dashboards, with insight."
+      ],
+      "answer": 0,
+      "explanation": "It is relevant to decision-making, actionable for course correction, and aligned with business and risk objectives. Good metrics are also quantifiable, timely, and owned. Ask: “What decision does this metric inform?” Avoid gathering too much low-value information. Distill technical data (logs, IDS events) into governance-ready views (e.g., high-priority incidents per quarter, not raw event lists). The best metric helps an executive say yes or no to a risk, a budget, or a change.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A metric is useful only if it answers: “What decision does this inform?” Volume is not insight.",
+      "hook": "🤔 A metric is useful only if it answers: “What decision does this inform?” Volume is not insight.",
+      "source": "original"
+    },
+    {
+      "id": "d1-084",
+      "legacyId": 84,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Governance"
+      ],
+      "style": "Compare",
+      "stem": "To which four governance objectives should metrics be tied?",
+      "options": [
+        "Plan, build, run, and monitor only.",
+        "Strategic alignment (do actions support business objectives?), risk management (are risks decreasing?), resource optimization (are resources used effectively?), and assurance (can we prove controls are effective?).",
+        "Confidentiality, integrity, availability, and non-repudiation only.",
+        "Financial, customer, internal process, and learning and growth only."
+      ],
+      "answer": 1,
+      "explanation": "- Strategic alignment — do actions support business objectives? • Risk management — are risks decreasing? • Resource optimization — are resources used effectively? • Assurance — can we prove controls are effective?",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Tie metrics to four governance questions: Align, Risk, Resources, Assurance. Those are not the same list as CIA, PBRM, or the Balanced Scorecard lenses.",
+      "hook": "📎 Tie metrics to four governance questions: Align, Risk, Resources, Assurance.",
+      "source": "original"
+    },
+    {
+      "id": "d1-085",
+      "legacyId": 85,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Roles"
+      ],
+      "style": "Compare",
+      "stem": "How do strategic information metrics differ from technical security data, and who consumes each?",
+      "options": [
+        "Strategic information for board/executive reporting includes progress to plan and budget, risk changes that impact objectives, DR test results, audit results, and regulatory compliance status. Technical security data (vulnerability scans, configuration compliance, IDS results, firewall logs) stays with operational dashboards and is distilled by the CISO’s managers before it is elevated.",
+        "The board should be briefed in raw firewall and IDS logs so it sees the same data as the SOC.",
+        "There is no difference; any technical counter is a governance metric if it is graphed.",
+        "Strategic metrics should stay with the SOC; executives only need tool uptime."
+      ],
+      "answer": 0,
+      "explanation": "Strategic information (for board/executive reporting): progress to plan and budget, risk changes that impact objectives, DR test results, audit results, regulatory compliance status. Technical security data (operational dashboards, maturity, root-cause): vulnerability scan results, server configuration compliance, IDS results, firewall log analysis—usually monitored by the CISO indirectly via managers, after being distilled. Governance must reach the server room, but the board should not be briefed in raw logs.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The board gets distilled strategic information. Raw technical logs stay with managers, then get refined. Briefing the board in raw logs is the trap.",
+      "hook": "📊 The board gets distilled strategic information. 🖥️ Raw technical logs stay with managers, then get refined.",
+      "source": "original"
+    },
+    {
+      "id": "d1-086",
+      "legacyId": 86,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics"
+      ],
+      "style": "Definition",
+      "stem": "Which timeline-based incident metrics are used to govern response quality?",
+      "options": [
+        "Only mean time between hardware failures, which replaces TTD, TTC, and TTR.",
+        "Time to detect (TTD) — detection capability; time to contain (TTC) — response effectiveness; and time to recover (TTR) — resilience and impact duration.",
+        "Time to procure, time to invoice, and time to depreciate, as the only incident metrics that matter.",
+        "Only the raw count of IDS events, with no detection, containment, or recovery times."
+      ],
+      "answer": 1,
+      "explanation": "Time to detect (TTD) — detection capability; time to contain (TTC) — response effectiveness; time to recover (TTR) — resilience and impact duration. These support incident-handling maturity and SLA enforcement. (Related Module 1 examples also include MTTD/MTTR as performance-measurement illustrations.)",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Incident clock: Time to Detect, Time to Contain, Time to Recover (TTD → TTC → TTR). Event volume or hardware MTBF is not a substitute.",
+      "hook": "⏱️ Incident clock: Time to Detect, Time to Contain, Time to Recover (TTD → TTC → TTR).",
+      "source": "original"
+    },
+    {
+      "id": "d1-087",
+      "legacyId": 87,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "How should intermediate (near-term) goals in the action plan be prioritized?",
+      "options": [
+        "By whichever tool vendor can start soonest.",
+        "Based on BIA-determined business-critical resources and CMMI/maturity gap analysis.",
+        "By the loudest stakeholder, rather than BIA-critical resources and gap size.",
+        "By the easiest technical wins, regardless of criticality or gap size."
+      ],
+      "answer": 1,
+      "explanation": "Based on BIA-determined business-critical resources and CMMI/maturity gap analysis. Near-term goals are mandatory in action plans because governance needs visibility into what will be done and by when. They should sit inside the strategic road map with ownership, timing, and measurement—not as a separate list of chores.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Prioritize near-term goals by BIA-critical resources and maturity gaps — not the easiest win or the loudest voice.",
+      "hook": "📌 Prioritize near-term goals by BIA-critical resources and maturity gaps — not the easiest win or the loudest voice.",
+      "source": "original"
+    },
+    {
+      "id": "d1-088",
+      "legacyId": 88,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Roles"
+      ],
+      "style": "Scenario",
+      "stem": "A SOC dashboard tracks millions of firewall events and IDS alerts each week. The CISO presents that volume to the board as evidence the program is effective. What is wrong, and what should be presented instead?",
+      "options": [
+        "Volume of events is the preferred governance KGI for program effectiveness.",
+        "The board is being given low-value, undistilled technical data — distill it into decision-relevant indicators.",
+        "The board should receive even more raw logs so nothing is hidden.",
+        "Nothing is wrong: “we generate a lot of telemetry” is assurance."
+      ],
+      "answer": 1,
+      "explanation": "The board is being given low-value, undistilled technical data. Volume of events is not a governance metric. Develop processes to distill technical data. Present decision-relevant indicators (e.g., high-priority incidents per quarter, time to detect/contain, risk changes affecting objectives, progress to plan/budget, audit and compliance status).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Millions of alerts are not assurance. Distill before you brief the board. Equating “we generate a lot of telemetry” with assurance is the trap.",
+      "hook": "🧪 Millions of alerts are not assurance. Distill before you brief the board.",
+      "source": "original"
+    },
+    {
+      "id": "d1-089",
+      "legacyId": 89,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Definition",
+      "stem": "Which of the following BEST describes a business case (ISACA wording)?",
+      "options": [
+        "A feasibility-style list of up-front license and implementation fees only.",
+        "A one-time funding request that is never revisited after approval.",
+        "A technical architecture deck that replaces the need to show return and lifecycle cost.",
+        "Documentation of the rationale for making a business investment, used both to support a decision on whether to proceed and as an operational tool to manage the investment through its full economic life cycle."
+      ],
+      "answer": 3,
+      "explanation": "Documentation of the rationale for making a business investment, used both to support a decision on whether to proceed and as an operational tool to manage the investment through its full economic life cycle. It must show why the project is needed and what it will return to the organization, tied to enterprise goals. Typical components: problem/opportunity, current analysis, requirements, recommended approach, evaluation, and formal review.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A business case is both the “should we proceed?” rationale and the tool for managing the investment across its full life cycle—not just an up-front cost sheet or a one-time ask.",
+      "hook": "📒 A business case is both the “should we proceed?” rationale and the tool for managing the investment across its full life cycle.",
+      "source": "original"
+    },
+    {
+      "id": "d1-090",
+      "legacyId": 90,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Compare",
+      "stem": "How does a business case differ from a feasibility study?",
+      "options": [
+        "A feasibility study includes run-and-maintain cost; a business case ignores lifecycle cost.",
+        "A business case lists only up-front costs; a feasibility study covers TCO—the terms are reversed.",
+        "They are the same document with two names.",
+        "A feasibility study focuses on direct, up-front costs. A business case emphasizes total cost of ownership (TCO), including long-term operational and maintenance expenses."
+      ],
+      "answer": 3,
+      "explanation": "A feasibility study focuses on direct, up-front costs. A business case emphasizes total cost of ownership (TCO), including long-term operational and maintenance expenses.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Feasibility study = up-front costs. Business case = total cost of ownership, including run and maintain. Do not reverse the pair.",
+      "hook": "💵 Feasibility study = up-front costs. Business case = total cost of ownership, including run and maintain.",
+      "source": "original"
+    },
+    {
+      "id": "d1-091",
+      "legacyId": 91,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the most widely used technique to gain approval and support for the security strategy?",
+      "options": [
+        "A technical architecture deck only, with no business case.",
+        "An informal hallway conversation with no documented rationale or lifecycle view.",
+        "A one-time funding request that is never revisited at stage gates.",
+        "A business case presentation."
+      ],
+      "answer": 3,
+      "explanation": "A business case presentation. It should demonstrate alignment with business goals, consequences of inaction, budget and resource needs, risk-benefit or financial models, and monitoring/audit measures. Reevaluate and reapprove at stage gates (“kill points”) and when scope, cost, or risk changes. If the business case is no longer valid, the project must be reviewed.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "The most widely used way to win approval is a business case presentation — and you revisit it at stage gates. A technical deck only, or a one-time ask that is never revisited, is the trap.",
+      "hook": "🎤 The most widely used way to win approval is a business case presentation — and you revisit it at stage gates.",
+      "source": "original"
+    },
+    {
+      "id": "d1-092",
+      "legacyId": 92,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Roles"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "When presenting strategy to senior management, what risk do they often underestimate?",
+      "options": [
+        "No risk is typically underestimated; brevity means skipping impact discussion.",
+        "Only residual technical risk already accepted in the risk register, which needs no explanation.",
+        "Only hardware depreciation risk, which should crowd out reputational impact.",
+        "Reputational risk — so the presenter should clarify potential impacts."
+      ],
+      "answer": 3,
+      "explanation": "Reputational risk—so the presenter should clarify potential impacts. Be concise. A strategy that aligns with business objectives and is clearly communicated is more likely to be approved. Periodic formal reporting to the board/senior management should cover program effectiveness, ongoing governance and risk issues, and the evolving threat landscape.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Senior management often underestimates reputational risk — say the impact out loud.",
+      "hook": "🪞 Senior management often underestimates reputational risk — say the impact out loud.",
+      "source": "original"
+    },
+    {
+      "id": "d1-093",
+      "legacyId": 93,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Strategy",
+        "Roles"
+      ],
+      "style": "Compare",
+      "stem": "How do risk capacity, risk appetite, risk tolerance, and acceptable (residual) risk differ as used in governance?",
+      "options": [
+        "Capacity, appetite, and tolerance are interchangeable terms for “how much risk we like.”",
+        "Capacity is the maximum risk the organization can absorb without threatening survival. Appetite is the amount and type of risk it is willing to pursue or retain (strategic, set by executives, approved by the board). Tolerance is the acceptable deviation from appetite for a particular risk. Residual/acceptable risk is what remains after a risk response and is documented and agreed at a senior level.",
+        "Tolerance is the maximum the firm can survive; capacity is a small buffer around appetite—the pairings are reversed.",
+        "Appetite is what the security team sets privately; residual risk should always be zero."
+      ],
+      "answer": 1,
+      "explanation": "Capacity · The maximum risk the organization can absorb financially or operationally without threatening survival. · Appetite · The amount and type of risk it is willing to pursue or retain in pursuit of objectives. Strategic and long-term; set by executive management and approved by the board. ISACA: the amount of risk, on a broad level, that an entity is willing to accept in pursuit of its mission. · Tolerance · The acceptable deviation / variation from appetite for a particular risk (the buffer zone). ISACA: the acceptable level of variation management is willing to allow for any particular risk as the enterprise pursues its objectives. · Acceptable / residual · Risk remaining after a risk response that the business deems tolerable. ISACA residual risk: the remaining risk after management has implemented a risk response. Must be documented and agreed at a senior level. · Effective risk strategy is not about eliminating risk—it is about calibrating it. These thresholds are the language of governance; they belong in Domain 1 even though detailed risk analysis is Domain 2.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Capacity = what you can survive. Appetite = what you are willing to take (board-approved). Tolerance = the buffer. Residual = what remains and is accepted. Do not let the security team set appetite, or use “zero residual risk” as the target.",
+      "hook": "🎚️ Capacity = what you can survive. Appetite = what you are willing to take (board-approved). Tolerance = the buffer. Residual = what remains and is accepted.",
+      "source": "original"
+    },
+    {
+      "id": "d1-094",
+      "legacyId": 94,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Who sets risk appetite, and who approves it?",
+      "options": [
+        "The SOC sets appetite weekly based on alert volume.",
+        "The CISO privately chooses appetite, and the board is told only after treatments are already implemented.",
+        "Internal audit sets and approves appetite as part of the annual audit plan.",
+        "Set by executive management and approved by the board."
+      ],
+      "answer": 3,
+      "explanation": "Set by executive management and approved by the board. The board also approves security strategy and risk tolerance. Governance must ensure risk treatments align with business tolerance, not just IT preferences, and that assessments are regular, consistent, and tied to business impact.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Executives set risk appetite; the board approves it. The CISO privately choosing appetite, or asking the board only after treatments are in place, is the trap.",
+      "hook": "✍️ Executives set risk appetite; the board approves it.",
+      "source": "original"
+    },
+    {
+      "id": "d1-095",
+      "legacyId": 95,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Legal"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "Does cyber insurance reduce information security risk?",
+      "options": [
+        "Yes. A policy is evidence that residual risk has been mitigated.",
+        "Yes, because transferring financial impact is the same as reducing the underlying risk.",
+        "No. Insurance transfers financial loss; it does not reduce the underlying risk.",
+        "Yes. Insurance can substitute for controls."
+      ],
+      "answer": 2,
+      "explanation": "No. Insurance is a risk-transfer mechanism that can offset financial loss (e.g., cyber liability, business interruption). It does not reduce the underlying risk. ISACA treats risk transfer as assigning risk to another enterprise, usually through insurance or outsourcing (also called risk sharing).",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Insurance transfers financial impact. It does not reduce the underlying information-security risk. Citing a policy as mitigation or as a substitute for controls is the trap.",
+      "hook": "🧾≠🛡️ Insurance transfers financial impact. It does not reduce the underlying information-security risk.",
+      "source": "original"
+    },
+    {
+      "id": "d1-096",
+      "legacyId": 96,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Strategy"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "How should risk treatment decisions be judged in a governance context?",
+      "options": [
+        "“Accept” risk with no senior-level documentation.",
+        "Judge treatments against IT architectural taste first, and business tolerance second.",
+        "Treatments must align with business risk tolerance, not merely IT preferences.",
+        "Implement the control the security team likes most, even if it is off appetite."
+      ],
+      "answer": 2,
+      "explanation": "Treatments (mitigate, accept, transfer, or avoid) must align with business risk tolerance, not merely IT preferences. Risk management must be integrated with the information security strategy and follow a repeatable, model-driven approach (e.g., ISO 27005, NIST RMF, COBIT). Governance approves and oversees the model and ensures enterprise-critical risks are identified in business context.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Judge treatments against business risk tolerance, not IT taste. Options stay mitigate, accept, transfer, or avoid—and acceptance must be documented at a senior level.",
+      "hook": "🎛️ Judge treatments against business risk tolerance, not IT taste. Options stay mitigate, accept, transfer, or avoid.",
+      "source": "original"
+    },
+    {
+      "id": "d1-097",
+      "legacyId": 97,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy"
+      ],
+      "style": "Scenario",
+      "stem": "Finance rejects a security initiative because the proposal lists only software licenses and implementation fees. Operating support, staffing, and maintenance were omitted. What did the proposal miss, in CISM terms?",
+      "options": [
+        "Only a higher risk score on the same up-front cost sheet, with no lifecycle cost.",
+        "Nothing: a feasibility-style list of licenses is a complete business case.",
+        "Only a longer list of product features, with no run-and-maintain cost.",
+        "A proper business case built on total cost of ownership (TCO), not just up-front costs."
+      ],
+      "answer": 3,
+      "explanation": "A proper business case built on total cost of ownership (TCO), not a feasibility-style list of up-front costs. The business case must support the decision to proceed and then manage the investment across its economic life cycle, including long-term operating cost. It should also be rechecked at stage gates if cost or scope changes.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A list of licenses is not a business case — include TCO: support, staffing, and maintenance. Resubmitting the same up-front sheet with a higher risk score still misses TCO.",
+      "hook": "🧮 A list of licenses is not a business case — include TCO: support, staffing, and maintenance.",
+      "source": "original"
+    },
+    {
+      "id": "d1-098",
+      "legacyId": 98,
+      "domain": 1,
+      "topic": "Metrics",
+      "tags": [
+        "Metrics",
+        "Governance",
+        "Roles"
+      ],
+      "style": "Scenario",
+      "stem": "The board asks how it should know whether the information security program is actually working. What should the CISO establish?",
+      "options": [
+        "Only certification status, tool uptime, or unaudited “green” dashboards.",
+        "Only a verbal assurance from the SOC that things “look good.”",
+        "Only the number of tools deployed, with no KGIs, KPIs, KRIs, or audit integration.",
+        "A performance-measurement and reporting process with decision-useful metrics, formal reporting, and integrated assurance."
+      ],
+      "answer": 3,
+      "explanation": "A performance-measurement and reporting process that uses decision-useful metrics (KGIs/KPIs/KRIs), regular formal reporting, and integrated assurance (audit/compliance). Performance measurement is one of the six governance objectives. Assurance provisions (audits, compliance enforcement, communication, reporting, oversight) show the program is real and responsive—not just documented. Periodic board reporting should cover effectiveness, governance/risk issues, and the evolving threat landscape.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Prove the program works with decision-useful KGIs/KPIs/KRIs, formal reporting, and assurance — not unaudited green dashboards, certification status alone, or tool uptime.",
+      "hook": "📈 Prove the program works with decision-useful KGIs/KPIs/KRIs, formal reporting, and assurance — not unaudited green dashboards.",
+      "source": "original"
+    },
+    {
+      "id": "d1-099",
+      "legacyId": 99,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "Strategy",
+        "EA"
+      ],
+      "style": "Definition",
+      "stem": "Per the official outline (exams from 3 Nov 2026), what is in Domain 1 – Information Security Governance (18%)?",
+      "options": [
+        "A. Enterprise governance: organizational purpose and culture; legal, regulatory, and contractual requirements; organizational structures, roles, and responsibilities. B. Information security strategy: strategy development; enterprise architecture (added in this outline); information governance frameworks and standards; and strategic planning (budgets, resources, business case).",
+        "Only incident response, forensics, and disaster recovery testing.",
+        "Only security architecture design and engineering details (those sit in Domain 3, not Domain 1’s EA-alignment focus).",
+        "Only technical control implementation and vulnerability management metrics."
+      ],
+      "answer": 0,
+      "explanation": "A. Enterprise governance: (1) organizational purpose and culture; (2) legal, regulatory, and contractual requirements; (3) organizational structures, roles, and responsibilities. B. Information security strategy: (1) strategy development; (2) enterprise architecture (added in this outline); (3) information governance frameworks and standards; (4) strategic planning (budgets, resources, business case). Domain 1 is about culture, regulations, and structure, and about analyzing, planning, and developing information security strategies. Security architecture itself is Domain 3; Domain 1 focuses on aligning it to enterprise architecture.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Domain 1 is 18%: (A) enterprise governance — culture, legal, roles; (B) strategy — including the new enterprise-architecture topic, frameworks, and the business case. Security architecture itself is Domain 3; Domain 1 focuses on aligning it to EA.",
+      "hook": "📘 Domain 1 is 18%: (A) enterprise governance — culture, legal, roles; (B) strategy — including the new enterprise-architecture topic, frameworks, and the business case.",
+      "source": "original"
+    },
+    {
+      "id": "d1-100",
+      "legacyId": 100,
+      "domain": 1,
+      "topic": "Governance",
+      "tags": [
+        "Governance",
+        "EA"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What is the difference between IT governance and information security governance in Module 1’s two-track model?",
+      "options": [
+        "Information security is a sub-team of IT operations with no separate risk track.",
+        "The two tracks should be kept out of sync so each can optimize independently.",
+        "IT governance only preserves value; information security governance only creates value—the pair is reversed.",
+        "IT governance delivers technology to run the business (value creation); information security governance protects it (value preservation)."
+      ],
+      "answer": 3,
+      "explanation": "IT governance is the broader discipline that delivers technology to run the business (value creation: performance, cost, reliability). Information security governance protects that technology and the data it carries (value preservation: residual risk within appetite). ISACA: IT governance is the responsibility of executives and the board and consists of the leadership, organizational structures and processes that ensure IT sustains and extends enterprise strategies and objectives. The two tracks must stay in sync: a 99.99% uptime target is useless if it lets catastrophic data loss through, and vice versa. Outcomes of both roll into the enterprise balanced scorecard.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Two tracks: IT governance creates value (run the business); information security governance preserves value (protect it). Keep them in sync. Treating security as just an IT operations sub-team is the trap.",
+      "hook": "⚖️ Two tracks: IT governance creates value (run the business); information security governance preserves value (protect it). Keep them in sync.",
+      "source": "original"
+    },
+    {
+      "id": "d1-101",
+      "legacyId": 101,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Metrics"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What must be in place before you can measure progress or define success of the security program?",
+      "options": [
+        "A defined desired state, compared with the current state.",
+        "A list of tools as the target state, with no maturity, risk posture, or performance target.",
+        "Only a current-state inventory, with success defined after the fact.",
+        "Starting initiatives and “seeing how far we get,” with no defined destination."
+      ],
+      "answer": 0,
+      "explanation": "A defined desired state (target maturity, risk posture, and performance), compared with the current state. The desired state should be aligned with business strategy, risk-appropriate, measurable (KPIs or maturity levels), time-bound, and flexible enough to evolve. It informs the strategy (how), the road map (when/what), the measurement plan, and the control framework.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "You cannot measure success without a defined desired state compared with the current state. Starting initiatives and “seeing how far we get,” or listing tools as the target, is the trap.",
+      "hook": "🏁 You cannot measure success without a defined desired state compared with the current state.",
+      "source": "original"
+    },
+    {
+      "id": "d1-102",
+      "legacyId": 102,
+      "domain": 1,
+      "topic": "Roles",
+      "tags": [
+        "Roles",
+        "Governance"
+      ],
+      "style": "Scenario",
+      "stem": "Audit findings show that access is provisioned and approved by the same administrator, who also reviews the access logs. What governance control is missing, and why does it matter?",
+      "options": [
+        "A tighter awareness policy, which will by itself prevent conflicting duties.",
+        "A new monitoring tool, while leaving the same person as approver, implementer, and reviewer.",
+        "Segregation of duties — no one person should provision, approve, and review.",
+        "An insurance policy, which removes the need to separate provision, approval, and review."
+      ],
+      "answer": 2,
+      "explanation": "Segregation of duties. No one person should have complete control over a critical security function. Module 1 flags this especially for access provisioning and approval, change management, and incident response. The organizational structure must also have sufficient authority, clear reporting lines, and avoid conflicts of interest.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "Same person provisions, approves, and reviews access? Segregation of duties is missing. Adding another monitoring tool while leaving the same person in all three roles does not fix it.",
+      "hook": "🚨 Same person provisions, approves, and reviews access? Segregation of duties is missing.",
+      "source": "original"
+    },
+    {
+      "id": "d1-103",
+      "legacyId": 103,
+      "domain": 1,
+      "topic": "Strategy",
+      "tags": [
+        "Strategy",
+        "Governance"
+      ],
+      "style": "ISACA-preferred",
+      "stem": "What should happen at a project stage gate (“kill point”) if circumstances change?",
+      "options": [
+        "Ignore scope, cost, or risk changes until the original end date.",
+        "Treat the business case as initiation-only paperwork that is never a later decision driver.",
+        "Continue spend because work has already started, without revisiting the case.",
+        "Reevaluate and, if needed, reapprove the business case — or review/halt the project if it is no longer valid."
+      ],
+      "answer": 3,
+      "explanation": "The business case should be reevaluated and, if needed, reapproved—or the project reviewed or halted if the case is no longer valid. The business case is a decision driver throughout the life cycle, not only at initiation. Reevaluation is required when scope, cost, or risk changes. This keeps projects aligned with enterprise goals and resource-efficient under changing conditions.",
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "trap": "A stage gate (“kill point”) means re-check the business case. Don’t keep spending just because work has already started.",
+      "hook": "🛑 A stage gate (“kill point”) means re-check the business case. Don’t keep spending just because work has already started.",
+      "source": "original"
+    }
+  ]
+}

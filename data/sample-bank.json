@@ -1,0 +1,77 @@
+{
+  "name": "Sample private bank",
+  "questions": [
+    {
+      "id": "sample-risk-1",
+      "domain": 2,
+      "topic": "Risk acceptance",
+      "tags": ["Risk acceptance", "Risk register"],
+      "stem": "A business owner asks the information security manager to delete three high risks from the register so a launch review looks cleaner. What is the MOST appropriate response?",
+      "options": [
+        "Delete the risks, because the business owner is also the risk owner and the register should match their preference.",
+        "Keep the risks on the register and ask the owner to formally accept the residual risk if they will not treat it.",
+        "Buy additional tools until the register has no high risks left, regardless of cost.",
+        "Move the risks into a private note so auditors will not see them during the launch review."
+      ],
+      "answer": "B",
+      "explanation": "A risk register is a record, not a marketing page. Hiding a risk is not the same as treating it. The owner can accept residual risk, and that decision should be explicit and still visible.",
+      "rationales": [
+        "Ownership does not include a right to erase an identified risk so a review looks better.",
+        null,
+        "Eliminating every high risk at any cost ignores whether the treatment is worth it to the business.",
+        "Moving the risk out of sight is concealment, not acceptance."
+      ],
+      "trap": "Treating the register as a document you edit until the meeting feels comfortable.",
+      "hook": "Accept it in writing. Do not hide it.",
+      "source": "sample-template"
+    },
+    {
+      "id": "sample-program-1",
+      "domain": 3,
+      "topic": "Program roadmap",
+      "tags": ["Program roadmap", "Strategy"],
+      "stem": "Security has many technical projects, but nobody can say which ones the strategy depends on, what they cost, or when they finish. What should the information security manager put in place FIRST?",
+      "options": [
+        "A program roadmap that ties each project to a strategic objective, a budget, and a milestone.",
+        "A new scanner, so the program has more findings to justify the next project.",
+        "A freeze on every project until the team can remember why each one started.",
+        "A rule that each project team invents its own success measures and does not roll them up."
+      ],
+      "answer": "A",
+      "explanation": "A program is the structure that turns strategy into funded, sequenced work. More findings or a freeze do not create that structure. Local metrics with no roll-up leave leadership unable to steer.",
+      "rationales": [
+        null,
+        "More telemetry does not explain which work matters or what it costs.",
+        "Stopping work does not by itself connect projects to the strategy.",
+        "Uncoordinated measures cannot show whether the program is on track."
+      ],
+      "trap": "Starting another tool project because the program feels busy but not because it is directed.",
+      "hook": "Roadmap first: objective, money, milestone.",
+      "source": "sample-template"
+    },
+    {
+      "id": "sample-incident-1",
+      "domain": 4,
+      "topic": "Incident communication",
+      "tags": ["Incident communication", "Containment"],
+      "stem": "Ransomware is suspected on a file server. The help desk wants to immediately email every employee the technical indicators and the server name. What should the incident manager do FIRST?",
+      "options": [
+        "Send the help-desk draft as written so people hear about it before rumors start.",
+        "Wait to contain anything until a forensic image of every endpoint has been completed.",
+        "Use the incident communication plan so the message is authorized, accurate, and does not help the attacker or spread panic.",
+        "Post the indicators on a public social network and ask other companies to confirm them."
+      ],
+      "answer": "C",
+      "explanation": "Incident communication is part of the response plan. An ad-hoc all-staff email can leak details, tip off an attacker who still has access, or create a second crisis. Containment is not postponed for a perfect forensic image of every machine, and public posting is not a first move.",
+      "rationales": [
+        "Speed without an authorized message is how incident facts get distorted.",
+        "Preservation matters, but holding all containment for a perfect image can let the incident spread.",
+        null,
+        "Public disclosure is a deliberate later decision, not the first message."
+      ],
+      "trap": "Equating 'tell everyone immediately' with good incident communication.",
+      "hook": "The plan speaks. The help desk does not freelance the first blast.",
+      "source": "sample-template"
+    }
+  ]
+}

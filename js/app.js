@@ -1,0 +1,851 @@
+import { CONFIG } from './config.js';
+import { connect, configured, redirectTo } from './auth.js';
+import { summarize } from './analytics.js';
+import { dayKey, esc, uid } from './format.js';
+import { parseBankFile } from './import-bank.js';
+import { buildQueue, countMissed, mockAllottedMs, srsQueue } from './queue.js';
+import {
+  checkAnswer,
+  closeMock,
+  continueSession,
+  createSession,
+  nextMock,
+  remainingMs,
+  selectOption
+} from './session.js';
+import {
+  applyDelta,
+  deltaCount,
+  emptyStore,
+  exportPayload,
+  GUEST_KEY,
+  guestDelta,
+  loadStore,
+  mergeStores,
+  payloadToDelta,
+  readDailyStreak,
+  saveStore,
+  scheduleAttempt,
+  userKey,
+  withAttempt,
+  withBank,
+  withoutBank,
+  withSession
+} from './store.js';
+import { deleteAllRemote, deleteBankRemote, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
+import {
+  shell,
+  viewAccount,
+  viewBanks,
+  viewDaily,
+  viewDashboard,
+  viewDrill,
+  viewHome,
+  viewMock,
+  viewPractice,
+  viewReview,
+  viewSession,
+  viewSrs
+} from './views.js';
+
+const LIVE = 'cism.liveSession';
+
+const state = {
+  route: 'home',
+  publicQuestions: [],
+  loadError: '',
+  store: emptyStore(),
+  session: null,
+  savedSession: null,
+  notice: '',
+  accountMessage: '',
+  importErrors: [],
+  dialog: null,
+  authEnabled: false,
+  user: null,
+  syncing: false,
+  includePrivate: true,
+  drillDomain: '',
+  drillTopic: '',
+  hideMigration: false,
+  allowLeave: false
+};
+
+let memoryKey = GUEST_KEY;
+let remote = null;
+let timer = 0;
+let adoptPromise = null;
+
+function persist() {
+  saveStore(localStorage, state.store, memoryKey);
+  localStorage.setItem('cism.practice.activeKey', memoryKey);
+}
+
+function cloud(task) {
+  if (!remote?.supabase || !state.user) return;
+  Promise.resolve(task(remote.supabase, state.user.id)).catch((error) => {
+    state.notice = `Saved in this browser. Sync failed: ${error.message}`;
+    const slot = document.getElementById('notice');
+    if (slot) {
+      slot.hidden = false;
+      slot.textContent = state.notice;
+    }
+  });
+}
+
+function catalog(includePrivate = true) {
+  const list = state.publicQuestions.map((question) => ({ ...question, bank: 'public' }));
+  if (!includePrivate) return list;
+  for (const bank of state.store.banks) {
+    for (const question of bank.questions) list.push({ ...question, bank: bank.id });
+  }
+  return list;
+}
+
+function topicSummary(questions) {
+  const map = new Map();
+  for (const question of questions) {
+    const topic = question.topic || 'Untagged';
+    if (!map.has(topic)) map.set(topic, { topic, domain: question.domain, n: 0 });
+    map.get(topic).n += 1;
+  }
+  return [...map.values()].sort((a, b) => (a.domain || 9) - (b.domain || 9) || a.topic.localeCompare(b.topic));
+}
+
+function migrationDelta() {
+  if (!state.user) return null;
+  const guest = loadStore(localStorage, GUEST_KEY);
+  const delta = guestDelta(guest, state.store);
+  return deltaCount(delta) ? delta : null;
+}
+
+function currentRoute() {
+  const raw = (location.hash || '#/').replace(/^#\/?/, '');
+  const name = raw.split('?')[0];
+  return name || 'home';
+}
+
+function mockLive() {
+  return Boolean(state.session && state.session.mode === 'mock' && state.session.phase !== 'summary');
+}
+
+function saveLive() {
+  if (!state.session || state.session.phase === 'summary') {
+    sessionStorage.removeItem(LIVE);
+    state.savedSession = null;
+    return;
+  }
+  sessionStorage.setItem(LIVE, JSON.stringify(state.session));
+}
+
+function loadLive() {
+  try {
+    const raw = sessionStorage.getItem(LIVE);
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    if (!session || !Array.isArray(session.questions)) return null;
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+function model() {
+  const all = catalog(true);
+  const active = catalog(state.includePrivate);
+  const seen = new Set(state.store.attempts.filter((attempt) => attempt.bank === 'public').map((attempt) => attempt.questionId));
+  const publicTopics = topicSummary(state.publicQuestions).map((topic) => {
+    const rows = state.publicQuestions.filter((question) => question.topic === topic.topic);
+    return { ...topic, total: rows.length, seen: rows.filter((question) => seen.has(question.id)).length };
+  });
+  const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (const question of all) {
+    if (domainCounts[question.domain] != null) domainCounts[question.domain] += 1;
+  }
+  let drillPool = active.slice();
+  if (state.drillDomain) drillPool = drillPool.filter((question) => String(question.domain) === String(state.drillDomain));
+  const drillTopics = topicSummary(drillPool);
+  if (state.drillTopic) drillPool = drillPool.filter((question) => question.topic === state.drillTopic);
+  const delta = migrationDelta();
+  return {
+    stats: summarize({
+      attempts: state.store.attempts,
+      sessions: state.store.sessions,
+      questions: all,
+      now: new Date()
+    }),
+    publicTopics,
+    domainCounts,
+    topics: topicSummary(active),
+    questionCount: active.length,
+    includePrivate: state.includePrivate,
+    missed: countMissed(all, state.store.attempts),
+    due: srsQueue(all, state.store, Date.now(), 0).length,
+    srsReady: srsQueue(all, state.store, Date.now(), 10).length,
+    ready: srsQueue(all, state.store, Date.now(), 10).length,
+    daily: readDailyStreak(localStorage),
+    resume: state.savedSession && !state.session ? state.savedSession.label : '',
+    today: dayKey(new Date()),
+    drillDomain: state.drillDomain,
+    drillTopic: state.drillTopic,
+    topicsForDrill: drillTopics,
+    pool: drillPool.length,
+    banks: state.store.banks,
+    importErrors: state.importErrors,
+    publicCount: state.publicQuestions.length,
+    authEnabled: state.authEnabled,
+    user: state.user,
+    accountMessage: state.accountMessage,
+    migration: delta
+  };
+}
+
+function render() {
+  const root = document.getElementById('app');
+  if (!root) return;
+  if (state.loadError) {
+    root.innerHTML = `<div class="app"><h1>The question bank didn’t load.</h1><p>${esc(state.loadError)}</p></div>`;
+    return;
+  }
+  const data = model();
+  const route = state.route;
+  let body;
+  if (route === 'session' && state.session) body = viewSession(state.session, Date.now());
+  else if (route === 'practice') body = viewPractice(data);
+  else if (route === 'mock') body = viewMock(data);
+  else if (route === 'drill') body = viewDrill({ ...data, topics: data.topicsForDrill });
+  else if (route === 'review') body = viewReview(data);
+  else if (route === 'srs') body = viewSrs(data);
+  else if (route === 'daily') body = viewDaily(data);
+  else if (route === 'dashboard') body = viewDashboard(data);
+  else if (route === 'banks') body = viewBanks(data);
+  else if (route === 'account') body = viewAccount(data);
+  else body = viewHome(data);
+  root.innerHTML = shell({
+    route,
+    body,
+    user: state.user,
+    authEnabled: state.authEnabled,
+    syncing: state.syncing,
+    notice: state.notice,
+    migration: data.migration && !state.hideMigration,
+    dialog: state.dialog
+  });
+  armTimer();
+}
+
+function readInclude() {
+  const box = document.getElementById('include-private');
+  if (box) state.includePrivate = box.checked;
+}
+
+function openSession(session) {
+  state.session = session;
+  state.savedSession = null;
+  state.notice = '';
+  state.route = 'session';
+  saveLive();
+  if (currentRoute() !== 'session') location.hash = '#/session';
+  else render();
+}
+
+function begin(mode, extra = {}) {
+  readInclude();
+  const source = extra.questions || catalog(state.includePrivate);
+  const questions = buildQueue({
+    mode,
+    questions: source,
+    topic: extra.topic || '',
+    domain: extra.domain || '',
+    store: state.store,
+    limit: extra.limit,
+    seed: extra.seed || dayKey(new Date()),
+    now: Date.now()
+  });
+  if (!questions.length) {
+    state.notice = 'No questions match that set yet.';
+    render();
+    return;
+  }
+  const labels = {
+    practice: extra.topic ? `Practice · ${extra.topic}` : (extra.label || 'Practice'),
+    drill: extra.topic ? `Drill · ${extra.topic}` : 'Drill',
+    mock: extra.label || 'Mock',
+    review: 'Review missed',
+    srs: 'Spaced repetition',
+    daily: 'Daily set'
+  };
+  openSession(createSession({
+    mode,
+    questions,
+    label: labels[mode] || mode,
+    allottedMs: mode === 'mock' ? mockAllottedMs(questions.length) : null
+  }));
+}
+
+function remember(attempt, grade) {
+  if (!attempt) return;
+  const key = `${attempt.bank}:${attempt.questionId}`;
+  state.store = withAttempt(state.store, attempt);
+  state.store = scheduleAttempt(state.store, attempt, grade);
+  persist();
+  const card = state.store.srs[key];
+  cloud(async (supabase, userId) => {
+    await pushAttempt(supabase, attempt, userId);
+    if (card) await pushSrs(supabase, key, card, userId);
+  });
+}
+
+function finishMock(session) {
+  if (state.store.sessions.some((row) => row.id === session.id)) return;
+  const correct = session.log.filter((attempt) => attempt.correct).length;
+  const record = {
+    id: session.id,
+    mode: 'mock',
+    label: session.label,
+    startedAt: new Date(session.startedAt).toISOString(),
+    finishedAt: new Date(session.finishedAt || Date.now()).toISOString(),
+    questionCount: session.questions.length,
+    correct,
+    timeMs: (session.finishedAt || Date.now()) - session.startedAt,
+    allottedMs: session.allottedMs,
+    bank: 'mixed'
+  };
+  state.store = withSession(state.store, record);
+  persist();
+  sessionStorage.removeItem(LIVE);
+  cloud(async (supabase, userId) => {
+    await pushSession(supabase, record, userId);
+  });
+}
+
+function endMock() {
+  if (!state.session || state.session.phase === 'summary') return;
+  state.dialog = null;
+  const closed = closeMock(state.session);
+  for (const attempt of closed.attempts) remember(attempt);
+  state.session = closed.session;
+  finishMock(state.session);
+  saveLive();
+  render();
+}
+
+function discardSession() {
+  state.session = null;
+  state.savedSession = null;
+  sessionStorage.removeItem(LIVE);
+}
+
+function armTimer() {
+  clearInterval(timer);
+  timer = 0;
+  if (!mockLive()) return;
+  timer = window.setInterval(() => {
+    if (!mockLive()) return;
+    const left = remainingMs(state.session);
+    const clockEl = document.getElementById('clock');
+    if (clockEl) clockEl.textContent = formatClock(left);
+    if (left <= 0) {
+      clearInterval(timer);
+      endMock();
+    }
+  }, 250);
+}
+
+function formatClock(ms) {
+  const total = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function ask(dialog) {
+  state.dialog = dialog;
+  render();
+}
+
+async function migrateGuest() {
+  const delta = migrationDelta();
+  if (!delta || !state.user) return;
+  const clearBox = document.getElementById('clear-guest');
+  const shouldClear = Boolean(clearBox && clearBox.checked);
+  try {
+    if (remote?.supabase) await pushDelta(remote.supabase, delta, state.user.id);
+    state.store = applyDelta(state.store, delta);
+    persist();
+    if (shouldClear) saveStore(localStorage, { ...emptyStore(), migratedTo: state.user.id }, GUEST_KEY);
+    state.notice = 'Guest progress is saved to your account.';
+    state.hideMigration = true;
+    state.accountMessage = '';
+  } catch (error) {
+    state.accountMessage = error.message;
+  }
+  render();
+}
+
+async function adopt(session) {
+  const user = session?.user || null;
+  if (!user) {
+    if (!state.user) return;
+    state.user = null;
+    state.hideMigration = false;
+    memoryKey = GUEST_KEY;
+    state.store = loadStore(localStorage, memoryKey);
+    render();
+    return;
+  }
+  if (state.user?.id === user.id) {
+    state.user = user;
+    return;
+  }
+  if (adoptPromise) return adoptPromise;
+  adoptPromise = doAdopt(user).finally(() => {
+    adoptPromise = null;
+  });
+  return adoptPromise;
+}
+
+async function doAdopt(user) {
+  state.user = user;
+  memoryKey = userKey(user.id);
+  const local = loadStore(localStorage, memoryKey);
+  state.syncing = true;
+  render();
+  try {
+    const remoteStore = await pullAll(remote.supabase);
+    const extra = guestDelta(local, remoteStore);
+    state.store = mergeStores(remoteStore, local);
+    persist();
+    if (deltaCount(extra)) await pushDelta(remote.supabase, extra, user.id);
+    state.accountMessage = '';
+  } catch (error) {
+    state.store = loadStore(localStorage, memoryKey);
+    state.accountMessage = error.message;
+  } finally {
+    state.syncing = false;
+    render();
+  }
+}
+
+function download(filename, value) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function onFile(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    state.importErrors = ['That file is larger than 2 MB.'];
+    render();
+    return;
+  }
+  const text = await file.text();
+  if (input.dataset.act === 'restore') {
+    let payload;
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      state.importErrors = ['That file is not valid JSON.'];
+      render();
+      return;
+    }
+    const parsed = payloadToDelta(payload);
+    if (parsed.error) {
+      state.importErrors = [parsed.error];
+      render();
+      return;
+    }
+    state.store = applyDelta(state.store, parsed.delta);
+    persist();
+    state.importErrors = [];
+    state.notice = 'Export merged into this profile.';
+    cloud(async (supabase, userId) => pushDelta(supabase, parsed.delta, userId));
+    render();
+    return;
+  }
+  const parsed = parseBankFile(file.name, text);
+  const nameInput = document.getElementById('bank-name');
+  if (parsed.errors.length || !parsed.questions.length) {
+    state.importErrors = parsed.errors.length ? parsed.errors : ['No questions found in that file.'];
+    render();
+    return;
+  }
+  const id = uid();
+  const bank = {
+    id,
+    name: (nameInput && nameInput.value.trim()) || parsed.name || 'Imported bank',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    questions: parsed.questions.map((question) => ({ ...question, bank: id }))
+  };
+  state.store = withBank(state.store, bank);
+  persist();
+  state.importErrors = [];
+  state.notice = `Imported “${bank.name}” (${bank.questions.length}). It stays private to you.`;
+  cloud(async (supabase, userId) => pushBank(supabase, bank, userId));
+  render();
+}
+
+function leaveTo(href) {
+  state.allowLeave = true;
+  if (href.startsWith('#')) location.hash = href;
+  else location.assign(href);
+}
+
+function onClick(event) {
+  const link = event.target.closest('a[href]');
+  if (link && mockLive() && !state.dialog) {
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('#') || href.includes('daily/')) {
+      event.preventDefault();
+      ask({
+        type: 'leave',
+        href,
+        title: 'Leave the mock?',
+        body: 'Score it now and unanswered questions count as incorrect, leave with only the answers you already submitted, or keep going.',
+        actions: [
+          { id: 'stay', label: 'Keep going', kind: 'primary' },
+          { id: 'score', label: 'Score now', kind: 'rose' },
+          { id: 'discard', label: 'Leave without scoring the rest', kind: 'ghost' }
+        ]
+      });
+      return;
+    }
+  }
+  const button = event.target.closest('[data-act]');
+  if (!button) return;
+  const act = button.dataset.act;
+  if (act === 'start') {
+    const mode = button.dataset.mode || 'practice';
+    begin(mode, {
+      topic: button.dataset.topic || '',
+      domain: button.dataset.domain || '',
+      limit: mode === 'drill' ? 10 : (mode === 'srs' ? 10 : undefined)
+    });
+  } else if (act === 'start-mock') {
+    readInclude();
+    const pool = catalog(state.includePrivate);
+    const full = button.dataset.preset === 'full';
+    const count = Math.min(full ? 150 : 25, pool.length);
+    begin('mock', { limit: count, label: full ? 'Full mock' : 'Quick mock' });
+  } else if (act === 'start-drill') {
+    readInclude();
+    const domain = document.getElementById('drill-domain')?.value || state.drillDomain;
+    const topic = document.getElementById('drill-topic')?.value || '';
+    state.drillDomain = domain;
+    state.drillTopic = topic;
+    begin('drill', { domain, topic, limit: 10 });
+  } else if (act === 'practice-bank') {
+    const bank = state.store.banks.find((item) => item.id === button.dataset.bank);
+    if (!bank) return;
+    begin('practice', {
+      questions: bank.questions.map((question) => ({ ...question, bank: bank.id })),
+      label: bank.name
+    });
+  } else if (act === 'pick') {
+    if (!state.session || state.session.phase !== 'ask') return;
+    state.session = selectOption(state.session, button.dataset.i);
+    saveLive();
+    render();
+  } else if (act === 'check') {
+    const result = checkAnswer(state.session);
+    if (!result.attempt) return;
+    remember(result.attempt);
+    state.session = result.session;
+    saveLive();
+    render();
+    document.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' });
+  } else if (act === 'next') {
+    state.session = continueSession(state.session);
+    saveLive();
+    render();
+  } else if (act === 'mock-next') {
+    const result = nextMock(state.session);
+    if (!result.attempt) return;
+    remember(result.attempt);
+    state.session = result.session;
+    if (state.session.phase === 'summary') finishMock(state.session);
+    saveLive();
+    render();
+  } else if (act === 'rate') {
+    const last = state.session?.log.at(-1);
+    if (last) {
+      const key = `${last.bank}:${last.questionId}`;
+      state.store = scheduleAttempt(state.store, last, button.dataset.grade);
+      persist();
+      const card = state.store.srs[key];
+      if (card) cloud(async (supabase, userId) => pushSrs(supabase, key, card, userId));
+    }
+    state.session = continueSession(state.session);
+    saveLive();
+    render();
+  } else if (act === 'end-mock') {
+    ask({
+      type: 'end-mock',
+      title: 'End the exam?',
+      body: 'Unanswered questions are marked incorrect. Questions you already submitted stay as they are.',
+      actions: [
+        { id: 'stay', label: 'Keep going', kind: 'primary' },
+        { id: 'score', label: 'Score now', kind: 'rose' }
+      ]
+    });
+  } else if (act === 'resume') {
+    if (!state.savedSession) return;
+    state.session = state.savedSession;
+    state.savedSession = null;
+    if (state.session.mode === 'mock' && state.session.phase !== 'summary' && remainingMs(state.session) <= 0) {
+      endMock();
+    }
+    openSession(state.session);
+  } else if (act === 'discard') {
+    discardSession();
+    render();
+  } else if (act === 'dialog') {
+    const dialog = state.dialog;
+    const choice = button.dataset.choice;
+    state.dialog = null;
+    if (!dialog || choice === 'stay') {
+      render();
+      return;
+    }
+    if (dialog.type === 'end-mock' && choice === 'score') endMock();
+    else if (dialog.type === 'leave' && choice === 'score') {
+      endMock();
+      leaveTo(dialog.href);
+    } else if (dialog.type === 'leave' && choice === 'discard') {
+      discardSession();
+      leaveTo(dialog.href);
+    } else if (dialog.type === 'clear' && choice === 'yes') {
+      state.store = emptyStore();
+      persist();
+      state.notice = 'Practice data on this browser was erased.';
+      render();
+    } else if (dialog.type === 'delete-bank' && choice === 'yes') {
+      state.store = withoutBank(state.store, dialog.bankId);
+      persist();
+      state.notice = 'Private bank deleted. Past attempts stay in your history.';
+      cloud(async (supabase) => deleteBankRemote(supabase, dialog.bankId));
+      render();
+    } else if (dialog.type === 'delete-cloud' && choice === 'yes') {
+      wipeCloud();
+    } else render();
+  } else if (act === 'migrate') {
+    migrateGuest();
+  } else if (act === 'dismiss-migrate') {
+    state.hideMigration = true;
+    render();
+  } else if (act === 'export') {
+    download('cism-practice-export.json', exportPayload(state.store));
+  } else if (act === 'delete-bank') {
+    ask({
+      type: 'delete-bank',
+      bankId: button.dataset.bank,
+      title: 'Delete this private bank?',
+      body: 'The questions are removed from this profile. Attempts you already made stay in your history. This does not affect anyone else.',
+      actions: [
+        { id: 'no', label: 'Keep it', kind: 'primary' },
+        { id: 'yes', label: 'Delete bank', kind: 'bad' }
+      ]
+    });
+  } else if (act === 'clear-guest') {
+    ask({
+      type: 'clear',
+      title: 'Erase practice data on this browser?',
+      body: 'Attempts, mocks, spaced repetition, and private banks stored here will be removed. A signed-in copy in Supabase is not touched from this screen.',
+      actions: [
+        { id: 'no', label: 'Cancel', kind: 'primary' },
+        { id: 'yes', label: 'Erase', kind: 'bad' }
+      ]
+    });
+  } else if (act === 'delete-cloud') {
+    ask({
+      type: 'delete-cloud',
+      title: 'Delete cloud data?',
+      body: 'This removes your attempts, mocks, private banks, and spaced-repetition rows from the connected project. The copy in this browser is cleared too.',
+      actions: [
+        { id: 'no', label: 'Cancel', kind: 'primary' },
+        { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
+      ]
+    });
+  } else if (act === 'sign-out') {
+    remote?.supabase.auth.signOut();
+  } else if (act === 'oauth') {
+    signInWith(button.dataset.provider);
+  }
+}
+
+async function signInWith(provider) {
+  if (!remote?.supabase) return;
+  const { error } = await remote.supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: redirectTo() }
+  });
+  if (error) {
+    state.accountMessage = error.message;
+    render();
+  }
+}
+
+async function wipeCloud() {
+  if (!remote?.supabase || !state.user) return;
+  try {
+    await deleteAllRemote(remote.supabase, state.user.id);
+    state.store = emptyStore();
+    persist();
+    state.notice = 'Cloud data deleted.';
+  } catch (error) {
+    state.accountMessage = error.message;
+  }
+  render();
+}
+
+function onChange(event) {
+  const target = event.target;
+  if (target.id === 'include-private') {
+    state.includePrivate = target.checked;
+    render();
+  } else if (target.id === 'drill-domain') {
+    state.drillDomain = target.value;
+    state.drillTopic = '';
+    render();
+  } else if (target.id === 'drill-topic') {
+    state.drillTopic = target.value;
+    render();
+  } else if (target.dataset.act === 'import-bank' || target.dataset.act === 'restore') {
+    onFile(target);
+  }
+}
+
+async function onSubmit(event) {
+  const form = event.target.closest('form[data-act="magic"]');
+  if (!form) return;
+  event.preventDefault();
+  if (!remote?.supabase) return;
+  const email = String(new FormData(form).get('email') || '').trim();
+  const { error } = await remote.supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: redirectTo() }
+  });
+  state.accountMessage = error ? error.message : 'Check your email for the sign-in link. It expires after a short while.';
+  render();
+}
+
+function onKey(event) {
+  if (event.target.closest('input, textarea, select')) return;
+  if (!state.session || state.session.phase !== 'ask') return;
+  const index = '1234'.indexOf(event.key);
+  if (index >= 0) {
+    event.preventDefault();
+    state.session = selectOption(state.session, index);
+    saveLive();
+    render();
+  } else if (event.key === 'Enter') {
+    event.preventDefault();
+    if (state.session.mode === 'mock') {
+      const result = nextMock(state.session);
+      if (!result.attempt) return;
+      remember(result.attempt);
+      state.session = result.session;
+      if (state.session.phase === 'summary') finishMock(state.session);
+      saveLive();
+      render();
+    } else {
+      const result = checkAnswer(state.session);
+      if (!result.attempt) return;
+      remember(result.attempt);
+      state.session = result.session;
+      saveLive();
+      render();
+    }
+  }
+}
+
+function onHash() {
+  const route = currentRoute();
+  if (mockLive() && route !== 'session' && !state.allowLeave) {
+    const href = location.hash || '#/';
+    history.pushState(null, '', '#/session');
+    ask({
+      type: 'leave',
+      href,
+      title: 'Leave the mock?',
+      body: 'Score it now and unanswered questions count as incorrect, leave with only the answers you already submitted, or keep going.',
+      actions: [
+        { id: 'stay', label: 'Keep going', kind: 'primary' },
+        { id: 'score', label: 'Score now', kind: 'rose' },
+        { id: 'discard', label: 'Leave without scoring the rest', kind: 'ghost' }
+      ]
+    });
+    return;
+  }
+  state.allowLeave = false;
+  if (route === 'session' && !state.session) {
+    if (state.savedSession) {
+      state.session = state.savedSession;
+      state.savedSession = null;
+    } else {
+      location.hash = '#/';
+      return;
+    }
+  }
+  state.route = route === 'session' && !state.session ? 'home' : route;
+  render();
+  window.scrollTo(0, 0);
+}
+
+async function boot() {
+  state.store = loadStore(localStorage, GUEST_KEY);
+  state.savedSession = loadLive();
+  try {
+    const response = await fetch(new URL('../data/questions.json', import.meta.url));
+    if (!response.ok) throw new Error(`The question bank returned ${response.status}.`);
+    const data = await response.json();
+    state.publicQuestions = (data.questions || []).map((question) => ({ ...question, bank: 'public' }));
+  } catch (error) {
+    state.loadError = error.message || 'The question bank could not be loaded.';
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('hashchange', onHash);
+  window.addEventListener('storage', (event) => {
+    if (event.key === memoryKey) {
+      state.store = loadStore(localStorage, memoryKey);
+      render();
+    }
+  });
+  try {
+    const conn = await connect(CONFIG);
+    state.authEnabled = conn.enabled;
+    if (conn.enabled) {
+      remote = conn;
+      const { data } = await conn.supabase.auth.getSession();
+      conn.supabase.auth.onAuthStateChange((_event, session) => {
+        void adopt(session);
+      });
+      if (data.session) await adopt(data.session);
+    }
+  } catch (error) {
+    state.authEnabled = Boolean(configured(CONFIG));
+    state.accountMessage = 'Sign-in is configured, but the auth library did not load. Guest mode still works.';
+  }
+  const route = currentRoute();
+  if (route === 'session') {
+    if (state.savedSession) {
+      state.session = state.savedSession;
+      state.savedSession = null;
+    } else state.route = 'home';
+  }
+  state.route = state.session ? 'session' : (route === 'session' ? 'home' : route);
+  render();
+}
+
+boot();
