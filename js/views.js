@@ -1,6 +1,6 @@
 import { domainById, DOMAINS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, humanTime, pctLabel } from './format.js';
-import { columns, donut, hbars, lineChart } from './charts.js';
+import { columns, hbars, lineChart } from './charts.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 
 const NAV = [
@@ -15,8 +15,40 @@ function letter(index) {
   return 'ABCD'[index] || '?';
 }
 
-function domainColor(id) {
-  return domainById(id)?.color || '#A78BFA';
+/* Domain colour for both themes: --c (bright, dark theme) and --cd (deep, light theme). */
+function dstyle(domain) {
+  return domain ? `--c:${domain.color};--cd:${domain.deep || domain.color}` : '--c:var(--muted);--cd:var(--muted)';
+}
+
+/* Black or white text, whichever reads better on a hex background. */
+function textOn(hex) {
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  const ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const l = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  return (l + 0.05) / 0.0566 >= 1.05 / (l + 0.05) ? '#111' : '#fff';
+}
+
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  practice: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  dashboard: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  banks: '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+  account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+};
+
+function icon(id) {
+  return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ''}</svg>`;
+}
+
+function themeSwitch() {
+  const theme = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  return `<div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light" aria-pressed="${theme === 'light'}">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="${theme === 'dark'}">Dark</button>
+  </div>`;
 }
 
 function timingSentence(timing) {
@@ -33,20 +65,22 @@ function timingSentence(timing) {
 }
 
 function readinessNote(domain) {
-  if (!domain.available && !domain.n) return 'No questions for this domain yet. Import a private bank you have the rights to use.';
-  if (!domain.n) return `${domain.available} questions waiting. No attempts yet.`;
-  if (domain.estimate == null) return `${domain.n} attempt${domain.n === 1 ? '' : 's'} — five are needed before an estimate.`;
+  if (!domain.available && !domain.n) return 'No questions yet. Import a private bank you have the rights to use.';
+  if (!domain.n) return `${domain.available} question${domain.available === 1 ? '' : 's'} waiting.`;
+  if (domain.estimate == null) return `${domain.n} of 5 attempts needed for an estimate.`;
   const confidence = { low: 'Low confidence', medium: 'Medium confidence', high: 'Higher confidence' }[domain.confidence] || 'Estimate';
-  const coverage = domain.available ? `${domain.seen} of ${domain.available} questions seen` : 'no catalog coverage to measure';
-  return `${confidence}. Recent accuracy, blended with coverage (${coverage}).`;
+  const coverage = domain.available ? `${domain.seen} of ${domain.available} seen` : 'no catalog coverage';
+  return `${confidence} · ${coverage}`;
 }
 
-function paceText(mock) {
-  if (mock.paceSec == null) return '—';
-  const label = mock.paceSec >= 60
-    ? `${(mock.paceSec / 60).toFixed(1)} min/q`
-    : (mock.paceSec < 1 ? '<1s/q' : `${Math.round(mock.paceSec)}s/q`);
-  return `${label} · ${mock.withinPace ? 'within' : 'slower than'} the 1.6 min exam pace`;
+function paceShort(sec) {
+  if (sec == null) return '—';
+  if (sec >= 60) return `${(sec / 60).toFixed(1)} min/q`;
+  return sec < 1 ? '<1s/q' : `${Math.round(sec)}s/q`;
+}
+
+function quietLink(href, title, meta = '') {
+  return `<a class="row-link" href="${href}"><span>${title}</span>${meta ? `<span class="meta">${meta}</span>` : ''}</a>`;
 }
 
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog }) {
@@ -55,20 +89,25 @@ export function shell({ route, body, user, authEnabled, syncing, notice, migrati
   const nav = NAV.map(([id, label]) => {
     const href = id === 'home' ? '#/' : `#/${id}`;
     const on = current === id ? ' aria-current="page"' : '';
-    return `<a href="${href}"${on}>${label}</a>`;
+    return `<a href="${href}"${on}>${icon(id)}<span>${label}</span></a>`;
   }).join('');
   return `
-    <div class="app">
+    <nav class="tabbar" aria-label="Main">
+      <a class="brand side-brand" href="#/">CISM Practice <em>Unofficial</em></a>
+      <div class="tabbar-in">${nav}</div>
+    </nav>
+    <div class="app app--${esc(route)}">
       <header class="top">
-        <a class="brand" href="#/">CISM Practice <em>unofficial</em></a>
-        <a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a>
+        <a class="brand top-brand" href="#/">CISM Practice <em>Unofficial</em></a>
+        <div class="top-right">${themeSwitch()}<a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a></div>
       </header>
-      <p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. Readiness figures are study estimates, not a prediction of the 200–800 exam scale.</p>
       ${notice ? `<p class="toast" id="notice">${esc(notice)}</p>` : '<p class="toast" id="notice" hidden></p>'}
       ${migration ? `<div class="banner"><p>This browser has guest progress that is not in your account yet.</p><button class="btn small primary" type="button" data-act="migrate">Save it to my account</button><button class="btn small ghost" type="button" data-act="dismiss-migrate">Not now</button></div>` : ''}
       <main id="main">${body}</main>
+      <footer class="foot">
+        <p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. Readiness figures are study estimates, not a prediction of the 200–800 exam scale.</p>
+      </footer>
     </div>
-    <nav class="tabbar">${nav}</nav>
     ${dialog ? dialogHtml(dialog) : ''}`;
 }
 
@@ -86,99 +125,131 @@ function dialogHtml(dialog) {
 
 export function viewHome(model) {
   const stats = model.stats;
+  const last = stats.mocks[0];
+  const kpis = [
+    ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? 'Needs 5 attempts in a domain' : 'Estimate, not an exam score'],
+    ['Accuracy', pctLabel(stats.overall.accuracy), stats.overall.n ? `${stats.overall.correct} of ${stats.overall.n} correct` : 'No attempts yet'],
+    ['Answered', String(stats.overall.n), `${stats.todayCount} today`],
+    ['Streak', `${stats.streak.current} day${stats.streak.current === 1 ? '' : 's'}`, `Longest ${stats.streak.longest}`],
+    ['Time per question', humanTime(stats.timing.medianMs), 'Median · exam pace 1m 36s'],
+    ['Last mock', last ? `${last.correct}/${last.questionCount}` : '—', last ? `${pctLabel(last.accuracy)} · ${esc((last.finishedAt || '').slice(0, 10))}` : 'No mock yet']
+  ].map(([label, value, sub]) => `<div class="kpi"><span class="kpi-label">${label}</span><b class="kpi-value">${value}</b><span class="kpi-sub">${sub}</span></div>`).join('');
+  const mix = DOMAINS.map((domain) => `<span class="mix-seg" style="${dstyle(domain)};--t:${textOn(domain.color)};--td:${textOn(domain.deep || domain.color)};flex-basis:${domain.weight * 100}%"><span>${Math.round(domain.weight * 100)}%</span></span>`).join('');
+  const mixLabel = DOMAINS.map((domain) => `${domain.short} ${Math.round(domain.weight * 100)}%`).join(', ');
+  const cards = stats.byDomain.map((domain) => {
+    const available = model.domainCounts[domain.id] || 0;
+    const coverage = available ? Math.round(((domain.seen || 0) / available) * 100) : 0;
+    return `<article class="domain-card" style="${dstyle(domain)}">
+      <div class="dc-top">
+        <span class="dc-num">Domain ${domain.id}</span>
+        <span class="dc-weight">${Math.round(domain.weight * 100)}%<small>of the exam</small></span>
+      </div>
+      <h3>${esc(domain.name)}</h3>
+      <dl class="dc-stats">
+        <div><dt>Accuracy</dt><dd>${pctLabel(domain.accuracy)}</dd></div>
+        <div><dt>Estimate</dt><dd>${domain.estimate == null ? '—' : domain.estimate}</dd></div>
+        <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
+      </dl>
+      <div class="dc-cover">
+        <span class="meta">${available ? `${domain.seen || 0} of ${available} questions seen` : 'No questions yet — import a bank you have the rights to use'}</span>
+        <span class="meter" aria-hidden="true"><i style="width:${coverage}%"></i></span>
+      </div>
+      <button class="btn small" type="button" data-act="start" data-mode="drill" data-domain="${domain.id}" ${available ? '' : 'disabled'}>Drill ${esc(domain.short)}</button>
+    </article>`;
+  }).join('');
   const topics = model.publicTopics.map((topic) => {
-    const color = domainColor(topic.domain);
     const pct = topic.total ? Math.round((topic.seen / topic.total) * 100) : 0;
-    return `<button class="panel" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}" data-domain="${topic.domain}" style="text-align:left;color:inherit;cursor:pointer;border:0">
-      <div class="row" style="justify-content:space-between"><strong style="color:${color}">${esc(topic.topic)}</strong><span class="hint">${topic.seen}/${topic.total}</span></div>
-      <div class="meter" style="--c:${color}"><i style="width:${pct}%"></i></div>
+    return `<button class="topic-row" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}" data-domain="${topic.domain}" style="${dstyle(domainById(topic.domain))}">
+      <span class="topic-name">${esc(topic.topic)}</span>
+      <span class="meta">${topic.seen}/${topic.total} seen</span>
+      <span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
     </button>`;
   }).join('');
-  const outline = DOMAINS.map((domain) => `
-    <article class="domain" style="--c:${domain.color}">
-      <div class="kicker">${domain.emoji} ${Math.round(domain.weight * 100)}% of the exam</div>
-      <h3>${esc(domain.short)}</h3>
-      <p class="hint">${esc(domain.name)}</p>
-      <p class="hint" style="margin-top:6px">${model.domainCounts[domain.id] || 0} questions in your banks</p>
-    </article>`).join('');
   return `
-    <section class="section">
-      <p class="kicker">Exam practice for the four CISM domains</p>
-      <h1>Sit the question. Keep the reason.</h1>
-      <p class="hint">Original questions, instant explanations, and a record of every attempt. The built-in bank is 103 Domain 1 items. Domains 2–4 are yours to add, privately, if you have the rights.</p>
-      <div class="tiles">
-        <div class="tile"><span class="kicker">Streak</span><b>${stats.streak.current}</b><span class="hint">day${stats.streak.current === 1 ? '' : 's'}</span></div>
-        <div class="tile"><span class="kicker">Today</span><b>${stats.todayCount}</b><span class="hint">answered</span></div>
-        <div class="tile"><span class="kicker">Accuracy</span><b>${pctLabel(stats.overall.accuracy)}</b><span class="hint">${stats.overall.n} attempts</span></div>
+    <section class="home-head">
+      <div>
+        <h1>Sit the question. Keep the reason.</h1>
+        <p class="lede">Original questions, instant explanations, and a record of every attempt. The built-in bank is 103 Domain 1 items. Domains 2–4 are yours to add, privately, if you have the rights.</p>
       </div>
-      ${model.daily ? `<p class="hint" style="margin-top:10px">Published daily quiz streak: ${model.daily.streak} · ${model.daily.points} pts · ${model.daily.completed} days logged on this browser.</p>` : ''}
-      ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
+      <div class="home-actions">
+        <button class="btn primary" type="button" data-act="start" data-mode="practice">Start practice</button>
+        <a class="btn" href="#/mock">Mock exam</a>
+        <a class="btn" href="daily/today.html">Today’s 5</a>
+      </div>
     </section>
-    <div class="stack">
-      <button class="btn primary" type="button" data-act="start" data-mode="practice">Practice — instant feedback</button>
-      <a class="btn rose" href="#/mock">Mock exam — real exam pace</a>
-      <a class="btn" href="daily/today.html">Today’s published 5</a>
-      <a class="btn teal" href="#/daily">Daily set inside the app</a>
-      <a class="btn amber" href="#/dashboard">Open the dashboard</a>
-    </div>
+    ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
+    <section class="kpis" aria-label="Key metrics">${kpis}</section>
     <section class="section">
-      <h2>Outline weight</h2>
-      <p class="hint">Effective 3 November 2026. A full mock aims at this mix when the questions exist.</p>
-      <div class="domain-grid" style="margin-top:10px">${outline}</div>
+      <div class="head-row"><h2>Exam domains</h2><span class="meta">Share of the CISM exam · outline effective 3 Nov 2026</span></div>
+      <div class="mix" role="img" aria-label="Exam mix: ${mixLabel}">${mix}</div>
+      <div class="domain-cards">${cards}</div>
     </section>
-    <section class="section">
-      <h2>Domain 1 topics</h2>
-      <p class="hint">A 10-question drill. Open Practice for the whole topic, missed questions, or spaced repetition.</p>
-      <div class="stack">${topics}</div>
-    </section>`;
+    <div class="section split-2">
+      <section class="panel">
+        <h2>Keep going</h2>
+        <div class="menu">
+          ${quietLink('#/review', 'Review missed', String(model.missed))}
+          ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
+          ${quietLink('#/daily', 'Daily set in the app', 'five from your banks')}
+          ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
+        </div>
+        ${model.daily ? `<p class="meta">Published daily quiz: ${model.daily.streak} day streak · ${model.daily.points} pts · ${model.daily.completed} days logged here.</p>` : ''}
+      </section>
+      <section class="panel">
+        <div class="head-row"><h2>Domain 1 topics</h2><span class="meta">10-question drill</span></div>
+        <div class="topic-list">${topics}</div>
+      </section>
+    </div>`;
 }
 
 export function viewPractice(model) {
   const topics = model.topics.map((topic) => `
-    <div class="panel">
-      <div class="row" style="justify-content:space-between">
+    <div class="list-row">
+      <div class="list-main">
         <strong>${esc(topic.topic)}</strong>
-        <span class="hint">${topic.n} · ${esc(domainById(topic.domain)?.short || 'Untagged')}</span>
+        <span class="meta">${topic.n} · ${esc(domainById(topic.domain)?.short || 'Untagged')}</span>
       </div>
-      <div class="row" style="margin-top:8px">
-        <button class="btn small primary" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}">Drill 10</button>
+      <div class="row">
+        <button class="btn small" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}">Drill 10</button>
         <button class="btn small ghost" type="button" data-act="start" data-mode="practice" data-topic="${esc(topic.topic)}">All</button>
       </div>
     </div>`).join('');
   return `
+    <div class="split-2">
     <section>
-      <p class="kicker">Modes</p>
       <h1>Practice</h1>
-      <p class="hint">${model.questionCount} questions available${model.includePrivate ? ', including private banks' : ', public bank only'}.</p>
-      <label class="check hint" style="margin-top:10px"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks</label>
+      <p class="lede">${model.questionCount} questions available${model.includePrivate ? ', including private banks' : ', public bank only'}.</p>
+      <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks</label>
       <div class="stack">
-        <button class="btn primary" type="button" data-act="start" data-mode="practice">Practice all — untimed, instant feedback</button>
-        <a class="btn rose" href="#/mock">Timed mock exam</a>
-        <a class="btn teal" href="#/review">Review missed · ${model.missed}</a>
-        <a class="btn amber" href="#/srs">Spaced repetition · ${model.srsReady} ready</a>
-        <a class="btn" href="#/daily">Daily set of 5</a>
-        <a class="btn ghost" href="#/drill">Filter a drill by domain</a>
+        <button class="btn primary" type="button" data-act="start" data-mode="practice">Practice all <span class="btn-meta">untimed, instant feedback</span></button>
+      </div>
+      <div class="menu">
+        ${quietLink('#/mock', 'Timed mock exam', '1.6 min a question')}
+        ${quietLink('#/review', 'Review missed', String(model.missed))}
+        ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
+        ${quietLink('#/daily', 'Daily set of 5')}
+        ${quietLink('#/drill', 'Filter a drill by domain')}
       </div>
     </section>
-    <section class="section">
+    <section class="panel">
       <h2>By topic</h2>
-      <div class="list">${topics || '<p class="hint">No topics yet.</p>'}</div>
-    </section>`;
+      <div class="list">${topics || '<p class="meta">No topics yet.</p>'}</div>
+    </section>
+    </div>`;
 }
 
 export function viewMock(model) {
   const full = Math.min(150, model.questionCount);
   return `
     <section>
-      <p class="kicker">Timed</p>
       <h1>Mock exam</h1>
-      <p class="hint">The real exam is 150 questions in 240 minutes, about ${ (SEC_PER_QUESTION / 60).toFixed(1) } minutes each. Feedback waits until you submit. You can change an answer before Next. Unanswered questions are marked incorrect if you end or time out.</p>
-      <label class="check hint" style="margin-top:10px"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks (${model.questionCount} questions)</label>
+      <p class="lede">The real exam is 150 questions in 240 minutes, about ${(SEC_PER_QUESTION / 60).toFixed(1)} minutes each. Feedback waits until you submit. You can change an answer before Next. Unanswered questions are marked incorrect if you end or time out.</p>
+      <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks (${model.questionCount} questions)</label>
       <div class="stack">
-        <button class="btn rose" type="button" data-act="start-mock" data-preset="quick">Quick mock · 25 questions · 40:00</button>
-        <button class="btn primary" type="button" data-act="start-mock" data-preset="full">Full mock · ${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</button>
+        <button class="btn primary" type="button" data-act="start-mock" data-preset="quick">Quick mock <span class="btn-meta">25 questions · 40:00</span></button>
+        <button class="btn" type="button" data-act="start-mock" data-preset="full">Full mock <span class="btn-meta">${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</span></button>
       </div>
-      ${full < 150 ? `<p class="hint" style="margin-top:10px">The full set is shorter than 150 because your banks have ${model.questionCount} questions. The clock still uses 1.6 minutes each.</p>` : ''}
+      ${full < 150 ? `<p class="meta">The full set is shorter than 150 because your banks have ${model.questionCount} questions. The clock still uses 1.6 minutes each.</p>` : ''}
     </section>`;
 }
 
@@ -191,12 +262,11 @@ export function viewDrill(model) {
   )).join('');
   return `
     <section>
-      <p class="kicker">Drill</p>
       <h1>Ten questions, one slice.</h1>
-      <p class="hint">Instant feedback, same as practice. ${model.pool} questions match this filter.</p>
+      <p class="lede">Instant feedback, same as practice. ${model.pool} questions match this filter.</p>
       <div class="stack">
-        <label>Domain<select id="drill-domain">${domains}</select></label>
-        <label>Topic<select id="drill-topic">${topics}</select></label>
+        <label class="field">Domain<select id="drill-domain">${domains}</select></label>
+        <label class="field">Topic<select id="drill-topic">${topics}</select></label>
         <button class="btn primary" type="button" data-act="start-drill" ${model.pool ? '' : 'disabled'}>Start drill</button>
       </div>
     </section>`;
@@ -205,11 +275,10 @@ export function viewDrill(model) {
 export function viewReview(model) {
   return `
     <section>
-      <p class="kicker">Missed</p>
       <h1>Review what you got wrong.</h1>
-      <p class="hint">${model.missed ? `${model.missed} questions whose latest attempt was incorrect.` : 'Nothing in the miss pile. That is either a clean start or a clean sheet.'}</p>
+      <p class="lede">${model.missed ? `${model.missed} questions whose latest attempt was incorrect.` : 'Nothing in the miss pile. That is either a clean start or a clean sheet.'}</p>
       <div class="stack">
-        <button class="btn teal" type="button" data-act="start" data-mode="review" ${model.missed ? '' : 'disabled'}>Review missed</button>
+        <button class="btn primary" type="button" data-act="start" data-mode="review" ${model.missed ? '' : 'disabled'}>Review missed</button>
       </div>
     </section>`;
 }
@@ -217,11 +286,10 @@ export function viewReview(model) {
 export function viewSrs(model) {
   return `
     <section>
-      <p class="kicker">Spaced repetition</p>
       <h1>Due cards, then a few new ones.</h1>
-      <p class="hint">${model.due} due for review. This session also introduces up to 10 new cards (${model.ready} in the queue). Misses in other modes are scheduled too. After you check an answer, rate it Again, Good, or Easy.</p>
+      <p class="lede">${model.due} due for review. This session also introduces up to 10 new cards (${model.ready} in the queue). Misses in other modes are scheduled too. After you check an answer, rate it Again, Good, or Easy.</p>
       <div class="stack">
-        <button class="btn amber" type="button" data-act="start" data-mode="srs" ${model.ready ? '' : 'disabled'}>Start session</button>
+        <button class="btn primary" type="button" data-act="start" data-mode="srs" ${model.ready ? '' : 'disabled'}>Start session</button>
       </div>
     </section>`;
 }
@@ -229,13 +297,12 @@ export function viewSrs(model) {
 export function viewDaily(model) {
   return `
     <section>
-      <p class="kicker">Daily</p>
       <h1>Five for today.</h1>
-      <p class="hint">The published quiz lives at the same address every morning: <a href="daily/today.html">daily/today.html</a>, which opens <code>daily/day-N.html</code>. Answers there are stored with your other attempts.</p>
-      <p class="hint" style="margin-top:8px">This in-app set is a stable five from your banks for ${esc(model.today)}. Retaking it records another attempt.</p>
+      <p class="lede">The published quiz lives at the same address every morning: <a href="daily/today.html">daily/today.html</a>, which opens <code>daily/day-N.html</code>. Answers there are stored with your other attempts.</p>
+      <p class="lede">This in-app set is a stable five from your banks for ${esc(model.today)}. Retaking it records another attempt.</p>
       <div class="stack">
-        <a class="btn rose" href="daily/today.html">Open today’s published page</a>
         <button class="btn primary" type="button" data-act="start" data-mode="daily">Start the in-app five</button>
+        <a class="btn" href="daily/today.html">Open today’s published page</a>
       </div>
     </section>`;
 }
@@ -245,58 +312,71 @@ export function viewSession(session, now) {
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
-  const color = domainColor(question.domain);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
     let cls = 'opt';
+    let tag = '';
     if (!locked && session.selected === index) cls += ' selected';
-    if (locked && index === question.answer) cls += ' right';
-    else if (locked && index === session.selected) cls += ' wrong';
-    return `<button class="${cls}" type="button" data-act="pick" data-i="${index}" ${locked ? 'disabled' : ''}>
-      <span class="letter">${letter(index)}</span><span>${esc(option)}</span></button>`;
+    if (locked && index === question.answer) {
+      cls += ' right';
+      tag = `<span class="opt-tag">✓ ${index === session.selected ? 'Your answer, best' : 'Best answer'}</span>`;
+    } else if (locked && index === session.selected) {
+      cls += ' wrong';
+      tag = '<span class="opt-tag">✗ Your answer</span>';
+    } else if (locked) {
+      cls += ' other';
+    }
+    return `<button class="${cls}" type="button" data-act="pick" data-i="${index}" ${locked ? 'disabled' : `aria-pressed="${session.selected === index}"`}>
+      <span class="letter">${letter(index)}</span><span class="opt-text">${tag}${esc(option)}</span></button>`;
   }).join('');
   const rationales = (question.rationales || []).map((text, index) =>
     text ? `<li><strong>${letter(index)}.</strong> ${esc(text)}</li>` : ''
   ).join('');
   const left = remainingMs(session, now);
+  const last = session.index === session.questions.length - 1;
   const actions = session.mode === 'mock'
-    ? `<button class="btn rose" type="button" data-act="mock-next" ${session.selected == null ? 'disabled' : ''}>${session.index === session.questions.length - 1 ? 'Submit exam' : 'Next question'}</button>
+    ? `<button class="btn primary" type="button" data-act="mock-next" ${session.selected == null ? 'disabled' : ''}>${last ? 'Submit exam' : 'Next question'}</button>
        <button class="btn ghost" type="button" data-act="end-mock">End exam now</button>`
     : (locked
       ? (session.mode === 'srs'
-        ? `<div class="row">
-            <button class="btn bad" type="button" data-act="rate" data-grade="again">Again</button>
-            <button class="btn good" type="button" data-act="rate" data-grade="good">Good</button>
-            <button class="btn primary" type="button" data-act="rate" data-grade="easy">Easy</button>
+        ? `<div class="rate" role="group" aria-label="How well did you know it?">
+            <button class="btn" type="button" data-act="rate" data-grade="again">Again</button>
+            <button class="btn primary" type="button" data-act="rate" data-grade="good">Good</button>
+            <button class="btn" type="button" data-act="rate" data-grade="easy">Easy</button>
           </div>`
-        : `<button class="btn primary" type="button" data-act="next">${session.index === session.questions.length - 1 ? 'See results' : 'Next question'}</button>`)
+        : `<button class="btn primary" type="button" data-act="next">${last ? 'See results' : 'Next question'}</button>`)
       : `<button class="btn primary" type="button" data-act="check" ${session.selected == null ? 'disabled' : ''}>Check answer</button>`);
   return `
     <div class="progress">
-      <div>
-        <div class="kicker">${esc(session.label)}</div>
+      <div class="progress-text">
+        <span class="meta">${esc(session.label)}</span>
         <strong>Question ${session.index + 1} of ${session.questions.length}</strong>
       </div>
-      ${left == null ? '' : `<div class="clock" id="clock">${clock(left)}</div>`}
+      ${left == null ? '' : `<div class="clock" id="clock" role="timer" aria-label="Time left">${clock(left)}</div>`}
     </div>
-    <article class="paper" style="--accent:${color}">
-      <div class="row">
-        <span class="pill" style="background:${color};color:#1a1024">${domain ? domain.emoji + ' ' + esc(domain.short) : 'Untagged'}</span>
-        ${question.topic ? `<span class="pill" style="background:#2a160c">${esc(question.topic)}</span>` : ''}
-        ${question.style ? `<span class="pill" style="background:#2a160c">${esc(question.style)}</span>` : ''}
-      </div>
+    <div class="session${locked ? ' is-locked' : ''}">
+    <div class="q-main">
+    <article class="paper${locked ? ' pinned' : ''}">
+      <p class="paper-meta"><span class="dot" style="${dstyle(domain)}" aria-hidden="true"></span>${domain ? esc(domain.short) : 'Untagged'}${question.topic ? ` · ${esc(question.topic)}` : ''}${question.style ? ` · ${esc(question.style)}` : ''}</p>
       <div class="stem">${esc(question.stem)}</div>
     </article>
-    <div class="stack">${options}</div>
-    ${session.selections.length > 1 && !locked ? '<p class="hint" style="margin-top:8px">Answer changed. The first choice and the one you submit are both recorded.</p>' : ''}
-    ${locked ? `<section class="feedback" style="margin-top:12px">
-      <div class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'That’s the best call.' : `The best answer is ${letter(question.answer)}.`}</div>
-      <p style="margin-top:8px">${esc(question.explanation)}</p>
-      ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
-      ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
-      ${rationales ? `<ul class="rationales">${rationales}</ul>` : ''}
+    <div class="opts${locked ? ' locked' : ''}">${options}</div>
+    </div>
+    <div class="q-side">
+    ${session.selections.length > 1 && !locked ? '<p class="meta">Answer changed. The first choice and the one you submit are both recorded.</p>' : ''}
+    ${!locked && session.mode !== 'mock' ? '<p class="meta q-hint">Pick the best answer, then check it.</p>' : ''}
+    ${locked ? `<section class="feedback" aria-live="polite">
+      <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
+      <p class="explain">${esc(question.explanation)}</p>
+      ${question.hook || question.trap ? `<div class="notes">
+        ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
+        ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
+      </div>` : ''}
+      ${rationales ? `<details class="why"><summary>Why each option</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
-    <div class="stack">${actions}</div>`;
+    <div class="actions">${actions}</div>
+    </div>
+    </div>`;
 }
 
 function viewSummary(session) {
@@ -308,24 +388,26 @@ function viewSummary(session) {
     const attempt = session.log[index];
     const correct = Boolean(attempt?.correct);
     const skipped = Boolean(attempt?.skipped);
-    const status = skipped ? 'Unanswered' : (correct ? 'Correct' : 'Not this one');
+    const status = skipped ? 'Unanswered' : (correct ? '✓ Correct' : '✗ Not this one');
     return `<details class="miss" ${correct ? '' : 'open'}>
-      <summary>Q${index + 1} · ${esc(question.topic || 'Question')} · ${status}</summary>
-      <p style="margin-top:8px">${esc(question.stem)}</p>
-      <p style="margin-top:8px"><strong>Best answer:</strong> ${letter(question.answer)}. ${esc(question.options[question.answer])}</p>
+      <summary><span>Q${index + 1} · ${esc(question.topic || 'Question')}</span><span class="${correct ? 'good' : 'bad'}">${status}</span></summary>
+      <p class="miss-stem">${esc(question.stem)}</p>
+      <p><strong>Best answer:</strong> ${letter(question.answer)}. ${esc(question.options[question.answer])}</p>
       ${attempt?.choiceText ? `<p><strong>You chose:</strong> ${esc(attempt.choiceText)}</p>` : ''}
-      <p style="margin-top:8px">${esc(question.explanation)}</p>
-      ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
-      ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
+      <p class="explain">${esc(question.explanation)}</p>
+      ${question.hook || question.trap ? `<div class="notes">
+        ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
+        ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
+      </div>` : ''}
     </details>`;
   }).join('');
   return `
     <section>
-      <p class="kicker">${esc(session.label)}</p>
+      <p class="meta">${esc(session.label)}</p>
       <h1>Results</h1>
       <div class="score">${score.correct}/${score.total}</div>
       <p>${pctLabel(score.accuracy)} · ${score.skipped ? `${score.skipped} unanswered, counted incorrect` : 'every question answered'}</p>
-      ${session.mode === 'mock' ? `<p class="hint" style="margin-top:8px">Time ${clock(used)} of ${clock(session.allottedMs || 0)}. Pace ${pace == null ? '—' : (pace >= 60 ? (pace / 60).toFixed(1) + ' min/q' : Math.round(pace) + 's/q')} — ${within ? 'within' : 'slower than'} the 1.6 min exam pace.</p>` : ''}
+      ${session.mode === 'mock' ? `<p class="meta">Time ${clock(used)} of ${clock(session.allottedMs || 0)}. Pace ${paceShort(pace)} — ${within ? 'within' : 'slower than'} the 1.6 min exam pace.</p>` : ''}
       <div class="stack">
         <a class="btn primary" href="#/dashboard">See this on the dashboard</a>
         <a class="btn ghost" href="#/practice">Practice something else</a>
@@ -337,204 +419,208 @@ function viewSummary(session) {
 export function viewDashboard(model) {
   const stats = model.stats;
   const domains = stats.byDomain.map((domain) => `
-    <article class="domain" style="--c:${domain.color}">
-      <div class="kicker">${domain.emoji} ${esc(domain.short)} · ${Math.round(domain.weight * 100)}% of the exam</div>
-      <div class="estimate">${domain.estimate == null ? '—' : domain.estimate}</div>
-      <p>${readinessNote(domain)}</p>
-      <p class="hint" style="margin-top:6px">Accuracy ${pctLabel(domain.accuracy)} · ${domain.n} attempts · median ${humanTime(domain.medianMs)}</p>
-      <div class="meter"><i style="width:${domain.accuracy == null ? 0 : Math.round(domain.accuracy * 100)}%"></i></div>
+    <article class="dcard" style="${dstyle(domain)}">
+      <p class="dcard-head"><span class="dot" aria-hidden="true"></span>${esc(domain.short)}<span class="meta">${Math.round(domain.weight * 100)}%</span></p>
+      <div class="estimate${domain.estimate == null ? ' none' : ''}">${domain.estimate == null ? 'Not enough yet' : domain.estimate}</div>
+      <p class="meta">${readinessNote(domain)}</p>
+      <dl class="dcard-stats">
+        <div><dt>Accuracy</dt><dd>${pctLabel(domain.accuracy)}</dd></div>
+        <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
+      </dl>
     </article>`).join('');
   const topicRows = stats.byTopic.slice(0, 12).map((topic) => ({
-    label: topic.topic.slice(0, 14),
+    label: topic.topic,
     value: topic.accuracy == null ? 0 : Math.round(topic.accuracy * 100),
-    display: topic.n ? pctLabel(topic.accuracy) : '—',
-    color: topic.accuracy == null ? '#6b6280' : topic.accuracy >= 0.75 ? '#34d399' : topic.accuracy >= 0.5 ? '#FBBF24' : '#FB7185'
+    display: `${topic.n ? pctLabel(topic.accuracy) : '—'} · ${topic.n}`,
+    color: domainById(topic.domain)?.color,
+    deep: domainById(topic.domain)?.deep
   }));
   const dayBars = stats.days.map((day) => ({
-    label: day.date.slice(8),
-    value: day.n,
-    color: '#A78BFA'
+    label: new Date(`${day.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+    title: day.date,
+    value: day.n
   }));
   const trend = stats.days.map((day) => ({
     label: day.date,
-    tick: day.date.slice(5),
+    tick: new Date(`${day.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
     value: day.n ? day.accuracy : null
   }));
-  const areaList = (rows, empty) => rows.length
-    ? rows.map((topic) => `<div class="statline"><span>${esc(topic.topic)}</span><strong>${pctLabel(topic.accuracy)} · ${topic.n}</strong></div>`).join('')
-    : `<p class="hint">${empty}</p>`;
+  const trendChart = lineChart(trend);
+  const areaList = (rows) => rows.map((topic) =>
+    `<div class="statline"><span>${esc(topic.topic)}</span><strong>${pctLabel(topic.accuracy)} <span class="meta">· ${topic.n}</span></strong></div>`
+  ).join('');
+  const strong = areaList(stats.areas.strong);
+  const weak = areaList(stats.areas.weak);
   const misses = stats.mistakes.repeatedMisses.map((miss) => `
-    <article class="panel">
-      <div class="kicker">${miss.count} miss${miss.count === 1 ? '' : 'es'} · ${esc(miss.topic || 'Question')}</div>
-      <p>${esc(miss.stem || miss.questionId)}</p>
-      ${miss.choiceText ? `<p class="hint" style="margin-top:6px">Last wrong choice: ${esc(miss.choiceText)}</p>` : ''}
-      ${miss.trap ? `<div class="trap"><span>Trap</span>${esc(miss.trap)}</div>` : ''}
-    </article>`).join('');
+    <li class="miss-row">
+      <div class="miss-top"><strong>${esc(miss.topic || 'Question')}</strong><span class="count">${miss.count}×</span></div>
+      ${miss.trap ? `<p class="clamp" title="${esc(miss.trap)}"><span class="meta">Trap:</span> ${esc(miss.trap)}</p>` : (miss.stem ? `<p class="clamp" title="${esc(miss.stem)}">${esc(miss.stem)}</p>` : '')}
+    </li>`).join('');
   const distractors = stats.mistakes.distractors.map((row) =>
-    `<div class="statline"><span>${esc(row.text.slice(0, 140))}</span><strong>${row.count}</strong></div>`
+    `<div class="statline"><span class="clamp" title="${esc(row.text)}">${esc(row.text)}</span><strong>${row.count}×</strong></div>`
   ).join('');
   const mocks = stats.mocks.map((mock) => `
-    <article class="panel">
-      <div class="kicker">${esc(mock.label || 'Mock')} · ${esc((mock.finishedAt || '').slice(0, 10))}</div>
-      <h3>${mock.correct}/${mock.questionCount} · ${pctLabel(mock.accuracy)}</h3>
-      <p class="hint">${paceText(mock)}. Clock ${humanTime(mock.timeMs)} of ${humanTime(mock.allottedMs)}.</p>
-    </article>`).join('');
+    <tr>
+      <td>${esc(mock.label || 'Mock')}<span class="meta">${esc((mock.finishedAt || '').slice(0, 10))}</span></td>
+      <td class="num">${mock.correct}/${mock.questionCount}<span class="meta">${pctLabel(mock.accuracy)}</span></td>
+      <td class="num ${mock.paceSec == null ? '' : (mock.withinPace ? 'good' : 'bad')}">${paceShort(mock.paceSec)}<span class="meta">${mock.paceSec == null ? '' : (mock.withinPace ? 'within 1.6' : 'over 1.6')}</span></td>
+    </tr>`).join('');
   const slow = stats.slowestTopics.map((topic) =>
-    `<div class="statline"><span>${esc(topic.topic)}</span><strong>${humanTime(topic.medianMs)} median</strong></div>`
+    `<div class="statline"><span>${esc(topic.topic)}</span><strong>${humanTime(topic.medianMs)}</strong></div>`
   ).join('');
+  const t = stats.timing;
+  const timeMax = Math.max(SEC_PER_QUESTION * 1000, t.medianCorrectMs || 0, t.medianWrongMs || 0);
+  const timeBar = (ms) => ms == null ? 0 : Math.round((ms / timeMax) * 100);
   return `
-    <section>
-      <p class="kicker">${esc(stats.readiness.label)}</p>
-      <h1>${stats.readiness.overall == null ? 'Not enough yet' : stats.readiness.overall}</h1>
-      <p>Overall study readiness across domains that have an estimate (${stats.readiness.domainsPracticed} of 4). Weights follow the exam outline and are renormalized over the domains you have actually practiced. This is not an ISACA scaled score.</p>
-      <div class="callout"><strong>Estimate, not a prediction</strong> ISACA reports the real exam on a 200–800 scale. Nothing here forecasts that number. Five attempts in a domain unlock a rough study estimate; more attempts and broader coverage raise confidence.</div>
+    <div class="dash">
+    <section class="panel span2 readiness">
+      <div class="ready-main">
+        <p class="meta">${esc(stats.readiness.label)}</p>
+        <h1>${stats.readiness.overall == null ? 'Not enough yet' : stats.readiness.overall}</h1>
+        <p class="caption">Study estimate, not an exam score. ISACA reports the real exam on a 200–800 scale; nothing here forecasts it.</p>
+        <p class="meta">Weighted by the exam outline over the ${stats.readiness.domainsPracticed} of 4 domains with an estimate. Five attempts in a domain unlock its estimate.</p>
+      </div>
+      <div class="dgrid">${domains}</div>
     </section>
-    <section class="section domain-grid">${domains}</section>
-    <section class="section split">
-      <article class="panel" style="display:grid;justify-items:center">
-        ${donut(stats.overall.accuracy, '#A78BFA', 'Accuracy')}
-        <p class="hint">${stats.overall.correct} correct of ${stats.overall.n}</p>
-      </article>
-      <article class="panel">
-        <h2>Time</h2>
-        <div class="statline"><span>Median</span><strong>${humanTime(stats.timing.medianMs)}</strong></div>
-        <div class="statline"><span>Average</span><strong>${humanTime(stats.timing.avgMs)}</strong></div>
-        <div class="statline"><span>Median when correct</span><strong>${humanTime(stats.timing.medianCorrectMs)}</strong></div>
-        <div class="statline"><span>Median when wrong</span><strong>${humanTime(stats.timing.medianWrongMs)}</strong></div>
-        <p class="hint" style="margin-top:8px">${timingSentence(stats.timing)} Exam pace is 1.6 min (96s) per question.</p>
-      </article>
+    <section class="panel">
+      <h2>Time per question</h2>
+      <div class="statline"><span>Accuracy</span><strong>${pctLabel(stats.overall.accuracy)} <span class="meta">· ${stats.overall.correct} of ${stats.overall.n}</span></strong></div>
+      <div class="statline"><span>Median · average</span><strong>${humanTime(t.medianMs)} · ${humanTime(t.avgMs)}</strong></div>
+      <ul class="bars timebars">
+        <li class="bar-row" style="--c:var(--good);--cd:var(--good)"><span class="bar-label">✓ When correct</span><span class="bar-value">${humanTime(t.medianCorrectMs)}</span><span class="bar-track" aria-hidden="true"><i style="width:${timeBar(t.medianCorrectMs)}%"></i><b style="left:${timeBar(SEC_PER_QUESTION * 1000)}%"></b></span></li>
+        <li class="bar-row" style="--c:var(--bad);--cd:var(--bad)"><span class="bar-label">✗ When wrong</span><span class="bar-value">${humanTime(t.medianWrongMs)}</span><span class="bar-track" aria-hidden="true"><i style="width:${timeBar(t.medianWrongMs)}%"></i><b style="left:${timeBar(SEC_PER_QUESTION * 1000)}%"></b></span></li>
+      </ul>
+      <p class="meta">${timingSentence(t)} The tick is the exam pace, 1.6 min (96s).</p>
     </section>
-    <section class="section">
-      <h2>Accuracy by day</h2>
-      <div class="chart">${lineChart(trend)}</div>
+    <section class="panel">
+      <div class="head-row"><h2>Questions per day</h2><span class="meta">Last 14 days</span></div>
+      ${columns(dayBars)}
+      <p class="meta">Streak ${stats.streak.current} · longest ${stats.streak.longest}</p>
+      ${trendChart ? `<h3>Accuracy by day</h3>${trendChart}` : ''}
     </section>
-    <section class="section">
-      <h2>Questions per day</h2>
-      <p class="hint">Last 14 days. Streak ${stats.streak.current} (longest ${stats.streak.longest}).</p>
-      <div class="chart">${columns(dayBars)}</div>
+    <section class="panel">
+      <div class="head-row"><h2>Accuracy by topic</h2><span class="meta">Worst first</span></div>
+      ${topicRows.length ? hbars(topicRows, { max: 100 }) : '<p class="meta">Topics appear after the first attempt.</p>'}
     </section>
-    <section class="section">
-      <h2>Accuracy by topic</h2>
-      ${topicRows.length ? `<div class="chart">${hbars(topicRows, { max: 100 })}</div>` : '<p class="hint">Topics appear after the first attempt.</p>'}
-    </section>
-    <section class="section split">
-      <article class="panel"><h2>Stronger</h2>${areaList(stats.areas.strong, 'Needs at least 3 attempts in a topic, at 70% or better.')}</article>
-      <article class="panel"><h2>Weaker</h2>${areaList(stats.areas.weak, 'Needs at least 3 attempts in a topic under 80%.')}</article>
-    </section>
-    <section class="section">
-      <h2>Slowest topics</h2>
-      <div class="panel">${slow || '<p class="hint">Needs at least 3 timed attempts in a topic.</p>'}</div>
-    </section>
-    <section class="section">
+    ${strong || weak || slow ? `<section class="panel">
+      ${weak ? `<h2>Weaker</h2>${weak}` : ''}
+      ${strong ? `<h2>Stronger</h2>${strong}` : ''}
+      ${slow ? `<h2>Slowest topics</h2>${slow}` : ''}
+    </section>` : ''}
+    <section class="panel">
       <h2>Mistake patterns</h2>
-      <p class="hint">${stats.mistakes.changed} answer${stats.mistakes.changed === 1 ? '' : 's'} changed before submit${stats.mistakes.changed ? `, ${pctLabel(stats.mistakes.changedAccuracy)} of those correct` : ''}.</p>
-      <div class="list" style="margin-top:10px">${misses || '<p class="hint">Repeated misses show up here, with the trap you keep meeting.</p>'}</div>
-      ${distractors ? `<h3 style="margin-top:14px">Wrong choices you pick most</h3><div class="panel">${distractors}</div>` : ''}
+      <p class="meta">${stats.mistakes.changed} answer${stats.mistakes.changed === 1 ? '' : 's'} changed before submit${stats.mistakes.changed ? `, ${pctLabel(stats.mistakes.changedAccuracy)} of those correct` : ''}.</p>
+      ${misses ? `<ul class="misses">${misses}</ul>` : '<p class="meta">Repeated misses show up here, with the trap you keep meeting.</p>'}
+      ${distractors ? `<h3>Wrong choices you pick most</h3>${distractors}` : ''}
     </section>
-    <section class="section">
+    <section class="panel">
       <h2>Mock exam history</h2>
-      <div class="list">${mocks || '<p class="hint">No finished mocks yet. A quick mock is 25 questions and 40 minutes.</p>'}</div>
-    </section>`;
+      ${mocks ? `<table class="mocks"><thead><tr><th>Mock</th><th class="num">Score</th><th class="num">Pace</th></tr></thead><tbody>${mocks}</tbody></table>` : '<p class="meta">No finished mocks yet. A quick mock is 25 questions and 40 minutes.</p>'}
+    </section>
+    </div>`;
 }
 
 export function viewBanks(model) {
   const banks = model.banks.map((bank) => `
-    <article class="panel">
-      <h3>${esc(bank.name)}</h3>
-      <p class="hint">${bank.questions.length} private questions · ${esc((bank.createdAt || '').slice(0, 10))}</p>
-      <div class="row" style="margin-top:8px">
-        <button class="btn small primary" type="button" data-act="practice-bank" data-bank="${esc(bank.id)}">Practice</button>
-        <button class="btn small ghost" type="button" data-act="delete-bank" data-bank="${esc(bank.id)}">Delete</button>
+    <div class="list-row">
+      <div class="list-main">
+        <strong>${esc(bank.name)}</strong>
+        <span class="meta">${bank.questions.length} private questions · ${esc((bank.createdAt || '').slice(0, 10))}</span>
       </div>
-    </article>`).join('');
+      <div class="row">
+        <button class="btn small" type="button" data-act="practice-bank" data-bank="${esc(bank.id)}">Practice</button>
+        <button class="btn small ghost danger" type="button" data-act="delete-bank" data-bank="${esc(bank.id)}">Delete</button>
+      </div>
+    </div>`).join('');
   const errors = model.importErrors.slice(0, 8).map((error) => `<li>${esc(error)}</li>`).join('');
   return `
+    <div class="split-2">
     <section>
-      <p class="kicker">Question banks</p>
       <h1>Bring your own.</h1>
-      <aside class="rights">
-        <strong>Only import questions you have the right to use.</strong>
-        <p style="margin-top:6px">Imported banks stay on this browser, or in your account if you are signed in. This app never publishes or shares them. Do not import ISACA QAE items, Review Manual text, course banks, or exam dumps.</p>
+      <aside class="rights" role="note">
+        <strong><span aria-hidden="true">⚠</span> Only import questions you have the right to use.</strong>
+        <p>Imported banks stay on this browser, or in your account if you are signed in. This app never publishes or shares them. Do not import ISACA QAE items, Review Manual text, course banks, or exam dumps.</p>
       </aside>
       <div class="stack">
-        <label>Bank name (optional)<input id="bank-name" type="text" maxlength="80" placeholder="My notes"/></label>
-        <label>CSV or JSON file<input class="file" id="bank-file" data-act="import-bank" type="file" accept=".csv,.json,text/csv,application/json"/></label>
+        <label class="field">Bank name (optional)<input id="bank-name" type="text" maxlength="80" placeholder="My notes"/></label>
+        <label class="field">CSV or JSON file<input class="file" id="bank-file" data-act="import-bank" type="file" accept=".csv,.json,text/csv,application/json"/></label>
         <div class="row">
           <a class="btn small ghost" href="data/sample-bank.csv" download>Sample CSV</a>
           <a class="btn small ghost" href="data/sample-bank.json" download>Sample JSON</a>
         </div>
       </div>
       ${errors ? `<ul class="errors">${errors}</ul>` : ''}
-      <details class="panel" style="margin-top:14px">
-        <summary><strong>Schema</strong></summary>
-        <p class="hint" style="margin-top:8px">CSV columns: stem, option_a, option_b, option_c, option_d, answer, and optionally explanation, rationale_a–d, domain (1–4 or a name), tags (split on |), topic, source, trap, hook, id. answer is A–D, 1–4, or the exact option text.</p>
-        <p class="hint" style="margin-top:8px">JSON is a questions array, or { "name", "questions": [...] }. Each question needs stem, options (four strings, or A–D), and answer. JSON numbers are 0–3. Letters A–D work in both formats.</p>
+      <details class="why">
+        <summary>File format</summary>
+        <p class="meta">CSV columns: stem, option_a, option_b, option_c, option_d, answer, and optionally explanation, rationale_a–d, domain (1–4 or a name), tags (split on |), topic, source, trap, hook, id. answer is A–D, 1–4, or the exact option text.</p>
+        <p class="meta">JSON is a questions array, or { "name", "questions": [...] }. Each question needs stem, options (four strings, or A–D), and answer. JSON numbers are 0–3. Letters A–D work in both formats.</p>
       </details>
     </section>
-    <section class="section">
+    <div>
+    <section class="panel">
       <h2>Public bank</h2>
-      <p class="hint">${model.publicCount} original Domain 1 questions ship with the app. They are not from the ISACA QAE or Review Manual.</p>
+      <p class="meta">${model.publicCount} original Domain 1 questions ship with the app. They are not from the ISACA QAE or Review Manual.</p>
     </section>
-    <section class="section">
+    <section class="panel">
       <h2>Private banks</h2>
-      <div class="list">${banks || '<p class="hint">None yet. The sample file is a safe thing to try — it is original template text, not exam content.</p>'}</div>
+      <div class="list">${banks || '<p class="meta">None yet. The sample file is a safe thing to try — it is original template text, not exam content.</p>'}</div>
     </section>
-    <section class="section">
+    <section class="panel">
       <h2>Your data</h2>
-      <p class="hint">Export is attempts, mock history, spaced-repetition state, and private banks. It does not include the public bank.</p>
+      <p class="meta">Export is attempts, mock history, spaced-repetition state, and private banks. It does not include the public bank.</p>
       <div class="stack">
-        <button class="btn primary" type="button" data-act="export">Download my data</button>
-        <label>Restore a data export<input class="file" id="restore-file" data-act="restore" type="file" accept=".json,application/json"/></label>
+        <button class="btn" type="button" data-act="export">Download my data</button>
+        <label class="field">Restore a data export<input class="file" id="restore-file" data-act="restore" type="file" accept=".json,application/json"/></label>
       </div>
-    </section>`;
+    </section>
+    </div>
+    </div>`;
 }
 
 export function viewAccount(model) {
   if (!model.authEnabled) {
     return `
       <section>
-        <p class="kicker">Account</p>
         <h1>Saved in this browser.</h1>
-        <p>Accounts are not configured on this copy, so nothing here can sign you in. Practice, stats, and private banks still work. They stay in local storage on this device until you add a free Supabase project.</p>
-        <div class="panel" style="margin-top:14px">
+        <p class="lede">Accounts are not configured on this copy, so nothing here can sign you in. Practice, stats, and private banks still work. They stay in local storage on this device until you add a free Supabase project.</p>
+        <div class="panel">
           <p>The owner fills <code>js/config.js</code> with a project URL and the anon key, then runs <code>supabase/migrations/001_init.sql</code>. The anon key is public. Row Level Security is what keeps banks private. Steps are in the README.</p>
         </div>
         <div class="stack">
-          <button class="btn ghost" type="button" data-act="clear-guest">Erase this browser’s data</button>
+          <button class="btn ghost danger" type="button" data-act="clear-guest">Erase this browser’s data</button>
         </div>
       </section>`;
   }
   if (!model.user) {
     return `
       <section>
-        <p class="kicker">Account</p>
         <h1>Sign in to keep progress.</h1>
-        <p class="hint">Email a magic link, or use GitHub or Google if those providers are turned on in the Supabase project. Guest progress can move onto the account after you sign in.</p>
+        <p class="lede">Email a magic link, or use GitHub or Google if those providers are turned on in the Supabase project. Guest progress can move onto the account after you sign in.</p>
         ${model.accountMessage ? `<p class="toast">${esc(model.accountMessage)}</p>` : ''}
         <form class="stack" data-act="magic">
-          <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"/></label>
+          <label class="field">Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"/></label>
           <button class="btn primary" type="submit">Email me a sign-in link</button>
         </form>
         <div class="stack">
-          <button class="btn ghost" type="button" data-act="oauth" data-provider="github">Continue with GitHub</button>
-          <button class="btn ghost" type="button" data-act="oauth" data-provider="google">Continue with Google</button>
+          <button class="btn" type="button" data-act="oauth" data-provider="github">Continue with GitHub</button>
+          <button class="btn" type="button" data-act="oauth" data-provider="google">Continue with Google</button>
         </div>
       </section>`;
   }
   return `
     <section>
-      <p class="kicker">Signed in</p>
+      <p class="meta">Signed in</p>
       <h1>${esc(model.user.email || 'Account')}</h1>
-      <p class="hint">Attempts and private banks sync to your Supabase project. This browser also keeps a copy so a blip doesn’t eat a session.</p>
+      <p class="lede">Attempts and private banks sync to your Supabase project. This browser also keeps a copy so a blip doesn’t eat a session.</p>
       ${model.accountMessage ? `<p class="toast">${esc(model.accountMessage)}</p>` : ''}
-      ${model.migration ? `<div class="panel" style="margin-top:12px">
+      ${model.migration ? `<div class="panel">
         <p>Guest data on this browser is not all in the account yet (${model.migration.attempts.length} attempts, ${model.migration.banks.length} banks).</p>
-        <label class="check" style="margin-top:8px"><input id="clear-guest" type="checkbox" checked/> Remove the browser-only copy after saving</label>
-        <button class="btn primary" type="button" data-act="migrate" style="margin-top:8px">Save guest data to this account</button>
+        <label class="check"><input id="clear-guest" type="checkbox" checked/> Remove the browser-only copy after saving</label>
+        <button class="btn primary" type="button" data-act="migrate">Save guest data to this account</button>
       </div>` : ''}
       <div class="stack">
-        <button class="btn ghost" type="button" data-act="sign-out">Sign out</button>
-        <button class="btn bad" type="button" data-act="delete-cloud">Delete my cloud data</button>
+        <button class="btn" type="button" data-act="sign-out">Sign out</button>
+        <button class="btn ghost danger" type="button" data-act="delete-cloud">Delete my cloud data</button>
       </div>
     </section>`;
 }
