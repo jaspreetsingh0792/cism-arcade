@@ -1,8 +1,10 @@
-# CISM Practice
+# ExamTrap
 
-Free, open-source exam practice for [CISM](https://www.isaca.org/credentialing/cism). Four domains, instant explanations, a stats dashboard, and optional accounts. No build step. It runs as a static site, including on GitHub Pages, before any backend keys are set.
+Free, open-source practice for [CISM](https://www.isaca.org/credentialing/cism), [CISA](https://www.isaca.org/credentialing/cisa) and [CISSP](https://www.isc2.org/certifications/cissp), live at [examtrap.com](https://examtrap.com). Every answer explains the trap behind the wrong options. Instant explanations, a stats dashboard, timed mocks, and optional accounts. The app has no build step and runs as a static site before any backend keys are set.
 
-**Unofficial.** Not affiliated with or endorsed by ISACA. CISM® is a trademark of ISACA. The built-in questions are original practice items, not ISACA QAE or Review Manual content. Readiness figures are study estimates. They are not a prediction of the 200–800 scaled score.
+**Unofficial.** Not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks; CISSP® is a registered mark of ISC2, Inc. The built-in questions are original practice items, not exam, QAE, Review Manual or Official Practice Test content. Readiness figures are study estimates, not a prediction of any exam score.
+
+Launching or running the site: [LAUNCH.md](LAUNCH.md) · agent team: [agents/](agents/README.md) · self-hosted services: [ops/coolify](ops/coolify/README.md) · outreach: [marketing/](marketing/channels.md)
 
 ![Practice, with the explanation, trap, and memory hook](docs/screenshots/practice.png)
 
@@ -51,7 +53,9 @@ Answering there records an attempt in the same store as the dashboard.
 
 CISM, CISA and CISSP are built in. Pick one from the menu at the top, or link to it directly with `?exam=cism`, `?exam=cisa` or `?exam=cissp`; the app remembers the last one used. Each exam keeps its own stats, mocks and private banks. Attempts saved before exams existed count as CISM.
 
-CISM ships with 103 original questions. CISA and CISSP have none yet (`data/exams/*.json`), so until a bank is added they work with banks you import.
+CISM ships with 103 original questions, CISSP with 24 and CISA with 15 (`data/exams/*.json`). The question writer agent adds more each week through reviewed pull requests.
+
+The guide pages (`/cism/`, `/cisa/`, `/cissp/` and one page per topic), `sitemap.xml` and `robots.txt` are built from the banks by `node scripts/build-pages.mjs`. The deploy workflow runs it, so the built files are not committed.
 
 To add an exam, add an entry to `EXAMS` in [`js/domains.js`](js/domains.js) (outline, weights that sum to 1, question count and minutes, the owner's trademark line and score scale) and a bank file under `data/exams/`. `npm test` checks every entry.
 

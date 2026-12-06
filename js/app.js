@@ -1,8 +1,9 @@
 import { CONFIG } from './config.js';
+import { startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo } from './auth.js';
 import { summarize } from './analytics.js';
 import { dayKey, esc, uid } from './format.js';
-import { EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
+import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
 import { buildQueue, countMissed, mockAllottedMs, srsQueue } from './queue.js';
 import {
@@ -60,7 +61,7 @@ function pickExam() {
   const exam = setExam(examById(fromUrl) ? fromUrl : saved);
   try { localStorage.setItem(EXAM_KEY, exam.id); } catch {}
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
-  document.title = `${exam.name} Practice — unofficial exam practice`;
+  document.title = `ExamTrap · ${exam.name} practice questions (unofficial)`;
 }
 
 const mine = (record) => examOf(record) === EXAM.id;
@@ -173,7 +174,7 @@ function model() {
     const rows = state.publicQuestions.filter((question) => question.topic === topic.topic);
     return { ...topic, total: rows.length, seen: rows.filter((question) => seen.has(question.id)).length };
   });
-  const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  const domainCounts = Object.fromEntries(DOMAINS.map((domain) => [domain.id, 0]));
   for (const question of all) {
     if (domainCounts[question.domain] != null) domainCounts[question.domain] += 1;
   }
@@ -246,6 +247,7 @@ function render() {
     migration: data.migration && !state.hideMigration,
     dialog: state.dialog
   });
+  trackView(EXAM.id, route);
   armTimer();
 }
 
@@ -305,6 +307,9 @@ function remember(attempt, grade) {
   state.store = withAttempt(state.store, attempt);
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
+  const answered = state.store.attempts.filter(mine).length;
+  if (answered === 1) trackEvent('first-answer', { exam: EXAM.id });
+  if (answered === 5) trackEvent('five-answers', { exam: EXAM.id });
   const card = state.store.srs[key];
   cloud(async (supabase, userId) => {
     await pushAttempt(supabase, attempt, userId);
@@ -330,6 +335,7 @@ function finishMock(session) {
   };
   state.store = withSession(state.store, record);
   persist();
+  trackEvent('mock-finished', { exam: EXAM.id, questions: session.questions.length });
   sessionStorage.removeItem(LIVE);
   cloud(async (supabase, userId) => {
     await pushSession(supabase, record, userId);
@@ -757,6 +763,7 @@ async function onSubmit(event) {
     email,
     options: { emailRedirectTo: redirectTo() }
   });
+  if (!error) trackEvent('sign-in-requested', { exam: EXAM.id });
   state.accountMessage = error ? error.message : 'Check your email for the sign-in link. It expires after a short while.';
   render();
 }
@@ -826,6 +833,7 @@ function onHash() {
 
 async function boot() {
   pickExam();
+  startAnalytics(CONFIG);
   state.store = loadStore(localStorage, GUEST_KEY);
   state.savedSession = loadLive();
   try {

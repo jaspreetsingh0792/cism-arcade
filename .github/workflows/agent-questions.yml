@@ -1,0 +1,60 @@
+name: "Agent: question writer"
+
+on:
+  schedule:
+    - cron: "0 5 * * 2"
+  workflow_dispatch:
+    inputs:
+      exam:
+        description: "cissp, cisa or cism (empty runs all three)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        exam: [cissp, cisa, cism]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Skip exams not asked for
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.exam }}" ] && [ "${{ github.event.inputs.exam }}" != "${{ matrix.exam }}" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.pick.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.skip != 'true'
+        with:
+          node-version: 22
+      - if: steps.pick.outputs.skip != 'true'
+        run: git config user.name "examtrap-agent" && git config user.email "agent@examtrap.com"
+      - name: Write questions
+        if: steps.pick.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the ExamTrap question writer for EXAM=${{ matrix.exam }}. Read agents/README.md, then follow agents/question-writer.md exactly.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(node:*),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr edit:*),Bash(gh pr list:*),Bash(gh issue create:*),Bash(gh issue list:*),Bash(gh label create:*)"
+      - name: Review questions
+        if: steps.pick.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the ExamTrap question reviewer. Read agents/README.md, then follow agents/reviewer.md for the pull request the writer just opened for ${{ matrix.exam }} (find it with gh pr list --head agent/questions-${{ matrix.exam }}). Check out that branch first with git.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(node:*),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr edit:*),Bash(gh pr list:*),Bash(gh issue create:*),Bash(gh issue list:*),Bash(gh label create:*),Bash(git fetch:*),Bash(git checkout:*),Bash(git switch:*)"

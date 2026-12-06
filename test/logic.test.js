@@ -363,3 +363,45 @@ test('exam migration adds the exam column to attempts, sessions and banks', () =
     assert.match(sql, new RegExp(`alter table public\\.${table} add column if not exists exam text not null default 'cism'`));
   }
 });
+
+test('every built-in bank is well formed and original', () => {
+  for (const exam of EXAMS) {
+    const bank = JSON.parse(readFileSync(new URL(`../${exam.data}`, import.meta.url), 'utf8'));
+    const ids = new Set();
+    const positions = [0, 0, 0, 0];
+    for (const q of bank.questions) {
+      assert.ok(!ids.has(q.id), `${exam.id}: duplicate id ${q.id}`);
+      ids.add(q.id);
+      assert.equal(q.options.length, 4, `${q.id}: four options`);
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, `${q.id}: answer index`);
+      assert.ok(exam.domains.some((d) => d.id === q.domain), `${q.id}: domain in the ${exam.id} outline`);
+      assert.equal(q.source, 'original', `${q.id}: source`);
+      for (const field of ['stem', 'topic', 'explanation', 'trap', 'hook']) assert.ok(String(q[field] || '').trim(), `${q.id}: ${field}`);
+      assert.equal(new Set(q.options).size, 4, `${q.id}: options differ`);
+      positions[q.answer]++;
+    }
+    if (bank.questions.length >= 12) {
+      assert.ok(Math.max(...positions) <= bank.questions.length * 0.45, `${exam.id}: answers spread across A–D (${positions})`);
+    }
+  }
+});
+
+test('guide pages cover every exam, keep the disclaimer, and fill the sitemap', async () => {
+  const { build, slug } = await import('../scripts/build-pages.mjs');
+  const files = build();
+  for (const exam of EXAMS) {
+    const index = files.get(`${exam.id}/index.html`);
+    assert.ok(index, `${exam.id} guide page`);
+    assert.match(index, new RegExp(`Not affiliated with or endorsed by ${exam.org}`));
+    assert.ok(index.includes(exam.mark), `${exam.id} trademark line`);
+    assert.ok(index.includes(`<link rel="canonical" href="https://examtrap.com/${exam.id}/" />`));
+    const bank = JSON.parse(readFileSync(new URL(`../${exam.data}`, import.meta.url), 'utf8'));
+    for (const topic of new Set(bank.questions.map((q) => q.topic))) {
+      const page = files.get(`${exam.id}/${slug(topic)}.html`);
+      assert.ok(page && page.includes('Show the answer'), `${exam.id} topic page ${topic}`);
+    }
+  }
+  assert.match(files.get('sitemap.xml'), /<loc>https:\/\/examtrap\.com\/cissp\/<\/loc>/);
+  assert.match(files.get('robots.txt'), /Sitemap: https:\/\/examtrap\.com\/sitemap\.xml/);
+  assert.equal(slug('IT governance & audit'), 'it-governance-and-audit');
+});

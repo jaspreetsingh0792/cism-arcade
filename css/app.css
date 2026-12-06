@@ -648,6 +648,10 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .home-head { grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
   .kpis { grid-template-columns: repeat(6, 1fr); }
   .domain-cards { grid-template-columns: repeat(4, 1fr); }
+  /* Five domains (CISA): three cards, then two wider ones, instead of one left alone. */
+  .domain-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .domain-cards:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .domain-cards:has(> :nth-child(5):last-child) > :nth-child(n + 4) { grid-column: span 3; }
   .split-2 { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 
   /* Question beside its feedback */
