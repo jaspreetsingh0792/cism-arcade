@@ -188,7 +188,7 @@
     function header() {
       const done = state.mode === 'intro' ? 0 : (state.mode === 'result' ? QUESTIONS.length : state.ix + (state.picked ? 1 : 0));
       return '<canvas id="confetti"></canvas>' +
-        '<div class="row"><div><div class="kicker">CISM DOMAIN 1 · DAILY</div><div class="title">Day ' + DAY + ' — Today\'s 5</div></div>' +
+        '<div class="row"><div><div class="kicker">CISM DOMAIN 1 · DAILY</div><div class="title">Day ' + DAY + ' — Today\'s 20</div></div>' +
         '<div><div class="pts">' + state.store.points + ' pts</div><div class="muted">🔥 ' + state.store.streak + ' day streak</div></div></div>' +
         '<div class="panel"><div class="row" style="align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:700">' +
         (state.mode === 'intro' ? '20 exam-style questions' : (state.mode === 'result' ? 'Complete' : 'Question ' + (state.ix+1) + ' of ' + QUESTIONS.length)) +
@@ -201,7 +201,7 @@
       return header() +
         '<p class="lead">Twenty Domain 1 questions in exam style — mostly FIRST / BEST / MOST scenarios. Tap an answer to see instantly whether you are right, plus the explanation, the trap, and a memory hook.</p>' +
         '<div class="stack">' +
-          '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 5 questions</button>' +
+          '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 20 questions</button>' +
           '<a class="btn" href="../index.html" style="background:#2A1848">← Back to the Arcade</a>' +
         '</div>';
     }
