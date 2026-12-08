@@ -6,7 +6,15 @@
 // supabaseAnonKey: Project Settings → API → anon public key
 //                  Never put the service_role key here.
 
+//
+// umamiSrc:        script URL of your Umami server, e.g. https://stats.securitycertprep.com/script.js
+// umamiWebsiteId:  the website id Umami shows for securitycertprep.com
+// umamiDomains:    only count visits on these hosts, e.g. securitycertprep.com (keeps local testing out)
+
 export const CONFIG = {
   supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseAnonKey: '',
+  umamiSrc: '',
+  umamiWebsiteId: '',
+  umamiDomains: 'securitycertprep.com'
 };

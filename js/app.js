@@ -1,7 +1,9 @@
 import { CONFIG } from './config.js';
+import { startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo } from './auth.js';
 import { summarize } from './analytics.js';
 import { dayKey, esc, uid } from './format.js';
+import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
 import { buildQueue, countMissed, mockAllottedMs, srsQueue } from './queue.js';
 import {
@@ -48,7 +50,21 @@ import {
   viewSrs
 } from './views.js';
 
-const LIVE = 'cism.liveSession';
+const EXAM_KEY = 'cism.exam';
+let LIVE = 'cism.liveSession';
+
+/** The exam comes from ?exam= in the URL, else the last one used, else CISM. */
+function pickExam() {
+  const fromUrl = new URLSearchParams(location.search).get('exam');
+  let saved = null;
+  try { saved = localStorage.getItem(EXAM_KEY); } catch {}
+  const exam = setExam(examById(fromUrl) ? fromUrl : saved);
+  try { localStorage.setItem(EXAM_KEY, exam.id); } catch {}
+  LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
+  document.title = `SecurityCertPrep · ${exam.name} practice questions (unofficial)`;
+}
+
+const mine = (record) => examOf(record) === EXAM.id;
 
 const state = {
   route: 'home',
@@ -94,9 +110,9 @@ function cloud(task) {
 }
 
 function catalog(includePrivate = true) {
-  const list = state.publicQuestions.map((question) => ({ ...question, bank: 'public' }));
+  const list = state.publicQuestions.map((question) => ({ ...question, bank: EXAM.publicBank }));
   if (!includePrivate) return list;
-  for (const bank of state.store.banks) {
+  for (const bank of state.store.banks.filter(mine)) {
     for (const question of bank.questions) list.push({ ...question, bank: bank.id });
   }
   return list;
@@ -153,12 +169,12 @@ function loadLive() {
 function model() {
   const all = catalog(true);
   const active = catalog(state.includePrivate);
-  const seen = new Set(state.store.attempts.filter((attempt) => attempt.bank === 'public').map((attempt) => attempt.questionId));
+  const seen = new Set(state.store.attempts.filter((attempt) => attempt.bank === EXAM.publicBank).map((attempt) => attempt.questionId));
   const publicTopics = topicSummary(state.publicQuestions).map((topic) => {
     const rows = state.publicQuestions.filter((question) => question.topic === topic.topic);
     return { ...topic, total: rows.length, seen: rows.filter((question) => seen.has(question.id)).length };
   });
-  const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  const domainCounts = Object.fromEntries(DOMAINS.map((domain) => [domain.id, 0]));
   for (const question of all) {
     if (domainCounts[question.domain] != null) domainCounts[question.domain] += 1;
   }
@@ -169,8 +185,8 @@ function model() {
   const delta = migrationDelta();
   return {
     stats: summarize({
-      attempts: state.store.attempts,
-      sessions: state.store.sessions,
+      attempts: state.store.attempts.filter(mine),
+      sessions: state.store.sessions.filter(mine),
       questions: all,
       now: new Date()
     }),
@@ -190,7 +206,7 @@ function model() {
     drillTopic: state.drillTopic,
     topicsForDrill: drillTopics,
     pool: drillPool.length,
-    banks: state.store.banks,
+    banks: state.store.banks.filter(mine),
     importErrors: state.importErrors,
     publicCount: state.publicQuestions.length,
     authEnabled: state.authEnabled,
@@ -231,6 +247,7 @@ function render() {
     migration: data.migration && !state.hideMigration,
     dialog: state.dialog
   });
+  trackView(EXAM.id, route);
   armTimer();
 }
 
@@ -285,10 +302,14 @@ function begin(mode, extra = {}) {
 
 function remember(attempt, grade) {
   if (!attempt) return;
+  attempt = { ...attempt, exam: EXAM.id };
   const key = `${attempt.bank}:${attempt.questionId}`;
   state.store = withAttempt(state.store, attempt);
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
+  const answered = state.store.attempts.filter(mine).length;
+  if (answered === 1) trackEvent('first-answer', { exam: EXAM.id });
+  if (answered === 5) trackEvent('five-answers', { exam: EXAM.id });
   const card = state.store.srs[key];
   cloud(async (supabase, userId) => {
     await pushAttempt(supabase, attempt, userId);
@@ -309,10 +330,12 @@ function finishMock(session) {
     correct,
     timeMs: (session.finishedAt || Date.now()) - session.startedAt,
     allottedMs: session.allottedMs,
-    bank: 'mixed'
+    bank: 'mixed',
+    exam: EXAM.id
   };
   state.store = withSession(state.store, record);
   persist();
+  trackEvent('mock-finished', { exam: EXAM.id, questions: session.questions.length });
   sessionStorage.removeItem(LIVE);
   cloud(async (supabase, userId) => {
     await pushSession(supabase, record, userId);
@@ -481,6 +504,7 @@ async function onFile(input) {
   const bank = {
     id,
     name: (nameInput && nameInput.value.trim()) || parsed.name || 'Imported bank',
+    exam: EXAM.id,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     questions: parsed.questions.map((question) => ({ ...question, bank: id }))
@@ -533,7 +557,7 @@ function onClick(event) {
     readInclude();
     const pool = catalog(state.includePrivate);
     const full = button.dataset.preset === 'full';
-    const count = Math.min(full ? 150 : 25, pool.length);
+    const count = Math.min(full ? EXAM_QUESTIONS : 25, pool.length);
     begin('mock', { limit: count, label: full ? 'Full mock' : 'Quick mock' });
   } else if (act === 'start-drill') {
     readInclude();
@@ -708,6 +732,12 @@ async function wipeCloud() {
 
 function onChange(event) {
   const target = event.target;
+  if (target.id === 'exam-select') {
+    if (mockLive() || !examById(target.value)) return;
+    try { localStorage.setItem(EXAM_KEY, target.value); } catch {}
+    location.assign(`${location.pathname}?exam=${encodeURIComponent(target.value)}#/`);
+    return;
+  }
   if (target.id === 'include-private') {
     state.includePrivate = target.checked;
     render();
@@ -733,6 +763,7 @@ async function onSubmit(event) {
     email,
     options: { emailRedirectTo: redirectTo() }
   });
+  if (!error) trackEvent('sign-in-requested', { exam: EXAM.id });
   state.accountMessage = error ? error.message : 'Check your email for the sign-in link. It expires after a short while.';
   render();
 }
@@ -801,13 +832,15 @@ function onHash() {
 }
 
 async function boot() {
+  pickExam();
+  startAnalytics(CONFIG);
   state.store = loadStore(localStorage, GUEST_KEY);
   state.savedSession = loadLive();
   try {
-    const response = await fetch(new URL('../data/questions.json', import.meta.url));
+    const response = await fetch(new URL(`../${EXAM.data}`, import.meta.url));
     if (!response.ok) throw new Error(`The question bank returned ${response.status}.`);
     const data = await response.json();
-    state.publicQuestions = (data.questions || []).map((question) => ({ ...question, bank: 'public' }));
+    state.publicQuestions = (data.questions || []).map((question) => ({ ...question, bank: EXAM.publicBank }));
   } catch (error) {
     state.loadError = error.message || 'The question bank could not be loaded.';
   }

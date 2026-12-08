@@ -1,8 +1,10 @@
-# CISM Practice
+# SecurityCertPrep
 
-Free, open-source exam practice for [CISM](https://www.isaca.org/credentialing/cism). Four domains, instant explanations, a stats dashboard, and optional accounts. No build step. It runs as a static site, including on GitHub Pages, before any backend keys are set.
+Free, open-source practice for [CISM](https://www.isaca.org/credentialing/cism), [CISA](https://www.isaca.org/credentialing/cisa) and [CISSP](https://www.isc2.org/certifications/cissp), live at [securitycertprep.com](https://securitycertprep.com). Every answer explains the trap behind the wrong options. Instant explanations, a stats dashboard, timed mocks, and optional accounts. The app has no build step and runs as a static site before any backend keys are set.
 
-**Unofficial.** Not affiliated with or endorsed by ISACA. CISM® is a trademark of ISACA. The built-in questions are original practice items, not ISACA QAE or Review Manual content. Readiness figures are study estimates. They are not a prediction of the 200–800 scaled score.
+**Unofficial.** Not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks; CISSP® is a registered mark of ISC2, Inc. The built-in questions are original practice items, not exam, QAE, Review Manual or Official Practice Test content. Readiness figures are study estimates, not a prediction of any exam score.
+
+Launching or running the site: [LAUNCH.md](LAUNCH.md) · agent team: [agents/](agents/README.md) · self-hosted services: [ops/coolify](ops/coolify/README.md) · outreach: [marketing/](marketing/channels.md)
 
 ![Practice, with the explanation, trap, and memory hook](docs/screenshots/practice.png)
 
@@ -47,6 +49,16 @@ Published daily quizzes stay at the old addresses:
 
 Answering there records an attempt in the same store as the dashboard.
 
+## Exams
+
+CISM, CISA and CISSP are built in. Pick one from the menu at the top, or link to it directly with `?exam=cism`, `?exam=cisa` or `?exam=cissp`; the app remembers the last one used. Each exam keeps its own stats, mocks and private banks. Attempts saved before exams existed count as CISM.
+
+CISM ships with 103 original questions, CISSP with 24 and CISA with 15 (`data/exams/*.json`). The question writer agent adds more each week through reviewed pull requests.
+
+The guide pages (`/cism/`, `/cisa/`, `/cissp/` and one page per topic), `sitemap.xml` and `robots.txt` are built from the banks by `node scripts/build-pages.mjs`. The deploy workflow runs it, so the built files are not committed.
+
+To add an exam, add an entry to `EXAMS` in [`js/domains.js`](js/domains.js) (outline, weights that sum to 1, question count and minutes, the owner's trademark line and score scale) and a bank file under `data/exams/`. `npm test` checks every entry.
+
 ## Accounts (optional)
 
 Guest mode is the default and needs nothing from you. Accounts use [Supabase](https://supabase.com) because the free tier includes Auth, Postgres, and Row Level Security, and the site stays a static frontend. The anon key is public in the browser. Privacy is the database policies, not a hidden key. Do not put the `service_role` key in this repo.
@@ -57,7 +69,7 @@ Guest mode is the default and needs nothing from you. Accounts use [Supabase](ht
    - `http://127.0.0.1:8080/`
    - `http://localhost:8080/`
 3. **Authentication → Providers.** Email (magic link) works once the URL allow-list includes your site. Turn on GitHub and/or Google only if you want those buttons; if a provider is off, the button shows Supabase’s error and guest mode is unchanged. The free email sender is rate-limited.
-4. Open **SQL Editor** and run [`supabase/migrations/001_init.sql`](supabase/migrations/001_init.sql). That creates `attempts`, `sessions`, `banks`, and `srs_states`, enables and forces Row Level Security, and grants `authenticated` access only to the signed-in user’s own rows. `anon` gets nothing. There is no policy that lets one person read another person’s bank.
+4. Open **SQL Editor** and run [`supabase/migrations/001_init.sql`](supabase/migrations/001_init.sql), then [`supabase/migrations/002_exam.sql`](supabase/migrations/002_exam.sql), which tags rows with their exam. That creates `attempts`, `sessions`, `banks`, and `srs_states`, enables and forces Row Level Security, and grants `authenticated` access only to the signed-in user’s own rows. `anon` gets nothing. There is no policy that lets one person read another person’s bank.
 5. In **Project Settings → API**, copy the project URL and the **anon public** key into [`js/config.js`](js/config.js):
 
 ```js

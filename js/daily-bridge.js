@@ -62,7 +62,8 @@
         tags: payload.tags || (payload.topic ? [payload.topic] : []),
         changed: Boolean(payload.changed),
         skipped: false,
-        sessionId: null
+        sessionId: null,
+        exam: 'cism'
       });
       var key = 'public:' + questionId;
       var card = store.srs[key] || { ease: 2.5, interval: 0, due: Date.now(), reps: 0, lapses: 0 };

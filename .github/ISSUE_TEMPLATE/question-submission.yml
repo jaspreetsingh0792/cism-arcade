@@ -1,27 +1,39 @@
 name: Question submission
-description: Submit an original CISM practice question for the public bank
+description: Submit an original CISM, CISA or CISSP practice question for SecurityCertPrep's public bank
 title: "Question: "
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for writing a question. The public bank only accepts original items.
-        Do not paste text from the ISACA CISM Review Manual, QAE, an exam dump, or a commercial course.
+        Do not paste text from ISACA or ISC2 materials (Review Manual, QAE, Official Practice Tests, CBK), a commercial course, an exam dump, or a question you saw reposted in a Telegram or WhatsApp group.
 
-        This app is unofficial and is not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark.
+        SecurityCertPrep is unofficial and is not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks. CISSP® is a registered mark of ISC2, Inc.
 
   - type: dropdown
+    id: exam
+    attributes:
+      label: Exam
+      options:
+        - CISM
+        - CISA
+        - CISSP
+    validations:
+      required: true
+
+  - type: input
     id: domain
     attributes:
       label: Domain
-      description: Outline effective 3 November 2026.
-      options:
-        - "1 — Information Security Governance (18%)"
-        - "2 — Information Security Risk Management (20%)"
-        - "3 — Information Security Program (33%)"
-        - "4 — Incident Management (29%)"
+      description: Number and name from the exam outline, for example "5 — Identity and Access Management".
     validations:
       required: true
+
+  - type: input
+    id: credit
+    attributes:
+      label: Credit (optional)
+      description: The name, and a link such as your Telegram channel, to show with the question.
 
   - type: input
     id: topic
@@ -117,7 +129,7 @@ body:
     attributes:
       label: Originality
       options:
-        - label: I wrote this question myself. It is not copied from ISACA publications, the QAE, the Review Manual, a prep course, or an exam dump.
+        - label: I wrote this question myself. It is not copied from ISACA or ISC2 publications, a prep course, an exam dump, or a group repost.
           required: true
         - label: I am fine with this question being MIT-licensed in the public bank if it is accepted.
           required: true

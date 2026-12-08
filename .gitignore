@@ -2,3 +2,10 @@ node_modules/
 .DS_Store
 playwright-report/
 test-results/
+
+# Built by scripts/build-pages.mjs at deploy time
+/cism/
+/cisa/
+/cissp/
+/sitemap.xml
+/robots.txt
