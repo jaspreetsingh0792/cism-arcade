@@ -595,6 +595,9 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 }
 @media (max-width: 420px) {
   .top-brand em { display: none; }
+  .top-brand { white-space: normal; line-height: 1.15; font-size: 0.9375rem; }
+  .top-brand .brand-exam { display: none; }
+  .exam-pick { flex-shrink: 0; }
   .who { display: none; }
   .top-right { gap: 8px; }
   .theme-switch button { min-width: 48px; padding: 0 8px; }

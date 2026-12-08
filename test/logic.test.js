@@ -394,14 +394,14 @@ test('guide pages cover every exam, keep the disclaimer, and fill the sitemap', 
     assert.ok(index, `${exam.id} guide page`);
     assert.match(index, new RegExp(`Not affiliated with or endorsed by ${exam.org}`));
     assert.ok(index.includes(exam.mark), `${exam.id} trademark line`);
-    assert.ok(index.includes(`<link rel="canonical" href="https://examtrap.com/${exam.id}/" />`));
+    assert.ok(index.includes(`<link rel="canonical" href="https://securitycertprep.com/${exam.id}/" />`));
     const bank = JSON.parse(readFileSync(new URL(`../${exam.data}`, import.meta.url), 'utf8'));
     for (const topic of new Set(bank.questions.map((q) => q.topic))) {
       const page = files.get(`${exam.id}/${slug(topic)}.html`);
       assert.ok(page && page.includes('Show the answer'), `${exam.id} topic page ${topic}`);
     }
   }
-  assert.match(files.get('sitemap.xml'), /<loc>https:\/\/examtrap\.com\/cissp\/<\/loc>/);
-  assert.match(files.get('robots.txt'), /Sitemap: https:\/\/examtrap\.com\/sitemap\.xml/);
+  assert.match(files.get('sitemap.xml'), /<loc>https:\/\/securitycertprep\.com\/cissp\/<\/loc>/);
+  assert.match(files.get('robots.txt'), /Sitemap: https:\/\/securitycertprep\.com\/sitemap\.xml/);
   assert.equal(slug('IT governance & audit'), 'it-governance-and-audit');
 });

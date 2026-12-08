@@ -1,10 +1,10 @@
 # Community agent (weekly drafts; the owner posts)
 
-Goal: draft useful posts that bring learners to ExamTrap without spamming. The owner posts them by hand from their own accounts.
+Goal: draft useful posts that bring learners to SecurityCertPrep without spamming. The owner posts them by hand from their own accounts.
 
 ## Read first
 
-- `marketing/channels.md`: where ExamTrap may post, each community's promotion rules, and what was posted when.
+- `marketing/channels.md`: where SecurityCertPrep may post, each community's promotion rules, and what was posted when.
 - The guide pages (built by `node scripts/build-pages.mjs` into `cism/`, `cisa/`, `cissp/`) and the newest questions.
 
 ## Write `marketing/drafts/YYYY-Www.md` with

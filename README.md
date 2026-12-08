@@ -1,6 +1,6 @@
-# ExamTrap
+# SecurityCertPrep
 
-Free, open-source practice for [CISM](https://www.isaca.org/credentialing/cism), [CISA](https://www.isaca.org/credentialing/cisa) and [CISSP](https://www.isc2.org/certifications/cissp), live at [examtrap.com](https://examtrap.com). Every answer explains the trap behind the wrong options. Instant explanations, a stats dashboard, timed mocks, and optional accounts. The app has no build step and runs as a static site before any backend keys are set.
+Free, open-source practice for [CISM](https://www.isaca.org/credentialing/cism), [CISA](https://www.isaca.org/credentialing/cisa) and [CISSP](https://www.isc2.org/certifications/cissp), live at [securitycertprep.com](https://securitycertprep.com). Every answer explains the trap behind the wrong options. Instant explanations, a stats dashboard, timed mocks, and optional accounts. The app has no build step and runs as a static site before any backend keys are set.
 
 **Unofficial.** Not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks; CISSP® is a registered mark of ISC2, Inc. The built-in questions are original practice items, not exam, QAE, Review Manual or Official Practice Test content. Readiness figures are study estimates, not a prediction of any exam score.
 

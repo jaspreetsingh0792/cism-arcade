@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const UA = { 'User-Agent': 'ExamTrapMarketCheck/1.0 (https://examtrap.com)' };
+const UA = { 'User-Agent': 'SecurityCertPrepMarketCheck/1.0 (https://securitycertprep.com)' };
 const month = new Date().toISOString().slice(0, 7);
 
 // CISM and CISA articles redirect to ISACA on English Wikipedia, so only CISSP is clean.

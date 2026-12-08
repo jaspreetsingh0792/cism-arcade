@@ -1,4 +1,4 @@
-# ExamTrap agent team
+# SecurityCertPrep agent team
 
 The owner is the CEO. Agents do the work and bring decisions up. Every agent works through a pull request or an issue, so every change can be read, discussed and undone.
 
@@ -8,7 +8,7 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 2. **Original content only.** No questions or text from ISACA or ISC2 materials (QAE, Review Manual, Official Practice Tests, CBK), commercial courses, exam dumps, or Telegram/WhatsApp groups that repost them. An item that looks like a near-copy is dropped.
 3. **No secrets.** Agents never see the Supabase `service_role` key, payment keys or user emails. They work only with the repo and public web pages.
 4. **Facts are sourced.** Market and competitor numbers carry a link to the page they came from. A number that can't be found is written as unknown, never estimated without saying so.
-5. **Keep the disclaimer.** Every page states that ExamTrap is unofficial and not affiliated with or endorsed by ISACA or ISC2.
+5. **Keep the disclaimer.** Every page states that SecurityCertPrep is unofficial and not affiliated with or endorsed by ISACA or ISC2.
 6. **Tests pass** (`npm test`) before any pull request is opened.
 
 ## Who runs when

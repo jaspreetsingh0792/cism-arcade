@@ -9,7 +9,7 @@ import { EXAMS } from '../js/domains.js';
 import { CONFIG } from '../js/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://examtrap.com';
+const SITE = 'https://securitycertprep.com';
 const LETTERS = 'ABCD';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -42,13 +42,13 @@ function page({ title, description, url, depth, body, exam }) {
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="${up}">ExamTrap</a>
+      <a class="brand" href="${up}">SecurityCertPrep</a>
       <a class="btn" href="${up}?exam=${exam.id}#/practice">Practise ${esc(exam.name)} free</a>
     </header>
 ${body}
     <footer class="fine">
-      <p>Unofficial practice. Not affiliated with or endorsed by ${esc(exam.org)}. ${esc(exam.mark)} All questions on ExamTrap are original writing, not exam items.</p>
-      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@examtrap.com">hello@examtrap.com</a></p>
+      <p>Unofficial practice. Not affiliated with or endorsed by ${esc(exam.org)}. ${esc(exam.mark)} All questions on SecurityCertPrep are original writing, not exam items.</p>
+      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>
 </body>
@@ -94,7 +94,7 @@ export function build() {
     const count = questions.length;
     const indexBody = `
     <main>
-      <p class="crumbs"><a href="../">ExamTrap</a> / ${esc(exam.name)}</p>
+      <p class="crumbs"><a href="../">SecurityCertPrep</a> / ${esc(exam.name)}</p>
       <h1>Free ${esc(exam.name)} practice questions</h1>
       <p class="lede">${esc(exam.title)} (${esc(exam.name)}) practice with an explanation, the trap and a memory hook for every answer. ${count ? `${count} original questions so far, free, no sign-up.` : 'Questions are being written now.'}</p>
       <div class="actions">
@@ -114,7 +114,7 @@ export function build() {
       </ul>
     </main>`;
     files.set(`${exam.id}/index.html`, page({
-      title: `Free ${exam.name} practice questions with explanations | ExamTrap`,
+      title: `Free ${exam.name} practice questions with explanations | SecurityCertPrep`,
       description: `Free, unofficial ${exam.name} practice questions by domain, with the trap and a memory hook for every answer. ${exam.format}.`,
       url: `/${exam.id}/`, depth: 1, exam, body: indexBody
     }));
@@ -123,14 +123,14 @@ export function build() {
       const domain = exam.domains.find((d) => d.id === t.domain);
       const body = `
     <main>
-      <p class="crumbs"><a href="../">ExamTrap</a> / <a href="./">${esc(exam.name)}</a> / ${esc(t.topic)}</p>
+      <p class="crumbs"><a href="../">SecurityCertPrep</a> / <a href="./">${esc(exam.name)}</a> / ${esc(t.topic)}</p>
       <h1>${esc(exam.name)} practice questions: ${esc(t.topic)}</h1>
       <p class="lede">${t.items.length} original question${t.items.length === 1 ? '' : 's'} from Domain ${domain.id}, ${esc(domain.name)} (${pct(domain.weight)} of the exam). Try each one before you open the answer.</p>
       <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise with a score and a dashboard</a></div>
       ${t.items.map((q, i) => questionHtml(q, i + 1)).join('\n')}
     </main>`;
       files.set(`${exam.id}/${t.slug}.html`, page({
-        title: `${exam.name} ${t.topic} practice questions (free) | ExamTrap`,
+        title: `${exam.name} ${t.topic} practice questions (free) | SecurityCertPrep`,
         description: `${t.items.length} free ${exam.name} practice questions on ${t.topic}, Domain ${domain.id}: ${domain.name}, with explanations and the trap behind each wrong answer.`,
         url: `/${exam.id}/${t.slug}.html`, depth: 1, exam, body
       }));

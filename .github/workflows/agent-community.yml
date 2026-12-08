@@ -21,13 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: git config user.name "examtrap-agent" && git config user.email "agent@examtrap.com"
+      - run: git config user.name "securitycertprep-agent" && git config user.email "agent@securitycertprep.com"
       - run: node scripts/build-pages.mjs
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            You are the ExamTrap community agent. Read agents/README.md, then follow agents/community.md exactly. Draft only; never post.
+            You are the SecurityCertPrep community agent. Read agents/README.md, then follow agents/community.md exactly. Draft only; never post.
           claude_args: |
             --permission-mode default
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(node:*),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr edit:*),Bash(gh pr list:*),Bash(gh issue create:*),Bash(gh issue list:*),Bash(gh label create:*)"

@@ -1,6 +1,6 @@
 # Market trend agent (monthly)
 
-Goal: tell the owner, once a month, whether demand for CISM, CISA and CISSP practice is growing or shrinking, what competitors changed, and whether any signal says ExamTrap should change course.
+Goal: tell the owner, once a month, whether demand for CISM, CISA and CISSP practice is growing or shrinking, what competitors changed, and whether any signal says SecurityCertPrep should change course.
 
 ## Inputs
 
@@ -31,8 +31,8 @@ Open an issue labelled `decision` titled "Market: <signal>" if any of these fire
 
 - CISSP's share of the Computer_security baseline falls for three months running.
 - An exam body announces a new outline, price change or retirement for CISM, CISA or CISSP.
-- A competitor starts giving away for free what ExamTrap plans to sell (full mocks, full banks).
-- A new certification shows strong growth in the same audience (for example an AI security credential from ISACA or ISC2) and ExamTrap does not cover it.
+- A competitor starts giving away for free what SecurityCertPrep plans to sell (full mocks, full banks).
+- A new certification shows strong growth in the same audience (for example an AI security credential from ISACA or ISC2) and SecurityCertPrep does not cover it.
 
 ## Finish
 

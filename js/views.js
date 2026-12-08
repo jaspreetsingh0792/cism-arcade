@@ -103,12 +103,12 @@ export function shell({ route, body, user, authEnabled, syncing, notice, migrati
   }).join('');
   return `
     <nav class="tabbar" aria-label="Main">
-      <a class="brand side-brand" href="#/">ExamTrap · ${EXAM.name} <em>Unofficial</em></a>
+      <a class="brand side-brand" href="#/">SecurityCertPrep · ${EXAM.name} <em>Unofficial</em></a>
       <div class="tabbar-in">${nav}</div>
     </nav>
     <div class="app app--${esc(route)}">
       <header class="top">
-        <a class="brand top-brand" href="#/">ExamTrap · ${EXAM.name} <em>Unofficial</em></a>
+        <a class="brand top-brand" href="#/"><span>Security<wbr>CertPrep<span class="brand-exam"> · ${EXAM.name}</span></span> <em>Unofficial</em></a>
         <div class="top-right">${examPicker(route === 'session')}${themeSwitch()}<a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a></div>
       </header>
       ${notice ? `<p class="toast" id="notice">${esc(notice)}</p>` : '<p class="toast" id="notice" hidden></p>'}
@@ -116,7 +116,7 @@ export function shell({ route, body, user, authEnabled, syncing, notice, migrati
       <main id="main">${body}</main>
       <footer class="foot">
         <p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${EXAM.org}. ${EXAM.mark} Readiness figures are study estimates, not a prediction of ${EXAM.scale}.</p>
-        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@examtrap.com">hello@examtrap.com</a></p>
+        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
       </footer>
     </div>
     ${dialog ? dialogHtml(dialog) : ''}`;

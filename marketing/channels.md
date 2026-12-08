@@ -1,4 +1,4 @@
-# Where ExamTrap posts, and the rules there
+# Where SecurityCertPrep posts, and the rules there
 
 Read a community's rules (sidebar, pinned post or wiki) before the first post, then fill in the "Rules checked" column. Most communities ban accounts that only drop links. Contribute first; link only when it answers the question.
 

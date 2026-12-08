@@ -1,14 +1,14 @@
-# Launch checklist for examtrap.com
+# Launch checklist for securitycertprep.com
 
 About 45 minutes in total. Steps 1–5 put the site live; the rest can follow the same day.
 
 ## 1. Buy the domain (5 min)
 
-Buy `examtrap.com` at Cloudflare Registrar (dash.cloudflare.com → Domain Registration → Register Domains). Cloudflare sells at cost and keeps DNS in the same place.
+Buy `securitycertprep.com` at Cloudflare Registrar (dash.cloudflare.com → Domain Registration → Register Domains). Cloudflare sells at cost and keeps DNS in the same place.
 
 ## 2. Point it at GitHub Pages (5 min)
 
-Cloudflare → examtrap.com → DNS → Records. Set every record to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate.
+Cloudflare → securitycertprep.com → DNS → Records. Set every record to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate.
 
 | Type | Name | Content |
 | --- | --- | --- |
@@ -26,11 +26,11 @@ Also verify the domain with GitHub so nobody else can claim it for their Pages s
 
 ## 3. Merge the launch branch (5 min)
 
-Branch `launch/examtrap` holds the redesign, multi-exam support, ExamTrap branding, guide pages, privacy page, agents and this checklist. Push it, open a pull request into `main`, read it, and merge.
+Branch `launch/securitycertprep` holds the redesign, multi-exam support, SecurityCertPrep branding, guide pages, privacy page, agents and this checklist. Push it, open a pull request into `main`, read it, and merge.
 
 ```bash
-git push -u origin launch/examtrap
-gh pr create --base main --head launch/examtrap --fill
+git push -u origin launch/securitycertprep
+gh pr create --base main --head launch/securitycertprep --fill
 ```
 
 ## 4. Switch Pages to the deploy workflow and set the domain (2 min)
@@ -38,7 +38,7 @@ gh pr create --base main --head launch/examtrap --fill
 The guide pages and sitemap are built at deploy time, so Pages must deploy from GitHub Actions:
 
 ```bash
-gh api -X PUT repos/jaspreetsingh0792/cism-arcade/pages -f build_type=workflow -f cname=examtrap.com
+gh api -X PUT repos/jaspreetsingh0792/cism-arcade/pages -f build_type=workflow -f cname=securitycertprep.com
 gh workflow run deploy.yml
 ```
 
@@ -50,18 +50,18 @@ gh api -X PUT repos/jaspreetsingh0792/cism-arcade/pages -F https_enforced=true
 
 ## 5. Check it (5 min)
 
-- https://examtrap.com opens the app; the exam menu switches CISM, CISA, CISSP.
-- https://examtrap.com/cissp/ and a topic page open, with answers behind "Show the answer".
-- https://examtrap.com/sitemap.xml lists the pages.
-- The old address https://jaspreetsingh0792.github.io/cism-arcade/ forwards to examtrap.com.
+- https://securitycertprep.com opens the app; the exam menu switches CISM, CISA, CISSP.
+- https://securitycertprep.com/cissp/ and a topic page open, with answers behind "Show the answer".
+- https://securitycertprep.com/sitemap.xml lists the pages.
+- The old address https://jaspreetsingh0792.github.io/cism-arcade/ forwards to securitycertprep.com.
 
 ## 6. Email address (5 min)
 
-Cloudflare → examtrap.com → Email → Email Routing: forward `hello@examtrap.com` to your own inbox. The privacy page and footer use this address.
+Cloudflare → securitycertprep.com → Email → Email Routing: forward `hello@securitycertprep.com` to your own inbox. The privacy page and footer use this address.
 
 ## 7. Search engines (10 min)
 
-- Google Search Console → Add property → Domain `examtrap.com` → add the TXT record in Cloudflare → Sitemaps → submit `https://examtrap.com/sitemap.xml`.
+- Google Search Console → Add property → Domain `securitycertprep.com` → add the TXT record in Cloudflare → Sitemaps → submit `https://securitycertprep.com/sitemap.xml`.
 - Bing Webmaster Tools → import from Search Console.
 
 ## 8. Turn on the agents (10 min)
@@ -78,7 +78,7 @@ Cloudflare → examtrap.com → Email → Email Routing: forward `hello@examtrap
 
 ## 9. Analytics (30 min, any day this week)
 
-Follow [ops/coolify/README.md](ops/coolify/README.md) to run Umami at `stats.examtrap.com`, then put its script URL and website ID in `js/config.js`.
+Follow [ops/coolify/README.md](ops/coolify/README.md) to run Umami at `stats.securitycertprep.com`, then put its script URL and website ID in `js/config.js`.
 
 ## 10. Start sharing
 

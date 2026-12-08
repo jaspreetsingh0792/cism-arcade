@@ -61,7 +61,7 @@ function pickExam() {
   const exam = setExam(examById(fromUrl) ? fromUrl : saved);
   try { localStorage.setItem(EXAM_KEY, exam.id); } catch {}
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
-  document.title = `ExamTrap · ${exam.name} practice questions (unofficial)`;
+  document.title = `SecurityCertPrep · ${exam.name} practice questions (unofficial)`;
 }
 
 const mine = (record) => examOf(record) === EXAM.id;

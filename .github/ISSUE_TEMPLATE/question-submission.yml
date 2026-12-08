@@ -1,5 +1,5 @@
 name: Question submission
-description: Submit an original CISM, CISA or CISSP practice question for ExamTrap's public bank
+description: Submit an original CISM, CISA or CISSP practice question for SecurityCertPrep's public bank
 title: "Question: "
 body:
   - type: markdown
@@ -8,7 +8,7 @@ body:
         Thanks for writing a question. The public bank only accepts original items.
         Do not paste text from ISACA or ISC2 materials (Review Manual, QAE, Official Practice Tests, CBK), a commercial course, an exam dump, or a question you saw reposted in a Telegram or WhatsApp group.
 
-        ExamTrap is unofficial and is not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks. CISSP® is a registered mark of ISC2, Inc.
+        SecurityCertPrep is unofficial and is not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks. CISSP® is a registered mark of ISC2, Inc.
 
   - type: dropdown
     id: exam
