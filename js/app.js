@@ -83,6 +83,7 @@ const state = {
   dialog: null,
   authEnabled: false,
   authMode: 'signin',
+  examCounts: null,
   recovery: false,
   user: null,
   syncing: false,
@@ -244,7 +245,7 @@ function render() {
   else if (route === 'dashboard') body = viewDashboard(data);
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
-  else if (route === 'exams' || CHOOSE) body = viewChooseExam(EXAM.id, CHOOSE);
+  else if (route === 'exams' || CHOOSE) body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
   else body = viewHome(data);
   root.innerHTML = shell({
     route,
@@ -868,7 +869,15 @@ function onHash() {
   window.scrollTo(0, 0);
 }
 
+async function loadCounts() {
+  try {
+    const res = await fetch('data/exams/counts.json', { cache: 'no-cache' });
+    if (res.ok) { state.examCounts = await res.json(); render(); }
+  } catch {}
+}
+
 async function boot() {
+  void loadCounts();
   pickExam();
   startAnalytics(CONFIG);
   state.store = loadStore(localStorage, GUEST_KEY);

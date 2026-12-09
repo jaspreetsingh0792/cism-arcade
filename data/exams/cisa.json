@@ -1,412 +1,412 @@
 {
-  "bank": "cisa-public",
-  "name": "Original CISA practice",
-  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
-  "questions": [
-    {
-      "id": "cisa-d1-001",
-      "domain": 1,
-      "topic": "Audit risk",
-      "tags": [
-        "Audit risk"
-      ],
-      "style": "Definition",
-      "stem": "Which part of audit risk is the risk that the auditor's own procedures fail to detect a material error?",
-      "options": [
-        "Inherent risk",
-        "Control risk",
-        "Detection risk",
-        "Business risk"
-      ],
-      "answer": 2,
-      "explanation": "Detection risk is the risk that audit procedures miss a material error. Inherent risk exists before controls, and control risk is the risk that controls fail to prevent or detect the error.",
-      "trap": "Control risk: that is about the auditee's controls, not the auditor's procedures.",
-      "hook": "Inherent is before controls, control is the controls failing, detection is the auditor missing it.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d1-002",
-      "domain": 1,
-      "topic": "Sampling",
-      "tags": [
-        "Sampling"
-      ],
-      "style": "Scenario",
-      "stem": "An IS auditor wants to estimate how often purchase orders were approved without the required second signature. Which sampling approach fits?",
-      "options": [
-        "Variable sampling",
-        "Attribute sampling",
-        "Mean-per-unit estimation",
-        "Monetary unit sampling"
-      ],
-      "answer": 1,
-      "explanation": "Attribute sampling estimates the rate at which a characteristic occurs, such as a control deviation, so it fits compliance testing. Variable sampling estimates amounts, such as a balance in dollars.",
-      "trap": "Variable sampling: it measures how much, not how often.",
-      "hook": "Attribute: yes or no, how often. Variable: how much.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d1-003",
-      "domain": 1,
-      "topic": "Evidence",
-      "tags": [
-        "Evidence"
-      ],
-      "style": "Scenario",
-      "stem": "Which audit evidence is MOST reliable?",
-      "options": [
-        "A verbal explanation from the IT manager",
-        "A screenshot supplied by the auditee",
-        "An internal memo describing the control",
-        "A confirmation sent directly to the auditor by an independent third party"
-      ],
-      "answer": 3,
-      "explanation": "Evidence from an independent source, received directly by the auditor, is the most reliable. Evidence that passes through the auditee, or that is only verbal, is weaker.",
-      "trap": "The screenshot: it looks objective, but the auditee produced it and could have altered it.",
-      "hook": "Independent and direct beats internal and handed over.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d2-001",
-      "domain": 2,
-      "topic": "Segregation of duties",
-      "tags": [
-        "Segregation of duties"
-      ],
-      "style": "Scenario",
-      "stem": "Which situation creates the GREATEST segregation-of-duties concern?",
-      "options": [
-        "A developer writes unit tests for their own code",
-        "The help desk resets user passwords after verifying identity",
-        "A database administrator monitors database performance",
-        "A developer can move their own code into production"
-      ],
-      "answer": 3,
-      "explanation": "If a developer can write code and also put it into production, unauthorized or faulty changes can reach production without independent review. Development and production migration should be separate.",
-      "trap": "Unit testing your own code is normal; the risk is in releasing it without anyone else checking.",
-      "hook": "Whoever writes the code should not be the one who ships it.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d2-002",
-      "domain": 2,
-      "topic": "IT governance",
-      "tags": [
-        "IT governance"
-      ],
-      "style": "Definition",
-      "stem": "Which body advises the board on how IT supports business strategy?",
-      "options": [
-        "The IT steering committee",
-        "The IT strategy committee",
-        "The change advisory board",
-        "The project management office"
-      ],
-      "answer": 1,
-      "explanation": "The IT strategy committee works at board level and advises the board on strategic IT direction. The IT steering committee works at executive level, overseeing projects and priorities.",
-      "trap": "The steering committee: it steers projects and resources at executive level, below the board.",
-      "hook": "Strategy committee advises the board; steering committee steers the work.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d2-003",
-      "domain": 2,
-      "topic": "Outsourcing",
-      "tags": [
-        "Outsourcing"
-      ],
-      "style": "Scenario",
-      "stem": "What is the BEST way to make sure an outsourced service provider meets the organization's security requirements?",
-      "options": [
-        "Include the security requirements and a right-to-audit clause in the contract",
-        "Accept the provider's verbal assurances",
-        "Rely on the provider's published marketing material",
-        "Run an annual customer satisfaction survey"
-      ],
-      "answer": 0,
-      "explanation": "Requirements written into the contract can be enforced, and a right-to-audit clause lets the organization check compliance. Assurances and surveys cannot be enforced or verified.",
-      "trap": "Trusting assurances: accountability for the data stays with the organization even when the work is outsourced.",
-      "hook": "If it is not in the contract, you cannot enforce it.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d3-001",
-      "domain": 3,
-      "topic": "Testing",
-      "tags": [
-        "Testing"
-      ],
-      "style": "Definition",
-      "stem": "Which testing confirms that a change did not break functions that used to work?",
-      "options": [
-        "Unit testing",
-        "Pilot testing",
-        "Regression testing",
-        "Parallel testing"
-      ],
-      "answer": 2,
-      "explanation": "Regression testing reruns earlier tests after a change to confirm nothing that worked before is now broken.",
-      "trap": "Unit testing: it checks the new or changed component by itself, not the rest of the system.",
-      "hook": "Regression: make sure nothing went backwards.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d3-002",
-      "domain": 3,
-      "topic": "Changeover",
-      "tags": [
-        "Changeover"
-      ],
-      "style": "Definition",
-      "stem": "Which changeover approach runs the old and the new system at the same time until the new one is trusted?",
-      "options": [
-        "Parallel changeover",
-        "Direct cutover",
-        "Phased changeover",
-        "Pilot changeover"
-      ],
-      "answer": 0,
-      "explanation": "In a parallel changeover both systems run together and their outputs are compared, which lowers risk at a higher cost. A direct cutover switches everything at once.",
-      "trap": "Pilot: it runs the new system for one group or site, not alongside the old system everywhere.",
-      "hook": "Parallel: two systems, side by side, compare the results.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d3-003",
-      "domain": 3,
-      "topic": "Post-implementation review",
-      "tags": [
-        "Post-implementation review"
-      ],
-      "style": "Scenario",
-      "stem": "What is the MAIN purpose of a post-implementation review?",
-      "options": [
-        "To approve the project budget",
-        "To train end users on the new system",
-        "To fix remaining coding defects",
-        "To assess whether the project met its objectives and delivered the expected benefits"
-      ],
-      "answer": 3,
-      "explanation": "A post-implementation review checks whether the system meets its objectives and delivers the benefits in the business case. It also records lessons for future projects.",
-      "trap": "Fixing defects: that is maintenance work, not the purpose of the review.",
-      "hook": "After go-live, ask: did we get what we paid for?",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d4-001",
-      "domain": 4,
-      "topic": "Business continuity",
-      "tags": [
-        "Business continuity"
-      ],
-      "style": "Definition",
-      "stem": "Which activity identifies critical business processes and the impact of their disruption, so recovery priorities can be set?",
-      "options": [
-        "A business impact analysis",
-        "A risk register review",
-        "A tabletop exercise",
-        "A vulnerability scan"
-      ],
-      "answer": 0,
-      "explanation": "A business impact analysis (BIA) finds the critical processes, the impact of losing them over time, and recovery time needs. Its results drive the continuity strategy.",
-      "trap": "The tabletop exercise: it tests a plan that already exists.",
-      "hook": "BIA first: know what matters before you plan how to recover it.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d4-002",
-      "domain": 4,
-      "topic": "Recovery objectives",
-      "tags": [
-        "Recovery objectives"
-      ],
-      "style": "Definition",
-      "stem": "What does a recovery point objective (RPO) measure?",
-      "options": [
-        "The longest acceptable outage",
-        "The time needed to replace hardware",
-        "The maximum acceptable data loss, measured in time",
-        "The cost of the alternate site"
-      ],
-      "answer": 2,
-      "explanation": "The RPO is how much data, measured back in time from the incident, the business can afford to lose. It drives how often backups or replication must happen. The longest acceptable outage relates to the RTO.",
-      "trap": "Confusing RPO with RTO: RTO is about downtime, RPO is about data loss.",
-      "hook": "RPO looks back (data lost); RTO looks forward (time down).",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d4-003",
-      "domain": 4,
-      "topic": "Change management",
-      "tags": [
-        "Change management"
-      ],
-      "style": "Scenario",
-      "stem": "How should an emergency change to a production system be handled?",
-      "options": [
-        "It is never allowed; every change waits for the next scheduled release",
-        "It is made under a defined emergency procedure, then documented and approved after the fact",
-        "The developer makes the change directly and no record is needed",
-        "It goes through the full change board before the fix, however long that takes"
-      ],
-      "answer": 1,
-      "explanation": "Emergency changes need a defined procedure: limited access to make the fix, then documentation, review and approval afterwards. Skipping the record leaves unauthorized changes undetected.",
-      "trap": "No record because it was urgent: urgency changes when approval happens, not whether it happens.",
-      "hook": "Fix now, approve and document right after.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d5-001",
-      "domain": 5,
-      "topic": "Access management",
-      "tags": [
-        "Access management"
-      ],
-      "style": "Scenario",
-      "stem": "What is the BEST evidence that accounts of people who left the company have been removed?",
-      "options": [
-        "A signed policy requiring account removal",
-        "An interview with the security administrator",
-        "The ticket count from the help desk",
-        "A comparison of the HR termination list with the list of active accounts"
-      ],
-      "answer": 3,
-      "explanation": "Comparing HR's list of leavers with active accounts tests whether the control actually worked. A policy or an interview only shows what should happen.",
-      "trap": "The policy: it describes the control, but does not prove the control operates.",
-      "hook": "Test the outcome, not the intention.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d5-002",
-      "domain": 5,
-      "topic": "Encryption",
-      "tags": [
-        "Encryption"
-      ],
-      "style": "Scenario",
-      "stem": "Which control BEST protects the data on a laptop if the laptop is stolen?",
-      "options": [
-        "A strong login password",
-        "Full-disk encryption",
-        "An asset tag",
-        "Antivirus software"
-      ],
-      "answer": 1,
-      "explanation": "Full-disk encryption makes the data unreadable without the key, even if the drive is taken out. A login password does not stop someone reading the disk directly.",
-      "trap": "The login password: it protects the operating system session, not the data on the disk.",
-      "hook": "Stolen laptop: only encryption keeps the data secret.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cisa-d5-003",
-      "domain": 5,
-      "topic": "Network security",
-      "tags": [
-        "Network security"
-      ],
-      "style": "Definition",
-      "stem": "Which device sits inline and can block an attack as it happens?",
-      "options": [
-        "An intrusion detection system (IDS)",
-        "A honeypot",
-        "An intrusion prevention system (IPS)",
-        "A SIEM dashboard"
-      ],
-      "answer": 2,
-      "explanation": "An IPS sits in the traffic path and can drop malicious traffic. An IDS watches a copy of the traffic and alerts, but it does not block by itself.",
-      "trap": "IDS: it detects and alerts, but it does not stop the traffic.",
-      "hook": "Detection watches; prevention blocks.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    }
-  ]
+ "bank": "cisa-public",
+ "name": "Original CISA practice",
+ "disclaimer": "Original practice questions only. None are taken from official exam materials.",
+ "questions": [
+  {
+   "id": "cisa-d1-001",
+   "domain": 1,
+   "topic": "Audit risk",
+   "tags": [
+    "Audit risk"
+   ],
+   "style": "Definition",
+   "stem": "Which part of audit risk is the risk that the auditor's own procedures fail to detect a material error?",
+   "options": [
+    "Inherent risk",
+    "Control risk",
+    "Detection risk",
+    "Business risk"
+   ],
+   "answer": 2,
+   "explanation": "Detection risk is the risk that audit procedures miss a material error. Inherent risk exists before controls, and control risk is the risk that controls fail to prevent or detect the error.",
+   "trap": "Control risk: that is about the auditee's controls, not the auditor's procedures.",
+   "hook": "Inherent is before controls, control is the controls failing, detection is the auditor missing it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d1-002",
+   "domain": 1,
+   "topic": "Sampling",
+   "tags": [
+    "Sampling"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor wants to estimate how often purchase orders were approved without the required second signature. Which sampling approach fits?",
+   "options": [
+    "Variable sampling",
+    "Attribute sampling",
+    "Mean-per-unit estimation",
+    "Monetary unit sampling"
+   ],
+   "answer": 1,
+   "explanation": "Attribute sampling estimates the rate at which a characteristic occurs, such as a control deviation, so it fits compliance testing. Variable sampling estimates amounts, such as a balance in dollars.",
+   "trap": "Variable sampling: it measures how much, not how often.",
+   "hook": "Attribute: yes or no, how often. Variable: how much.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d1-003",
+   "domain": 1,
+   "topic": "Evidence",
+   "tags": [
+    "Evidence"
+   ],
+   "style": "Scenario",
+   "stem": "Which audit evidence is MOST reliable?",
+   "options": [
+    "A verbal explanation from the IT manager",
+    "A screenshot supplied by the auditee",
+    "An internal memo describing the control",
+    "A confirmation sent directly to the auditor by an independent third party"
+   ],
+   "answer": 3,
+   "explanation": "Evidence from an independent source, received directly by the auditor, is the most reliable. Evidence that passes through the auditee, or that is only verbal, is weaker.",
+   "trap": "The screenshot: it looks objective, but the auditee produced it and could have altered it.",
+   "hook": "Independent and direct beats internal and handed over.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d2-001",
+   "domain": 2,
+   "topic": "Segregation of duties",
+   "tags": [
+    "Segregation of duties"
+   ],
+   "style": "Scenario",
+   "stem": "Which situation creates the GREATEST segregation-of-duties concern?",
+   "options": [
+    "A developer writes unit tests for their own code",
+    "The help desk resets user passwords after verifying identity",
+    "A database administrator monitors database performance",
+    "A developer can move their own code into production"
+   ],
+   "answer": 3,
+   "explanation": "If a developer can write code and also put it into production, unauthorized or faulty changes can reach production without independent review. Development and production migration should be separate.",
+   "trap": "Unit testing your own code is normal; the risk is in releasing it without anyone else checking.",
+   "hook": "Whoever writes the code should not be the one who ships it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d2-002",
+   "domain": 2,
+   "topic": "IT governance",
+   "tags": [
+    "IT governance"
+   ],
+   "style": "Definition",
+   "stem": "Which body advises the board on how IT supports business strategy?",
+   "options": [
+    "The IT steering committee",
+    "The IT strategy committee",
+    "The change advisory board",
+    "The project management office"
+   ],
+   "answer": 1,
+   "explanation": "The IT strategy committee works at board level and advises the board on strategic IT direction. The IT steering committee works at executive level, overseeing projects and priorities.",
+   "trap": "The steering committee: it steers projects and resources at executive level, below the board.",
+   "hook": "Strategy committee advises the board; steering committee steers the work.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d2-003",
+   "domain": 2,
+   "topic": "Outsourcing",
+   "tags": [
+    "Outsourcing"
+   ],
+   "style": "Scenario",
+   "stem": "What is the BEST way to make sure an outsourced service provider meets the organization's security requirements?",
+   "options": [
+    "Include the security requirements and a right-to-audit clause in the contract",
+    "Accept the provider's verbal assurances",
+    "Rely on the provider's published marketing material",
+    "Run an annual customer satisfaction survey"
+   ],
+   "answer": 0,
+   "explanation": "Requirements written into the contract can be enforced, and a right-to-audit clause lets the organization check compliance. Assurances and surveys cannot be enforced or verified.",
+   "trap": "Trusting assurances: accountability for the data stays with the organization even when the work is outsourced.",
+   "hook": "If it is not in the contract, you cannot enforce it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d3-001",
+   "domain": 3,
+   "topic": "Testing",
+   "tags": [
+    "Testing"
+   ],
+   "style": "Definition",
+   "stem": "Which testing confirms that a change did not break functions that used to work?",
+   "options": [
+    "Unit testing",
+    "Pilot testing",
+    "Regression testing",
+    "Parallel testing"
+   ],
+   "answer": 2,
+   "explanation": "Regression testing reruns earlier tests after a change to confirm nothing that worked before is now broken.",
+   "trap": "Unit testing: it checks the new or changed component by itself, not the rest of the system.",
+   "hook": "Regression: make sure nothing went backwards.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d3-002",
+   "domain": 3,
+   "topic": "Changeover",
+   "tags": [
+    "Changeover"
+   ],
+   "style": "Definition",
+   "stem": "Which changeover approach runs the old and the new system at the same time until the new one is trusted?",
+   "options": [
+    "Parallel changeover",
+    "Direct cutover",
+    "Phased changeover",
+    "Pilot changeover"
+   ],
+   "answer": 0,
+   "explanation": "In a parallel changeover both systems run together and their outputs are compared, which lowers risk at a higher cost. A direct cutover switches everything at once.",
+   "trap": "Pilot: it runs the new system for one group or site, not alongside the old system everywhere.",
+   "hook": "Parallel: two systems, side by side, compare the results.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d3-003",
+   "domain": 3,
+   "topic": "Post-implementation review",
+   "tags": [
+    "Post-implementation review"
+   ],
+   "style": "Scenario",
+   "stem": "What is the MAIN purpose of a post-implementation review?",
+   "options": [
+    "To approve the project budget",
+    "To train end users on the new system",
+    "To fix remaining coding defects",
+    "To assess whether the project met its objectives and delivered the expected benefits"
+   ],
+   "answer": 3,
+   "explanation": "A post-implementation review checks whether the system meets its objectives and delivers the benefits in the business case. It also records lessons for future projects.",
+   "trap": "Fixing defects: that is maintenance work, not the purpose of the review.",
+   "hook": "After go-live, ask: did we get what we paid for?",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d4-001",
+   "domain": 4,
+   "topic": "Business continuity",
+   "tags": [
+    "Business continuity"
+   ],
+   "style": "Definition",
+   "stem": "Which activity identifies critical business processes and the impact of their disruption, so recovery priorities can be set?",
+   "options": [
+    "A business impact analysis",
+    "A risk register review",
+    "A tabletop exercise",
+    "A vulnerability scan"
+   ],
+   "answer": 0,
+   "explanation": "A business impact analysis (BIA) finds the critical processes, the impact of losing them over time, and recovery time needs. Its results drive the continuity strategy.",
+   "trap": "The tabletop exercise: it tests a plan that already exists.",
+   "hook": "BIA first: know what matters before you plan how to recover it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d4-002",
+   "domain": 4,
+   "topic": "Recovery objectives",
+   "tags": [
+    "Recovery objectives"
+   ],
+   "style": "Definition",
+   "stem": "What does a recovery point objective (RPO) measure?",
+   "options": [
+    "The longest acceptable outage",
+    "The time needed to replace hardware",
+    "The maximum acceptable data loss, measured in time",
+    "The cost of the alternate site"
+   ],
+   "answer": 2,
+   "explanation": "The RPO is how much data, measured back in time from the incident, the business can afford to lose. It drives how often backups or replication must happen. The longest acceptable outage relates to the RTO.",
+   "trap": "Confusing RPO with RTO: RTO is about downtime, RPO is about data loss.",
+   "hook": "RPO looks back (data lost); RTO looks forward (time down).",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d4-003",
+   "domain": 4,
+   "topic": "Change management",
+   "tags": [
+    "Change management"
+   ],
+   "style": "Scenario",
+   "stem": "How should an emergency change to a production system be handled?",
+   "options": [
+    "It is never allowed; every change waits for the next scheduled release",
+    "It is made under a defined emergency procedure, then documented and approved after the fact",
+    "The developer makes the change directly and no record is needed",
+    "It goes through the full change board before the fix, however long that takes"
+   ],
+   "answer": 1,
+   "explanation": "Emergency changes need a defined procedure: limited access to make the fix, then documentation, review and approval afterwards. Skipping the record leaves unauthorized changes undetected.",
+   "trap": "No record because it was urgent: urgency changes when approval happens, not whether it happens.",
+   "hook": "Fix now, approve and document right after.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d5-001",
+   "domain": 5,
+   "topic": "Access management",
+   "tags": [
+    "Access management"
+   ],
+   "style": "Scenario",
+   "stem": "What is the BEST evidence that accounts of people who left the company have been removed?",
+   "options": [
+    "A signed policy requiring account removal",
+    "An interview with the security administrator",
+    "The ticket count from the help desk",
+    "A comparison of the HR termination list with the list of active accounts"
+   ],
+   "answer": 3,
+   "explanation": "Comparing HR's list of leavers with active accounts tests whether the control actually worked. A policy or an interview only shows what should happen.",
+   "trap": "The policy: it describes the control, but does not prove the control operates.",
+   "hook": "Test the outcome, not the intention.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d5-002",
+   "domain": 5,
+   "topic": "Encryption",
+   "tags": [
+    "Encryption"
+   ],
+   "style": "Scenario",
+   "stem": "Which control BEST protects the data on a laptop if the laptop is stolen?",
+   "options": [
+    "A strong login password",
+    "Full-disk encryption",
+    "An asset tag",
+    "Antivirus software"
+   ],
+   "answer": 1,
+   "explanation": "Full-disk encryption makes the data unreadable without the key, even if the drive is taken out. A login password does not stop someone reading the disk directly.",
+   "trap": "The login password: it protects the operating system session, not the data on the disk.",
+   "hook": "Stolen laptop: only encryption keeps the data secret.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cisa-d5-003",
+   "domain": 5,
+   "topic": "Network security",
+   "tags": [
+    "Network security"
+   ],
+   "style": "Definition",
+   "stem": "Which device sits inline and can block an attack as it happens?",
+   "options": [
+    "An intrusion detection system (IDS)",
+    "A honeypot",
+    "An intrusion prevention system (IPS)",
+    "A SIEM dashboard"
+   ],
+   "answer": 2,
+   "explanation": "An IPS sits in the traffic path and can drop malicious traffic. An IDS watches a copy of the traffic and alerts, but it does not block by itself.",
+   "trap": "IDS: it detects and alerts, but it does not stop the traffic.",
+   "hook": "Detection watches; prevention blocks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  }
+ ]
 }

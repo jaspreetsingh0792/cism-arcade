@@ -694,3 +694,6 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .auth-or::before, .auth-or::after { content: ''; flex: 1; border-top: 1px solid var(--line-strong); }
 .auth-links { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .linkish { background: none; border: 0; padding: 8px 0; min-height: 44px; font: inherit; color: var(--accent-ink, var(--accent)); text-decoration: underline; cursor: pointer; }
+.exam-card b { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; }
+.exam-card b small { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.exam-card:disabled { opacity: 0.55; cursor: default; transform: none; }

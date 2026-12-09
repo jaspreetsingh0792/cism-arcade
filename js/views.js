@@ -137,14 +137,14 @@ function dialogHtml(dialog) {
 }
 
 /** Every certification, grouped by the body that awards it. */
-export function viewChooseExam(current, first) {
+export function viewChooseExam(current, first, counts) {
   const groups = ORGS.map((org) => `
     <section class="section">
       <h2>${org}</h2>
       <div class="exam-grid">${EXAMS.filter((exam) => exam.org === org).map((exam) => `
-        <button class="exam-card" type="button" data-act="pick-exam" data-exam="${exam.id}" ${!first && exam.id === current ? 'aria-current="true"' : ''}>
-          <b>${esc(exam.name)}</b>
-          <span>${esc(exam.title.replace(/^CompTIA /, ''))}</span>
+        <button class="exam-card" type="button" data-act="pick-exam" data-exam="${exam.id}" ${!first && exam.id === current ? 'aria-current="true"' : ''} ${counts && !counts[exam.id] ? 'disabled' : ''}>
+          <b>${esc(exam.name)}${counts ? `<small>${counts[exam.id] ? `${counts[exam.id]} questions` : 'Coming soon'}</small>` : ''}</b>
+          <span>${esc(exam.org === 'CompTIA' ? exam.outlineNote.replace(/,.*$/, '') : exam.title)}</span>
         </button>`).join('')}
       </div>
     </section>`).join('');

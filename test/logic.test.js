@@ -285,20 +285,21 @@ test('sync maps rows and a fake client round-trips', async () => {
   assert.equal(sessionToRow(pulled.sessions[0], 'user-1').question_count, 1);
 });
 
-test('public bank is 103 original domain 1 questions with four options', () => {
+test('public CISM bank keeps its 103 hand-written domain 1 questions, all with four options', () => {
   const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8'));
-  assert.equal(bank.questions.length, 103);
+  const original = bank.questions.filter((question) => question.source === 'original');
+  assert.equal(original.length, 103);
+  assert.ok(original.every((question) => question.domain === 1));
   const ids = new Set();
   for (const question of bank.questions) {
-    assert.equal(question.domain, 1);
     assert.equal(question.options.length, 4);
-    assert.equal(question.source, 'original');
+    assert.ok(['original', 'generated'].includes(question.source));
     assert.ok(question.answer >= 0 && question.answer <= 3);
     assert.equal(question.options[question.answer].length > 0, true);
     assert.ok(question.stem && question.explanation && question.trap && question.hook);
     ids.add(question.id);
   }
-  assert.equal(ids.size, 103);
+  assert.equal(ids.size, bank.questions.length);
 });
 
 test('sql migration locks every table to the signed-in user', () => {

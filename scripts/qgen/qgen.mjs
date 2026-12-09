@@ -60,7 +60,7 @@ async function pool(tasks, n) {
       const task = tasks[i++];
       for (let attempt = 1; attempt <= 3; attempt++) {
         try { await task.run(); done++; break; } catch (e) {
-          if (/usage limit|rate limit|429|overloaded/i.test(e.message)) { log('limit hit, waiting 10 min:', e.message.slice(0, 120)); await new Promise((r) => setTimeout(r, 600000)); attempt--; continue; }
+          if (/hit your|usage limit|rate limit|429|overloaded|resets/i.test(e.message)) { log('limit hit, waiting 15 min:', e.message.slice(0, 120)); await new Promise((r) => setTimeout(r, 900000)); attempt--; continue; }
           if (attempt === 3) { failed++; log('FAILED', task.name, e.message.slice(0, 200)); }
         }
       }
@@ -156,8 +156,11 @@ function validRaw(q) {
 async function writeAll() {
   const tasks = [];
   // Batches of one subtopic run in order so later batches see earlier stems; spread subtopics across workers.
-  for (const exam of exams) tasks.push(...writeTasks(exam).filter((t) => !fs.existsSync(t.file)));
-  tasks.sort((a, b) => a.k - b.k);
+  // Round-robin across exams, and within an exam across domains and subtopics, so every bank grows evenly.
+  const lists = exams.map((exam) => writeTasks(exam).filter((t) => !fs.existsSync(t.file))
+    .map((t, i) => ({ t, key: t.k * 1000 + Number(path.basename(t.file).match(/-t(\d+)-/)[1]) * 10 + t.domain.id }))
+    .sort((a, b) => a.key - b.key).map((x) => x.t));
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) tasks.push(l[i]);
   log(`write: ${tasks.length} batches`);
   await pool(tasks.map((t) => ({
     name: t.name,
@@ -217,14 +220,13 @@ function seeded(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(
 
 function assemble(exam) {
   const dir = path.join(WORK, 'reviewed', exam.id);
-  if (!fs.existsSync(dir)) return;
   const bank = read(bankPath(exam), null) || { bank: exam.publicBank, name: `Original ${exam.name} practice`, disclaimer: 'Original practice questions only. None are taken from official exam materials.', questions: [] };
   const original = bank.questions.filter((q) => q.source !== 'generated');
   const seen = original.map((q) => words(q.stem));
   const counts = {};
   const added = [];
   const positions = [0, 0, 0, 0];
-  for (const f of fs.readdirSync(dir).sort()) {
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
     const domain = Number(f.match(/^d(\d+)/)[1]);
     for (const q of read(path.join(dir, f), [])) {
       const w = words(q.stem);
@@ -272,6 +274,10 @@ fs.mkdirSync(WORK, { recursive: true });
 if (cmd === 'plan') await pool(exams.map((e) => ({ name: e.id, run: () => plan(e) })), JOBS);
 else if (cmd === 'write') await writeAll();
 else if (cmd === 'review') await reviewAll();
-else if (cmd === 'assemble') exams.forEach(assemble);
+else if (cmd === 'assemble') {
+  exams.forEach(assemble);
+  // Question counts for the certification chooser, so it need not load every bank.
+  write(path.join(ROOT, 'data/exams/counts.json'), Object.fromEntries(EXAMS.map((e) => [e.id, existing(e).length])));
+}
 else if (cmd === 'status') status();
 else console.log('usage: qgen.mjs plan|write|review|assemble|status [exam ...] [--jobs N]');
