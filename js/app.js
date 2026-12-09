@@ -47,21 +47,25 @@ import {
   viewPractice,
   viewReview,
   viewSession,
-  viewSrs
+  viewSrs,
+  viewChooseExam
 } from './views.js';
 
 const EXAM_KEY = 'cism.exam';
 let LIVE = 'cism.liveSession';
+/** First visit with no exam chosen yet: home shows the certification chooser. */
+let CHOOSE = false;
 
 /** The exam comes from ?exam= in the URL, else the last one used, else CISM. */
 function pickExam() {
   const fromUrl = new URLSearchParams(location.search).get('exam');
   let saved = null;
   try { saved = localStorage.getItem(EXAM_KEY); } catch {}
+  CHOOSE = !examById(fromUrl) && !examById(saved);
   const exam = setExam(examById(fromUrl) ? fromUrl : saved);
-  try { localStorage.setItem(EXAM_KEY, exam.id); } catch {}
+  if (!CHOOSE) { try { localStorage.setItem(EXAM_KEY, exam.id); } catch {} }
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
-  document.title = `SecurityCertPrep · ${exam.name} practice questions (unofficial)`;
+  document.title = CHOOSE ? 'SecurityCertPrep · free practice questions for ISACA, ISC2 and CompTIA security exams' : `${exam.name} practice questions · SecurityCertPrep`;
 }
 
 const mine = (record) => examOf(record) === EXAM.id;
@@ -78,6 +82,8 @@ const state = {
   importErrors: [],
   dialog: null,
   authEnabled: false,
+  authMode: 'signin',
+  recovery: false,
   user: null,
   syncing: false,
   includePrivate: true,
@@ -210,6 +216,8 @@ function model() {
     importErrors: state.importErrors,
     publicCount: state.publicQuestions.length,
     authEnabled: state.authEnabled,
+    authMode: state.authMode,
+    recovery: state.recovery,
     user: state.user,
     accountMessage: state.accountMessage,
     migration: delta
@@ -236,6 +244,7 @@ function render() {
   else if (route === 'dashboard') body = viewDashboard(data);
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
+  else if (route === 'exams' || CHOOSE) body = viewChooseExam(EXAM.id, CHOOSE);
   else body = viewHome(data);
   root.innerHTML = shell({
     route,
@@ -546,7 +555,11 @@ function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button) return;
   const act = button.dataset.act;
-  if (act === 'start') {
+  if (act === 'pick-exam') {
+    if (mockLive() || !examById(button.dataset.exam)) return;
+    try { localStorage.setItem(EXAM_KEY, button.dataset.exam); } catch {}
+    location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/`);
+  } else if (act === 'start') {
     const mode = button.dataset.mode || 'practice';
     begin(mode, {
       topic: button.dataset.topic || '',
@@ -702,6 +715,10 @@ function onClick(event) {
     remote?.supabase.auth.signOut();
   } else if (act === 'oauth') {
     signInWith(button.dataset.provider);
+  } else if (act === 'auth-mode') {
+    state.authMode = button.dataset.mode;
+    state.accountMessage = '';
+    render();
   }
 }
 
@@ -754,17 +771,37 @@ function onChange(event) {
 }
 
 async function onSubmit(event) {
-  const form = event.target.closest('form[data-act="magic"]');
+  const form = event.target.closest('form[data-act]');
   if (!form) return;
   event.preventDefault();
   if (!remote?.supabase) return;
-  const email = String(new FormData(form).get('email') || '').trim();
-  const { error } = await remote.supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: redirectTo() }
-  });
-  if (!error) trackEvent('sign-in-requested', { exam: EXAM.id });
-  state.accountMessage = error ? error.message : 'Check your email for the sign-in link. It expires after a short while.';
+  const fields = new FormData(form);
+  const email = String(fields.get('email') || '').trim();
+  const password = String(fields.get('password') || '');
+  const auth = remote.supabase.auth;
+  let error = null;
+  let message = '';
+  const act = form.dataset.act;
+  if (act === 'magic') {
+    ({ error } = await auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } }));
+    message = 'Check your email for the sign-in link. It expires after a short while.';
+  } else if (act === 'signin') {
+    ({ error } = await auth.signInWithPassword({ email, password }));
+    message = 'Signed in.';
+  } else if (act === 'signup') {
+    const result = await auth.signUp({ email, password, options: { emailRedirectTo: redirectTo() } });
+    error = result.error;
+    message = result.data?.session ? 'Account created. You are signed in.' : 'Account created. Check your email to confirm it, then sign in.';
+  } else if (act === 'reset') {
+    ({ error } = await auth.resetPasswordForEmail(email, { redirectTo: redirectTo() }));
+    message = 'If that address has an account, a reset link is on its way.';
+  } else if (act === 'new-password') {
+    ({ error } = await auth.updateUser({ password }));
+    message = 'Password updated.';
+    if (!error) state.recovery = false;
+  } else return;
+  if (!error && act !== 'new-password') trackEvent('sign-in-requested', { exam: EXAM.id, method: act });
+  state.accountMessage = error ? error.message : message;
   render();
 }
 
@@ -861,7 +898,11 @@ async function boot() {
     if (conn.enabled) {
       remote = conn;
       const { data } = await conn.supabase.auth.getSession();
-      conn.supabase.auth.onAuthStateChange((_event, session) => {
+      conn.supabase.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          state.recovery = true;
+          location.hash = '#/account';
+        }
         void adopt(session);
       });
       if (data.session) await adopt(data.session);

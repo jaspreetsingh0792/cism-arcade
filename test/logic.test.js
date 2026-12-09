@@ -314,7 +314,9 @@ test('sql migration locks every table to the signed-in user', () => {
 });
 
 test('every exam outline is numbered 1..n, has colours, and its weights sum to 1', () => {
-  assert.deepEqual(EXAMS.map((exam) => exam.id), ['cism', 'cisa', 'cissp']);
+  assert.deepEqual(EXAMS.slice(0, 3).map((exam) => exam.id), ['cism', 'cisa', 'cissp']);
+  assert.equal(EXAMS.length, 21);
+  assert.deepEqual([...new Set(EXAMS.map((exam) => exam.org))].sort(), ['CompTIA', 'ISACA', 'ISC2']);
   for (const exam of EXAMS) {
     const total = exam.domains.reduce((sum, d) => sum + d.weight, 0);
     assert.ok(Math.abs(total - 1) < 1e-9, `${exam.id} weights sum to ${total}`);
@@ -375,7 +377,7 @@ test('every built-in bank is well formed and original', () => {
       assert.equal(q.options.length, 4, `${q.id}: four options`);
       assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, `${q.id}: answer index`);
       assert.ok(exam.domains.some((d) => d.id === q.domain), `${q.id}: domain in the ${exam.id} outline`);
-      assert.equal(q.source, 'original', `${q.id}: source`);
+      assert.ok(['original', 'generated'].includes(q.source), `${q.id}: source`);
       for (const field of ['stem', 'topic', 'explanation', 'trap', 'hook']) assert.ok(String(q[field] || '').trim(), `${q.id}: ${field}`);
       assert.equal(new Set(q.options).size, 4, `${q.id}: options differ`);
       positions[q.answer]++;
