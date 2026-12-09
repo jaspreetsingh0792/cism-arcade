@@ -14,7 +14,7 @@
 export const CONFIG = {
   supabaseUrl: 'https://azwjvvshyammvxoumamq.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6d2p2dnNoeWFtbXZ4b3VtYW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk0NDEsImV4cCI6MjExMjE2NTQ0MX0.cbmorXcAgmE0QSIz7x-sbKV5j6l6zgM66zbFd1UNphw',
-  umamiSrc: '',
-  umamiWebsiteId: '',
+  umamiSrc: 'https://cloud.umami.is/script.js',
+  umamiWebsiteId: '6ac5912b-a916-4871-b7c6-631ad2aeedac',
   umamiDomains: 'securitycertprep.com'
 };
