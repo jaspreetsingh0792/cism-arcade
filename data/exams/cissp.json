@@ -1,655 +1,655 @@
 {
-  "bank": "cissp-public",
-  "name": "Original CISSP practice",
-  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
-  "questions": [
-    {
-      "id": "cissp-d1-001",
-      "domain": 1,
-      "topic": "Risk",
-      "tags": [
-        "Risk"
-      ],
-      "style": "Calculation",
-      "stem": "A flood would cause $200,000 of damage to the server room each time it happens, and one flood is expected every 10 years. What is the annualized loss expectancy (ALE)?",
-      "options": [
-        "$2,000,000",
-        "$20,000",
-        "$200,000",
-        "$10,000"
-      ],
-      "answer": 1,
-      "explanation": "ALE = single loss expectancy (SLE) × annualized rate of occurrence (ARO). Once in 10 years is an ARO of 0.1, so $200,000 × 0.1 = $20,000 a year.",
-      "trap": "Multiplying by 10 instead of using 0.1: the ARO is how often per year, not how many years.",
-      "hook": "ALE = SLE × ARO. \"Once in ten years\" means ARO 0.1.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d1-002",
-      "domain": 1,
-      "topic": "Governance",
-      "tags": [
-        "Governance"
-      ],
-      "style": "Definition",
-      "stem": "Who is ultimately accountable for protecting an organization's information assets?",
-      "options": [
-        "The CISO",
-        "The data custodian",
-        "Senior management",
-        "The IT operations manager"
-      ],
-      "answer": 2,
-      "explanation": "Senior management sets direction and accepts risk on behalf of the organization, so accountability stays with them. The CISO and custodians carry out the work but do not own the accountability.",
-      "trap": "Choosing the CISO: the CISO is responsible for running security, but senior management remains accountable.",
-      "hook": "Responsibility can be delegated; accountability cannot.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d1-003",
-      "domain": 1,
-      "topic": "Ethics",
-      "tags": [
-        "Ethics"
-      ],
-      "style": "Definition",
-      "stem": "Two canons of the ISC2 Code of Ethics conflict in a situation you face. Which canon comes first?",
-      "options": [
-        "Protect society, the common good, public trust and the infrastructure",
-        "Act honorably, honestly, justly, responsibly and legally",
-        "Provide diligent and competent service to principals",
-        "Advance and protect the profession"
-      ],
-      "answer": 0,
-      "explanation": "The canons are applied in order. Protecting society and the common good comes first, then acting honorably and legally, then serving principals, then advancing the profession.",
-      "trap": "Putting your employer (principals) first: service to principals ranks third.",
-      "hook": "Society, honor, principals, profession: the order is the priority.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d2-001",
-      "domain": 2,
-      "topic": "Roles",
-      "tags": [
-        "Roles"
-      ],
-      "style": "Definition",
-      "stem": "Who should decide how a customer data set is classified?",
-      "options": [
-        "The database administrator",
-        "The end user who created the records",
-        "The security administrator",
-        "The data owner"
-      ],
-      "answer": 3,
-      "explanation": "The data owner, usually a business manager, is accountable for the data and decides its classification and who may access it. Custodians and administrators protect the data according to that decision.",
-      "trap": "Picking the DBA or custodian because they manage the system: managing data is not owning it.",
-      "hook": "Owners decide, custodians protect.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d2-002",
-      "domain": 2,
-      "topic": "Data destruction",
-      "tags": [
-        "Data destruction"
-      ],
-      "style": "Scenario",
-      "stem": "A company is retiring laptops with solid-state drives that held confidential data. Which method MOST reliably prevents recovery?",
-      "options": [
-        "Degaussing the drives",
-        "Overwriting the drives once with zeros",
-        "Physically destroying the drives by shredding or disintegration",
-        "Running a quick format"
-      ],
-      "answer": 2,
-      "explanation": "Flash storage spreads writes across cells and keeps spare blocks, so overwriting can miss data. Degaussing does not affect flash at all. Physical destruction, or a verified cryptographic erase, is the reliable choice.",
-      "trap": "Degaussing: it works on magnetic media, not on SSDs.",
-      "hook": "Magnets do not wipe flash; shredders do.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d2-003",
-      "domain": 2,
-      "topic": "Data protection",
-      "tags": [
-        "Data protection"
-      ],
-      "style": "Scenario",
-      "stem": "A retailer replaces card numbers with random tokens and keeps the mapping in a separate, tightly controlled vault. What is the MAIN benefit?",
-      "options": [
-        "Fewer systems store real card numbers, which shrinks the scope that needs the strictest controls",
-        "Encryption keys are no longer needed anywhere in the company",
-        "The original card number can be calculated from the token when needed",
-        "The stored data takes up less space"
-      ],
-      "answer": 0,
-      "explanation": "Systems that hold only tokens no longer hold the sensitive value, so fewer systems need the strictest controls. Only the vault can map a token back to the card number.",
-      "trap": "Thinking a token can be decrypted or calculated back: a random token has no mathematical link to the original.",
-      "hook": "A token is a claim ticket: useless without the vault.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d3-001",
-      "domain": 3,
-      "topic": "Security models",
-      "tags": [
-        "Security models"
-      ],
-      "style": "Definition",
-      "stem": "Which security model protects confidentiality with the rules \"no read up\" and \"no write down\"?",
-      "options": [
-        "Biba",
-        "Bell-LaPadula",
-        "Clark-Wilson",
-        "Brewer-Nash"
-      ],
-      "answer": 1,
-      "explanation": "Bell-LaPadula is a confidentiality model: a subject may not read data above its clearance (simple security property) or write data to a lower level (star property).",
-      "trap": "Choosing Biba: Biba protects integrity, and its rules are the reverse, no read down and no write up.",
-      "hook": "Bell-LaPadula keeps secrets; Biba keeps data clean.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d3-002",
-      "domain": 3,
-      "topic": "Cryptography",
-      "tags": [
-        "Cryptography"
-      ],
-      "style": "Scenario",
-      "stem": "Alice wants Bob to be able to verify that a message really came from her. What does she sign it with?",
-      "options": [
-        "Bob's public key",
-        "Her own public key",
-        "Bob's private key",
-        "Her own private key"
-      ],
-      "answer": 3,
-      "explanation": "A digital signature is created with the sender's private key, which only the sender holds. Anyone can verify it with the sender's public key.",
-      "trap": "Using Bob's public key: that would encrypt for Bob's eyes only, but would not prove who sent it.",
-      "hook": "Sign with your private key; others verify with your public key.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d3-003",
-      "domain": 3,
-      "topic": "Cryptography",
-      "tags": [
-        "Cryptography"
-      ],
-      "style": "Definition",
-      "stem": "Which of these is a symmetric block cipher?",
-      "options": [
-        "RSA",
-        "ECDSA",
-        "AES",
-        "Diffie-Hellman"
-      ],
-      "answer": 2,
-      "explanation": "AES uses the same secret key to encrypt and decrypt, and works on fixed-size blocks. RSA and ECDSA are asymmetric, and Diffie-Hellman is a key-agreement method.",
-      "trap": "Diffie-Hellman: it is used to agree on a shared key, not to encrypt data.",
-      "hook": "AES: one shared key, fixed-size blocks.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d4-001",
-      "domain": 4,
-      "topic": "Network models",
-      "tags": [
-        "Network models"
-      ],
-      "style": "Definition",
-      "stem": "At which OSI layer does a router forward packets based on IP addresses?",
-      "options": [
-        "Layer 2, data link",
-        "Layer 3, network",
-        "Layer 4, transport",
-        "Layer 7, application"
-      ],
-      "answer": 1,
-      "explanation": "Routers work at the network layer, where logical (IP) addressing and routing happen. Switches forward frames by MAC address at layer 2.",
-      "trap": "Layer 2: that is where switches use MAC addresses.",
-      "hook": "Routers route at layer 3; switches switch at layer 2.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d4-002",
-      "domain": 4,
-      "topic": "Secure protocols",
-      "tags": [
-        "Secure protocols"
-      ],
-      "style": "Scenario",
-      "stem": "Which protocol suite encrypts and authenticates traffic at the network layer for site-to-site VPNs?",
-      "options": [
-        "TLS",
-        "SSH",
-        "S/MIME",
-        "IPsec"
-      ],
-      "answer": 3,
-      "explanation": "IPsec protects IP packets at the network layer, so it can secure all traffic between two sites. TLS and SSH protect individual sessions at higher layers, and S/MIME protects email.",
-      "trap": "TLS: TLS VPNs exist, but TLS itself secures sessions above the network layer.",
-      "hook": "IPsec secures the IP layer itself.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d4-003",
-      "domain": 4,
-      "topic": "Wireless",
-      "tags": [
-        "Wireless"
-      ],
-      "style": "Definition",
-      "stem": "Which Wi-Fi security standard replaces the pre-shared key handshake with Simultaneous Authentication of Equals (SAE)?",
-      "options": [
-        "WPA3-Personal",
-        "WPA2-Personal",
-        "WPA",
-        "WEP"
-      ],
-      "answer": 0,
-      "explanation": "WPA3-Personal uses SAE, which resists offline dictionary attacks against captured handshakes. WPA2-Personal uses the older four-way handshake with a pre-shared key.",
-      "trap": "WPA2: it is still common, but it does not use SAE.",
-      "hook": "WPA3 = SAE = no offline guessing of captured handshakes.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d5-001",
-      "domain": 5,
-      "topic": "Authentication",
-      "tags": [
-        "Authentication"
-      ],
-      "style": "Scenario",
-      "stem": "A system asks for a password and then a PIN. What kind of authentication is this?",
-      "options": [
-        "Single-factor authentication",
-        "Two-factor authentication",
-        "Three-factor authentication",
-        "Mutual authentication"
-      ],
-      "answer": 0,
-      "explanation": "A password and a PIN are both something you know, so this is one factor used twice. Multifactor needs different types: something you know, have, or are.",
-      "trap": "Counting the steps instead of the factor types.",
-      "hook": "Two secrets you know are still one factor.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d5-002",
-      "domain": 5,
-      "topic": "Access control models",
-      "tags": [
-        "Access control models"
-      ],
-      "style": "Definition",
-      "stem": "In which access control model does the owner of a resource decide who may access it?",
-      "options": [
-        "Mandatory access control (MAC)",
-        "Role-based access control (RBAC)",
-        "Discretionary access control (DAC)",
-        "Attribute-based access control (ABAC)"
-      ],
-      "answer": 2,
-      "explanation": "In DAC the owner grants access at their discretion, for example through file permissions. In MAC the system enforces access from labels and clearances, and users cannot change it.",
-      "trap": "MAC: it is the opposite. Labels set by the system decide, not owners.",
-      "hook": "Discretionary: at the owner's discretion.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d5-003",
-      "domain": 5,
-      "topic": "Biometrics",
-      "tags": [
-        "Biometrics"
-      ],
-      "style": "Definition",
-      "stem": "What does the crossover error rate (CER) of a biometric system describe?",
-      "options": [
-        "The time it takes to enroll a new user",
-        "The point where the false acceptance rate is zero",
-        "The point where the false rejection rate equals the false acceptance rate",
-        "The highest false rejection rate the system allows"
-      ],
-      "answer": 2,
-      "explanation": "CER, also called the equal error rate, is where false rejections and false acceptances are equal. A lower CER means a more accurate system, so it is used to compare products.",
-      "trap": "Thinking a good system has zero false acceptance: pushing FAR to zero drives false rejections up.",
-      "hook": "CER: where the two error curves cross. Lower is better.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d6-001",
-      "domain": 6,
-      "topic": "Testing",
-      "tags": [
-        "Testing"
-      ],
-      "style": "Definition",
-      "stem": "Before a penetration test, the testers receive network diagrams, source code and administrator documentation. What kind of test is this?",
-      "options": [
-        "White-box (full knowledge)",
-        "Black-box (zero knowledge)",
-        "Gray-box (partial knowledge)",
-        "Double-blind"
-      ],
-      "answer": 0,
-      "explanation": "Giving testers full information about the target is white-box testing. It finds more flaws for the time spent, but it does not show what an outside attacker would see first.",
-      "trap": "Gray-box: that is partial knowledge, such as a user account but no source code.",
-      "hook": "White box: you can see everything inside.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d6-002",
-      "domain": 6,
-      "topic": "Audit reports",
-      "tags": [
-        "Audit reports"
-      ],
-      "style": "Scenario",
-      "stem": "A customer's auditor needs evidence that a cloud provider's security controls worked throughout the last 12 months. Which report should they ask for?",
-      "options": [
-        "SOC 2 Type II",
-        "SOC 2 Type I",
-        "SOC 3",
-        "The provider's marketing security whitepaper"
-      ],
-      "answer": 0,
-      "explanation": "A SOC 2 Type II report tests whether controls operated effectively over a period, often 6 to 12 months. A Type I report only covers control design at a single point in time, and SOC 3 is a short summary for general use.",
-      "trap": "Type I: it shows the controls were designed well on one date, not that they worked all year.",
-      "hook": "Type I is a photo; Type II is a video.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d6-003",
-      "domain": 6,
-      "topic": "Logging",
-      "tags": [
-        "Logging"
-      ],
-      "style": "Scenario",
-      "stem": "For security monitoring, why is it important to synchronize the clocks of all servers, for example with NTP?",
-      "options": [
-        "It makes user logins faster",
-        "It encrypts log files in transit",
-        "It reduces the amount of log storage needed",
-        "It lets investigators line up events from different logs in the right order"
-      ],
-      "answer": 3,
-      "explanation": "When clocks agree, events recorded on different systems can be correlated into an accurate timeline during an investigation. Without it, the order of events across systems cannot be trusted.",
-      "trap": "Thinking time sync is only about performance.",
-      "hook": "No common clock, no trustworthy timeline.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d7-001",
-      "domain": 7,
-      "topic": "Incident response",
-      "tags": [
-        "Incident response"
-      ],
-      "style": "Scenario",
-      "stem": "A server is infected with malware that is spreading to other hosts. What should the response team do BEFORE removing the malware?",
-      "options": [
-        "Hold a lessons-learned meeting",
-        "Restore the server from backup",
-        "Contain the incident by isolating the server",
-        "Publish a public statement"
-      ],
-      "answer": 2,
-      "explanation": "Containment limits the damage and stops the spread. Eradication and recovery come after, and lessons learned comes at the end.",
-      "trap": "Restoring from backup first: the threat may still be active and can reinfect restored systems.",
-      "hook": "Stop the bleeding before you treat the wound.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d7-002",
-      "domain": 7,
-      "topic": "Backups",
-      "tags": [
-        "Backups"
-      ],
-      "style": "Definition",
-      "stem": "Which backup type copies every file changed since the last full backup and does not reset the archive bit?",
-      "options": [
-        "Incremental",
-        "Differential",
-        "Full",
-        "Synthetic full"
-      ],
-      "answer": 1,
-      "explanation": "A differential backup copies everything changed since the last full backup and leaves the archive bit set, so each differential grows until the next full backup. Restoring needs only the last full backup plus the last differential.",
-      "trap": "Incremental: it copies changes since the last backup of any kind and resets the archive bit.",
-      "hook": "Differential: the difference from the last full. Restore = full + last differential.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d7-003",
-      "domain": 7,
-      "topic": "Evidence",
-      "tags": [
-        "Evidence"
-      ],
-      "style": "Definition",
-      "stem": "Which record shows who handled a piece of evidence, when, and why, from collection to court?",
-      "options": [
-        "A hash value of the evidence",
-        "The incident ticket",
-        "A search warrant",
-        "The chain of custody"
-      ],
-      "answer": 3,
-      "explanation": "The chain of custody documents every transfer and handling of evidence. Without it, the evidence may not be accepted, because nobody can show it was not altered.",
-      "trap": "The hash: it proves the content did not change, but not who held it.",
-      "hook": "Every hand that touches it signs the chain.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d8-001",
-      "domain": 8,
-      "topic": "Secure coding",
-      "tags": [
-        "Secure coding"
-      ],
-      "style": "Scenario",
-      "stem": "Which control BEST prevents SQL injection in a web application?",
-      "options": [
-        "A web application firewall",
-        "Encrypting the database",
-        "Limiting the length of input fields",
-        "Parameterized queries (prepared statements)"
-      ],
-      "answer": 3,
-      "explanation": "Parameterized queries keep user input separate from SQL code, so input can never change the structure of the query. A WAF is a useful extra layer, but it can be bypassed.",
-      "trap": "The WAF: it filters known patterns, but the flaw is still in the code.",
-      "hook": "Fix injection in the code: parameters, not string concatenation.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d8-002",
-      "domain": 8,
-      "topic": "SDLC",
-      "tags": [
-        "SDLC"
-      ],
-      "style": "Scenario",
-      "stem": "At which stage of the software development life cycle is a security flaw usually cheapest to fix?",
-      "options": [
-        "Testing",
-        "Deployment",
-        "Requirements and design",
-        "Maintenance"
-      ],
-      "answer": 2,
-      "explanation": "The cost of fixing a flaw rises the later it is found. Building security into the requirements and design avoids rework in code, testing and production.",
-      "trap": "Testing: it finds flaws, but fixing them then means changing code already written.",
-      "hook": "Shift left: the earlier, the cheaper.",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    },
-    {
-      "id": "cissp-d8-003",
-      "domain": 8,
-      "topic": "Maturity models",
-      "tags": [
-        "Maturity models"
-      ],
-      "style": "Definition",
-      "stem": "Which model rates the maturity of software development processes in levels from Initial to Optimizing?",
-      "options": [
-        "OWASP Top 10",
-        "The Capability Maturity Model (CMM/CMMI)",
-        "STRIDE",
-        "Common Criteria"
-      ],
-      "answer": 1,
-      "explanation": "The Capability Maturity Model describes process maturity in five levels, from Initial (ad hoc) to Optimizing (continuous improvement). STRIDE is a threat-modeling method and Common Criteria evaluates products.",
-      "trap": "Common Criteria: it rates the assurance of a product, not the maturity of a development process.",
-      "hook": "CMM climbs from chaos (Initial) to continuous improvement (Optimizing).",
-      "rationales": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "source": "original"
-    }
-  ]
+ "bank": "cissp-public",
+ "name": "Original CISSP practice",
+ "disclaimer": "Original practice questions only. None are taken from official exam materials.",
+ "questions": [
+  {
+   "id": "cissp-d1-001",
+   "domain": 1,
+   "topic": "Risk",
+   "tags": [
+    "Risk"
+   ],
+   "style": "Calculation",
+   "stem": "A flood would cause $200,000 of damage to the server room each time it happens, and one flood is expected every 10 years. What is the annualized loss expectancy (ALE)?",
+   "options": [
+    "$2,000,000",
+    "$20,000",
+    "$200,000",
+    "$10,000"
+   ],
+   "answer": 1,
+   "explanation": "ALE = single loss expectancy (SLE) × annualized rate of occurrence (ARO). Once in 10 years is an ARO of 0.1, so $200,000 × 0.1 = $20,000 a year.",
+   "trap": "Multiplying by 10 instead of using 0.1: the ARO is how often per year, not how many years.",
+   "hook": "ALE = SLE × ARO. \"Once in ten years\" means ARO 0.1.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d1-002",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "Who is ultimately accountable for protecting an organization's information assets?",
+   "options": [
+    "The CISO",
+    "The data custodian",
+    "Senior management",
+    "The IT operations manager"
+   ],
+   "answer": 2,
+   "explanation": "Senior management sets direction and accepts risk on behalf of the organization, so accountability stays with them. The CISO and custodians carry out the work but do not own the accountability.",
+   "trap": "Choosing the CISO: the CISO is responsible for running security, but senior management remains accountable.",
+   "hook": "Responsibility can be delegated; accountability cannot.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d1-003",
+   "domain": 1,
+   "topic": "Ethics",
+   "tags": [
+    "Ethics"
+   ],
+   "style": "Definition",
+   "stem": "Two canons of the ISC2 Code of Ethics conflict in a situation you face. Which canon comes first?",
+   "options": [
+    "Protect society, the common good, public trust and the infrastructure",
+    "Act honorably, honestly, justly, responsibly and legally",
+    "Provide diligent and competent service to principals",
+    "Advance and protect the profession"
+   ],
+   "answer": 0,
+   "explanation": "The canons are applied in order. Protecting society and the common good comes first, then acting honorably and legally, then serving principals, then advancing the profession.",
+   "trap": "Putting your employer (principals) first: service to principals ranks third.",
+   "hook": "Society, honor, principals, profession: the order is the priority.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d2-001",
+   "domain": 2,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Definition",
+   "stem": "Who should decide how a customer data set is classified?",
+   "options": [
+    "The database administrator",
+    "The end user who created the records",
+    "The security administrator",
+    "The data owner"
+   ],
+   "answer": 3,
+   "explanation": "The data owner, usually a business manager, is accountable for the data and decides its classification and who may access it. Custodians and administrators protect the data according to that decision.",
+   "trap": "Picking the DBA or custodian because they manage the system: managing data is not owning it.",
+   "hook": "Owners decide, custodians protect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d2-002",
+   "domain": 2,
+   "topic": "Data destruction",
+   "tags": [
+    "Data destruction"
+   ],
+   "style": "Scenario",
+   "stem": "A company is retiring laptops with solid-state drives that held confidential data. Which method MOST reliably prevents recovery?",
+   "options": [
+    "Degaussing the drives",
+    "Overwriting the drives once with zeros",
+    "Physically destroying the drives by shredding or disintegration",
+    "Running a quick format"
+   ],
+   "answer": 2,
+   "explanation": "Flash storage spreads writes across cells and keeps spare blocks, so overwriting can miss data. Degaussing does not affect flash at all. Physical destruction, or a verified cryptographic erase, is the reliable choice.",
+   "trap": "Degaussing: it works on magnetic media, not on SSDs.",
+   "hook": "Magnets do not wipe flash; shredders do.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d2-003",
+   "domain": 2,
+   "topic": "Data protection",
+   "tags": [
+    "Data protection"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer replaces card numbers with random tokens and keeps the mapping in a separate, tightly controlled vault. What is the MAIN benefit?",
+   "options": [
+    "Fewer systems store real card numbers, which shrinks the scope that needs the strictest controls",
+    "Encryption keys are no longer needed anywhere in the company",
+    "The original card number can be calculated from the token when needed",
+    "The stored data takes up less space"
+   ],
+   "answer": 0,
+   "explanation": "Systems that hold only tokens no longer hold the sensitive value, so fewer systems need the strictest controls. Only the vault can map a token back to the card number.",
+   "trap": "Thinking a token can be decrypted or calculated back: a random token has no mathematical link to the original.",
+   "hook": "A token is a claim ticket: useless without the vault.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d3-001",
+   "domain": 3,
+   "topic": "Security models",
+   "tags": [
+    "Security models"
+   ],
+   "style": "Definition",
+   "stem": "Which security model protects confidentiality with the rules \"no read up\" and \"no write down\"?",
+   "options": [
+    "Biba",
+    "Bell-LaPadula",
+    "Clark-Wilson",
+    "Brewer-Nash"
+   ],
+   "answer": 1,
+   "explanation": "Bell-LaPadula is a confidentiality model: a subject may not read data above its clearance (simple security property) or write data to a lower level (star property).",
+   "trap": "Choosing Biba: Biba protects integrity, and its rules are the reverse, no read down and no write up.",
+   "hook": "Bell-LaPadula keeps secrets; Biba keeps data clean.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d3-002",
+   "domain": 3,
+   "topic": "Cryptography",
+   "tags": [
+    "Cryptography"
+   ],
+   "style": "Scenario",
+   "stem": "Alice wants Bob to be able to verify that a message really came from her. What does she sign it with?",
+   "options": [
+    "Bob's public key",
+    "Her own public key",
+    "Bob's private key",
+    "Her own private key"
+   ],
+   "answer": 3,
+   "explanation": "A digital signature is created with the sender's private key, which only the sender holds. Anyone can verify it with the sender's public key.",
+   "trap": "Using Bob's public key: that would encrypt for Bob's eyes only, but would not prove who sent it.",
+   "hook": "Sign with your private key; others verify with your public key.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d3-003",
+   "domain": 3,
+   "topic": "Cryptography",
+   "tags": [
+    "Cryptography"
+   ],
+   "style": "Definition",
+   "stem": "Which of these is a symmetric block cipher?",
+   "options": [
+    "RSA",
+    "ECDSA",
+    "AES",
+    "Diffie-Hellman"
+   ],
+   "answer": 2,
+   "explanation": "AES uses the same secret key to encrypt and decrypt, and works on fixed-size blocks. RSA and ECDSA are asymmetric, and Diffie-Hellman is a key-agreement method.",
+   "trap": "Diffie-Hellman: it is used to agree on a shared key, not to encrypt data.",
+   "hook": "AES: one shared key, fixed-size blocks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d4-001",
+   "domain": 4,
+   "topic": "Network models",
+   "tags": [
+    "Network models"
+   ],
+   "style": "Definition",
+   "stem": "At which OSI layer does a router forward packets based on IP addresses?",
+   "options": [
+    "Layer 2, data link",
+    "Layer 3, network",
+    "Layer 4, transport",
+    "Layer 7, application"
+   ],
+   "answer": 1,
+   "explanation": "Routers work at the network layer, where logical (IP) addressing and routing happen. Switches forward frames by MAC address at layer 2.",
+   "trap": "Layer 2: that is where switches use MAC addresses.",
+   "hook": "Routers route at layer 3; switches switch at layer 2.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d4-002",
+   "domain": 4,
+   "topic": "Secure protocols",
+   "tags": [
+    "Secure protocols"
+   ],
+   "style": "Scenario",
+   "stem": "Which protocol suite encrypts and authenticates traffic at the network layer for site-to-site VPNs?",
+   "options": [
+    "TLS",
+    "SSH",
+    "S/MIME",
+    "IPsec"
+   ],
+   "answer": 3,
+   "explanation": "IPsec protects IP packets at the network layer, so it can secure all traffic between two sites. TLS and SSH protect individual sessions at higher layers, and S/MIME protects email.",
+   "trap": "TLS: TLS VPNs exist, but TLS itself secures sessions above the network layer.",
+   "hook": "IPsec secures the IP layer itself.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d4-003",
+   "domain": 4,
+   "topic": "Wireless",
+   "tags": [
+    "Wireless"
+   ],
+   "style": "Definition",
+   "stem": "Which Wi-Fi security standard replaces the pre-shared key handshake with Simultaneous Authentication of Equals (SAE)?",
+   "options": [
+    "WPA3-Personal",
+    "WPA2-Personal",
+    "WPA",
+    "WEP"
+   ],
+   "answer": 0,
+   "explanation": "WPA3-Personal uses SAE, which resists offline dictionary attacks against captured handshakes. WPA2-Personal uses the older four-way handshake with a pre-shared key.",
+   "trap": "WPA2: it is still common, but it does not use SAE.",
+   "hook": "WPA3 = SAE = no offline guessing of captured handshakes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d5-001",
+   "domain": 5,
+   "topic": "Authentication",
+   "tags": [
+    "Authentication"
+   ],
+   "style": "Scenario",
+   "stem": "A system asks for a password and then a PIN. What kind of authentication is this?",
+   "options": [
+    "Single-factor authentication",
+    "Two-factor authentication",
+    "Three-factor authentication",
+    "Mutual authentication"
+   ],
+   "answer": 0,
+   "explanation": "A password and a PIN are both something you know, so this is one factor used twice. Multifactor needs different types: something you know, have, or are.",
+   "trap": "Counting the steps instead of the factor types.",
+   "hook": "Two secrets you know are still one factor.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d5-002",
+   "domain": 5,
+   "topic": "Access control models",
+   "tags": [
+    "Access control models"
+   ],
+   "style": "Definition",
+   "stem": "In which access control model does the owner of a resource decide who may access it?",
+   "options": [
+    "Mandatory access control (MAC)",
+    "Role-based access control (RBAC)",
+    "Discretionary access control (DAC)",
+    "Attribute-based access control (ABAC)"
+   ],
+   "answer": 2,
+   "explanation": "In DAC the owner grants access at their discretion, for example through file permissions. In MAC the system enforces access from labels and clearances, and users cannot change it.",
+   "trap": "MAC: it is the opposite. Labels set by the system decide, not owners.",
+   "hook": "Discretionary: at the owner's discretion.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d5-003",
+   "domain": 5,
+   "topic": "Biometrics",
+   "tags": [
+    "Biometrics"
+   ],
+   "style": "Definition",
+   "stem": "What does the crossover error rate (CER) of a biometric system describe?",
+   "options": [
+    "The time it takes to enroll a new user",
+    "The point where the false acceptance rate is zero",
+    "The point where the false rejection rate equals the false acceptance rate",
+    "The highest false rejection rate the system allows"
+   ],
+   "answer": 2,
+   "explanation": "CER, also called the equal error rate, is where false rejections and false acceptances are equal. A lower CER means a more accurate system, so it is used to compare products.",
+   "trap": "Thinking a good system has zero false acceptance: pushing FAR to zero drives false rejections up.",
+   "hook": "CER: where the two error curves cross. Lower is better.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d6-001",
+   "domain": 6,
+   "topic": "Testing",
+   "tags": [
+    "Testing"
+   ],
+   "style": "Definition",
+   "stem": "Before a penetration test, the testers receive network diagrams, source code and administrator documentation. What kind of test is this?",
+   "options": [
+    "White-box (full knowledge)",
+    "Black-box (zero knowledge)",
+    "Gray-box (partial knowledge)",
+    "Double-blind"
+   ],
+   "answer": 0,
+   "explanation": "Giving testers full information about the target is white-box testing. It finds more flaws for the time spent, but it does not show what an outside attacker would see first.",
+   "trap": "Gray-box: that is partial knowledge, such as a user account but no source code.",
+   "hook": "White box: you can see everything inside.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d6-002",
+   "domain": 6,
+   "topic": "Audit reports",
+   "tags": [
+    "Audit reports"
+   ],
+   "style": "Scenario",
+   "stem": "A customer's auditor needs evidence that a cloud provider's security controls worked throughout the last 12 months. Which report should they ask for?",
+   "options": [
+    "SOC 2 Type II",
+    "SOC 2 Type I",
+    "SOC 3",
+    "The provider's marketing security whitepaper"
+   ],
+   "answer": 0,
+   "explanation": "A SOC 2 Type II report tests whether controls operated effectively over a period, often 6 to 12 months. A Type I report only covers control design at a single point in time, and SOC 3 is a short summary for general use.",
+   "trap": "Type I: it shows the controls were designed well on one date, not that they worked all year.",
+   "hook": "Type I is a photo; Type II is a video.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d6-003",
+   "domain": 6,
+   "topic": "Logging",
+   "tags": [
+    "Logging"
+   ],
+   "style": "Scenario",
+   "stem": "For security monitoring, why is it important to synchronize the clocks of all servers, for example with NTP?",
+   "options": [
+    "It makes user logins faster",
+    "It encrypts log files in transit",
+    "It reduces the amount of log storage needed",
+    "It lets investigators line up events from different logs in the right order"
+   ],
+   "answer": 3,
+   "explanation": "When clocks agree, events recorded on different systems can be correlated into an accurate timeline during an investigation. Without it, the order of events across systems cannot be trusted.",
+   "trap": "Thinking time sync is only about performance.",
+   "hook": "No common clock, no trustworthy timeline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d7-001",
+   "domain": 7,
+   "topic": "Incident response",
+   "tags": [
+    "Incident response"
+   ],
+   "style": "Scenario",
+   "stem": "A server is infected with malware that is spreading to other hosts. What should the response team do BEFORE removing the malware?",
+   "options": [
+    "Hold a lessons-learned meeting",
+    "Restore the server from backup",
+    "Contain the incident by isolating the server",
+    "Publish a public statement"
+   ],
+   "answer": 2,
+   "explanation": "Containment limits the damage and stops the spread. Eradication and recovery come after, and lessons learned comes at the end.",
+   "trap": "Restoring from backup first: the threat may still be active and can reinfect restored systems.",
+   "hook": "Stop the bleeding before you treat the wound.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d7-002",
+   "domain": 7,
+   "topic": "Backups",
+   "tags": [
+    "Backups"
+   ],
+   "style": "Definition",
+   "stem": "Which backup type copies every file changed since the last full backup and does not reset the archive bit?",
+   "options": [
+    "Incremental",
+    "Differential",
+    "Full",
+    "Synthetic full"
+   ],
+   "answer": 1,
+   "explanation": "A differential backup copies everything changed since the last full backup and leaves the archive bit set, so each differential grows until the next full backup. Restoring needs only the last full backup plus the last differential.",
+   "trap": "Incremental: it copies changes since the last backup of any kind and resets the archive bit.",
+   "hook": "Differential: the difference from the last full. Restore = full + last differential.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d7-003",
+   "domain": 7,
+   "topic": "Evidence",
+   "tags": [
+    "Evidence"
+   ],
+   "style": "Definition",
+   "stem": "Which record shows who handled a piece of evidence, when, and why, from collection to court?",
+   "options": [
+    "A hash value of the evidence",
+    "The incident ticket",
+    "A search warrant",
+    "The chain of custody"
+   ],
+   "answer": 3,
+   "explanation": "The chain of custody documents every transfer and handling of evidence. Without it, the evidence may not be accepted, because nobody can show it was not altered.",
+   "trap": "The hash: it proves the content did not change, but not who held it.",
+   "hook": "Every hand that touches it signs the chain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d8-001",
+   "domain": 8,
+   "topic": "Secure coding",
+   "tags": [
+    "Secure coding"
+   ],
+   "style": "Scenario",
+   "stem": "Which control BEST prevents SQL injection in a web application?",
+   "options": [
+    "A web application firewall",
+    "Encrypting the database",
+    "Limiting the length of input fields",
+    "Parameterized queries (prepared statements)"
+   ],
+   "answer": 3,
+   "explanation": "Parameterized queries keep user input separate from SQL code, so input can never change the structure of the query. A WAF is a useful extra layer, but it can be bypassed.",
+   "trap": "The WAF: it filters known patterns, but the flaw is still in the code.",
+   "hook": "Fix injection in the code: parameters, not string concatenation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d8-002",
+   "domain": 8,
+   "topic": "SDLC",
+   "tags": [
+    "SDLC"
+   ],
+   "style": "Scenario",
+   "stem": "At which stage of the software development life cycle is a security flaw usually cheapest to fix?",
+   "options": [
+    "Testing",
+    "Deployment",
+    "Requirements and design",
+    "Maintenance"
+   ],
+   "answer": 2,
+   "explanation": "The cost of fixing a flaw rises the later it is found. Building security into the requirements and design avoids rework in code, testing and production.",
+   "trap": "Testing: it finds flaws, but fixing them then means changing code already written.",
+   "hook": "Shift left: the earlier, the cheaper.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cissp-d8-003",
+   "domain": 8,
+   "topic": "Maturity models",
+   "tags": [
+    "Maturity models"
+   ],
+   "style": "Definition",
+   "stem": "Which model rates the maturity of software development processes in levels from Initial to Optimizing?",
+   "options": [
+    "OWASP Top 10",
+    "The Capability Maturity Model (CMM/CMMI)",
+    "STRIDE",
+    "Common Criteria"
+   ],
+   "answer": 1,
+   "explanation": "The Capability Maturity Model describes process maturity in five levels, from Initial (ad hoc) to Optimizing (continuous improvement). STRIDE is a threat-modeling method and Common Criteria evaluates products.",
+   "trap": "Common Criteria: it rates the assurance of a product, not the maturity of a development process.",
+   "hook": "CMM climbs from chaos (Initial) to continuous improvement (Optimizing).",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "original"
+  }
+ ]
 }

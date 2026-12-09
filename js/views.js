@@ -84,8 +84,10 @@ function pace() {
   return `${(SEC_PER_QUESTION / 60).toFixed(1)} min`;
 }
 
+const ORGS = ['ISACA', 'ISC2', 'CompTIA'];
+
 function examPicker(locked) {
-  const options = EXAMS.map((exam) => `<option value="${exam.id}" ${exam.id === EXAM.id ? 'selected' : ''}>${exam.name}</option>`).join('');
+  const options = ORGS.map((org) => `<optgroup label="${org}">${EXAMS.filter((exam) => exam.org === org).map((exam) => `<option value="${exam.id}" ${exam.id === EXAM.id ? 'selected' : ''}>${exam.name}</option>`).join('')}</optgroup>`).join('');
   return `<label class="exam-pick"><span class="sr-only">Exam</span><select id="exam-select" ${locked ? 'disabled title="Finish or leave this session to switch exams"' : ''}>${options}</select></label>`;
 }
 
@@ -103,12 +105,12 @@ export function shell({ route, body, user, authEnabled, syncing, notice, migrati
   }).join('');
   return `
     <nav class="tabbar" aria-label="Main">
-      <a class="brand side-brand" href="#/">SecurityCertPrep · ${EXAM.name} <em>Unofficial</em></a>
+      <a class="brand side-brand" href="#/">SecurityCertPrep</a>
       <div class="tabbar-in">${nav}</div>
     </nav>
     <div class="app app--${esc(route)}">
       <header class="top">
-        <a class="brand top-brand" href="#/"><span>Security<wbr>CertPrep<span class="brand-exam"> · ${EXAM.name}</span></span> <em>Unofficial</em></a>
+        <a class="brand top-brand" href="#/"><span>Security<wbr>CertPrep</span></a>
         <div class="top-right">${examPicker(route === 'session')}${themeSwitch()}<a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a></div>
       </header>
       ${notice ? `<p class="toast" id="notice">${esc(notice)}</p>` : '<p class="toast" id="notice" hidden></p>'}
@@ -132,6 +134,28 @@ function dialogHtml(dialog) {
     ${dialog.extra || ''}
     <div class="stack">${buttons}</div>
   </div></div>`;
+}
+
+/** Every certification, grouped by the body that awards it. */
+export function viewChooseExam(current, first, counts) {
+  const groups = ORGS.map((org) => `
+    <section class="section">
+      <h2>${org}</h2>
+      <div class="exam-grid">${EXAMS.filter((exam) => exam.org === org).map((exam) => `
+        <button class="exam-card" type="button" data-act="pick-exam" data-exam="${exam.id}" ${!first && exam.id === current ? 'aria-current="true"' : ''} ${counts && !counts[exam.id] ? 'disabled' : ''}>
+          <b>${esc(exam.name)}${counts ? `<small>${counts[exam.id] ? `${counts[exam.id]} questions` : 'Coming soon'}</small>` : ''}</b>
+          <span>${esc(exam.org === 'CompTIA' ? exam.outlineNote.replace(/,.*$/, '') : exam.title)}</span>
+        </button>`).join('')}
+      </div>
+    </section>`).join('');
+  return `
+    <section class="home-head">
+      <div>
+        <h1>${first ? 'Free practice for security certifications.' : 'Choose a certification.'}</h1>
+        <p class="lede">${EXAMS.length} exams from ISACA, ISC2 and CompTIA. Original questions, an explanation and the common trap on every answer, timed mocks and a stats dashboard. No sign-up needed.</p>
+      </div>
+    </section>
+    ${groups}`;
 }
 
 export function viewHome(model) {
@@ -191,6 +215,7 @@ export function viewHome(model) {
       <div class="home-actions">
         <button class="btn primary" type="button" data-act="start" data-mode="practice">Start practice</button>
         <a class="btn" href="#/mock">Mock exam</a>
+        <a class="btn ghost" href="#/exams">All certifications</a>
         <a class="btn" href="${EXAM.id === 'cism' ? 'daily/today.html' : '#/daily'}">Today’s 5</a>
       </div>
     </section>
@@ -596,33 +621,83 @@ export function viewBanks(model) {
     </div>`;
 }
 
+const PROVIDERS = [
+  ['google', 'Continue with Google', '<path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>'],
+  ['azure', 'Continue with Microsoft', '<path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/>'],
+  ['github', 'Continue with GitHub', '<path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4 18.3 4.3 18.3 4.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/>']
+];
+
+function providerButtons(enabled) {
+  return PROVIDERS.map(([id, label, svg]) => `<button class="btn sso" type="button" data-act="oauth" data-provider="${id}" ${enabled ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>${label}</button>`).join('');
+}
+
+function emailForm(mode, enabled) {
+  const off = enabled ? '' : 'disabled';
+  if (mode === 'reset') {
+    return `<form class="stack" data-act="reset">
+      <label class="field">Email<input type="email" name="email" required autocomplete="email" ${off}/></label>
+      <button class="btn primary" type="submit" ${off}>Send a reset link</button>
+      <button class="btn ghost" type="button" data-act="auth-mode" data-mode="signin">Back to sign in</button>
+    </form>`;
+  }
+  if (mode === 'magic') {
+    return `<form class="stack" data-act="magic">
+      <label class="field">Email<input type="email" name="email" required autocomplete="email" ${off}/></label>
+      <button class="btn primary" type="submit" ${off}>Email me a sign-in link</button>
+      <button class="btn ghost" type="button" data-act="auth-mode" data-mode="signin">Use a password instead</button>
+    </form>`;
+  }
+  const signup = mode === 'signup';
+  return `<form class="stack" data-act="${signup ? 'signup' : 'signin'}">
+      <label class="field">Email<input type="email" name="email" required autocomplete="email" ${off}/></label>
+      <label class="field">Password<input type="password" name="password" required minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" ${off}/></label>
+      <button class="btn primary" type="submit" ${off}>${signup ? 'Create account' : 'Sign in'}</button>
+      <p class="auth-links">
+        ${signup ? '<button class="linkish" type="button" data-act="auth-mode" data-mode="signin">I already have an account</button>'
+          : '<button class="linkish" type="button" data-act="auth-mode" data-mode="signup">Create an account</button> · <button class="linkish" type="button" data-act="auth-mode" data-mode="reset">Forgot password?</button>'}
+        · <button class="linkish" type="button" data-act="auth-mode" data-mode="magic">Email me a link</button>
+      </p>
+    </form>`;
+}
+
 export function viewAccount(model) {
   if (!model.authEnabled) {
     return `
-      <section>
-        <h1>Saved in this browser.</h1>
-        <p class="lede">Accounts are not configured on this copy, so nothing here can sign you in. Practice, stats, and private banks still work. They stay in local storage on this device until you add a free Supabase project.</p>
-        <div class="panel">
-          <p>The owner fills <code>js/config.js</code> with a project URL and the anon key, then runs <code>supabase/migrations/001_init.sql</code>. The anon key is public. Row Level Security is what keeps banks private. Steps are in the README.</p>
+      <section class="auth">
+        <h1>Your progress is saved in this browser.</h1>
+        <p class="lede">Accounts are opening soon, so you can keep progress across devices with Google, Microsoft, GitHub or an email and password. Until then everything you do here stays on this device, and it will move into your account when you sign up.</p>
+        <div class="auth-box" aria-disabled="true">
+          <div class="stack">${providerButtons(false)}</div>
+          <p class="auth-or"><span>or</span></p>
+          ${emailForm('signin', false)}
         </div>
         <div class="stack">
           <button class="btn ghost danger" type="button" data-act="clear-guest">Erase this browser’s data</button>
         </div>
       </section>`;
   }
-  if (!model.user) {
+  if (model.user && model.recovery) {
     return `
-      <section>
-        <h1>Sign in to keep progress.</h1>
-        <p class="lede">Email a magic link, or use GitHub or Google if those providers are turned on in the Supabase project. Guest progress can move onto the account after you sign in.</p>
+      <section class="auth">
+        <h1>Set a new password.</h1>
         ${model.accountMessage ? `<p class="toast">${esc(model.accountMessage)}</p>` : ''}
-        <form class="stack" data-act="magic">
-          <label class="field">Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"/></label>
-          <button class="btn primary" type="submit">Email me a sign-in link</button>
+        <form class="stack auth-box" data-act="new-password">
+          <label class="field">New password<input type="password" name="password" required minlength="8" autocomplete="new-password"/></label>
+          <button class="btn primary" type="submit">Save password</button>
         </form>
-        <div class="stack">
-          <button class="btn" type="button" data-act="oauth" data-provider="github">Continue with GitHub</button>
-          <button class="btn" type="button" data-act="oauth" data-provider="google">Continue with Google</button>
+      </section>`;
+  }
+  if (!model.user) {
+    const mode = model.authMode || 'signin';
+    return `
+      <section class="auth">
+        <h1>${mode === 'signup' ? 'Create a free account.' : 'Sign in to keep your progress.'}</h1>
+        <p class="lede">Save progress across devices. Practice you did as a guest moves into your account after you sign in.</p>
+        ${model.accountMessage ? `<p class="toast">${esc(model.accountMessage)}</p>` : ''}
+        <div class="auth-box">
+          <div class="stack">${providerButtons(true)}</div>
+          <p class="auth-or"><span>or</span></p>
+          ${emailForm(mode, true)}
         </div>
       </section>`;
   }
