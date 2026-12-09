@@ -2,5 +2,2409 @@
  "bank": "ccoa-public",
  "name": "Original CCOA practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "ccoa-d1-g0001",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst notices that several workstations on the finance VLAN have the same MAC address recorded for the default gateway in their ARP caches, and that address does not match the router's actual interface. What should the analyst do FIRST?",
+   "options": [
+    "Isolate the host owning the unexpected MAC address and preserve evidence per the incident response plan",
+    "Enable static ARP entries on every workstation in the organization immediately",
+    "Replace the default gateway with a new router to remove the compromised path",
+    "Flush the ARP caches on all affected workstations and monitor for recurrence"
+   ],
+   "answer": 0,
+   "explanation": "The pattern indicates likely ARP spoofing, so containing the suspect host and preserving evidence follows incident response priorities. Flushing caches only clears the symptom and lets the attacker re-poison, destroying useful evidence.",
+   "trap": "Flushing ARP caches is tempting because it appears to restore normal operation quickly, but it ignores the active attacker.",
+   "hook": "Contain the spoofer before you clean the cache.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0002",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Definition",
+   "stem": "Which OSI layer is responsible for logical addressing and routing packets between different networks?",
+   "options": [
+    "Session layer",
+    "Transport layer",
+    "Network layer",
+    "Data link layer"
+   ],
+   "answer": 2,
+   "explanation": "The network layer (Layer 3) handles logical addressing such as IP and routing between networks. The data link layer is wrong because it uses physical (MAC) addressing for delivery within a local segment.",
+   "trap": "Data link is tempting because switches and MAC addresses also move frames, but they operate only within a single local network.",
+   "hook": "Layer 3 routes; Layer 2 switches.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0003",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Judgment",
+   "stem": "An organization's management asks why DNS query logs are being collected by the security operations team. Which explanation BEST aligns with the security objective?",
+   "options": [
+    "DNS logs prove that all encrypted traffic is free of malware",
+    "DNS logs can reveal communication with malicious domains and data exfiltration patterns that other controls may miss",
+    "DNS logs are mainly needed to tune server performance and cache sizes",
+    "DNS logs replace the need for firewall and proxy logging"
+   ],
+   "answer": 1,
+   "explanation": "DNS telemetry exposes lookups to malicious or suspicious domains, command-and-control beaconing and tunneling, supporting detection. It does not replace other log sources, which provide complementary visibility.",
+   "trap": "Saying DNS logs replace firewall logs is tempting because DNS is involved in nearly all traffic, but it lacks session and policy detail.",
+   "hook": "Every connection starts with a question: watch the DNS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0004",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Scenario",
+   "stem": "Users in a branch office report that they are being redirected to an unfamiliar site when browsing. Investigation shows clients are receiving an unexpected default gateway and DNS server address from an unauthorized device connected to the switch. Which control would BEST prevent this from recurring?",
+   "options": [
+    "Disabling DNS caching on client workstations",
+    "Increasing the DHCP lease duration on the legitimate server",
+    "Adding a second legitimate DHCP server for redundancy",
+    "DHCP snooping with trusted ports configured on access switches"
+   ],
+   "answer": 3,
+   "explanation": "DHCP snooping allows DHCP offers only from trusted ports, blocking rogue servers at the switch. A longer lease merely delays renewal and does not stop a rogue server from answering new requests.",
+   "trap": "Lengthening leases seems to reduce exposure to new offers, but it does not prevent the rogue server from responding.",
+   "hook": "Trust the port, not the offer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0005",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the difference between TCP and UDP?",
+   "options": [
+    "TCP operates at the network layer, while UDP operates at the transport layer",
+    "TCP encrypts payloads by default, while UDP transmits data in cleartext",
+    "TCP is connectionless and faster, while UDP establishes sessions before data transfer",
+    "TCP provides connection-oriented, reliable delivery with sequencing, while UDP is connectionless and does not guarantee delivery"
+   ],
+   "answer": 3,
+   "explanation": "TCP uses a handshake, acknowledgments and sequencing for reliability, whereas UDP is connectionless with no delivery guarantee. Reversing these characteristics is incorrect, and neither protocol provides encryption by default.",
+   "trap": "The reversed description is tempting because UDP is associated with speed, causing candidates to mix up which protocol is connectionless.",
+   "hook": "TCP talks and confirms; UDP shouts and moves on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0006",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked to justify the cost of a project to segment the network and restrict which hosts may reach internal DNS and DHCP servers. Which justification is MOST aligned with business risk management?",
+   "options": [
+    "It ensures that all network protocols are encrypted end to end",
+    "It eliminates the need for monitoring of network traffic",
+    "It reduces the likelihood and impact of compromise of critical infrastructure services that the business depends on",
+    "It guarantees compliance with every applicable regulation"
+   ],
+   "answer": 2,
+   "explanation": "Segmentation limits exposure of critical services, reducing the likelihood and impact of attacks in business terms. It does not eliminate the need for monitoring, which remains necessary for detection.",
+   "trap": "Claiming it eliminates monitoring is tempting because restricting access feels like a complete solution, but preventive controls require detective controls.",
+   "hook": "Shrink the blast radius around core services.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0007",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Process",
+   "stem": "During a DHCP exchange, a client broadcasts a message to locate available servers. What is the correct order of the four-step lease process?",
+   "options": [
+    "Discover, Offer, Request, Acknowledge",
+    "Request, Offer, Discover, Acknowledge",
+    "Offer, Discover, Acknowledge, Request",
+    "Discover, Request, Offer, Acknowledge"
+   ],
+   "answer": 0,
+   "explanation": "The client sends Discover, the server responds with Offer, the client sends Request, and the server confirms with Acknowledge (DORA). The alternate orderings place the client request before an offer exists, which is not how the protocol works.",
+   "trap": "Discover, Request, Offer, Acknowledge is tempting because it sounds like a natural ask-then-answer flow, but the client can only request an offer it has received.",
+   "hook": "DORA: Discover, Offer, Request, Acknowledge.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0008",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviewing packet captures sees a host sending a very large number of DNS TXT queries with long, random-looking subdomains to a single external domain. What is the MOST likely explanation?",
+   "options": [
+    "A misconfigured DHCP lease renewal",
+    "DNS tunneling being used for command and control or data exfiltration",
+    "Normal DNS cache refresh activity",
+    "Routine ARP resolution on the local segment"
+   ],
+   "answer": 1,
+   "explanation": "High-volume TXT queries with long, encoded-looking subdomains to one domain are characteristic of DNS tunneling. Normal cache refreshes do not produce such patterns toward a single unfamiliar domain.",
+   "trap": "Cache refresh activity is tempting because it also generates repeated DNS queries, but it does not use encoded subdomains.",
+   "hook": "Long random labels mean data is hiding in DNS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0009",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Definition",
+   "stem": "Which layer of the TCP/IP model corresponds to the OSI session, presentation and application layers combined?",
+   "options": [
+    "Transport layer",
+    "Network access layer",
+    "Internet layer",
+    "Application layer"
+   ],
+   "answer": 3,
+   "explanation": "The TCP/IP model's application layer encompasses the functions of OSI layers 5 through 7. The transport layer is wrong because it maps only to OSI layer 4.",
+   "trap": "Transport is tempting because sessions seem related to connections, but session management in OSI maps into the TCP/IP application layer.",
+   "hook": "Top three OSI layers fold into one TCP/IP application layer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0010",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Judgment",
+   "stem": "A security operations team learns that an attacker on the internal network could poison ARP tables to intercept traffic between users and a file server. Which approach BEST addresses this risk while balancing operational impact?",
+   "options": [
+    "Deploy dynamic ARP inspection on access switches, supported by DHCP snooping bindings",
+    "Rely on endpoint antivirus to detect ARP manipulation",
+    "Block all ARP traffic at the network boundary",
+    "Statically configure ARP entries on every endpoint in the enterprise"
+   ],
+   "answer": 0,
+   "explanation": "Dynamic ARP inspection validates ARP packets against trusted bindings and scales operationally. Static entries on every endpoint are impractical to maintain and error-prone in a large environment.",
+   "trap": "Static ARP entries are tempting because they technically prevent poisoning, but they are unmanageable at scale.",
+   "hook": "Inspect ARP at the switch, not by hand.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0011",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Scenario",
+   "stem": "A company's primary DNS resolver is unavailable, and employees cannot reach internal or external web applications even though internet routing is functioning. Which conclusion is MOST accurate?",
+   "options": [
+    "The data link layer has failed on all workstations",
+    "The firewall has stopped routing all IP traffic",
+    "Name resolution is failing, so hosts cannot translate names to IP addresses even though connectivity exists",
+    "The DHCP service has revoked all active leases immediately"
+   ],
+   "answer": 2,
+   "explanation": "If routing works but names cannot be resolved, the problem lies in DNS, which maps names to IP addresses. Access by IP address would still succeed, ruling out a data link or routing failure.",
+   "trap": "Blaming the firewall is tempting because total loss of access often points to network devices, but IP connectivity remains intact.",
+   "hook": "Reach by IP but not by name? Blame DNS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0012",
+   "domain": 1,
+   "topic": "Network models and protocols",
+   "tags": [
+    "Network models and protocols"
+   ],
+   "style": "Judgment",
+   "stem": "Management wants to prioritize which network protocol weaknesses to address first. Which factor should the security manager consider MOST important when ranking them?",
+   "options": [
+    "The preference of the network engineering team",
+    "The business criticality of the affected services and the potential impact of exploitation",
+    "The technical novelty of the attack technique",
+    "The number of protocols documented in the TCP/IP suite"
+   ],
+   "answer": 1,
+   "explanation": "Risk-based prioritization weighs asset criticality and impact together with likelihood. Technical novelty does not indicate business risk, since an unusual attack against a low-value system may matter little.",
+   "trap": "Technical novelty is tempting because new techniques seem more dangerous, but risk depends on business impact and likelihood.",
+   "hook": "Rank by business impact, not technical glamour.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0013",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Scenario",
+   "stem": "A company is migrating its customer-facing web application to a new data center. The security analyst is asked to recommend where the web servers should be placed relative to the internal network. Which placement BEST reduces risk to internal assets while supporting the business need for public access?",
+   "options": [
+    "In a DMZ separated from the internal network by firewall rules that tightly restrict traffic between the zones",
+    "On the same VLAN as the database servers to minimize latency between tiers",
+    "On the internal network, with inbound ports opened on the perimeter firewall only for web traffic",
+    "Outside the perimeter firewall, with host-based controls as the only protection"
+   ],
+   "answer": 0,
+   "explanation": "A DMZ isolates public-facing systems so that a compromised web server cannot freely reach internal assets, which balances availability with risk reduction. Opening ports to servers on the internal network exposes the whole internal segment if the server is compromised.",
+   "trap": "Placing servers on the internal network with limited open ports feels safe because the firewall filters traffic, but a compromised host then sits inside the trusted zone.",
+   "hook": "Public-facing means DMZ-facing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0014",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary security purpose of VLANs in an enterprise network?",
+   "options": [
+    "Replacing the need for firewalls between network zones",
+    "Encrypting traffic between switches so that it cannot be intercepted",
+    "Logically separating broadcast domains and groups of devices on shared switch hardware to limit unnecessary exposure",
+    "Authenticating users before they are allowed to connect to the network"
+   ],
+   "answer": 2,
+   "explanation": "VLANs create logical Layer 2 segments that limit broadcast scope and device visibility on shared switches. They do not encrypt traffic, authenticate users, or provide the stateful inspection and policy enforcement that firewalls offer.",
+   "trap": "Candidates believe VLANs replace firewalls because separated segments feel isolated, but inter-VLAN traffic still needs controlled and inspected routing.",
+   "hook": "VLANs divide the network; firewalls police the borders.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0015",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Judgment",
+   "stem": "During a review, a security analyst finds that the firewall rule base contains hundreds of rules, many undocumented, and some appear to permit any-to-any traffic between internal zones. What should the analyst do FIRST?",
+   "options": [
+    "Delete all rules that allow any-to-any traffic immediately to restore least privilege",
+    "Review the rules against documented business requirements and the network security policy to identify those lacking justification and risk-rank them",
+    "Enable logging on every rule and wait for 90 days before taking any action",
+    "Replace the firewall with a next-generation model that has rule analysis features"
+   ],
+   "answer": 1,
+   "explanation": "The first step is to assess rules against business needs and policy so that changes are risk-informed and do not disrupt operations. Deleting broad rules at once could break critical services without understanding dependencies.",
+   "trap": "Immediate deletion of any-to-any rules seems decisive and aligned to least privilege, but it ignores business impact and change control.",
+   "hook": "Understand the rule before you remove the rule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0016",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of a stateful firewall and a basic stateless packet filter is MOST accurate?",
+   "options": [
+    "A stateful firewall evaluates each packet independently, while a stateless filter maintains a session table",
+    "Both track connection state, but a stateless filter does so only for UDP traffic",
+    "A stateless filter inspects application-layer content, while a stateful firewall only checks IP addresses",
+    "A stateful firewall tracks the state of connections and allows return traffic based on established sessions, while a stateless filter evaluates each packet independently against static rules"
+   ],
+   "answer": 3,
+   "explanation": "Stateful inspection maintains a connection table so that legitimate return traffic is permitted without separate rules. Stateless filters judge each packet in isolation using static criteria such as addresses, ports and protocols.",
+   "trap": "Reversing the descriptions is tempting because 'stateless' sounds more advanced to those who confuse it with deeper inspection.",
+   "hook": "Stateful remembers the conversation; stateless sees only the sentence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0017",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital must connect medical devices running unsupported operating systems to the network. They cannot be patched without vendor approval. Which approach BEST aligns with risk management for these devices?",
+   "options": [
+    "Rely on antivirus software installed on each device to compensate for the missing patches",
+    "Accept the risk and leave them on the general user network because patching is not possible",
+    "Disconnect all of them from the network regardless of clinical use",
+    "Place the devices in a dedicated segment with strict firewall rules allowing only required communications, and monitor the segment"
+   ],
+   "answer": 3,
+   "explanation": "Segmentation with tightly restricted access is a compensating control that reduces exposure while preserving clinical operations. Leaving devices on the user network ignores the elevated risk, and disconnecting them disregards business and patient-care needs.",
+   "trap": "Disconnecting the devices looks like the most secure choice, but it conflicts with business objectives and is not proportionate to risk.",
+   "hook": "Can't patch it? Fence it in.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0018",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Definition",
+   "stem": "An analyst is asked which device operates primarily at Layer 3 and forwards traffic between different IP networks based on routing tables. Which device is this?",
+   "options": [
+    "Router",
+    "Wireless access point operating as a bridge",
+    "Layer 2 unmanaged switch",
+    "Hub"
+   ],
+   "answer": 0,
+   "explanation": "Routers make forwarding decisions using destination IP addresses and routing tables to move packets between networks. Layer 2 switches forward frames by MAC address within a segment, and hubs simply repeat signals.",
+   "trap": "A switch is commonly chosen because it is the most familiar network device, but a basic switch forwards by MAC address, not IP routing.",
+   "hook": "Routers route between networks; switches switch within them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0019",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Judgment",
+   "stem": "Management asks the security analyst to justify the cost of adding internal segmentation between the finance systems and the rest of the corporate network. Which argument is MOST aligned with business risk?",
+   "options": [
+    "Segmentation will eliminate the possibility of any attacker reaching finance systems",
+    "Segmentation limits the blast radius of a compromise, protecting high-value financial data and supporting regulatory compliance",
+    "Segmentation will reduce the number of firewall rules that must be maintained",
+    "Segmentation is a standard industry practice that all organizations adopt"
+   ],
+   "answer": 1,
+   "explanation": "The business case is containment of impact on critical assets and compliance support, which ties directly to risk. Claiming that it eliminates all access is inaccurate, since controlled paths remain, and popularity alone is not a risk justification.",
+   "trap": "Saying segmentation eliminates attacker access is attractive as a strong selling point, but no control removes risk entirely and the claim is overstated.",
+   "hook": "Segment to shrink the blast radius.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0020",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst notices that switch ports in a public meeting room are active and connected to the corporate VLAN. What is the MOST appropriate action?",
+   "options": [
+    "Leave the ports active so that visitors can use them and rely on antivirus on corporate endpoints",
+    "Increase the logging level on the core router only",
+    "Disable unused ports or place them in an isolated guest VLAN and apply port-level access controls such as 802.1X",
+    "Move all corporate users to a single flat VLAN for simpler management"
+   ],
+   "answer": 2,
+   "explanation": "Unused or publicly accessible ports should be disabled or segregated and authenticated so unauthorized devices cannot reach internal resources. Relying on endpoint antivirus does not prevent an unknown device from joining the trusted network.",
+   "trap": "Candidates choose to rely on endpoint protection because it is a familiar control, yet it does not address unauthorized physical network access.",
+   "hook": "An open port is an open door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0021",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Definition",
+   "stem": "Which firewall rule design principle BEST supports a least-privilege approach to network access?",
+   "options": [
+    "Permit all traffic by default and block known malicious sources",
+    "Place the most permissive rules first so that legitimate traffic is processed quickly",
+    "Allow all outbound traffic and inspect only inbound connections",
+    "Deny all traffic by default and explicitly permit only what is required by business needs"
+   ],
+   "answer": 3,
+   "explanation": "A default-deny posture ensures only approved traffic is allowed, which enforces least privilege. Default-allow with blocklists cannot account for unknown threats and leaves broad exposure.",
+   "trap": "Default-allow with a blocklist appeals because it minimizes disruption, but it fails to control unknown or new threats.",
+   "hook": "Default deny, then permit with purpose.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0022",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Scenario",
+   "stem": "An organization hosts a public web server in a DMZ. The web server must query a database holding customer records. Which design BEST protects the database?",
+   "options": [
+    "Place the database in an internal, restricted segment and allow only the web server to reach it on the required port through the firewall",
+    "Place the database on the same host as the web server to remove network exposure",
+    "Allow the web server unrestricted access to the entire internal network so queries never fail",
+    "Place the database in the DMZ beside the web server for easier administration"
+   ],
+   "answer": 0,
+   "explanation": "Keeping the database in a protected internal segment with narrow firewall rules limits the paths available to an attacker who compromises the web server. Putting it in the DMZ exposes sensitive data to a zone with higher risk.",
+   "trap": "Placing the database in the DMZ looks simpler and keeps tiers close, but it puts sensitive data in a more exposed zone.",
+   "hook": "Front end in the DMZ, data deep inside.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0023",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Process",
+   "stem": "After a firewall change, a critical business application stops working. The change was made to close an overly permissive rule. What should the analyst do FIRST?",
+   "options": [
+    "Disable the firewall until the application owner identifies the needed ports",
+    "Follow the change management process to assess the impact, and roll back or adjust the change as approved to restore service",
+    "Restore the original permissive rule permanently without documentation to end the outage quickly",
+    "Instruct the application team to bypass the firewall by using a direct connection"
+   ],
+   "answer": 1,
+   "explanation": "Following change management ensures that restoration is controlled, documented and aligned with risk, whether by rollback or a targeted adjustment. Bypassing or disabling the firewall creates uncontrolled exposure.",
+   "trap": "Permanently restoring the old rule is tempting for quick recovery, but it undoes the risk reduction and skips governance.",
+   "hook": "Fix through change control, not around it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d1-g0024",
+   "domain": 1,
+   "topic": "Network devices and segmentation",
+   "tags": [
+    "Network devices and segmentation"
+   ],
+   "style": "Comparison",
+   "stem": "Which characteristic BEST distinguishes a next-generation firewall (NGFW) from a traditional stateful firewall?",
+   "options": [
+    "It operates only at the physical layer to filter signals",
+    "It eliminates the need for network segmentation",
+    "It can identify and control traffic by application and user identity and often includes integrated intrusion prevention",
+    "It works only on encrypted traffic and cannot inspect unencrypted flows"
+   ],
+   "answer": 2,
+   "explanation": "NGFWs add application awareness, user identity integration and features such as intrusion prevention beyond port and protocol filtering. They complement, rather than replace, segmentation.",
+   "trap": "Believing an NGFW removes the need for segmentation is tempting because of its advanced features, but it is still a control that works within a segmented design.",
+   "hook": "NGFW sees the app, not just the port.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0001",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's security analyst finds that several customer service representatives have write access to the pricing database, although their duties only require viewing prices. What should the analyst do FIRST?",
+   "options": [
+    "Require the representatives to complete additional security awareness training",
+    "Increase logging on the pricing database to detect unauthorized changes",
+    "Remove all write access for the representatives immediately without consultation",
+    "Confirm the job duties of the roles with the data owner and then align access to the minimum needed"
+   ],
+   "answer": 3,
+   "explanation": "Least privilege is enforced by validating the required access with the data owner before changing it, so the change does not disrupt business needs. Removing access immediately without consultation may be correct in the end but ignores business impact and ownership.",
+   "trap": "Removing all write access immediately is tempting because it looks decisive, but it skips validation with the business owner.",
+   "hook": "Verify the need, then trim the access.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0002",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Definition",
+   "stem": "Which security objective is MOST directly compromised when an attacker alters the contents of a financial report in transit without being detected?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation of origin"
+   ],
+   "answer": 1,
+   "explanation": "Integrity concerns the accuracy and completeness of data and protection against unauthorized modification. Confidentiality is the strongest distractor, but the attacker changed the data rather than merely reading it.",
+   "trap": "Confidentiality is tempting because data in transit is usually associated with eavesdropping, but here the harm is modification.",
+   "hook": "Changed, not just seen: integrity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0003",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Judgment",
+   "stem": "An organization relies on a single perimeter firewall as its primary security control. Which approach BEST applies the principle of defense in depth?",
+   "options": [
+    "Add a second firewall from the same vendor in a failover pair",
+    "Replace the firewall with a more advanced next-generation model",
+    "Add complementary preventive, detective and corrective controls at the network, host, application and data layers",
+    "Tighten the firewall rule set and review it more often"
+   ],
+   "answer": 2,
+   "explanation": "Defense in depth uses multiple, diverse layers of controls so that failure of one does not expose assets. Stronger or redundant perimeter devices still leave a single layer of protection.",
+   "trap": "Deploying a better or duplicate firewall is tempting because it appears to add protection, but it keeps all trust in one layer.",
+   "hook": "Many layers, not one bigger wall.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0004",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the core premise of a zero trust architecture?",
+   "options": [
+    "No user, device or network location is implicitly trusted, and access is verified continuously for each request",
+    "Users inside the corporate network are trusted after a single strong authentication",
+    "All traffic is blocked unless it originates from a company-managed device",
+    "Trust is established once through a VPN and then applies to all internal resources"
+   ],
+   "answer": 0,
+   "explanation": "Zero trust removes implicit trust based on network location and requires explicit, per-request verification with least privilege. Allowing trust after a single login or VPN connection retains the implicit trust zero trust is designed to eliminate.",
+   "trap": "The VPN option is tempting because it is a familiar secure access method, but it grants broad trust once connected.",
+   "hook": "Never trust, always verify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0005",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Process",
+   "stem": "A hospital's management wants to adopt zero trust. The security analyst is asked what to do FIRST. Which action is MOST appropriate?",
+   "options": [
+    "Enforce multifactor authentication for every application at once",
+    "Identify and prioritize critical assets, data flows and users to define the protect surface in line with business risk",
+    "Purchase a zero trust platform from a leading vendor",
+    "Segment the entire network into micro-perimeters during one project"
+   ],
+   "answer": 1,
+   "explanation": "Zero trust is a strategy driven by understanding what must be protected and how it is accessed, so asset and risk discovery comes first. Buying a product or deploying controls broadly before this risks misaligned cost and clinical disruption.",
+   "trap": "Buying a platform is tempting because vendors market zero trust as a product, but it is an approach that begins with understanding risk.",
+   "hook": "Know what you protect before you build around it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0006",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Scenario",
+   "stem": "A company's ransomware incident encrypted its order-processing servers, halting sales for two days, though no data was exposed outside the company. Which principle was MOST affected?",
+   "options": [
+    "Availability",
+    "Integrity",
+    "Confidentiality",
+    "Accountability"
+   ],
+   "answer": 0,
+   "explanation": "The business could not access its systems when needed, which is a loss of availability. Integrity is the strongest distractor because encryption alters files, but the primary impact was loss of access and no unauthorized modification of business data was described.",
+   "trap": "Integrity is tempting because the files were changed by encryption, but the business impact was inaccessibility.",
+   "hook": "Can't use it when needed: availability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0007",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Judgment",
+   "stem": "Which is the MOST important consideration when deciding how many layers of controls to apply to an asset under a defense in depth strategy?",
+   "options": [
+    "The layers used by the industry's largest competitors",
+    "The preference of the technical team for specific tools",
+    "The value of the asset and the organization's risk appetite",
+    "The number of controls available from approved vendors"
+   ],
+   "answer": 2,
+   "explanation": "Control layering should be proportionate to asset value, threats and the risk the organization is willing to accept. Copying competitors ignores the organization's own risk context.",
+   "trap": "Matching competitors seems like prudent benchmarking, but it does not reflect the organization's own risk appetite.",
+   "hook": "Layers follow risk, not rivals.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0008",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Scenario",
+   "stem": "A software developer has been promoted to a project manager but retains administrative access to production servers. Which principle is MOST directly violated?",
+   "options": [
+    "Separation of duties",
+    "Defense in depth",
+    "Data minimization",
+    "Least privilege"
+   ],
+   "answer": 3,
+   "explanation": "Least privilege requires that users hold only the access needed for their current role, and the promotion removed the need for administrative rights. Separation of duties is the strongest distractor, but the scenario describes excess access rather than a conflict between incompatible functions.",
+   "trap": "Separation of duties is tempting because administrative rights seem risky, but no conflicting duties are described.",
+   "hook": "New role, old access: privilege creep.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0009",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Comparison",
+   "stem": "How does separation of duties differ from least privilege?",
+   "options": [
+    "Separation of duties limits access to the minimum required, while least privilege splits tasks among people",
+    "Separation of duties detects misuse after it occurs, while least privilege only responds to incidents",
+    "Separation of duties applies only to systems, while least privilege applies only to people",
+    "Separation of duties divides critical tasks among different people to prevent one person completing a sensitive process alone, while least privilege limits each person's access to what is needed"
+   ],
+   "answer": 3,
+   "explanation": "Separation of duties prevents fraud and error by requiring more than one person for critical steps, while least privilege restricts the scope of access for each role. The reversed definition is the most common confusion.",
+   "trap": "The reversed definition is tempting because both concepts reduce risk from individuals and are easy to swap.",
+   "hook": "Split the task versus shrink the access.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0010",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Comparison",
+   "stem": "Management asks the security analyst to improve confidentiality of a file share containing merger plans while keeping it usable for the deal team. Which control BEST achieves this?",
+   "options": [
+    "Store the files on a server in a locked data center with no network access",
+    "Apply daily backups to a secure offsite location",
+    "Restrict access to named deal team members through role-based permissions and encrypt the data at rest",
+    "Enable file hashing to detect changes to the documents"
+   ],
+   "answer": 2,
+   "explanation": "Role-based access and encryption directly protect confidentiality while preserving use by authorized people. Hashing supports integrity, and backups support availability, so neither addresses the stated objective.",
+   "trap": "Hashing seems security-relevant for sensitive files, but it protects integrity rather than confidentiality.",
+   "hook": "Match the control to the CIA goal.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0011",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst learns that a business unit uses a cloud file-sharing service not approved by IT to exchange customer data with a partner. What should the analyst do FIRST?",
+   "options": [
+    "Block the service across the network immediately",
+    "Assess the risk to the data and business need, then report to management so the risk can be addressed within policy",
+    "Report the business unit manager to human resources for a policy violation",
+    "Accept the risk since the partner is trusted"
+   ],
+   "answer": 1,
+   "explanation": "The first step is to understand the exposure and the business purpose so a risk-based decision can be made with the appropriate stakeholders. Blocking immediately may interrupt operations and drive the use underground without addressing the underlying need.",
+   "trap": "Blocking the service is tempting because it stops the exposure quickly, but it is not informed by the risk or business need.",
+   "hook": "Assess before you act.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0012",
+   "domain": 2,
+   "topic": "Cybersecurity principles",
+   "tags": [
+    "Cybersecurity principles"
+   ],
+   "style": "Judgment",
+   "stem": "In which situation is a deliberate tradeoff between confidentiality and availability MOST likely to be needed?",
+   "options": [
+    "Emergency medical staff need immediate access to patient records, so a controlled override with after-the-fact review is provided",
+    "A public website must remain accessible to all visitors at any time",
+    "Backup tapes are stored in a fireproof safe",
+    "Source code is hashed to detect tampering"
+   ],
+   "answer": 0,
+   "explanation": "Break-glass access favors availability in an emergency while accepting relaxed confidentiality, offset by logging and review. The other options do not involve competing objectives.",
+   "trap": "The public website option is tempting because it emphasizes availability, but it involves no conflict with confidentiality.",
+   "hook": "Break glass, then review the log.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0013",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst discovers that a legacy payroll server cannot be patched without breaking a critical application. What should the analyst do FIRST?",
+   "options": [
+    "Assess the risk by evaluating the likelihood and business impact of exploitation of the unpatched vulnerabilities",
+    "Document the vulnerability as accepted risk in the register",
+    "Isolate the server on a separate network segment immediately",
+    "Request budget to replace the payroll application"
+   ],
+   "answer": 0,
+   "explanation": "Risk must be assessed in business terms before choosing a treatment, so the response is proportionate and supports an informed decision. Isolation may be a good mitigation, but selecting it before assessing the risk skips the analysis that justifies it.",
+   "trap": "Isolating the server feels decisive and technical, but it picks a treatment before the risk is understood.",
+   "hook": "Assess before you treat.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0014",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes risk appetite?",
+   "options": [
+    "The estimated financial loss from the most likely threat event",
+    "The amount and type of risk an organization is willing to pursue or accept in achieving its objectives",
+    "The maximum deviation from appetite that is acceptable for a specific objective",
+    "The level of risk remaining after controls are applied"
+   ],
+   "answer": 1,
+   "explanation": "Risk appetite is a governance-level statement of how much risk the organization is willing to take to meet its objectives. The maximum acceptable deviation describes risk tolerance, which operationalizes appetite for specific objectives.",
+   "trap": "Risk tolerance is tempting because it is closely related and often used interchangeably with appetite.",
+   "hook": "Appetite is the menu; tolerance is the limit on the plate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0015",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Judgment",
+   "stem": "The security team has identified a risk with a residual rating above the organization's stated risk appetite. Which of the following is the MOST appropriate action?",
+   "options": [
+    "Accept the risk because controls are already in place",
+    "Lower the likelihood rating so the risk fits within appetite",
+    "Transfer the risk to an insurer without further evaluation",
+    "Select additional risk treatment to bring the risk within appetite, or escalate for a formal decision by senior management"
+   ],
+   "answer": 3,
+   "explanation": "Risk exceeding appetite requires further treatment or an explicit decision from those with authority to accept it. Adjusting ratings to fit appetite is manipulation and hides the true exposure.",
+   "trap": "Accepting the risk seems efficient since controls exist, but the residual risk is still outside the approved boundary.",
+   "hook": "Above appetite means act or escalate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0016",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Comparison",
+   "stem": "A company moves customer data processing to a cloud provider and purchases cyber insurance to cover potential breach costs. Which risk treatment option does the insurance represent?",
+   "options": [
+    "Risk avoidance",
+    "Risk mitigation",
+    "Risk transfer",
+    "Risk acceptance"
+   ],
+   "answer": 2,
+   "explanation": "Insurance shifts part of the financial impact to a third party, which is risk transfer. It does not reduce the likelihood of a breach, so it is not mitigation, and accountability for the data remains with the organization.",
+   "trap": "Mitigation is tempting because insurance feels like a protective measure, but it reduces financial consequence only by shifting it.",
+   "hook": "Insurance moves the bill, not the breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0017",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Calculation",
+   "stem": "An asset has a value of 400,000 and an exposure factor of 25% for a given threat. The threat is expected to occur twice per year. What is the annualized loss expectancy (ALE)?",
+   "options": [
+    "200,000",
+    "800,000",
+    "50,000",
+    "100,000"
+   ],
+   "answer": 0,
+   "explanation": "SLE = asset value x exposure factor = 400,000 x 0.25 = 100,000. ALE = SLE x ARO = 100,000 x 2 = 200,000. The value 100,000 is only the single loss expectancy.",
+   "trap": "People stop at the single loss expectancy and forget to multiply by the annual rate of occurrence.",
+   "hook": "SLE times ARO gives ALE.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0018",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Scenario",
+   "stem": "During a risk assessment workshop, business owners disagree with the security team about the impact ratings of several systems. What is the BEST way to resolve this?",
+   "options": [
+    "Escalate every disagreement to the board for a decision",
+    "Average the two sets of ratings for each system",
+    "Use business impact analysis results and agreed rating criteria, with asset owners validating the impact",
+    "Use the security team's ratings because they have the technical expertise"
+   ],
+   "answer": 2,
+   "explanation": "Impact is a business consequence, so asset owners must validate it against agreed criteria and BIA data. Deferring to the security team ignores that business owners understand operational and financial effects.",
+   "trap": "Relying on security expertise is tempting, but technical knowledge does not determine business impact.",
+   "hook": "Impact belongs to the business.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0019",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY purpose of a risk register?",
+   "options": [
+    "To list all vulnerabilities found by scanning tools",
+    "To serve as the inventory of all information assets",
+    "To record security incidents for forensic purposes",
+    "To maintain a documented record of identified risks, their ratings, owners and treatment status to support monitoring and decisions"
+   ],
+   "answer": 3,
+   "explanation": "A risk register tracks risks along with ownership, ratings and treatment so management can monitor and decide. A vulnerability list is an input to risk identification and lacks business context and ownership.",
+   "trap": "A vulnerability list looks like a risk record, but it lacks likelihood, impact and ownership.",
+   "hook": "A register tracks risks, not just flaws.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0020",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Process",
+   "stem": "A newly hired analyst is asked to begin the risk management process for a business unit. Which of the following should be done FIRST?",
+   "options": [
+    "Select controls from a recognized framework",
+    "Identify the assets, business objectives and context that define the scope of the assessment",
+    "Calculate residual risk for existing systems",
+    "Run vulnerability scans across the environment"
+   ],
+   "answer": 1,
+   "explanation": "Establishing context and identifying assets tied to business objectives frames everything that follows. Selecting controls or scanning before scope and context are set risks wasted effort and misaligned priorities.",
+   "trap": "Vulnerability scanning feels like productive first progress but is not guided by business context.",
+   "hook": "Context first, controls last.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0021",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Comparison",
+   "stem": "Management decides to discontinue an online service because the risk of regulatory penalties outweighs its revenue. Which risk response does this represent?",
+   "options": [
+    "Risk acceptance",
+    "Risk transfer",
+    "Risk mitigation",
+    "Risk avoidance"
+   ],
+   "answer": 3,
+   "explanation": "Avoidance eliminates the risk by ceasing the activity that creates it. Mitigation would keep the service and reduce the risk through controls.",
+   "trap": "Mitigation is the common default response, but here the activity itself is stopped.",
+   "hook": "Avoid by stopping the activity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0022",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST indicates that risk management is effective in supporting business objectives?",
+   "options": [
+    "The number of controls implemented increases each year",
+    "Risk treatment decisions are consistently aligned with approved risk appetite and reported to stakeholders",
+    "All identified risks have been reduced to zero",
+    "The number of vulnerabilities detected has declined"
+   ],
+   "answer": 1,
+   "explanation": "Effectiveness is shown when decisions fit the organization's appetite and objectives and are visible to stakeholders. Reducing vulnerability counts is an operational measure that does not show alignment with business risk.",
+   "trap": "A falling vulnerability count seems like proof of success but says nothing about business-relevant risk.",
+   "hook": "Good risk management fits appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0023",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A risk owner is reluctant to approve funding for a control that costs more per year than the expected annual loss from the risk. Which of the following is the MOST appropriate response from the analyst?",
+   "options": [
+    "Insist on implementing the control because security is a priority",
+    "Reduce the estimated loss so the numbers appear balanced",
+    "Support the owner's decision to consider alternative treatment such as acceptance, provided it remains within appetite and is documented",
+    "Implement the control using the security budget without informing the owner"
+   ],
+   "answer": 2,
+   "explanation": "Controls should be cost-justified, and when cost exceeds expected loss, acceptance or a cheaper alternative may be appropriate if it fits appetite and is formally documented. Insisting on the control disregards business cost-benefit judgment.",
+   "trap": "Insisting on the control appeals to a security-first mindset but ignores proportionality.",
+   "hook": "Never spend more to protect than the loss.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d2-g0024",
+   "domain": 2,
+   "topic": "Risk management concepts",
+   "tags": [
+    "Risk management concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the BEST description of residual risk?",
+   "options": [
+    "The risk that remains after risk treatment and controls have been applied",
+    "The risk present before any controls are considered",
+    "The risk that has been transferred to a third party",
+    "The risk that management has chosen to avoid"
+   ],
+   "answer": 0,
+   "explanation": "Residual risk is what remains after treatment and is compared against appetite to decide if more action is needed. Inherent risk is the level before controls are considered.",
+   "trap": "Inherent risk is tempting because both terms describe a level of exposure and are easily confused.",
+   "hook": "Residual is what's left after controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0001",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC manager wants to demonstrate to executives where detection coverage is weakest against threat groups that target the company's industry. Which approach BEST uses the MITRE ATT&CK framework for this purpose?",
+   "options": [
+    "Adopt every ATT&CK technique as a mandatory detection requirement and track the percentage of rules written",
+    "Count the total number of alerts generated per ATT&CK tactic over the past quarter and report the highest volumes",
+    "Map existing detection rules to ATT&CK techniques and compare the result against techniques used by relevant threat groups to identify gaps",
+    "Replace the current incident classification scheme with ATT&CK tactic names to standardize ticket labels"
+   ],
+   "answer": 2,
+   "explanation": "Mapping detections to techniques and overlaying them with relevant adversary behavior shows prioritized, risk-based gaps. Counting alerts by tactic reflects noise and activity volume, not coverage against likely threats.",
+   "trap": "Alert counts per tactic are tempting because they are easy to produce and look like metrics, but they do not show what is undetected.",
+   "hook": "Map what you detect, overlay what they do, and the gap is your risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0002",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the relationship between tactics and techniques in the MITRE ATT&CK Enterprise matrix?",
+   "options": [
+    "Tactics are vulnerabilities in software, and techniques are the patches that address them",
+    "Tactics are the ordered steps that every attack must follow, and techniques are optional variations of each step",
+    "Tactics are specific tools used by adversaries, and techniques are the groups that use them",
+    "Tactics represent the adversary's tactical goals at a stage of an operation, and techniques describe how those goals are achieved"
+   ],
+   "answer": 3,
+   "explanation": "Tactics are the why (the adversary's objective), and techniques are the how. Describing tactics as a mandatory ordered sequence is wrong because adversaries may skip, repeat or reorder tactics.",
+   "trap": "The mandatory sequence option is tempting because the matrix columns read left to right like a kill chain.",
+   "hook": "Tactic is the why; technique is the how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0003",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Definition",
+   "stem": "A newly hired threat intelligence analyst asks what a sub-technique in ATT&CK represents. Which response is MOST accurate?",
+   "options": [
+    "A more specific description of how an adversary carries out a parent technique",
+    "A group of related adversary campaigns tracked over time",
+    "A defensive control mapped to a technique",
+    "A lower-priority technique that can be ignored when resources are limited"
+   ],
+   "answer": 0,
+   "explanation": "Sub-techniques provide finer-grained detail on how a parent technique is performed, which helps with precise detection engineering. Treating them as lower priority is wrong because priority depends on risk and relevance, not on the hierarchy level.",
+   "trap": "Candidates assume a sub-technique is less important because it sits lower in the hierarchy.",
+   "hook": "Sub-technique: same goal, sharper detail.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0004",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Scenario",
+   "stem": "After a phishing incident, the incident response team wants to share findings with a partner organization in a consistent, vendor-neutral way that describes what the adversary did. What should the team do FIRST?",
+   "options": [
+    "Share only the list of malicious IP addresses and file hashes",
+    "Map the observed adversary behaviors to ATT&CK tactics and techniques and document them with supporting evidence",
+    "Send the raw log files and let the partner determine the techniques observed",
+    "Wait until the post-incident report is approved by the board before sharing anything"
+   ],
+   "answer": 1,
+   "explanation": "Mapping observed behavior to ATT&CK creates a common language that conveys adversary behavior beyond easily changed indicators. Sharing only IPs and hashes is weaker because those indicators are short-lived and say little about behavior.",
+   "trap": "Indicator-only sharing is tempting because it is quick and familiar, but it lacks behavioral context.",
+   "hook": "Indicators expire; behaviors persist.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0005",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Judgment",
+   "stem": "A security team is deciding how to use ATT&CK in adversary emulation exercises. Which approach BEST aligns the exercise with the organization's risk profile?",
+   "options": [
+    "Select techniques used by threat groups known to target the organization's sector and the assets of highest business value",
+    "Limit testing to techniques already covered by existing detections to avoid reporting failures",
+    "Test techniques in the order they appear in the matrix to ensure complete coverage",
+    "Choose the techniques that the red team finds most technically interesting"
+   ],
+   "answer": 0,
+   "explanation": "Risk-based selection focuses limited testing effort on realistic threats against critical assets. Testing only covered techniques provides false assurance and does not reveal gaps.",
+   "trap": "Sequential coverage looks thorough, but it ignores threat relevance and wastes resources.",
+   "hook": "Emulate the adversary you will actually face.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0006",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes the ATT&CK framework from the Cyber Kill Chain model?",
+   "options": [
+    "ATT&CK is a compliance standard that organizations must be certified against",
+    "ATT&CK catalogs observed adversary tactics and techniques across environments without requiring a fixed linear sequence",
+    "ATT&CK is a vulnerability scoring system used to rank software flaws",
+    "ATT&CK defines a strict seven-phase linear sequence that every intrusion must follow"
+   ],
+   "answer": 1,
+   "explanation": "ATT&CK is a knowledge base of real-world adversary behavior that is not strictly linear and offers more granular technique detail. It is not a scoring system or certifiable standard.",
+   "trap": "The linear seven-phase option describes the Cyber Kill Chain, which candidates confuse with ATT&CK.",
+   "hook": "Kill chain is a line; ATT&CK is a map.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0007",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Scenario",
+   "stem": "A CISO asks the SOC why its ATT&CK coverage heat map shows a technique as covered when the detection rule has never been validated. What is the MOST appropriate response?",
+   "options": [
+    "Remove the technique from the heat map until a vendor confirms coverage",
+    "Leave the technique marked covered because a rule exists",
+    "Test the detection against the technique and record validated coverage separately from assumed coverage",
+    "Increase the rule's alert severity so it receives more analyst attention"
+   ],
+   "answer": 2,
+   "explanation": "Coverage should reflect validated detection capability, so testing the rule and distinguishing assumed from verified coverage gives leadership accurate risk information. Marking it covered based only on rule existence overstates assurance.",
+   "trap": "Keeping it marked covered is tempting because the rule exists, but existence does not prove it works.",
+   "hook": "A rule that was never tested is a hope, not coverage.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0008",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Definition",
+   "stem": "An analyst is reviewing the ATT&CK entry for a threat group. Which type of information is the entry MOST likely to provide?",
+   "options": [
+    "A complete list of every vulnerability the group has exploited",
+    "Guaranteed attribution of any incident to that group",
+    "The group's internal organizational structure and member identities",
+    "Techniques and software associated with the group, with references to public reporting"
+   ],
+   "answer": 3,
+   "explanation": "Group entries summarize known techniques, associated software and sources from public reporting. They do not provide definitive attribution of an incident, since behavior overlap does not prove who is responsible.",
+   "trap": "Attribution is tempting because group pages seem to name actors, but matching techniques does not confirm identity.",
+   "hook": "Same techniques do not mean the same culprit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0009",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Judgment",
+   "stem": "A company with limited SOC resources wants to start using ATT&CK. What should the SOC lead do FIRST?",
+   "options": [
+    "Build detections for all techniques in the Enterprise matrix before reporting progress",
+    "Purchase a tool that claims full ATT&CK coverage and treat coverage as achieved",
+    "Assign each analyst a tactic and ask them to write rules independently",
+    "Identify the adversary groups and techniques most relevant to the organization's industry and critical assets to set priorities"
+   ],
+   "answer": 3,
+   "explanation": "Prioritizing by relevant threats and critical assets ensures limited resources address the greatest risk. Attempting every technique is unrealistic and not aligned with risk appetite.",
+   "trap": "Full-matrix coverage sounds thorough, but it is impractical and ignores risk-based prioritization.",
+   "hook": "Start with the threats that matter, not the whole matrix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0010",
+   "domain": 3,
+   "topic": "MITRE ATT&CK framework structure and usage",
+   "tags": [
+    "MITRE ATT&CK framework structure and usage"
+   ],
+   "style": "Process",
+   "stem": "Which ATT&CK component is MOST useful for a detection engineer who needs guidance on what data sources to collect in order to observe a specific technique?",
+   "options": [
+    "The tactic column header in the matrix",
+    "The list of groups that use the technique",
+    "The detection guidance and data source information associated with the technique",
+    "The software entries that implement the technique"
+   ],
+   "answer": 2,
+   "explanation": "Technique pages include detection guidance and data sources or components that indicate what telemetry helps identify the behavior. Group lists show who uses it, but they do not specify what to collect.",
+   "trap": "The group list is tempting because it adds threat context, but it does not tell engineers what telemetry to gather.",
+   "hook": "Want to see it? Check the technique's data sources.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0011",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Scenario",
+   "stem": "A security operations analyst reviewing proxy logs finds that a workstation received a malicious email attachment two days ago and has since beaconed to an external server. According to the Lockheed Martin Cyber Kill Chain, which phase has the attacker MOST clearly reached?",
+   "options": [
+    "Reconnaissance, because the attacker is still gathering information about the target environment",
+    "Command and control, because the compromised host is establishing an outbound channel to attacker infrastructure",
+    "Weaponization, because the malicious attachment was built and delivered to the user",
+    "Actions on objectives, because data is now being exfiltrated from the network"
+   ],
+   "answer": 1,
+   "explanation": "Outbound beaconing to an external server indicates the implant has been established and the attacker has a communication channel, which is the command and control phase. Actions on objectives would require evidence of data theft or damage, which has not been observed.",
+   "trap": "Candidates choose actions on objectives because beaconing feels like active data theft, but beaconing alone only shows a control channel.",
+   "hook": "Beacon out means C2 is in.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0012",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary value of mapping observed attacker activity to the phases of the Cyber Kill Chain?",
+   "options": [
+    "It helps defenders identify where controls can detect, disrupt or stop an intrusion before the attacker reaches their objective",
+    "It guarantees that an attack can be prevented at the first phase through perimeter controls",
+    "It replaces the need for incident response planning by predicting attacker behavior",
+    "It provides a complete catalog of attacker techniques and sub-techniques for detection engineering"
+   ],
+   "answer": 0,
+   "explanation": "The kill chain is a model that lets defenders place layered controls at each phase and break the chain early. It is not a technique catalog; that describes MITRE ATT&CK.",
+   "trap": "Candidates pick the technique catalog option because ATT&CK and the kill chain are often discussed together, but the catalog is ATT&CK's role.",
+   "hook": "Break one link, break the chain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0013",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Comparison",
+   "stem": "An analyst is asked to explain the difference between the Lockheed Martin Cyber Kill Chain and the MITRE ATT&CK framework to the risk committee. Which description is MOST accurate?",
+   "options": [
+    "The kill chain describes high-level sequential phases of an intrusion, while ATT&CK is a knowledge base of tactics and techniques observed in real-world adversary behavior",
+    "The kill chain applies only to insider threats, while ATT&CK applies only to external attackers",
+    "The kill chain is a knowledge base of techniques, while ATT&CK is a seven-phase linear model of an intrusion",
+    "The kill chain is a compliance standard for auditors, while ATT&CK is a vendor-specific product"
+   ],
+   "answer": 0,
+   "explanation": "The kill chain is a seven-phase conceptual model, whereas ATT&CK is a curated, non-linear knowledge base of tactics, techniques and procedures. The reversed description is wrong because ATT&CK is not a seven-phase linear model.",
+   "trap": "The reversed option is tempting because both are widely cited and candidates mix up which one is the high-level model.",
+   "hook": "Kill chain is the map, ATT&CK is the field guide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0014",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Judgment",
+   "stem": "During an incident, the team confirms that an attacker has already gained access through a phishing email and installed a backdoor on one server. Management wants to know what the analyst should do FIRST regarding the kill chain analysis. What is the BEST action?",
+   "options": [
+    "Wait until attribution is complete before deciding on any response actions",
+    "Focus on strengthening email filtering so the delivery phase cannot recur",
+    "Determine which phases the attacker has completed and prioritize containment to stop progression to later phases",
+    "Rebuild the affected server immediately to remove the backdoor"
+   ],
+   "answer": 2,
+   "explanation": "Establishing how far the intrusion has progressed lets the team contain the attacker and prevent progression toward the objective. Rebuilding immediately risks destroying evidence and ignoring other compromised systems, and email filtering is a later improvement.",
+   "trap": "Rebuilding the server feels decisive, but acting before scoping can destroy evidence and miss other footholds.",
+   "hook": "Scope the chain before you cut it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0015",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Judgment",
+   "stem": "A company with limited security budget wants to apply the kill chain model to prioritize investments. Which approach BEST aligns with business risk?",
+   "options": [
+    "Spend the entire budget on perimeter controls to stop attacks at the reconnaissance phase",
+    "Map existing controls to each phase, identify gaps for the most critical assets, and invest where an attack would cause the greatest business impact",
+    "Invest equally in every phase regardless of asset value",
+    "Select tools based on which vendor covers the most kill chain phases in marketing materials"
+   ],
+   "answer": 1,
+   "explanation": "Risk-based prioritization ties control gaps to critical assets and business impact. Equal spending ignores risk appetite and asset value, and reconnaissance is largely outside the organization's control.",
+   "trap": "Spending equally seems fair and thorough, but it ignores that resources should follow risk.",
+   "hook": "Spend where the loss would hurt most.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0016",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Definition",
+   "stem": "In which Cyber Kill Chain phase does an attacker typically couple a remote access trojan with an exploit into a deliverable payload such as a malicious document?",
+   "options": [
+    "Reconnaissance",
+    "Exploitation",
+    "Installation",
+    "Weaponization"
+   ],
+   "answer": 3,
+   "explanation": "Weaponization is when the attacker creates the deliverable by pairing an exploit with a payload, and it occurs on the attacker's side before delivery. Exploitation occurs later, when the code triggers on the victim system.",
+   "trap": "Exploitation is tempting because the payload contains an exploit, but the exploit does not run until the victim opens it.",
+   "hook": "Weaponize at home, exploit at the victim's.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0017",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst notices that a threat actor used valid stolen credentials to log in to a VPN, then moved laterally to a file server and staged large archives for transfer. Which limitation of the linear seven-phase Cyber Kill Chain does this scenario BEST illustrate?",
+   "options": [
+    "The model cannot be used to describe any attack that involves a user",
+    "The model only applies to attacks that are detected during the delivery phase",
+    "The model requires attackers to complete reconnaissance after exfiltration",
+    "The model emphasizes malware-centric perimeter intrusions and may not clearly represent credential-based attacks and lateral movement"
+   ],
+   "answer": 3,
+   "explanation": "The original kill chain is linear and malware and perimeter focused, so it handles credential misuse, insider activity and post-compromise movement poorly. That is why teams often supplement it with ATT&CK or the Unified Kill Chain.",
+   "trap": "Candidates choose the user-involvement option because phishing is part of the model, but the real weakness is the model's linear, malware-centric focus.",
+   "hook": "Linear model, non-linear attackers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0018",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Definition",
+   "stem": "Which Cyber Kill Chain phase involves the attacker establishing persistence on the victim system, for example by creating a scheduled task or a web shell?",
+   "options": [
+    "Delivery",
+    "Reconnaissance",
+    "Installation",
+    "Command and control"
+   ],
+   "answer": 2,
+   "explanation": "Installation is where the attacker places a backdoor or persistence mechanism to maintain access. Command and control is the subsequent use of a channel to communicate with and direct the implant.",
+   "trap": "Command and control is tempting because persistence supports ongoing access, but C2 concerns communication, not the persistence mechanism.",
+   "hook": "Install to stay, C2 to speak.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0019",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Scenario",
+   "stem": "After a near-miss in which a phishing attempt was blocked at the delivery phase, the CISO asks what the security operations team should do MOST importantly with this event. What is the BEST response?",
+   "options": [
+    "Use the indicators and tactics observed to review detection coverage in later phases and share findings as threat intelligence",
+    "Close the event as no impact and take no further action",
+    "Immediately reclassify the incident as a confirmed breach and notify regulators",
+    "Replace the email gateway because it was targeted"
+   ],
+   "answer": 0,
+   "explanation": "A blocked attempt still reveals attacker infrastructure and methods, which should inform detection in later phases and intelligence sharing. Declaring a breach or replacing the gateway is unsupported, since the control worked.",
+   "trap": "Closing the event with no action is tempting because no harm occurred, but it wastes valuable intelligence.",
+   "hook": "A blocked attack is still a lesson.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d3-g0020",
+   "domain": 3,
+   "topic": "Cyber Kill Chain and attack lifecycle models",
+   "tags": [
+    "Cyber Kill Chain and attack lifecycle models"
+   ],
+   "style": "Process",
+   "stem": "An organization uses the defensive concept of the kill chain to apply the actions detect, deny, disrupt, degrade and deceive across phases. Which control example is the BEST match for denying an attacker access to their communication channel at the command and control phase?",
+   "options": [
+    "Posting a legal warning banner on login screens",
+    "Blocking outbound traffic to known malicious domains through DNS filtering",
+    "Applying vendor patches to internet-facing servers",
+    "Delivering security awareness training to staff"
+   ],
+   "answer": 1,
+   "explanation": "Blocking outbound connections to known malicious domains with DNS filtering or egress rules denies the attacker their communication channel, which acts directly on the command and control phase. The original wording asked for 'disrupt', but in the kill chain course-of-action matrix a block like this is a deny action, while disrupt is typically an inline IPS. Training and patching address earlier phases such as delivery and exploitation, and a legal banner has no effect on command and control.",
+   "trap": "Patching is tempting as a strong control, but it targets exploitation rather than the C2 channel.",
+   "hook": "Cut the call home.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0001",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst receives an alert indicating that a database server containing customer records is communicating with an unfamiliar external IP address. Analysis confirms the traffic is consistent with data exfiltration. What should the analyst do FIRST?",
+   "options": [
+    "Run a full malware scan on the server to identify the root cause",
+    "Invoke the incident response plan by declaring an incident and notifying the incident manager so that containment is coordinated",
+    "Notify affected customers so they can protect their accounts",
+    "Isolate the server by powering it down immediately to stop further data loss"
+   ],
+   "answer": 1,
+   "explanation": "Once an incident is confirmed, the analyst should follow the documented process by escalating to the incident manager so that containment decisions weigh business impact, evidence preservation and communication duties. Powering the server off immediately is wrong because it destroys volatile evidence and may disrupt the business without authorization.",
+   "trap": "Powering the server down feels decisive and stops the leak, but it is an uncoordinated action that destroys volatile evidence and bypasses the response plan.",
+   "hook": "Confirm, escalate, then contain: process before power button.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0002",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Definition",
+   "stem": "Which activity is the PRIMARY purpose of the preparation phase of the incident response lifecycle?",
+   "options": [
+    "Establishing the capability to respond effectively, including policy, roles, tools, training and communication channels",
+    "Documenting the timeline of events after an incident has been closed",
+    "Restoring affected systems to normal operation from clean backups",
+    "Eliminating the root cause of a confirmed incident so that it cannot recur"
+   ],
+   "answer": 0,
+   "explanation": "Preparation builds the response capability before any incident occurs: approved policy, defined roles, trained staff, tools and contact lists. Eradication and recovery are later phases that act on a specific incident.",
+   "trap": "Eradication of root cause sounds like the most valuable outcome, but it only applies after an incident has occurred, not in preparation.",
+   "hook": "Prepare before the fire, not during it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0003",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Judgment",
+   "stem": "During an investigation of a suspected ransomware infection, the incident manager asks the analyst to contain the affected workstations. Which containment approach BEST supports both the investigation and business continuity?",
+   "options": [
+    "Reimage the workstations immediately to remove the malware quickly",
+    "Leave the workstations connected to observe the attacker for as long as possible",
+    "Isolate the workstations from the network while keeping them powered on, and capture volatile data before further action",
+    "Disconnect the entire corporate network from the internet and all internal segments"
+   ],
+   "answer": 2,
+   "explanation": "Network isolation limits spread while keeping memory and other volatile evidence available, and it affects only the compromised systems. Reimaging immediately destroys evidence, and shutting down the whole network is disproportionate to the risk.",
+   "trap": "Reimaging looks like a fast fix that restores productivity, but it eliminates forensic evidence needed to understand scope and root cause.",
+   "hook": "Isolate, don't obliterate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0004",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Judgment",
+   "stem": "An organization completes recovery after a major incident and the business is operating normally. Which action is MOST important to perform next?",
+   "options": [
+    "Issue a report assigning individual blame to the personnel who missed the initial indicators",
+    "Archive the incident logs and close the ticket without further review",
+    "Disband the incident response team so staff can return to regular duties",
+    "Conduct a lessons-learned review with all involved parties and track resulting improvements to completion"
+   ],
+   "answer": 3,
+   "explanation": "The lessons-learned phase converts the incident into improved controls, procedures and training, and it creates value only if improvements are assigned and tracked. Assigning blame discourages honest reporting and does not improve the process.",
+   "trap": "Closing the ticket and returning to normal feels like the natural end of the incident, but it forgoes the improvement the lifecycle is designed to produce.",
+   "hook": "An incident unreviewed is an incident repeated.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0005",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Scenario",
+   "stem": "A lessons-learned meeting reveals that an incident was detected 11 days after initial compromise because log sources from a critical application were never forwarded to the monitoring platform. What is the BEST recommendation to include in the post-incident report?",
+   "options": [
+    "Replace the monitoring platform with a more advanced product",
+    "Require analysts to review the application logs manually each week",
+    "Accept the gap as a one-time oversight because the incident has been resolved",
+    "Add the application to the log onboarding process, define a minimum logging standard for critical systems, and assign an owner and due date"
+   ],
+   "answer": 3,
+   "explanation": "The root cause is a process gap in onboarding log sources, so the best fix is a standard with ownership and a deadline that prevents recurrence. Replacing the platform addresses a tool that was not the cause, and manual reviews are unreliable and not scalable.",
+   "trap": "Buying a better platform seems like a strong response, but the platform was never given the data, so the real weakness is governance of log onboarding.",
+   "hook": "Fix the process gap, not the tool you already own.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0006",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes eradication from recovery in the incident response lifecycle?",
+   "options": [
+    "Eradication restores data from backups, while recovery removes malicious artifacts from systems",
+    "Eradication limits the spread of the incident, while recovery identifies the initial attack vector",
+    "Eradication removes the cause of the incident, such as malware or compromised accounts, while recovery returns systems to normal operation and verifies they are secure",
+    "Eradication occurs before detection, while recovery occurs after lessons learned"
+   ],
+   "answer": 2,
+   "explanation": "Eradication eliminates the threat and its footholds, and recovery brings cleaned systems back into production with monitoring to confirm that the threat is gone. The option that reverses the two definitions is wrong because restoring data is a recovery activity.",
+   "trap": "Reversing the two terms is tempting because restoring from backup also seems to remove the infection, but restoration belongs to recovery.",
+   "hook": "Eradicate the threat, then recover the service.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0007",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Scenario",
+   "stem": "A security operations analyst notices that an incident is more severe than the classification originally assigned, and the response plan requires executive notification at the higher severity level. What should the analyst do?",
+   "options": [
+    "Notify the media relations team first so a public statement can be prepared",
+    "Reclassify the incident according to the documented criteria and follow the escalation procedure for the higher severity",
+    "Continue handling the incident at the original level until it is resolved, then adjust the classification in the report",
+    "Wait for the executive team to request an update before notifying them"
+   ],
+   "answer": 1,
+   "explanation": "Classification criteria and escalation paths exist so that decision makers get the information they need at the right time, so the analyst should reclassify and escalate as defined. Delaying escalation until resolution keeps leaders uninformed while risk is higher than assumed.",
+   "trap": "Keeping the original level seems to avoid disruption, but it leaves leadership unaware of risk that exceeds what they have accepted.",
+   "hook": "Severity changes, escalation follows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0008",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Definition",
+   "stem": "Which is the MOST important reason to define incident severity levels and escalation criteria during the preparation phase?",
+   "options": [
+    "To ensure response effort and management involvement are proportionate to business impact and applied consistently",
+    "To guarantee that every incident is escalated to the board of directors",
+    "To allow technical teams to avoid documenting low-priority events",
+    "To determine which incidents must be reported to law enforcement in every case"
+   ],
+   "answer": 0,
+   "explanation": "Severity criteria allow consistent prioritization of limited resources based on business impact and ensure the right decision makers are engaged. They do not require board involvement for every incident, and they do not remove documentation expectations.",
+   "trap": "Escalating everything to senior leadership seems cautious, but it overwhelms decision makers and defeats the purpose of prioritization.",
+   "hook": "Severity scales the response to the stakes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0009",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Judgment",
+   "stem": "After isolating a compromised server, an analyst plans to collect evidence that could later support legal action. Which practice is MOST important?",
+   "options": [
+    "Store the evidence on the analyst's own device to keep it readily available",
+    "Maintain a documented chain of custody and work from forensic copies rather than the original evidence",
+    "Collect only the files that appear to be relevant to the attack",
+    "Share the evidence broadly within the IT team so that more people can help analyze it"
+   ],
+   "answer": 1,
+   "explanation": "A documented chain of custody and analysis of forensic copies preserve the integrity and admissibility of evidence. Limiting access matters, so broad sharing weakens the integrity of the evidence trail.",
+   "trap": "Collecting only apparently relevant files is efficient, but it risks missing context and can weaken the credibility of the investigation.",
+   "hook": "No custody trail, no credible evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0010",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Scenario",
+   "stem": "A company has an incident response plan that was approved two years ago and has never been exercised. Which action BEST increases confidence that the plan will work in a real incident?",
+   "options": [
+    "Distribute the plan to all employees by email",
+    "Have the plan reviewed and re-signed by senior management",
+    "Conduct a tabletop exercise with technical and business participants, then update the plan based on the findings",
+    "Purchase additional detection tools to reduce the likelihood of incidents"
+   ],
+   "answer": 2,
+   "explanation": "Exercises reveal gaps in roles, communication and decision making, and feeding the findings back into the plan makes it more effective. Management re-approval confirms authority but does not validate that the plan can be executed.",
+   "trap": "Re-approval by management feels like proper governance, but it validates ownership rather than operational effectiveness.",
+   "hook": "A plan untested is a plan unproven.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0011",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Process",
+   "stem": "During the detection and analysis phase, which activity BEST helps an analyst determine whether an alert represents a true incident?",
+   "options": [
+    "Correlating the alert with other data sources such as endpoint, network and authentication logs, and with threat intelligence",
+    "Asking the system owner to confirm that nothing unusual occurred",
+    "Closing the alert if the affected asset is not classified as critical",
+    "Waiting for a second alert of the same type before taking any action"
+   ],
+   "answer": 0,
+   "explanation": "Correlation across independent data sources validates the alert and reveals scope and context, which allows a reasoned classification. Dismissing alerts based only on asset criticality can miss attackers who use lower-value systems as an entry point.",
+   "trap": "Dismissing alerts on non-critical assets seems to prioritize effectively, but attackers commonly pivot from low-value systems to critical ones.",
+   "hook": "One alert is a clue; correlation is the proof.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d4-g0012",
+   "domain": 4,
+   "topic": "Incident response lifecycle and phases",
+   "tags": [
+    "Incident response lifecycle and phases"
+   ],
+   "style": "Definition",
+   "stem": "An analyst is documenting actions during an active incident. What is the PRIMARY benefit of maintaining a time-stamped record of all actions and decisions as they occur?",
+   "options": [
+    "It shifts accountability for decisions to the analyst who recorded them",
+    "It replaces the need for a post-incident review",
+    "It allows the organization to avoid notifying regulators",
+    "It supports accurate coordination during the response and provides reliable input for reporting, legal review and lessons learned"
+   ],
+   "answer": 3,
+   "explanation": "A contemporaneous record keeps the team coordinated and supplies dependable facts for later reporting, regulatory or legal needs and improvement. It does not replace the post-incident review, which analyzes what the record shows.",
+   "trap": "Believing that a thorough record makes the review unnecessary is tempting, but the record is only an input to analysis and improvement.",
+   "hook": "If it isn't logged, it didn't happen.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0001",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Scenario",
+   "stem": "A security operations analyst discovers that several cloud-hosted applications processing customer data are missing from the organization's asset inventory because business units procured them independently. What should the analyst do FIRST?",
+   "options": [
+    "Perform vulnerability scans on the newly found applications to identify exploitable weaknesses",
+    "Add the discovered assets to the inventory and engage the business owners to confirm their purpose, data types and criticality",
+    "Immediately block access to all unapproved cloud applications at the network perimeter",
+    "Update the acceptable use policy to prohibit unsanctioned cloud procurement"
+   ],
+   "answer": 1,
+   "explanation": "Visibility must come first: recording the assets and establishing ownership, data types and criticality enables risk-based decisions on protection. Blocking access is premature and may disrupt business processes before the risk is understood.",
+   "trap": "Blocking the applications feels decisive and protective, but it acts before impact and business need are known.",
+   "hook": "You can't protect, or rationally restrict, what you haven't inventoried.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0002",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the MOST important determinant of the classification level assigned to an information asset?",
+   "options": [
+    "The impact to the organization if its confidentiality, integrity or availability were compromised",
+    "The number of users who regularly access the asset",
+    "The acquisition cost of the system storing the asset",
+    "The technical sensitivity of the platform on which the asset resides"
+   ],
+   "answer": 0,
+   "explanation": "Classification reflects the business impact of loss of confidentiality, integrity or availability, which drives proportionate controls. Replacement cost of the hardware says little about the value or sensitivity of the information.",
+   "trap": "Acquisition cost is tempting because it is easy to measure and appears in financial records, but it does not reflect information value.",
+   "hook": "Classify by consequence, not by cost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0003",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Comparison",
+   "stem": "Who is ultimately responsible for deciding the classification level of a business-critical data set?",
+   "options": [
+    "The IT custodian who administers the storage platform",
+    "The chief information security officer, who sets the classification for all data",
+    "The data owner, who is accountable for the data within the business",
+    "The security operations analyst who monitors the systems storing it"
+   ],
+   "answer": 2,
+   "explanation": "The data owner is accountable for the asset and understands its business value, so they assign its classification. The custodian only implements the protections, and security provides the scheme and guidance rather than deciding for every asset.",
+   "trap": "The CISO option is tempting because security owns the classification policy, but applying it to specific data is a business owner decision.",
+   "hook": "Owners decide the label; custodians apply the lock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0004",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Scenario",
+   "stem": "During an annual review, an analyst finds that the asset inventory lists 1,200 servers but network discovery tools detect 1,350 active servers. Which action BEST addresses the root issue?",
+   "options": [
+    "Decommission all servers that are not on the inventory",
+    "Increase the frequency of network discovery scans to weekly",
+    "Reconcile the numbers by adding the extra servers to the inventory and closing the finding",
+    "Investigate the unlisted servers and strengthen the process that registers new assets into the inventory"
+   ],
+   "answer": 3,
+   "explanation": "The gap indicates a weakness in asset onboarding or change management, so correcting the process prevents recurrence while the unlisted servers are validated. Simply adding records fixes the symptom only.",
+   "trap": "Updating the inventory to match the scan looks like a quick resolution but leaves the broken registration process unaddressed.",
+   "hook": "Fix the leak, not just the bucket.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0005",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Judgment",
+   "stem": "A company has just adopted a data classification scheme. Which of the following will BEST ensure that classified information is handled consistently?",
+   "options": [
+    "Automated labeling tools deployed on all endpoints",
+    "A requirement that only the security team may access classified data",
+    "Defined handling requirements for each classification level, communicated through training and enforced by management",
+    "Encryption of all data regardless of its classification"
+   ],
+   "answer": 2,
+   "explanation": "Consistent handling depends on clear, level-specific requirements that people understand and are held accountable for. Tools help but do not define what correct handling is.",
+   "trap": "Automated labeling tools seem like a strong control, but without defined handling rules a label has no consistent meaning.",
+   "hook": "A label without a rule is just a sticker.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0006",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Judgment",
+   "stem": "A security analyst is asked to prioritize which assets to monitor most closely with limited resources. Which approach is MOST appropriate?",
+   "options": [
+    "Prioritize assets that have the largest number of known vulnerabilities",
+    "Prioritize assets based on their criticality to business processes and the classification of data they handle",
+    "Prioritize assets located in the primary data center",
+    "Prioritize assets in the order they were added to the inventory"
+   ],
+   "answer": 1,
+   "explanation": "Monitoring effort should follow business criticality and data sensitivity so resources protect what matters most. Vulnerability count alone ignores the impact of compromise.",
+   "trap": "Choosing the most vulnerable assets is tempting because it looks data-driven, but a vulnerable low-value system may matter less than a well-patched critical one.",
+   "hook": "Spend attention where the business bleeds most.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0007",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Judgment",
+   "stem": "An organization stores data in a shared repository with mixed sensitivity, and the data owner is unavailable to classify each item. Which approach is MOST appropriate for protecting the data in the interim?",
+   "options": [
+    "Apply the lowest classification level to avoid hindering business operations",
+    "Leave the data unclassified until the owner is available",
+    "Have the system administrator classify each item based on file type",
+    "Apply the controls of the highest classification level present until the owner can classify the data"
+   ],
+   "answer": 3,
+   "explanation": "Treating unclassified mixed data at the highest level present prevents under-protection until proper classification is done. Defaulting to the lowest level risks exposing sensitive data.",
+   "trap": "Applying the lowest level is tempting because it minimizes friction, but it exposes sensitive data to inadequate controls.",
+   "hook": "When unsure, protect to the highest watermark.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0008",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of a configuration management database (CMDB) in the context of asset management?",
+   "options": [
+    "Maintaining a record of assets and their attributes and relationships to support impact assessment and change control",
+    "Detecting unauthorized changes to files on critical servers in real time",
+    "Recording user access rights for each application",
+    "Storing backup copies of system configurations for disaster recovery"
+   ],
+   "answer": 0,
+   "explanation": "A CMDB tracks configuration items, their attributes and dependencies, which supports impact analysis and change management. Backups and file integrity monitoring serve different purposes.",
+   "trap": "Storing configuration backups sounds plausible because of the word configuration, but a CMDB is a relationship and attribute record, not a backup store.",
+   "hook": "CMDB maps the what and the how-connected.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccoa-d5-g0009",
+   "domain": 5,
+   "topic": "Asset inventory and classification",
+   "tags": [
+    "Asset inventory and classification"
+   ],
+   "style": "Scenario",
+   "stem": "A team has completed an inventory of laptops, servers and applications. Which additional step will MOST improve the inventory's value for security risk management?",
+   "options": [
+    "Sorting the inventory alphabetically by asset name",
+    "Assigning an accountable owner and a criticality rating to each asset",
+    "Adding the purchase date and vendor warranty details to each record",
+    "Photographing each physical asset and storing the images with its record"
+   ],
+   "answer": 1,
+   "explanation": "Ownership and criticality let the organization assign accountability and prioritize protection and response based on risk. Warranty data supports financial and maintenance management but not risk prioritization.",
+   "trap": "Warranty and purchase details are common inventory fields, so they seem useful, but they do not inform risk-based decisions.",
+   "hook": "An inventory without owners is just a list.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

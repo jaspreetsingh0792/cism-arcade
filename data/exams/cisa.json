@@ -407,6 +407,2436 @@
     null
    ],
    "source": "original"
+  },
+  {
+   "id": "cisa-d1-g0001",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is asked by the audit committee to review a new payroll system. During planning, the auditor learns that she led the system's design team before transferring to internal audit eight months ago. What should the auditor do FIRST?",
+   "options": [
+    "Disclose the prior involvement to the audit committee and let it decide whether she should be assigned",
+    "Perform only substantive tests to avoid reviewing her own design decisions",
+    "Ask the former design colleagues to confirm the design is sound before testing",
+    "Proceed with the review but document the prior role in the working papers"
+   ],
+   "answer": 0,
+   "explanation": "Independence in appearance and fact may be impaired by reviewing one's own work, so the impairment must be disclosed to those who assign the engagement, who then decide on reassignment or safeguards. Documenting alone does not resolve the impairment or give the committee the ability to act.",
+   "trap": "Candidates choose documenting the role in working papers because it sounds transparent, but transparency to no one with authority does not remedy the impairment.",
+   "hook": "Impaired independence: disclose to those who assign, don't self-clear.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0002",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of an audit charter?",
+   "options": [
+    "It defines the technical skills each auditor must hold to be hired by the organization",
+    "It lists the detailed test procedures to be applied in each annual audit plan",
+    "It documents the findings and recommendations from the most recent audit cycle",
+    "It formally establishes the audit function's purpose, authority and responsibility, and is approved by senior management and the board or audit committee"
+   ],
+   "answer": 3,
+   "explanation": "The charter sets out the audit function's purpose, authority, responsibility and accountability, and is approved at the highest governance level. Test procedures and findings belong in audit programs and reports, not the charter.",
+   "trap": "Detailed test procedures seem plausible because they relate to audit work, but they are operational and change per engagement while the charter is a stable governance document.",
+   "hook": "Charter = mandate, authority, accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0003",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Judgment",
+   "stem": "During an audit, an IS auditor discovers evidence suggesting that a senior executive may have committed fraud. What should the auditor do FIRST?",
+   "options": [
+    "Expand testing quietly until the fraud amount is fully quantified",
+    "Report the matter promptly to the audit committee or the appropriate level of oversight defined by the audit charter",
+    "Discuss the matter with the executive's direct reports to corroborate the evidence",
+    "Confront the executive to obtain an explanation before escalating"
+   ],
+   "answer": 1,
+   "explanation": "When management may be implicated, the auditor should escalate to those charged with governance, such as the audit committee, so that independence is protected and the matter is properly handled. Confronting the executive or discussing it informally risks tipping off and compromising evidence.",
+   "trap": "Confronting the executive feels fair and gives a chance to explain, but it jeopardizes evidence and independence when management itself may be involved.",
+   "hook": "Management implicated? Go above management.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0004",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Scenario",
+   "stem": "The chief information officer asks the internal IS audit manager to take over the design and implementation of a new access management process because the auditors know the control requirements best. The audit manager's MOST appropriate response is to:",
+   "options": [
+    "Accept, then assign a different auditor to audit the process later",
+    "Accept, because design involvement improves audit quality through deeper knowledge",
+    "Decline operational responsibility but offer advice on control requirements, preserving independence for later audits",
+    "Accept, as long as the audit committee is informed after implementation"
+   ],
+   "answer": 2,
+   "explanation": "Auditors may advise on control requirements, but taking operational responsibility for designing and implementing a process would impair independence when later auditing it. Rotating to a different auditor does not remove the functional impairment of the audit department.",
+   "trap": "Assigning a different auditor later seems to cure the problem, but the audit function itself still audits its own work.",
+   "hook": "Advise, don't implement.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0005",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST differentiates ISACA's Code of Professional Ethics from ISACA's IT Audit and Assurance Standards?",
+   "options": [
+    "The Code is optional guidance, while the Standards are enforceable by law in all jurisdictions",
+    "The Code applies only to external auditors, while the Standards apply only to internal auditors",
+    "The Code defines audit techniques, while the Standards define personal behavior",
+    "The Code sets expected professional conduct for ISACA members and certification holders, while the Standards define mandatory requirements for audit and assurance practice"
+   ],
+   "answer": 3,
+   "explanation": "The Code governs professional conduct and ethics, with non-compliance potentially leading to investigation and disciplinary action, while the Standards set mandatory requirements for audit and assurance engagements. Standards are not law, so the claim of legal enforcement is wrong.",
+   "trap": "Candidates choose the legal enforceability option because 'mandatory' sounds like law, but ISACA standards are professional requirements, not statutes.",
+   "hook": "Code = conduct; Standards = practice.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0006",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is offered an expensive gift by a business unit manager just after completing a favorable audit of that unit's application. What is the auditor's BEST course of action?",
+   "options": [
+    "Decline the gift and report the offer according to organizational policy",
+    "Accept the gift because the audit is already complete",
+    "Accept the gift and donate it to charity",
+    "Accept the gift only if its value is below the auditor's personal threshold of materiality"
+   ],
+   "answer": 0,
+   "explanation": "Accepting a significant gift from an auditee can impair, or appear to impair, objectivity regardless of timing, so it should be declined and reported per policy. Donating it still means accepting it from the auditee and does not remove the appearance issue.",
+   "trap": "Timing makes acceptance feel harmless since the report is issued, but future audits and the appearance of independence remain at risk.",
+   "hook": "A gift from the auditee buys doubt.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0007",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the MOST important consideration when an IS auditor determines whether audit evidence is sufficient and appropriate to support a conclusion?",
+   "options": [
+    "The evidence was gathered from the largest possible number of sources",
+    "The evidence is relevant and reliable and its quantity is enough to support the conclusion at the required level of assurance",
+    "The evidence was obtained exclusively through automated tools",
+    "The evidence was provided directly by management to speed up the audit"
+   ],
+   "answer": 1,
+   "explanation": "Evidence must be sufficient (quantity) and appropriate (relevance and reliability) to support conclusions. More sources or automation do not guarantee reliability, and management-provided evidence generally carries less reliability than independently obtained evidence.",
+   "trap": "Maximizing the number of sources seems thorough, but quantity without reliability and relevance does not support a conclusion.",
+   "hook": "Enough and trustworthy beats a lot.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0008",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor performing a risk-based audit finds that the audit plan, approved before a major merger, no longer reflects the organization's highest risks. What should the auditor do FIRST?",
+   "options": [
+    "Replace the planned audits with those the auditor personally thinks are most relevant",
+    "Wait until the annual planning cycle to raise the matter",
+    "Inform the audit management so the plan can be reassessed and updated to reflect the changed risk profile",
+    "Continue executing the approved plan to keep the audit schedule intact"
+   ],
+   "answer": 2,
+   "explanation": "The audit plan should be responsive to changes in business risk, and changes should be communicated to audit management and approved through the governance process. Unilaterally changing scope or ignoring the change both undermine a risk-based approach.",
+   "trap": "Sticking to the approved plan appears disciplined, but it ignores that a risk-based plan must adapt to material changes.",
+   "hook": "Risk changed? The plan changes too, through approval.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0009",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is asked by management to remove a significant finding from the final report because the issue has already been remediated since fieldwork ended. Which action is MOST appropriate?",
+   "options": [
+    "Retain the finding and note that management has remediated it, subject to the auditor verifying the corrective action",
+    "Remove the finding because management has acted in good faith",
+    "Retain the finding but omit any reference to the remediation to avoid weakening the report",
+    "Remove the finding and mention it verbally to the audit committee"
+   ],
+   "answer": 0,
+   "explanation": "The report should reflect conditions observed during the audit, and remediation can be acknowledged once verified. Removing the finding would let management influence the report and impair independence.",
+   "trap": "Removing a corrected finding seems reasonable and cooperative, but the auditor's reporting must not be subject to management's editing of what was found.",
+   "hook": "Fixed after the fact is still a finding.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0010",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Comparison",
+   "stem": "In the context of audit independence, which of the following represents the GREATEST threat to organizational independence of the IS audit function?",
+   "options": [
+    "The audit function uses a standard template for audit working papers",
+    "Auditors rotate across engagements at regular intervals",
+    "The head of IS audit reports administratively and functionally to the chief information officer whose area is audited",
+    "The audit function has a charter reviewed every three years"
+   ],
+   "answer": 2,
+   "explanation": "Reporting to the executive whose area is audited compromises the function's ability to report objectively. Functional reporting to the audit committee or board best supports independence, while templates, charter reviews and rotation do not threaten it.",
+   "trap": "Charter review frequency can look like a governance gap, but it is not an independence issue the way reporting lines are.",
+   "hook": "Don't report to who you audit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0011",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor is assigned to audit a cloud service provider relationship in which the auditor has limited expertise. What is the BEST action to meet professional standards?",
+   "options": [
+    "Rely entirely on the cloud provider's assertions about its controls",
+    "Obtain the necessary competence through training, supervised assistance or qualified external experts before conducting the work",
+    "Decline the assignment permanently and recommend that cloud services never be audited",
+    "Perform the audit with existing knowledge and flag the limitation in the report"
+   ],
+   "answer": 1,
+   "explanation": "Professional standards require auditors to have, or obtain, adequate professional competence for the engagement, which may include using qualified experts. Merely disclosing a limitation does not satisfy the competence requirement.",
+   "trap": "Proceeding and disclosing the limitation seems honest, but disclosure does not replace the obligation to be competent for the work.",
+   "hook": "No skill? Get skill, don't just confess it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0012",
+   "domain": 1,
+   "topic": "ISACA IT Audit and Assurance Standards",
+   "tags": [
+    "ISACA IT Audit and Assurance Standards"
+   ],
+   "style": "Process",
+   "stem": "Before accepting a consulting-style advisory engagement from the business, the head of IS audit wants to protect independence. Which action is BEST?",
+   "options": [
+    "Agree to the engagement and allow the auditors to approve the final design",
+    "Accept the engagement if the business sponsor will fund the audit department's budget",
+    "Agree only if the work is exempt from documentation requirements",
+    "Confirm that the advisory role will not involve making management decisions and that the audit charter permits such engagements"
+   ],
+   "answer": 3,
+   "explanation": "Advisory work can be acceptable if auditors do not assume management responsibilities and the charter allows it. Approving final design makes auditors a decision-maker and impairs later objectivity.",
+   "trap": "Approving the final design seems like a natural extension of advice, but it turns the auditor into a decision-maker whose work cannot later be audited objectively.",
+   "hook": "Advice yes, decisions no.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0013",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Process",
+   "stem": "An IS auditor is beginning development of the annual audit plan. Which of the following should be done FIRST?",
+   "options": [
+    "Select the audit tools and sampling techniques to be used",
+    "Allocate auditor hours to each planned engagement",
+    "Define the audit universe and assess the risk of each auditable area",
+    "Schedule engagements around business peak periods"
+   ],
+   "answer": 2,
+   "explanation": "A risk-based plan starts with the audit universe and a risk assessment of its components so that resources go to the highest-risk areas. Allocating hours is premature because it depends on knowing which areas are highest risk.",
+   "trap": "Allocating auditor hours feels like the practical first step in planning, but resource decisions must follow risk ranking.",
+   "hook": "Universe first, risk second, hours last.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0014",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is preparing the annual audit plan. The chief information officer asks that a recently completed, well-controlled system be excluded from the plan because it was just implemented. What should the auditor do?",
+   "options": [
+    "Include the system automatically because the CIO's request suggests a conflict of interest",
+    "Evaluate the system's inherent risk and business criticality and include it if the risk ranking justifies it",
+    "Exclude the system because new implementations are inherently well controlled",
+    "Defer the decision to the vendor that implemented the system"
+   ],
+   "answer": 1,
+   "explanation": "Inclusion decisions should rest on the risk assessment, not on the requester's preference or assumptions. Excluding the system because it is new assumes controls are effective without evidence.",
+   "trap": "Excluding the system seems reasonable because new systems are assumed to be well controlled, but that assumption is untested.",
+   "hook": "Risk decides the plan, not requests.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0015",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important input when determining the relative priority of engagements in the annual audit plan?",
+   "options": [
+    "The preferences of the audit staff regarding assignments",
+    "The length of time since each area was last reviewed",
+    "The budget requested by each business unit",
+    "Results of a risk assessment aligned with organizational objectives"
+   ],
+   "answer": 3,
+   "explanation": "Priorities should reflect the risk to business objectives as determined by a documented risk assessment. Time since last audit is a useful factor but alone does not reflect current risk.",
+   "trap": "Time since the last audit is tempting because it is objective and easy to measure, but it ignores changes in risk.",
+   "hook": "Rank by risk, not by calendar.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0016",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Scenario",
+   "stem": "Midway through the fiscal year, the organization announces an acquisition that will significantly change its IT environment. The audit plan was approved before the announcement. What should the chief audit executive do FIRST?",
+   "options": [
+    "Reassess risks and propose changes to the audit plan to the audit committee",
+    "Ask the acquired company's IT staff to prepare an audit schedule",
+    "Continue executing the approved plan to preserve audit independence",
+    "Cancel the remaining engagements and wait for the next planning cycle"
+   ],
+   "answer": 0,
+   "explanation": "The audit plan should be dynamic and updated when business conditions change materially, with changes approved by those charged with governance. Continuing unchanged leaves audit coverage misaligned with new risks.",
+   "trap": "Sticking to the approved plan seems to protect independence, but it leaves new high risks uncovered.",
+   "hook": "New risk, revised plan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0017",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a risk-based audit approach from a cyclical audit approach?",
+   "options": [
+    "Audit frequency and scope are driven by assessed risk rather than a fixed rotation",
+    "Each area is audited at the same interval regardless of changes",
+    "Audit work is limited to financial systems",
+    "Management selects the areas to be audited"
+   ],
+   "answer": 0,
+   "explanation": "Risk-based planning adjusts frequency and depth according to risk levels, while a cyclical approach audits areas on a fixed rotation. A fixed interval for all areas is the defining feature of the cyclical approach, not the risk-based one.",
+   "trap": "A fixed interval seems fair and consistent, but that describes the cyclical approach.",
+   "hook": "Cyclical follows the clock; risk-based follows the threat.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0018",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Judgment",
+   "stem": "An audit department has capacity for only 8 of 14 high-risk engagements identified in the risk assessment. What is the BEST course of action for the IS auditor?",
+   "options": [
+    "Reduce the scope of all 14 engagements so each fits within available hours",
+    "Ask auditees which six engagements they prefer to defer",
+    "Present the resource constraint and residual uncovered risks to the audit committee for a decision",
+    "Quietly drop the six lowest-ranked engagements from the plan"
+   ],
+   "answer": 2,
+   "explanation": "Resource limitations that leave high risks uncovered should be communicated to senior management and the audit committee so they can decide on resources or risk acceptance. Reducing every scope may leave all areas inadequately assessed.",
+   "trap": "Cutting the lowest-ranked engagements seems logical, but doing it silently denies governance the chance to decide on the uncovered risk.",
+   "hook": "Gaps in coverage go to the committee.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0019",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor is assessing risk factors for ranking auditable areas. Which of the following would be the MOST appropriate factor to include?",
+   "options": [
+    "The number of IT staff in the area",
+    "The seniority of the process owner",
+    "The auditor's familiarity with the technology",
+    "Business criticality and the results of previous audits"
+   ],
+   "answer": 3,
+   "explanation": "Factors such as business criticality, past findings, complexity, regulatory exposure and changes affect risk. Auditor familiarity relates to resourcing, not to the risk the area poses.",
+   "trap": "Auditor familiarity is tempting because it makes planning easier, but it says nothing about risk to the organization.",
+   "hook": "Rank the risk, not the comfort.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0020",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Calculation",
+   "stem": "The audit plan is being built using a scoring model in which each auditable area receives a risk score from 1 to 5 for impact and for likelihood. Area A scores impact 5 and likelihood 2. Area B scores impact 3 and likelihood 4. Area C scores impact 2 and likelihood 5. If risk is calculated as impact multiplied by likelihood, which ordering from highest to lowest priority is correct?",
+   "options": [
+    "C, then B, then A",
+    "B, then A and C tied",
+    "A, then B, then C",
+    "A and B tied, then C"
+   ],
+   "answer": 1,
+   "explanation": "Area B scores 12, while A scores 10 and C scores 10, so B ranks first and A and C tie. Ranking by impact alone would wrongly put A first.",
+   "trap": "Ranking by impact alone puts Area A first because it has the highest impact score.",
+   "hook": "Multiply before you rank.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0021",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Definition",
+   "stem": "Who should have final approval of the annual risk-based audit plan to help ensure audit independence?",
+   "options": [
+    "The audit committee or board of directors",
+    "The chief information officer",
+    "The heads of the business units being audited",
+    "The external auditor"
+   ],
+   "answer": 0,
+   "explanation": "Approval by the audit committee or board supports independence and organizational authority of the audit function. The CIO oversees areas that are likely to be audited, which creates a conflict of interest.",
+   "trap": "The CIO is tempting because IT is the main audit subject and knows the environment, but approval by an auditee weakens independence.",
+   "hook": "Plan approval belongs to governance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0022",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Scenario",
+   "stem": "During risk assessment for the annual plan, an IS auditor finds that the organization has no formal enterprise risk register. What should the auditor do?",
+   "options": [
+    "Base the plan solely on last year's audit plan",
+    "Perform an independent risk assessment using available information and consultation with management",
+    "Postpone the audit plan until management creates a risk register",
+    "Limit the plan to compliance audits required by regulation"
+   ],
+   "answer": 1,
+   "explanation": "Without management risk data, the audit function can build its own risk assessment from interviews, incident history, and business strategy to keep the plan risk-based. Postponing the plan leaves the organization without assurance coverage.",
+   "trap": "Waiting for management to produce a risk register seems respectful of ownership, but it halts planning and leaves risks unaddressed.",
+   "hook": "No register? Assess it yourself.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d1-g0023",
+   "domain": 1,
+   "topic": "Risk-based audit planning and annual audit plan development",
+   "tags": [
+    "Risk-based audit planning and annual audit plan development"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST way to help ensure the annual audit plan stays aligned with the organization's strategic objectives?",
+   "options": [
+    "Use the prior year's plan as a template with minor updates",
+    "Rely on IT department input to select engagements",
+    "Consult senior management and review the business strategy when assessing risks and priorities",
+    "Prioritize engagements based on available audit tools"
+   ],
+   "answer": 2,
+   "explanation": "Understanding strategy and consulting senior management ensures the plan targets risks to what the business is trying to achieve. Relying only on IT input yields a technical view that may miss business risk.",
+   "trap": "IT department input seems relevant because audits cover IT, but it may not reflect enterprise strategic risk.",
+   "hook": "Plan from strategy, not habit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0001",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is reviewing IT governance at a retail company. IT projects are selected by individual business units based on their own budgets, and the board has no visibility of the overall IT investment portfolio. Which of the following is the auditor's MOST important recommendation?",
+   "options": [
+    "Centralize all IT purchasing under the CIO to reduce procurement costs",
+    "Implement a portfolio management tool to track project spending in real time",
+    "Require every business unit to adopt a common project management methodology",
+    "Establish an IT steering committee with executive representation to prioritize investments against enterprise strategy"
+   ],
+   "answer": 3,
+   "explanation": "Governance requires that investment decisions be prioritized and approved against enterprise strategy by senior leadership, which a steering committee provides. A tool or methodology improves tracking or execution but does not create strategic alignment or accountability.",
+   "trap": "Many choose the portfolio tool because it appears to fix visibility, but tooling does not establish decision rights or strategic prioritization.",
+   "hook": "Tools report; committees decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0002",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary distinction between governance and management in COBIT?",
+   "options": [
+    "Governance is performed by IT staff; management is performed by external auditors",
+    "Governance covers operational IT processes; management covers board-level strategic decisions",
+    "Governance evaluates, directs and monitors; management plans, builds, runs and monitors activities in line with the direction set",
+    "Governance defines technical standards; management defines business strategy"
+   ],
+   "answer": 2,
+   "explanation": "In COBIT, governance is about the EDM (Evaluate, Direct and Monitor) objectives set by the board, while management covers the APO, BAI, DSS and MEA objectives executed by executive management. The reversed option inverts the roles of the board and management.",
+   "trap": "The option reversing the roles is tempting because 'operational' is often associated with governance in casual usage, but governance sets direction at the top.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0003",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Process",
+   "stem": "An organization wants to adopt COBIT. What should the IS auditor advise be done FIRST?",
+   "options": [
+    "Implement all governance and management objectives to ensure full coverage",
+    "Understand enterprise strategy and goals and use them to determine the relevant governance and management objectives",
+    "Conduct a capability assessment of every IT process",
+    "Benchmark the control framework against those of industry competitors"
+   ],
+   "answer": 1,
+   "explanation": "COBIT uses a goals cascade, so enterprise strategy and goals drive which objectives matter and are tailored through the design factors. Assessing or implementing everything first wastes effort and may not align with business needs.",
+   "trap": "A full capability assessment seems rigorous, but doing it before knowing which objectives matter is unfocused.",
+   "hook": "Strategy first, then scope the framework.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0004",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following principles in ISO/IEC 38500:2015 BEST addresses ensuring that IT investments are made for valid business reasons and balanced against risk and benefit?",
+   "options": [
+    "Acquisition",
+    "Responsibility",
+    "Performance",
+    "Conformance"
+   ],
+   "answer": 0,
+   "explanation": "The 2015 edition of ISO/IEC 38500 includes an Acquisition principle: IT acquisitions should be made for valid reasons, based on appropriate and ongoing analysis, with clear and transparent decision making, balancing benefits, opportunities, costs and risks. Performance concerns whether IT is fit to support the organization, not the rationale for purchases. The edition is named in the stem because the 2024 revision restructured the principles.",
+   "trap": "Performance is tempting because investments are linked to value, but it addresses service levels and support of the business rather than the justification for acquisitions.",
+   "hook": "Acquisition: buy for a reason.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0005",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Judgment",
+   "stem": "A CIO states that the organization's IT strategy is mature because it is documented and approved by the IT department. Which of the following should the IS auditor verify FIRST to assess strategic alignment?",
+   "options": [
+    "That IT staff are trained in the technologies named in the strategy",
+    "That the IT strategy includes a detailed technology roadmap for the next five years",
+    "That the IT budget is within the prior year's approved amount",
+    "That the IT strategy is derived from and traceable to the business strategy approved by senior management"
+   ],
+   "answer": 3,
+   "explanation": "Alignment means IT strategy supports and is traceable to business objectives, so traceability to the approved business strategy is the first thing to confirm. A roadmap or training can exist in a strategy that serves no business purpose.",
+   "trap": "The roadmap option appeals because detail looks like maturity, yet a detailed plan can still be misaligned with the business.",
+   "hook": "No business link, no alignment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0006",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST differentiates ITIL from COBIT?",
+   "options": [
+    "ITIL addresses only software development, while COBIT addresses only infrastructure",
+    "ITIL is a certifiable international standard, while COBIT is only a set of audit procedures",
+    "ITIL focuses on board-level oversight, while COBIT focuses on service desk operations",
+    "ITIL provides guidance on IT service management practices, while COBIT is a governance and management framework for enterprise IT"
+   ],
+   "answer": 3,
+   "explanation": "ITIL offers best practice for delivering and managing IT services, whereas COBIT provides a broader framework for governance and management of enterprise IT. ITIL is not a certifiable standard itself (ISO/IEC 20000 is), and the roles in the other options are reversed.",
+   "trap": "The certifiable-standard option is tempting because ITIL is widely associated with certification, but certification of organizations is under ISO/IEC 20000.",
+   "hook": "ITIL runs services; COBIT governs IT.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0007",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, an IS auditor finds that the board receives IT reports focused only on system uptime and incident counts. Which of the following would BEST improve the board's ability to govern IT?",
+   "options": [
+    "Adding more detailed technical metrics to each report",
+    "Reducing the frequency of reports to avoid information overload",
+    "Reporting metrics that link IT performance to business outcomes and strategic objectives, such as through a balanced scorecard",
+    "Having the CIO present reports verbally without written metrics"
+   ],
+   "answer": 2,
+   "explanation": "Boards need information that shows whether IT delivers business value and supports strategy, which a balanced scorecard approach provides. More technical detail does not help directors judge value or risk.",
+   "trap": "Adding technical metrics seems to improve transparency, but it deepens the focus on operations rather than on business outcomes.",
+   "hook": "Boards need outcomes, not outages.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0008",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Judgment",
+   "stem": "An organization's board wants assurance that IT risk is managed within the organization's risk appetite. Which of the following is MOST important to have in place?",
+   "options": [
+    "Annual penetration testing of critical systems",
+    "Defined risk appetite and tolerance levels that are used to evaluate and report IT risk to the board",
+    "A comprehensive inventory of all IT assets",
+    "An incident response plan approved by the CIO"
+   ],
+   "answer": 1,
+   "explanation": "Without defined appetite and tolerance, there is no benchmark against which IT risk can be judged or reported, so assurance to the board is not possible. Asset inventories, testing and response plans are supporting controls but do not establish the benchmark.",
+   "trap": "Penetration testing feels like concrete assurance, but it measures technical weaknesses and not whether risk is within appetite.",
+   "hook": "No appetite, no yardstick.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0009",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "A company is implementing a new IT governance framework. Business unit leaders resist the change, saying it adds bureaucracy. Which of the following is the BEST way to address this concern?",
+   "options": [
+    "Demonstrate how the framework supports business goals and involve business leaders in defining decision rights and accountabilities",
+    "Mandate compliance through a policy signed by the CEO",
+    "Reduce the scope of the framework to cover only the IT department",
+    "Delay implementation until a certified consultant can be engaged"
+   ],
+   "answer": 0,
+   "explanation": "Stakeholder engagement and showing business value build ownership and make governance effective. Mandating compliance alone may achieve formal adherence but not buy-in, which weakens sustained adoption.",
+   "trap": "CEO mandate is tempting because top-down authority is a real success factor, but without engagement it breeds resistance and workarounds.",
+   "hook": "Governance sticks when the business owns it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0010",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Process",
+   "stem": "In the COBIT goals cascade, which of the following correctly shows the direction in which goals are translated?",
+   "options": [
+    "IT process metrics lead to enterprise goals, which lead to stakeholder needs",
+    "Stakeholder drivers and needs lead to enterprise goals, which lead to alignment goals, which lead to governance and management objectives",
+    "Governance and management objectives lead to alignment goals, which lead to enterprise goals, which lead to stakeholder needs",
+    "Technology capabilities lead to alignment goals, which lead to enterprise goals"
+   ],
+   "answer": 1,
+   "explanation": "The cascade starts with stakeholder drivers and needs and translates them into enterprise goals, then alignment goals, then governance and management objectives. The reverse order would make technology dictate business needs.",
+   "trap": "The reversed order is tempting because implementation often starts with processes, but the cascade is driven top-down by stakeholder needs.",
+   "hook": "Needs flow down, not up.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0011",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Comparison",
+   "stem": "An IS auditor learns that an organization adopted ITIL practices for service delivery but has no formal mechanism for the board to direct and monitor IT. Which of the following is the auditor's BEST conclusion?",
+   "options": [
+    "The ITIL implementation is invalid until board oversight is added",
+    "The organization should replace ITIL with ISO/IEC 38500",
+    "ITIL supports management of IT services but does not by itself provide the governance structure needed for board oversight",
+    "The organization has adequate IT governance because ITIL covers strategy"
+   ],
+   "answer": 2,
+   "explanation": "ITIL addresses service management, whereas governance requires board-level evaluation, direction and monitoring such as that described in ISO/IEC 38500 or COBIT. The frameworks are complementary, so replacing ITIL is unnecessary.",
+   "trap": "Replacing ITIL appeals as a decisive fix, but the gap is missing governance, not a flawed service management framework.",
+   "hook": "Service management is not governance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0012",
+   "domain": 2,
+   "topic": "IT governance frameworks and models",
+   "tags": [
+    "IT governance frameworks and models"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST indicator that IT is effectively aligned with enterprise strategy?",
+   "options": [
+    "IT initiatives are prioritized and funded based on their contribution to approved business objectives, and benefits are tracked",
+    "The IT organization uses an industry-recognized framework for all processes",
+    "The IT department consistently completes projects on time and within budget",
+    "IT operating costs have declined for three consecutive years"
+   ],
+   "answer": 0,
+   "explanation": "Alignment is shown when investments are chosen for contribution to business objectives and benefits are measured. On-time delivery shows execution efficiency but could apply to projects that do not support strategy.",
+   "trap": "On-time, on-budget delivery is tempting as proof of performance, but it says nothing about whether the right projects were chosen.",
+   "hook": "Doing things right is not doing the right things.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0013",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor reviewing IT governance finds that the IT strategy was developed by the CIO and has never been formally linked to the organization's business strategy. What should the auditor recommend FIRST?",
+   "options": [
+    "Benchmark the IT function's spending against industry peers",
+    "Develop a detailed technology roadmap with project timelines and budgets",
+    "Implement a balanced scorecard to track IT performance metrics",
+    "Have senior business management and IT jointly review the IT strategy and align it with business objectives"
+   ],
+   "answer": 3,
+   "explanation": "IT strategy exists to enable business strategy, so alignment validated by business leadership must come before planning details or measurement. A roadmap or scorecard built on an unaligned strategy would simply formalize the wrong priorities.",
+   "trap": "The roadmap option is tempting because it looks like concrete, actionable planning, but it builds on a strategy that is not aligned with the business.",
+   "hook": "Align first, then plan, then measure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0014",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary role of an IT steering committee?",
+   "options": [
+    "Managing day-to-day operations of the IT department",
+    "Ensuring IT investments and priorities are aligned with business needs and approving major initiatives",
+    "Performing technical reviews of system designs and code",
+    "Approving the annual external audit plan"
+   ],
+   "answer": 1,
+   "explanation": "A steering committee, with senior business and IT representation, prioritizes and oversees IT initiatives in line with business objectives. Day-to-day operational management belongs to IT management, not the committee.",
+   "trap": "Day-to-day operations oversight is tempting because the committee does monitor IT, but it governs direction rather than running operations.",
+   "hook": "Steering sets the direction; management drives the car.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0015",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, an IS auditor notes that the IT steering committee consists only of IT managers and meets irregularly. Which of the following is the MOST significant concern?",
+   "options": [
+    "IT staff may lack training in committee procedures",
+    "Meeting minutes may be incomplete",
+    "Technical decisions may be made too slowly",
+    "Business needs may not be reflected in IT investment decisions"
+   ],
+   "answer": 3,
+   "explanation": "Without business representation, the committee cannot ensure IT priorities reflect business needs, which defeats its governance purpose. Irregular meetings are a weakness, but the missing business voice is the more fundamental flaw.",
+   "trap": "Slow decisions seem like the visible symptom of irregular meetings, but the real risk is misalignment with the business.",
+   "hook": "A steering committee without the business is just an IT meeting.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0016",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Judgment",
+   "stem": "A board of directors wants assurance that IT delivers value to the enterprise. Which of the following would BEST support this oversight?",
+   "options": [
+    "Regular reporting of IT performance against business-aligned goals and benefits realization",
+    "An annual presentation on emerging technologies by the CIO",
+    "Monthly reports of server uptime and incident counts",
+    "Direct board approval of all IT procurement purchases"
+   ],
+   "answer": 0,
+   "explanation": "Boards need outcome-focused information tied to business goals and realized benefits to assess value. Technical metrics alone do not show whether IT is delivering business value.",
+   "trap": "Uptime reports feel objective and measurable, but they describe technical performance rather than business value.",
+   "hook": "Boards govern outcomes, not outages.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0017",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the key difference between IT governance and IT management?",
+   "options": [
+    "Governance is performed by IT staff, while management is performed by the board",
+    "Governance applies to IT only, while management applies to the whole enterprise",
+    "Governance sets direction and monitors performance against it, while management plans, builds and runs activities to achieve it",
+    "Governance handles technical operations, while management handles strategy"
+   ],
+   "answer": 2,
+   "explanation": "Governance evaluates, directs and monitors, typically led by the board and executives, while management plans, builds, runs and monitors within that direction. The reversed options misassign responsibilities.",
+   "trap": "Candidates swap the roles because management sounds more strategic, but strategy direction-setting is a governance function.",
+   "hook": "Governance directs; management delivers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0018",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Scenario",
+   "stem": "A company's board has not defined its risk appetite for technology-related risks. The CIO proposes a major cloud migration. What should the IS auditor recommend FIRST?",
+   "options": [
+    "Have the board and senior management define IT risk appetite and tolerance before approving the initiative",
+    "Require the vendor to provide a SOC 2 report",
+    "Ask internal audit to perform a post-implementation review",
+    "Proceed with migration and define risk appetite afterward"
+   ],
+   "answer": 0,
+   "explanation": "Risk appetite guides whether and how major initiatives are approved, so it must be set by governance before the decision. Vendor assurance is useful later but cannot determine whether the risk is acceptable.",
+   "trap": "Requesting a SOC report seems like a prudent risk step, but it addresses vendor controls rather than the missing basis for judging acceptable risk.",
+   "hook": "No appetite, no basis to approve.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0019",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor finds that several business units fund and run their own IT projects without central review, causing duplicated systems. Which of the following would BEST address the root cause?",
+   "options": [
+    "Consolidate all servers into a single data center",
+    "Standardize on a single database vendor",
+    "Establish an IT portfolio management process overseen by the steering committee",
+    "Require each business unit to hire a dedicated IT auditor"
+   ],
+   "answer": 2,
+   "explanation": "The root cause is the lack of enterprise-level governance over investment decisions, which portfolio management under a steering committee addresses. Technical consolidation treats the symptom without governing future spending.",
+   "trap": "Vendor or infrastructure standardization is tempting because it reduces duplication technically, but it does not control how projects are approved.",
+   "hook": "Duplicated systems signal a governance gap, not a hardware gap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0020",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY purpose of a balanced scorecard when used for IT governance?",
+   "options": [
+    "To calculate the return on investment of individual projects",
+    "To measure IT performance across financial, customer, internal process and learning and growth perspectives linked to strategy",
+    "To identify technical vulnerabilities in IT systems",
+    "To assign responsibility for IT incidents"
+   ],
+   "answer": 1,
+   "explanation": "The IT balanced scorecard translates strategy into measures across multiple perspectives, giving a view beyond financial results. ROI calculation is only one narrow financial input.",
+   "trap": "ROI is tempting because it is a common value measure, but a scorecard is broader than financial return.",
+   "hook": "Four lenses, one strategy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0021",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Judgment",
+   "stem": "The board of a financial institution asks the IS auditor how it can verify that management is executing the approved IT strategy. Which approach is MOST appropriate?",
+   "options": [
+    "Have the board review each project's technical design documents",
+    "Rely on management's verbal assurance at annual meetings",
+    "Delegate oversight entirely to the vendor management team",
+    "Review periodic management reports on progress against strategic IT goals and key performance indicators"
+   ],
+   "answer": 3,
+   "explanation": "Boards monitor execution through regular, objective reporting against agreed goals and indicators. Reviewing technical designs is inappropriate for a board's level, and verbal assurance lacks evidence.",
+   "trap": "Reviewing technical documentation feels more rigorous, but it confuses board oversight with management-level detail.",
+   "hook": "Boards read dashboards, not designs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0022",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Process",
+   "stem": "A newly appointed CIO wants to update the IT strategic plan after a major change in the company's business model. Which of the following should be done FIRST?",
+   "options": [
+    "Understand the revised business strategy and its objectives",
+    "Revise the IT budget for the coming year",
+    "Assess the current IT staff skill set",
+    "Select new technology platforms"
+   ],
+   "answer": 0,
+   "explanation": "IT strategy must be derived from the business strategy, so the changed business direction must be understood first. Skills, platforms and budgets follow from what the strategy requires.",
+   "trap": "Selecting technology is tempting because change feels technical, but choosing platforms before understanding business needs risks misalignment.",
+   "hook": "Business model changes, then IT plan follows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d2-g0023",
+   "domain": 2,
+   "topic": "IT strategy",
+   "tags": [
+    "IT strategy"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's IT steering committee approves projects but never reviews whether expected benefits were achieved afterward. Which governance practice is MOST lacking?",
+   "options": [
+    "Capacity planning",
+    "Segregation of duties",
+    "Change management",
+    "Benefits realization monitoring"
+   ],
+   "answer": 3,
+   "explanation": "Benefits realization ensures investments deliver the promised business value and informs future decisions. Without post-approval review, the committee cannot confirm value or learn from outcomes.",
+   "trap": "Change management is tempting because projects are involved, but it controls how changes are implemented, not whether value is delivered.",
+   "hook": "Approve, deliver, then prove the value.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0001",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Scenario",
+   "stem": "During a post-implementation review of a delayed ERP project, an IS auditor finds that the steering committee met only twice and that its members were all from the IT department. What is the auditor's MOST significant concern?",
+   "options": [
+    "The project manager may have had too much autonomy over the schedule",
+    "Meeting minutes may not have been stored in the project repository",
+    "Business stakeholders were not represented, so project priorities and decisions may not have reflected business objectives",
+    "IT staff may have lacked time to attend more frequent meetings"
+   ],
+   "answer": 2,
+   "explanation": "A steering committee exists to provide governance and ensure the project stays aligned with business needs, which requires representation from the business units affected. Limited meeting frequency and documentation are weaknesses, but the lack of business representation undermines the core governance purpose.",
+   "trap": "Candidates pick the project manager autonomy option because it sounds like a control weakness, but the root issue is the committee's composition.",
+   "hook": "A steering committee without the business is just an IT meeting.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0002",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY role of the project sponsor?",
+   "options": [
+    "Performing quality assurance reviews of project deliverables",
+    "Providing funding and accountability for the project's business case and expected benefits",
+    "Managing day-to-day project tasks and resource allocation",
+    "Approving detailed technical design specifications"
+   ],
+   "answer": 1,
+   "explanation": "The sponsor, typically a senior business executive, owns the business case and is accountable for realizing benefits and securing resources. Day-to-day management belongs to the project manager, which is the strongest distractor.",
+   "trap": "Day-to-day management is tempting because sponsors are seen as highly involved, but that responsibility sits with the project manager.",
+   "hook": "Sponsor owns the why and the money; the PM owns the how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0003",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor reviewing a large system development project learns that the project manager reports only to the IT director, and the business unit that will use the system has no formal role in approvals. What should the auditor recommend FIRST?",
+   "options": [
+    "Require the IT director to approve all change requests personally",
+    "Establish a project governance structure with a business sponsor and a steering committee that includes user management",
+    "Replace the project manager with one from the business unit",
+    "Increase the frequency of status reports sent to the IT director"
+   ],
+   "answer": 1,
+   "explanation": "Effective governance requires business ownership through a sponsor and a steering committee that represents users. Increasing reporting to IT keeps the same structural gap in place.",
+   "trap": "More frequent reporting seems like a quick improvement, but it does not give the business any authority or accountability.",
+   "hook": "No business owner, no business case.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0004",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes the responsibilities of a steering committee from those of a project manager?",
+   "options": [
+    "The steering committee provides strategic direction and prioritization, while the project manager plans and controls project execution",
+    "The steering committee performs the technical testing, while the project manager approves the budget",
+    "The steering committee documents requirements, while the project manager approves the business case",
+    "The steering committee manages team assignments, while the project manager sets enterprise IT strategy"
+   ],
+   "answer": 0,
+   "explanation": "Steering committees oversee direction, funding decisions, priorities and conflict resolution, while the project manager handles planning, execution, and control. The other options reverse or confuse these roles.",
+   "trap": "The option assigning team management to the committee is tempting because the committee is senior, but operational control belongs to the project manager.",
+   "hook": "Committee steers, manager drives.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0005",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Scenario",
+   "stem": "A project is 30% over budget and the project manager proposes removing several approved features to stay within funding, without informing anyone. What should the IS auditor advise?",
+   "options": [
+    "Defer any action until the post-implementation review",
+    "Ask the development team to confirm the features are technically optional",
+    "Accept the decision because the project manager is accountable for budget",
+    "Escalate the proposed scope change to the steering committee and sponsor for a decision through change control"
+   ],
+   "answer": 3,
+   "explanation": "Scope changes affecting approved business benefits should go through formal change control with sponsor and steering committee approval. The project manager's budget accountability does not authorize unilateral scope changes.",
+   "trap": "Deferring to the project manager's budget accountability is tempting, but accountability for delivery does not replace governance authority over scope.",
+   "hook": "Scope is a business decision, not a PM shortcut.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0006",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Definition",
+   "stem": "Who is normally responsible for resolving conflicts over resources or priorities between a project and other competing initiatives?",
+   "options": [
+    "The quality assurance team",
+    "The project manager",
+    "The steering committee",
+    "The system developers"
+   ],
+   "answer": 2,
+   "explanation": "The steering committee has the cross-functional authority to balance project priorities against enterprise needs and resolve resource conflicts. A project manager lacks authority over other initiatives and cannot make these tradeoffs alone.",
+   "trap": "The project manager is tempting because they run the project, but their authority is limited to the project itself.",
+   "hook": "Cross-project conflict goes up to the committee.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0007",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor finds that the executive who sponsored a project has left the organization and no replacement has been named. The project is in the middle of development. What is the auditor's BEST recommendation?",
+   "options": [
+    "Transfer sponsor duties to the vendor's account manager",
+    "Allow the project manager to act as sponsor until completion",
+    "Pause the audit until the project closes",
+    "Have senior management appoint a new sponsor promptly to restore accountability for the business case and decisions"
+   ],
+   "answer": 3,
+   "explanation": "Without a sponsor, no one is accountable for benefits, funding and key decisions, so a replacement must be named quickly by senior management. Having the project manager act as sponsor removes the independence and oversight the sponsor role provides.",
+   "trap": "Letting the project manager act as sponsor looks pragmatic, but it concentrates authority and removes governance oversight.",
+   "hook": "An orphaned project needs a new owner fast.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0008",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important responsibility of the steering committee during a project's execution phase?",
+   "options": [
+    "Monitoring progress against the business case and approving significant changes to scope, schedule or budget",
+    "Writing detailed test scripts for user acceptance",
+    "Configuring the development environment",
+    "Assigning daily tasks to project team members"
+   ],
+   "answer": 0,
+   "explanation": "The committee oversees whether the project continues to deliver business value and authorizes major deviations. Task assignment and technical work are operational activities outside its role.",
+   "trap": "Assigning daily tasks sounds like active oversight, but it duplicates the project manager's role and blurs governance.",
+   "hook": "Steer by the business case, not by the task list.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0009",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Process",
+   "stem": "A project manager reports to the steering committee that the project is 'on track' based only on tasks completed, while key milestones tied to benefits have slipped. What should the IS auditor recommend to BEST improve governance reporting?",
+   "options": [
+    "Report status only when the schedule changes",
+    "Limit reports to a one-line summary to avoid confusion",
+    "Require status reports that show progress against milestones, budget, risks and expected business benefits",
+    "Move reporting from the project manager to the development lead"
+   ],
+   "answer": 2,
+   "explanation": "Governance reporting must give decision makers an integrated view of schedule, cost, risk and benefits so they can act. Reporting only on task completion hides business-relevant slippage.",
+   "trap": "Changing who reports seems like a fix, but it does not address the content gap in what is reported.",
+   "hook": "Tasks done is not value delivered.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0010",
+   "domain": 3,
+   "topic": "Project governance",
+   "tags": [
+    "Project governance"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST indicates that project governance is effective?",
+   "options": [
+    "The project plan has been baselined and not changed since approval",
+    "Roles, decision rights and escalation paths are documented, and the sponsor and steering committee actively review progress against the business case",
+    "Most team members have attended project management training",
+    "The project manager has not escalated any issues to senior management"
+   ],
+   "answer": 1,
+   "explanation": "Effective governance means clear accountability and decision rights together with active oversight tied to the business case. An unchanged plan or absence of escalations may signal poor visibility rather than good control.",
+   "trap": "No escalations looks like a sign of a healthy project, but it can indicate issues are being hidden or not reported.",
+   "hook": "Good governance is visible decisions, not silence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0011",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor reviewing a core banking replacement project finds that business users frequently ask developers directly for extra features, and many were built without formal approval. The project is now trending over budget. Which recommendation BEST addresses the root cause?",
+   "options": [
+    "Add contingency funds to the budget to absorb the cost of ongoing user requests",
+    "Enforce a formal change control process in which each request is assessed for scope, schedule and cost impact and approved by the steering committee",
+    "Require developers to log the hours they spend on unplanned features and report them monthly",
+    "Freeze all further requirements and refuse every change request until the project goes live"
+   ],
+   "answer": 1,
+   "explanation": "Uncontrolled scope growth is best fixed by formal change control that evaluates impact and obtains governance approval before work begins. A blanket freeze ignores legitimate business needs, and logging hours only reports the damage after the fact.",
+   "trap": "Freezing all requirements looks decisive and protects the budget, but it ignores business value and is not a governed way to manage change.",
+   "hook": "Scope creep is cured by change control, not by saying no or by paying more.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0012",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Calculation",
+   "stem": "A project has a planned value (PV) of $500,000, an earned value (EV) of $400,000 and an actual cost (AC) of $450,000. Which conclusion is correct?",
+   "options": [
+    "The project is on schedule but over budget",
+    "The project is ahead of schedule and under budget",
+    "The project is behind schedule but under budget",
+    "The project is behind schedule and over budget"
+   ],
+   "answer": 3,
+   "explanation": "EV is less than PV, so the schedule variance is negative (SPI = 0.80), and EV is less than AC, so the cost variance is negative (CPI is about 0.89). The project is therefore late and over budget. Reading AC against PV instead of EV is what leads to the wrong conclusions.",
+   "trap": "Candidates compare AC with PV, see that spending is below plan, and conclude the project is under budget.",
+   "hook": "EV below PV means late; EV below AC means over budget.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0013",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Calculation",
+   "stem": "A PERT estimate for an activity gives an optimistic duration of 6 days, a most likely duration of 12 days and a pessimistic duration of 24 days. What is the expected duration?",
+   "options": [
+    "14 days",
+    "12 days",
+    "13 days",
+    "15 days"
+   ],
+   "answer": 2,
+   "explanation": "PERT expected duration is (O + 4M + P) / 6, which is (6 + 48 + 24) / 6 = 13 days. A simple average gives 14 days because it does not weight the most likely value.",
+   "trap": "A simple average of the three estimates gives 14 days, which is tempting because it needs no weighting.",
+   "hook": "PERT weights the middle by four: (O + 4M + P) / 6.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0014",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the critical path in a project schedule?",
+   "options": [
+    "The longest sequence of dependent activities, which determines the minimum project duration and has zero total float",
+    "The sequence of activities that consumes the largest share of the project budget",
+    "The sequence of activities that uses the most scarce or specialized resources",
+    "The shortest route through the network that still delivers every required deliverable"
+   ],
+   "answer": 0,
+   "explanation": "The critical path is the longest dependent path, and any delay to an activity on it delays the project end date. Cost and resource intensity do not define it, although those factors may make an activity important to manage.",
+   "trap": "Linking the critical path to the most expensive or resource-heavy work seems logical, but the path is defined by duration and dependencies.",
+   "hook": "Critical path equals the longest path and zero float.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0015",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Judgment",
+   "stem": "A major system implementation is 25% over budget and three months behind schedule at the midpoint. The sponsor wants to continue because so much has already been spent. What should the IS auditor recommend FIRST?",
+   "options": [
+    "Replace the project manager with someone who has more experience",
+    "Have the project manager compress the remaining schedule by cutting testing activities",
+    "Request additional funding so that the project can complete on the original scope",
+    "Have the steering committee reassess whether the business case is still valid using the updated cost and schedule forecasts"
+   ],
+   "answer": 3,
+   "explanation": "Decisions to continue should rest on expected future costs and benefits, so the first step is to revalidate the business case with updated forecasts. Money already spent is a sunk cost, and funding more work or cutting tests before that review exposes the organization to further risk.",
+   "trap": "Approving more funding to protect the investment already made is tempting but commits to the project without checking that it is still worthwhile.",
+   "hook": "Sunk costs do not justify the next dollar; the business case does.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0016",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Comparison",
+   "stem": "A project manager needs to shorten the schedule by adding staff to critical path activities, accepting higher cost in return for less time. Which technique is being used?",
+   "options": [
+    "Crashing",
+    "Resource leveling",
+    "Rolling wave planning",
+    "Fast tracking"
+   ],
+   "answer": 0,
+   "explanation": "Crashing adds resources to critical path activities to shorten duration, usually at a higher cost. Fast tracking instead overlaps activities that were planned in sequence, which adds rework risk but not necessarily resource cost.",
+   "trap": "Fast tracking is the closest alternative because it also compresses the schedule, but it works by overlapping tasks and not by adding resources.",
+   "hook": "Crashing buys time with money; fast tracking buys time with risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0017",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Calculation",
+   "stem": "A project has a budget at completion (BAC) of $1,000,000, an earned value of $300,000 and an actual cost of $360,000. Assuming the current cost performance will continue for the rest of the project, what is the estimate at completion (EAC)?",
+   "options": [
+    "$1,000,000",
+    "$1,200,000",
+    "$1,060,000",
+    "$1,300,000"
+   ],
+   "answer": 1,
+   "explanation": "CPI = EV / AC = 300,000 / 360,000, or about 0.833. EAC = BAC / CPI = $1,200,000. The figure of $1,060,000 assumes that the overrun was a one-time event and that the remaining work will be done at planned cost.",
+   "trap": "The figure of $1,060,000 (AC plus remaining budget) is tempting, but it assumes the overrun will not recur, which contradicts the stated assumption.",
+   "hook": "If the trend continues, divide BAC by CPI.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0018",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Comparison",
+   "stem": "An IS auditor is asked which project management tool BEST shows task dependencies and identifies the critical path. Which should the auditor identify?",
+   "options": [
+    "A Gantt chart showing tasks against a calendar",
+    "A function point analysis of the planned deliverables",
+    "A network diagram used with the critical path method",
+    "A project status report showing percent complete"
+   ],
+   "answer": 2,
+   "explanation": "Network diagrams with the critical path method show how activities depend on one another and calculate the longest path and float. Gantt charts display scheduling over time but are weak at showing dependencies, and function point analysis estimates software size, not schedule logic.",
+   "trap": "Gantt charts are the most familiar scheduling tool, so candidates assume they also identify the critical path.",
+   "hook": "Gantt shows when; the network diagram shows what depends on what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0019",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Scenario",
+   "stem": "A project manager builds the schedule directly from a short list of high-level deliverables and does not decompose them into smaller work packages. What is the GREATEST risk of this approach?",
+   "options": [
+    "The project team may be unable to use earned value techniques at all",
+    "Required work may be missed, making estimates and the baseline unreliable and leading to scope gaps",
+    "The project may be unable to use a critical path in its schedule",
+    "Stakeholders may ask for too much documentation during the project"
+   ],
+   "answer": 1,
+   "explanation": "A work breakdown structure ensures that all required work is identified so that it can be estimated, scheduled and tracked. Without decomposition, omitted work surfaces later as cost and schedule overruns. The other risks are secondary effects of a poor baseline.",
+   "trap": "Candidates fixate on the loss of a specific technique such as earned value, rather than the more fundamental risk of incomplete scope.",
+   "hook": "What is not decomposed is not estimated, and what is not estimated is not controlled.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d3-g0020",
+   "domain": 3,
+   "topic": "Project management practices",
+   "tags": [
+    "Project management practices"
+   ],
+   "style": "Process",
+   "stem": "A critical path activity in a software project has been delayed by three days. What should the project manager do FIRST?",
+   "options": [
+    "Remove part of the planned testing to make up the schedule",
+    "Add developers to the delayed activity immediately to recover the lost time",
+    "Ask the sponsor to extend the final delivery date by three days",
+    "Analyze the effect on the project completion date and on near-critical paths before choosing a response"
+   ],
+   "answer": 3,
+   "explanation": "The impact must be analyzed first, because a response such as crashing, fast tracking or rebaselining is only sensible once the effect on the end date and other paths is known. Acting at once on resources or on testing, or asking for an extension, may be unnecessary or may add risk.",
+   "trap": "Adding staff to the late task feels like decisive action, but it may raise cost without being needed and ignores the impact analysis.",
+   "hook": "Assess the impact before you act on the delay.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0001",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Judgment",
+   "stem": "During an audit of IT asset management, an IS auditor finds that the CMDB was populated once during implementation and has not been systematically updated since. What is the auditor's MOST appropriate FIRST step?",
+   "options": [
+    "Assess the extent of discrepancies by reconciling a sample of CMDB records to physical and discovered assets",
+    "Interview the CIO about the budget for asset management",
+    "Recommend immediate procurement of an automated discovery tool",
+    "Report that the CMDB must be rebuilt from scratch"
+   ],
+   "answer": 0,
+   "explanation": "Before concluding or recommending, the auditor must establish the magnitude and impact of the inaccuracy through sampling and reconciliation. Recommending a tool first presumes a solution before the problem is understood.",
+   "trap": "Recommending an automated discovery tool is tempting because it sounds like a direct fix, but auditors gather evidence before recommending solutions.",
+   "hook": "Measure the gap before prescribing the bridge.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0002",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary purpose of a configuration management database (CMDB)?",
+   "options": [
+    "To record the financial depreciation of hardware for accounting purposes",
+    "To hold backup copies of system configuration files for disaster recovery",
+    "To store configuration items and the relationships among them to support change, incident and impact analysis",
+    "To log all user access events for forensic investigations"
+   ],
+   "answer": 2,
+   "explanation": "A CMDB tracks configuration items and their relationships so that processes such as change, incident and problem management can assess impact. Backup repositories and logs serve different purposes, and depreciation tracking belongs to a fixed asset register.",
+   "trap": "Backup of configuration files is tempting because both involve configuration data, but a CMDB models items and relationships rather than storing recoverable copies.",
+   "hook": "CMDB maps the what and the how-connected.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0003",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Scenario",
+   "stem": "A company's change management team approves a server upgrade without consulting the CMDB. After the change, several dependent business applications fail. Which control weakness is MOST likely the root cause?",
+   "options": [
+    "Insufficient network bandwidth on the production segment",
+    "Change impact analysis was not based on accurate relationship data between configuration items",
+    "Lack of user acceptance testing for the upgraded server",
+    "Inadequate segregation of duties among developers"
+   ],
+   "answer": 1,
+   "explanation": "The CMDB's key value is revealing dependencies; skipping it left the change team blind to downstream impact. UAT might help, but the described failure of dependent applications points to missing dependency information.",
+   "trap": "Lack of user acceptance testing is tempting because testing gaps commonly cause post-change failures, but the scenario highlights unknown dependencies.",
+   "hook": "No CMDB check, no dependency respect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0004",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor reviewing asset inventory notes that employees can connect personally purchased devices and install software without registration. Which risk is of GREATEST concern?",
+   "options": [
+    "Increased software licensing costs from bulk purchases",
+    "Reduced employee productivity from device switching",
+    "Unmanaged assets may hold sensitive data and escape security patching and monitoring",
+    "Higher electricity consumption in the office"
+   ],
+   "answer": 2,
+   "explanation": "Assets not in the inventory cannot be patched, monitored or protected, creating security and data exposure risk. Cost and productivity issues are secondary to the loss of control over information assets.",
+   "trap": "Licensing cost is tempting because unregistered software has financial implications, but the dominant risk is unmanaged exposure to security threats.",
+   "hook": "What you can't see, you can't secure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0005",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important prerequisite for an effective information asset classification and protection program?",
+   "options": [
+    "Deployment of data loss prevention tools across all endpoints",
+    "A formal contract with a third-party asset disposal vendor",
+    "Annual security awareness training for all staff",
+    "A complete and accurate inventory with assigned ownership for each asset"
+   ],
+   "answer": 3,
+   "explanation": "Classification and protection depend on knowing which assets exist and who is accountable for them. Tools and training support the program but cannot work effectively without a defined inventory and owners.",
+   "trap": "Deploying data loss prevention tools is tempting as a visible technical control, but it cannot be configured effectively without knowing what to protect.",
+   "hook": "Inventory first, then protect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0006",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Process",
+   "stem": "An organization wants to ensure its CMDB remains accurate over time. Which of the following would BEST achieve this objective?",
+   "options": [
+    "Integrating CMDB updates into the change management process so changes cannot close without record updates",
+    "Restricting CMDB read access to the IT operations manager",
+    "Assigning a single analyst to update the CMDB manually each quarter",
+    "Performing a full CMDB rebuild every three years"
+   ],
+   "answer": 0,
+   "explanation": "Tying record updates to change closure keeps data current at the point of change. Periodic manual updates leave long periods of drift, and restricting read access does nothing for accuracy.",
+   "trap": "Quarterly manual updates feel like a reasonable governance routine, but the data would be stale for most of the cycle.",
+   "hook": "No CMDB update, no change closure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0007",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a configuration baseline from a general asset inventory?",
+   "options": [
+    "A baseline lists the purchase cost and vendor for each asset",
+    "A baseline is a list of users authorized to access each system",
+    "A baseline is an approved, documented configuration state used as a reference for controlling later changes",
+    "A baseline records the physical location of each device"
+   ],
+   "answer": 2,
+   "explanation": "A configuration baseline is a formally agreed configuration at a point in time, against which changes and deviations are measured. An inventory records which assets exist and their attributes, not the approved state.",
+   "trap": "Purchase and location details are tempting because they are common inventory attributes, but they do not define an approved configuration for change control.",
+   "hook": "Baseline is the line you measure drift from.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0008",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Scenario",
+   "stem": "During a physical verification, an IS auditor finds 40 laptops in use that are not in the asset register, while 25 registered laptops cannot be located. What should the auditor do FIRST?",
+   "options": [
+    "Determine the cause of the discrepancies by reviewing procurement, assignment and disposal processes",
+    "Ask IT to immediately write off the missing laptops",
+    "Recommend disciplinary action against the asset custodians",
+    "Conclude that the asset register is reliable because the net difference is small"
+   ],
+   "answer": 0,
+   "explanation": "Understanding why records and reality differ identifies whether the control failure lies in procurement, assignment or disposal, and informs risk-based recommendations. Netting the differences hides two separate failures, and writing off assets before investigation could conceal loss or theft.",
+   "trap": "Concluding the register is reliable because the net gap is small is tempting, but unrecorded and missing assets are both exceptions.",
+   "hook": "Two errors don't cancel; they compound.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0009",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Scenario",
+   "stem": "A retiring server in the CMDB still shows an active status after it was decommissioned and sold. Which risk does this MOST directly create?",
+   "options": [
+    "Excessive spending on cooling",
+    "Sensitive data may remain on the disposed media without sanitization evidence",
+    "Underestimation of future capacity needs",
+    "Slower incident ticket logging"
+   ],
+   "answer": 1,
+   "explanation": "When lifecycle records are incomplete, there is no assurance that data was sanitized before disposal, risking data exposure. Capacity and cooling effects are minor in comparison.",
+   "trap": "Capacity planning is tempting because stale records distort resource figures, but the greater risk is unprotected data leaving the organization.",
+   "hook": "Disposal without proof is a breach waiting.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0010",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following should be the PRIMARY criterion for deciding which assets to include as configuration items in a CMDB?",
+   "options": [
+    "The technology vendor's recommended list",
+    "The ease of discovering them with automated tools",
+    "Their original purchase price",
+    "Their significance to delivering business services and the need to control changes to them"
+   ],
+   "answer": 3,
+   "explanation": "CMDB scope should be driven by what is needed to manage and protect business services, balancing value against maintenance effort. Cost or discoverability alone can omit critical items or include irrelevant ones.",
+   "trap": "Ease of automated discovery is tempting because it reduces effort, but it does not reflect business relevance.",
+   "hook": "Scope the CMDB by service value, not convenience.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0011",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Comparison",
+   "stem": "An IS auditor discovers that the CMDB and the financial fixed asset register are maintained by different teams and show different counts of servers. Which action would BEST address the underlying issue?",
+   "options": [
+    "Allow each team to maintain its own data since purposes differ",
+    "Delete the fixed asset register and rely only on the CMDB",
+    "Establish periodic reconciliation between the two records with defined ownership and exception follow-up",
+    "Increase physical security at the data center"
+   ],
+   "answer": 2,
+   "explanation": "The records serve different purposes but cover the same assets, so a defined reconciliation process with ownership detects and resolves discrepancies. Eliminating the financial register would break accounting and compliance requirements.",
+   "trap": "Letting each team keep its own data is tempting because the purposes differ, but it leaves unexplained discrepancies and control gaps.",
+   "hook": "Two ledgers, one truth: reconcile.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d4-g0012",
+   "domain": 4,
+   "topic": "IT asset management",
+   "tags": [
+    "IT asset management"
+   ],
+   "style": "Judgment",
+   "stem": "Management asks which metric would BEST demonstrate that configuration management is improving. Which should the IS auditor suggest?",
+   "options": [
+    "Number of CMDB users with login accounts",
+    "Decrease in the percentage of discrepancies found between CMDB records and discovered or audited assets",
+    "Increase in the total number of configuration items stored",
+    "Storage size of the CMDB database"
+   ],
+   "answer": 1,
+   "explanation": "Accuracy is the true measure of CMDB value, and a falling discrepancy rate shows improving data integrity. More records or a larger database say nothing about correctness.",
+   "trap": "A growing count of configuration items looks like progress, but quantity does not indicate accuracy.",
+   "hook": "Measure accuracy, not volume.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0001",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit of access management, an IS auditor finds that the sales database has no formally designated data owner. IT operations staff currently approve all access requests. What should the auditor recommend FIRST?",
+   "options": [
+    "Assign a business executive as data owner with documented accountability for classification and access approval",
+    "Require the custodian to perform quarterly access reviews and sign off on the results",
+    "Have the security administrator implement role-based access control across the database",
+    "Update the information security policy to give IT operations authority over data access decisions"
+   ],
+   "answer": 0,
+   "explanation": "Data ownership is a governance matter: a business owner must be accountable for classifying data and authorizing access before any technical control is built. Implementing RBAC first would encode decisions that no accountable owner has made.",
+   "trap": "Implementing role-based access control is tempting because it is a concrete technical fix, but it skips the missing accountability.",
+   "hook": "No owner, no authority: name the owner before you build the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0002",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary responsibility of a data custodian?",
+   "options": [
+    "Independently assessing whether data controls operate effectively",
+    "Approving the information security policy on behalf of the organization",
+    "Determining the classification level and acceptable use of the data",
+    "Implementing and maintaining safeguards for data in line with the owner's requirements"
+   ],
+   "answer": 3,
+   "explanation": "The custodian operates and protects data on behalf of the owner, applying controls the owner has specified. Classification and access decisions belong to the owner, and independent assessment is an audit function.",
+   "trap": "Determining classification is tempting because custodians handle the data daily, but that decision rests with the business owner.",
+   "hook": "Owner decides, custodian does.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0003",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Scenario",
+   "stem": "A security administrator receives an urgent verbal request from a senior manager to grant a contractor access to the finance system. No data owner approval has been recorded. What should the security administrator do?",
+   "options": [
+    "Grant temporary access and ask the auditor to validate it at the next review",
+    "Grant the access because the requester is a senior manager and record it afterward",
+    "Refuse permanently and report the manager to human resources",
+    "Obtain documented authorization from the finance data owner before granting access"
+   ],
+   "answer": 3,
+   "explanation": "The security administrator provisions access only on authorization from the data owner, which preserves segregation of duties and accountability. Granting access on seniority alone bypasses the approval process, even if the request is later documented.",
+   "trap": "Granting access after the fact is tempting because of the manager's seniority and urgency, but rank is not data owner authorization.",
+   "hook": "Seniority is not authorization.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0004",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important factor in ensuring an information security policy is effective across the organization?",
+   "options": [
+    "Use of detailed technical language to remove ambiguity",
+    "Alignment with the controls of the largest competitor",
+    "Approval and visible support from senior management",
+    "Annual distribution by email to all employees"
+   ],
+   "answer": 2,
+   "explanation": "Management approval and endorsement give the policy authority and enforceability and signal that it reflects business direction. Broad distribution alone does not create accountability.",
+   "trap": "Annual distribution is tempting because awareness matters, but communication without management backing lacks authority.",
+   "hook": "A policy without sponsorship is just a document.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0005",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Comparison",
+   "stem": "Compared with a security standard, an information security policy is BEST characterized as:",
+   "options": [
+    "A step-by-step operational instruction for performing a task",
+    "A high-level statement of management intent and direction that is relatively stable",
+    "A detailed, mandatory set of technical configuration settings",
+    "An optional recommendation for implementation staff"
+   ],
+   "answer": 1,
+   "explanation": "Policies express management's high-level intent and change infrequently, while standards, procedures and guidelines provide detail beneath them. Configuration settings are standards, and step-by-step tasks are procedures.",
+   "trap": "Detailed configuration settings are tempting because they feel more enforceable, but they belong in standards.",
+   "hook": "Policy says why and what; procedures say how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0006",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Comparison",
+   "stem": "An organization wants to adopt a security framework. Management is mainly concerned that security investments support business goals and that governance and management responsibilities are clearly separated. Which framework BEST fits this need?",
+   "options": [
+    "COBIT, because it links enterprise governance and management of IT to business objectives",
+    "PCI DSS, because it applies to every type of organization",
+    "ISO/IEC 27001, because it only defines a certifiable technical encryption standard",
+    "The OSI model, because it defines layered security responsibilities"
+   ],
+   "answer": 0,
+   "explanation": "COBIT is a governance and management framework that aligns IT with enterprise goals and distinguishes governance from management. ISO/IEC 27001 is a management system standard for information security and is not a technical encryption standard, so the option's description is wrong.",
+   "trap": "ISO/IEC 27001 is tempting because it is a well-known security standard, but the option describes it inaccurately and COBIT fits the governance emphasis better.",
+   "hook": "Business goals plus governance: think COBIT.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0007",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor reviewing the information security program finds the policy was last revised six years ago and does not mention cloud services now used by several business units. What should the auditor recommend?",
+   "options": [
+    "Leave the policy unchanged and add cloud rules to the technical standards only",
+    "Have management review and update the policy to reflect current business and risk context, then communicate it",
+    "Have each business unit write its own cloud security policy",
+    "Replace the policy with the cloud provider's security terms"
+   ],
+   "answer": 1,
+   "explanation": "Policies should be reviewed periodically and when the business or risk environment changes, with management approval and communication. Delegating to units fragments governance, and adding rules only to standards leaves the policy out of step.",
+   "trap": "Adding cloud rules to standards only is tempting because it is quick, but standards must derive from an approved, current policy.",
+   "hook": "When the business changes, the policy must follow.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0008",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor finds that one person both administers the security of the HR system and approves access requests to it. Which risk is MOST significant?",
+   "options": [
+    "Backup procedures might be inconsistently executed",
+    "System performance could degrade due to excess privileges",
+    "Inappropriate access could be granted without independent oversight",
+    "Software licensing costs may increase"
+   ],
+   "answer": 2,
+   "explanation": "Combining approval with provisioning removes segregation of duties, so unauthorized or excessive access could be granted and go undetected. Performance and licensing effects are not the principal concern.",
+   "trap": "Performance degradation is tempting because administrators hold broad privileges, but the core issue is the lack of independent control.",
+   "hook": "Whoever approves should not provision.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0009",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the data owner MOST responsible for?",
+   "options": [
+    "Determining data classification and who may access the data",
+    "Performing daily backups of the data",
+    "Monitoring the network for intrusions",
+    "Configuring the access control lists in the database"
+   ],
+   "answer": 0,
+   "explanation": "The data owner is accountable for classification and for authorizing access based on business need. Configuring ACLs, monitoring and backups are carried out by custodians or security staff under the owner's direction.",
+   "trap": "Configuring access control lists is tempting because it directly enforces access, but that is an implementation task, not the owner's decision.",
+   "hook": "Owners classify and authorize.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0010",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Judgment",
+   "stem": "A newly appointed CISO wants to establish an information security program. Which action should be taken FIRST?",
+   "options": [
+    "Draft detailed procedures for each department",
+    "Benchmark the control count against peer organizations",
+    "Select and deploy security monitoring tools",
+    "Obtain alignment with business objectives and the organization's risk appetite"
+   ],
+   "answer": 3,
+   "explanation": "The program must be driven by business needs and risk appetite so that priorities, policy and investment are justified. Tools and procedures follow from that direction.",
+   "trap": "Deploying monitoring tools is tempting because it produces visible progress, but it precedes understanding what must be protected and why.",
+   "hook": "Strategy before software.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0011",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST demonstrates that an organization's information security governance is working effectively?",
+   "options": [
+    "The security team has deployed the largest number of technical controls in its industry",
+    "No security incidents have been reported in the last quarter",
+    "Security activities are traceable to approved policy, with defined accountability and regular reporting to senior management",
+    "Employees have acknowledged receipt of the policy"
+   ],
+   "answer": 2,
+   "explanation": "Effective governance shows direction, accountability and oversight flowing from management to operations. Absence of reported incidents may reflect poor detection, and acknowledgment alone does not show compliance.",
+   "trap": "No reported incidents is tempting as a success measure, but it may indicate weak detection rather than strong governance.",
+   "hook": "Governance is traceability and accountability, not tool count.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cisa-d5-g0012",
+   "domain": 5,
+   "topic": "Information security policies",
+   "tags": [
+    "Information security policies"
+   ],
+   "style": "Scenario",
+   "stem": "An employee who had access to confidential customer data leaves a company. The custodian promptly removes the employee's individual account, but the data owner's department continues to use a shared password for a related application that the departed employee knew, and the password is not changed. Which control weakness is MOST relevant to the auditor's finding?",
+   "options": [
+    "The custodian removed the account too quickly",
+    "Shared credentials undermine accountability and are not covered by the deprovisioning process",
+    "The data owner should have been the one to delete the account",
+    "The policy should not require account removal at termination"
+   ],
+   "answer": 1,
+   "explanation": "Shared passwords prevent individual accountability and survive normal account deprovisioning, so a former employee who knows the password may still gain access. Prompt account removal is appropriate, and deletion is generally performed by a custodian or administrator under the owner's authorization.",
+   "trap": "Saying the data owner should delete the account is tempting because owners control access decisions, but execution belongs to the custodian or security administrator.",
+   "hook": "Shared passwords outlive the people who knew them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
   }
  ]
 }

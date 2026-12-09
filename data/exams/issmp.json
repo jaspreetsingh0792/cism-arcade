@@ -2,5 +2,2220 @@
  "bank": "issmp-public",
  "name": "Original ISSMP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "issmp-d1-g0001",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A newly appointed CISSP-ISSMP is asked to establish security governance for a mid-sized company whose security activities have grown ad hoc. Which action should be taken FIRST?",
+   "options": [
+    "Select a control framework and map all existing controls to it",
+    "Draft detailed security procedures for each business unit",
+    "Obtain senior management's commitment and align security objectives with the organization's business strategy",
+    "Conduct a full technical vulnerability assessment of all critical systems"
+   ],
+   "answer": 2,
+   "explanation": "Governance starts with executive sponsorship and alignment to business strategy, which gives security authority, funding and direction. Selecting a framework or writing procedures before that lacks mandate and may not support business goals.",
+   "trap": "Selecting a control framework first is tempting because it feels like concrete progress, but without management direction it may not fit business objectives.",
+   "hook": "Mandate before mechanics.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0002",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST distinguishes governance from management in an information security program?",
+   "options": [
+    "Governance sets direction, accountability and oversight, while management implements and operates controls to achieve the set direction",
+    "Governance defines day-to-day procedures, while management sets organizational risk appetite",
+    "Governance applies only to the board, while management applies only to IT staff",
+    "Governance implements technical controls, while management approves the budget for them"
+   ],
+   "answer": 0,
+   "explanation": "Governance, led by the board and executives, directs and oversees; management plans, builds, runs and monitors in line with that direction. The reversed distractors confuse who sets risk appetite and who executes.",
+   "trap": "Candidates choose the option swapping the roles because both layers involve decisions and budgets, blurring who directs versus who executes.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0003",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A CISO reports to the CIO. After a major incident, the board asks why it was not briefed on rising cyber risk earlier. Which change would BEST improve security governance?",
+   "options": [
+    "Assign board members to review firewall and SIEM alerts weekly",
+    "Establish a regular, direct reporting line from the security leader to the board or a risk committee using business-oriented metrics",
+    "Increase the frequency of technical vulnerability reports sent to the CIO",
+    "Require the CIO to approve all security communications to the board"
+   ],
+   "answer": 1,
+   "explanation": "Boards need timely, business-relevant risk information to exercise oversight, so direct access and risk-based metrics address the gap. Technical detail to the CIO does not give the board visibility, and filtering communications may repeat the problem.",
+   "trap": "More technical reporting to the CIO seems like improved visibility, but it does not reach the body responsible for oversight.",
+   "hook": "If the board can't see risk, it can't govern it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0004",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of an information security steering committee?",
+   "options": [
+    "To perform security monitoring and incident response on behalf of the business",
+    "To approve all individual access requests across the organization",
+    "To replace the board's responsibility for risk oversight",
+    "To align security initiatives with business needs by providing cross-functional guidance, prioritization and support"
+   ],
+   "answer": 3,
+   "explanation": "A steering committee brings together business and technical leaders to prioritize and support security in line with business needs. It does not operate controls or take over board accountability.",
+   "trap": "Approving access requests sounds like authority, but it is an operational task, not the committee's strategic role.",
+   "hook": "Steering committees steer, not operate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0005",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager finds that a business unit head has accepted a high risk on a regulated system without informing anyone. What is the BEST governance-based response?",
+   "options": [
+    "Override the decision and implement controls immediately at the security team's expense",
+    "Accept the decision because business unit heads own their systems",
+    "Verify that the person has formal authority to accept risk at that level and, if not, escalate to the appropriate decision-maker per the risk acceptance policy",
+    "Document the finding and take no action until the next annual audit"
+   ],
+   "answer": 2,
+   "explanation": "Risk acceptance must occur at a level of authority defined by policy and be documented, especially for regulated systems. Overriding exceeds the manager's authority, while ignoring or waiting bypasses due care.",
+   "trap": "Accepting the decision seems consistent with business ownership, but ownership does not equal authority to accept risk beyond defined thresholds.",
+   "hook": "Risk acceptance needs authority, not just ownership.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0006",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "Which framework is specifically focused on the governance and management of enterprise information and technology, using a set of governance and management objectives?",
+   "options": [
+    "ISO/IEC 27001",
+    "NIST SP 800-61",
+    "PCI DSS",
+    "COBIT"
+   ],
+   "answer": 3,
+   "explanation": "COBIT (ISACA) provides a framework for enterprise IT governance and management. ISO/IEC 27001 specifies an information security management system, which is narrower in focus.",
+   "trap": "ISO/IEC 27001 is tempting because it is widely used for security management, but it addresses an ISMS rather than enterprise IT governance overall.",
+   "hook": "COBIT governs IT; 27001 certifies the ISMS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0007",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "An organization wants a framework that helps it describe its current and target cybersecurity posture using functions such as Identify, Protect, Detect, Respond and Recover, and communicate that to executives. Which is the BEST fit?",
+   "options": [
+    "Common Criteria",
+    "NIST Cybersecurity Framework",
+    "ITIL",
+    "SOC 2"
+   ],
+   "answer": 1,
+   "explanation": "The NIST Cybersecurity Framework organizes outcomes into core functions (version 2.0 adds Govern) and supports current and target profiles for communication with leadership. SOC 2 is an attestation report, not a framework for setting posture.",
+   "trap": "SOC 2 is tempting because it is security-related and shown to stakeholders, but it reports on controls rather than structuring a program roadmap.",
+   "hook": "CSF: profile today, profile tomorrow.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0008",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Process",
+   "stem": "A company's security policies were written five years ago and no one has reviewed them since. The business has since adopted cloud services and remote work. What should the security manager do FIRST?",
+   "options": [
+    "Review the policies against current business objectives, risks and regulations, then update them through the formal approval process",
+    "Rely on technical standards to cover any gaps in the policies",
+    "Replace the policies with a template from another organization",
+    "Wait for an audit finding before changing anything"
+   ],
+   "answer": 0,
+   "explanation": "Policies must stay aligned to business and legal context and be approved by management. Copying templates ignores the organization's own needs, and standards derive their authority from policy.",
+   "trap": "Adopting a template is quick and seems adequate, but it is not tailored to the organization's risks or approved by its leadership.",
+   "hook": "Stale policy is silent risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0009",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST demonstrates due care by senior management?",
+   "options": [
+    "Approving and funding a security program and ensuring it is implemented and maintained according to identified risks",
+    "Researching potential threats to the industry before purchasing any product",
+    "Documenting that a security policy exists on the intranet",
+    "Delegating all security decisions to the IT department without follow-up"
+   ],
+   "answer": 0,
+   "explanation": "Due care is acting responsibly, as a prudent person would, by implementing and maintaining protections. Researching threats alone is due diligence, and delegation with no oversight fails the standard.",
+   "trap": "Researching threats feels like responsible behavior, but that is due diligence (investigation), not due care (action).",
+   "hook": "Diligence investigates; care acts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0010",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager proposes a new control, but the executive team questions its cost. Which approach is MOST likely to gain support?",
+   "options": [
+    "Cite the number of vendors offering the product",
+    "Present the control's effect on business risk and objectives, including cost-benefit analysis in business terms",
+    "Emphasize the technical sophistication of the control",
+    "Say that the control is required because it is a best practice"
+   ],
+   "answer": 1,
+   "explanation": "Executives decide on business value and risk, so expressing the control in those terms supports informed decisions. Technical detail or generic best-practice claims do not show value to the organization.",
+   "trap": "Citing best practice seems authoritative, but executives need justification tied to their own risk and cost.",
+   "hook": "Speak in business, not bytes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0011",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "During an acquisition, the security manager discovers that the target company's security governance is far weaker than the buyer's. What is the BEST action?",
+   "options": [
+    "Defer security considerations until integration is complete",
+    "Immediately connect the target's network to the buyer's network to speed integration",
+    "Require the target to adopt all buyer policies on the day the deal closes",
+    "Assess the target's security posture and risks, report findings to executive management, and include remediation in integration planning"
+   ],
+   "answer": 3,
+   "explanation": "Due diligence informs executives of inherited risk and lets integration plans include remediation. Connecting networks early imports the target's weaknesses, and abrupt policy mandates are unrealistic.",
+   "trap": "Rapid connection appears efficient for integration, but it exposes the buyer to unmanaged risk.",
+   "hook": "Know what you're buying before you plug it in.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0012",
+   "domain": 1,
+   "topic": "Organizational governance and security governance frameworks",
+   "tags": [
+    "Organizational governance and security governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which document type provides mandatory high-level statements of management intent and direction for security, and is typically approved by senior management?",
+   "options": [
+    "Guideline",
+    "Procedure",
+    "Policy",
+    "Baseline"
+   ],
+   "answer": 2,
+   "explanation": "Policies are high-level, mandatory statements of intent approved by senior management. Guidelines are optional recommendations, and procedures and baselines provide detail beneath policy.",
+   "trap": "Procedure is tempting because it is also mandatory, but it describes step-by-step actions rather than management intent.",
+   "hook": "Policy says why and what; procedure says how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0013",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Judgment",
+   "stem": "A newly hired CISO discovers that the security program has many technical controls but no documented link to what the company is trying to achieve. What should the CISO do FIRST to align security with the business?",
+   "options": [
+    "Adopt an industry control framework and map all controls to it",
+    "Conduct a full technical vulnerability assessment of all systems",
+    "Benchmark the security budget against peer organizations",
+    "Review the organization's mission, strategic goals and business objectives, and meet with senior leaders to understand priorities"
+   ],
+   "answer": 3,
+   "explanation": "Alignment starts with understanding what the business is trying to achieve and what leaders value. Adopting a framework or running assessments before that risks building a program that does not support business needs.",
+   "trap": "Adopting a framework is tempting because it looks structured and authoritative, but it does not tell you what the business needs protected or why.",
+   "hook": "Know the mission before you build the defense.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0014",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the relationship between information security strategy and business strategy?",
+   "options": [
+    "Security strategy is only needed for IT-dependent business units",
+    "Business strategy should be adjusted to fit the security strategy",
+    "Security strategy supports and enables the business strategy, and is derived from it",
+    "Security strategy is set independently so that it remains objective"
+   ],
+   "answer": 2,
+   "explanation": "Security exists to support the organization's mission and objectives, so its strategy is derived from and aligned with business strategy. Independence of the security strategy would produce controls disconnected from business value.",
+   "trap": "The independence option is tempting because security functions value objectivity, but objectivity in assessment is not the same as setting strategy in isolation.",
+   "hook": "Security serves the mission, not itself.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0015",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company plans to expand into online sales within six months. The security manager is asked to contribute to the plan. Which approach BEST demonstrates alignment with business goals?",
+   "options": [
+    "Recommend delaying the launch until all identified risks are fully mitigated",
+    "Identify the risks the new channel introduces and propose controls and timelines that enable a secure launch on schedule",
+    "Wait until the design is complete, then perform a security review before go-live",
+    "Provide the project team with the current security policy and ask them to comply"
+   ],
+   "answer": 1,
+   "explanation": "A manager who engages early, frames risk in business terms and supports the launch date enables the objective. Demanding full mitigation or reviewing only at the end positions security as an obstacle and misses cost-effective design opportunities.",
+   "trap": "Delaying until risks are fully mitigated feels cautious, but it ignores that risk is managed to an acceptable level, not eliminated, and it undermines business goals.",
+   "hook": "Enable the launch, don't block it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0016",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST effective way to gain senior management support for a security strategy?",
+   "options": [
+    "Present security initiatives in terms of business risk, value and support for strategic objectives",
+    "Present detailed technical threat data and vulnerability statistics",
+    "Show that the proposed program follows industry best practices",
+    "Cite regulatory penalties that other organizations have paid"
+   ],
+   "answer": 0,
+   "explanation": "Executives respond to business impact, risk and value. Technical detail or generic best-practice claims do not connect the program to what leadership cares about.",
+   "trap": "Citing penalties of other organizations is tempting because fear creates attention, but it is less persuasive than demonstrating relevance to the organization's own objectives.",
+   "hook": "Speak business, not bytes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0017",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Scenario",
+   "stem": "An information security steering committee is being formed. Which composition would BEST support alignment of security with business goals?",
+   "options": [
+    "Only external consultants, to bring unbiased expertise",
+    "Only IT and security staff, to ensure technical competence",
+    "Only the internal audit team, to ensure independence",
+    "Senior representatives from business units, IT, legal, risk and human resources, with security as an advisor"
+   ],
+   "answer": 3,
+   "explanation": "A cross-functional committee with business representation ensures priorities are understood and decisions are owned by the business. A purely technical committee lacks the business perspective needed for alignment.",
+   "trap": "An IT and security-only committee seems efficient and competent, but it cannot represent business priorities or own risk decisions.",
+   "hook": "Alignment needs the business at the table.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0018",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST indicator that a security program is aligned with business objectives?",
+   "options": [
+    "The organization has passed its most recent external audit",
+    "The security budget is within the industry average",
+    "Security metrics are tied to business outcomes and reviewed regularly with business leaders",
+    "The number of security controls implemented has increased year over year"
+   ],
+   "answer": 2,
+   "explanation": "Metrics linked to business outcomes and discussed with leaders show that security is measured by its contribution to the mission. Counting controls or passing an audit shows activity or compliance, not alignment.",
+   "trap": "Passing an audit is tempting as evidence of success, but compliance can be achieved without supporting business goals.",
+   "hook": "Measure what the business values.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0019",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Scenario",
+   "stem": "The board announces a strategic shift toward cloud-first operations. The security strategy was written for an on-premises environment. What should the security manager do NEXT?",
+   "options": [
+    "Ask the IT department to decide which security controls should apply to the cloud",
+    "Reassess and update the security strategy, roadmap and risk assessments to reflect the new business direction",
+    "Continue with the current strategy until the first cloud incident occurs",
+    "Apply existing on-premises policies unchanged to cloud workloads"
+   ],
+   "answer": 1,
+   "explanation": "Security strategy must evolve as business strategy changes so that new risks and requirements are addressed. Applying old controls unchanged or waiting for an incident leaves the organization exposed and misaligned.",
+   "trap": "Applying existing policies unchanged looks quick and consistent, but it ignores risks and shared responsibility specific to cloud.",
+   "hook": "When the business moves, the strategy moves.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0020",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY difference between a security strategy and a security policy?",
+   "options": [
+    "Strategy defines long-term direction and objectives to meet business goals, while policy states management's mandatory requirements and intent",
+    "Strategy is written by auditors, while policy is written by users",
+    "Strategy is mandatory and policy is optional guidance",
+    "Strategy lists technical configuration settings, while policy lists high-level goals"
+   ],
+   "answer": 0,
+   "explanation": "Strategy sets the direction and how security will support goals over time, whereas policy expresses management's binding rules. Configuration settings belong in standards or procedures, not strategy.",
+   "trap": "Reversing the two is tempting because policies often feel like detailed technical documents, but detail belongs in standards and procedures.",
+   "hook": "Strategy is the destination; policy is the rule of the road.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0021",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit leader wants to launch a product quickly and asks the security manager to approve skipping a required control. The control addresses a risk that could exceed the organization's risk appetite. What should the security manager do?",
+   "options": [
+    "Refuse the request and halt the project permanently",
+    "Approve the request to support the business unit's schedule",
+    "Accept the risk on behalf of the business after informal discussion with the team",
+    "Document the risk and escalate to the appropriate senior decision-maker for a formal risk acceptance decision"
+   ],
+   "answer": 3,
+   "explanation": "Risks beyond the defined appetite must be decided by someone with the authority to accept them, supported by documented analysis. The security manager advises but should not unilaterally approve or block.",
+   "trap": "Approving to support the schedule seems aligned with business, but it bypasses governance and the authority to accept risk.",
+   "hook": "Advise and escalate; leaders own the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0022",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes a business-aligned security objective?",
+   "options": [
+    "Deploy next-generation firewalls at all network perimeters",
+    "Increase the number of staff completing security training",
+    "Reduce downtime of the order processing system to meet the customer availability commitment",
+    "Achieve zero detected vulnerabilities across the enterprise"
+   ],
+   "answer": 2,
+   "explanation": "The first option ties security work directly to a business outcome and commitment. The others describe activities or unrealistic targets that are not linked to business results.",
+   "trap": "Deploying advanced firewalls sounds strategic, but it is a solution or activity rather than an objective tied to a business outcome.",
+   "hook": "Objectives name outcomes, not products.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0023",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Judgment",
+   "stem": "Two proposed security investments have similar costs. One addresses a high-impact risk to the company's primary revenue-generating service, and the other addresses a moderate risk to an internal administrative system. Which should the security manager recommend FIRST?",
+   "options": [
+    "The investment for the administrative system, because it is easier to implement",
+    "The investment protecting the primary revenue-generating service, because it supports the most critical business objective",
+    "Whichever has the more advanced technology",
+    "Both at once, regardless of the budget limit"
+   ],
+   "answer": 1,
+   "explanation": "Prioritizing by business criticality and risk makes the best use of limited resources and protects what matters most to the mission. Ease of implementation or novelty of technology should not drive priority.",
+   "trap": "Choosing the easier project is tempting for a quick win, but it does not reduce the risk most important to the business.",
+   "hook": "Protect what pays the bills first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d1-g0024",
+   "domain": 1,
+   "topic": "Aligning security strategy with business goals and mission",
+   "tags": [
+    "Aligning security strategy with business goals and mission"
+   ],
+   "style": "Definition",
+   "stem": "Which technique helps translate an organization's strategic goals into measurable security performance, linking financial, customer, internal process and learning perspectives?",
+   "options": [
+    "Balanced scorecard",
+    "Penetration test report",
+    "Annualized loss expectancy calculation",
+    "Business impact analysis"
+   ],
+   "answer": 0,
+   "explanation": "A balanced scorecard connects strategy to measurable objectives across four perspectives and is commonly used to align security metrics with business goals. A business impact analysis focuses on identifying critical processes and impacts of disruption, not on strategic performance measurement.",
+   "trap": "Business impact analysis is tempting because it is business-focused, but it addresses disruption impact rather than a multi-perspective strategic measurement.",
+   "hook": "Four views, one strategy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0001",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "A project team is midway through the design phase of a new customer payment application. A security manager discovers that no security requirements were documented during the initial phase. What is the BEST action?",
+   "options": [
+    "Perform a risk assessment and define security requirements now, then trace them through design, build and test",
+    "Add security controls after deployment during the maintenance phase when the budget is clearer",
+    "Accept the gap because the design is already underway and document it as a known project risk",
+    "Wait until the testing phase and rely on penetration testing to uncover any security gaps"
+   ],
+   "answer": 0,
+   "explanation": "Security requirements drive design and testing, so they should be defined as early as possible even if late; a risk assessment identifies what is needed. Relying on penetration testing later is wrong because testing verifies requirements rather than creating them and fixes are costlier.",
+   "trap": "Penetration testing later is tempting because it sounds thorough, but it cannot replace requirements that were never defined.",
+   "hook": "Late is better than never, but requirements come before testing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0002",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the purpose of integrating security into the SDLC?",
+   "options": [
+    "To transfer responsibility for security from the business owner to the development team",
+    "To replace the need for operational security monitoring after deployment",
+    "To identify and address security risks in each phase so controls are built in rather than bolted on",
+    "To ensure that the security team approves every code change before it is committed"
+   ],
+   "answer": 2,
+   "explanation": "Secure SDLC embeds security activities throughout all phases, lowering cost and risk. Having security approve every commit is wrong because it is impractical and is not the goal; security is shared and built into the process.",
+   "trap": "Security approving every change appeals to those who equate control with gatekeeping rather than integration.",
+   "hook": "Build it in, don't bolt it on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0003",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Process",
+   "stem": "During the initiation phase of a new system, which security activity should the information security manager ensure is performed FIRST?",
+   "options": [
+    "Define the incident response procedures for production",
+    "Classify the information the system will handle and assess initial risk",
+    "Select the encryption algorithms for stored data",
+    "Develop the penetration test plan"
+   ],
+   "answer": 1,
+   "explanation": "Data classification and initial risk assessment establish the protection needs that drive all later requirements and control choices. Selecting encryption algorithms is premature because control choices depend on the classification and requirements.",
+   "trap": "Choosing encryption algorithms feels like concrete security work, but it comes after the need is established.",
+   "hook": "Know what you protect before choosing how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0004",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "A development team wants to move production data into the test environment to make testing realistic. The data includes personally identifiable information. What should the security manager recommend?",
+   "options": [
+    "Allow the copy because testers are internal employees bound by the acceptable use policy",
+    "Allow the copy but delete the data once testing is complete",
+    "Permit the copy only if the test environment is on a separate subnet",
+    "Use masked or synthetic data, or apply equivalent production-level controls if real data is unavoidable"
+   ],
+   "answer": 3,
+   "explanation": "Masked or synthetic data removes the exposure; if real data must be used, it needs controls equal to production. A separate subnet is insufficient because it does not address access, handling or legal obligations for the PII.",
+   "trap": "Network separation seems like a strong control but ignores that test environments typically have weaker access and monitoring.",
+   "hook": "Test with fake data, or protect real data like production.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0005",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of static application security testing (SAST) and dynamic application security testing (DAST) is MOST accurate?",
+   "options": [
+    "SAST tests the running application, while DAST analyzes source code at rest",
+    "SAST analyzes source or compiled code without running it, while DAST tests the running application from the outside",
+    "SAST is used only in production, while DAST is used only during design",
+    "SAST finds only configuration errors, while DAST finds only coding errors"
+   ],
+   "answer": 1,
+   "explanation": "SAST inspects code without executing it and can run early; DAST probes a running application and finds runtime and configuration issues. The reversed option is wrong because it swaps the fundamental approaches.",
+   "trap": "The reversed definition is tempting because the words static and dynamic are easily mixed up under time pressure.",
+   "hook": "Static reads the code; dynamic pokes the running app.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0006",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Judgment",
+   "stem": "A business unit pressures the project manager to release a system on schedule even though testing found several high-severity vulnerabilities. What should the security manager do FIRST?",
+   "options": [
+    "Block the release unilaterally until all vulnerabilities are fixed",
+    "Approve the release since the schedule reflects management priorities",
+    "Quietly ask developers to fix the issues after go-live without informing management",
+    "Present the vulnerabilities and associated business risk to the system owner and senior management for a risk-based decision"
+   ],
+   "answer": 3,
+   "explanation": "The security manager advises; accountable management decides based on clear risk information. Unilaterally blocking the release is wrong because the security manager does not own the risk acceptance decision.",
+   "trap": "Blocking the release feels like the protective choice, but it oversteps the advisory role and bypasses risk ownership.",
+   "hook": "Advise with risk, let owners decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0007",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Process",
+   "stem": "Which phase of the SDLC is the BEST point to perform a formal review confirming that implemented controls meet the documented security requirements before the system goes live?",
+   "options": [
+    "Requirements gathering",
+    "Initiation",
+    "Verification and validation (testing and acceptance)",
+    "Disposal"
+   ],
+   "answer": 2,
+   "explanation": "Testing and acceptance verify that controls work as specified and support the authorization to operate. Requirements gathering defines what is needed but cannot confirm implemented controls.",
+   "trap": "Requirements gathering is tempting because security requirements originate there, but nothing is built yet to verify.",
+   "hook": "Requirements say what; testing proves it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0008",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "An organization adopts agile development with two-week sprints. Which approach BEST maintains security assurance?",
+   "options": [
+    "Include security requirements in the backlog and automate security testing in the build pipeline for each sprint",
+    "Exempt agile projects from security requirements to preserve speed",
+    "Perform a single comprehensive security review at the end of the project",
+    "Conduct security assessments only after production release"
+   ],
+   "answer": 0,
+   "explanation": "Embedding security stories and automated testing gives continuous assurance within short iterations. A single end review is wrong because it comes too late to fix issues cheaply and contradicts the iterative model.",
+   "trap": "A final comprehensive review is the traditional approach and seems rigorous, but it does not fit iterative delivery.",
+   "hook": "Short sprints need security in every sprint.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0009",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Definition",
+   "stem": "Which activity BEST demonstrates secure disposal during the final phase of the system life cycle?",
+   "options": [
+    "Sanitizing or destroying media according to data classification and retaining required records per policy",
+    "Archiving all data indefinitely regardless of retention requirements",
+    "Deleting user accounts and leaving data on the storage devices",
+    "Reformatting drives with a quick format before resale"
+   ],
+   "answer": 0,
+   "explanation": "Disposal must protect residual data through appropriate sanitization or destruction and respect retention obligations. A quick format is wrong because data typically remains recoverable.",
+   "trap": "Reformatting seems like erasing data, but it often leaves recoverable information.",
+   "hook": "Deleted is not destroyed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0010",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked why defects found in production cost far more to fix than those found during requirements and design. Which explanation is BEST?",
+   "options": [
+    "Security tools are more expensive in production",
+    "Production systems are always more complex than development systems",
+    "Developers are paid more after release",
+    "Later fixes involve rework across design, code, testing and deployment, plus potential incident impact"
+   ],
+   "answer": 3,
+   "explanation": "The cost of correcting a flaw grows as it propagates through later artifacts and exposure increases. The claim about tool pricing is wrong because cost escalation comes from rework and impact, not licensing.",
+   "trap": "Tool cost sounds plausible to budget-minded candidates but misses the cumulative rework principle.",
+   "hook": "The later the fix, the bigger the bill.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0011",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "A company acquires third-party software components for a new application. Which action BEST addresses supply chain risk within the SDLC?",
+   "options": [
+    "Rely solely on the vendor's marketing claims about security",
+    "Trust components that are widely downloaded without further review",
+    "Maintain a software bill of materials, vet components and monitor them for known vulnerabilities",
+    "Scan components only once, at initial selection"
+   ],
+   "answer": 2,
+   "explanation": "An inventory of components with ongoing vulnerability monitoring lets the organization respond when new issues are disclosed. A one-time scan is wrong because new vulnerabilities emerge after selection.",
+   "trap": "Popularity suggests quality, but widely used components are often prime targets and still need monitoring.",
+   "hook": "Know your components, watch them continuously.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d2-g0012",
+   "domain": 2,
+   "topic": "Systems development life cycle",
+   "tags": [
+    "Systems development life cycle"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of a change management process when applied to a production system in the operations and maintenance phase?",
+   "options": [
+    "To speed up the deployment of every change request",
+    "To ensure changes are assessed, authorized, tested and documented so security and stability are not degraded",
+    "To transfer accountability for changes to the help desk",
+    "To eliminate the need for configuration baselines"
+   ],
+   "answer": 1,
+   "explanation": "Controlled change preserves the system's security posture and ensures accountability and traceability. Speeding deployment is not the primary purpose, since the goal is controlled risk rather than velocity.",
+   "trap": "Speed is tempting because business units want rapid change, but change control exists to manage risk.",
+   "hook": "Change control protects the baseline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0001",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A newly appointed security manager finds that the organization has no formal approach to risk management. Different departments assess risk in inconsistent ways. What should the manager do FIRST?",
+   "options": [
+    "Purchase a governance, risk and compliance tool to centralize risk data",
+    "Perform a quantitative assessment of the highest-value assets in each department",
+    "Ask each department head to build a risk register using their own preferred method",
+    "Obtain senior management support to select and adopt a risk management framework with a defined methodology"
+   ],
+   "answer": 3,
+   "explanation": "A consistent, management-endorsed framework must exist before assessments or tooling can produce comparable, meaningful results. Starting with quantitative assessments skips the foundation and yields inconsistent outputs.",
+   "trap": "Performing a quantitative assessment feels like immediate progress, but without an agreed methodology the results cannot be compared or trusted.",
+   "hook": "Framework first, findings second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0002",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the difference between a risk management framework and a risk assessment methodology?",
+   "options": [
+    "A framework provides the overall structure and lifecycle for managing risk, while a methodology defines the specific techniques used to assess it",
+    "A framework is mandatory by law, while a methodology is optional guidance",
+    "A framework applies only to technical controls, while a methodology applies to business processes",
+    "A framework defines how to calculate loss values, while a methodology defines who approves risk"
+   ],
+   "answer": 0,
+   "explanation": "A framework sets the governance structure, roles and process cycle, whereas a methodology gives the repeatable steps and techniques for tasks such as identification and analysis. Neither is inherently legal in nature or limited to technical controls.",
+   "trap": "Candidates treat the terms as interchangeable or assume one is legally required, because both are used in the same policy documents.",
+   "hook": "Framework is the map; methodology is the route.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0003",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "An organization that must manage risk across the full system lifecycle for federal information systems is selecting a framework. Which is the MOST appropriate choice?",
+   "options": [
+    "ISO 22301 business continuity management",
+    "NIST Risk Management Framework (SP 800-37)",
+    "PCI DSS",
+    "COBIT 2019 design factors only"
+   ],
+   "answer": 1,
+   "explanation": "NIST SP 800-37 defines the Risk Management Framework with steps to prepare, categorize, select, implement, assess, authorize and monitor, and is designed for federal systems. ISO 22301 addresses continuity, not system risk lifecycle authorization.",
+   "trap": "COBIT is tempting because it is a well-known governance framework, but it is not the lifecycle authorization framework used for federal systems.",
+   "hook": "Federal systems, NIST RMF.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0004",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the primary focus of ISO/IEC 27005?",
+   "options": [
+    "Controls catalog for information security",
+    "Requirements for certifying an organization's ISMS",
+    "Guidance on information security risk management within an ISMS",
+    "Guidance on auditing management systems"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27005 provides guidance on managing information security risks to support an ISMS under ISO/IEC 27001. Certification requirements are in 27001, and the control catalog is in 27002.",
+   "trap": "ISO/IEC 27001 is tempting because it is the better-known ISMS standard, but it states requirements rather than detailed risk management guidance.",
+   "hook": "27001 requires, 27002 controls, 27005 risks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0005",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Definition",
+   "stem": "The NIST Risk Management Framework includes a step in which a senior official reviews the security and privacy posture of a system and decides whether to accept the risk of operating it. Which step is this?",
+   "options": [
+    "Authorize",
+    "Monitor",
+    "Assess",
+    "Categorize"
+   ],
+   "answer": 0,
+   "explanation": "In the Authorize step, the authorizing official makes a risk-based decision to permit operation based on the assessment results and plan of action. Assess only produces the evidence for that decision.",
+   "trap": "Assess is tempting because it precedes the decision, but assessors report findings and do not accept risk on behalf of the organization.",
+   "hook": "Assessors report; officials authorize.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0006",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Process",
+   "stem": "During system categorization under the NIST approach, a security manager is asked how impact levels should be determined. Which approach is BEST?",
+   "options": [
+    "Use the vulnerability scan severity of the system's operating system",
+    "Choose the level that requires the fewest controls to meet the budget",
+    "Evaluate potential impact to confidentiality, integrity and availability based on the information types the system processes",
+    "Assign the level based on the cost of the hardware hosting the system"
+   ],
+   "answer": 2,
+   "explanation": "Categorization is driven by the potential impact of loss of confidentiality, integrity and availability for the information and system. Scan results and hardware cost reflect other attributes and do not determine impact.",
+   "trap": "Vulnerability severity is tempting because it is measurable, but it describes weakness rather than the business impact of the information.",
+   "hook": "Categorize by impact, not by cost or CVSS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0007",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "A security manager compares OCTAVE Allegro with a traditional asset-and-threat checklist approach. Which characteristic BEST distinguishes OCTAVE?",
+   "options": [
+    "It is a certification scheme issued by an accredited audit body",
+    "It relies mainly on automated vulnerability scanners to produce risk scores",
+    "It provides a fixed catalog of mandatory technical controls",
+    "It is self-directed and focuses on organizational and operational risk, centered on information assets"
+   ],
+   "answer": 3,
+   "explanation": "OCTAVE is a self-directed, asset-centered approach driven by the organization's own staff, emphasizing operational risk. It is not a scanner-based or certification scheme.",
+   "trap": "Automated scoring is tempting because many methods use tools, but OCTAVE is built around workshops and information-asset analysis.",
+   "hook": "OCTAVE: your people, your assets, your risks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0008",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's risk assessment identifies a threat to a ventilator network that could endanger patients and also a larger financial exposure on a billing database. Resources allow only one mitigation this quarter. Which should the security manager recommend?",
+   "options": [
+    "Accept both risks and revisit them next year",
+    "Mitigate the ventilator network risk first because human safety takes priority",
+    "Mitigate the billing database risk first because it has the larger financial exposure",
+    "Transfer the ventilator risk to the insurer and mitigate the billing risk"
+   ],
+   "answer": 1,
+   "explanation": "Protecting human life takes precedence over financial considerations in risk prioritization. Insurance does not remove the safety hazard to patients.",
+   "trap": "The larger financial figure draws candidates toward the billing database, but life safety overrides monetary comparison.",
+   "hook": "Life first, then money.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0009",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Calculation",
+   "stem": "An asset is valued at $400,000. A threat is expected to cause damage equal to 25 percent of the asset and is expected to occur twice per year. What is the annualized loss expectancy?",
+   "options": [
+    "$800,000",
+    "$50,000",
+    "$200,000",
+    "$100,000"
+   ],
+   "answer": 2,
+   "explanation": "SLE is $400,000 × 0.25 = $100,000, and ALE = SLE × ARO = $100,000 × 2 = $200,000. The figure of $100,000 is only the single loss expectancy.",
+   "trap": "Stopping at $100,000 is tempting because it is the SLE and candidates forget to multiply by annual rate of occurrence.",
+   "hook": "ALE equals SLE times ARO.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0010",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "After completing a risk assessment, the business owner of a critical application decides not to implement a recommended control because its cost exceeds the expected loss. What should the security manager do NEXT?",
+   "options": [
+    "Reclassify the risk as eliminated in the register",
+    "Override the decision and implement the control under security authority",
+    "Escalate to law enforcement as a policy violation",
+    "Document the decision as formal risk acceptance with the owner's sign-off and monitor the risk"
+   ],
+   "answer": 3,
+   "explanation": "Risk acceptance by the accountable owner is a legitimate treatment when informed by cost-benefit analysis, and it must be documented and monitored. The security manager advises but does not override business ownership.",
+   "trap": "Overriding feels protective, but it ignores that the business owner is accountable for accepting residual risk.",
+   "hook": "Owners own the risk; managers advise and record.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0011",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Process",
+   "stem": "Which activity BEST reflects the continuous nature of an effective risk management framework?",
+   "options": [
+    "Conducting a single comprehensive assessment before system deployment",
+    "Monitoring risks and control performance and feeding results back into reassessment",
+    "Completing a risk register once and locking it for integrity",
+    "Performing an annual audit and filing the report"
+   ],
+   "answer": 1,
+   "explanation": "Risk changes with threats, technology and business conditions, so frameworks include ongoing monitoring and review that trigger reassessment. A one-time or static exercise quickly becomes outdated.",
+   "trap": "An annual audit sounds regular enough, but it does not respond to changes between audit cycles.",
+   "hook": "Risk is a loop, not a line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d3-g0012",
+   "domain": 3,
+   "topic": "Risk management frameworks and methodologies",
+   "tags": [
+    "Risk management frameworks and methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "An organization wants a risk approach that aligns enterprise governance objectives with IT, linking stakeholder needs to risk and controls. Which framework is MOST suitable?",
+   "options": [
+    "COBIT",
+    "ISO/IEC 27002",
+    "NIST SP 800-88",
+    "PCI DSS"
+   ],
+   "answer": 0,
+   "explanation": "COBIT is a governance and management framework for enterprise IT that aligns stakeholder goals with IT objectives, including risk. ISO/IEC 27002 is a control guidance document and does not provide an enterprise governance model.",
+   "trap": "ISO/IEC 27002 is tempting because it is widely used, but it lists controls rather than aligning governance goals.",
+   "hook": "COBIT bridges business goals and IT.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0001",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst notices alerts indicating that a server hosting a hospital's patient monitoring system is communicating with a known malicious IP address. Containment would require isolating the server from the network. What should the security manager do FIRST?",
+   "options": [
+    "Immediately isolate the server to stop potential data exfiltration",
+    "Wait for forensic imaging of the server to finish before taking any other action",
+    "Consult the incident response plan and coordinate with clinical operations to assess patient safety impact before isolating the server",
+    "Notify regulators and affected patients of a potential breach"
+   ],
+   "answer": 2,
+   "explanation": "Human safety takes precedence, so the impact of isolation on patient monitoring must be understood and coordinated with clinical staff before containment. Immediate isolation is tempting but could endanger patients who depend on the monitoring system.",
+   "trap": "Immediately isolating the server is tempting because containment is the textbook response to suspected compromise, but it ignores life-safety impact.",
+   "hook": "Life first, then containment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0002",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary purpose of a security operations center (SOC)?",
+   "options": [
+    "To continuously monitor, detect, analyze and coordinate response to security events across the organization",
+    "To define the organization's security policies and risk appetite",
+    "To perform annual compliance audits of all business units",
+    "To manage the procurement and licensing of security tools"
+   ],
+   "answer": 0,
+   "explanation": "A SOC provides continuous monitoring, detection, triage and response coordination. Policy and risk appetite are set by governance and senior management, not the SOC.",
+   "trap": "Defining policy is tempting because the SOC is security-centric, but policy setting is a governance function.",
+   "hook": "SOC watches, detects, and responds; governance decides.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0003",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Judgment",
+   "stem": "A SIEM generates thousands of alerts daily, and analysts are ignoring many of them because most are false positives. What should the security manager do FIRST to improve monitoring effectiveness?",
+   "options": [
+    "Disable the rules that produce the most alerts",
+    "Replace the SIEM with a different product",
+    "Hire additional analysts to review every alert",
+    "Review and tune correlation rules and alert thresholds based on risk and asset criticality"
+   ],
+   "answer": 3,
+   "explanation": "Tuning rules to reflect risk and asset criticality reduces noise while preserving detection of meaningful events. Disabling noisy rules may remove visibility into real threats.",
+   "trap": "Disabling noisy rules seems to solve alert fatigue quickly but blinds the SOC to genuine attacks.",
+   "hook": "Tune the signal, don't mute it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0004",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Comparison",
+   "stem": "What is the key difference between an event and an incident in security operations terminology?",
+   "options": [
+    "An event occurs only on networks, while an incident occurs only on endpoints",
+    "An event is any observable occurrence, while an incident is an event or series of events that actually or potentially compromises security and requires response",
+    "An event requires notification to senior management, while an incident does not",
+    "An event is always malicious, while an incident is always accidental"
+   ],
+   "answer": 1,
+   "explanation": "Events are observable occurrences, most of them benign, while incidents are those that violate or threaten security policy and require a response. Treating all events as malicious is a common misconception.",
+   "trap": "Assuming every event is malicious is tempting because alerts feel threatening, but most events are routine.",
+   "hook": "Events happen; incidents hurt.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0005",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC team discovers that logs from several critical servers have not been arriving at the SIEM for two days. The most likely explanation is a configuration change. What is the BEST course of action?",
+   "options": [
+    "Wait until the next scheduled maintenance window to restore log forwarding",
+    "Treat the log gap as a potential security issue, investigate the cause, restore collection and review activity during the gap using local logs",
+    "Document the gap in the monthly report and take no further action",
+    "Reduce the logging requirement for those servers to avoid future gaps"
+   ],
+   "answer": 1,
+   "explanation": "A loss of logging on critical systems may indicate tampering or may leave blind spots, so it should be investigated and remediated promptly. Waiting for maintenance leaves the exposure open.",
+   "trap": "Assuming the cause is just a configuration change is tempting, but a gap could hide malicious activity.",
+   "hook": "Silent logs are a loud warning.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0006",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Judgment",
+   "stem": "An organization wants its SOC to correlate events from firewalls, endpoints, authentication servers and cloud services. Which prerequisite is MOST important for accurate correlation?",
+   "options": [
+    "Identical vendors for all log sources",
+    "Storing all logs locally on each device",
+    "Synchronized time sources across all log-generating systems",
+    "Encrypting all logs with the same algorithm"
+   ],
+   "answer": 2,
+   "explanation": "Accurate timestamps allow events from different systems to be sequenced correctly, which correlation and forensics depend on. Using one vendor is not required because normalization handles format differences.",
+   "trap": "Standardizing on one vendor seems to ease integration, but normalization handles differing formats; time sync cannot be substituted.",
+   "hook": "No common clock, no common story.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0007",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Comparison",
+   "stem": "Which capability BEST distinguishes a SIEM from a basic log management system?",
+   "options": [
+    "Correlation and analysis of events from multiple sources to generate prioritized alerts",
+    "Collection of logs from servers and network devices",
+    "Compression of log data to reduce storage costs",
+    "Storage of logs for a defined retention period"
+   ],
+   "answer": 0,
+   "explanation": "Log management collects and retains logs, whereas a SIEM adds real-time correlation, analysis and alerting. Collection and retention are shared by both.",
+   "trap": "Log collection is tempting because SIEMs do it, but basic log management does too and so it does not differentiate.",
+   "hook": "Log management stores; SIEM understands.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0008",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked to measure whether the SOC is performing effectively in a way that is meaningful to senior management. Which metric is MOST useful?",
+   "options": [
+    "The number of analysts on each shift",
+    "The number of firewall rules deployed",
+    "The total number of alerts generated each month",
+    "Mean time to detect and mean time to respond to incidents, trended over time"
+   ],
+   "answer": 3,
+   "explanation": "Detection and response times show how quickly the SOC limits business impact and can be trended. Alert volume reflects activity and tuning, not effectiveness.",
+   "trap": "Alert volume is tempting because it is easy to count, but more alerts do not mean better security.",
+   "hook": "Measure speed to spot and stop.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0009",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "During routine monitoring, a SOC analyst sees a privileged administrator account logging in from two countries within one hour. After verifying the alert is not a known VPN artifact, what should the analyst do NEXT?",
+   "options": [
+    "Ignore the alert because the account belongs to an administrator",
+    "Escalate according to the incident response procedure and take approved containment steps such as suspending the session or forcing credential reset",
+    "Email the administrator and wait for a reply before doing anything else",
+    "Delete the account immediately to prevent damage"
+   ],
+   "answer": 1,
+   "explanation": "Impossible travel on a privileged account suggests compromise and should follow the documented escalation and containment process. Deleting the account destroys evidence and may disrupt operations.",
+   "trap": "Deleting the account feels decisive but destroys evidence and bypasses the defined procedure.",
+   "hook": "Follow the playbook, preserve the evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0010",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Comparison",
+   "stem": "Which approach to threat detection can identify previously unknown attacks but is MOST likely to produce false positives?",
+   "options": [
+    "Signature-based detection using known attack patterns",
+    "Allowlisting of approved applications",
+    "Anomaly-based detection comparing activity against a baseline of normal behavior",
+    "Static code review"
+   ],
+   "answer": 2,
+   "explanation": "Anomaly-based detection flags deviations from normal behavior, so it can catch novel attacks but also flags legitimate unusual activity. Signature-based detection is accurate for known threats but misses new ones.",
+   "trap": "Signature-based detection is tempting as the common IDS method, but it detects known patterns and cannot find novel attacks.",
+   "hook": "Signatures know the past; anomalies sense the new.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0011",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "A company outsources 24/7 monitoring to a managed security service provider (MSSP). Which action is MOST important for the security manager to ensure effective monitoring?",
+   "options": [
+    "Define clear escalation procedures, response expectations and reporting in the service-level agreement and verify them through regular reviews",
+    "Give the provider unrestricted access to all systems and data",
+    "Transfer all accountability for security incidents to the provider",
+    "Rely on the provider's marketing claims about detection capability"
+   ],
+   "answer": 0,
+   "explanation": "The organization remains accountable, so clear SLAs, escalation paths and ongoing oversight are essential. Transferring accountability is not possible, as the organization retains responsibility for outcomes.",
+   "trap": "Assuming outsourcing transfers accountability is tempting, but legal and business accountability stays with the organization.",
+   "hook": "You can outsource the watch, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d4-g0012",
+   "domain": 4,
+   "topic": "Security operations center functions and monitoring",
+   "tags": [
+    "Security operations center functions and monitoring"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY reason a SOC should maintain playbooks or runbooks for common incident types?",
+   "options": [
+    "To eliminate the need for trained analysts",
+    "To satisfy vendor licensing requirements",
+    "To prevent all incidents from occurring",
+    "To ensure consistent, timely and repeatable response actions regardless of which analyst handles the event"
+   ],
+   "answer": 3,
+   "explanation": "Playbooks standardize response so actions are consistent, faster and auditable. They support analysts but cannot replace judgment or training.",
+   "trap": "Eliminating the need for skilled analysts is tempting because automation sounds efficient, but playbooks guide people rather than replace them.",
+   "hook": "Playbooks make response repeatable.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0001",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Process",
+   "stem": "A newly appointed security manager is asked to start a business impact analysis for a mid-sized manufacturer. Which action should be performed FIRST?",
+   "options": [
+    "Distribute questionnaires to all department heads to collect recovery time estimates",
+    "Inventory all IT assets and rank them by replacement cost",
+    "Obtain senior management sponsorship and define the scope and objectives of the BIA",
+    "Select an alternate processing site and negotiate a hot site contract"
+   ],
+   "answer": 2,
+   "explanation": "A BIA needs executive sponsorship and a defined scope so that participation, resources and authority are secured before data gathering begins. Sending questionnaires first risks inconsistent, unsupported input without agreed objectives.",
+   "trap": "Candidates pick distributing questionnaires because it feels like the actual start of data collection, but it skips sponsorship and scoping.",
+   "hook": "Sponsor and scope before you survey.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0002",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "During a BIA workshop, a plant manager insists that the production scheduling system is the most critical asset because it cost the most to purchase. What is the BEST response from the security manager?",
+   "options": [
+    "Accept the ranking because the plant manager owns the process and knows its value",
+    "Defer the ranking to the IT department since they manage the systems",
+    "Rank systems by replacement cost so the results are objective and easy to audit",
+    "Explain that criticality is determined by the impact of process disruption over time, not by acquisition cost"
+   ],
+   "answer": 3,
+   "explanation": "BIA criticality is based on the operational, financial, legal and safety impact of losing a business process as time passes. Replacement cost is a poor proxy for that impact.",
+   "trap": "Ranking by replacement cost seems objective and quantifiable, but it measures asset value rather than business impact of disruption.",
+   "hook": "Criticality is about downtime pain, not price tags.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0003",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between the maximum tolerable downtime (MTD) and the recovery time objective (RTO) for a business process?",
+   "options": [
+    "The RTO must be shorter than the MTD so recovery completes before the disruption becomes unacceptable",
+    "The RTO applies to data loss and the MTD applies to system availability",
+    "The RTO is the longest outage the organization can survive, and the MTD is the time to restore systems",
+    "The RTO and MTD are always equal because both measure acceptable downtime"
+   ],
+   "answer": 0,
+   "explanation": "The MTD is the point at which the organization's survival or mission is threatened, and the RTO is the target to restore the function, which must fall within the MTD. The reversed definition confuses the two terms.",
+   "trap": "The reversed definition is tempting because both terms involve time and are easily swapped.",
+   "hook": "RTO must beat MTD.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0004",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Calculation",
+   "stem": "A BIA shows that a payroll process has an MTD of 72 hours. The work recovery time (WRT) needed to reconcile and verify data after systems are restored is estimated at 20 hours. What is the maximum RTO that still meets the MTD?",
+   "options": [
+    "92 hours",
+    "52 hours",
+    "72 hours",
+    "20 hours"
+   ],
+   "answer": 1,
+   "explanation": "MTD = RTO + WRT, so the RTO can be at most 72 minus 20, which is 52 hours. Using 72 hours ignores the time needed to verify and resume normal operations after restoration.",
+   "trap": "Candidates answer 72 hours because they equate the RTO with the MTD and forget the work recovery time.",
+   "hook": "MTD = RTO + WRT.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0005",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Judgment",
+   "stem": "While conducting a BIA, a security manager discovers that an inexpensive legacy application used by the safety monitoring system at a chemical facility has no recovery plan. Business owners rate it low priority because it generates no revenue. What should the security manager do FIRST?",
+   "options": [
+    "Keep the low priority rating since the business owners are accountable for the rating",
+    "Weigh the cost of recovery against annual revenue before deciding",
+    "Escalate the finding and treat it as a high priority because failure could endanger human life",
+    "Add the application to the next annual review cycle"
+   ],
+   "answer": 2,
+   "explanation": "Protecting human safety outranks financial considerations, so a system that supports safety monitoring must be treated as critical regardless of revenue. Deferring to the owners' rating would fail due care.",
+   "trap": "Deferring to business owners looks respectful of ownership, but life safety overrides revenue-based criticality.",
+   "hook": "Life safety outranks revenue.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0006",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary purpose of a business impact analysis?",
+   "options": [
+    "To identify critical business functions and quantify the impact of their disruption over time to drive recovery priorities",
+    "To determine the likelihood of specific threats exploiting system vulnerabilities",
+    "To document step-by-step technical procedures for restoring servers",
+    "To verify that the disaster recovery site meets regulatory requirements"
+   ],
+   "answer": 0,
+   "explanation": "A BIA identifies critical processes, dependencies and the impact of outages so recovery strategies and priorities can be set. Assessing threat likelihood is the role of risk assessment, which is a separate activity.",
+   "trap": "Threat likelihood is tempting because BIA is often grouped with risk assessment, but BIA focuses on impact rather than probability.",
+   "hook": "BIA asks what hurts and how fast, not what might happen.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0007",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "Interviews for a BIA reveal that the order fulfillment process depends on a third-party payment gateway, an internal database and a specific team of three trained employees. What should the security manager do with this information?",
+   "options": [
+    "Record only the database since technology is the focus of recovery planning",
+    "Limit the analysis to internal systems because the vendor is outside the organization's control",
+    "Remove the staff dependency because people are addressed in HR policy",
+    "Document the dependencies and include them in recovery priorities and strategy decisions"
+   ],
+   "answer": 3,
+   "explanation": "A BIA must capture all dependencies, including suppliers, technology and personnel, because a recovery strategy fails if any critical dependency is unavailable. Excluding external providers leaves a hidden single point of failure.",
+   "trap": "Excluding the vendor seems reasonable since it is outside direct control, but unmanaged dependencies still threaten the recovery objective.",
+   "hook": "A process is only as recoverable as its weakest dependency.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0008",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Two departments give conflicting recovery time requirements for a shared database that supports both. What is the BEST way for the security manager to resolve the conflict?",
+   "options": [
+    "Adopt the longer time to minimize recovery costs",
+    "Escalate to senior management or the steering committee to decide based on overall organizational impact",
+    "Adopt the shorter time to be safe without further discussion",
+    "Let the IT department choose the time that is easiest to implement"
+   ],
+   "answer": 1,
+   "explanation": "Conflicting requirements should be resolved by those with authority to weigh organization-wide impact and cost, which is senior management. Defaulting to the shortest time may commit unnecessary resources and bypass management's priorities.",
+   "trap": "Choosing the shorter time seems cautious, but it ignores cost and removes management's decision authority.",
+   "hook": "Conflicts in priority go up, not sideways.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0009",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager reviewing a BIA completed three years ago finds that the company has since moved key applications to a cloud provider and launched a new online sales channel. What is the MOST appropriate action?",
+   "options": [
+    "Retain the existing BIA because its methodology was sound when approved",
+    "Update the BIA to reflect the changes in processes, dependencies and impacts",
+    "Wait for the next scheduled audit to decide whether a refresh is needed",
+    "Update only the disaster recovery plan to include the cloud provider's contact details"
+   ],
+   "answer": 1,
+   "explanation": "A BIA must be revisited after significant business or technology changes because impacts, dependencies and recovery requirements shift. Updating only the recovery plan would leave outdated priorities driving it.",
+   "trap": "Keeping the old BIA appeals because it was well made, but a valid method cannot compensate for outdated inputs.",
+   "hook": "Change the business, change the BIA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d5-g0010",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which BIA output is MOST directly used to decide how frequently data must be backed up or replicated for a critical process?",
+   "options": [
+    "Annualized loss expectancy",
+    "Minimum business continuity objective",
+    "Maximum tolerable downtime",
+    "Recovery point objective"
+   ],
+   "answer": 3,
+   "explanation": "The RPO defines the maximum acceptable data loss measured in time, which drives backup and replication frequency. The MTD addresses how long the process can be unavailable, not how much data may be lost.",
+   "trap": "MTD is tempting because it is also a time-based BIA metric, but it addresses downtime rather than data loss.",
+   "hook": "RPO sets how far back you can afford to go.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0001",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Judgment",
+   "stem": "A multinational company has just learned that its new customer analytics platform will process personal data of residents in several jurisdictions with differing privacy laws. As the information security manager, what should you do FIRST?",
+   "options": [
+    "Update the incident response plan to include breach notification timelines",
+    "Require business units to sign acknowledgments of the corporate privacy policy",
+    "Work with legal counsel to identify which laws and regulations apply to the data and where it is processed",
+    "Implement the strictest technical controls found in any one of the applicable laws across all systems"
+   ],
+   "answer": 2,
+   "explanation": "Applicability must be established before controls or procedures can be designed, and legal counsel is the authority on interpretation. Applying the strictest controls first is premature because it assumes scope and obligations that have not been confirmed.",
+   "trap": "Candidates choose the strictest-controls option because it sounds cautious, but it skips determining which requirements actually apply.",
+   "hook": "Know which laws apply before you build controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0002",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a regulation from a standard in the context of compliance management?",
+   "options": [
+    "A regulation carries legal force and penalties for noncompliance, while a standard is generally voluntary unless adopted by contract or law",
+    "A regulation applies only to public companies, while a standard applies only to private companies",
+    "A regulation is written by industry groups, while a standard is written by government agencies",
+    "A regulation describes technical settings, while a standard describes only management principles"
+   ],
+   "answer": 0,
+   "explanation": "Regulations are legally binding rules with enforcement, whereas standards are typically voluntary consensus documents that become mandatory only through contract or legal reference. The authorship distractor reverses who normally issues each.",
+   "trap": "The authorship reversal is tempting because both industry bodies and governments publish rules, so the roles are easily swapped.",
+   "hook": "Regulations bind by law; standards bind by choice or contract.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0003",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare provider's security manager discovers that a third-party billing vendor stores protected health information but has not been assessed. Which action is BEST?",
+   "options": [
+    "Accept the vendor's statement that it follows industry best practices",
+    "Confirm a contract and business associate agreement are in place and assess the vendor's safeguards against the required obligations",
+    "Terminate the vendor relationship immediately to eliminate the exposure",
+    "Wait until the next annual audit cycle to include the vendor in scope"
+   ],
+   "answer": 1,
+   "explanation": "The organization remains accountable for protected data it shares, so it needs contractual obligations and verified safeguards. Immediate termination is disruptive and unnecessary before determining the actual gap.",
+   "trap": "Termination feels decisive, but a manager should apply risk-based due diligence rather than an abrupt business-disrupting action.",
+   "hook": "You can outsource the work, never the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0004",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of a legal hold in the context of an investigation or litigation?",
+   "options": [
+    "To transfer custody of evidence to law enforcement",
+    "To restrict employee access to systems under investigation",
+    "To suspend all data processing activities in the affected department",
+    "To preserve potentially relevant information from alteration or destruction"
+   ],
+   "answer": 3,
+   "explanation": "A legal hold suspends normal retention and deletion so relevant records are preserved. Restricting access may be a separate containment step but is not the purpose of the hold.",
+   "trap": "Access restriction seems related to protecting evidence, but a hold concerns preservation of records, not system containment.",
+   "hook": "Hold means don't delete.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0005",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A company's records retention schedule requires deleting customer transaction data after seven years, but a privacy officer discovers a tax regulation requires retention for ten years. What should the security manager recommend?",
+   "options": [
+    "Keep the seven-year schedule because it was approved by management",
+    "Let each business unit choose whichever period it prefers",
+    "Revise the retention schedule to meet the longer legal requirement and document the basis",
+    "Retain data indefinitely to avoid conflicts with any regulation"
+   ],
+   "answer": 2,
+   "explanation": "Legal obligations override internal policy, so the schedule must be corrected and the rationale documented. Indefinite retention creates its own risks and may violate data minimization requirements.",
+   "trap": "Indefinite retention appears to be the safest way to avoid violations, yet it increases exposure and can conflict with privacy rules.",
+   "hook": "Law outranks policy; retain exactly as long as required.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0006",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Judgment",
+   "stem": "An organization suspects an employee of misconduct and wants to review the employee's email. Which step BEST helps ensure the review is legally defensible?",
+   "options": [
+    "Confirm with legal and HR that policy and notice permit monitoring, then follow documented procedures",
+    "Copy the mailbox to a personal drive for convenience",
+    "Begin monitoring covertly to avoid alerting the employee",
+    "Have the employee's manager read the mailbox to confirm the suspicion first"
+   ],
+   "answer": 0,
+   "explanation": "Monitoring must be supported by policy, notice and applicable law, with legal and HR involvement. Covert monitoring may violate privacy laws or employment rights where no notice or authority exists.",
+   "trap": "Manager review seems efficient and quick, but it bypasses legal authorization and evidence handling procedures.",
+   "hook": "Authority and notice first, then investigate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0007",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Definition",
+   "stem": "Which concept describes acting as a reasonably prudent person would to protect organizational assets, by implementing controls and maintaining them on an ongoing basis?",
+   "options": [
+    "Liability",
+    "Negligence",
+    "Due diligence",
+    "Due care"
+   ],
+   "answer": 3,
+   "explanation": "Due care is the ongoing exercise of prudent, responsible action, meaning controls are implemented and maintained. Due diligence is the research and investigation that informs those decisions, such as risk assessments and vendor reviews. Negligence is the failure to exercise due care, and liability is legal responsibility for harm.",
+   "trap": "Due diligence is tempting because it sounds like ongoing effort, but it refers to investigating and verifying rather than doing.",
+   "hook": "Diligence is looking; care is doing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0008",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager learns that the company's cloud provider stores EU residents' personal data in a country without an adequacy decision. Which approach is MOST appropriate for lawful transfer under GDPR?",
+   "options": [
+    "Rely on the provider's general terms of service stating it values privacy",
+    "Implement an approved transfer mechanism such as standard contractual clauses, with a transfer impact assessment where required",
+    "Ask customers to accept the transfer through a general website banner",
+    "Encrypt the data and consider the transfer requirements satisfied"
+   ],
+   "answer": 1,
+   "explanation": "GDPR requires an appropriate safeguard such as standard contractual clauses or binding corporate rules when no adequacy decision exists. Encryption is a useful supplementary measure but does not by itself replace a legal transfer mechanism.",
+   "trap": "Encryption feels like it resolves the risk, but the law requires a valid transfer basis regardless of technical protection.",
+   "hook": "No adequacy, no transfer without a legal mechanism.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0009",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST way for a security manager to demonstrate ongoing compliance with a regulatory requirement to auditors?",
+   "options": [
+    "Show that the organization passed an audit in a prior year",
+    "Present the security policy as proof that controls are operating",
+    "Maintain documented controls mapped to the requirement with evidence of regular testing and review",
+    "Provide a written statement from senior management that the organization is compliant"
+   ],
+   "answer": 2,
+   "explanation": "Auditors expect evidence that controls exist and operate effectively over time. A policy alone shows intent, not operation.",
+   "trap": "Presenting the policy is tempting because it is readily available, but it does not prove implementation or effectiveness.",
+   "hook": "If it isn't evidenced, it didn't happen.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0010",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Judgment",
+   "stem": "What is the MOST important reason to have legal counsel involved when an organization drafts a breach notification process?",
+   "options": [
+    "Notification obligations, timelines and recipients vary by jurisdiction and must be interpreted correctly",
+    "Counsel can approve the technical containment steps",
+    "Counsel reduces the need for a formal incident response plan",
+    "Counsel ensures that no breach will be reported externally"
+   ],
+   "answer": 0,
+   "explanation": "Breach notification laws differ in triggers, deadlines and audiences, and misinterpretation can cause penalties. Counsel advises on obligations but does not replace the incident response plan or suppress required reporting.",
+   "trap": "Some assume counsel's role is to minimize disclosure, but the role is to ensure lawful and accurate disclosure.",
+   "hook": "Counsel interprets the clock and the duty to notify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0011",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A company in a regulated industry finds that a long-standing business practice conflicts with a newly enacted law. Senior management says the practice is critical to revenue. What should the security manager do?",
+   "options": [
+    "Document the conflict and risk, and escalate to senior management and legal counsel for a decision on compliance",
+    "Continue the practice until a regulator raises concerns",
+    "Wait for competitors to adjust their practices first",
+    "Quietly change the practice without informing management"
+   ],
+   "answer": 0,
+   "explanation": "The manager should present the legal risk with supporting analysis so that accountable leaders and counsel can decide on remediation. Quietly changing the practice bypasses governance and business accountability.",
+   "trap": "Unilateral change seems principled, but it overrides management's authority and the proper decision process.",
+   "hook": "Escalate the conflict; don't hide or ignore it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issmp-d6-g0012",
+   "domain": 6,
+   "topic": "Legal and regulatory compliance requirements",
+   "tags": [
+    "Legal and regulatory compliance requirements"
+   ],
+   "style": "Comparison",
+   "stem": "Which is the PRIMARY difference between civil law and criminal law in terms of burden of proof?",
+   "options": [
+    "Civil cases require proof beyond a reasonable doubt, while criminal cases require a preponderance of evidence",
+    "Both require the same standard, differing only in penalties",
+    "Civil cases generally require a preponderance of evidence, while criminal cases require proof beyond a reasonable doubt",
+    "Neither requires evidence if a regulation was violated"
+   ],
+   "answer": 2,
+   "explanation": "Criminal law carries the higher standard because liberty is at stake, while civil disputes use the lower preponderance standard. Reversing them is a common error.",
+   "trap": "The reversed standard is tempting because people associate heavy corporate liability with the higher bar.",
+   "hook": "Criminal needs beyond reasonable doubt; civil needs more likely than not.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

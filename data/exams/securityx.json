@@ -2,5 +2,2247 @@
  "bank": "securityx-public",
  "name": "Original SecurityX practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "securityx-d1-g0001",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Scenario",
+   "stem": "A company's security policy states that all production servers must be hardened. Administrators complain that the policy gives no detail on which settings to apply, so each team hardens servers differently. Which document should the governance team create to FIRST resolve this inconsistency?",
+   "options": [
+    "A post-incident report documenting the hardening failures found on each team's servers",
+    "A rewritten policy that lists every registry key and service setting for each operating system",
+    "A guideline recommending optional hardening practices that teams may adopt at their discretion",
+    "A configuration standard that specifies required baseline settings, such as disabling SMBv1 and enforcing TLS 1.2 or higher"
+   ],
+   "answer": 3,
+   "explanation": "Standards translate high-level policy into mandatory, specific, measurable requirements, which removes inconsistency. Guidelines are optional, so they would not enforce uniform hardening.",
+   "trap": "Guideline is tempting because it sounds helpful and flexible, but optional advice will not make teams consistent.",
+   "hook": "Policy says why, standard says what, procedure says how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0002",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a procedure from a standard in a security governance hierarchy?",
+   "options": [
+    "A procedure is reviewed only after incidents, while a standard is reviewed annually by the board",
+    "A procedure gives step-by-step instructions for performing a task, while a standard defines mandatory requirements or specifications",
+    "A procedure sets executive-level intent and direction, while a standard documents tool configurations only",
+    "A procedure is optional advice, while a standard is mandatory and enforced"
+   ],
+   "answer": 1,
+   "explanation": "Procedures are the detailed, ordered steps used to carry out a task in line with standards and policies. Describing procedures as optional advice confuses them with guidelines.",
+   "trap": "Candidates pick the optional-versus-mandatory option because guidelines are optional, but that describes guidelines, not procedures.",
+   "hook": "Standards set the bar; procedures walk the steps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0003",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Judgment",
+   "stem": "A new acceptable use policy is drafted. The CISO wants it to be enforceable and defensible during disciplinary action. Which step is MOST important to include in the rollout?",
+   "options": [
+    "Obtain documented acknowledgment from each employee and contractor that they have read and understood the policy",
+    "Publish the policy on the intranet and rely on the existing employee handbook",
+    "Have the security team enforce the policy first and collect signatures after violations are found",
+    "Send the policy only to managers, who will brief their teams verbally"
+   ],
+   "answer": 0,
+   "explanation": "Documented acknowledgment shows users were informed of expectations, which supports enforcement and discipline. Intranet publication alone cannot prove awareness.",
+   "trap": "Posting on the intranet feels sufficient for communication, but it provides no evidence that anyone read the policy.",
+   "hook": "If it isn't signed, it isn't enforceable.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0004",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Process",
+   "stem": "During a quarterly review, an auditor finds that a data retention policy was last updated four years ago. Since then the company began processing data of EU residents and moved its storage to a public cloud. What should the governance team do FIRST?",
+   "options": [
+    "Wait for the next scheduled annual audit to decide whether changes are needed",
+    "Create a new exception for the cloud environment and leave the policy unchanged",
+    "Review and revise the policy through the formal change process to reflect new regulatory and technology requirements",
+    "Delegate the retention schedule to the cloud provider's default settings"
+   ],
+   "answer": 2,
+   "explanation": "Material changes in business scope and environment trigger a policy review outside the normal cycle, using formal change control. Exceptions are meant for temporary, justified deviations, not for fixing an outdated policy.",
+   "trap": "Documenting an exception is tempting as a quick fix, but it leaves the governing document wrong and creates ongoing noncompliance.",
+   "hook": "Big business change, immediate policy review.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0005",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Scenario",
+   "stem": "A development team requests permission to run a legacy application on Windows Server 2012 R2, which no longer meets the organization's patching standard. The application cannot be replaced for 9 months. Which governance action is MOST appropriate?",
+   "options": [
+    "Deny the request and require immediate shutdown of the application regardless of business impact",
+    "Approve a time-bound policy exception with documented risk acceptance, compensating controls such as network segmentation, and a remediation date",
+    "Grant a permanent exemption because the application is business critical",
+    "Change the patching standard so it no longer applies to any legacy systems"
+   ],
+   "answer": 1,
+   "explanation": "A formal exception process allows temporary deviation when business needs justify it, with risk acceptance by an authorized owner, compensating controls, and an expiry. Permanent exemptions remove the pressure to remediate and leave the risk unmanaged.",
+   "trap": "A permanent exemption seems pragmatic given the business criticality, but exceptions should always expire and be reviewed.",
+   "hook": "Exceptions expire; risk gets an owner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0006",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Judgment",
+   "stem": "An organization must demonstrate that its employees follow the password policy. Auditors request evidence. Which item BEST demonstrates that the control is operating, rather than merely documented?",
+   "options": [
+    "An export of the identity provider's configuration showing minimum length of 14 characters and lockout after 5 failed attempts",
+    "A statement from the IT manager that passwords are compliant",
+    "A signed copy of the password policy approved by the CISO",
+    "The training slide deck that explains password best practices"
+   ],
+   "answer": 0,
+   "explanation": "System configuration output is objective evidence that the policy is technically enforced. A signed policy only proves that the document exists, not that the control works.",
+   "trap": "The signed policy is tempting because it is official, but it shows intent rather than operating effectiveness.",
+   "hook": "Show the config, not just the document.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0007",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Definition",
+   "stem": "A security architect reviews the following excerpt from an internal document:\n\n\"Systems handling cardholder data SHALL encrypt data in transit using TLS 1.2 or higher. Cipher suites using RC4 or 3DES SHALL NOT be enabled.\"\n\nWhich type of governance document is this MOST likely from?",
+   "options": [
+    "A high-level security policy",
+    "A guideline",
+    "An incident response playbook",
+    "A technical standard"
+   ],
+   "answer": 3,
+   "explanation": "Mandatory, specific, measurable language such as specific protocol versions and prohibited ciphers is characteristic of a standard. A high-level policy would state the intent to protect data without naming technical parameters.",
+   "trap": "Policy is tempting because of the mandatory SHALL wording, but policies avoid this level of technical detail.",
+   "hook": "Specific and mandatory means standard.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0008",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Judgment",
+   "stem": "A company operates in several countries with differing privacy laws. The CISO wants one global security policy that remains workable in every jurisdiction. Which approach is BEST?",
+   "options": [
+    "Write separate, unrelated policies for each country with no shared baseline",
+    "Allow each regional office to decide independently whether to follow the global policy",
+    "Adopt a global policy that sets a baseline, with regional supplements or standards addressing local legal requirements",
+    "Apply the least restrictive country's requirements everywhere to reduce cost"
+   ],
+   "answer": 2,
+   "explanation": "A layered model keeps a consistent baseline while addressing jurisdiction-specific obligations through supplements. Using the least restrictive rules would cause violations in stricter jurisdictions.",
+   "trap": "Applying the least restrictive rules appeals for simplicity, but it breaks compliance where laws are stricter.",
+   "hook": "One baseline, local add-ons.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0009",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Definition",
+   "stem": "A mature organization maps its controls to a framework so it can assess maturity and communicate gaps to executives. The framework organizes outcomes into the functions Govern, Identify, Protect, Detect, Respond, and Recover. Which framework is this?",
+   "options": [
+    "NIST Cybersecurity Framework 2.0",
+    "ISO/IEC 27001:2022 Annex A",
+    "PCI DSS v4.0",
+    "COBIT 2019 governance objectives"
+   ],
+   "answer": 0,
+   "explanation": "NIST CSF 2.0 added the Govern function to the original five functions, producing six in total. ISO 27001 Annex A uses control themes, not these functions.",
+   "trap": "ISO 27001 is tempting because it is a well-known governance-oriented standard, but it does not use these six functions.",
+   "hook": "CSF 2.0 grew a sixth function: Govern.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0010",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Scenario",
+   "stem": "A security team wants to confirm that the incident response procedure actually works and that staff know their roles, without disrupting production systems. Which activity is BEST?",
+   "options": [
+    "A full failover of production workloads to the disaster recovery site",
+    "A tabletop exercise walking stakeholders through a simulated ransomware scenario",
+    "A vulnerability scan of the incident response team's workstations",
+    "A review of the procedure's document version history"
+   ],
+   "answer": 1,
+   "explanation": "A tabletop exercise validates roles, decision points, and communications with no operational impact. A full production failover tests recovery but risks disruption and is not the least disruptive option.",
+   "trap": "Full failover looks like the most realistic test, but it carries operational risk and the question asks for no disruption.",
+   "hook": "Talk it through before you break it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0011",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Definition",
+   "stem": "Which role is ultimately accountable for deciding whether to accept residual risk for a business application, according to sound governance practice?",
+   "options": [
+    "The security analyst who identified the vulnerability",
+    "The system administrator who manages the servers",
+    "The external auditor who reported the finding",
+    "The business owner of the application, or the senior management delegated to accept the risk"
+   ],
+   "answer": 3,
+   "explanation": "Risk acceptance is a business decision made by an authorized owner with authority over the asset and its impact. Security staff advise, but they do not own the business risk.",
+   "trap": "The security analyst is tempting because they identified the risk, but identifying a risk does not confer authority to accept it.",
+   "hook": "Security advises; the business owns the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0012",
+   "domain": 1,
+   "topic": "Security program governance",
+   "tags": [
+    "Security program governance"
+   ],
+   "style": "Calculation",
+   "stem": "A SIEM report shows that 38 of 120 production servers have not applied critical patches within the 14-day window required by the patch management standard. What is the compliance rate for this requirement, rounded to the nearest whole percent?",
+   "options": [
+    "32%",
+    "38%",
+    "68%",
+    "82%"
+   ],
+   "answer": 2,
+   "explanation": "82 servers are compliant out of 120, which is about 68.3%, rounding to 68%. The 32% figure is the noncompliant share, 38 divided by 120 (31.7%).",
+   "trap": "The 32% option is tempting because it is the noncompliance rate computed directly from the numbers shown.",
+   "hook": "Compliance equals compliant over total, not the gap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0013",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "A hospital's security team must demonstrate to its board that the information security management system (ISMS) is independently certifiable and that it follows a Plan-Do-Check-Act model with a documented Statement of Applicability. Which standard should the team implement?",
+   "options": [
+    "NIST SP 800-53",
+    "ISO/IEC 27002",
+    "ISO/IEC 27001",
+    "COBIT 2019"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27001 specifies ISMS requirements, including the Statement of Applicability, and is the standard against which organizations are certified. ISO/IEC 27002 only provides guidance on controls and cannot be certified against.",
+   "trap": "ISO/IEC 27002 is tempting because it lists the detailed controls, but it is guidance and not a certifiable requirements standard.",
+   "hook": "27001 you certify; 27002 you consult.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0014",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "An analyst reviewing a control catalog sees entries such as 'Threat intelligence', 'Information security for use of cloud services', and 'Configuration management', grouped into organizational, people, physical, and technological themes. Which document is the analyst most likely reading?",
+   "options": [
+    "ISO/IEC 27002:2022",
+    "ITIL 4 service value system",
+    "SABSA matrix",
+    "NIST Cybersecurity Framework 2.0"
+   ],
+   "answer": 0,
+   "explanation": "ISO/IEC 27002:2022 regrouped its controls into four themes: organizational, people, physical, and technological, and added controls such as threat intelligence. NIST CSF 2.0 is organized by functions, not these themes.",
+   "trap": "NIST CSF 2.0 is tempting because it also covers threat and cloud topics, but it is organized into Functions, Categories, and Subcategories.",
+   "hook": "Four themes: organization, people, physical, technology equals 27002.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0015",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "A CISO wants to present the security program to executives using a high-level, outcome-based taxonomy. The 2024 version of the framework includes the functions Govern, Identify, Protect, Detect, Respond, and Recover. Which framework is the CISO using?",
+   "options": [
+    "NIST Risk Management Framework",
+    "COBIT 2019",
+    "TOGAF 10",
+    "NIST Cybersecurity Framework 2.0"
+   ],
+   "answer": 3,
+   "explanation": "NIST CSF 2.0 added the Govern function to the original five functions. The NIST RMF is a process of steps for authorizing systems, not a set of functions.",
+   "trap": "NIST RMF is tempting because it is also from NIST and has 'Select' and 'Monitor' steps, but it is a lifecycle process rather than six functions.",
+   "hook": "CSF 2.0 put Govern at the center of the wheel.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0016",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Process",
+   "stem": "A federal agency is bringing a new HR system into production. The system has been categorized as moderate impact and a baseline of controls was selected. According to the NIST RMF, what should the team do NEXT after selecting controls?",
+   "options": [
+    "Authorize the system to operate",
+    "Implement the controls and document how they are deployed",
+    "Re-categorize the system using FIPS 199",
+    "Begin continuous monitoring of the controls"
+   ],
+   "answer": 1,
+   "explanation": "The RMF steps are Prepare, Categorize, Select, Implement, Assess, Authorize, and Monitor, so implementation follows selection. Authorization only occurs after implementation and assessment.",
+   "trap": "Authorizing the system is tempting because it is the key decision point, but it comes after the Implement and Assess steps.",
+   "hook": "Select it, then implement it, before you assess and sign.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0017",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "An enterprise architect is asked to ensure that security controls trace upward from business drivers through conceptual, logical, physical, and component layers, with each layer answering what, why, how, who, where, and when. Which framework BEST fits this requirement?",
+   "options": [
+    "ITIL 4",
+    "ISO/IEC 27001",
+    "SABSA",
+    "NIST SP 800-37"
+   ],
+   "answer": 2,
+   "explanation": "SABSA is a risk-driven enterprise security architecture methodology that uses a layered matrix tracing business requirements to implemented components. ISO/IEC 27001 defines an ISMS and does not provide an architecture traceability matrix.",
+   "trap": "TOGAF is not listed here, but candidates often pick ISO/IEC 27001 because it is security-focused; it does not provide the layered architecture matrix.",
+   "hook": "SABSA: business need to component, one matrix row at a time.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0018",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "A company is adopting TOGAF to modernize its architecture. A security architect wants to know where security requirements should first be captured and validated against business goals in the Architecture Development Method (ADM). Which approach is MOST appropriate?",
+   "options": [
+    "Address security throughout the ADM, starting with the Architecture Vision and Requirements Management",
+    "Handle security separately outside the ADM using only ITIL practices",
+    "Defer security until the Implementation Governance phase",
+    "Add security only during the Technology Architecture phase"
+   ],
+   "answer": 0,
+   "explanation": "TOGAF treats security as a cross-cutting concern that begins at the Architecture Vision and is managed through Requirements Management at every phase. Adding it only in the Technology phase misses business, data, and application layer requirements.",
+   "trap": "Technology Architecture is tempting because controls are technical, but this leaves business and data risks unaddressed.",
+   "hook": "In TOGAF, security rides every phase of the ADM.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0019",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "The IT director says the organization's incident, change, and problem management processes are inconsistent and want a framework focused on delivering and improving IT services end to end. Which framework should the security manager recommend to align security operations with this goal?",
+   "options": [
+    "ISO/IEC 27005",
+    "ITIL 4",
+    "SABSA",
+    "NIST SP 800-30"
+   ],
+   "answer": 1,
+   "explanation": "ITIL 4 provides service management practices, including incident, change, and problem management, built around the service value system. ISO/IEC 27005 and NIST SP 800-30 address risk assessment, not service delivery processes.",
+   "trap": "ISO/IEC 27005 is tempting because incidents relate to risk, but it guides risk management rather than IT service operations.",
+   "hook": "ITIL runs the service; others guard or design it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0020",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "The board asks the CISO to prove that IT investments are aligned with enterprise goals and that governance is separated from management. The CISO selects a framework with a goals cascade and distinct governance and management objectives (EDM, APO, BAI, DSS, MEA). Which framework is this?",
+   "options": [
+    "NIST CSF 2.0",
+    "ITIL 4",
+    "ISO/IEC 27001",
+    "COBIT 2019"
+   ],
+   "answer": 3,
+   "explanation": "COBIT 2019 separates governance (Evaluate, Direct, Monitor) from management objectives (APO, BAI, DSS, MEA) and uses a goals cascade to align IT with enterprise goals. ITIL 4 focuses on service value rather than governance of enterprise IT.",
+   "trap": "ITIL 4 is tempting because it is also an IT management framework, but it does not use the EDM/APO/BAI/DSS/MEA domains.",
+   "hook": "EDM governs; APO, BAI, DSS, and MEA manage.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0021",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "During a gap assessment, auditors find that a company's ISMS lacks a documented list showing which Annex A controls apply and why others are excluded. Which ISO/IEC 27001 artifact is MISSING?",
+   "options": [
+    "Statement of Applicability",
+    "Risk acceptance memo",
+    "Service level agreement",
+    "Business impact analysis"
+   ],
+   "answer": 0,
+   "explanation": "The Statement of Applicability lists necessary controls, justification for inclusion or exclusion, and implementation status, and it is required by ISO/IEC 27001. A risk acceptance memo documents residual risk decisions but not control applicability.",
+   "trap": "Risk acceptance memo is tempting because exclusions relate to risk, but it does not serve as the required control inventory.",
+   "hook": "No SoA, no certification.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0022",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Definition",
+   "stem": "A security team is mapping its existing controls to a framework so that a profile can show the current state versus the desired target state, and then plan prioritized gap closure. Which NIST CSF concept supports this?",
+   "options": [
+    "Service value chain",
+    "Current Profile and Target Profile",
+    "Statement of Applicability",
+    "Authorization to Operate package"
+   ],
+   "answer": 1,
+   "explanation": "NIST CSF uses Current and Target Profiles to describe present outcomes and desired outcomes, and the gap analysis between them drives prioritization. An ATO package belongs to the RMF authorization step.",
+   "trap": "The ATO package is tempting because it documents control status, but it supports a system authorization decision rather than gap-based planning.",
+   "hook": "Profile where you are, profile where you aim, close the gap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0023",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Process",
+   "stem": "A SaaS provider wants an externally verifiable attestation that its ISMS meets an international standard, because customers in Europe demand it in contracts. Which action is the BEST first step in scoping the effort?",
+   "options": [
+    "Purchase a SIEM and begin collecting logs",
+    "Adopt ITIL 4 practices across all IT teams",
+    "Complete the NIST RMF Authorize step",
+    "Define the ISMS scope and context, including interested parties and boundaries"
+   ],
+   "answer": 3,
+   "explanation": "ISO/IEC 27001 requires the organization to determine context, interested parties, and ISMS scope before risk assessment and controls. Buying tools first may leave controls that do not match scope or risk.",
+   "trap": "Buying a SIEM is tempting because it feels like tangible progress, but tooling should follow scope and risk assessment.",
+   "hook": "Scope first, controls second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d1-g0024",
+   "domain": 1,
+   "topic": "Governance frameworks",
+   "tags": [
+    "Governance frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A defense contractor must obtain an Authorization to Operate for an internal system. The authorizing official reviews the security assessment report, plan of action and milestones (POA&M), and the system security plan. Which framework defines this package and decision?",
+   "options": [
+    "SABSA contextual layer",
+    "ISO/IEC 27001 certification audit",
+    "NIST Risk Management Framework",
+    "COBIT 2019 design factors"
+   ],
+   "answer": 2,
+   "explanation": "The NIST RMF Authorize step has the authorizing official review the SSP, SAR, and POA&M to decide whether risk is acceptable. ISO/IEC 27001 certification is performed by an accredited auditor and does not use an ATO.",
+   "trap": "ISO/IEC 27001 certification is tempting because it also involves audit evidence, but it does not produce an authorizing official's ATO.",
+   "hook": "SSP, SAR, POA&M: the RMF's ATO trio.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0001",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A payment API runs behind a Layer 4 load balancer. After a deployment, users report being logged out randomly. The application stores session state in local memory on each node, and the balancer uses round-robin. The team cannot change the application this quarter. Which change BEST resolves the issue while preserving load distribution?",
+   "options": [
+    "Add a third node to the pool to dilute the failures",
+    "Enable source-IP persistence (session affinity) on the load balancer pool",
+    "Reduce the health check interval from 30 seconds to 5 seconds",
+    "Switch the algorithm to least-connections without persistence"
+   ],
+   "answer": 1,
+   "explanation": "Session affinity pins each client to the node that holds its in-memory session, fixing the logouts without code changes. Least-connections still sends consecutive requests to different nodes, so sessions remain lost.",
+   "trap": "Least-connections sounds like a smarter algorithm, but it does not keep a client on the same node.",
+   "hook": "Local session state needs sticky routing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0002",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Scenario",
+   "stem": "An architect is designing a database tier for a system with an RTO of near zero and an RPO of zero for committed transactions. Two data centers are 15 km apart on dedicated dark fiber. Which replication design BEST meets the requirement?",
+   "options": [
+    "Synchronous replication to the secondary site with automatic failover",
+    "Asynchronous replication with 5-minute log shipping",
+    "Nightly snapshot replication to object storage in another region",
+    "Weekly full backups to tape stored offsite"
+   ],
+   "answer": 0,
+   "explanation": "Synchronous replication commits writes at both sites before acknowledging, giving zero data loss, and the short distance keeps latency acceptable. Asynchronous log shipping leaves a window of lost transactions.",
+   "trap": "Asynchronous replication is tempting because it is cheaper and common, but it cannot guarantee an RPO of zero.",
+   "hook": "Zero RPO means write twice before you say done.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0003",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the difference between an active-active and an active-passive high-availability configuration?",
+   "options": [
+    "Active-active keeps a standby idle, while active-passive serves traffic from all nodes",
+    "Active-active requires geographic separation, while active-passive must be in one rack",
+    "Active-active serves traffic from all nodes simultaneously, while active-passive keeps a standby node idle until the primary fails",
+    "Active-active replicates only configuration, while active-passive replicates data and configuration"
+   ],
+   "answer": 2,
+   "explanation": "In active-active every node handles production load, improving capacity and failover speed; active-passive holds a standby that takes over on failure. The reversed definition is a common mix-up.",
+   "trap": "The reversed definition is tempting because 'passive' is easily confused with 'primary serving traffic'.",
+   "hook": "Active-active shares the load; active-passive waits its turn.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0004",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A two-node firewall cluster in active-passive mode logs the following on both nodes:\n\nHA: heartbeat lost on ha1 (peer 10.0.0.2)\nHA: node fw-a state ACTIVE\nHA: node fw-b state ACTIVE\n\nThe heartbeat uses a single crossover cable, which was unplugged during maintenance. Internet traffic is now intermittently failing. What condition has occurred, and what is the BEST preventive design change?",
+   "options": [
+    "Cascading failure; add more nodes to the cluster",
+    "Replay attack; enable MACsec on the heartbeat link",
+    "Route flapping; increase the BGP hold timer",
+    "Split-brain; add redundant heartbeat links and a quorum or witness mechanism"
+   ],
+   "answer": 3,
+   "explanation": "Both nodes believe they are active because they lost the heartbeat, which is split-brain. Redundant heartbeat paths plus quorum or a witness prevent both nodes from claiming the active role. Adding nodes alone does not fix the loss of heartbeat communication.",
+   "trap": "Cascading failure seems plausible since one failure caused wider impact, but the logs show two nodes both claiming the active role.",
+   "hook": "Two kings, one throne: split-brain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0005",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A company hosts a customer portal in one cloud region. Leadership requires that the portal survive the loss of an entire region with minimal downtime and wants to avoid paying for fully duplicated idle capacity. Which approach BEST balances these needs?",
+   "options": [
+    "Pilot light or warm standby in a second region with automated DNS or traffic-manager failover",
+    "Rely on daily cross-region backups restored manually after an outage",
+    "Purchase a larger instance size in the existing region",
+    "Deploy additional instances in a second availability zone of the same region"
+   ],
+   "answer": 0,
+   "explanation": "A pilot light or warm standby in another region protects against regional failure at reduced cost and with fast scale-up. Multiple availability zones in the same region do not survive a region-wide outage.",
+   "trap": "Multi-AZ is tempting because it is a recognized HA practice, but it does not cover regional loss.",
+   "hook": "Region-wide risk needs region-wide distance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0006",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A load balancer pool shows the following health-check configuration for three web servers:\n\nprotocol: TCP\nport: 443\ninterval: 10s\nunhealthy_threshold: 3\n\nDuring an incident, the web application on one server returned HTTP 500 errors for all requests, yet it continued to receive traffic. The TLS listener was still accepting connections. What change would BEST fix the gap?",
+   "options": [
+    "Switch the pool algorithm to IP hash",
+    "Use an application-layer HTTPS health check against a status endpoint and require a 200 response",
+    "Lower the interval to 1 second on the TCP check",
+    "Increase the unhealthy threshold to 10"
+   ],
+   "answer": 1,
+   "explanation": "A TCP check only confirms the port accepts connections, so a failing application still looks healthy. An HTTPS check validating the response code detects the application fault. Faster TCP polling would still pass because the listener is open.",
+   "trap": "Shortening the interval feels like faster detection, but the check itself cannot see application errors.",
+   "hook": "An open port is not a working app.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0007",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Comparison",
+   "stem": "A security architect must choose between a load balancer that terminates TLS and one that passes TLS through to backend servers. The WAF in front of the application needs to inspect HTTP request bodies for injection attempts. Which design meets this requirement?",
+   "options": [
+    "Move to UDP-based balancing to reduce overhead",
+    "Use a Layer 4 balancer with source-IP persistence only",
+    "Terminate TLS at the load balancer or WAF, then re-encrypt to the backend servers",
+    "Use TLS passthrough so the load balancer forwards encrypted traffic untouched"
+   ],
+   "answer": 2,
+   "explanation": "The WAF can only inspect HTTP content it can decrypt, so TLS must be terminated at an inspecting device, ideally with re-encryption to preserve confidentiality internally. Passthrough keeps the payload opaque to the WAF.",
+   "trap": "Passthrough is attractive for end-to-end encryption, but it blinds the WAF to request contents.",
+   "hook": "You cannot inspect what you cannot decrypt.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0008",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Calculation",
+   "stem": "A SaaS provider's SLA promises 99.99% availability. Using a 30-day month (43,200 minutes), approximately how much downtime per month is allowed before the SLA is breached?",
+   "options": [
+    "About 7.2 hours",
+    "About 43 minutes",
+    "About 26 seconds",
+    "About 4.3 minutes"
+   ],
+   "answer": 3,
+   "explanation": "0.01% of 43,200 minutes is 4.32 minutes. The 43-minute figure corresponds to 99.9%, a frequent off-by-one-nine error.",
+   "trap": "The 43-minute answer is tempting because it matches three nines, which candidates often confuse with four.",
+   "hook": "Four nines, four minutes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0009",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Scenario",
+   "stem": "After a hardware failure, a storage array running RAID 5 with six disks lost one drive and is rebuilding. During the rebuild a second drive fails, and the volume goes offline. The business requires tolerance of two simultaneous disk failures on large-capacity drives. Which configuration BEST addresses this?",
+   "options": [
+    "RAID 0 across more disks",
+    "RAID 6 with hot spares",
+    "RAID 5 with a larger stripe size",
+    "RAID 1 across only two disks"
+   ],
+   "answer": 1,
+   "explanation": "RAID 6 uses dual parity and survives any two concurrent drive failures, and hot spares shorten the rebuild exposure. RAID 5 only tolerates one failure regardless of stripe size, RAID 0 has no redundancy, and a two-disk RAID 1 mirror cannot survive two failures.",
+   "trap": "Tuning RAID 5 stripe size seems like a fix, but it changes performance, not fault tolerance.",
+   "hook": "Two failures need two parity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0010",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A global retailer wants users routed to the nearest healthy data center and automatically redirected if a site's health probe fails. The solution must work without changing client software. Which technology BEST provides this?",
+   "options": [
+    "A single anycast-free VIP at the headquarters data center",
+    "A static hosts file entry on each client",
+    "Geo-aware DNS load balancing with health monitoring and a low TTL",
+    "Manual BGP prepending performed by the on-call engineer"
+   ],
+   "answer": 2,
+   "explanation": "Geo-aware DNS with health checks returns records for the closest healthy site, and a low TTL speeds redirection after failure. A single VIP at one site gives no geographic resilience.",
+   "trap": "Manual BGP prepending is a real traffic-engineering tool, but it is not automatic or health-driven.",
+   "hook": "Let DNS steer around the dead site.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0011",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Definition",
+   "stem": "Which failure scenario is a cluster quorum mechanism primarily designed to prevent?",
+   "options": [
+    "Unauthorized privilege escalation by a cluster administrator",
+    "Expired certificates on cluster management interfaces",
+    "Excessive east-west latency between application tiers",
+    "Partitioned nodes independently accepting writes and corrupting shared data"
+   ],
+   "answer": 3,
+   "explanation": "Quorum requires a majority of votes before a partition can operate, so a minority group stops serving and avoids conflicting writes. It does not address latency, certificate lifecycle, or privilege abuse.",
+   "trap": "Candidates pick the privilege answer because 'quorum' sounds like an authorization vote, but it is an availability and consistency control.",
+   "hook": "No majority, no writes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0012",
+   "domain": 2,
+   "topic": "Resilient and high-availability architecture",
+   "tags": [
+    "Resilient and high-availability architecture"
+   ],
+   "style": "Process",
+   "stem": "A team plans a failover test of its primary data center to the DR site. The service supports payroll processing, and the next payroll run is in three days. Which action should the team take FIRST?",
+   "options": [
+    "Validate the test plan, rollback criteria, and recent backups, and get stakeholder approval for a scheduled window",
+    "Run the test during the payroll run to prove capacity under load",
+    "Shut down the primary site immediately to measure true RTO",
+    "Skip the test and rely on vendor documentation of failover capability"
+   ],
+   "answer": 0,
+   "explanation": "A controlled test begins with an approved plan, rollback criteria, and confirmed backups so that the exercise does not itself cause an outage. An unannounced shutdown risks the payroll run and violates change control.",
+   "trap": "Abruptly shutting down the primary seems like the most realistic test, but it skips planning and risks production impact.",
+   "hook": "Test failover on purpose, not by surprise.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0013",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Definition",
+   "stem": "A security architect is designing a Zero Trust deployment based on NIST SP 800-207. Access requests from a user's laptop to an internal HR application must be evaluated against identity, device posture, and risk signals before a session is allowed. Which component is responsible for making the allow or deny decision and instructing the enforcement point?",
+   "options": [
+    "Policy engine, working with the policy administrator as the policy decision point",
+    "Policy enforcement point deployed in front of the HR application",
+    "Continuous diagnostics and mitigation (CDM) system that supplies asset data",
+    "Public key infrastructure that issues device certificates"
+   ],
+   "answer": 0,
+   "explanation": "In NIST SP 800-207, the policy decision point consists of the policy engine (grants or denies) and the policy administrator (configures the path). The PEP only enforces the decision, and CDM and PKI are supporting data sources, not decision makers.",
+   "trap": "Choosing the policy enforcement point is tempting because it is the component that actually blocks or allows traffic, but it carries out decisions rather than making them.",
+   "hook": "Engine decides, administrator instructs, enforcer obeys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0014",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Scenario",
+   "stem": "After a user authenticates with MFA at 08:00, a Zero Trust gateway logs the following at 10:42: 'session=8841 user=jlee device=LT-2231 posture=FAIL reason=EDR_agent_stopped action=REVOKE_TOKEN'. Which Zero Trust principle does this log entry best demonstrate?",
+   "options": [
+    "Single sign-on across federated applications",
+    "Continuous verification of trust throughout the session",
+    "Defense in depth using layered perimeter controls",
+    "Least privilege through role-based access control"
+   ],
+   "answer": 1,
+   "explanation": "The session was revoked mid-stream because device posture changed, showing trust is re-evaluated continuously rather than granted once at login. Least privilege concerns the scope of access, not re-evaluation of a live session.",
+   "trap": "Least privilege is tempting because access was reduced, but the trigger here was a change in posture signal over time, not the permission scope.",
+   "hook": "Authenticate once, verify always.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0015",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A company has a flat data center network where a compromised web server was used to reach a database server on TCP 1433 and then pivot to a file server over SMB. The architect wants to prevent this kind of east-west movement even between servers in the same VLAN. Which approach BEST meets the requirement?",
+   "options": [
+    "Increase the DHCP lease time and reassign servers to a larger subnet",
+    "Add a perimeter next-generation firewall with stricter inbound rules at the internet edge",
+    "Deploy a network TAP and send traffic to a SIEM for weekly review",
+    "Implement host-based or workload-level microsegmentation with default-deny policies between workloads"
+   ],
+   "answer": 3,
+   "explanation": "Microsegmentation enforces policy at the workload level, so even same-VLAN traffic is denied unless explicitly allowed. A perimeter firewall does not see east-west traffic inside the segment.",
+   "trap": "The perimeter NGFW is tempting because firewalls are the familiar control, but it only filters north-south traffic and cannot stop lateral movement within a VLAN.",
+   "hook": "Shrink the blast radius down to the workload.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0016",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes microsegmentation from traditional VLAN-based network segmentation?",
+   "options": [
+    "Microsegmentation replaces authentication by trusting any traffic from internal subnets",
+    "Microsegmentation relies on physical switch ports to separate each device",
+    "Microsegmentation applies granular policy per workload or application, independent of IP subnet or VLAN boundaries",
+    "Microsegmentation only filters traffic entering from the internet"
+   ],
+   "answer": 2,
+   "explanation": "Microsegmentation uses identity, labels, or workload attributes to enforce fine-grained policy regardless of the network topology. VLANs segment at a coarse Layer 2 level and typically permit traffic freely within the VLAN.",
+   "trap": "The physical-port option is tempting because it sounds like fine-grained separation, but microsegmentation is typically software-defined and not tied to ports.",
+   "hook": "VLANs fence the yard; microsegmentation locks every door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0017",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A Zero Trust access policy for a finance application currently reads: 'Allow if user in group Finance AND source IP in 10.0.0.0/8'. An incident review shows that an attacker with stolen credentials accessed the app from an infected corporate workstation. Which change BEST aligns the policy with Zero Trust?",
+   "options": [
+    "Add conditions for device compliance and managed-device certificate, plus a risk score from user behavior analytics",
+    "Move the application to a different VLAN with an ACL on the core switch",
+    "Expand the allowed source range to include VPN pools so users are treated consistently",
+    "Require a longer password and rotate it every 30 days"
+   ],
+   "answer": 0,
+   "explanation": "Zero Trust policies should evaluate multiple signals such as device health, identity strength, and behavioral risk rather than network location. Password changes do not address trust in the device or the session context.",
+   "trap": "Stronger passwords seem logical for stolen credentials, but they do not address implicit trust placed in the internal network and an unverified device.",
+   "hook": "Location is not trust; signals are.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0018",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Comparison",
+   "stem": "A team is rolling out Zero Trust Network Access (ZTNA) to replace a full-tunnel VPN. Which outcome is the primary security advantage of ZTNA over the legacy VPN?",
+   "options": [
+    "Users no longer need to authenticate after the initial connection",
+    "All remote traffic is routed through the data center for inspection",
+    "Internal applications become reachable directly from the internet for convenience",
+    "Users are granted access to specific applications rather than being placed on the entire internal network"
+   ],
+   "answer": 3,
+   "explanation": "ZTNA brokers per-application, per-session access, so a compromised endpoint cannot scan or move laterally across the network. A traditional VPN typically assigns a network-level address with broad reach.",
+   "trap": "Routing all traffic through the data center is tempting because it resembles inspection, but that describes full-tunnel VPN behavior, not ZTNA's app-level brokering.",
+   "hook": "VPN opens the building; ZTNA opens one door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0019",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Scenario",
+   "stem": "During a Zero Trust pilot, an engineer reviews this proxy log: 'src=10.20.4.15 dst=app-pay.corp:443 identity=svc-batch device_cert=none decision=ALLOW policy=legacy-internal-trust'. The engineer wants to find policy gaps. What is the MOST significant concern in this entry?",
+   "options": [
+    "The source address is in a private RFC 1918 range",
+    "The destination uses TCP 443, which is not permitted in Zero Trust",
+    "A fallback policy is granting access based on internal network trust without device or strong identity validation",
+    "The decision was logged, which exposes the policy details"
+   ],
+   "answer": 2,
+   "explanation": "The decision relied on a legacy implicit-trust policy while no device certificate was presented, which contradicts Zero Trust verification. Private addresses and TLS on 443 are normal and not themselves problems.",
+   "trap": "Flagging the private source address is tempting for those who equate internal IPs with risk, but the real issue is the policy allowing access without verification.",
+   "hook": "Hunt the legacy allow-any rule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0020",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Process",
+   "stem": "An organization wants its Zero Trust access decisions to be faster and better informed by consuming signals from endpoint detection, identity provider risk events, and threat intelligence. Which design element BEST supports this?",
+   "options": [
+    "Hard-coding allowed IP addresses into each application's configuration",
+    "Integrating those sources as inputs to the policy engine's trust algorithm through APIs",
+    "Using a shared local administrator account across all enforcement points",
+    "Disabling logging on the PEP to reduce latency"
+   ],
+   "answer": 1,
+   "explanation": "In NIST SP 800-207, the policy engine makes the access decision. It ingests contextual data sources through integrations and applies its trust algorithm to produce decisions, and the PEP only enforces them. Static IP lists remove the dynamic context that Zero Trust depends on.",
+   "trap": "Hard-coded IP allowlists are tempting for speed and simplicity, but they are static and ignore identity and device risk.",
+   "hook": "Feed the brain, then the gate obeys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0021",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Process",
+   "stem": "A security team deploys microsegmentation in a production environment for the first time. Which step should be performed FIRST to avoid outages when enforcement begins?",
+   "options": [
+    "Remove all existing firewall rules to prevent conflicts",
+    "Run in monitor-only mode to map actual application flows and build policies from observed traffic",
+    "Enable default-deny enforcement on all workloads immediately",
+    "Disable host-based agents to simplify troubleshooting"
+   ],
+   "answer": 1,
+   "explanation": "Observing real dependencies in a non-blocking mode lets the team build accurate allow rules before switching to enforcement. Immediate default-deny risks breaking undocumented flows.",
+   "trap": "Enabling default-deny immediately matches the end goal of Zero Trust, but doing it before mapping flows causes outages.",
+   "hook": "Map first, then lock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0022",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A user signs in from the corporate office in Denver, and 20 minutes later the identity provider records a sign-in with the same account from an unmanaged device in another country. The Zero Trust policy uses adaptive access. What is the MOST appropriate automated response?",
+   "options": [
+    "Wait for the user's annual access review before taking action",
+    "Add the foreign IP address to the corporate trusted-location list",
+    "Raise the risk score and require step-up authentication or block the session until the device is verified",
+    "Allow both sessions because the credentials are valid"
+   ],
+   "answer": 2,
+   "explanation": "Impossible travel combined with an unmanaged device increases risk, and adaptive policy should step up authentication or deny. Valid credentials alone are not sufficient in Zero Trust.",
+   "trap": "Allowing the session because credentials are valid is tempting, but Zero Trust treats valid credentials as only one signal.",
+   "hook": "Risk rises, access tightens.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0023",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Definition",
+   "stem": "In a Zero Trust architecture, what is the primary role of the policy enforcement point (PEP)?",
+   "options": [
+    "To store the enterprise's public key infrastructure root certificates",
+    "To compute the trust score for each requester using threat intelligence feeds",
+    "To define the organization's data classification levels",
+    "To enable, monitor, and terminate connections between a subject and an enterprise resource based on decisions it receives"
+   ],
+   "answer": 3,
+   "explanation": "The PEP is the gatekeeper that opens, watches, and closes sessions according to instructions from the policy decision point. Computing trust scores is the policy engine's function.",
+   "trap": "Trust score computation is tempting because it sounds like a central Zero Trust task, but that belongs to the policy engine within the decision point.",
+   "hook": "The PEP is the bouncer, not the judge.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d2-g0024",
+   "domain": 2,
+   "topic": "Zero Trust architecture",
+   "tags": [
+    "Zero Trust architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A company must give a third-party contractor access to a single internal ticketing application for 30 days from an unmanaged laptop. Which solution BEST fits Zero Trust principles while limiting risk?",
+   "options": [
+    "Provide ZTNA or a clientless reverse-proxy portal with MFA, scoped to that application, and an expiring policy",
+    "Issue a site-to-site VPN into the corporate network with a shared account",
+    "Grant a permanent domain account with membership in the IT Support group",
+    "Place the contractor's laptop in the server VLAN for easier troubleshooting"
+   ],
+   "answer": 0,
+   "explanation": "Application-scoped, MFA-protected, time-bound access limits exposure even though the device is unmanaged. A site-to-site VPN with a shared account gives broad network reach and no individual accountability.",
+   "trap": "The VPN option is tempting because it is a common way to connect third parties, but it grants network-level access and breaks least privilege.",
+   "hook": "One app, one contractor, one expiry date.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0001",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Scenario",
+   "stem": "A security engineer reviews a Windows 11 endpoint build. The organization wants only software signed by approved publishers or located in protected directories to run, and wants to block unsigned executables dropped into user-writable paths such as %APPDATA%. Which control BEST meets this requirement?",
+   "options": [
+    "An application allow list policy using publisher and path rules, such as App Control for Business or AppLocker",
+    "A host-based firewall rule set that blocks all outbound traffic on ports other than 80 and 443",
+    "A signature-based antivirus scan scheduled nightly with quarantine of detected files",
+    "A group policy that disables removable storage devices on all endpoints"
+   ],
+   "answer": 0,
+   "explanation": "Allow listing with publisher and path rules permits only trusted code to execute and blocks unsigned binaries in user-writable folders. Disabling removable media addresses only one delivery vector and does not stop malware downloaded or dropped by other means.",
+   "trap": "Disabling removable storage is tempting because USB malware is common, but it does nothing about executables dropped into %APPDATA% by a browser or script.",
+   "hook": "Allow list: if it's not on the guest list, it doesn't run.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0002",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Definition",
+   "stem": "After a firmware-level rootkit incident, a team wants to ensure that on every boot each component from firmware through the OS loader is verified against trusted signatures before it executes, and that the OS loader will not run if verification fails. Which feature provides this?",
+   "options": [
+    "BitLocker with a startup PIN only",
+    "Windows Defender Credential Guard",
+    "A BIOS administrator password",
+    "UEFI Secure Boot with enrolled trusted keys"
+   ],
+   "answer": 3,
+   "explanation": "Secure Boot validates the digital signatures of boot components (firmware drivers, bootloader) against keys stored in the UEFI db and blocks untrusted ones. BitLocker protects data at rest and does not validate boot code signatures in this way.",
+   "trap": "BitLocker with a PIN seems boot-related, but it protects confidentiality of the disk, not signature validation of boot components.",
+   "hook": "Secure Boot checks the signature before the code gets to run.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0003",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Judgment",
+   "stem": "An EDR console shows the following on a finance workstation:\n\nParent: WINWORD.EXE -> Child: cmd.exe -> Child: powershell.exe -enc JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAA...\nOutbound: powershell.exe -> 203.0.113.45:443\n\nWhich action should the analyst take FIRST?",
+   "options": [
+    "Ask the user to reboot the machine and rerun the antivirus scan",
+    "Network-isolate the host using the EDR containment feature, then collect volatile data",
+    "Block 203.0.113.45 at the perimeter firewall and close the ticket",
+    "Reimage the workstation immediately and restore from backup"
+   ],
+   "answer": 1,
+   "explanation": "A Word document spawning an encoded PowerShell session that beacons out indicates likely macro-based compromise; isolating through EDR halts command and control while preserving memory and artifacts for investigation. Reimaging first destroys volatile evidence and does not scope the incident.",
+   "trap": "Reimaging feels decisive, but it destroys evidence and skips scoping lateral movement or credential theft.",
+   "hook": "Contain first, then collect, then clean.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0004",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Scenario",
+   "stem": "A company builds a hardened Linux server image from a CIS Benchmark and wants to prove that deployed servers have not drifted from that baseline over time. Which approach is BEST?",
+   "options": [
+    "Rely on the initial image build date as evidence of ongoing compliance",
+    "Perform an annual manual review of the server administrator's documentation",
+    "Run automated configuration compliance scans, such as OpenSCAP, against the approved baseline on a schedule",
+    "Run a vulnerability scan only when new CVEs are published"
+   ],
+   "answer": 2,
+   "explanation": "Scheduled automated compliance scanning compares live configuration to the secure baseline and detects drift. Vulnerability scans focus on missing patches and known flaws rather than whether settings match the baseline.",
+   "trap": "A vulnerability scan seems sufficient, but it does not verify that hardening settings match the benchmark.",
+   "hook": "A baseline unchecked is a baseline forgotten.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0005",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes EDR from traditional signature-based antivirus?",
+   "options": [
+    "EDR only scans files at rest on a schedule, while antivirus monitors process behavior in real time",
+    "EDR replaces the need for patching because it blocks all exploits",
+    "EDR continuously records endpoint telemetry and uses behavioral detection to support investigation and response, while antivirus mainly matches known file signatures",
+    "EDR operates exclusively at the network perimeter, while antivirus runs on endpoints"
+   ],
+   "answer": 2,
+   "explanation": "EDR collects process, file, registry and network telemetry and enables behavioral detection, threat hunting, and response actions such as isolation. Traditional antivirus relies primarily on signatures and offers limited investigation capability.",
+   "trap": "The option reversing the descriptions tempts candidates who recall that antivirus 'scans files' but misattribute scheduled scanning to EDR.",
+   "hook": "AV matches the known; EDR watches the behavior.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0006",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Scenario",
+   "stem": "An administrator deploys an allow list in a pilot. Users now report that a legitimate internally developed tool, updated weekly by developers, is blocked after every release. The tool is not signed and its hash changes each build. What is the BEST way to keep the allow list effective with the LEAST administrative overhead?",
+   "options": [
+    "Sign the builds with an internal code-signing certificate and create a publisher rule for that certificate",
+    "Switch the policy to audit-only mode permanently",
+    "Add the tool's entire install directory to an exclusion that allows any user to write to it",
+    "Create a new file hash rule manually after each weekly release"
+   ],
+   "answer": 0,
+   "explanation": "Code signing in the build pipeline lets a single publisher rule cover all future releases without per-build rule updates. Hash rules break with each rebuild, and a user-writable allowed path lets attackers drop malware there.",
+   "trap": "Hash rules seem precise and secure, but they require constant maintenance since every build changes the hash.",
+   "hook": "Sign once, trust every release.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0007",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Process",
+   "stem": "A security engineer inspects a Linux workstation and runs:\n\n$ mokutil --sb-state\nSecureBoot disabled\n\nThe hardening standard requires Secure Boot. What is the MOST appropriate next step?",
+   "options": [
+    "Enable full-disk encryption and leave the firmware settings unchanged",
+    "Enable Secure Boot in UEFI firmware settings, ensure the bootloader and kernel modules are signed, and protect the firmware with an administrator password",
+    "Disable the TPM to prevent boot configuration tampering",
+    "Install an additional antivirus agent on the workstation"
+   ],
+   "answer": 1,
+   "explanation": "Secure Boot is enabled in UEFI, and signed components must be in place so the system boots; a firmware password prevents users from simply turning it off again. Disk encryption does not make the boot chain verified.",
+   "trap": "Full-disk encryption is a standard hardening item and so seems relevant, but it does not enforce signature checks on boot components.",
+   "hook": "Flip it on in UEFI, then lock the firmware door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0008",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Definition",
+   "stem": "During a hardening review, an auditor finds a Windows server with SMBv1 enabled, the Print Spooler service running, and no role requiring either. Which hardening principle is MOST directly violated?",
+   "options": [
+    "Separation of duties between administrators",
+    "Defense in depth through network segmentation",
+    "Least privilege for standard user accounts",
+    "Reducing the attack surface by disabling unnecessary services and protocols"
+   ],
+   "answer": 3,
+   "explanation": "Unneeded services and legacy protocols such as SMBv1 expand the attack surface and have been exploited by wormable attacks. Segmentation and least privilege are valuable but do not address leaving unnecessary components enabled.",
+   "trap": "Least privilege is tempting because it is a favorite hardening principle, but the finding concerns unneeded services rather than account permissions.",
+   "hook": "If it isn't needed, turn it off.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0009",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Scenario",
+   "stem": "A laptop fleet uses TPM-backed measured boot. The security team wants a remote service to decide whether a device may reach internal resources based on proof that its boot components were not altered. Which capability is required?",
+   "options": [
+    "Wake-on-LAN configuration for remote management",
+    "Remote attestation using TPM platform configuration register (PCR) measurements",
+    "Client-side VPN split tunneling",
+    "Local administrator password rotation"
+   ],
+   "answer": 1,
+   "explanation": "Measured boot records hashes of boot components in TPM PCRs, and remote attestation lets a verifier check signed measurements to assess device health before granting access. Password rotation addresses credential risk, not boot integrity.",
+   "trap": "Local admin password rotation is a recognized hardening control, but it offers no proof of boot-chain integrity.",
+   "hook": "Measure the boot, attest the truth.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0010",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Scenario",
+   "stem": "An EDR alert shows the following:\n\nProcess: svchost.exe (PID 4120)\nParent: explorer.exe\nUser: jsmith\nAction: OpenProcess lsass.exe with PROCESS_VM_READ\n\nsvchost.exe normally runs as a child of services.exe under SYSTEM. Which conclusion is MOST supported?",
+   "options": [
+    "The process is likely masquerading as svchost.exe and attempting credential dumping from LSASS memory",
+    "The process is a normal Windows service performing routine startup tasks",
+    "The activity indicates a failed print job in the spooler service",
+    "The alert is a false positive because LSASS access is always legitimate for system processes"
+   ],
+   "answer": 0,
+   "explanation": "A genuine svchost.exe is launched by services.exe, not explorer.exe, and a user-context process reading LSASS memory is a classic credential dumping indicator. Treating the activity as routine ignores the anomalous parent and context.",
+   "trap": "The name svchost.exe looks familiar and trusted, so candidates assume it is benign without checking parent process and user context.",
+   "hook": "Right name, wrong parent: suspect it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0011",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Judgment",
+   "stem": "Which control would BEST reduce the risk of an attacker loading a vulnerable but legitimately signed kernel driver to disable EDR protections on Windows endpoints?",
+   "options": [
+    "Increase the password complexity requirements for local accounts",
+    "Configure DNS filtering for known malicious domains",
+    "Enforce a driver block list and hypervisor-protected code integrity (HVCI) policies",
+    "Enable screen lock after five minutes of inactivity"
+   ],
+   "answer": 2,
+   "explanation": "Driver block lists and HVCI-based code integrity restrict which kernel drivers can load, countering bring-your-own-vulnerable-driver attacks even when the driver carries a valid signature. DNS filtering addresses network destinations, not local driver loading.",
+   "trap": "Signature validity makes the driver appear trustworthy, so candidates pick network controls instead of restricting driver loading.",
+   "hook": "Signed isn't safe: block the bad drivers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0012",
+   "domain": 3,
+   "topic": "Endpoint and host hardening",
+   "tags": [
+    "Endpoint and host hardening"
+   ],
+   "style": "Comparison",
+   "stem": "A team compares two approaches for deploying an application allow list to 5,000 endpoints. Approach A enforces the policy immediately. Approach B first runs the policy in audit mode and reviews logs before enforcement. Which statement BEST describes why Approach B is generally recommended?",
+   "options": [
+    "Audit mode provides stronger protection than enforcement mode because it logs more events",
+    "Audit mode automatically adds every observed executable to the allow list safely",
+    "Audit mode removes the need to maintain the policy after deployment",
+    "Audit mode reveals legitimate software that would be blocked, allowing policy tuning before enforcement disrupts business operations"
+   ],
+   "answer": 3,
+   "explanation": "Running in audit mode records what would have been blocked so administrators can refine rules and avoid outages, then move to enforcement. Audit mode does not block anything, so it offers no protection by itself.",
+   "trap": "Logging more events sounds like better security, but audit mode does not prevent execution.",
+   "hook": "Audit first, enforce second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0013",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "A security engineer reviews attestation output from a Linux server before allowing it onto a sensitive VLAN. The verifier reports: 'PCR[0]=expected, PCR[4]=expected, PCR[7]=expected, PCR[10]=MISMATCH'. The platform uses UEFI Secure Boot and Linux IMA. Which conclusion is MOST accurate?",
+   "options": [
+    "The TPM hardware has failed, because a mismatched PCR always indicates a defective chip",
+    "Secure Boot keys have been tampered with, because PCR 10 records the contents of the db and dbx variables",
+    "The firmware and boot loader measurements are as expected, but a file measured by IMA at runtime differs from the baseline, so the host should be investigated",
+    "The UEFI firmware has been replaced with a malicious image, so the TPM must be cleared and ownership retaken"
+   ],
+   "answer": 2,
+   "explanation": "On Linux, IMA extends runtime file measurements into PCR 10, while PCR 0 covers firmware, PCR 4 the boot loader and PCR 7 Secure Boot policy. Since those are as expected, the deviation is in runtime-measured files; Secure Boot variable tampering would show in PCR 7.",
+   "trap": "Candidates pick the Secure Boot key tampering answer because Secure Boot is mentioned, but PCR 7 and not PCR 10 reflects that policy.",
+   "hook": "PCR 10 moves when IMA sees a file change.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0014",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "A company must protect the private key of its internal root CA. Auditors require that the key never exist in plaintext outside a tamper-resistant boundary, that signing operations be performed inside the boundary, and that administrators be able to back up the key only in wrapped form. Which solution BEST meets these requirements?",
+   "options": [
+    "A TPM 2.0 in an administrator's laptop with the key stored in an encrypted file on disk",
+    "An encrypted LUKS volume on the CA server unlocked with a passphrase at boot",
+    "A software key store protected by file permissions and a hardware-backed disk encryption feature",
+    "A network-attached HSM validated to FIPS 140-3 Level 3 with key wrapping for backup"
+   ],
+   "answer": 3,
+   "explanation": "An HSM generates and uses keys inside a tamper-resistant boundary and supports wrapped export for backup. A laptop TPM is bound to one machine and isn't designed for enterprise CA key lifecycle management, and disk encryption leaves the key in plaintext in memory and on the running host.",
+   "trap": "The TPM option is tempting because TPMs are hardware key protectors, but they are platform-bound and not built for shared, auditable CA signing.",
+   "hook": "Keys sign inside the HSM and leave only wrapped.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0015",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "After a firmware update, a Windows laptop with BitLocker using TPM-only protectors boots into the recovery screen requesting the 48-digit recovery key. No malware is suspected. What is the MOST likely cause?",
+   "options": [
+    "The disk encryption algorithm was downgraded from AES to DES by the update",
+    "The update changed boot-related measurements, so the PCR values no longer matched those sealed to the BitLocker key",
+    "The recovery key expired because it is valid for only 24 hours",
+    "The TPM was permanently locked out because the user entered a wrong PIN once"
+   ],
+   "answer": 1,
+   "explanation": "BitLocker seals the volume key to PCR values, and a firmware change alters those measurements so the TPM will not release the key. Suspending protection before planned firmware updates avoids this. A PIN lockout would not apply to a TPM-only protector.",
+   "trap": "The lockout answer is tempting because recovery prompts are often associated with failed authentication, but a TPM-only configuration has no PIN.",
+   "hook": "Change the measured boot chain and sealed keys stay sealed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0016",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Comparison",
+   "stem": "A security architect wants to ensure a boot loader and kernel are cryptographically verified before execution, and that unsigned code is blocked from running during boot. Which feature enforces this?",
+   "options": [
+    "UEFI Secure Boot",
+    "Remote attestation",
+    "Measured Boot",
+    "Full disk encryption"
+   ],
+   "answer": 0,
+   "explanation": "Secure Boot verifies signatures against trusted keys and refuses to run unsigned or untrusted boot components. Measured Boot only records measurements into the TPM and doesn't block anything by itself.",
+   "trap": "Measured Boot is the usual wrong pick because it sounds like verification, yet it records but does not enforce.",
+   "hook": "Secure Boot blocks; Measured Boot records.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0017",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud tenant processes regulated data on shared virtualized hosts and wants the data protected even from a compromised hypervisor or privileged host administrator while it is being processed in memory. Which technology BEST addresses this requirement?",
+   "options": [
+    "Full disk encryption on the host's storage volumes",
+    "TLS 1.3 between the application and its clients",
+    "A host-based firewall restricting management access",
+    "A hardware-based trusted execution environment such as Intel SGX or AMD SEV-SNP confidential computing"
+   ],
+   "answer": 3,
+   "explanation": "Confidential computing uses hardware-isolated, encrypted memory to protect data in use from the host OS and hypervisor. Disk encryption protects data at rest and TLS protects data in transit, so neither covers memory during processing.",
+   "trap": "Full disk encryption is chosen because it is the familiar encryption control, but it does not protect data in use.",
+   "hook": "Data in use needs a TEE.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0018",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "An administrator reviews the following output from a server's attestation agent:\n\nquote_signature: VALID\nnonce: a91f...c3 (matches request)\nAK certificate chain: trusted EK-rooted\nPCR[7]: 0x3b7e... (baseline 0x91d2...)\n\nWhat is the BEST interpretation?",
+   "options": [
+    "The PCR mismatch is expected, because PCR 7 changes on every boot",
+    "The quote is a replay because the nonce matches the request",
+    "The quote is authentic and fresh, but the Secure Boot policy measurement differs from baseline, so the host's state should be treated as untrusted",
+    "The attestation key is untrusted, so the PCR values cannot be evaluated"
+   ],
+   "answer": 2,
+   "explanation": "A valid signature, matching nonce and trusted chain show the quote is genuine and fresh, so the PCR 7 deviation is a real change in Secure Boot policy state. A matching nonce actually proves freshness rather than replay.",
+   "trap": "The replay answer is tempting because nonces relate to replay, but a nonce that matches the challenge indicates freshness.",
+   "hook": "Trust the quote, then judge the PCRs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0019",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Judgment",
+   "stem": "A manufacturer wants devices to run only firmware it has signed, even if an attacker gains physical access and reflashes the SPI flash chip. Which design provides the strongest guarantee?",
+   "options": [
+    "A hardware root of trust in immutable boot ROM that verifies each subsequent boot stage's signature",
+    "Storing the firmware in a read-only file system on the device's data partition",
+    "A BIOS administrator password required to enter setup",
+    "Verifying the firmware hash with a script launched by the operating system after boot"
+   ],
+   "answer": 0,
+   "explanation": "An immutable ROM root of trust starts a chain of trust that verifies each stage before it runs, so a reflashed image without a valid signature will not execute. A check performed by the OS occurs after untrusted code may already have run.",
+   "trap": "The BIOS password option is picked because it seems to block tampering, but it does not stop direct reflashing of the chip.",
+   "hook": "Trust must start in silicon that can't be rewritten.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0020",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Scenario",
+   "stem": "A team deploys 500 laptops and wants to prove each one is a genuine, specific device when it requests a VPN certificate, using a key that cannot be exported from the hardware. Which approach BEST accomplishes this?",
+   "options": [
+    "Embed a shared secret in the VPN client installer",
+    "Use TPM-backed keys and attestation based on the endorsement key to enroll certificates",
+    "Identify devices by MAC address in the enrollment request",
+    "Issue certificates with exportable private keys protected by a strong passphrase"
+   ],
+   "answer": 1,
+   "explanation": "A TPM generates non-exportable keys, and its endorsement key chain lets the enrollment service verify the key resides in genuine hardware. Exportable keys can be copied, and MAC addresses are trivially spoofed.",
+   "trap": "The shared secret appeals because it is simple to deploy, but one extracted copy lets any device impersonate all of them.",
+   "hook": "Non-exportable key, provable origin.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0021",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Judgment",
+   "stem": "A SOC analyst sees that a server's measured boot log contains an unexpected entry for an option ROM measured into PCR 2 after a new PCIe card was installed during an unapproved change window. What should be done FIRST?",
+   "options": [
+    "Clear the TPM to reset all PCR values to the baseline",
+    "Update the attestation baseline to include the new PCR 2 value",
+    "Quarantine the host and verify the option ROM and card against an approved hardware inventory",
+    "Disable Secure Boot so the card can initialize without errors"
+   ],
+   "answer": 2,
+   "explanation": "An unapproved device altering measurements warrants isolation and verification before the state is trusted. Accepting the new baseline or clearing the TPM would hide a possible hardware-based compromise.",
+   "trap": "Updating the baseline looks efficient, but it would legitimize an unapproved and possibly malicious component.",
+   "hook": "Investigate drift before you rebaseline it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0022",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Definition",
+   "stem": "Which TPM capability allows a disk encryption key to be released only when the platform is in a known-good configuration?",
+   "options": [
+    "Generating random numbers",
+    "Wrapping a key with the storage root key only",
+    "Extending a hash into the endorsement key",
+    "Sealing data to PCR values"
+   ],
+   "answer": 3,
+   "explanation": "Sealing binds data to specific PCR values, so the TPM unseals it only if the current measurements match. Wrapping alone does not enforce platform state, and PCRs are extended, not the endorsement key.",
+   "trap": "Key wrapping is tempting because it also uses the TPM to protect a key, but it lacks the platform-state condition.",
+   "hook": "Seal to state, release on match.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d3-g0023",
+   "domain": 3,
+   "topic": "Hardware and firmware security",
+   "tags": [
+    "Hardware and firmware security"
+   ],
+   "style": "Judgment",
+   "stem": "A payment processor must generate and store PIN-encryption keys so that no single employee can export or use them without oversight. Which HSM configuration BEST supports this?",
+   "options": [
+    "Assign one administrator the sole HSM password stored in a password manager",
+    "Enforce M-of-N quorum authentication using separate smart card holders for key export and administrative operations",
+    "Allow keys to be exported in plaintext to a secured file share",
+    "Run the HSM in a development mode to simplify key ceremonies"
+   ],
+   "answer": 1,
+   "explanation": "M-of-N quorum control with separate credential holders enforces split knowledge and dual control, so no single person can act alone. A single administrator password creates a single point of abuse.",
+   "trap": "The single-administrator option seems manageable with a password manager, but it removes dual control.",
+   "hook": "Many hands must turn the HSM key.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0001",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Scenario",
+   "stem": "A SIEM ingests Windows Security logs from 400 endpoints. The analyst needs a correlation rule that detects password spraying against Active Directory. Which rule logic is MOST effective?",
+   "options": [
+    "Alert when a single source IP generates Event ID 4625 failures against more than 20 distinct usernames within 10 minutes",
+    "Alert when any single account generates three Event ID 4625 failures within 5 minutes",
+    "Alert when any Event ID 4624 logon occurs outside business hours",
+    "Alert when Event ID 4740 account lockouts exceed 5 in a day across the domain"
+   ],
+   "answer": 0,
+   "explanation": "Password spraying tries a few passwords across many accounts, so the signal is one source failing against many distinct usernames in a short window. Per-account failure thresholds detect brute force, and spraying deliberately stays below them to avoid lockout.",
+   "trap": "Three failures on one account is the classic lockout-style rule, which is tempting but is aimed at brute force, not spraying.",
+   "hook": "Spraying is wide and shallow: count usernames per source, not failures per account.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0002",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Process",
+   "stem": "Firewall logs show timestamps in local time, a Linux syslog source uses UTC, and a SaaS application sends epoch milliseconds. Correlation rules spanning these sources keep missing events that occurred seconds apart. What should the engineer do FIRST?",
+   "options": [
+    "Normalize all timestamps to a single time standard such as UTC at ingestion and verify NTP synchronization on the sources",
+    "Increase the correlation window on every rule to 24 hours",
+    "Lower the log verbosity on the firewall to reduce event volume",
+    "Index each source into a separate data store and correlate manually"
+   ],
+   "answer": 0,
+   "explanation": "Reliable correlation requires consistent, accurate time across sources, achieved through normalization at parse time and clock synchronization. Widening windows hides the problem while inflating false positives.",
+   "trap": "Widening the correlation window seems to fix missed matches but degrades precision and does not correct the underlying skew.",
+   "hook": "No common clock, no correlation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0003",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Judgment",
+   "stem": "A SIEM rule for \"impossible travel\" generates dozens of daily alerts, most triggered by employees on the corporate VPN whose egress IPs geolocate to another country. Which tuning action BEST reduces false positives while preserving detection?",
+   "options": [
+    "Disable the rule until the VPN vendor changes its egress locations",
+    "Raise the alert severity so analysts triage it sooner",
+    "Enrich events with VPN egress IP ranges and exclude those ranges from the geolocation comparison, keeping the rule active for other sources",
+    "Whitelist all users in the sales department from the rule"
+   ],
+   "answer": 2,
+   "explanation": "Targeted enrichment and exclusion of known-good infrastructure removes the specific noise source while retaining coverage. Whitelisting whole user groups creates a blind spot attackers can exploit.",
+   "trap": "Whitelisting a department seems quick but removes detection for accounts that are likely targets.",
+   "hook": "Tune the noise source, not the coverage.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0004",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the difference between log parsing and log normalization in a SIEM pipeline?",
+   "options": [
+    "Parsing encrypts log data in transit, while normalization compresses it for storage",
+    "Parsing removes duplicate events, while normalization assigns severity scores",
+    "Parsing happens only at the analyst console, while normalization happens on the endpoint",
+    "Parsing extracts fields from raw log text, while normalization maps those fields to a common schema so events from different sources are comparable"
+   ],
+   "answer": 3,
+   "explanation": "Parsing breaks raw messages into fields; normalization maps them into a consistent taxonomy (for example, src_ip, user, action) so rules work across vendors. The other options describe unrelated functions.",
+   "trap": "Candidates confuse normalization with deduplication because both seem to clean data.",
+   "hook": "Parse to split, normalize to align.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0005",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews this search output from the SIEM:\n\n02:14:07 host=web01 proc=w3wp.exe child=cmd.exe cmdline=\"cmd /c whoami\"\n02:14:19 host=web01 proc=cmd.exe child=powershell.exe cmdline=\"powershell -enc SQBFAFgA...\"\n02:14:41 host=web01 proc=powershell.exe dst=203.0.113.50:443\n\nWhich correlation use case would have detected this activity chain earliest?",
+   "options": [
+    "A rule alerting on outbound traffic over TCP 443 from any server",
+    "A rule alerting when a web server worker process spawns a command interpreter",
+    "A rule alerting on all PowerShell executions across the enterprise",
+    "A rule alerting when disk usage on web01 exceeds 90 percent"
+   ],
+   "answer": 1,
+   "explanation": "A web server process spawning cmd.exe is a high-fidelity web shell indicator and occurs first in the chain. Alerting on all 443 traffic or all PowerShell is too noisy to be practical.",
+   "trap": "Alerting on all PowerShell seems thorough but produces heavy noise from legitimate administration.",
+   "hook": "Web server spawning a shell is a web shell until proven otherwise.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0006",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Calculation",
+   "stem": "A SOC wants to measure whether recent tuning improved detection quality for a rule. In the last month the rule fired 200 times, with 150 confirmed false alarms and 50 confirmed malicious events. What is the rule's precision?",
+   "options": [
+    "25 percent",
+    "75 percent",
+    "50 percent",
+    "33 percent"
+   ],
+   "answer": 0,
+   "explanation": "Precision equals true positives divided by all alerts: 50 / 200 = 25 percent. 75 percent is the false positive share of alerts.",
+   "trap": "75 percent is tempting because it is the false alarm ratio, which is the complement of precision.",
+   "hook": "Precision = true hits over total alerts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0007",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Judgment",
+   "stem": "A SIEM license is billed by daily ingestion volume and the budget is nearly exhausted. Compliance requires retaining authentication and administrative logs for one year, but analysts rarely query verbose DNS and flow debug data. Which approach BEST balances cost and security value?",
+   "options": [
+    "Stop collecting authentication logs from low-risk systems",
+    "Reduce retention of all log types to 7 days",
+    "Sample every source at 10 percent before ingestion",
+    "Tier the data: keep security-relevant logs searchable in hot storage, route high-volume low-value logs to cheaper archive storage, and filter true noise before ingestion"
+   ],
+   "answer": 3,
+   "explanation": "Tiered storage and pre-ingestion filtering cut cost while preserving required and high-value data. Blanket sampling or shortened retention can break compliance and detection of low-volume, high-impact events.",
+   "trap": "Uniform sampling looks fair and simple but randomly drops critical events like a single admin logon.",
+   "hook": "Tier it, don't shred it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0008",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Process",
+   "stem": "An engineer is onboarding a new application whose logs are free-form text with no vendor parser. Which step should the engineer perform FIRST to enable reliable correlation?",
+   "options": [
+    "Increase the SIEM's retention period for the new source",
+    "Write a correlation rule using regular expressions against the raw message",
+    "Create a custom parser that extracts timestamp, user, source IP, and action fields and map them to the SIEM's common schema",
+    "Forward the logs to the SIEM over UDP syslog for speed"
+   ],
+   "answer": 2,
+   "explanation": "Rules depend on structured, normalized fields, so the parser and schema mapping must exist before reliable detections. Regex on raw messages is brittle and hard to maintain across rules.",
+   "trap": "Regex on raw text works for a quick test, which makes it tempting, but it does not scale or correlate across sources.",
+   "hook": "Fields first, rules second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0009",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Scenario",
+   "stem": "A correlation rule alerts when a user account authenticates from two different hosts within one minute. It fires constantly for a service account that runs scheduled jobs on 30 servers. Which tuning change is MOST appropriate?",
+   "options": [
+    "Delete the rule",
+    "Add a conditional exception for the specific service account scoped to its known source hosts, and alert if it is used from any other host",
+    "Change the rule to run once every 24 hours",
+    "Exclude all accounts whose names begin with svc_"
+   ],
+   "answer": 1,
+   "explanation": "A scoped exception based on account and expected hosts removes the noise while still detecting misuse elsewhere. Excluding by naming convention would also silence attacker-created or compromised accounts that match the pattern.",
+   "trap": "Excluding svc_ accounts is easy but blinds the rule to the very accounts attackers abuse for lateral movement.",
+   "hook": "Allowlist the behavior, not the label.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0010",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Scenario",
+   "stem": "Which log source would BEST help a SIEM detect DNS tunneling used for data exfiltration?",
+   "options": [
+    "Switch port link-up and link-down logs",
+    "Local backup job completion logs",
+    "DNS query logs showing unusually long, high-entropy subdomains and a high query volume to a single domain",
+    "Badge reader entry logs"
+   ],
+   "answer": 2,
+   "explanation": "DNS tunneling encodes data in subdomain labels, producing long, random-looking names and abnormal query counts to one domain. The other sources have no visibility into DNS content.",
+   "trap": "Candidates sometimes pick network device logs generally, but link state events say nothing about query content.",
+   "hook": "Long random subdomains mean data is leaving by DNS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0011",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Comparison",
+   "stem": "Compare the two approaches to detecting a new variant of malicious behavior. Which statement correctly contrasts signature-based correlation rules with behavioral (baseline anomaly) analytics in a SIEM?",
+   "options": [
+    "Signature rules detect unknown threats better, while behavioral analytics only detect known indicators",
+    "Signature rules reliably match known patterns with low false positives but miss novel activity, while behavioral analytics can flag deviations from baseline but needs a learning period and tuning",
+    "Behavioral analytics cannot use log data and require packet capture",
+    "Both require no tuning once deployed because they update automatically"
+   ],
+   "answer": 1,
+   "explanation": "Signature or rule-based detection is precise for known patterns but blind to novelty, whereas baselining can surface unknown deviations at the cost of training time and false positives. The reversed claim is incorrect.",
+   "trap": "The reversed statement is tempting because 'behavioral' sounds like it should only apply to already seen patterns.",
+   "hook": "Signatures know the past; baselines sense the odd.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "securityx-d4-g0012",
+   "domain": 4,
+   "topic": "Security monitoring and SIEM engineering",
+   "tags": [
+    "Security monitoring and SIEM engineering"
+   ],
+   "style": "Scenario",
+   "stem": "After a ransomware incident, the SOC finds the attacker cleared Windows Security logs on a file server before encryption, and the SIEM showed no alert. Which control would have BEST ensured detection and evidence preservation?",
+   "options": [
+    "Forward logs in near real time to the SIEM and alert on Event ID 1102 (audit log cleared) and 104 (System log cleared)",
+    "Schedule a nightly batch copy of logs to a file share on the same server",
+    "Increase the local Security log size to 4 GB",
+    "Disable local auditing to reduce attacker visibility"
+   ],
+   "answer": 0,
+   "explanation": "Real-time forwarding preserves events off-host before they can be erased, and a rule on log-clear events detects the tampering itself. A larger local log or same-server copy remains under attacker control.",
+   "trap": "A larger local log seems to help retention but does nothing once the attacker clears it.",
+   "hook": "Ship logs off-box before the attacker can erase them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

@@ -2,5 +2,2598 @@
  "bank": "cgeit-public",
  "name": "Original CGEIT practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "cgeit-d1-g0001",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Definition",
+   "stem": "A board asks the CIO to explain the difference between governance and management of enterprise IT so that responsibilities can be documented. Which statement BEST describes the distinction?",
+   "options": [
+    "Governance evaluates, directs and monitors to ensure objectives are met, while management plans, builds, runs and monitors activities in line with the direction set",
+    "Governance applies to external regulatory compliance only, while management applies to internal policy compliance only",
+    "Governance is performed by IT staff to implement controls, while management is performed by the board to approve budgets",
+    "Governance covers day-to-day operation of IT services, while management sets strategic direction and risk appetite for the enterprise"
+   ],
+   "answer": 0,
+   "explanation": "Governance, as framed by COBIT, sets direction through evaluate, direct and monitor, while management carries out plan, build, run and monitor within that direction. The reversed option is wrong because strategic direction and risk appetite are governance responsibilities.",
+   "trap": "Candidates choose the reversed option because day-to-day oversight feels like governing, but governance is about direction and accountability, not operations.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0002",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the PRIMARY responsibility of the board in the governance of enterprise IT?",
+   "options": [
+    "Approving the detailed technical architecture for new systems",
+    "Setting strategic direction and risk appetite and holding management accountable for results",
+    "Supervising daily operational incident handling by the service desk",
+    "Selecting the vendors for IT service delivery contracts"
+   ],
+   "answer": 1,
+   "explanation": "The board's role is to evaluate, direct and monitor, which includes setting direction and risk appetite and ensuring accountability. Approving architecture is a management decision, even though it may be tempting as a way to control risk.",
+   "trap": "Approving technical architecture seems like strong oversight, but it pulls the board into management activities.",
+   "hook": "Boards set the course, not the configuration.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0003",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Scenario",
+   "stem": "A CIO reports that the IT department has just completed a major ERP upgrade on time and on budget. The board chair notes that the business has not realized the expected benefits. Which of the following BEST describes the gap this reveals?",
+   "options": [
+    "Internal audit did not test project controls thoroughly enough",
+    "Management failed to apply project management practices adequately",
+    "The ERP vendor did not meet contractual obligations",
+    "Management delivered the project, but governance oversight of benefits realization was not effective"
+   ],
+   "answer": 3,
+   "explanation": "On-time, on-budget delivery shows management execution worked; the missing benefits point to a governance weakness in directing and monitoring value delivery. Blaming project practices is wrong because the project met its delivery measures.",
+   "trap": "Candidates blame project management because project failures are the familiar cause, yet delivery metrics were met.",
+   "hook": "Delivered is not the same as valuable.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0004",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following activities is an example of IT management rather than IT governance?",
+   "options": [
+    "Directing that benefits be tracked for all major IT investments",
+    "Defining the enterprise's risk appetite for technology investments",
+    "Planning and running a change management process to implement approved initiatives",
+    "Evaluating whether IT strategy supports business strategy"
+   ],
+   "answer": 2,
+   "explanation": "Operating processes such as change management is a management activity that executes within the direction given by governance. The other options involve evaluating, directing or setting expectations, which are governance activities.",
+   "trap": "Directing benefit tracking sounds operational, but issuing the direction itself is a governance act.",
+   "hook": "If it sets the rules, it's governance; if it runs the process, it's management.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0005",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Scenario",
+   "stem": "An IT steering committee composed only of IT managers approves the enterprise's IT investment portfolio. Business executives complain that priorities do not reflect their needs. What should be done FIRST?",
+   "options": [
+    "Require IT managers to attend business unit meetings monthly",
+    "Reassess the committee's charter and membership to ensure business stakeholders share accountability for decisions",
+    "Replace the portfolio management tool to improve transparency",
+    "Have internal audit approve each investment before funding"
+   ],
+   "answer": 1,
+   "explanation": "The root cause is a governance structure lacking business representation, so the charter and membership should be addressed first. Adding meetings leaves decision rights with IT and does not fix accountability.",
+   "trap": "More communication appears to resolve complaints, but it does not change who holds decision rights.",
+   "hook": "Fix who decides before fixing how they decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0006",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST differentiates the role of a chief information officer from that of a board of directors in IT governance?",
+   "options": [
+    "The CIO sets enterprise risk appetite, and the board implements the controls",
+    "The CIO oversees management while the board focuses on operational delivery",
+    "The CIO is accountable to the board for managing IT in line with the direction and risk appetite the board has set",
+    "The CIO and board have identical responsibilities but differ in reporting frequency"
+   ],
+   "answer": 2,
+   "explanation": "The board governs by setting direction and risk appetite, while the CIO manages IT and answers to the board for results. The option reversing the roles is wrong because implementing controls is not a board function.",
+   "trap": "Reversed roles can seem plausible since the CIO knows technology best, but risk appetite belongs to the board.",
+   "hook": "The board sets the appetite; the CIO cooks within it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0007",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Process",
+   "stem": "A newly appointed IT governance professional finds that IT managers make major investment decisions independently, with no defined criteria or business input. What should the professional do FIRST?",
+   "options": [
+    "Recommend outsourcing investment analysis to a consulting firm",
+    "Benchmark the current IT budget against industry peers",
+    "Implement a new project tracking tool for all initiatives",
+    "Identify and establish decision rights and accountability for IT investments aligned to enterprise objectives"
+   ],
+   "answer": 3,
+   "explanation": "Without defined decision rights and accountability, other improvements will not be sustained, so establishing them comes first. Benchmarking gives information but does not resolve who should decide.",
+   "trap": "Benchmarking feels analytical and safe, but it does not address the missing governance structure.",
+   "hook": "Decision rights first, tools later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0008",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Judgment",
+   "stem": "Management proposes that the CIO both set the enterprise's IT risk appetite and then approve the exceptions to it. Which governance concern is MOST significant?",
+   "options": [
+    "A lack of separation between the direction-setting and the execution functions weakens accountability",
+    "Risk appetite should be reviewed only once every five years",
+    "The CIO may not have enough technical expertise",
+    "Exception handling should be outsourced to the vendor"
+   ],
+   "answer": 0,
+   "explanation": "Governance sets direction and risk appetite while management operates within it; combining both under one executive removes independent oversight. The expertise concern is secondary to the structural conflict.",
+   "trap": "Expertise seems like a real worry, but the core issue is a structural conflict of accountability.",
+   "hook": "Don't let the player also referee.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0009",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following outputs would MOST clearly demonstrate that governance, rather than management, is functioning effectively?",
+   "options": [
+    "Backup jobs complete successfully each night",
+    "Project teams update their schedules weekly",
+    "The service desk consistently resolves incidents within target times",
+    "The board regularly receives reports measuring IT performance against objectives it set and takes corrective direction when needed"
+   ],
+   "answer": 3,
+   "explanation": "Governance is evidenced by the board evaluating results against its direction and acting on gaps. The other items show operational management activities that can be performing well even when governance is weak.",
+   "trap": "Good operational metrics look like proof of success, but they measure management execution only.",
+   "hook": "Governance closes the loop.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0010",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Comparison",
+   "stem": "A company's executives disagree on whether the IT department's performance review is a governance or management task. Which description is MOST accurate?",
+   "options": [
+    "Management measures and reports on performance, and governance evaluates that information against objectives and directs changes",
+    "Governance collects the raw operational metrics, and management decides on strategic changes",
+    "Performance review is only a management task and must not involve the board",
+    "Performance review is an audit function and not part of either"
+   ],
+   "answer": 0,
+   "explanation": "The two work together: management monitors and reports, while governance evaluates results and gives direction. Saying the board must stay out ignores its monitoring responsibility.",
+   "trap": "Many assume performance measurement is purely operational, overlooking that governance monitors outcomes.",
+   "hook": "Management measures; governance judges and directs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0011",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Scenario",
+   "stem": "The board of a retail company wants IT to support a new digital strategy. The CIO proposes immediately selecting a cloud platform. What should the IT governance professional recommend FIRST?",
+   "options": [
+    "Compare cloud vendors by cost and features",
+    "Draft a migration schedule with milestones",
+    "Confirm that stakeholder needs and enterprise goals are defined and that IT goals are derived from them",
+    "Conduct a penetration test on the preferred platform"
+   ],
+   "answer": 2,
+   "explanation": "Governance starts from stakeholder needs and enterprise goals, which cascade into IT goals before solutions are chosen. Comparing vendors is a management activity that comes after the direction is clear.",
+   "trap": "Vendor comparison feels like progress, but selecting a solution before goals are set risks misalignment.",
+   "hook": "Goals before gear.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0012",
+   "domain": 1,
+   "topic": "Enterprise governance versus management distinctions",
+   "tags": [
+    "Enterprise governance versus management distinctions"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST explains why governance and management must remain distinct but connected?",
+   "options": [
+    "Distinct roles allow the board to avoid involvement in IT altogether",
+    "Governance ensures that management activities are directed toward enterprise objectives, and management provides the feedback needed for governance decisions",
+    "Management activities replace the need for governance when processes are mature",
+    "Governance is only required when regulations demand it"
+   ],
+   "answer": 1,
+   "explanation": "The two disciplines form a loop of direction and feedback, which keeps IT aligned with enterprise objectives. Maturity in management processes does not eliminate the need for governance oversight.",
+   "trap": "Mature processes can seem to make governance redundant, yet they still need direction and accountability.",
+   "hook": "Direction down, feedback up.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0013",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Definition",
+   "stem": "A board asks the CIO to explain how IT governance differs from IT management. Which statement BEST reflects the distinction used in COBIT?",
+   "options": [
+    "Governance evaluates, directs and monitors to ensure objectives are met, while management plans, builds, runs and monitors activities within the direction set by governance",
+    "Governance covers IT operations and security controls, while management covers only financial budgeting for IT",
+    "Governance plans, builds and runs IT services, while management evaluates stakeholder needs and sets enterprise direction",
+    "Governance and management are the same set of activities performed at different levels of technical detail"
+   ],
+   "answer": 0,
+   "explanation": "In COBIT, governance is about Evaluate, Direct and Monitor (EDM), while management covers Align, Plan and Organize; Build, Acquire and Implement; Deliver, Service and Support; and Monitor, Evaluate and Assess. The reversed option is wrong because it assigns operational activity to the board-level function.",
+   "trap": "Candidates choose the reversed statement because executives who direct IT seem to be 'managing' it day to day.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0014",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Process",
+   "stem": "An enterprise is adopting COBIT to improve IT governance. Which of the following should be done FIRST when tailoring the governance system to the enterprise?",
+   "options": [
+    "Select a maturity target for every process based on industry peers",
+    "Implement all governance and management objectives to ensure complete framework coverage",
+    "Understand enterprise strategy and context, including goals, risk profile and operating environment, to identify the design factors",
+    "Assign process owners and begin measuring process performance"
+   ],
+   "answer": 2,
+   "explanation": "COBIT governance system design starts with understanding enterprise strategy and context through design factors, so the system fits the enterprise. Implementing every objective is wrong because COBIT is meant to be tailored, not adopted wholesale.",
+   "trap": "Full implementation looks thorough, which makes it tempting, but it ignores tailoring and wastes resources.",
+   "hook": "Context first, controls second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0015",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "A mid-sized manufacturer's board has little visibility into IT investments. The CIO wants a governance approach built on principles that directors can apply to current and future IT use. Which standard is MOST appropriate as the basis?",
+   "options": [
+    "PMBOK, which defines project management knowledge areas",
+    "ISO/IEC 38500, which provides principles and a model for governing bodies on the effective, efficient and acceptable use of IT",
+    "ITIL, which provides guidance on IT service management practices",
+    "ISO/IEC 27001, which specifies requirements for an information security management system"
+   ],
+   "answer": 1,
+   "explanation": "ISO/IEC 38500 is aimed at governing bodies and sets principles with an Evaluate, Direct, Monitor model for IT use. ISO/IEC 27001 is wrong because it addresses information security management, not board-level IT governance.",
+   "trap": "ISO/IEC 27001 is tempting because it is a well-known certifiable standard, but it is scoped to security management.",
+   "hook": "Board-level principles? Think 38500.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0016",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Definition",
+   "stem": "Which set of activities forms the core governance model in ISO/IEC 38500?",
+   "options": [
+    "Identify, Protect, Detect, Respond, Recover",
+    "Initiate, Plan, Execute, Close",
+    "Plan, Do, Check, Act",
+    "Evaluate, Direct, Monitor"
+   ],
+   "answer": 3,
+   "explanation": "ISO/IEC 38500 uses an Evaluate, Direct, Monitor cycle for governing bodies. Plan-Do-Check-Act is a management system improvement cycle and is not the 38500 governance model.",
+   "trap": "Plan-Do-Check-Act is familiar from management system standards, so it feels like a general answer.",
+   "hook": "EDM: the board's three verbs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0017",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "A company's executives say IT projects are delivered on time but rarely produce the business benefits promised in the business cases. Which governance focus would BEST address this?",
+   "options": [
+    "Moving to an agile delivery methodology for all projects",
+    "Increasing the IT budget for project resources",
+    "Establishing benefits realization accountability and monitoring tied to business outcomes",
+    "Tightening project schedule controls and status reporting"
+   ],
+   "answer": 2,
+   "explanation": "The problem is value delivery, which governance addresses through benefits realization ownership and monitoring against outcomes. Schedule controls are wrong because projects already finish on time; timing is not the gap.",
+   "trap": "Schedule controls are tempting because project management fixes feel concrete, but they target a problem that does not exist here.",
+   "hook": "On time is not the same as on value.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0018",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Comparison",
+   "stem": "A governance committee is comparing COBIT and ISO/IEC 38500. Which statement BEST describes the difference?",
+   "options": [
+    "ISO/IEC 38500 gives high-level principles for governing bodies, while COBIT provides a more detailed framework of governance and management objectives and components",
+    "COBIT applies only to IT security, while ISO/IEC 38500 applies to all enterprise functions",
+    "ISO/IEC 38500 is a detailed process framework, while COBIT offers only high-level principles",
+    "Both are certifiable management system standards with identical control sets"
+   ],
+   "answer": 0,
+   "explanation": "ISO/IEC 38500 is principle-based guidance for governing bodies, whereas COBIT is a comprehensive framework with objectives, practices and components for tailoring. The reversed statement is wrong because the level of detail is the opposite.",
+   "trap": "Candidates reverse the two because ISO standards are often assumed to be more prescriptive than a framework.",
+   "hook": "38500 sets principles; COBIT supplies the toolkit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0019",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Judgment",
+   "stem": "After a governance framework is adopted, business unit leaders continue to run their own IT purchases outside the agreed decision structure. What should the governance lead do FIRST?",
+   "options": [
+    "Block all unapproved purchases through procurement system restrictions",
+    "Reinforce decision rights and accountability by clarifying who decides on IT investments and gaining executive sponsorship for the structure",
+    "Report the business units to internal audit for violations",
+    "Replace the framework with a more flexible one"
+   ],
+   "answer": 1,
+   "explanation": "Governance depends on clear, endorsed decision rights, so confirming them and securing executive sponsorship addresses the cause. Technical blocking is wrong as a first step because it treats a symptom and may harm business relationships without fixing accountability.",
+   "trap": "Blocking purchases seems decisive, yet it is a control fix applied before the governance gap is resolved.",
+   "hook": "Fix who decides before policing what is decided.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0020",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important reason to align IT governance with enterprise governance?",
+   "options": [
+    "It reduces the need for risk assessments",
+    "It guarantees regulatory compliance without further effort",
+    "It lets the IT department operate independently of business oversight",
+    "IT objectives and investments then support enterprise strategy and the value stakeholders expect"
+   ],
+   "answer": 3,
+   "explanation": "Alignment ensures IT contributes to enterprise goals and stakeholder value. Guaranteed compliance is wrong because alignment does not replace specific compliance activities.",
+   "trap": "Compliance guarantee is tempting since governance is often linked to regulation, but no framework alone guarantees it.",
+   "hook": "IT governance is a branch of enterprise governance, not a separate tree.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0021",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Definition",
+   "stem": "In the COBIT goals cascade, what is the purpose of mapping enterprise goals to alignment goals and then to governance and management objectives?",
+   "options": [
+    "To translate stakeholder needs into specific, prioritized IT-related objectives",
+    "To establish the technology architecture for the enterprise",
+    "To rank IT staff by technical competence",
+    "To calculate the annual IT operating budget"
+   ],
+   "answer": 0,
+   "explanation": "The cascade turns stakeholder drivers and needs into enterprise goals, alignment goals and then the objectives that matter most. It does not set architecture or budgets, which are outputs of later decisions.",
+   "trap": "Budget calculation is tempting because prioritization often influences funding, but the cascade itself does not compute budgets.",
+   "hook": "Needs flow down; priorities fall out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0022",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Scenario",
+   "stem": "A regional bank operates under a risk-averse board. During a COBIT-based governance review, the team proposes adopting a new emerging technology to gain a competitive edge. What should be done FIRST?",
+   "options": [
+    "Obtain vendor references and pricing",
+    "Run a pilot to demonstrate the technology's capabilities",
+    "Benchmark competitors' adoption rates",
+    "Evaluate the proposal against the enterprise's risk appetite and strategic objectives"
+   ],
+   "answer": 3,
+   "explanation": "Governance requires evaluating opportunities against strategy and risk appetite before committing resources. A pilot is wrong as a first step because it commits resources before confirming the proposal is acceptable to the board.",
+   "trap": "A pilot feels low-risk and practical, but it presumes the proposal fits risk appetite.",
+   "hook": "Appetite before adventure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0023",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Comparison",
+   "stem": "Which COBIT component BEST helps an enterprise define how decisions are made and by whom, such as who is accountable for approving IT investments?",
+   "options": [
+    "Information flows",
+    "Organizational structures",
+    "Tools and infrastructure",
+    "Skills and competencies"
+   ],
+   "answer": 1,
+   "explanation": "COBIT's organizational structures component identifies decision-making entities and roles, supporting accountability. Skills and competencies is wrong because it covers the capabilities people need, not who holds decision authority.",
+   "trap": "Skills and competencies is tempting because decision-makers need capability, but the question is about authority structure.",
+   "hook": "Who decides? Look to structures.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d1-g0024",
+   "domain": 1,
+   "topic": "Governance frameworks and models",
+   "tags": [
+    "Governance frameworks and models"
+   ],
+   "style": "Process",
+   "stem": "An enterprise has implemented a governance framework and now wants to know whether it is working. Which approach is MOST appropriate?",
+   "options": [
+    "Rely on IT management's self-assessment without independent review",
+    "Conduct a one-time certification audit and consider governance complete",
+    "Monitor performance and conformance against defined governance goals and metrics, and report results to stakeholders",
+    "Count the number of policies published"
+   ],
+   "answer": 2,
+   "explanation": "Monitoring performance and conformance against agreed goals provides evidence for continual improvement and stakeholder reporting. A one-time audit is wrong because governance requires ongoing evaluation.",
+   "trap": "A certification audit feels authoritative, but governance effectiveness must be monitored continuously.",
+   "hook": "Governance is a loop, not a launch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0001",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's board has approved a new strategy to expand into online sales within 12 months. The CIO is asked to plan IT resources for the initiative. What should the CIO do FIRST?",
+   "options": [
+    "Request budget approval for additional cloud infrastructure from the finance committee",
+    "Begin recruiting e-commerce developers to avoid delivery delays",
+    "Translate the strategic objectives into required IT capabilities and assess them against current resource capacity",
+    "Select an e-commerce platform vendor through a competitive tender"
+   ],
+   "answer": 2,
+   "explanation": "Resource planning should begin by understanding what capabilities the business strategy requires and comparing them with what exists, which reveals gaps. Requesting budget or hiring first commits resources before needs are defined.",
+   "trap": "Requesting budget feels like the proactive first step, but funding without a defined capability gap is unsupported by business need.",
+   "hook": "Capabilities before cash.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0002",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of aligning IT resource allocation with business priorities?",
+   "options": [
+    "Ensuring limited resources are directed to the initiatives that deliver the greatest value to the enterprise",
+    "Ensuring IT staff utilization is kept at the maximum possible level",
+    "Ensuring IT spending is reduced each year regardless of demand",
+    "Ensuring every business unit receives an equal share of the IT budget"
+   ],
+   "answer": 0,
+   "explanation": "Alignment means directing scarce resources to where they create the most enterprise value. Equal shares or maximum utilization ignore business priority and value.",
+   "trap": "Equal allocation seems fair, but fairness is not the same as value-driven prioritization.",
+   "hook": "Fund value, not fairness.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0003",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Scenario",
+   "stem": "Two business units each submit urgent requests that together exceed available IT capacity for the quarter. Both claim top priority. What is the BEST way to resolve the conflict?",
+   "options": [
+    "Outsource both projects to avoid choosing between them",
+    "Let the CIO decide based on which unit has the larger budget",
+    "Split resources evenly so neither unit is disadvantaged",
+    "Escalate to the governance body or investment committee to prioritize based on enterprise objectives and value"
+   ],
+   "answer": 3,
+   "explanation": "Prioritization across business units is an enterprise decision that belongs with the governance body using agreed criteria. Splitting evenly may leave both initiatives underresourced and ignores relative value.",
+   "trap": "Splitting evenly looks diplomatic, but it avoids the prioritization decision and can cause both projects to fail.",
+   "hook": "Conflicts of priority go to governance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0004",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important input when determining the level of IT resources required for the coming year?",
+   "options": [
+    "The technology preferences of the IT department",
+    "The enterprise strategy and expected business demand",
+    "The prior year's IT budget",
+    "Industry average IT spending as a percentage of revenue"
+   ],
+   "answer": 1,
+   "explanation": "Resource needs should be derived from strategy and anticipated demand. Prior budgets and benchmarks are useful reference points but do not reflect this enterprise's specific needs.",
+   "trap": "The prior budget is easy to use as a baseline, but it perpetuates past priorities rather than future needs.",
+   "hook": "Plan from demand, not from history.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0005",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Scenario",
+   "stem": "A company's capacity review shows that a critical application will exceed its infrastructure limits in six months as the business grows. Which action BEST supports resource planning?",
+   "options": [
+    "Reduce the number of users allowed to access the application",
+    "Incorporate the forecasted business growth into a capacity plan and present investment options to decision makers",
+    "Replace the application immediately with a newer product",
+    "Wait until performance degrades and then purchase additional capacity"
+   ],
+   "answer": 1,
+   "explanation": "Proactive capacity planning ties business growth forecasts to resource needs and gives decision makers options. Waiting for degradation risks business disruption, and an immediate replacement is premature.",
+   "trap": "Waiting to buy capacity seems cost-efficient, but it exposes the business to avoidable service impact.",
+   "hook": "Forecast first, then fund.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0006",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Comparison",
+   "stem": "Compared with a project-by-project funding approach, which advantage does managing IT investments as a portfolio provide?",
+   "options": [
+    "It ensures all projects use the same technology",
+    "It guarantees each project will be completed on time",
+    "It removes the need for business case justification",
+    "It allows the enterprise to balance value, risk and resource use across all initiatives"
+   ],
+   "answer": 3,
+   "explanation": "Portfolio management gives an enterprise-wide view so resources can be balanced and trade-offs made across initiatives. It does not guarantee delivery or remove the need for business cases.",
+   "trap": "Assuming a portfolio guarantees on-time delivery confuses oversight with execution control.",
+   "hook": "Portfolio sees the whole forest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0007",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Scenario",
+   "stem": "A manager notes that several approved projects depend on the same small team of database specialists, creating a bottleneck. What should the manager do FIRST?",
+   "options": [
+    "Assess the combined demand on the team and report the resource conflict so priorities can be reconsidered",
+    "Approve all projects to proceed and address delays as they occur",
+    "Cancel the lowest-budget project",
+    "Ask the specialists to work overtime until the projects finish"
+   ],
+   "answer": 0,
+   "explanation": "The conflict must first be quantified and escalated so that decision makers can adjust priorities, timing or resourcing. Overtime is an unsustainable response and cancelling by budget ignores business value.",
+   "trap": "Asking for overtime seems a quick fix, but it raises burnout and key-person risk without resolving the overcommitment.",
+   "hook": "Visible demand, then decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0008",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST indicates that IT resource allocation is effectively aligned with business needs?",
+   "options": [
+    "The IT department reports high staff utilization",
+    "Most IT resources are dedicated to maintaining existing systems",
+    "Resource usage is regularly reviewed against business outcomes and adjusted as priorities change",
+    "IT spending stays within the original budget every year"
+   ],
+   "answer": 2,
+   "explanation": "Alignment is shown by ongoing review of resource use against business results with adjustments as needs shift. Staying on budget or high utilization can occur even when resources serve the wrong priorities.",
+   "trap": "Meeting budget looks like success, but it measures cost control rather than business alignment.",
+   "hook": "Measure outcomes, not just outlays.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0009",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Judgment",
+   "stem": "An enterprise has low risk appetite and is planning IT resources for a new mission-critical service. Which approach is MOST consistent with this risk appetite?",
+   "options": [
+    "Minimize costs by allocating only the baseline resources needed",
+    "Defer resource decisions until after the service launches",
+    "Allocate resources for redundancy and contingency capacity even if this raises cost",
+    "Rely on a single experienced vendor to deliver and run the service"
+   ],
+   "answer": 2,
+   "explanation": "A low risk appetite supports investing in resilience and contingency, accepting higher cost to reduce the chance of disruption. Minimal baseline resources and single-vendor dependence increase exposure.",
+   "trap": "Cost minimization is tempting, but it conflicts with the stated tolerance for risk.",
+   "hook": "Low appetite, higher buffer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0010",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST describes the difference between resource planning and resource allocation?",
+   "options": [
+    "Planning determines the resources needed to meet objectives, while allocation assigns those resources to specific initiatives and activities",
+    "Planning assigns staff to tasks, while allocation forecasts future needs",
+    "Planning applies only to hardware, while allocation applies only to people",
+    "Planning occurs after allocation to confirm results"
+   ],
+   "answer": 0,
+   "explanation": "Planning identifies the amount and type of resources required, and allocation distributes them to initiatives based on priority. The reversed definition is incorrect.",
+   "trap": "Candidates swap the two terms because both involve resources and are used together in practice.",
+   "hook": "Plan the need, allocate the supply.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0011",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Judgment",
+   "stem": "The IT steering committee is reviewing requests for the annual budget. Which criterion should carry the MOST weight in deciding which initiatives receive resources?",
+   "options": [
+    "Seniority of the executive sponsoring the request",
+    "Technical novelty of the proposed solution",
+    "Order in which requests were submitted",
+    "Contribution to strategic objectives and expected business value relative to risk"
+   ],
+   "answer": 3,
+   "explanation": "Investment decisions should rest on strategic contribution and value balanced against risk. Sponsor seniority, novelty and submission order are not valid measures of enterprise benefit.",
+   "trap": "Sponsor seniority is tempting because it reflects organizational influence, but governance requires objective criteria.",
+   "hook": "Value and risk decide, not rank.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0012",
+   "domain": 2,
+   "topic": "IT resource planning and allocation aligned to business needs",
+   "tags": [
+    "IT resource planning and allocation aligned to business needs"
+   ],
+   "style": "Scenario",
+   "stem": "Six months into a funded initiative, the business changes its strategy and the initiative no longer supports a key objective, though it is on schedule and on budget. What is the BEST action?",
+   "options": [
+    "Continue the initiative because funds have already been spent",
+    "Reassess the initiative against current priorities and reallocate resources if the value is no longer justified",
+    "Continue the initiative until it is completed, then evaluate its value",
+    "Reduce the initiative's budget by a uniform percentage"
+   ],
+   "answer": 1,
+   "explanation": "Allocations should be revisited when strategy changes, and resources redirected if the expected value is gone. Sunk costs should not drive the decision, and an across-the-board cut does not address relevance.",
+   "trap": "Continuing because of money already spent is the sunk-cost fallacy, which feels like protecting the investment.",
+   "hook": "Sunk costs stay sunk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0013",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Scenario",
+   "stem": "An enterprise is launching a multi-year digital transformation. The CIO asks HR to begin hiring for cloud and data engineering roles immediately. What should the IT governance professional recommend FIRST?",
+   "options": [
+    "Launch a vendor-provided certification program for all IT staff",
+    "Perform a skills gap analysis comparing current competencies with those required by the strategic plan",
+    "Approve a budget increase for external recruiting agencies",
+    "Benchmark competitor salaries to make job offers attractive"
+   ],
+   "answer": 1,
+   "explanation": "Workforce actions should be driven by an understanding of the gap between current and needed capabilities, which the gap analysis provides. Hiring or training before that risks misaligned spending.",
+   "trap": "Starting to recruit seems like decisive action, but it commits resources before the actual need is known.",
+   "hook": "Know the gap before you fill the gap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0014",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes a competency, as distinct from a skill, in workforce management?",
+   "options": [
+    "A technical ability to operate a specific tool or technology",
+    "The number of years a person has worked in a function",
+    "A combination of knowledge, skills and behaviors that enables effective performance in a role",
+    "A formal credential issued by a professional body"
+   ],
+   "answer": 2,
+   "explanation": "A competency integrates knowledge, skills and behaviors applied to perform a role effectively. A skill is narrower, such as proficiency with a tool, so it is only one component.",
+   "trap": "Equating competency with a skill or certification is tempting because both are easy to measure and list.",
+   "hook": "Skill is the tool; competency is the craft.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0015",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Scenario",
+   "stem": "A key IT operations function depends on one senior engineer who holds undocumented knowledge of critical legacy systems. The engineer has just given notice. What is the MOST appropriate action to reduce the risk going forward?",
+   "options": [
+    "Offer the engineer a retention bonus and consider the matter resolved",
+    "Outsource the legacy systems to a third party immediately",
+    "Add the risk to the register and accept it because the engineer is leaving",
+    "Establish succession planning and knowledge transfer, including documentation and cross-training, for critical roles"
+   ],
+   "answer": 3,
+   "explanation": "Succession planning with cross-training reduces dependence on any individual and addresses the root cause. A retention bonus only delays the exposure and leaves the key-person dependency intact.",
+   "trap": "Retention bonuses feel like a quick fix, but they do not remove the single point of failure.",
+   "hook": "Never let one head hold the keys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0016",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Judgment",
+   "stem": "Which input is MOST important when developing an IT workforce plan that supports enterprise strategy?",
+   "options": [
+    "The enterprise's strategic objectives and the capabilities required to achieve them",
+    "Last year's IT headcount and training budget",
+    "The current IT organization chart",
+    "Staff satisfaction survey results"
+   ],
+   "answer": 0,
+   "explanation": "A workforce plan must derive from the capabilities needed for strategic goals. Historical headcount and structures describe the past and may perpetuate misalignment.",
+   "trap": "Last year's headcount and budget are easy to obtain, so planners extrapolate from them instead of from strategy.",
+   "hook": "Plan people from the strategy, not from the past.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0017",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Judgment",
+   "stem": "The board is concerned that IT staff turnover is threatening delivery of critical projects. What should the governance professional do FIRST?",
+   "options": [
+    "Analyze the root causes of turnover and its impact on strategic initiatives",
+    "Increase salaries across all IT roles",
+    "Require exit agreements with stricter non-compete terms",
+    "Replace departing staff with contractors"
+   ],
+   "answer": 0,
+   "explanation": "Understanding why people leave and which roles and projects are affected lets management choose proportionate responses. Acting on pay or contracts before diagnosing causes may waste resources and miss the real issue.",
+   "trap": "Across-the-board raises appear to address retention directly, but they assume pay is the cause.",
+   "hook": "Diagnose the exit before you design the fix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0018",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes training from development in IT human resource management?",
+   "options": [
+    "Training is optional, while development is mandatory",
+    "Training addresses current job skill needs, while development builds capabilities for future roles and growth",
+    "Training is for management, while development is for technical staff",
+    "Training is delivered externally, while development is delivered internally"
+   ],
+   "answer": 1,
+   "explanation": "Training targets near-term skills for the present role; development prepares individuals for future responsibilities. The audience, whether it is optional, or the delivery source does not define the difference.",
+   "trap": "Candidates pick the audience-based distinction because job levels seem a natural way to separate the terms.",
+   "hook": "Training is for today's job; development is for tomorrow's.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0019",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Scenario",
+   "stem": "An enterprise adopts AI-assisted tooling that will change how many IT roles operate over the next two years. Which approach BEST ensures the workforce can support this change?",
+   "options": [
+    "Wait until the tools are deployed and then identify who struggles",
+    "Hire AI specialists and reduce investment in existing staff",
+    "Let each employee choose their own learning path without direction",
+    "Define future competency requirements and build reskilling plans aligned to the adoption roadmap"
+   ],
+   "answer": 3,
+   "explanation": "Proactive competency definition and reskilling tied to the roadmap prepares staff in time and protects value realization. Waiting for problems after deployment exposes the business to avoidable delivery risk.",
+   "trap": "Hiring specialists feels fast, but it ignores the existing workforce and creates dependency on a few people.",
+   "hook": "Reskill ahead of the rollout, not after the stumble.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0020",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Scenario",
+   "stem": "During a performance review cycle, IT managers rate staff on inconsistent criteria, making it hard to identify competency gaps across teams. What is the BEST way to address this?",
+   "options": [
+    "Move to ratings based solely on project completion rates",
+    "Ask each manager to document their own rating rationale",
+    "Adopt a standard competency framework with defined proficiency levels for IT roles",
+    "Suspend formal reviews until the next fiscal year"
+   ],
+   "answer": 2,
+   "explanation": "A common framework with defined proficiency levels makes assessments consistent and comparable, enabling enterprise-level gap analysis. Documenting individual rationales leaves the inconsistency in place.",
+   "trap": "Letting managers explain their own ratings seems to add transparency but does not create comparability.",
+   "hook": "One yardstick, many measurements.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0021",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit pressures IT management to staff a new initiative quickly with the available contractors, though they lack the required security competencies. What is the MOST significant risk of agreeing?",
+   "options": [
+    "Reduced morale among permanent employees",
+    "Control failures and rework resulting from staff lacking the competencies the role requires",
+    "Delays in updating the organization chart",
+    "Higher contractor invoices due to rate premiums"
+   ],
+   "answer": 1,
+   "explanation": "Placing people without needed competencies undermines quality and security of delivery, exposing the enterprise to risk beyond risk appetite. Cost and morale concerns are secondary to the control impact.",
+   "trap": "Cost is a familiar concern with contractors, so it draws attention away from the competence-driven risk.",
+   "hook": "A warm body is not a qualified body.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0022",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Judgment",
+   "stem": "Which metric would provide the MOST meaningful indication that IT workforce planning is effective in supporting strategic objectives?",
+   "options": [
+    "Percentage of critical roles with the required competencies filled or covered by a ready successor",
+    "Number of job postings published during the quarter",
+    "Total number of training hours delivered per year",
+    "Average length of service across the IT department"
+   ],
+   "answer": 0,
+   "explanation": "Coverage of critical roles with competent staff or ready successors directly shows readiness to deliver strategy. Training hours and postings measure activity rather than outcome.",
+   "trap": "Training hours are easy to report and look like progress, but they measure effort, not capability.",
+   "hook": "Measure readiness, not activity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0023",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Comparison",
+   "stem": "When deciding whether to build a needed capability through internal development, hiring or outsourcing, which factor should the enterprise weigh MOST heavily?",
+   "options": [
+    "Whether competitors have outsourced the same capability",
+    "The lowest short-term cost option",
+    "The preference of the department head requesting it",
+    "How critical the capability is to strategy and the associated risk, cost and time to acquire it"
+   ],
+   "answer": 3,
+   "explanation": "Sourcing decisions should reflect strategic importance, risk, cost and timing together. Choosing only on lowest short-term cost can hand over or underbuild a core capability.",
+   "trap": "Lowest cost is a clear, quantifiable criterion, which makes it tempting even for strategic capabilities.",
+   "hook": "Source by strategic weight, not by price tag.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d2-g0024",
+   "domain": 2,
+   "topic": "Human resource management",
+   "tags": [
+    "Human resource management"
+   ],
+   "style": "Process",
+   "stem": "Which sequence BEST represents the logical order of steps in IT workforce planning?",
+   "options": [
+    "Identify gaps, determine future needs, implement sourcing actions, then assess current capabilities",
+    "Implement hiring, identify gaps, assess current capabilities, then determine future needs",
+    "Determine future needs, assess current workforce capabilities, identify gaps, then implement hiring, training or sourcing actions",
+    "Assess current capabilities, implement training, determine future needs, then identify gaps"
+   ],
+   "answer": 2,
+   "explanation": "Needs and current state must be known before gaps can be identified, and actions follow the gaps. The other orders act before the gap is defined or compare against an unknown target.",
+   "trap": "Starting with the current workforce is natural, but without defined future needs there is nothing to measure it against.",
+   "hook": "Target, baseline, gap, action.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0001",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A company approves a large ERP replacement based on a business case projecting a 20% reduction in order-processing cost. Eighteen months into the program, the project is on time and on budget, but no one has been assigned to confirm the cost reduction. What should the governing body do FIRST?",
+   "options": [
+    "Approve closure of the project because schedule and budget targets are being met",
+    "Assign accountable business owners for the expected benefits and define how and when they will be measured",
+    "Increase the project budget to accelerate remaining deliverables",
+    "Commission an independent technical review of the ERP configuration"
+   ],
+   "answer": 1,
+   "explanation": "Benefits only materialize when someone accountable owns and measures them, so ownership and measurement must be established first. Closing the project on schedule and budget confuses delivery success with value realization.",
+   "trap": "Candidates choose project closure because on-time, on-budget delivery looks like success, but it says nothing about whether the benefits were achieved.",
+   "hook": "On time and on budget is not the same as on value.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0002",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes value creation in the governance of enterprise IT?",
+   "options": [
+    "Realizing benefits while optimizing risk and resource use",
+    "Maximizing the number of technology capabilities deployed",
+    "Delivering all IT projects within the approved budget",
+    "Minimizing IT operating cost in every budget cycle"
+   ],
+   "answer": 0,
+   "explanation": "Value creation is the balance of benefits realized, risk optimized and resources optimized. Cost minimization alone ignores benefits and risk, and could destroy value.",
+   "trap": "Minimizing cost is tempting because it is easy to measure, but value requires weighing benefits and risk against resources.",
+   "hook": "Value = benefits, risk and resources in balance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0003",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Judgment",
+   "stem": "A business sponsor proposes funding a new customer analytics initiative. Which of the following is MOST important for the board to confirm before approving the investment?",
+   "options": [
+    "The initiative has the lowest implementation cost among alternatives",
+    "The project team has experience with similar tools",
+    "The analytics vendor uses the latest available technology",
+    "The initiative is linked to measurable business outcomes that support enterprise strategy"
+   ],
+   "answer": 3,
+   "explanation": "Investments should be approved based on alignment with strategy and measurable outcomes. The lowest cost option may not deliver the required benefits and so is not the best basis for approval.",
+   "trap": "Lowest cost seems like prudent stewardship, but a cheap investment that delivers no strategic value is still wasteful.",
+   "hook": "Fund outcomes, not tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0004",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY difference between a benefit and a deliverable in an IT-enabled investment?",
+   "options": [
+    "A benefit is produced by the project team, while a deliverable is realized by the business",
+    "A benefit is measured in financial terms only, while a deliverable is measured in non-financial terms",
+    "A benefit is a measurable advantage to the enterprise resulting from change, while a deliverable is an output produced by the project",
+    "A benefit is defined after project closure, while a deliverable is defined before approval"
+   ],
+   "answer": 2,
+   "explanation": "Deliverables are outputs such as a system or a process; benefits are the advantages the enterprise gains when those outputs are used and the business changes. Benefits can be financial or non-financial, so the claim that they are only financial is incorrect.",
+   "trap": "People equate delivering the system with delivering the benefit, but benefits come from use and business change, not from the output itself.",
+   "hook": "Outputs are built; outcomes are earned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0005",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Scenario",
+   "stem": "Six months after go-live of a new self-service portal, call-center volume has not decreased as projected in the business case. Adoption by customers is low. What should the benefits owner do FIRST?",
+   "options": [
+    "Request additional portal features from the development team",
+    "Analyze why adoption is low and determine what business changes are needed to realize the expected benefit",
+    "Report the benefit as achieved because the portal was delivered as specified",
+    "Remove the call-center reduction target from the business case"
+   ],
+   "answer": 1,
+   "explanation": "The benefit depends on customers changing behavior, so the owner must first understand the barriers to adoption. Adding features assumes the problem is technical without evidence.",
+   "trap": "Adding features feels like action, but it treats a business adoption problem as a technology gap.",
+   "hook": "No adoption, no benefit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0006",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Process",
+   "stem": "Which of the following BEST indicates that an enterprise has an effective benefits realization process?",
+   "options": [
+    "Projects are consistently closed on schedule",
+    "Business cases are completed in detail before project initiation",
+    "Benefits are tracked after implementation and results are used to inform future investment decisions",
+    "Post-implementation reviews are performed only for failed projects"
+   ],
+   "answer": 2,
+   "explanation": "Effective benefits realization continues after delivery, measuring outcomes and feeding lessons into portfolio decisions. A detailed business case alone shows planning, not realization.",
+   "trap": "A thorough business case looks like strong discipline, but without follow-up tracking nobody knows whether the benefits were delivered.",
+   "hook": "Close the loop: measure, learn, reinvest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0007",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Scenario",
+   "stem": "An executive committee is reviewing the investment portfolio. Two projects have similar expected returns, but one depends on a major organizational restructuring that has no sponsor. Which approach BEST supports value creation?",
+   "options": [
+    "Prioritize the project with the larger projected return regardless of dependencies",
+    "Fund both projects and rely on the project managers to resolve dependencies",
+    "Defer both projects until a technology solution removes all dependencies",
+    "Prioritize the project whose benefit dependencies are owned and achievable, and address the unsponsored dependency before funding the other"
+   ],
+   "answer": 3,
+   "explanation": "Benefits depend on enabling changes such as organizational change, so unowned dependencies raise the risk that benefits will not be realized. Choosing solely on the projected figure ignores that risk.",
+   "trap": "The larger projected return is attractive, but the number is unreliable when a critical dependency has no owner.",
+   "hook": "A benefit with no owner is a wish.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0008",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST reason to define benefit measures and baselines before an investment is approved?",
+   "options": [
+    "They allow actual results to be compared with expectations to demonstrate value delivered",
+    "They reduce the need for post-implementation reviews",
+    "They allow the project team to set its own performance targets",
+    "They guarantee that the projected benefits will be achieved"
+   ],
+   "answer": 0,
+   "explanation": "Without a baseline, improvement cannot be demonstrated or attributed to the investment. Baselines do not guarantee outcomes or replace later reviews.",
+   "trap": "Some assume defining measures ensures the benefits will occur, but measurement only makes results visible.",
+   "hook": "No baseline, no proof.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0009",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Calculation",
+   "stem": "A program's business case projects a net benefit of 1,500,000 over three years (total benefits already reduced by costs), with a total investment cost of 1,000,000. Which return on investment does this represent, calculated as net benefit divided by investment cost?",
+   "options": [
+    "250%",
+    "150%",
+    "50%",
+    "66%"
+   ],
+   "answer": 1,
+   "explanation": "With ROI defined as net benefit divided by investment cost, 1,500,000 / 1,000,000 equals 1.5, or 150%. The 50% result comes from subtracting the cost a second time from a figure that is already net, and 250% comes from wrongly treating 1,500,000 as a net figure and adding the cost back.",
+   "trap": "The 50% answer is tempting because candidates subtract the investment from a figure that is already net.",
+   "hook": "Net already nets out cost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0010",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Scenario",
+   "stem": "During a quarterly review, the board learns that a project's expected benefits have dropped by half because market conditions changed. The project is 60% complete. What is the BEST action for the board?",
+   "options": [
+    "Continue the project because significant funds are already spent",
+    "Cancel the project immediately to avoid further loss",
+    "Ask the project manager to restore the original benefit figures by adjusting assumptions",
+    "Reassess the investment against the updated business case and decide whether to continue, change scope or stop"
+   ],
+   "answer": 3,
+   "explanation": "Investments should be actively managed across their lifecycle, with decisions based on current expected value. Sunk cost is not a valid reason to continue, and immediate cancellation without reassessment may also destroy value.",
+   "trap": "Continuing because of money already spent is tempting, but sunk costs should not drive future investment decisions.",
+   "hook": "Decide on future value, not sunk cost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0011",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Comparison",
+   "stem": "Which role is MOST appropriate to be accountable for realizing the benefits of an IT-enabled business change?",
+   "options": [
+    "The internal audit function",
+    "The chief information officer responsible for the technology",
+    "The business executive who sponsors the change and whose area will benefit",
+    "The project manager delivering the solution"
+   ],
+   "answer": 2,
+   "explanation": "The benefits arise in the business, so a business executive must own them. The CIO and project manager are accountable for delivering the capability, and internal audit provides independent assurance, not ownership.",
+   "trap": "The CIO is tempting because the investment is technology, but IT delivers capability while the business realizes value.",
+   "hook": "IT delivers the capability; the business owns the benefit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0012",
+   "domain": 3,
+   "topic": "Value creation and benefits realization concepts",
+   "tags": [
+    "Value creation and benefits realization concepts"
+   ],
+   "style": "Process",
+   "stem": "An enterprise finds that many approved IT projects deliver their outputs but few can show business value. Which governance practice would MOST effectively address this root cause?",
+   "options": [
+    "Require benefit ownership, measurable targets and stage-gate reviews tied to funding throughout the investment lifecycle",
+    "Reduce the number of projects the enterprise approves each year",
+    "Move project management into the IT department",
+    "Add more technical quality checks to each project"
+   ],
+   "answer": 0,
+   "explanation": "Linking funding to benefit ownership, targets and reviews makes value an explicit governance expectation across the lifecycle. Technical quality checks improve outputs but do not ensure outcomes.",
+   "trap": "More technical quality checks seem rigorous, but they improve what is delivered, not whether it creates business value.",
+   "hook": "Tie the money to the measured benefit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0013",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "An enterprise IT steering committee is reviewing a business case for a new customer analytics platform. The sponsor has presented strong projected revenue gains, but the case contains no information on how the benefits will be measured. What should the governance professional recommend FIRST?",
+   "options": [
+    "Ask the vendor to guarantee the revenue gains in the contract",
+    "Reject the business case because projected revenue gains cannot be verified in advance",
+    "Approve the investment and ask the project team to identify metrics during implementation",
+    "Define measurable benefit metrics with baselines, targets and accountable owners before approving the investment"
+   ],
+   "answer": 3,
+   "explanation": "Benefits that are not measurable, owned and baselined cannot be managed or realized, so the case must define them before approval. Approving now and defining metrics later leaves no basis for accountability or for judging the investment.",
+   "trap": "Approving first and defining metrics later is tempting because it keeps the project moving, but it removes the governance control that makes benefits realization possible.",
+   "hook": "No baseline, no benefit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0014",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary purpose of a business case in IT investment governance?",
+   "options": [
+    "To provide the project manager with a detailed work breakdown and schedule",
+    "To document the technical architecture and design of the proposed solution",
+    "To justify an investment by comparing expected benefits, costs and risks so decision makers can make an informed choice",
+    "To transfer accountability for the investment from the business to the IT department"
+   ],
+   "answer": 2,
+   "explanation": "A business case supports a decision by showing why the investment is worthwhile relative to cost, risk and alternatives. Technical design and scheduling are project artifacts and do not by themselves justify the investment.",
+   "trap": "The technical architecture option is attractive to IT-minded candidates, but it describes a delivery artifact rather than the rationale for investing.",
+   "hook": "A business case answers why, not how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0015",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A project sponsor submits a business case with a net present value (NPV) calculated at a discount rate well below the enterprise's standard cost of capital. The initiative looks highly attractive as presented. What is the governance professional's BEST course of action?",
+   "options": [
+    "Approve the case conditionally and adjust the discount rate after go-live",
+    "Require the NPV to be recalculated using the enterprise's approved discount rate before the case is evaluated",
+    "Replace the NPV with a payback period calculation to simplify the review",
+    "Accept the NPV because the sponsor best understands the project's financial profile"
+   ],
+   "answer": 1,
+   "explanation": "Consistent, approved assumptions are needed so investments can be compared fairly and risk is reflected in the valuation. Switching to payback ignores the time value of money and does not fix the unsupported assumption.",
+   "trap": "Payback period seems like a simple, safe alternative, but it ignores value after the payback point and the time value of money and leaves the flawed assumption unaddressed.",
+   "hook": "Use the house discount rate, not the favorite one.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0016",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Calculation",
+   "stem": "A company is evaluating an investment with an initial cost of $200,000. It is expected to produce net benefits of $120,000 at the end of year 1 and $120,000 at the end of year 2. Using a 10% discount rate, which is the approximate NPV?",
+   "options": [
+    "About $8,300 positive",
+    "About $200,000 negative",
+    "About $40,000 positive",
+    "About $8,300 negative"
+   ],
+   "answer": 0,
+   "explanation": "The present value of the benefits is 120,000/1.10 + 120,000/1.21, which is approximately 109,091 + 99,174 = 208,265. Subtracting the 200,000 cost gives an NPV of about +8,265. The 40,000 figure is the undiscounted gain and ignores the time value of money.",
+   "trap": "Many candidates simply subtract the cost from the total undiscounted benefits and arrive at 40,000, forgetting to discount future cash flows.",
+   "hook": "Discount first, then subtract.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0017",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "During a periodic review, an executive committee finds that an approved project is on budget and on schedule, but the assumptions in the original business case about market demand are no longer valid. What should the committee do?",
+   "options": [
+    "Cancel the project immediately to avoid further spending",
+    "Continue the project because it is on budget and on schedule",
+    "Reassess the business case against current conditions and decide whether to continue, adjust or stop the investment",
+    "Ask the project manager to update the schedule to reflect the new market conditions"
+   ],
+   "answer": 2,
+   "explanation": "Governance requires that the business case remain valid throughout the investment life cycle, so changed assumptions should trigger a reassessment and an informed decision. Continuing simply because delivery is on track confuses project success with value delivery.",
+   "trap": "Being on budget and on schedule makes continuation seem safe, but delivery metrics say nothing about whether the expected benefits still exist.",
+   "hook": "On time and on budget can still be off value.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0018",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important consideration when selecting benefits to include in a business case?",
+   "options": [
+    "That each benefit is one the IT department can deliver without business involvement",
+    "That each benefit is expressed in purely financial terms",
+    "That the total number of benefits listed is as large as possible to strengthen the case",
+    "That each benefit is linked to a business objective and has an identified owner who can be held accountable"
+   ],
+   "answer": 3,
+   "explanation": "Benefits tied to strategic objectives and owned by the business are the ones that can actually be realized and tracked. Limiting the case to financial benefits is wrong because valid non-financial benefits, such as improved customer satisfaction, may also support strategy.",
+   "trap": "Insisting on only financial benefits feels rigorous, but it excludes legitimate intangible benefits that matter to the enterprise.",
+   "hook": "A benefit without an owner is a wish.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0019",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A business case for a new IT investment includes only the vendor license and implementation fees. Which cost category is MOST likely to have been omitted, making the case misleading?",
+   "options": [
+    "The sponsor's name and approval signature",
+    "Ongoing operating, support, training and change management costs over the investment's life",
+    "The vendor's company name and registered address",
+    "The expected date of project kickoff"
+   ],
+   "answer": 1,
+   "explanation": "A sound cost-benefit analysis considers total cost of ownership across the full life cycle, including run costs and organizational change. Omitting them overstates net benefit and distorts the decision. The original hardware-price option was removed because it could also be defended as an omitted cost.",
+   "trap": "Candidates may focus on upfront purchase items because they are the most visible, but the largest costs often come after go-live.",
+   "hook": "Count the whole lifecycle, not just the launch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0020",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes return on investment (ROI) from net present value (NPV) when evaluating an IT investment?",
+   "options": [
+    "NPV accounts for the time value of money by discounting future cash flows, while a simple ROI typically does not",
+    "ROI measures only risk, while NPV measures only cost",
+    "ROI discounts future cash flows, while NPV does not",
+    "NPV can only be used for hardware, while ROI applies to software"
+   ],
+   "answer": 0,
+   "explanation": "NPV discounts future cash flows to present value, giving a view of absolute value created, whereas simple ROI is usually a ratio of gain to cost without discounting. The reverse statement is incorrect.",
+   "trap": "Candidates swap the two measures because both are described as financial return metrics and the difference in discounting is easy to forget.",
+   "hook": "NPV discounts; simple ROI doesn't.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0021",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Two proposed initiatives have similar financial returns. One would implement a mandatory regulatory reporting system, and the other would add an optional convenience feature to an internal tool. The budget can fund only one. Which approach is BEST for the investment committee?",
+   "options": [
+    "Evaluate both against strategic alignment, compliance obligations and risk exposure in addition to the financial return",
+    "Fund the one proposed first",
+    "Fund the one with the lower initial cost regardless of other factors",
+    "Fund the one the CIO prefers"
+   ],
+   "answer": 0,
+   "explanation": "Investment decisions should weigh strategic alignment, compliance and risk along with financial metrics, and a mandatory regulatory obligation carries consequences financial returns alone do not capture. Selecting on cost alone ignores these factors.",
+   "trap": "Choosing the lowest cost looks fiscally prudent, but it disregards compliance obligations and value to the business.",
+   "hook": "Money alone doesn't rank investments.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0022",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "The benefits in a business case depend heavily on a key assumption that user adoption will reach 90% within six months. What should the governance professional recommend to BEST address the risk to the case?",
+   "options": [
+    "Increase the projected benefits to offset the possible shortfall",
+    "Remove the adoption assumption from the business case to avoid debate",
+    "Assume the assumption will hold because the sponsor is confident",
+    "Perform sensitivity analysis on the adoption assumption and define contingency actions if adoption falls short"
+   ],
+   "answer": 3,
+   "explanation": "Sensitivity analysis shows how results change if a critical assumption fails, allowing the committee to judge risk and plan responses. Inflating benefits compounds the problem by making the case less credible.",
+   "trap": "Raising projected benefits to offset risk seems like a buffer, but it makes the case less realistic and hides rather than manages the risk.",
+   "hook": "Stress-test the assumption that carries the case.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0023",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Process",
+   "stem": "After an IT investment goes live, which activity is MOST important to confirm that the expectations in the business case were met?",
+   "options": [
+    "Ask the vendor to provide a satisfaction survey",
+    "Archive the business case so it cannot be modified",
+    "Conduct a post-implementation review that compares actual benefits and costs with those in the business case",
+    "Close the project once the final deliverables are accepted"
+   ],
+   "answer": 2,
+   "explanation": "Benefits realization is confirmed by measuring actual outcomes against the baseline and targets in the business case and learning from variances. Closing the project on acceptance verifies delivery but not value.",
+   "trap": "Project closure on deliverable acceptance feels like completion, yet many benefits only materialize and can be measured after go-live.",
+   "hook": "Delivered is not the same as realized.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d3-g0024",
+   "domain": 3,
+   "topic": "Business case development and cost-benefit analysis",
+   "tags": [
+    "Business case development and cost-benefit analysis"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the BEST way to treat intangible benefits, such as improved employee morale or brand reputation, in a business case?",
+   "options": [
+    "Include them only after the investment has been approved",
+    "Identify them, relate them to business objectives, and estimate or describe them with reasonable measures where possible",
+    "Assign them arbitrarily large financial values to strengthen the case",
+    "Exclude them because they cannot be measured with certainty"
+   ],
+   "answer": 1,
+   "explanation": "Intangible benefits can be significant, so they should be linked to objectives and described or approximated with reasonable indicators. Excluding them entirely understates value, and inflating them undermines credibility.",
+   "trap": "Excluding them looks conservative, but it can cause worthwhile investments to be rejected because their value is understated.",
+   "hook": "Hard to measure is not the same as zero.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0001",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Scenario",
+   "stem": "A newly appointed CIO discovers that business units accept IT risks informally, with no documented criteria for what level of risk is acceptable. What should the governance professional recommend FIRST?",
+   "options": [
+    "Commission a technical vulnerability assessment of all critical systems",
+    "Deploy a risk register tool to capture all risks accepted by business units",
+    "Establish an enterprise risk appetite statement approved by the board and aligned to strategic objectives",
+    "Require every business unit to adopt its own risk acceptance thresholds"
+   ],
+   "answer": 2,
+   "explanation": "Without an approved risk appetite, there is no consistent basis for deciding what to accept, mitigate or escalate. A risk register tool records risks but cannot define acceptability, so it is premature.",
+   "trap": "Candidates choose the risk register because it feels like a concrete, actionable step, but it captures risks without a basis to evaluate them.",
+   "hook": "Appetite first, then tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0002",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between risk appetite and risk tolerance?",
+   "options": [
+    "Risk appetite is the residual risk remaining after controls, while risk tolerance is the inherent risk",
+    "Risk appetite is the broad amount of risk an enterprise is willing to pursue to achieve objectives, while risk tolerance is the acceptable variation around specific objectives",
+    "Risk appetite applies only to negative outcomes, while risk tolerance applies only to opportunities",
+    "Risk appetite is set by operational managers, while risk tolerance is set by the board"
+   ],
+   "answer": 1,
+   "explanation": "Appetite is the high-level, strategic amount of risk the enterprise will pursue; tolerance expresses acceptable deviation at a more specific, measurable level. Reversing who sets them is wrong because appetite is a board-level decision.",
+   "trap": "People fall for the ownership-reversal option because tolerance sounds operational, but both are tied to governance direction and the board sets appetite.",
+   "hook": "Appetite is the appetite; tolerance is the wiggle room.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0003",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Scenario",
+   "stem": "A retail enterprise's board states a low appetite for customer data exposure. A proposed analytics project would improve revenue but has a residual risk rated above the stated tolerance for data privacy. What should the risk manager do?",
+   "options": [
+    "Escalate the risk to the decision-making authority for a decision on additional treatment or formal acceptance",
+    "Accept the risk at project level since the project sponsor owns the budget",
+    "Approve the project because the revenue benefit outweighs the risk",
+    "Reject the project permanently without further review"
+   ],
+   "answer": 0,
+   "explanation": "Risk beyond tolerance cannot be accepted at the project level; it must be escalated to the authority that can treat it further or formally accept an exception. Approving based on benefit alone bypasses governance.",
+   "trap": "The revenue-benefit option is tempting because value creation is a goal, but it overrides the board's defined limits.",
+   "hook": "Beyond tolerance, go upstairs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0004",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST indicates that risk management is effectively integrated with enterprise governance?",
+   "options": [
+    "All risks are mitigated to zero residual exposure",
+    "The number of documented risks in the register increases every quarter",
+    "The IT department produces a detailed risk report each month",
+    "Risk treatment decisions are routinely evaluated against approved risk appetite and strategic objectives"
+   ],
+   "answer": 3,
+   "explanation": "Integration means risk decisions are made in context of strategy and appetite. A growing register or frequent reports show activity, not alignment with governance.",
+   "trap": "A large risk register looks like maturity, but volume does not demonstrate decision alignment.",
+   "hook": "Risk decisions should answer to strategy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0005",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Scenario",
+   "stem": "An enterprise has a risk appetite of moderate for operational risk. The risk assessment shows a process with residual risk well below the tolerance threshold, yet management plans to spend heavily on further controls. What is the MOST appropriate response?",
+   "options": [
+    "Defer to the control owner, since they know the process best",
+    "Question whether the additional spending is justified, since risk is already within tolerance and resources may be better used elsewhere",
+    "Approve the spending because lower risk is always better",
+    "Increase the stated risk tolerance to match the current residual level"
+   ],
+   "answer": 1,
+   "explanation": "Over-controlling beyond appetite wastes resources that could support value creation, so the investment should be challenged. Assuming lower risk is always better ignores optimization of risk against value.",
+   "trap": "The 'lower risk is always better' option appeals to a protective instinct but ignores risk optimization.",
+   "hook": "Within tolerance, don't overspend.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0006",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of defining risk tolerance thresholds for key objectives?",
+   "options": [
+    "To eliminate the need for ongoing risk monitoring",
+    "To transfer accountability for risk to the audit function",
+    "To provide measurable limits that trigger escalation and treatment decisions when exceeded",
+    "To guarantee that no loss event will occur"
+   ],
+   "answer": 2,
+   "explanation": "Thresholds make appetite operational by giving managers clear triggers for action and escalation. They do not remove the need for monitoring and cannot guarantee zero losses.",
+   "trap": "Candidates choose the elimination of monitoring because thresholds seem to automate oversight, but monitoring is needed to detect breaches.",
+   "hook": "Thresholds turn words into triggers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0007",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Comparison",
+   "stem": "Two business units face the same type of risk. One is a start-up product team pursuing aggressive growth; the other runs regulated payment processing. Which approach to risk appetite is MOST appropriate?",
+   "options": [
+    "Apply the most conservative tolerance to both units to ensure consistency",
+    "Apply the most aggressive tolerance to both units to maximize value",
+    "Let each unit define its own appetite independently of the enterprise",
+    "Apply an enterprise-wide appetite framework while allowing tolerance levels to differ by objective and context within it"
+   ],
+   "answer": 3,
+   "explanation": "A single enterprise appetite framework keeps decisions coherent, while tolerances can vary by objective and regulatory context. Uniform conservatism would stifle growth objectives needlessly.",
+   "trap": "Uniform conservative thresholds feel safe and consistent, but they ignore differing objectives and constrain value creation.",
+   "hook": "One framework, tuned tolerances.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0008",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Process",
+   "stem": "During a risk review, an executive says, 'We accept this risk.' The risk has no owner, no documented rationale, and no review date. What should the governance professional do FIRST?",
+   "options": [
+    "Ensure the acceptance is formally documented with an accountable owner, rationale and review date, and confirmed against appetite",
+    "Request an immediate technical control to reduce the risk",
+    "Record the risk as closed in the register",
+    "Report the executive to the audit committee for non-compliance"
+   ],
+   "answer": 0,
+   "explanation": "Risk acceptance should be a deliberate, documented decision with ownership, consistent with appetite. Closing the risk would hide an ongoing exposure, and implementing controls presumes treatment rather than acceptance.",
+   "trap": "Closing the item seems tidy because the executive has decided, yet acceptance does not remove the risk.",
+   "hook": "Acceptance needs an owner and a date.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0009",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST example of a risk response that aligns with a low risk appetite for service outages?",
+   "options": [
+    "Documenting the outage risk in the register without further action",
+    "Eliminating all IT services that could experience an outage",
+    "Investing in redundancy and recovery capabilities to reduce likelihood and impact of outages to within tolerance",
+    "Accepting outage risk and relying on staff to respond when incidents occur"
+   ],
+   "answer": 2,
+   "explanation": "A low appetite calls for treatment that brings risk within tolerance, such as resilience investment. Eliminating all services is disproportionate and defeats business objectives.",
+   "trap": "Avoidance by removing services sounds like the strongest response to low appetite, but it destroys the value the services deliver.",
+   "hook": "Low appetite means reduce, not retreat.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0010",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Calculation",
+   "stem": "A risk is assessed with an inherent score of 20 and controls that reduce it by 60 percent. The board's tolerance for this risk is a score of 10. What is the correct conclusion?",
+   "options": [
+    "Residual risk is 12, which is within tolerance",
+    "Residual risk is 8, which is within tolerance",
+    "Residual risk is 8, which exceeds tolerance",
+    "Residual risk is 12, which exceeds tolerance"
+   ],
+   "answer": 1,
+   "explanation": "A 60 percent reduction leaves 40 percent of 20, which is 8, below the tolerance of 10. Reading it as 12 would result from applying only a 40 percent reduction.",
+   "trap": "Candidates apply the reduction percentage to the wrong side and calculate 12, leading to an unnecessary escalation.",
+   "hook": "Reduce by 60 means 40 remains.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0011",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Judgment",
+   "stem": "Which factor should MOST influence the setting of an enterprise's risk appetite?",
+   "options": [
+    "The risk preferences of the IT steering committee alone",
+    "The security budget available for the current year",
+    "The risk appetite of the nearest competitor",
+    "Strategic objectives and stakeholder expectations, including regulatory obligations"
+   ],
+   "answer": 3,
+   "explanation": "Appetite derives from what the enterprise is trying to achieve and what stakeholders and regulators expect. Budget limits what can be treated but does not define how much risk is acceptable.",
+   "trap": "Budget feels like a hard constraint, but it affects treatment capacity, not the amount of risk the enterprise is willing to pursue.",
+   "hook": "Strategy sets appetite; budget sets reach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0012",
+   "domain": 4,
+   "topic": "Risk management principles",
+   "tags": [
+    "Risk management principles"
+   ],
+   "style": "Scenario",
+   "stem": "Following a merger, the combined enterprise finds the two legacy organizations had very different risk appetites. What is the MOST important action for the governance function?",
+   "options": [
+    "Have the board define a unified risk appetite and communicate it so that risk decisions are consistent across the new enterprise",
+    "Retain both appetites indefinitely to respect each legacy culture",
+    "Adopt whichever appetite belongs to the larger legacy company",
+    "Delegate the decision to each IT department head"
+   ],
+   "answer": 0,
+   "explanation": "The board must set one appetite aligned to the combined strategy so risk decisions are consistent. Defaulting to the larger company's appetite ignores whether it fits the new strategy.",
+   "trap": "Adopting the larger company's appetite looks like a pragmatic shortcut but is not based on the merged enterprise's objectives.",
+   "hook": "New enterprise, new appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0013",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Judgment",
+   "stem": "An enterprise is launching a new digital lending product. The CIO asks the risk manager how to start identifying risk for the initiative. What should the risk manager do FIRST?",
+   "options": [
+    "Run automated vulnerability scans against the planned technology platform to build a list of weaknesses",
+    "Understand the business objectives and context of the initiative so that risk can be identified relative to what the enterprise is trying to achieve",
+    "Ask internal audit to produce a list of control deficiencies from prior engagements",
+    "Populate the risk register with common industry risks from a published threat catalog"
+   ],
+   "answer": 1,
+   "explanation": "Risk is defined relative to objectives, so context and objectives must be understood before any identification technique is applied. Vulnerability scanning is too technical and narrow, and it would find weaknesses without knowing whether they matter to the initiative.",
+   "trap": "Running vulnerability scans is tempting because it produces fast, concrete findings, but it ignores business context.",
+   "hook": "No objective, no risk: start with what the business is trying to achieve.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0014",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Definition",
+   "stem": "A risk practitioner wants to describe a potential event in a way that supports consistent analysis and decision making by executives. Which of the following BEST describes a risk scenario?",
+   "options": [
+    "A documented incident that has already occurred and the corrective actions taken",
+    "A forecast of the single most likely loss the enterprise will experience in the coming year",
+    "A description of a plausible event that, if it occurred, would have an uncertain impact on enterprise objectives",
+    "A prioritized list of control weaknesses discovered during an assessment"
+   ],
+   "answer": 2,
+   "explanation": "A risk scenario describes a plausible event and its potential effect on objectives, which makes the uncertainty analyzable. A list of control weaknesses describes vulnerabilities, not an event with impact, and an incident is an event that has already materialized.",
+   "trap": "Candidates choose the control weakness list because weaknesses feel like risk, but a weakness alone is not an event with business impact.",
+   "hook": "A scenario is a what-if story tied to objectives.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0015",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Scenario",
+   "stem": "A manufacturing company is building its risk scenarios. Workshops with business unit leaders have produced scenarios that vary widely in detail, with some describing technical faults and others describing business outcomes. Which approach would BEST improve the usefulness of the scenarios to senior management?",
+   "options": [
+    "Reduce the number of scenarios by keeping only those rated highest by IT",
+    "Convert all scenarios to technical failure descriptions so they can be mapped to IT controls",
+    "Limit scenarios to those with a history of occurrence at the enterprise",
+    "Standardize scenarios around a common structure that links actor, event, asset or resource, timing and effect to business objectives"
+   ],
+   "answer": 3,
+   "explanation": "A consistent structure that ties each scenario to business outcomes makes them comparable and meaningful for executive decisions. Restricting to technical or historical scenarios loses forward-looking and business-relevant risk.",
+   "trap": "Limiting scenarios to past events seems evidence-based, but it blinds the enterprise to emerging and low-frequency risks.",
+   "hook": "Same structure, same business lens, comparable scenarios.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0016",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following risk identification approaches is MOST likely to reveal emerging risks that have not yet affected the enterprise?",
+   "options": [
+    "Horizon scanning combined with workshops that explore plausible future conditions",
+    "Analysis of control test results from the latest internal audit",
+    "Review of the incident log from the past three years",
+    "Benchmarking the current risk register against last year's version"
+   ],
+   "answer": 0,
+   "explanation": "Forward-looking techniques such as horizon scanning and scenario workshops surface risks without a loss history. Incident logs and prior registers are backward-looking and reflect only what has already been seen.",
+   "trap": "The incident log is tempting because it is factual data, but it can only reveal risks that already materialized.",
+   "hook": "To see what's coming, don't stare in the rear-view mirror.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0017",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Scenario",
+   "stem": "A retail enterprise is planning to expand into a new country. During a risk identification workshop, participants from the same department dominate the discussion and many risks are identified only from a technology viewpoint. What should the risk manager do to BEST improve the quality of risk identification?",
+   "options": [
+    "Include participants from diverse business functions and stakeholders so that risks are examined from multiple perspectives",
+    "Have the security team document risks independently and present them to management",
+    "Replace the workshop with a survey sent only to the IT department",
+    "Defer identification until the project is in operation and real issues appear"
+   ],
+   "answer": 0,
+   "explanation": "Diverse stakeholder involvement reduces bias and blind spots and improves the completeness of identified risks. Relying on a single function repeats the same narrow perspective regardless of the format used.",
+   "trap": "Having the security team document risks seems efficient and expert-led, but it keeps the viewpoint narrow.",
+   "hook": "Many eyes, many risks found.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0018",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Comparison",
+   "stem": "A governance professional is comparing risk identification techniques. Which statement BEST distinguishes a top-down scenario approach from a bottom-up approach?",
+   "options": [
+    "Top-down is used only after an incident, while bottom-up is used only before one",
+    "Top-down derives scenarios from business objectives and enterprise-level concerns, while bottom-up builds from a list of generic scenarios or asset-level threats and vulnerabilities",
+    "Top-down relies solely on quantitative data, while bottom-up relies solely on expert opinion",
+    "Top-down is performed by technical staff, while bottom-up is performed by the board"
+   ],
+   "answer": 1,
+   "explanation": "Top-down starts from objectives and what matters to the enterprise, while bottom-up uses generic or asset-level scenarios, and the two are best used together. The other options invent differences in data type, who performs the work, or timing that do not define the approaches.",
+   "trap": "Assuming the technique depends on who performs it or what data is used is tempting, but the distinction is the starting point of the analysis.",
+   "hook": "Top-down starts from goals; bottom-up starts from assets.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0019",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Scenario",
+   "stem": "A risk manager has completed a set of risk scenarios for a critical business process. Senior management asks why some scenarios involve a vendor failing to deliver a service rather than a cyberattack. Which of the following is the BEST response?",
+   "options": [
+    "Cyber scenarios were reduced to leave room in the register",
+    "Vendor failures are included only because the contract requires it",
+    "Vendor scenarios are lower priority and were added for completeness",
+    "Risk scenarios should cover all sources of events that could affect objectives, not only technology threats"
+   ],
+   "answer": 3,
+   "explanation": "Risk identification addresses anything that could affect enterprise objectives, including third parties, people, process and external events. The other responses wrongly imply the scenarios are arbitrary or unimportant.",
+   "trap": "Treating vendor risk as secondary is tempting because cyber threats get more attention, but dependency failures can equally disrupt objectives.",
+   "hook": "Risk follows objectives, not just technology.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0020",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Judgment",
+   "stem": "After a risk identification exercise, a manager discovers that two business units have recorded the same risk scenario with different owners and different descriptions. What is the MOST important action to take?",
+   "options": [
+    "Keep both entries so that each business unit has its own view",
+    "Remove the entry from the unit with the lower risk rating",
+    "Consolidate the scenario in the risk register with a single accountable owner and a consistent description",
+    "Escalate to the board for removal of duplicate entries"
+   ],
+   "answer": 2,
+   "explanation": "A single accountable owner and consistent description support clear accountability and consistent response. Keeping both entries causes conflicting treatment and unclear ownership, and board escalation is not warranted for an administrative inconsistency.",
+   "trap": "Keeping both entries appears to respect each unit's autonomy, but it leaves accountability ambiguous.",
+   "hook": "One risk, one owner, one description.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0021",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Judgment",
+   "stem": "An enterprise has a mature risk register but has not updated it in 18 months, during which it adopted a major cloud platform and completed an acquisition. Which of the following should be done FIRST?",
+   "options": [
+    "Request budget for additional security tools for the cloud platform",
+    "Ask each risk owner to confirm that existing entries are still valid",
+    "Increase the risk scores of all existing entries to reflect added uncertainty",
+    "Reassess the risk landscape to identify new and changed risk scenarios resulting from the business changes"
+   ],
+   "answer": 3,
+   "explanation": "Significant changes alter the risk profile, so risk identification must be repeated to find new and changed scenarios. Asking owners to confirm existing entries only validates the old view and would miss new risks.",
+   "trap": "Confirming existing entries seems lightweight and sufficient, but it cannot find risks that were never recorded.",
+   "hook": "Big change in the business means a fresh look at risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0022",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Scenario",
+   "stem": "A risk manager is reviewing the quality of a risk statement in the register that reads, 'Weak passwords.' Which of the following would BEST improve it as a risk scenario?",
+   "options": [
+    "Add the names of the users who have weak passwords",
+    "Assign it a higher likelihood rating so that it receives attention",
+    "Rewrite it to describe the event, the affected asset or process, and the potential effect on business objectives",
+    "Move it to a separate list of technical findings"
+   ],
+   "answer": 2,
+   "explanation": "A risk scenario needs an event and a business consequence; 'weak passwords' is only a vulnerability condition. Adding user names or reclassifying it does not turn the condition into a decision-ready scenario.",
+   "trap": "Raising the likelihood feels like a way to give it priority, but the statement still lacks a defined event and impact.",
+   "hook": "A weakness is not a risk until it threatens an objective.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0023",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY benefit of using a combination of risk identification techniques, such as interviews, workshops, and review of external threat information?",
+   "options": [
+    "It improves the completeness of identified risk by compensating for the limitations of any single technique",
+    "It eliminates the need to analyze and evaluate risk afterward",
+    "It reduces the time required to complete the risk register",
+    "It guarantees that all risks will be identified"
+   ],
+   "answer": 0,
+   "explanation": "Different techniques expose different risks, so combining them improves coverage. No technique guarantees complete identification, and identification does not replace later analysis.",
+   "trap": "The guarantee of identifying all risks is tempting, but risk identification can never be assured to be complete.",
+   "hook": "Many lenses give a fuller picture, not a perfect one.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgeit-d4-g0024",
+   "domain": 4,
+   "topic": "Risk identification techniques and risk scenarios",
+   "tags": [
+    "Risk identification techniques and risk scenarios"
+   ],
+   "style": "Scenario",
+   "stem": "The board of a financial services enterprise has stated a low appetite for regulatory non-compliance. A risk practitioner is selecting scenarios to include in the next risk assessment cycle. Which approach is BEST?",
+   "options": [
+    "Include only scenarios with a high likelihood regardless of their effect on objectives",
+    "Prioritize scenarios that could result in regulatory non-compliance, even if their likelihood is estimated to be low",
+    "Exclude scenarios that cannot be quantified financially",
+    "Limit scenarios to those already covered by existing controls"
+   ],
+   "answer": 1,
+   "explanation": "Risk appetite should guide where attention is directed, so scenarios touching areas of low appetite deserve priority even if estimated likelihood is low. Filtering on likelihood alone ignores the board's stated tolerance for impact in that area.",
+   "trap": "Focusing on high likelihood seems rational, but it disregards the board's stated appetite for specific outcomes.",
+   "hook": "Appetite sets the focus; likelihood alone doesn't.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

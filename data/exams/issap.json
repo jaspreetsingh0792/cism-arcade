@@ -2,5 +2,2274 @@
  "bank": "issap-public",
  "name": "Original ISSAP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "issap-d1-g0001",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Comparison",
+   "stem": "A security architect is asked to explain how SABSA differs from other enterprise architecture frameworks. Which statement BEST describes SABSA?",
+   "options": [
+    "It is a generic enterprise architecture process centered on the Architecture Development Method cycle",
+    "It is a risk- and business-driven framework that traces security requirements from business objectives through to operational components",
+    "It is a classification schema that organizes artifacts by interrogatives and stakeholder perspectives without prescribing a process",
+    "It is a set of security controls organized into families for federal information systems"
+   ],
+   "answer": 1,
+   "explanation": "SABSA is a layered, business-driven security architecture methodology that traces requirements from business context down to operations. The ADM description fits TOGAF, which is a general enterprise architecture process rather than a security-specific one.",
+   "trap": "Candidates choose the ADM option because TOGAF is the most widely known framework and sounds like a governance process.",
+   "hook": "SABSA: business drives security, layer by layer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0002",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Process",
+   "stem": "A company is adopting TOGAF to govern its enterprise architecture. The CISO wants security requirements considered from the start of each architecture cycle. In which activity should security stakeholders be engaged FIRST?",
+   "options": [
+    "Preliminary phase and Architecture Vision, where principles, scope and stakeholder concerns are established",
+    "Implementation Governance, where compliance of projects is reviewed",
+    "Migration Planning, where implementation projects are sequenced",
+    "Architecture Change Management, where changes are assessed after deployment"
+   ],
+   "answer": 0,
+   "explanation": "Security principles, stakeholders and concerns are defined in the Preliminary phase and Architecture Vision, so involvement there shapes all later phases. Waiting until implementation governance makes security a retrofit.",
+   "trap": "Implementation Governance seems right because it includes compliance review, but it is too late to influence design.",
+   "hook": "Security joins at the vision, not at the review.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0003",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Definition",
+   "stem": "The Zachman Framework is a two-dimensional classification schema. Which pair of dimensions does it use?",
+   "options": [
+    "Strategic, tactical and operational layers and maturity levels",
+    "Confidentiality, integrity and availability and control types",
+    "Interrogatives (what, how, where, who, when, why) and stakeholder perspectives",
+    "Business, data, application and technology domains and ADM phases"
+   ],
+   "answer": 2,
+   "explanation": "Zachman organizes architectural artifacts by the six interrogatives against perspectives such as planner, owner, designer, builder. The business/data/application/technology domains belong to TOGAF.",
+   "trap": "The TOGAF domain option is tempting because those four domains are commonly cited in architecture discussions.",
+   "hook": "Zachman asks six questions across every viewpoint.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0004",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A newly hired security architect finds that business units each build security solutions independently, producing duplicated tools and inconsistent controls. Senior management wants consistency without slowing delivery. What should the architect do FIRST?",
+   "options": [
+    "Perform penetration tests on every business unit's solution",
+    "Draft detailed configuration baselines for all existing tools",
+    "Select a single vendor platform and mandate migration by all business units",
+    "Establish an architecture governance process with approved principles and standards aligned to business strategy"
+   ],
+   "answer": 3,
+   "explanation": "Governance with agreed principles and standards aligned to business strategy provides the foundation for consistent decisions. Mandating a vendor before governance and requirements exist is premature and may not meet business needs.",
+   "trap": "Vendor consolidation looks like a quick fix for duplication but skips the governance and requirements that justify it.",
+   "hook": "Govern first, then standardize tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0005",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Scenario",
+   "stem": "An architecture review board is evaluating a proposed cloud service. The design satisfies all technical standards, but it would process data in a way that conflicts with a regulation the organization is subject to. What is the BEST action for the security architect?",
+   "options": [
+    "Ask the project team to decide whether the regulation applies",
+    "Approve the design because it meets technical standards and handle compliance later",
+    "Report the compliance conflict and recommend the design not be approved until it is resolved",
+    "Approve with a note that legal will review after deployment"
+   ],
+   "answer": 2,
+   "explanation": "Legal and regulatory obligations are mandatory inputs to architecture decisions, so a known conflict must be resolved before approval. Meeting technical standards does not override compliance requirements.",
+   "trap": "Approving on technical merit is tempting because the design passes every standard the board usually checks.",
+   "hook": "Compliant first, elegant second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0006",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Judgment",
+   "stem": "Which outcome BEST demonstrates that security architecture is aligned with enterprise architecture?",
+   "options": [
+    "Security requirements are traceable to business drivers and embedded in architecture artifacts and decisions",
+    "Security reviews occur once a year before audits",
+    "The security team maintains a separate architecture repository with its own standards",
+    "Security controls are selected from a recognized catalog regardless of business context"
+   ],
+   "answer": 0,
+   "explanation": "Alignment means security is traceable to business goals and integrated into the shared architecture work. A separate repository creates silos and drift.",
+   "trap": "A separate, well-maintained security repository seems rigorous but isolates security from enterprise decisions.",
+   "hook": "Integrated and traceable beats separate and thorough.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0007",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit requests an exception to an approved architecture standard to meet a product launch deadline. The exception would leave a known weakness in place. What should the security architect do?",
+   "options": [
+    "Escalate to the board of directors to decide every exception",
+    "Document the risk, obtain formal acceptance from the accountable business owner, and set compensating controls and an expiry date",
+    "Deny all exceptions to preserve the integrity of the standard",
+    "Grant the exception informally to avoid delaying the launch"
+   ],
+   "answer": 1,
+   "explanation": "A managed exception process records the risk, assigns acceptance to the accountable owner, and limits exposure with compensating controls and a time limit. Blanket denial ignores business needs and informal approval lacks accountability.",
+   "trap": "Denying all exceptions appears to be the strict, secure choice but is not how risk-based governance works.",
+   "hook": "Exceptions need an owner, a control and an expiry.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0008",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Definition",
+   "stem": "In SABSA, which layer addresses the question of why the organization needs security by describing business drivers, goals and risk appetite?",
+   "options": [
+    "Operational architecture",
+    "Component architecture",
+    "Physical architecture",
+    "Contextual architecture"
+   ],
+   "answer": 3,
+   "explanation": "The contextual layer captures the business view, including drivers, objectives and risk context. The physical and component layers deal with how mechanisms are designed and which products are used.",
+   "trap": "Operational architecture is tempting because it sounds related to how the business runs, but it addresses managing the deployed solution.",
+   "hook": "Context is the why.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0009",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Judgment",
+   "stem": "An organization uses TOGAF and must show auditors that projects conform to the target architecture. Which TOGAF-related mechanism BEST supports this?",
+   "options": [
+    "Publication of a high-level security policy to all employees",
+    "Architecture compliance reviews performed by an architecture board during implementation governance",
+    "Annual penetration testing of production systems",
+    "Vendor certification of purchased products"
+   ],
+   "answer": 1,
+   "explanation": "Architecture compliance reviews overseen by an architecture board check that projects conform to approved architecture and standards. Penetration testing validates technical security, not conformance to the architecture.",
+   "trap": "Penetration testing is chosen because it produces audit evidence, but it does not demonstrate architectural conformance.",
+   "hook": "Board reviews prove conformance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0010",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes an architecture framework such as TOGAF from a security control framework such as NIST SP 800-53?",
+   "options": [
+    "A control framework is mandatory worldwide while an architecture framework is optional everywhere",
+    "An architecture framework lists technical safeguards, while a control framework defines the development process",
+    "An architecture framework guides how architectures are developed and governed, while a control framework provides a catalog of safeguards to select from",
+    "Both define identical content but differ only in publisher"
+   ],
+   "answer": 2,
+   "explanation": "Architecture frameworks provide method and structure for designing and governing architecture; control catalogs supply safeguards that architecture can incorporate. The reversed description swaps their purposes.",
+   "trap": "The reversed option is tempting because both types of documents are often used together and their roles blur.",
+   "hook": "Frameworks guide the build; catalogs supply the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0011",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A security architect is preparing to present a proposed architecture principle to senior management. Which approach is MOST likely to gain support?",
+   "options": [
+    "Describe the technical details of the underlying protocols",
+    "Emphasize that peers in other industries use similar technology",
+    "Cite the number of vulnerabilities found in the prior year",
+    "Express the principle in terms of business objectives, risk reduction and cost of not adopting it"
+   ],
+   "answer": 3,
+   "explanation": "Senior management responds to business value, risk and cost framing. Technical detail and peer comparison do not connect the principle to organizational priorities.",
+   "trap": "Citing vulnerability counts feels objective but does not translate into business impact for executives.",
+   "hook": "Speak business to win the boardroom.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0012",
+   "domain": 1,
+   "topic": "Security architecture governance frameworks and alignment with enterprise architecture",
+   "tags": [
+    "Security architecture governance frameworks and alignment with enterprise architecture"
+   ],
+   "style": "Definition",
+   "stem": "During a SABSA engagement, the architect wants to confirm that each security control in the design exists because of a documented business requirement. Which SABSA concept supports this?",
+   "options": [
+    "Traceability through the multi-layer model, often shown in a business attribute profile and traceability matrix",
+    "Segregation of duties matrices for administrators",
+    "Maturity scoring of operational processes",
+    "Defense-in-depth diagrams showing perimeter layers"
+   ],
+   "answer": 0,
+   "explanation": "SABSA uses business attributes and layered traceability so controls can be tied back to business requirements and forward to implementation. Defense-in-depth diagrams show control placement but not why controls exist.",
+   "trap": "Defense-in-depth diagrams look related to design justification but show structure rather than business traceability.",
+   "hook": "Every control traces back to a business reason.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0013",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager discovers that the organization's password rules exist only as a collection of emails sent by various administrators over several years. Which action should the manager take FIRST to bring order to the policy framework?",
+   "options": [
+    "Select a technical baseline for password length and complexity and push it to all systems through group policy",
+    "Obtain senior management approval for a high-level policy that establishes authentication requirements, then derive standards and procedures from it",
+    "Circulate a guideline of recommended password practices and ask departments to adopt them voluntarily",
+    "Publish a detailed step-by-step procedure for password resets so that help desk staff behave consistently"
+   ],
+   "answer": 1,
+   "explanation": "Policy is the top of the hierarchy and carries management authority and intent; standards, procedures and guidelines must trace back to it. Starting with a procedure or technical baseline leaves the requirements without an authoritative mandate.",
+   "trap": "Candidates choose the technical baseline because it produces immediate, measurable improvement, but it has no approved policy backing it.",
+   "hook": "Policy first, then everything else hangs from it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0014",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the difference between a standard and a guideline in a security documentation hierarchy?",
+   "options": [
+    "A standard is optional advice for staff, while a guideline is a mandatory technical specification",
+    "A standard describes the sequential steps to complete a task, while a guideline states management's overall intent",
+    "A standard applies only to technology, while a guideline applies only to personnel behavior",
+    "A standard specifies mandatory requirements that support a policy, while a guideline offers recommended practices that allow discretion"
+   ],
+   "answer": 3,
+   "explanation": "Standards are mandatory and specific, supporting policy; guidelines are discretionary recommendations. The step-by-step description belongs to procedures, not standards.",
+   "trap": "Candidates pick the step-by-step option because standards sound detailed, confusing them with procedures.",
+   "hook": "Standards say must; guidelines say should.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0015",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's information security policy has not been revised in six years. Since then it has adopted cloud services and a remote workforce. What is the BEST course of action for the security manager?",
+   "options": [
+    "Initiate a policy review aligned with current business objectives and risk, and submit the revisions for management approval",
+    "Leave the policy unchanged and update the supporting procedures to reflect cloud and remote work",
+    "Issue an addendum authored by the security team that takes effect immediately without formal approval",
+    "Wait until the next external audit identifies the policy gaps before making changes"
+   ],
+   "answer": 0,
+   "explanation": "Policies must be reviewed periodically and when business or risk conditions change, with management approval to preserve authority. Updating only procedures leaves the governing document inconsistent with practice.",
+   "trap": "Updating procedures only is tempting because they change easily, but they would then conflict with an outdated policy.",
+   "hook": "When the business changes, the policy must follow.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0016",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes a procedure within the security documentation hierarchy?",
+   "options": [
+    "A non-binding recommendation reflecting good practice",
+    "A high-level statement of management's intent and direction for security",
+    "A detailed, step-by-step set of instructions for performing a specific operational task consistently",
+    "A mandatory specification of technologies or configurations to be used organization-wide"
+   ],
+   "answer": 2,
+   "explanation": "Procedures give the operational steps that implement policies and standards. High-level intent is policy, and mandatory specifications are standards.",
+   "trap": "The mandatory specification option tempts because procedures are also required to be followed, but they describe how, not what technology.",
+   "hook": "Procedures are the how-to.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0017",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit manager asks to be exempted from a mandatory encryption standard because it slows a legacy application. What should the security manager do FIRST?",
+   "options": [
+    "Modify the standard so that it no longer applies to the legacy application",
+    "Deny the request outright because standards allow no exceptions",
+    "Assess the risk of the exception and route it through the formal exception process for approval by the appropriate risk owner",
+    "Grant the exception temporarily because business operations take priority over standards"
+   ],
+   "answer": 2,
+   "explanation": "A formal exception process ensures risk is evaluated, compensating controls are considered and the accountable owner accepts the residual risk. Denying outright ignores business context, and informal approval undermines governance.",
+   "trap": "Granting a temporary exception seems pragmatic, but it bypasses risk assessment and documented acceptance.",
+   "hook": "Exceptions are managed risk, not favors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0018",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Definition",
+   "stem": "Who is ultimately responsible for approving and endorsing the organization's information security policy?",
+   "options": [
+    "The chief information security officer who drafted it",
+    "The internal audit function",
+    "The system administrators who enforce it",
+    "Senior management"
+   ],
+   "answer": 3,
+   "explanation": "Senior management provides authority and accepts accountability for policy; the security function drafts and advises. Audit evaluates compliance and does not approve policy because it must remain independent.",
+   "trap": "The CISO is tempting because the CISO usually writes the policy, but authority comes from senior management.",
+   "hook": "Security writes it, leadership owns it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0019",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, staff are found to follow a procedure that contradicts the approved access control standard, though the procedure has been used for years. What should the security manager conclude?",
+   "options": [
+    "Both documents are valid and staff may choose whichever is easier",
+    "The procedure should be brought into alignment with the standard, since lower-level documents must conform to higher-level ones",
+    "The standard should be disregarded because the procedure reflects actual practice",
+    "The procedure should be retained and the audit finding downgraded because of its long use"
+   ],
+   "answer": 1,
+   "explanation": "In the hierarchy, procedures implement standards, which implement policy, so conflicts are resolved in favor of the higher-level document unless it is formally changed. Long-standing practice does not confer authority.",
+   "trap": "Deferring to actual practice seems realistic, but it lets undocumented habit override approved requirements.",
+   "hook": "Lower documents bend to higher ones.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0020",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Comparison",
+   "stem": "Which characteristic MOST distinguishes a policy from a standard?",
+   "options": [
+    "A policy is technology-neutral and stable over time, while a standard is more specific and changes with technology",
+    "A policy is advisory, while a standard is enforceable",
+    "A policy lists configuration values, while a standard states business intent",
+    "A policy applies only to the IT department, while a standard applies to all employees"
+   ],
+   "answer": 0,
+   "explanation": "Policies express direction in broad, durable terms, whereas standards translate them into specific, often technology-dependent requirements. Policies are themselves mandatory, so calling them advisory is wrong.",
+   "trap": "The advisory option appeals to candidates who mix up policy with guidelines.",
+   "hook": "Policy is the why; standard is the what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0021",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Scenario",
+   "stem": "A newly hired security manager finds that employees ignore security policies because they are long, technical and hard to find. Which action would BEST improve policy effectiveness?",
+   "options": [
+    "Require employees to sign a single acknowledgment form annually without further communication",
+    "Rewrite policies to be concise and clear, publish them in a central accessible location and pair them with awareness training",
+    "Move technical details out of procedures and into the policy to make requirements explicit",
+    "Increase penalties for violations in the disciplinary policy"
+   ],
+   "answer": 1,
+   "explanation": "Policies work when they are understandable, accessible and communicated. Harsher penalties do not help if people cannot find or understand requirements, and technical detail belongs in standards and procedures.",
+   "trap": "Stronger penalties seem to drive compliance, but unclear rules cannot be reliably followed.",
+   "hook": "A policy nobody understands protects nobody.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0022",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Definition",
+   "stem": "A security manager is drafting guidance on how employees might choose secure passphrases, where flexibility is acceptable and no enforcement is intended. Which document type is MOST appropriate?",
+   "options": [
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Guideline"
+   ],
+   "answer": 3,
+   "explanation": "Guidelines offer recommended, discretionary advice. Policies, standards and procedures are mandatory in nature, which does not match the stated intent.",
+   "trap": "Standard is tempting because passphrase guidance sounds technical, but standards are mandatory.",
+   "hook": "Guidelines guide; they do not bind.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0023",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Judgment",
+   "stem": "An organization operates in several countries with differing privacy laws. Which approach to the policy framework is BEST?",
+   "options": [
+    "Maintain one enterprise-level policy and use regional standards and procedures to address local legal requirements",
+    "Adopt only the least restrictive country's requirements for all operations",
+    "Write a separate, independent top-level policy for each country with no common principles",
+    "Leave legal compliance to local managers and omit it from the policy framework"
+   ],
+   "answer": 0,
+   "explanation": "A common high-level policy preserves consistent governance, while lower-level documents can be tailored to local laws. Adopting the least restrictive requirements would breach stricter jurisdictions.",
+   "trap": "Separate policies per country seem legally careful but fragment governance and create inconsistency.",
+   "hook": "One policy, many local standards.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d1-g0024",
+   "domain": 1,
+   "topic": "Security policies",
+   "tags": [
+    "Security policies"
+   ],
+   "style": "Process",
+   "stem": "Which of the following should be done BEFORE a new security standard is published to the organization?",
+   "options": [
+    "Test it against the most recent audit report findings only",
+    "Create the detailed procedures and train staff, then seek approval afterward",
+    "Confirm it supports an approved policy and has been reviewed by affected stakeholders and approved by the appropriate authority",
+    "Distribute it to the technical teams to allow them to start implementing immediately"
+   ],
+   "answer": 2,
+   "explanation": "A standard must derive from policy and be vetted and authorized so that it is enforceable and workable. Implementing before approval risks rework and weakens accountability.",
+   "trap": "Distributing for immediate implementation is tempting because it saves time, but it skips authorization and stakeholder input.",
+   "hook": "Approve, then publish.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0001",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Scenario",
+   "stem": "A global manufacturer is beginning an enterprise security architecture initiative. Business units use different technologies and terminology, and executives want security investments traceable to business goals. Which framework approach BEST supports this requirement?",
+   "options": [
+    "Adopt COBIT only, since it prescribes the specific security products to deploy in each architecture layer",
+    "Adopt the NIST Cybersecurity Framework alone, since its functions define the technical component designs for each business unit",
+    "Adopt ISO/IEC 27002 only, since its control catalog defines the logical and physical architecture views",
+    "Adopt SABSA, which derives security architecture layers from business requirements and traces them down through to operations"
+   ],
+   "answer": 3,
+   "explanation": "SABSA is a business-driven, risk-based model that traces requirements from contextual business needs through conceptual, logical, physical, component and operational layers. The NIST CSF is an outcome-based risk framework and does not define architecture layers or component designs.",
+   "trap": "Candidates pick the NIST CSF because it is widely recognized, but it is not an architecture methodology with traceability layers.",
+   "hook": "Business first, then layers: SABSA traces why to what to how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0002",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between an enterprise architecture framework and a reference architecture?",
+   "options": [
+    "A framework provides a structure and method for developing architectures, while a reference architecture offers a reusable template of proven patterns for a specific domain",
+    "A framework lists mandatory technical controls, while a reference architecture documents only the organization's current state",
+    "A framework is a vendor-specific product design, while a reference architecture is a general methodology for any organization",
+    "A framework is applied only to networks, while a reference architecture is applied only to applications"
+   ],
+   "answer": 0,
+   "explanation": "Frameworks supply structure, viewpoints and process, whereas reference architectures supply reusable, domain-specific patterns and best practices. The strongest distractor reverses the roles, treating the framework as product-specific.",
+   "trap": "The reversed-roles option is tempting because both terms sound like general guidance and are easily swapped.",
+   "hook": "Framework is the method; reference architecture is the pattern.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0003",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Definition",
+   "stem": "An architect is using TOGAF to plan a security uplift. Which activity is the purpose of the Architecture Vision phase?",
+   "options": [
+    "Monitoring deployed solutions for compliance with the architecture contract",
+    "Creating detailed implementation and migration plans with work packages",
+    "Establishing scope, stakeholders and business goals, and securing approval for the architecture effort",
+    "Selecting specific vendor products for the target technology architecture"
+   ],
+   "answer": 2,
+   "explanation": "The Architecture Vision phase defines scope, identifies stakeholders, sets the vision and obtains sponsor approval. Product selection and migration planning occur in later phases, and compliance governance comes later still.",
+   "trap": "Migration planning is tempting because candidates want to start with deliverables, but it belongs to later phases.",
+   "hook": "Vision first: scope, stakeholders, sponsor sign-off.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0004",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Scenario",
+   "stem": "A security architect finds that a project team designed a payment system with no consideration of enterprise security patterns, and it is already in development. Management wants it live next quarter. What should the architect do FIRST?",
+   "options": [
+    "Halt the project until the entire design is rebuilt to match the enterprise architecture",
+    "Perform a gap analysis of the design against the enterprise architecture and security requirements, and report the risks to management",
+    "Require the development team to add controls after go-live through the change process",
+    "Approve the design because delivery dates are a senior management priority"
+   ],
+   "answer": 1,
+   "explanation": "A gap analysis establishes the actual deviations and risk so management can make an informed decision, such as accepting risk, requiring remediation or granting a time-bound exception. Halting the project unilaterally is premature, and deferring controls past go-live ignores due care.",
+   "trap": "Halting the project feels like the strong security response, but the architect advises on risk and does not unilaterally stop business delivery.",
+   "hook": "Assess the gap, then advise; do not block or rubber-stamp.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0005",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Comparison",
+   "stem": "Which characteristic MOST distinguishes the Zachman Framework from other enterprise architecture approaches?",
+   "options": [
+    "It is a maturity model that scores processes on a five-level scale",
+    "It is a classification schema (ontology) organizing architecture artifacts by perspective and by interrogative, such as what, how and where",
+    "It is a set of certifiable security control objectives for audits",
+    "It is a step-by-step process cycle for developing and governing architectures"
+   ],
+   "answer": 1,
+   "explanation": "Zachman is a taxonomy that arranges artifacts in a matrix of stakeholder perspectives and interrogatives. It does not prescribe a development process, which is what TOGAF's ADM does.",
+   "trap": "Candidates choose the process-cycle option because they confuse Zachman with TOGAF's ADM.",
+   "hook": "Zachman classifies; TOGAF iterates.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0006",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Definition",
+   "stem": "A company adopting a zero trust architecture asks which NIST publication provides the reference model describing its logical components, such as the policy decision point and policy enforcement point. Which should the architect cite?",
+   "options": [
+    "NIST SP 800-207, Zero Trust Architecture",
+    "NIST SP 800-88, Guidelines for Media Sanitization",
+    "NIST SP 800-61, Computer Security Incident Handling Guide",
+    "NIST SP 800-34, Contingency Planning Guide for Federal Information Systems"
+   ],
+   "answer": 0,
+   "explanation": "NIST SP 800-207 defines zero trust tenets and the logical components, including the policy engine, policy administrator and policy enforcement point. The other publications cover incident handling, media sanitization and contingency planning.",
+   "trap": "Other 800-series numbers look similar, so candidates guess without knowing which covers architecture.",
+   "hook": "Zero trust is 800-207.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0007",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Judgment",
+   "stem": "During architecture design, a team must choose between two controls that both meet the requirement. One aligns with the approved enterprise reference architecture, and the other is a novel product favored by an engineer. Which approach reflects the BEST architectural judgment?",
+   "options": [
+    "Select the novel product because innovation reduces long-term risk",
+    "Select whichever is cheaper in the first year to protect the budget",
+    "Select the control that aligns with the reference architecture unless a documented analysis shows it fails to meet requirements or risk targets",
+    "Let the engineer decide since they have the deepest technical knowledge"
+   ],
+   "answer": 2,
+   "explanation": "Reference architectures encode approved, supportable patterns, so deviation should be justified through documented analysis and governance. Personal preference or short-term cost does not meet that standard.",
+   "trap": "Innovation sounds like a strength, but it bypasses governance and increases supportability risk without justification.",
+   "hook": "Follow the pattern unless analysis proves otherwise.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0008",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Definition",
+   "stem": "An architect is describing the SABSA layers to executives. Which layer addresses the business requirements, risk appetite and assets that drive the security architecture?",
+   "options": [
+    "Component architecture",
+    "Operational architecture",
+    "Physical architecture",
+    "Contextual architecture"
+   ],
+   "answer": 3,
+   "explanation": "The contextual layer captures the business view: goals, assets, risks and drivers. The physical and component layers deal with mechanisms and products, and the operational layer deals with running and managing the system.",
+   "trap": "Operational is tempting because it sounds business-related, but in SABSA it concerns day-to-day operation of the security services.",
+   "hook": "Context is the why of SABSA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0009",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital is designing a security architecture for connected infusion pumps. The architecture review finds that a cost-saving design would allow remote firmware updates without authentication. What is the MOST important consideration in the architect's recommendation?",
+   "options": [
+    "Consistency with the hospital's office network design",
+    "Reduced maintenance cost, because remote updates lower support expenses",
+    "Patient safety, because unauthenticated updates could allow changes that endanger human life",
+    "Vendor convenience, because the vendor prefers a simpler update mechanism"
+   ],
+   "answer": 2,
+   "explanation": "Protecting human life takes priority, and unauthenticated firmware updates on medical devices create a direct safety risk. Cost savings do not outweigh that exposure.",
+   "trap": "Cost reduction is tempting because it is a measurable business benefit, but it ranks below safety.",
+   "hook": "When life is at stake, safety outranks savings.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0010",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Definition",
+   "stem": "Which TOGAF component is used to support governance by defining how architecture work is organized and which deliverables, building blocks and artifacts are produced across the phases?",
+   "options": [
+    "Zachman matrix",
+    "Architecture Content Framework",
+    "Defense in depth model",
+    "Bell-LaPadula model"
+   ],
+   "answer": 1,
+   "explanation": "TOGAF's Architecture Content Framework structures deliverables, artifacts and building blocks. Zachman is a separate framework, and the other two are a security strategy and a confidentiality model, not TOGAF content structures.",
+   "trap": "The Zachman matrix is tempting because it also organizes artifacts, but it is not part of TOGAF.",
+   "hook": "TOGAF content is structured by its Content Framework.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0011",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Process",
+   "stem": "A security manager asks why the organization should maintain both a current-state and a target-state security architecture. What is the BEST answer?",
+   "options": [
+    "The difference between them reveals gaps that drive a prioritized roadmap aligned to business objectives",
+    "The target state replaces the need for risk assessment",
+    "Auditors require two documents regardless of content",
+    "The current state is useful only for decommissioning legacy systems"
+   ],
+   "answer": 0,
+   "explanation": "Comparing baseline and target states is the basis of gap analysis and transition planning, so investments can be prioritized by risk and business value. The target state does not replace risk assessment, which informs it.",
+   "trap": "Candidates select the audit option because documentation feels like a compliance exercise rather than a planning tool.",
+   "hook": "Baseline, target, gap, roadmap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0012",
+   "domain": 2,
+   "topic": "Security architecture frameworks and reference models",
+   "tags": [
+    "Security architecture frameworks and reference models"
+   ],
+   "style": "Comparison",
+   "stem": "Senior management wants a single framework to align IT governance and management objectives with enterprise goals, including security, rather than only a technical architecture method. Which is the BEST fit?",
+   "options": [
+    "The OSI model, which maps enterprise goals to network layers",
+    "Common Criteria, which evaluates IT governance maturity",
+    "Zachman, which defines governance objectives and control ownership",
+    "COBIT, which provides a governance and management framework linking enterprise goals to IT objectives"
+   ],
+   "answer": 3,
+   "explanation": "COBIT is designed for enterprise governance and management of IT and cascades enterprise goals to alignment goals and processes. Zachman is a taxonomy of architecture artifacts and does not define governance objectives.",
+   "trap": "Zachman is tempting because it is a well-known enterprise framework, but it is a classification scheme rather than a governance model.",
+   "hook": "COBIT governs; Zachman classifies.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0013",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Scenario",
+   "stem": "A security architect is designing protection for a new customer-records platform. The sponsor proposes spending the entire security budget on a best-in-class perimeter firewall and intrusion prevention system because it will 'stop attackers at the door.' Which response BEST reflects defense in depth?",
+   "options": [
+    "Distribute the budget across complementary preventive, detective and corrective controls at several layers, including network, host, application and data",
+    "Duplicate the perimeter firewall from a second vendor so that one failure does not expose the platform",
+    "Approve the proposal because a strong perimeter is the most cost-effective single control for protecting records",
+    "Defer all other controls until the perimeter has operated without incident for a full audit cycle"
+   ],
+   "answer": 0,
+   "explanation": "Defense in depth relies on multiple, diverse controls across layers so that failure or bypass of one control does not cause compromise. Stacking more perimeter devices, even from different vendors, still leaves a single layer and no protection against insiders or bypass.",
+   "trap": "Redundant firewalls from two vendors feel like diversity, but they add depth to only one layer rather than layers across the architecture.",
+   "hook": "Many layers, not one thick wall.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0014",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST defines defense in depth in security architecture?",
+   "options": [
+    "The practice of placing the most expensive control closest to the most valuable asset",
+    "A layered strategy in which multiple, independent and complementary controls protect assets so that no single control failure results in compromise",
+    "The use of detective controls in place of preventive controls once monitoring is mature",
+    "A design in which every layer uses the same product to simplify management and reduce misconfiguration"
+   ],
+   "answer": 1,
+   "explanation": "Defense in depth uses varied, overlapping controls across people, process and technology so that one failure is contained by others. Using the same product at every layer creates a common point of failure and defeats the purpose.",
+   "trap": "Standardizing on one product at every layer sounds like good management, but a single flaw then defeats all layers at once.",
+   "hook": "One control fails, another still stands.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0015",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Scenario",
+   "stem": "After a penetration test, a company finds that an attacker who compromised one web server could reach the internal database network directly because the internal network was flat behind the DMZ. Which architectural change would BEST apply layered security to address this?",
+   "options": [
+    "Replace the web server operating system with a newer version and keep the network design unchanged",
+    "Increase logging on the web server so compromise is detected after it occurs",
+    "Add a stronger password policy for administrators of the database servers",
+    "Segment the network into zones with internal firewalls that enforce least-privilege traffic rules between the web tier and the database tier"
+   ],
+   "answer": 3,
+   "explanation": "Internal segmentation with restrictive rules between tiers contains a compromise and limits lateral movement, adding a layer between the web tier and the data. Better logging is detective only and does not stop movement to the database.",
+   "trap": "Increasing logging is tempting because detection is a legitimate layer, but it does not prevent the direct path that the test exposed.",
+   "hook": "Contain the breach with internal walls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0016",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital is planning controls for networked infusion pumps that cannot be patched or run endpoint agents. Patient safety is the top priority. What is the BEST layered approach?",
+   "options": [
+    "Rely on the hospital perimeter firewall since the pumps are inside the trusted network",
+    "Disconnect the pumps from all networks permanently, regardless of clinical workflow impact",
+    "Isolate the pumps on a dedicated segment with strict allow-listed traffic, monitor the segment, and maintain a tested manual fallback procedure",
+    "Accept the risk and take no action until the vendor releases a patch"
+   ],
+   "answer": 2,
+   "explanation": "Compensating layers such as segmentation, allow-listing, monitoring and a manual fallback protect unpatchable devices while preserving patient safety. Permanent disconnection may remove clinical function and harm patients, which violates the principle that human life comes first.",
+   "trap": "Disconnecting the pumps looks maximally secure, but it can compromise patient care, which takes priority over security purity.",
+   "hook": "Can't patch it? Wrap it in layers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0017",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes defense in depth from a single-point perimeter security model?",
+   "options": [
+    "Defense in depth assumes any individual control can fail and adds overlapping layers, while a perimeter model trusts everything that passes the boundary",
+    "Defense in depth removes the need for a perimeter, while the perimeter model requires one",
+    "Defense in depth relies only on technical controls, while the perimeter model also includes administrative controls",
+    "Defense in depth focuses on availability, while the perimeter model focuses on confidentiality"
+   ],
+   "answer": 0,
+   "explanation": "The key difference is the assumption of failure and the presence of multiple layers, versus implicit trust inside one boundary. Defense in depth still includes a perimeter and spans administrative, technical and physical controls, so the claim that it removes the perimeter is wrong.",
+   "trap": "Saying defense in depth eliminates the perimeter is tempting because of zero trust discussions, but the perimeter remains one of several layers.",
+   "hook": "Perimeter is a layer, not the whole plan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0018",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Judgment",
+   "stem": "An architect reviews a design in which network firewalls, web application firewall and endpoint protection all depend on the same single threat-intelligence feed and the same management console. What is the MOST significant layered-security concern?",
+   "options": [
+    "Endpoint protection should never be managed from a console shared with network devices",
+    "The design uses too many types of controls to be manageable",
+    "A shared dependency creates a common failure point that can weaken several layers at once, reducing the independence of the controls",
+    "Threat intelligence feeds are unsuitable for use in preventive controls"
+   ],
+   "answer": 2,
+   "explanation": "Layers are effective when they fail independently; a shared feed or console can undermine all of them together. Using several control types is the purpose of layering, not a flaw.",
+   "trap": "Complexity of many control types seems like the issue, but the real weakness is lack of independence among layers.",
+   "hook": "Layers must fail separately.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0019",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked which layer of a defense in depth design addresses the risk that an authorized employee copies sensitive files to personal cloud storage. Which control is MOST directly aligned with that layer?",
+   "options": [
+    "Network time synchronization across servers",
+    "Data-layer controls such as data loss prevention and classification-based encryption with access rights",
+    "Perimeter intrusion prevention signatures for inbound exploits",
+    "Physical badge readers at building entrances"
+   ],
+   "answer": 1,
+   "explanation": "Insider exfiltration by someone with legitimate access is best addressed at the data layer with DLP, classification and rights management. Perimeter controls aimed at inbound attacks do not govern authorized users' outbound data handling.",
+   "trap": "Physical badge readers are a real layer, but they do not control what an authorized person does with data once inside.",
+   "hook": "Insider threat? Protect the data itself.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0020",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Process",
+   "stem": "When designing layered controls for a new payment application, what should the architect do FIRST?",
+   "options": [
+    "Define the incident response retention schedule for logs",
+    "Select vendors for the firewall and endpoint protection products",
+    "Build the detection and monitoring infrastructure",
+    "Identify the assets, their value, and the threats and risks to them so layers can be matched to need"
+   ],
+   "answer": 3,
+   "explanation": "Layers should be chosen to address identified assets, threats and risk appetite; selecting products or building infrastructure first risks misaligned or wasted controls. Monitoring is important but follows an understanding of what must be protected.",
+   "trap": "Vendor selection feels like concrete progress, but buying before understanding risk leads to controls that do not fit.",
+   "hook": "Know what you protect before you layer it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0021",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Scenario",
+   "stem": "A company allows remote staff to reach an internal application only through a VPN. An auditor notes that once connected, a user can reach every internal system. Which principle of layered design does this MOST clearly violate?",
+   "options": [
+    "Fail-open behavior during outages",
+    "Separation of duties between developers and testers",
+    "Least privilege applied at each layer, so access is limited to what the role requires beyond initial authentication",
+    "Redundancy of network links for availability"
+   ],
+   "answer": 2,
+   "explanation": "Passing one layer, the VPN, should not grant broad access; each subsequent layer should enforce least privilege and segmentation. Separation of duties concerns splitting responsibilities within a process and is not the issue described.",
+   "trap": "Separation of duties is a familiar architecture principle, but the issue is excess access after one authentication step.",
+   "hook": "Getting in is not getting everywhere.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0022",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the BEST example of combining preventive, detective and corrective controls in a layered design for a critical server?",
+   "options": [
+    "Role-based access control, group policies and password complexity settings",
+    "Host hardening and a host firewall, file integrity monitoring with alerts, and tested restore from immutable backups",
+    "Three separate host firewalls from different vendors configured with identical rules",
+    "A security awareness course, an acceptable use policy and a signed user agreement"
+   ],
+   "answer": 1,
+   "explanation": "Hardening and firewall prevent, integrity monitoring detects, and immutable backup restoration corrects, giving each control type. The firewall option is only preventive and the other two sets lack a detective or corrective element.",
+   "trap": "Access control items look like several layers, but they are all preventive and give no detection or recovery.",
+   "hook": "Prevent, detect, correct: cover all three.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0023",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management wants to reduce security spending by removing an internal network segmentation layer because the perimeter firewall has had no breaches for two years. What should the security architect do FIRST?",
+   "options": [
+    "Remove the layer and compensate by adding more perimeter rules",
+    "Refuse the request because segmentation is a mandatory technical standard",
+    "Quietly keep the layer in place without informing management",
+    "Present the risk of removing the layer in business terms, including the impact on containment, so management can make an informed decision"
+   ],
+   "answer": 3,
+   "explanation": "The adviser's role is to communicate risk in business terms so senior management can decide within its authority and due care obligations. Refusing outright or acting covertly oversteps the architect's role, while moving risk to the perimeter does not replace containment.",
+   "trap": "Refusing as a mandatory standard feels principled, but the architect advises and senior management owns the risk decision.",
+   "hook": "Advise with risk, let leadership decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d2-g0024",
+   "domain": 2,
+   "topic": "Defense in depth and layered security design",
+   "tags": [
+    "Defense in depth and layered security design"
+   ],
+   "style": "Scenario",
+   "stem": "A design review shows that an application's input validation is the only protection against injection attacks, with no other layer behind it. Which addition BEST strengthens defense in depth for this threat?",
+   "options": [
+    "Parameterized database queries with a least-privilege database account, supported by a web application firewall and query monitoring",
+    "A longer session timeout for authenticated users",
+    "A second copy of the same input validation code in the same module",
+    "Stronger encryption of data in transit between the browser and server"
+   ],
+   "answer": 0,
+   "explanation": "Parameterized queries, limited database privileges, WAF filtering and monitoring give independent layers against injection, so a validation bypass is contained. Duplicate validation in the same module shares the same flaws and is not independent.",
+   "trap": "Duplicating validation seems like redundancy, but identical code fails the same way and adds no true layer.",
+   "hook": "Validate, parameterize, restrict, watch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0001",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Process",
+   "stem": "A security architect is asked to design segmentation for a new data center that will host a payment application, a corporate HR system and a development environment. Before drawing any zone boundaries, what should the architect do FIRST?",
+   "options": [
+    "Deploy a host-based agent on every server to learn traffic patterns",
+    "Classify the assets and map the data flows and trust relationships between the systems",
+    "Define the VLAN numbering scheme and IP address ranges for each zone",
+    "Select the firewall vendor and determine the number of required interfaces"
+   ],
+   "answer": 1,
+   "explanation": "Segmentation boundaries should reflect asset sensitivity, business function and required communication, so classification and flow mapping come first. Choosing products or addressing schemes before understanding what must be separated risks a design that does not match risk.",
+   "trap": "Candidates pick VLAN and IP planning because it feels like the concrete start of segmentation, but it presumes the zones are already defined.",
+   "hook": "Know what talks to what before you draw the walls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0002",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer's flat internal network was breached when an attacker compromised a point-of-sale terminal and then reached the database server holding cardholder data. Which design change would BEST reduce the likelihood of a similar lateral movement?",
+   "options": [
+    "Place the cardholder data environment in its own segment and permit only explicitly required flows through a default-deny control",
+    "Increase the logging level on the point-of-sale terminals and review the logs weekly",
+    "Require longer passwords for all users with access to the database server",
+    "Deploy an additional antivirus product on the database server"
+   ],
+   "answer": 0,
+   "explanation": "Isolating the sensitive environment with default-deny rules limits the paths an attacker can use after compromising one host. Additional logging or endpoint tools help detection but do not remove the network path that enabled lateral movement.",
+   "trap": "Increased logging is tempting because it sounds like a response to a breach, but it detects movement rather than preventing it.",
+   "hook": "Contain the blast radius, don't just watch it grow.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0003",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the difference between traditional network segmentation and microsegmentation?",
+   "options": [
+    "Microsegmentation replaces the need for any perimeter or zone-based controls, while traditional segmentation requires them",
+    "Traditional segmentation uses software-defined policy, while microsegmentation relies only on physically separate cabling",
+    "Traditional segmentation separates broad zones at network boundaries, while microsegmentation applies granular policy at the workload level, including between systems in the same zone",
+    "Microsegmentation controls only north-south traffic, while traditional segmentation controls only east-west traffic"
+   ],
+   "answer": 2,
+   "explanation": "Microsegmentation enforces fine-grained policy per workload or application, constraining east-west traffic inside a zone. It complements rather than replaces zone-based controls, and the claim that it handles only north-south traffic is backwards.",
+   "trap": "The claim that microsegmentation replaces perimeter controls appeals because it is marketed as the zero trust answer, but defense in depth still applies.",
+   "hook": "Zones are neighborhoods; microsegments are locked apartment doors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0004",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Process",
+   "stem": "An organization is moving toward microsegmentation in a large virtualized environment with poorly documented application dependencies. Which approach is MOST appropriate to reduce the risk of breaking production services?",
+   "options": [
+    "Write rules from the original design documents and enforce them across all workloads at once",
+    "Apply a default-deny policy to all workloads immediately and fix broken applications as incidents are reported",
+    "Limit microsegmentation to the development environment because production dependencies are too complex",
+    "Run in monitor-only mode to observe flows, build policy from observed and validated dependencies, then enforce in phases starting with lower-risk applications"
+   ],
+   "answer": 3,
+   "explanation": "Observing actual flows and enforcing in phases lets the team validate dependencies and avoid outages while still progressing toward least privilege. Immediate enforcement risks significant business disruption, and avoiding production leaves the highest-value assets unprotected.",
+   "trap": "Immediate default-deny seems the most secure choice, but it ignores availability and the organization's business priorities.",
+   "hook": "Observe, validate, then enforce.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0005",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital wants to connect networked infusion pumps to the clinical network for monitoring. The pumps run legacy software that cannot be patched. Which design is BEST?",
+   "options": [
+    "Leave the pumps unconnected and require clinical staff to read and record values manually at all times",
+    "Place the pumps on the general clinical VLAN and rely on the vendor's default configuration",
+    "Place the pumps in a dedicated segment with strict allow-listed flows to the monitoring server only, and inspect traffic at the boundary",
+    "Connect the pumps to the guest wireless network to keep them away from clinical records"
+   ],
+   "answer": 2,
+   "explanation": "Unpatchable medical devices call for compensating controls, and isolating them with tightly allow-listed flows protects patients and data while preserving monitoring. Disconnecting them entirely ignores the business need, and a guest network is poorly controlled and exposes the devices to untrusted users.",
+   "trap": "Full disconnection feels safest, but it sacrifices clinical monitoring that supports patient safety and does not reflect a balanced risk decision.",
+   "hook": "Can't patch it? Wall it in and watch the door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0006",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Scenario",
+   "stem": "In a segmented architecture, which placement of a public-facing web server is MOST consistent with sound design?",
+   "options": [
+    "On the internal server segment alongside the database, with a port-forwarding rule from the internet",
+    "Directly on the internet edge with no filtering so that performance is not affected",
+    "In the same segment as user workstations so that employees can reach it quickly",
+    "In a DMZ segment where inbound access is limited to required ports and the server's own access to internal resources is tightly restricted"
+   ],
+   "answer": 3,
+   "explanation": "A DMZ limits exposure of an internet-facing system and constrains what a compromised server can reach internally. Placing it with internal systems or workstations lets a compromise move laterally with little resistance.",
+   "trap": "Co-locating the web server with the database is tempting for simplicity and performance, but it removes the barrier between exposed and sensitive systems.",
+   "hook": "Exposed servers live in the DMZ, not at home with the crown jewels.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0007",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Judgment",
+   "stem": "After a merger, a security manager discovers that firewall rules between segments have grown to thousands of entries, many with unknown owners and purposes. What is the BEST action to improve the segmentation posture?",
+   "options": [
+    "Delete all rules without a documented owner at once to force the business to request them again",
+    "Establish a rule review process that assigns owners and business justification, removes unused or overly broad rules, and validates changes through change management",
+    "Add a catch-all permit rule at the bottom so no legitimate traffic is blocked during the cleanup",
+    "Move the rules into a spreadsheet and archive the firewall configuration annually"
+   ],
+   "answer": 1,
+   "explanation": "A governed review with ownership, justification and change control reduces risk while avoiding unplanned outages. Mass deletion can cause serious disruption and bypasses due care, and a catch-all permit defeats segmentation.",
+   "trap": "Deleting ownerless rules sounds decisive and least-privilege oriented, but it is reckless without validating business impact.",
+   "hook": "Every rule needs an owner and a reason.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0008",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Definition",
+   "stem": "Which principle is MOST directly supported by implementing a default-deny posture between network segments?",
+   "options": [
+    "Least privilege, because only explicitly authorized communication is allowed",
+    "Separation of duties, because different administrators manage each segment",
+    "Fail-open design, because traffic continues if a rule is missing",
+    "Non-repudiation, because every connection is cryptographically signed"
+   ],
+   "answer": 0,
+   "explanation": "Default-deny permits only what has been explicitly approved, which is least privilege applied to network communication. Separation of duties concerns dividing responsibilities among people, not traffic filtering.",
+   "trap": "Separation of duties is tempting because segmentation involves separation, but the principle concerns roles, not network paths.",
+   "hook": "Deny by default, permit by purpose.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0009",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Comparison",
+   "stem": "A company has adopted a zero trust strategy and its cloud workloads span several virtual networks and accounts. Which control BEST enables microsegmentation of these workloads without depending on IP addresses alone?",
+   "options": [
+    "Policies based on workload identity or tags, enforced through security groups or an agent- or hypervisor-based policy engine",
+    "A VPN concentrator that encrypts all traffic between workloads but permits any internal flow",
+    "A single large subnet with a host firewall rule on each server that allows all internal addresses",
+    "Static IP allow lists maintained manually in a central spreadsheet"
+   ],
+   "answer": 0,
+   "explanation": "Identity- or tag-based policy follows workloads as they scale and change addresses, which suits dynamic cloud environments. Static IP lists are brittle, and encryption alone does not restrict which workloads may communicate.",
+   "trap": "A VPN that encrypts all traffic seems secure, but confidentiality in transit is not the same as limiting who can communicate.",
+   "hook": "Policy should follow the workload, not the IP.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0010",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager reviewing a segmented environment finds that a jump host in the management segment can reach every other segment on all ports using shared administrator credentials. What is the MOST important concern?",
+   "options": [
+    "The management segment uses more IP addresses than the other segments",
+    "The management path is a high-value route that could allow an attacker to bypass segmentation and move anywhere",
+    "The jump host may increase network latency for administrators",
+    "The jump host reduces the number of devices that require patching"
+   ],
+   "answer": 1,
+   "explanation": "Broad, unrestricted administrative access with shared credentials makes the management plane a single point whose compromise defeats the segmentation. Latency and address usage are minor compared with that exposure.",
+   "trap": "Latency is a plausible operational concern, but it is trivial next to the risk of a path that can reach everything.",
+   "hook": "The admin path is the master key; guard it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0011",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Scenario",
+   "stem": "A segmentation test shows that traffic between a web tier and database tier is blocked as designed, but a compromised web server can still reach the backup network through a shared storage interface. Which conclusion is MOST accurate?",
+   "options": [
+    "The segmentation is effective because the primary web-to-database path is blocked",
+    "The finding is acceptable because backup traffic is always trusted",
+    "The segmentation design has an unaccounted-for path, so the data flow and trust model should be revisited to include storage and backup connections",
+    "The issue is resolved by renaming the backup network as a restricted zone"
+   ],
+   "answer": 2,
+   "explanation": "Effective segmentation must consider all paths, including storage, management and backup networks, because attackers use any reachable route. Blocking only the primary path leaves the isolation incomplete.",
+   "trap": "Declaring success because the main path is blocked is tempting, but attackers use whatever path remains.",
+   "hook": "A wall with a side door is not a wall.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0012",
+   "domain": 3,
+   "topic": "Network segmentation and microsegmentation design",
+   "tags": [
+    "Network segmentation and microsegmentation design"
+   ],
+   "style": "Calculation",
+   "stem": "A network of 200 workloads uses microsegmentation with a default-deny policy. If each workload communicates with an average of 4 others and the team writes one rule per unique allowed pair, with each pair counted once, approximately how many rules are needed?",
+   "options": [
+    "800",
+    "40000",
+    "200",
+    "400"
+   ],
+   "answer": 3,
+   "explanation": "Each of the 200 workloads has 4 connections, giving 800 endpoint-ends. Because each pair is counted once, the total is 800 divided by 2, or 400 rules. Counting each workload's connections separately would double count the pairs. 40000 is simply 200 x 200 and does not correspond to the number of unique pairs, which would be about 19,900 even in a fully any-to-any model.",
+   "trap": "The answer of 800 is tempting because it multiplies 200 by 4 without recognizing that each pair is shared by two workloads.",
+   "hook": "Pairs are shared: halve the endpoint count.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0013",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Scenario",
+   "stem": "A security architect is designing a perimeter for a company that hosts a public web application backed by a database containing customer records. Which design BEST limits the impact if the web server is compromised?",
+   "options": [
+    "Place both the web server and database in the DMZ so they can communicate without crossing a firewall",
+    "Place the web server in a DMZ and the database in an internal segment, with the firewall permitting only the required application-to-database port from the DMZ",
+    "Place the database in the DMZ and the web server internal, so users reach data directly while the web tier stays protected",
+    "Place the web server on the internal network and publish it through port forwarding on the border router"
+   ],
+   "answer": 1,
+   "explanation": "Separating the public-facing tier from the data tier and permitting only the specific required flow limits lateral movement after a compromise. Putting both in the DMZ exposes the database to the same untrusted zone as the web server.",
+   "trap": "Placing both servers in the DMZ is tempting because it simplifies connectivity and seems to still be 'behind' the firewall.",
+   "hook": "Expose the front end, hide the data, and allow only one door between them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0014",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a stateful inspection firewall from a stateless packet filter?",
+   "options": [
+    "A stateful firewall requires every packet to be matched against the full rule set, while a packet filter uses a session table",
+    "A stateful firewall inspects application-layer payloads for malware signatures, while a packet filter cannot",
+    "A stateful firewall tracks connection state and permits return traffic only when it matches an established session",
+    "A stateful firewall only works with TCP, while a packet filter handles all protocols"
+   ],
+   "answer": 2,
+   "explanation": "Stateful firewalls maintain a state table so that return traffic is allowed only as part of a legitimate session, whereas stateless filters evaluate each packet in isolation. Payload inspection for malware is a next-generation or application-layer capability, not what defines statefulness.",
+   "trap": "Candidates choose the payload inspection answer because they conflate stateful with next-generation firewall features.",
+   "hook": "Stateful remembers the conversation; stateless judges each sentence alone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0015",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Judgment",
+   "stem": "A new IPS deployed inline in front of the order-processing system begins blocking legitimate transactions from a key partner shortly after go-live. What should the security manager do FIRST?",
+   "options": [
+    "Review the triggering signatures and logs to confirm the false positives, then tune or exempt the rules through change control",
+    "Add the partner's IP addresses to a global allow list that bypasses all inspection",
+    "Disable the IPS entirely until the vendor provides a new signature set",
+    "Move the IPS to a permanent promiscuous mode and rely on alerts alone"
+   ],
+   "answer": 0,
+   "explanation": "Analyzing which signatures fired lets the team tune precisely while keeping protection in place, under change control. Disabling the device or globally bypassing the partner removes protection and creates risk the business has not accepted.",
+   "trap": "Disabling the IPS is tempting because it restores business operations fastest, but it ignores due care and the need for root-cause analysis.",
+   "hook": "Tune the rule, don't pull the plug.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0016",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY difference between a network-based IDS and a network-based IPS?",
+   "options": [
+    "An IDS operates only at the host level, while an IPS operates only at the network level",
+    "An IDS uses only signatures, while an IPS uses only anomaly detection",
+    "An IDS blocks attacks automatically, while an IPS only logs events for later review",
+    "An IPS is deployed inline and can actively block traffic, while an IDS monitors a copy of traffic and alerts"
+   ],
+   "answer": 3,
+   "explanation": "The defining distinction is placement and response: an inline IPS can drop or reset malicious traffic, whereas an IDS passively observes via a SPAN port or tap and alerts. Detection methods such as signatures and anomalies can be used by both.",
+   "trap": "The reversed-roles option appeals to candidates who mix up 'prevention' and 'detection' wording under time pressure.",
+   "hook": "IDS watches the road; IPS stands in it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0017",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager reviews the firewall rule base and finds hundreds of rules, many of which no one can explain, including several broad 'any-any' permits. Which action is MOST appropriate?",
+   "options": [
+    "Leave the rules in place because removing them could cause outages and the firewall is functioning",
+    "Initiate a rule review to validate business justification and owner for each rule, remove or narrow unneeded rules, and enforce a periodic recertification process",
+    "Replace the firewall with a newer model so that the rule base is rebuilt automatically",
+    "Add a final deny-all rule at the top of the rule base to override all permits"
+   ],
+   "answer": 1,
+   "explanation": "A documented review with ownership and justification reduces attack surface and supports least privilege, with ongoing recertification keeping it that way. A deny-all at the top would cause an outage, and rules are evaluated in order, so it would block everything.",
+   "trap": "Leaving the rules alone is tempting because the system works and change feels risky, but it neglects due care.",
+   "hook": "A rule without an owner is an open door without a guard.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0018",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Comparison",
+   "stem": "The organization needs to inspect traffic by application identity and user, regardless of port, and to block specific features within allowed applications. Which technology BEST meets this requirement?",
+   "options": [
+    "A stateless packet-filtering router with extended ACLs",
+    "A circuit-level gateway that validates TCP handshakes",
+    "A next-generation firewall with application and user awareness",
+    "A network-based IDS connected to a SPAN port"
+   ],
+   "answer": 2,
+   "explanation": "Next-generation firewalls identify applications and users independent of port and can enforce policy on application features. A passive IDS cannot block, and packet filters or circuit-level gateways do not see application identity.",
+   "trap": "The circuit-level gateway is tempting because it is a 'session-aware' technology, but it does not understand application content.",
+   "hook": "Ports lie; application identity doesn't.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0019",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Scenario",
+   "stem": "A company uses a screened subnet architecture with two firewalls from different vendors, one at the internet edge and one in front of the internal network. What is the PRIMARY security benefit of using different vendors?",
+   "options": [
+    "A single vulnerability or misconfiguration pattern is less likely to compromise both layers, supporting defense in depth",
+    "Licensing costs decrease because vendors compete on price",
+    "Traffic throughput doubles because the load is split between the devices",
+    "The two firewalls can share one management console to reduce administrative effort"
+   ],
+   "answer": 0,
+   "explanation": "Diverse products reduce common-mode failure, since an exploit that works against one vendor's platform probably will not work against the other. Combined management and cost savings are not security benefits, and diversity often increases operational complexity.",
+   "trap": "The single-console answer is attractive because it sounds like an efficiency gain, but it is not a security rationale and usually is not even possible across vendors.",
+   "hook": "Two locks from two makers beat one lock twice.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0020",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Definition",
+   "stem": "An IDS that relies on signatures is MOST limited in which situation?",
+   "options": [
+    "Alerting on traffic that matches a known malicious payload",
+    "Detecting a well-documented worm with a known byte pattern",
+    "Identifying repeated attempts to exploit a published vulnerability",
+    "Detecting a previously unknown exploit for which no signature exists"
+   ],
+   "answer": 3,
+   "explanation": "Signature-based detection matches known patterns, so zero-day or novel attacks evade it until a signature is created. Anomaly or behavior-based methods can help but bring higher false-positive rates.",
+   "trap": "Candidates sometimes select the repeated-exploit option because repeated activity feels hard to detect, but known patterns are exactly what signatures catch.",
+   "hook": "Signatures catch the known, miss the new.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0021",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Scenario",
+   "stem": "During a design review, the architect proposes that remote administrators reach firewall management interfaces only from a dedicated management network via an encrypted channel with multifactor authentication. Which principle does this MOST directly support?",
+   "options": [
+    "Protecting the security infrastructure itself by restricting and hardening administrative access",
+    "Separation of duties between firewall administrators and auditors",
+    "Network address translation to hide internal addressing",
+    "Fail-open design to maintain availability"
+   ],
+   "answer": 0,
+   "explanation": "Isolating and securing management access protects the control plane of security devices, which attackers target for full compromise. Separation of duties concerns dividing responsibilities among people, not securing the access path.",
+   "trap": "Separation of duties is tempting because it is a well-known control term involving administrators, but the scenario addresses access path hardening.",
+   "hook": "Guard the guards' keys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0022",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's firewall protecting the network that supports life-support monitoring devices is configured to fail closed. Operations leaders worry that a firewall failure would interrupt patient monitoring. What should the security manager recommend?",
+   "options": [
+    "Remove the firewall from the monitoring network because safety outweighs security",
+    "Change the firewall to fail open so monitoring always continues if the device fails",
+    "Deploy redundant firewalls in a high-availability pair and design the monitoring path so patient safety is not dependent on a single device",
+    "Accept the risk and document it without further mitigation"
+   ],
+   "answer": 2,
+   "explanation": "Human safety comes first, but the right answer preserves both availability and protection through redundancy rather than abandoning the control. Failing open or removing the firewall exposes the safety-critical systems to attack, which is itself a threat to patients.",
+   "trap": "Failing open appears to protect life directly, but it trades a single-point-of-failure problem for an uncontrolled exposure.",
+   "hook": "Make it resilient, not naked.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0023",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Comparison",
+   "stem": "Which placement of a network IDS sensor will provide visibility into attacks that have ALREADY passed the perimeter firewall?",
+   "options": [
+    "On a standalone workstation that is not connected to any monitored segment",
+    "On the internal side of the firewall, monitoring traffic that the firewall permitted",
+    "On the firewall's management interface only",
+    "On the external side of the firewall, monitoring all internet-originated traffic"
+   ],
+   "answer": 1,
+   "explanation": "A sensor inside the firewall sees only traffic the firewall allowed, revealing what got through and helping validate the rule base. An external sensor sees all attempts, including those the firewall blocked, so it does not isolate successful passage.",
+   "trap": "The external placement is tempting because it sees more traffic, but the question asks specifically about attacks that passed the firewall.",
+   "hook": "Inside the wall shows what slipped through.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d3-g0024",
+   "domain": 3,
+   "topic": "Firewall",
+   "tags": [
+    "Firewall"
+   ],
+   "style": "Process",
+   "stem": "A security manager is asked to justify why a default-deny posture should be used on the perimeter firewall. Which explanation is BEST?",
+   "options": [
+    "It eliminates the need for logging and monitoring of firewall events",
+    "It improves performance by eliminating stateful inspection",
+    "It guarantees that no attacks can reach internal systems",
+    "Only explicitly approved traffic is permitted, which reduces exposure to unanticipated services and aligns with least privilege"
+   ],
+   "answer": 3,
+   "explanation": "Default deny means anything not expressly allowed is blocked, minimizing attack surface and enforcing least privilege. It does not guarantee absolute protection, because permitted traffic can still carry attacks, and monitoring remains necessary.",
+   "trap": "The guarantee-of-no-attacks option is tempting because absolute wording sounds like a strong security claim, but no control gives that assurance.",
+   "hook": "If it's not named, it's not allowed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0001",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Scenario",
+   "stem": "A security architect discovers during an access review that several employees who transferred between departments over the past two years still hold privileges from their previous roles. Which design change would BEST prevent this problem from recurring?",
+   "options": [
+    "Instruct managers to email the help desk when a team member changes roles",
+    "Trigger an automated access recertification and entitlement re-baseline in the identity governance system whenever HR records a job or department change",
+    "Require each employee to submit a ticket listing the access they no longer need after a transfer",
+    "Run a full privileged account audit once a year and remove excess access at that time"
+   ],
+   "answer": 1,
+   "explanation": "Tying the mover event to the authoritative HR source and automatically re-baselining entitlements addresses privilege creep at its cause and does not depend on human memory. Annual audits are detective and leave long windows of excess access.",
+   "trap": "Many choose the annual audit because it sounds thorough, but it only detects creep after the exposure has existed for months.",
+   "hook": "Movers lose old access by event, not by memory.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0002",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Judgment",
+   "stem": "An employee is terminated for cause effective immediately. What should the security manager ensure happens FIRST?",
+   "options": [
+    "Mailbox contents are archived for legal review",
+    "The employee's manager is asked to list all systems the person used",
+    "Company-issued equipment is inventoried and reimaged",
+    "Access to all systems and accounts is disabled promptly in coordination with HR at the time of notification"
+   ],
+   "answer": 3,
+   "explanation": "Reducing the risk of retaliation, sabotage or data theft requires cutting access as the termination is communicated. Collecting assets and archiving data matter but should not delay disabling access.",
+   "trap": "Archiving mailboxes feels like due care for evidence, but leaving access active during that time exposes the organization to harm.",
+   "hook": "Notify and disable together.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0003",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Definition",
+   "stem": "Which term describes the gradual accumulation of access rights beyond what a person's current job requires, typically as a result of role changes without removal of prior entitlements?",
+   "options": [
+    "Privilege creep",
+    "Privilege escalation",
+    "Entitlement federation",
+    "Separation of duties violation"
+   ],
+   "answer": 0,
+   "explanation": "Privilege creep is the accumulation of unneeded permissions over time, commonly through transfers. Privilege escalation is an attacker or user gaining higher rights, usually through a flaw or exploit, rather than gradual administrative accumulation.",
+   "trap": "Privilege escalation sounds similar, but it describes gaining higher privileges, not accumulating leftover ones through administrative neglect.",
+   "hook": "Creep is leftover; escalation is a leap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0004",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Definition",
+   "stem": "A company is designing automated provisioning for a new HR-driven identity lifecycle process. Which source should be treated as authoritative for triggering joiner, mover and leaver events?",
+   "options": [
+    "The Active Directory group membership",
+    "The IT service desk ticketing system",
+    "The HR system of record",
+    "The department manager's request"
+   ],
+   "answer": 2,
+   "explanation": "HR owns employment status and job changes, so it is the authoritative source for lifecycle events. Directory groups are downstream results and tickets or manager requests are inconsistent and prone to omission.",
+   "trap": "Active Directory seems natural because it holds the accounts, but it reflects provisioning outcomes and not the authoritative employment status.",
+   "hook": "HR says who; IAM says what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0005",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Scenario",
+   "stem": "A contractor's engagement ends on Friday. The contractor's account was created manually by a project manager, and no end date was recorded. Three months later the account is still active. What control would have BEST prevented this?",
+   "options": [
+    "Moving contractors to a separate network segment",
+    "Requiring a sponsor and a mandatory expiration date at account creation, with automatic disablement at expiry or sponsor review",
+    "Enabling stronger password complexity for contractor accounts",
+    "Monitoring failed logins on contractor accounts"
+   ],
+   "answer": 1,
+   "explanation": "Time-bound accounts with an accountable sponsor ensure access ends automatically unless explicitly renewed. Network segmentation limits impact but leaves the orphaned account active.",
+   "trap": "Segmentation appeals as a risk reducer, but it does not address the lifecycle failure of an account that should no longer exist.",
+   "hook": "Every contractor account needs a sponsor and a sunset.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0006",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Comparison",
+   "stem": "Which provisioning approach BEST supports least privilege and consistent onboarding for a large organization with many similar job functions?",
+   "options": [
+    "Granting a broad baseline and removing access after complaints",
+    "Copying the access of an existing employee in the same department",
+    "Role-based provisioning with defined business roles mapped to entitlements, and exceptions requiring approval",
+    "Letting each new hire request whatever access they believe they need"
+   ],
+   "answer": 2,
+   "explanation": "Defined roles produce repeatable, reviewable access sets aligned to job function, and exceptions are controlled. Cloning another user's access carries over that person's accumulated, unneeded privileges.",
+   "trap": "Copying a peer's access is fast and common, but it replicates privilege creep into the new account.",
+   "hook": "Provision by role, never by clone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0007",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, a security manager finds that 40 accounts belong to people who left the company, yet the leaver process shows as completed for all of them. The accounts are in a SaaS application not connected to the identity governance platform. What is the BEST long-term corrective action?",
+   "options": [
+    "Integrate the application with the identity governance platform for automated deprovisioning, or use federated SSO so disabling the central identity removes access",
+    "Block all SaaS applications that cannot be integrated",
+    "Ask the application owner to remove the accounts and confirm by email",
+    "Add the application to the quarterly manual checklist"
+   ],
+   "answer": 0,
+   "explanation": "Integration or federation makes deprovisioning consistent and auditable and removes reliance on manual steps. A manual checklist is an improvement but remains error-prone and does not fix the design gap.",
+   "trap": "The checklist seems practical, but it keeps the process dependent on people and will fail again.",
+   "hook": "If it's not connected, it's not deprovisioned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0008",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Scenario",
+   "stem": "A mover has transferred from accounts payable to internal audit. Which situation presents the GREATEST concern if the person retains prior access?",
+   "options": [
+    "Increased license costs for unused applications",
+    "Longer logon times due to large access tokens",
+    "Confusing group names in the directory",
+    "A separation of duties conflict between the ability to process payments and the responsibility to audit them"
+   ],
+   "answer": 3,
+   "explanation": "Retaining payment processing rights while auditing the same function undermines independence and creates a fraud and integrity risk. License cost and technical performance issues are secondary.",
+   "trap": "License cost is a real, measurable concern, but the control failure around independence is far more serious.",
+   "hook": "Auditors must not hold the keys they audit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0009",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes deprovisioning from simple account disablement in a leaver process?",
+   "options": [
+    "Deprovisioning is performed by the user, while disablement is performed by the administrator",
+    "Deprovisioning removes or archives the identity and its entitlements across all connected systems according to retention policy, while disablement only blocks authentication",
+    "Deprovisioning only applies to privileged accounts, while disablement applies to standard accounts",
+    "Deprovisioning and disablement are identical when single sign-on is in use"
+   ],
+   "answer": 1,
+   "explanation": "Disablement is a quick block that is often the first step, while deprovisioning completes the lifecycle by removing entitlements, handling data and applying retention. Even with SSO, local accounts, tokens and keys may remain.",
+   "trap": "The SSO option tempts because central disablement seems to cover everything, but residual local credentials, API keys and data ownership still need handling.",
+   "hook": "Disable stops the door; deprovision removes the lock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0010",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Judgment",
+   "stem": "A former administrator's service account credentials, created for an integration, continue to work after the administrator leaves, because the administrator was its only known owner. What lifecycle control would have BEST reduced this risk?",
+   "options": [
+    "Prohibiting service accounts entirely",
+    "Rotating all user passwords after any employee leaves",
+    "Assigning an accountable owner to every non-human account and requiring ownership transfer or review at the owner's mover or leaver event",
+    "Disabling service accounts after 30 days regardless of use"
+   ],
+   "answer": 2,
+   "explanation": "Non-human identities need accountable owners so lifecycle events trigger review, reassignment and credential rotation. Arbitrarily disabling accounts would break production services, and prohibition is unrealistic.",
+   "trap": "Disabling after 30 days looks decisive, but it would cause outages without addressing ownership.",
+   "hook": "No owner, no account.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0011",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Process",
+   "stem": "An organization wants to measure how well its leaver process is working. Which metric is the MOST meaningful indicator of control effectiveness?",
+   "options": [
+    "Number of terminations processed per month",
+    "Average ticket closure time for access requests",
+    "Percentage of employees who completed security awareness training",
+    "Time elapsed between the HR termination effective date and the removal of all access, along with the count of orphaned accounts found"
+   ],
+   "answer": 3,
+   "explanation": "Elapsed time to full access removal and the count of orphaned accounts directly show exposure from the leaver process. Volume of terminations only measures workload and not whether access was removed.",
+   "trap": "Ticket closure time appears related, but fast closure does not prove that all access was actually removed.",
+   "hook": "Measure the gap between exit and lockout.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issap-d4-g0012",
+   "domain": 4,
+   "topic": "Identity lifecycle management and provisioning",
+   "tags": [
+    "Identity lifecycle management and provisioning"
+   ],
+   "style": "Process",
+   "stem": "A company will merge with another and must provision thousands of acquired employees into its environment. What should the security architect do FIRST regarding identity lifecycle?",
+   "options": [
+    "Assess the acquired company's identity sources, existing entitlements and lifecycle processes, and define the authoritative source and role mapping before bulk provisioning",
+    "Import all acquired accounts and their groups into the directory to speed integration",
+    "Require all acquired employees to re-apply for access individually",
+    "Give acquired employees temporary broad access until roles are defined"
+   ],
+   "answer": 0,
+   "explanation": "Understanding the source data, authoritative records and entitlements allows accurate role mapping so that provisioning aligns with least privilege. Bulk import migrates the acquired company's excess access and data quality problems.",
+   "trap": "Bulk import promises speed, but it carries over stale accounts and excessive privileges into the new environment.",
+   "hook": "Map before you migrate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

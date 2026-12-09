@@ -2,5 +2,2139 @@
  "bank": "sscp-public",
  "name": "Original SSCP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "sscp-d1-g0001",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's patient-monitoring network is being redesigned. The security practitioner must choose between a control that strongly enforces confidentiality of readings but could delay alerts to clinicians, and a control that keeps alerts immediate with weaker access restrictions. Which approach should the practitioner recommend FIRST?",
+   "options": [
+    "Prioritize availability and integrity of alerts, then add confidentiality controls that do not delay them",
+    "Choose whichever option has the lowest implementation cost to the hospital",
+    "Prioritize confidentiality of patient data because privacy regulations always outweigh operational needs",
+    "Defer the decision until the next annual audit identifies which option is required"
+   ],
+   "answer": 0,
+   "explanation": "Where delayed or altered alerts can endanger patients, protecting human life drives the priority toward availability and integrity, with confidentiality added in ways that do not impede care. Placing confidentiality first is wrong because no regulation justifies controls that put lives at risk.",
+   "trap": "Candidates choose confidentiality because privacy laws feel absolute, overlooking that human safety always comes first.",
+   "hook": "When lives are on the line, availability and integrity lead.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0002",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST defines integrity in the CIA triad?",
+   "options": [
+    "Assurance that systems and data are accessible to authorized users when needed",
+    "Assurance that a party cannot deny having performed an action",
+    "Assurance that information and systems are accurate and complete and have not been modified in an unauthorized or undetected manner",
+    "Assurance that information is disclosed only to authorized individuals, processes and systems"
+   ],
+   "answer": 2,
+   "explanation": "Integrity concerns the accuracy, completeness and protection from unauthorized modification of data and systems. Non-repudiation is a related supporting concept, but it is not the definition of integrity.",
+   "trap": "Non-repudiation is tempting because digital signatures support both integrity and proof of origin.",
+   "hook": "Integrity: trustworthy and unaltered.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0003",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Scenario",
+   "stem": "An attacker floods a company's public web server with traffic, and customers cannot place orders. Which element of the CIA triad is PRIMARILY affected?",
+   "options": [
+    "Authenticity",
+    "Confidentiality",
+    "Integrity",
+    "Availability"
+   ],
+   "answer": 3,
+   "explanation": "A denial-of-service attack prevents authorized users from reaching the service, which is a loss of availability. Integrity is not primarily affected because the data itself has not been altered.",
+   "trap": "Integrity is tempting because the orders and the system seem to be disrupted, but nothing was changed without authorization.",
+   "hook": "Flooded and unreachable means availability is lost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0004",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Scenario",
+   "stem": "A payroll clerk accidentally changes an employee's salary figure in the database, and no one notices for two pay cycles. Which security objective was MOST directly compromised?",
+   "options": [
+    "Accountability, because the clerk was identified in the logs",
+    "Integrity, because data was altered in a way that was not authorized or detected",
+    "Availability, because the record was changed and temporarily inaccurate",
+    "Confidentiality, because the clerk viewed salary data"
+   ],
+   "answer": 1,
+   "explanation": "Unauthorized or erroneous modification that goes undetected is a loss of integrity. Confidentiality is not the main issue because the clerk was entitled to view the data and the harm came from the change.",
+   "trap": "Confidentiality attracts candidates because the data is sensitive, even though no improper disclosure occurred.",
+   "hook": "Wrong data, quietly changed: integrity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0005",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Process",
+   "stem": "A security practitioner is asked which activity is the BEST first step in applying the CIA triad to protect an organization's assets.",
+   "options": [
+    "Purchase redundant hardware to maximize availability for every system",
+    "Deploy encryption across all systems to protect confidentiality",
+    "Implement file integrity monitoring on all servers",
+    "Identify and classify assets and determine the CIA requirements of each based on business impact"
+   ],
+   "answer": 3,
+   "explanation": "Protection should be proportionate to value, so assets must first be identified and their CIA needs determined through classification and impact analysis. Deploying a control broadly first is wrong because it spends resources without knowing what needs protection.",
+   "trap": "Deploying a familiar control feels like progress, but it skips the risk-based understanding of what the assets need.",
+   "hook": "Know the asset before you pick the shield.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0006",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Comparison",
+   "stem": "Which pairing correctly matches a control with the CIA objective it PRIMARILY supports?",
+   "options": [
+    "Redundant power supplies support confidentiality",
+    "Hashing of downloaded software supports integrity",
+    "Full-disk encryption supports availability",
+    "Load balancing supports integrity"
+   ],
+   "answer": 1,
+   "explanation": "Comparing a computed hash with a published value detects unauthorized modification, which supports integrity. Full-disk encryption primarily supports confidentiality of data at rest, so pairing it with availability is incorrect.",
+   "trap": "Encryption is often seen as a catch-all control, so linking it with another objective seems plausible.",
+   "hook": "Hash checks integrity; encryption guards secrecy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0007",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Scenario",
+   "stem": "A company stores customer records in a cloud service. Management wants to ensure that stolen backup media cannot expose the data. Which CIA objective is the focus, and which control BEST addresses it?",
+   "options": [
+    "Integrity, addressed by checksumming the backups",
+    "Integrity, addressed by restricting write access to the backups",
+    "Confidentiality, addressed by encrypting the backups",
+    "Availability, addressed by duplicating the backups offsite"
+   ],
+   "answer": 2,
+   "explanation": "Preventing exposure of data from lost or stolen media is a confidentiality concern, and encryption renders the contents unreadable. Duplicating backups offsite improves availability but does nothing to stop disclosure.",
+   "trap": "Offsite duplication seems protective of backups, but it increases exposure rather than reducing disclosure risk.",
+   "hook": "Stolen media, unreadable data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0008",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Comparison",
+   "stem": "Which scenario represents a loss of confidentiality but NOT a loss of integrity or availability?",
+   "options": [
+    "An employee emails an unencrypted customer list to a personal account, and the original list remains unchanged and accessible",
+    "Ransomware encrypts a file server and demands payment",
+    "A fire destroys a data center that has no offsite recovery",
+    "A database administrator alters transaction amounts to hide fraud"
+   ],
+   "answer": 0,
+   "explanation": "Unauthorized disclosure with the original data still intact and accessible affects only confidentiality. Ransomware primarily affects availability, and may involve integrity, so it does not fit.",
+   "trap": "Ransomware is tempting because it is a prominent data breach scenario, but encryption by the attacker denies access rather than simply disclosing data.",
+   "hook": "Copied but unchanged and still there: confidentiality.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0009",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management asks why a low-sensitivity public marketing website receives heavy investment in redundancy and failover but minimal encryption. Which explanation BEST reflects sound application of the CIA triad?",
+   "options": [
+    "All three CIA objectives must always receive equal investment for every asset",
+    "Encryption is never needed for any web-based asset",
+    "The business impact of the site being unavailable is high while the impact of disclosure is low, so controls were weighted toward availability",
+    "Redundancy is a mandatory control under every security framework"
+   ],
+   "answer": 2,
+   "explanation": "Controls should be weighted according to each asset's business requirements, and a public site has little confidentiality need but high availability value. Equal investment across all objectives ignores risk and wastes resources.",
+   "trap": "Equal treatment of all three objectives sounds fair and thorough, but sound security is risk-proportionate.",
+   "hook": "Match the controls to what the asset needs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0010",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Scenario",
+   "stem": "A systems security practitioner discovers that a trading application accepts input from an unauthenticated internal feed, allowing anyone on the network to submit price updates. Which CIA objective is MOST at risk, and why?",
+   "options": [
+    "Confidentiality, because the feed may expose internal prices",
+    "Privacy, because traders' personal data may be exposed",
+    "Availability, because the feed may be overloaded",
+    "Integrity, because unauthorized sources can inject false price data"
+   ],
+   "answer": 3,
+   "explanation": "Accepting data from unauthenticated sources lets anyone alter the information the application relies on, which threatens integrity. Confidentiality is not the main concern because the issue is untrusted input, not disclosure.",
+   "trap": "Confidentiality is tempting because the word internal suggests sensitive data, but the flaw concerns who may write data, not who may read it.",
+   "hook": "Unauthenticated input means untrustworthy data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0011",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Definition",
+   "stem": "Which concept BEST describes ensuring that authorized users can reliably access information and systems when needed, even during component failures?",
+   "options": [
+    "Confidentiality, supported by access control and encryption",
+    "Availability, supported by redundancy and fault tolerance",
+    "Integrity, supported by hashing and digital signatures",
+    "Non-repudiation, supported by audit logging"
+   ],
+   "answer": 1,
+   "explanation": "Availability concerns timely, reliable access and is supported by measures such as redundancy, failover and fault tolerance. Integrity controls like hashing detect modification but do not keep systems running during failures.",
+   "trap": "Integrity may attract candidates because reliability sounds like trustworthiness, yet reliable access is availability.",
+   "hook": "Available means up when needed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d1-g0012",
+   "domain": 1,
+   "topic": "CIA triad and its application to asset protection",
+   "tags": [
+    "CIA triad and its application to asset protection"
+   ],
+   "style": "Judgment",
+   "stem": "A new encryption control for a records system would greatly improve confidentiality but would increase recovery time after an outage beyond what the business has stated it can tolerate. What should the security practitioner do?",
+   "options": [
+    "Report the conflict to management and recommend an alternative or adjusted design that meets the recovery requirement",
+    "Implement the control anyway because confidentiality is the most important objective",
+    "Reject the control and take no further action",
+    "Implement the control and ask the business to raise its tolerable downtime"
+   ],
+   "answer": 0,
+   "explanation": "Security controls must support business requirements, so conflicts should be escalated and resolved with a design that balances the objectives. Implementing the control regardless is wrong because it ignores the stated availability tolerance.",
+   "trap": "Insisting on confidentiality is tempting because security staff are inclined to favor the strongest protection, but business needs set the balance.",
+   "hook": "Security serves the business, not the reverse.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0001",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Process",
+   "stem": "A new network administrator is starting Monday. HR has submitted the hire notice, and the hiring manager has emailed a list of systems the administrator will need. What should the identity management team do FIRST before creating accounts?",
+   "options": [
+    "Grant temporary full administrative rights and trim them after the first access review",
+    "Create the accounts with the same access as the previous administrator so the employee can start work immediately",
+    "Provide the employee a shared administrative account until individual accounts are approved",
+    "Verify that the access request is formally authorized by the data or system owners based on the documented role and least privilege"
+   ],
+   "answer": 3,
+   "explanation": "Provisioning must begin with documented authorization tied to the role and least privilege. Copying the predecessor's access is tempting for speed but carries over accumulated or unneeded privileges.",
+   "trap": "Cloning the predecessor's access feels efficient, but it perpetuates privilege creep and bypasses authorization.",
+   "hook": "Authorize first, provision second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0002",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "A security practitioner finds that several employees who transferred between departments over the past two years still hold access from their previous roles. Which condition does this BEST describe?",
+   "options": [
+    "Separation of duties violation caused by collusion",
+    "Privilege creep caused by failure to remove access during role changes",
+    "Federated trust misconfiguration between identity providers",
+    "Least privilege enforced through role inheritance"
+   ],
+   "answer": 1,
+   "explanation": "Accumulation of unneeded permissions after transfers is privilege creep, usually from missing access adjustments in the mover process. Separation of duties violations may result, but the underlying condition described is accumulation.",
+   "trap": "Separation of duties violation is tempting because accumulated access can create conflicts, but the scenario describes accumulation, not a specific conflicting-duty design.",
+   "hook": "Movers who keep old keys cause creep.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0003",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "An employee in the finance department is terminated for cause this afternoon. The employee is currently in a meeting and has not yet been informed. What is the BEST action for the security team to take regarding the employee's access?",
+   "options": [
+    "Disable access at the end of the business day after the employee returns their equipment",
+    "Wait until the next scheduled access review to remove the accounts",
+    "Coordinate with HR so access is disabled at the time the termination is communicated",
+    "Reduce the employee's privileges to read-only and delete the account in 30 days"
+   ],
+   "answer": 2,
+   "explanation": "For involuntary terminations, access should be revoked in coordination with HR at the moment notice is given to prevent sabotage or data theft. Waiting until end of day leaves a window of risk.",
+   "trap": "End-of-day disabling seems orderly, but it leaves a hostile user with live access after notification.",
+   "hook": "Notice and lockout happen together.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0004",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "Which activity is the PRIMARY purpose of a periodic user access review (recertification)?",
+   "options": [
+    "Confirming that current access remains appropriate for each user's job responsibilities",
+    "Resetting all user passwords on a regular schedule",
+    "Measuring how often users authenticate to each system",
+    "Testing whether the single sign-on service can handle peak load"
+   ],
+   "answer": 0,
+   "explanation": "Access reviews have managers or owners validate that existing entitlements are still needed and authorized, detecting excess access. Password resets and load testing do not validate entitlement appropriateness.",
+   "trap": "Password resets feel like a hygiene control tied to accounts, but they do not validate whether access should exist.",
+   "hook": "Review asks: should they still have this?",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0005",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "During a quarterly access review, a department manager approves every entitlement for all 40 staff in minutes without examining the details. Which action would BEST improve the effectiveness of the review process?",
+   "options": [
+    "Have the IT department approve the entitlements on behalf of the managers",
+    "Shift the review to a yearly cycle to reduce reviewer fatigue",
+    "Provide reviewers with clear entitlement descriptions and risk-based prioritization, and hold them accountable for decisions",
+    "Automatically approve any entitlements that were approved in the prior review"
+   ],
+   "answer": 2,
+   "explanation": "Rubber-stamping is addressed by giving reviewers understandable information, focusing on high-risk access and enforcing accountability. IT approving on behalf of managers removes the business context needed for sound decisions.",
+   "trap": "Letting IT approve seems to guarantee thoroughness, but IT lacks knowledge of business need and ownership accountability.",
+   "hook": "A review without scrutiny is just a signature.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0006",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "An audit finds 150 active accounts belonging to people who left the organization more than 90 days ago. Which root cause is MOST likely?",
+   "options": [
+    "The deprovisioning process is not integrated with HR termination events",
+    "Network segmentation is insufficient between user and server zones",
+    "Multifactor authentication has not been deployed to all systems",
+    "The password complexity policy is too weak"
+   ],
+   "answer": 0,
+   "explanation": "Orphaned accounts typically occur when HR departure events do not reliably trigger account removal. Weak passwords, missing MFA and segmentation affect other risks but do not explain lingering accounts.",
+   "trap": "Missing MFA is tempting as a general account weakness, but it does not cause accounts to remain after separation.",
+   "hook": "No HR trigger, no cleanup.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0007",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes account disabling from account deletion during deprovisioning?",
+   "options": [
+    "Disabling permanently removes the account, whereas deletion only blocks sign-in",
+    "Disabling prevents use while preserving the account and its associated records for investigation or retention needs, whereas deletion permanently removes them",
+    "Disabling applies only to privileged accounts, whereas deletion applies to standard accounts",
+    "Disabling and deletion are identical in effect but differ in who may perform them"
+   ],
+   "answer": 1,
+   "explanation": "Disabled accounts can be retained for forensic, legal or data transfer needs and removed later per policy. Deletion is irreversible and may destroy evidence or ownership information.",
+   "trap": "Reversing the definitions is tempting because deletion sounds like the milder step to those who confuse it with suspension.",
+   "hook": "Disable to preserve, delete to erase.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0008",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A contractor's engagement ends in two weeks, but the contractor asks to keep access for possible future work. What is the BEST way to handle the account?",
+   "options": [
+    "Keep the account enabled and rely on the contractor's confidentiality agreement",
+    "Leave the account active but monitor it for unusual activity",
+    "Move the contractor to a shared guest account for future use",
+    "Set the account to expire on the contract end date and require a new authorized request for any future engagement"
+   ],
+   "answer": 3,
+   "explanation": "Access for non-employees should be time-bound and tied to the authorized engagement; future work needs a new approval. Monitoring an unneeded account still leaves unnecessary exposure.",
+   "trap": "Monitoring seems a balanced compromise, but it accepts risk that least privilege and need-to-know say should not exist.",
+   "hook": "No contract, no access.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0009",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "A systems administrator needs emergency elevated access to a production database to resolve an outage. Which approach BEST aligns with the identity management lifecycle?",
+   "options": [
+    "Add the administrator permanently to the database owner group",
+    "Share the existing database owner credentials for the duration of the outage",
+    "Grant time-limited privileged access through an approved, logged process and revoke it automatically when the task ends",
+    "Allow the administrator to self-approve elevation without logging"
+   ],
+   "answer": 2,
+   "explanation": "Temporary, approved and audited elevation limits exposure while allowing the business need to be met. Permanent group membership leaves standing privilege that will persist after the need ends.",
+   "trap": "Permanent group membership is tempting for convenience in future emergencies, but it creates standing excess privilege.",
+   "hook": "Elevate briefly, then let it expire.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0010",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Comparison",
+   "stem": "Which provisioning approach BEST supports consistent application of least privilege as organizations grow?",
+   "options": [
+    "Role-based provisioning where access is assigned according to defined job roles approved by owners",
+    "Individually customized access assigned based on each manager's verbal request",
+    "Copying access from any coworker with a similar title",
+    "Granting broad default access and removing it when complaints arise"
+   ],
+   "answer": 0,
+   "explanation": "Defined roles standardize entitlements, simplify reviews and reduce errors. Copying a coworker's access propagates inconsistencies and excess privileges.",
+   "trap": "Copying a similar coworker seems practical and fast, but it spreads accumulated, unvetted permissions.",
+   "hook": "Roles scale; ad hoc rots.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0011",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "A security practitioner is asked to demonstrate that user access is managed according to policy. Which evidence would be MOST convincing for the deprovisioning step?",
+   "options": [
+    "A training slide deck about offboarding procedures",
+    "A written policy stating that accounts must be removed promptly",
+    "A list of all currently active user accounts",
+    "Records linking HR separation dates to the timestamps of account disablement, with exceptions documented"
+   ],
+   "answer": 3,
+   "explanation": "Correlating separation dates with disablement times shows the control operates in practice and highlights exceptions. A policy or training material shows intent, not operating effectiveness.",
+   "trap": "The written policy feels authoritative, but it proves what should happen rather than what did happen.",
+   "hook": "Show the timestamps, not the intentions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d2-g0012",
+   "domain": 2,
+   "topic": "Identity management lifecycle",
+   "tags": [
+    "Identity management lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A manager asks that a departing employee's mailbox and files be made available to a successor. What should the practitioner do BEFORE granting this access?",
+   "options": [
+    "Delete the mailbox to eliminate privacy concerns",
+    "Confirm the request is authorized under policy and aligns with legal and retention requirements",
+    "Forward the mailbox to the manager's personal account",
+    "Give the successor the departing employee's credentials to avoid creating new permissions"
+   ],
+   "answer": 1,
+   "explanation": "Data transfer should follow policy, ownership approval and applicable legal or retention requirements. Sharing credentials breaks accountability since actions can no longer be tied to an individual.",
+   "trap": "Handing over the credentials is quick, but it destroys individual accountability and violates basic account management practice.",
+   "hook": "Transfer data, never identities.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0001",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager completes a risk assessment and finds that a legacy payroll server has a high-severity vulnerability that cannot be patched because the vendor no longer supports it. Replacing the server would cost more than the annual loss expectancy. Management wants the system to remain in use. Which risk treatment approach is MOST appropriate to recommend?",
+   "options": [
+    "Avoid the risk by immediately shutting down the payroll server",
+    "Mitigate the risk with compensating controls such as network segmentation and enhanced monitoring, then formally accept the residual risk",
+    "Accept the risk without additional controls because patching is not possible",
+    "Transfer the entire risk to the vendor through a support contract amendment"
+   ],
+   "answer": 1,
+   "explanation": "When the asset must stay in service and replacement is not cost-justified, compensating controls reduce exposure and management formally accepts what remains. Accepting with no controls ignores due care, since controls are available even though patching is not.",
+   "trap": "Many choose accepting the risk outright because patching is impossible, but inability to patch does not remove the duty to apply other safeguards.",
+   "hook": "Can't patch it? Wrap it, watch it, then sign off on what's left.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0002",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Process",
+   "stem": "Which activity should a security practitioner perform FIRST in the risk management process?",
+   "options": [
+    "Identify and valuate the assets in scope along with the threats and vulnerabilities affecting them",
+    "Purchase cyber insurance to cover potential losses",
+    "Select and implement safeguards for the most likely threats",
+    "Calculate residual risk after controls are applied"
+   ],
+   "answer": 0,
+   "explanation": "Risk cannot be analyzed or treated until you know what assets are in scope and what threatens them. Selecting safeguards first is wrong because controls must be justified by identified and analyzed risk.",
+   "trap": "Selecting safeguards feels like productive action, but it skips the identification and analysis that justify the spend.",
+   "hook": "Know what you own before you decide how to protect it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0003",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Definition",
+   "stem": "An organization decides to stop offering a customer-facing feature that would require storing payment card data, because the compliance burden and breach exposure outweigh the revenue it would generate. Which risk treatment option does this represent?",
+   "options": [
+    "Risk transference",
+    "Risk mitigation",
+    "Risk avoidance",
+    "Risk acceptance"
+   ],
+   "answer": 2,
+   "explanation": "Avoidance eliminates the risk by not engaging in the activity that creates it. Mitigation would keep the activity and reduce likelihood or impact through controls.",
+   "trap": "Mitigation is tempting because the organization is reducing exposure, but it is actually removing the risky activity altogether.",
+   "hook": "Avoid means walk away from the activity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0004",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Comparison",
+   "stem": "A company purchases a cyber liability insurance policy to cover costs from a potential data breach, while continuing to operate its systems as before. What does this action BEST represent, and what remains with the organization?",
+   "options": [
+    "Risk mitigation; the likelihood of a breach is lowered by the policy",
+    "Risk avoidance; the organization no longer faces any breach exposure",
+    "Risk acceptance; the organization has chosen to bear all financial loss",
+    "Risk transference; the organization still retains accountability and reputational harm"
+   ],
+   "answer": 3,
+   "explanation": "Insurance shifts part of the financial impact to a third party, but legal accountability, regulatory duties and reputation damage stay with the organization. Describing it as mitigation is wrong because insurance does not reduce the likelihood of an incident.",
+   "trap": "People call insurance mitigation because it lessens loss, yet it does not change likelihood or remove responsibility.",
+   "hook": "Insurance moves the bill, not the blame.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0005",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Calculation",
+   "stem": "A risk assessment estimates that a server holding an asset valued at $200,000 has an exposure factor of 25% for a given threat, and the threat is expected to occur twice per year. What is the annualized loss expectancy (ALE)?",
+   "options": [
+    "$50,000",
+    "$100,000",
+    "$400,000",
+    "$25,000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value × exposure factor = $200,000 × 0.25 = $50,000. ALE = SLE × ARO = $50,000 × 2 = $100,000. The $50,000 figure is only the single loss expectancy.",
+   "trap": "Stopping at $50,000 is tempting because it is the first value calculated, but it omits annual frequency.",
+   "hook": "SLE times ARO gives ALE.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0006",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Calculation",
+   "stem": "A security manager is evaluating a proposed control that costs $80,000 per year to operate. It would reduce a risk with an ALE of $150,000 to an ALE of $60,000. What is the BEST conclusion?",
+   "options": [
+    "The control is cost-justified only if the residual ALE reaches zero",
+    "The control should be rejected because it does not eliminate the risk",
+    "The control is not cost-justified because its cost is more than half the original ALE",
+    "The control is cost-justified because it yields a net annual benefit of $10,000"
+   ],
+   "answer": 3,
+   "explanation": "The value of the control is the ALE reduction ($90,000) minus its annual cost ($80,000), a net benefit of $10,000. Rejecting it for not eliminating risk is wrong because controls need only reduce risk to an acceptable and cost-effective level.",
+   "trap": "Candidates compare the cost to the original ALE rather than to the reduction in ALE.",
+   "hook": "Judge a control by the loss it removes, not the loss that remains.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0007",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Judgment",
+   "stem": "After implementing several controls, the security team reports that some risk to the customer database still remains. Who has the authority to decide whether this residual risk is acceptable?",
+   "options": [
+    "Senior management or the business owner accountable for the asset",
+    "The IT operations team that maintains the database",
+    "The internal auditor who reviewed the controls",
+    "The security practitioner who performed the assessment"
+   ],
+   "answer": 0,
+   "explanation": "Risk acceptance is a business decision made by those accountable for the asset and its outcomes, informed by security advice. The practitioner advises but does not own the business risk.",
+   "trap": "The security practitioner seems the natural decider because of expertise, but expertise informs the decision rather than owning it.",
+   "hook": "Security advises; the business owns the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0008",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Judgment",
+   "stem": "During a risk assessment, a security practitioner finds a hazard that could cause physical harm to data center staff and also a separate, costly vulnerability affecting a revenue application. Resources allow only one to be addressed immediately. Which should be prioritized?",
+   "options": [
+    "The revenue application, because it has the largest financial impact",
+    "The item with the lowest remediation cost, to maximize efficiency",
+    "The hazard to staff safety, because protecting human life takes precedence",
+    "The item that auditors flagged most recently"
+   ],
+   "answer": 2,
+   "explanation": "In security governance, human safety always outranks financial and operational concerns. Prioritizing by revenue is wrong because no business impact justifies endangering life.",
+   "trap": "Financial impact is the usual driver of prioritization, which makes the revenue application tempting even though safety overrides it.",
+   "hook": "Life first, then money.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0009",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Comparison",
+   "stem": "A practitioner performs a qualitative risk assessment and a manager asks why dollar values were not produced. Which response BEST explains an advantage of the approach used?",
+   "options": [
+    "It ranks risks using scales such as high, medium and low, so it can be done quickly without precise financial data",
+    "It is required before any quantitative analysis can be performed",
+    "It produces exact ALE figures that support budget justification",
+    "It removes subjectivity by relying on historical loss statistics"
+   ],
+   "answer": 0,
+   "explanation": "Qualitative analysis uses relative ratings and expert judgment, making it fast and practical when reliable financial data is unavailable. It is not objective and does not produce ALE values, which are quantitative outputs.",
+   "trap": "People assume all risk analysis yields dollar figures, but that is the defining feature of quantitative methods only.",
+   "hook": "Qualitative ranks; quantitative prices.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0010",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Process",
+   "stem": "Following the implementation of a new access control, the security team wants to confirm the risk treatment plan is working over time. Which action is MOST appropriate?",
+   "options": [
+    "Close the risk item in the register since the treatment was implemented",
+    "Repeat the original assessment only when an incident occurs",
+    "Transfer ownership of the risk to the vendor that supplied the control",
+    "Continuously monitor the risk and control effectiveness and reassess on a regular schedule and when changes occur"
+   ],
+   "answer": 3,
+   "explanation": "Risk management is cyclical: threats, assets and control performance change, so ongoing monitoring and periodic reassessment are needed. Closing the item after implementation assumes the control stays effective and the environment never changes.",
+   "trap": "Closing the item feels like completion, but implementation does not prove the control works or continues to work.",
+   "hook": "Risk is a loop, not a finish line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0011",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Scenario",
+   "stem": "A department head wants to accept a high risk rated above the organization's documented risk appetite, saying the business benefit is worth it. What should the security manager do FIRST?",
+   "options": [
+    "Approve the request because the department head owns the business process",
+    "Refuse the request and block the project",
+    "Escalate the matter to senior management for a formal decision, documenting the risk and the request",
+    "Reclassify the risk as medium so it falls within appetite"
+   ],
+   "answer": 2,
+   "explanation": "A risk exceeding appetite requires a decision at the level authorized to accept it, with the analysis documented. Approving locally bypasses governance, and altering the rating is unethical and misrepresents the risk.",
+   "trap": "Deferring to the business owner seems reasonable, but acceptance beyond appetite exceeds that owner's authority.",
+   "hook": "Above appetite, take it up the ladder.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d3-g0012",
+   "domain": 3,
+   "topic": "Risk management process and risk treatment options",
+   "tags": [
+    "Risk management process and risk treatment options"
+   ],
+   "style": "Definition",
+   "stem": "A security practitioner is documenting risk treatment decisions. Which statement correctly describes residual risk?",
+   "options": [
+    "The risk that is transferred to an insurer or outsourcer",
+    "The risk that remains after controls and other treatments have been applied",
+    "The risk that has been identified but not yet analyzed",
+    "The total risk present before any safeguards are considered"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk is what is left after treatment and must be reviewed and accepted by management. Inherent risk is the pre-control level, which is the strongest distractor.",
+   "trap": "Inherent risk is easy to confuse with residual risk because both describe levels of exposure, but one is before controls and the other after.",
+   "hook": "Inherent is before; residual is what's left.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0001",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Scenario",
+   "stem": "A security practitioner is monitoring alerts when the SIEM correlates repeated failed logons followed by a successful logon to a finance server from an unusual country. What should the practitioner do FIRST?",
+   "options": [
+    "Isolate the finance server by powering it off immediately",
+    "Validate the alert to determine whether it is a true security incident and then classify its severity",
+    "Reset every user password across the organization",
+    "Notify the media relations team to prepare a public statement"
+   ],
+   "answer": 1,
+   "explanation": "Detection and analysis begins with validating that an event is truly an incident and assessing its scope and severity, so that the response is proportionate. Powering off the server is premature and may destroy volatile evidence before the incident is even confirmed.",
+   "trap": "Powering off the server feels decisive and protective, but acting before validation can destroy volatile evidence and disrupt the business over a possible false positive.",
+   "hook": "Verify before you vilify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0002",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Definition",
+   "stem": "Which phase of the incident response lifecycle includes developing the incident response policy, forming the response team and training staff?",
+   "options": [
+    "Preparation",
+    "Detection and analysis",
+    "Post-incident activity",
+    "Containment, eradication and recovery"
+   ],
+   "answer": 0,
+   "explanation": "Preparation covers the policy, plan, team, tools, training and communication channels established before any incident occurs. Post-incident activity is where lessons are captured after the event, not where capability is built beforehand.",
+   "trap": "Post-incident activity is tempting because lessons learned often lead to updating the team and training, but the initial establishment of these capabilities belongs to preparation.",
+   "hook": "Prepare the team before the storm.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0003",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Scenario",
+   "stem": "During a ransomware outbreak, responders find that infected workstations are still encrypting files and spreading to network shares. Which action is MOST appropriate during the containment phase?",
+   "options": [
+    "Pay the ransom quickly to stop the encryption",
+    "Wipe and reimage all affected systems immediately to remove the malware",
+    "Isolate affected systems from the network while preserving their memory and disk state for analysis",
+    "Wait until the post-incident review to decide how to stop the spread"
+   ],
+   "answer": 2,
+   "explanation": "Containment limits the spread of damage while preserving evidence needed for investigation and eradication. Immediate reimaging eliminates evidence and skips understanding of the root cause, so reinfection is likely.",
+   "trap": "Reimaging looks like a fast way to remove the malware, but it is an eradication/recovery step and destroys forensic evidence before the scope is understood.",
+   "hook": "Stop the spread, keep the evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0004",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Definition",
+   "stem": "An incident response team has contained a malware infection and now needs to remove the malicious files, close the exploited vulnerability and disable compromised accounts. Which phase is this?",
+   "options": [
+    "Preparation",
+    "Detection and analysis",
+    "Lessons learned",
+    "Eradication"
+   ],
+   "answer": 3,
+   "explanation": "Eradication removes the cause of the incident, including malware, backdoors, compromised accounts and the vulnerability exploited. Detection and analysis occurs earlier and focuses on identifying and scoping the incident, not removing its components.",
+   "trap": "Detection and analysis tempts people because identifying compromised accounts is part of scoping, but the stem describes removing and fixing, which is eradication.",
+   "hook": "Eradicate the cause, not just the symptom.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0005",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Judgment",
+   "stem": "A fire alarm sounds in the data center while the incident response team is restoring servers after a cyberattack. What should the team do FIRST?",
+   "options": [
+    "Complete the restoration of critical servers before leaving",
+    "Evacuate personnel safely according to the emergency plan",
+    "Document the current recovery status in the incident log",
+    "Back up the most important data to portable media"
+   ],
+   "answer": 1,
+   "explanation": "Protection of human life always takes priority over systems, data and documentation. Finishing restoration puts people at risk for a business objective, which is never acceptable.",
+   "trap": "Completing restoration is tempting because of business pressure and the sunk effort already invested, but no asset outweighs human safety.",
+   "hook": "People first, always.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0006",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary purpose of the post-incident (lessons learned) phase?",
+   "options": [
+    "To identify what worked and what failed so that processes, controls and the response plan can be improved",
+    "To confirm that the incident can be closed without further documentation",
+    "To assign disciplinary blame to the individuals who caused the incident",
+    "To replace the incident response team with external consultants"
+   ],
+   "answer": 0,
+   "explanation": "The lessons learned review drives continuous improvement of the plan, controls and training. Assigning blame discourages reporting and does not improve the organization's capability.",
+   "trap": "Assigning blame seems like accountability, but a blame-focused review suppresses honest reporting and misses the systemic fixes the phase is meant to produce.",
+   "hook": "Learn, adapt, improve.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0007",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Scenario",
+   "stem": "During an investigation, an analyst discovers evidence suggesting an employee deliberately stole customer data. Whom should the analyst notify FIRST, before taking any further action?",
+   "options": [
+    "The customer whose data was taken, before management is told",
+    "The employee's direct colleagues so they can watch for similar behavior",
+    "The entire IT department to raise awareness",
+    "The incident manager, who coordinates with legal counsel and human resources"
+   ],
+   "answer": 3,
+   "explanation": "Suspected insider misconduct is sensitive and has legal and HR implications, so it should be escalated through the incident manager to legal and HR to protect evidence admissibility and the integrity of the investigation. Broadly sharing details risks tipping off the suspect and creating legal exposure.",
+   "trap": "Notifying colleagues or IT staff seems like transparency, but it spreads sensitive information and may compromise the investigation and the rights of the employee.",
+   "hook": "Insider case? Need-to-know only.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0008",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Judgment",
+   "stem": "Which role is MOST responsible for making the decision to declare a security event an incident and activating the incident response plan, according to typical incident response governance?",
+   "options": [
+    "An external auditor reviewing controls",
+    "A help desk technician who received the first call",
+    "The incident response manager or designated authority defined in the plan",
+    "Any end user who suspects a problem"
+   ],
+   "answer": 2,
+   "explanation": "The plan should designate an authority, typically the incident manager, to declare an incident and mobilize resources consistently. A help desk technician reports and escalates but lacks the authority to commit organizational resources.",
+   "trap": "The help desk technician is tempting because they are often the first to see the issue, but first contact is not the same as decision authority.",
+   "hook": "Report widely, declare centrally.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0009",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Process",
+   "stem": "A responder collects a compromised server's data for possible legal action. Which practice is MOST important to preserve the evidence's admissibility?",
+   "options": [
+    "Allowing the system administrator to keep the evidence at their desk for easy access",
+    "Keeping evidence handling informal to save time",
+    "Analyzing the original disk directly to avoid copy errors",
+    "Maintaining a documented chain of custody from collection through storage and presentation"
+   ],
+   "answer": 3,
+   "explanation": "A documented chain of custody shows who handled evidence and when, proving integrity. Analyzing the original disk risks altering it; forensic work should use verified copies, such as write-blocked images with hash values.",
+   "trap": "Examining the original seems more accurate, but it risks modifying the evidence, whereas working on a hashed forensic copy preserves integrity.",
+   "hook": "No chain, no case.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0010",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Process",
+   "stem": "After a containment action, a security practitioner wants to restore a critical system to production. Which step is MOST important before returning it to service?",
+   "options": [
+    "Skip validation so the business regains availability sooner",
+    "Verify the system is clean and patched, and monitor it closely after restoration",
+    "Restore it from the most recent backup without checking when the compromise began",
+    "Return it to service and wait for users to report problems"
+   ],
+   "answer": 1,
+   "explanation": "Recovery requires confirming that the system is free of the threat and the vulnerability is remediated, followed by heightened monitoring for reinfection. Restoring from the latest backup without knowing the compromise date may reintroduce the malware.",
+   "trap": "Restoring from the latest backup appears sensible, but the backup may already contain the compromise.",
+   "hook": "Restore clean, then watch closely.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0011",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes a security event from a security incident?",
+   "options": [
+    "An event is handled by management, while an incident is handled only by users",
+    "An event is a confirmed breach, while an incident is a routine log entry",
+    "An event is any observable occurrence, while an incident is an event that actually or potentially violates security policy or harms assets",
+    "An event always involves malware, while an incident never does"
+   ],
+   "answer": 2,
+   "explanation": "Events are observable occurrences, most of which are benign, whereas incidents are events that violate or threaten policy or harm confidentiality, integrity or availability. The reversed definition confuses routine log entries with confirmed breaches.",
+   "trap": "The reversed definition is tempting because the word incident sounds less severe than breach, but incidents are the narrower, adverse subset of events.",
+   "hook": "Every incident is an event, not every event an incident.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d4-g0012",
+   "domain": 4,
+   "topic": "Incident response lifecycle phases and responsibilities",
+   "tags": [
+    "Incident response lifecycle phases and responsibilities"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management asks why the incident response team insists on running a tabletop exercise when no incident has occurred. What is the BEST response?",
+   "options": [
+    "It tests the plan and roles, exposes gaps and builds team readiness before a real incident",
+    "It provides proof that no incidents will occur in the future",
+    "It replaces the need for a written incident response plan",
+    "It is required only after a breach has been publicly disclosed"
+   ],
+   "answer": 0,
+   "explanation": "Exercises validate the plan, clarify responsibilities and reveal weaknesses in a low-risk setting, supporting due care. They supplement the plan and cannot guarantee that incidents will not happen.",
+   "trap": "The idea that exercises replace the plan is tempting because they feel like practical proof of readiness, but they test a plan that must already exist.",
+   "hook": "Practice the plan before the pain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0001",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Scenario",
+   "stem": "A development team is encrypting database backups with AES and has chosen ECB mode because it is fast and simple to implement. As the security adviser, what is the BEST reason to recommend a different mode?",
+   "options": [
+    "ECB makes the key recoverable from a single known plaintext block",
+    "Identical plaintext blocks produce identical ciphertext blocks, revealing patterns in the data",
+    "ECB cannot be used with a 256-bit key length",
+    "ECB requires an initialization vector that is difficult to keep secret"
+   ],
+   "answer": 1,
+   "explanation": "ECB encrypts each block independently with the same key, so repeated plaintext blocks yield repeated ciphertext and leak structure. The IV distractor is wrong because ECB does not use an IV at all.",
+   "trap": "Candidates pick the IV answer because IV management is a well-known mode concern, but ECB has no IV, which is part of its weakness.",
+   "hook": "ECB: same block in, same block out, patterns on display.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0002",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Scenario",
+   "stem": "A security practitioner reviews a design in which AES-CTR encrypts many messages under one key, and the nonce/counter value is occasionally reused across messages. What is the MOST significant risk?",
+   "options": [
+    "Padding oracle attacks become trivial to carry out",
+    "Decryption of every message fails because the counter is out of sync",
+    "XORing two ciphertexts encrypted with the same keystream exposes the XOR of the plaintexts",
+    "The key length is effectively reduced to 64 bits"
+   ],
+   "answer": 2,
+   "explanation": "CTR turns the block cipher into a stream cipher; reusing a nonce and counter reuses the keystream, so combining ciphertexts cancels it and leaks plaintext relationships. Padding oracle attacks relate to padded CBC, not CTR, which needs no padding.",
+   "trap": "Padding oracle is tempting because it is a famous mode-related attack, but CTR does not use padding.",
+   "hook": "Reuse a keystream and the plaintexts talk to each other.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0003",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the difference between a block cipher and a stream cipher?",
+   "options": [
+    "A block cipher provides integrity by default, while a stream cipher provides only confidentiality",
+    "A block cipher always uses a longer key than a stream cipher",
+    "A block cipher uses asymmetric keys, while a stream cipher uses a shared secret key",
+    "A block cipher transforms fixed-size groups of bits, while a stream cipher encrypts data continuously bit by bit or byte by byte using a keystream"
+   ],
+   "answer": 3,
+   "explanation": "Block ciphers operate on fixed-size blocks, while stream ciphers combine plaintext with a keystream in small units. Both are symmetric, so the asymmetric claim is wrong.",
+   "trap": "The asymmetric option is tempting because candidates confuse block-versus-stream with symmetric-versus-asymmetric categories.",
+   "hook": "Blocks by the chunk, streams by the trickle.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0004",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Comparison",
+   "stem": "An organization must protect data in transit between internal services and needs both confidentiality and assurance that messages have not been tampered with, using a single operation. Which choice is BEST?",
+   "options": [
+    "AES in an authenticated encryption mode such as GCM",
+    "AES in ECB mode with a long key",
+    "AES in CBC mode with no additional controls",
+    "AES in CTR mode with no message authentication"
+   ],
+   "answer": 0,
+   "explanation": "GCM is an authenticated encryption with associated data mode that provides confidentiality and integrity together. CBC and CTR alone provide confidentiality only, so an attacker could modify ciphertext without detection.",
+   "trap": "CBC is tempting because it is widely deployed and considered strong, but without a MAC it provides no integrity protection.",
+   "hook": "Encrypt without authenticating and you only hide the tampering.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0005",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Judgment",
+   "stem": "A legacy application still uses Triple DES (3DES) to protect sensitive records. Management asks what the security manager should recommend as a long-term course of action. What is the BEST recommendation?",
+   "options": [
+    "Keep 3DES indefinitely because three rounds of DES make it equivalent to AES-256",
+    "Replace 3DES with single DES because it is faster and still approved",
+    "Plan migration to AES, since 3DES has a small 64-bit block size and has been deprecated by standards bodies",
+    "Double the number of 3DES passes to restore strength"
+   ],
+   "answer": 2,
+   "explanation": "3DES has a 64-bit block that exposes it to birthday-style collision attacks on large data volumes, and NIST has deprecated and disallowed it for new use. Single DES is far weaker with its 56-bit key and must not be used.",
+   "trap": "Keeping 3DES seems reasonable because it was once considered a safe fix for DES, but its small block size and deprecation make it a growing liability.",
+   "hook": "3DES is a patch that has aged out; move to AES.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0006",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Definition",
+   "stem": "What is the effective key strength of the DES algorithm, and why is it considered inadequate today?",
+   "options": [
+    "56 bits, which can be exhaustively searched with modern hardware",
+    "64 bits, because parity bits are also secret",
+    "112 bits, because it applies two rounds of encryption",
+    "128 bits, but its block size is too small"
+   ],
+   "answer": 0,
+   "explanation": "DES uses a 64-bit key of which 8 bits are parity, leaving 56 effective bits, which brute force can defeat in a short time. The 64-bit claim is wrong because parity bits add no strength.",
+   "trap": "Candidates choose 64 bits because the stated key size is 64 bits, forgetting that 8 bits are parity.",
+   "hook": "DES: 64 on paper, 56 in practice.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0007",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Scenario",
+   "stem": "A team encrypts files with AES in CBC mode and reuses the same fixed IV for every file under the same key. Which consequence is MOST accurate?",
+   "options": [
+    "The key can be derived directly from the IV",
+    "Files can no longer be decrypted even when the correct key and IV are supplied",
+    "Encryption strength is lowered to that of DES",
+    "Files that begin with identical content will produce identical initial ciphertext blocks, leaking information"
+   ],
+   "answer": 3,
+   "explanation": "In CBC the first block is XORed with the IV, so a fixed IV means identical file beginnings yield identical first ciphertext blocks, leaking patterns. The IV does not need to be secret, but it should be unpredictable and unique per message. The key cannot be derived from the IV, reusing an IV does not weaken the cipher to DES-level strength, and decryption still works with the correct key and IV. The original distractor 'cannot be decrypted without the original IV and key' was removed because it is true of CBC in general and could be defended as correct.",
+   "trap": "Candidates believe the IV is a secret like a key, so they assume IV exposure reveals the key, when its real requirement is uniqueness and unpredictability.",
+   "hook": "The IV needn't be secret, but it must never be stale.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d5-g0008",
+   "domain": 5,
+   "topic": "Symmetric encryption algorithms and modes of operation",
+   "tags": [
+    "Symmetric encryption algorithms and modes of operation"
+   ],
+   "style": "Judgment",
+   "stem": "A company must choose an algorithm for encrypting large volumes of data at rest and wants the standard that is currently approved, widely supported and efficient in hardware. Which is BEST?",
+   "options": [
+    "RC4 with a 128-bit key",
+    "AES with a 256-bit key",
+    "Blowfish with a 64-bit block",
+    "DES with a 56-bit key"
+   ],
+   "answer": 1,
+   "explanation": "AES is the NIST-approved symmetric standard with a 128-bit block, broad support and hardware acceleration. RC4 is deprecated due to known biases, and DES is too weak.",
+   "trap": "Blowfish is tempting because it is fast and was never practically broken, but its 64-bit block makes it unsuitable for large data volumes and it is not an approved standard.",
+   "hook": "When in doubt, AES with a wide block and a wide key.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0001",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst captures traffic and sees that a device is forwarding frames based on destination MAC addresses and maintaining a table that maps MAC addresses to physical ports. At which OSI layer is this device primarily operating?",
+   "options": [
+    "Layer 1, Physical",
+    "Layer 4, Transport",
+    "Layer 3, Network",
+    "Layer 2, Data Link"
+   ],
+   "answer": 3,
+   "explanation": "A switch forwards frames using MAC addresses, which are Data Link layer (Layer 2) identifiers. Layer 3 is wrong because routing decisions based on IP addresses belong to the Network layer, not MAC-based forwarding.",
+   "trap": "Layer 3 is tempting because candidates associate any 'forwarding device' with routing and IP addresses.",
+   "hook": "MAC means frames means Layer 2.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0002",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Definition",
+   "stem": "Which protocol function in the TCP/IP suite is responsible for providing reliable, ordered delivery of data through sequence numbers, acknowledgments and retransmission?",
+   "options": [
+    "TCP",
+    "IP",
+    "UDP",
+    "ICMP"
+   ],
+   "answer": 0,
+   "explanation": "TCP provides connection-oriented, reliable delivery using sequencing, acknowledgments and retransmission. UDP is wrong because it is connectionless and offers no delivery guarantees or ordering.",
+   "trap": "UDP is tempting because candidates know it is a transport protocol and forget it lacks reliability mechanisms.",
+   "hook": "TCP tracks it, UDP trusts it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0003",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager is reviewing a firewall that filters traffic by source and destination IP address and port number but does not inspect application content. At which TCP/IP model layers does this filtering primarily operate?",
+   "options": [
+    "Link and Internet layers only",
+    "Internet and Transport layers",
+    "Transport and Application layers",
+    "Application layer only"
+   ],
+   "answer": 1,
+   "explanation": "IP addresses are handled at the Internet layer and port numbers at the Transport layer, so a basic packet filter works across those two. Application-layer-only is wrong because that would require inspecting payload content such as HTTP commands or URLs.",
+   "trap": "Application layer is tempting because candidates think of firewalls as protecting applications, even though this filter ignores application content.",
+   "hook": "IP plus port equals Internet plus Transport.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0004",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Scenario",
+   "stem": "A user's browser connects to a web server, but the session is encrypted and the certificate is negotiated before any HTTP data is exchanged. Which protocol function is being performed to protect the data in transit?",
+   "options": [
+    "ICMP verifying the integrity of each packet payload",
+    "ARP resolving the server's IP address to a hardware address",
+    "TLS providing confidentiality and server authentication for the session",
+    "DHCP assigning the session an encryption key"
+   ],
+   "answer": 2,
+   "explanation": "TLS negotiates keys and authenticates the server via its certificate, then encrypts application data. ARP is wrong because it only maps IP addresses to MAC addresses on a local network and provides no encryption.",
+   "trap": "ARP is tempting because it is a resolution protocol that appears during connection setup, but it has no security function.",
+   "hook": "TLS wraps the conversation; ARP only finds the neighbor.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0005",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Scenario",
+   "stem": "An attacker on the same local network segment sends forged replies that associate the attacker's MAC address with the default gateway's IP address. Which protocol is being abused?",
+   "options": [
+    "ARP",
+    "DHCP",
+    "DNS",
+    "ICMP"
+   ],
+   "answer": 0,
+   "explanation": "ARP maps IP addresses to MAC addresses on a local segment and has no authentication, so forged replies can poison caches. DNS is wrong because DNS maps names to IP addresses, not IP addresses to MAC addresses.",
+   "trap": "DNS is tempting because spoofing and poisoning are commonly associated with DNS attacks.",
+   "hook": "ARP poisoning lies about who owns the IP.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0006",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Process",
+   "stem": "A network team is troubleshooting and finds that two hosts can ping each other but a specific application connection fails. Which approach is the BEST first step using layered troubleshooting?",
+   "options": [
+    "Reconfigure the IP addressing scheme for the whole subnet",
+    "Reinstall the operating system on both hosts",
+    "Replace the network cables between the two hosts",
+    "Confirm that the application's port is reachable and not blocked, since lower-layer connectivity is already shown"
+   ],
+   "answer": 3,
+   "explanation": "Successful pings show Layers 1 through 3 are working, so the next logical check is the Transport and Application layers, such as port filtering or service status. Replacing cables is wrong because physical connectivity is already demonstrated by the successful ping.",
+   "trap": "Cable replacement is tempting because bottom-up troubleshooting starts at the physical layer, but that evidence has already ruled it out.",
+   "hook": "Ping works, look higher up.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0007",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Definition",
+   "stem": "Which OSI layer is responsible for establishing, managing and terminating dialogues between applications, such as controlling who transmits and when?",
+   "options": [
+    "Presentation layer",
+    "Session layer",
+    "Application layer",
+    "Transport layer"
+   ],
+   "answer": 1,
+   "explanation": "The Session layer (Layer 5) manages dialogue control, including setup, maintenance and teardown of sessions. The Transport layer is wrong because it handles end-to-end delivery, segmentation and reliability rather than application dialogues.",
+   "trap": "Transport is tempting because TCP is described as connection-oriented, which sounds like session management.",
+   "hook": "Session is the conversation manager.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0008",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Judgment",
+   "stem": "A company must choose a protocol for a real-time voice application where occasional lost packets are acceptable but delay must be minimized. Which transport protocol is MOST appropriate?",
+   "options": [
+    "ICMP, because it is designed for real-time media",
+    "TCP, because it guarantees every packet arrives in order",
+    "UDP, because it avoids retransmission and handshake overhead",
+    "ARP, because it reduces latency on the local segment"
+   ],
+   "answer": 2,
+   "explanation": "UDP is connectionless with low overhead, which suits latency-sensitive traffic that tolerates some loss. TCP is wrong because retransmissions and ordering delays can cause noticeable jitter and lag in live voice.",
+   "trap": "TCP is tempting because reliability sounds universally better, but it harms real-time performance.",
+   "hook": "Real time wants fast, not perfect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0009",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked why a Layer 3 device cannot by itself stop a malicious payload carried inside permitted web traffic. Which explanation is MOST accurate?",
+   "options": [
+    "Layer 3 devices cannot read IP addresses",
+    "Layer 3 devices make decisions on IP addressing and do not inspect application-layer content",
+    "Layer 3 devices only operate on electrical signals",
+    "Layer 3 devices automatically decrypt all web traffic"
+   ],
+   "answer": 1,
+   "explanation": "Network-layer devices route and filter on IP header information, so malicious content in the application payload requires deeper inspection such as a web application firewall or proxy. The claim that they only handle electrical signals is wrong because that describes the Physical layer.",
+   "trap": "The decryption option is tempting because candidates assume security devices can see everything by default.",
+   "hook": "Layer 3 sees addresses, not intent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0010",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Definition",
+   "stem": "Which protocol is used to send diagnostic and error messages, such as destination unreachable, between hosts and routers at the Internet layer of the TCP/IP model?",
+   "options": [
+    "SNMP",
+    "FTP",
+    "SMTP",
+    "ICMP"
+   ],
+   "answer": 3,
+   "explanation": "ICMP carries control and error messages for IP, including those used by ping and traceroute. SNMP is wrong because it is an application-layer protocol for managing and monitoring devices, not for reporting IP delivery errors.",
+   "trap": "SNMP is tempting because it is also associated with network monitoring and status information.",
+   "hook": "ICMP is IP's error messenger.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d6-g0011",
+   "domain": 6,
+   "topic": "OSI and TCP/IP models and protocol functions",
+   "tags": [
+    "OSI and TCP/IP models and protocol functions"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager learns that administrators manage network devices using Telnet, which operates at the Application layer. What is the BEST recommendation?",
+   "options": [
+    "Move Telnet to a nonstandard port to hide the service",
+    "Keep Telnet but restrict it with a longer password policy",
+    "Replace Telnet with SSH so credentials and commands are encrypted in transit",
+    "Block ICMP so attackers cannot discover the devices"
+   ],
+   "answer": 2,
+   "explanation": "Telnet sends credentials and commands in cleartext, so the fix is an encrypted protocol such as SSH. Changing the port is wrong because it obscures the service without protecting the data, which remains readable to anyone who captures it.",
+   "trap": "Changing the port is tempting because it seems to reduce exposure, but it is security through obscurity and leaves cleartext intact.",
+   "hook": "Cleartext admin access gets replaced, not hidden.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0001",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked to harden a new fleet of employee laptops before deployment. Which approach BEST ensures consistent, defensible hardening across all devices?",
+   "options": [
+    "Build from a documented secure baseline, such as a CIS Benchmark-aligned gold image, and enforce it with configuration management",
+    "Let each technician apply hardening steps from memory and record them afterward",
+    "Harden only the laptops used by executives and administrators, since they are the likeliest targets",
+    "Install antivirus on each laptop and rely on vendor default settings for everything else"
+   ],
+   "answer": 0,
+   "explanation": "A documented baseline enforced through configuration management gives repeatable, auditable hardening. Relying on technician memory produces inconsistency and cannot be verified against a standard.",
+   "trap": "Technician-driven hardening is tempting because skilled staff seem trustworthy, but it yields drift and no auditable standard.",
+   "hook": "Baseline first, then enforce, then verify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0002",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Scenario",
+   "stem": "An EDR console shows that a workstation launched an Office macro that spawned PowerShell, which then contacted an unknown external address. What should the analyst do FIRST?",
+   "options": [
+    "Reimage the workstation immediately to remove any malware",
+    "Email the user asking whether they opened a suspicious document and wait for a reply",
+    "Isolate the endpoint from the network using EDR containment while preserving its state for investigation",
+    "Add the external address to the firewall blocklist and close the alert as resolved"
+   ],
+   "answer": 2,
+   "explanation": "Network containment through EDR limits spread and exfiltration while preserving volatile evidence. Reimaging first destroys evidence and the root cause stays unknown.",
+   "trap": "Reimaging feels decisive and thorough, but it wipes forensic evidence before scope is understood.",
+   "hook": "Contain first, eradicate later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0003",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes EDR from traditional signature-based antivirus?",
+   "options": [
+    "EDR scans files only on a schedule and compares them to a hash database",
+    "EDR replaces the need for patching because it blocks all exploitation attempts",
+    "EDR is a network appliance that inspects traffic at the perimeter",
+    "EDR continuously records endpoint activity and supports behavioral detection, investigation and response, rather than relying mainly on known signatures"
+   ],
+   "answer": 3,
+   "explanation": "EDR focuses on telemetry, behavioral analytics and response actions on the endpoint. It does not remove the need for patching and is not a perimeter device.",
+   "trap": "Many believe EDR is just a stronger antivirus that makes patching unnecessary, but it is a detection and response capability, not a substitute for hygiene.",
+   "hook": "AV matches the known; EDR watches the behavior.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0004",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Scenario",
+   "stem": "After hardening, a department reports that a legacy application stops working because a service was disabled by the baseline. What is the BEST course of action?",
+   "options": [
+    "Evaluate the business need and risk, then document an approved exception with compensating controls",
+    "Ignore the report because the baseline must never be changed",
+    "Allow the department to re-enable the service on its own and notify security later",
+    "Revert the entire baseline for that department so operations are not disrupted"
+   ],
+   "answer": 0,
+   "explanation": "A formal exception process balances business need with risk and records compensating controls. Reverting the whole baseline over-corrects and weakens the department's security.",
+   "trap": "Reverting the baseline appeals because it quickly restores operations, but it removes unrelated protections too.",
+   "hook": "Exceptions are documented, not improvised.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0005",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Definition",
+   "stem": "Which action is MOST effective at reducing the attack surface of an endpoint during hardening?",
+   "options": [
+    "Enabling verbose logging for all applications",
+    "Removing or disabling unnecessary services, software and ports",
+    "Adding more security awareness posters in the office",
+    "Increasing the frequency of user password changes"
+   ],
+   "answer": 1,
+   "explanation": "Eliminating unneeded services, software and open ports directly removes potential entry points. Logging helps detection but does not shrink the attack surface.",
+   "trap": "Verbose logging seems security-positive, but it detects activity rather than reducing exposure.",
+   "hook": "What is not installed cannot be exploited.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0006",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Judgment",
+   "stem": "A company wants to limit damage if a user is tricked into running malware on a laptop. Which control BEST supports this goal?",
+   "options": [
+    "Enforcing least privilege so users do not have local administrator rights",
+    "Disabling the host firewall to avoid blocking legitimate applications",
+    "Giving all users local administrator rights to reduce help desk tickets",
+    "Relying on users to report suspicious files"
+   ],
+   "answer": 0,
+   "explanation": "Without administrative rights, malware has a harder time changing system settings, installing drivers or disabling security tools. Granting admin rights widens the impact of any compromise.",
+   "trap": "Local admin rights are tempting because they cut support workload, but they magnify the damage from a single mistake.",
+   "hook": "Less privilege, less blast radius.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0007",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Comparison",
+   "stem": "An organization uses application allowlisting on its endpoints. Compared with blocklisting, what is the main advantage of allowlisting?",
+   "options": [
+    "It allows users to install any tool they need without review",
+    "It requires no ongoing maintenance as software changes",
+    "It permits only approved software to run, blocking unknown and new malware by default",
+    "It detects malware using updated signature databases"
+   ],
+   "answer": 2,
+   "explanation": "Allowlisting uses a default-deny model, so unapproved executables cannot run even if they are brand new. It does require maintenance as approved software changes, which is its main cost.",
+   "trap": "The claim of no maintenance is tempting because default-deny sounds automatic, yet allowlists need ongoing updates.",
+   "hook": "Allowlist: default deny, only the approved run.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0008",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Process",
+   "stem": "A security manager wants to know whether endpoints have drifted from the approved configuration since deployment. Which activity BEST addresses this?",
+   "options": [
+    "Survey users about whether they changed any settings",
+    "Run regular automated configuration compliance scans against the baseline and remediate deviations",
+    "Review the baseline document each year without checking devices",
+    "Rebuild every endpoint annually regardless of its state"
+   ],
+   "answer": 1,
+   "explanation": "Automated compliance scanning measures actual settings against the baseline and drives remediation. Reviewing only the document says nothing about the real state of devices.",
+   "trap": "Reviewing the baseline document feels like governance, but it never verifies what is actually configured.",
+   "hook": "A baseline unchecked is a baseline ignored.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0009",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Scenario",
+   "stem": "A laptop containing sensitive data is lost on a business trip. Which previously deployed endpoint control would MOST reduce the risk of data disclosure?",
+   "options": [
+    "An up-to-date signature-based antivirus",
+    "Host-based intrusion detection logging",
+    "A strong screensaver timeout",
+    "Full-disk encryption with pre-boot authentication"
+   ],
+   "answer": 3,
+   "explanation": "Full-disk encryption protects data at rest even if the device is physically in an attacker's hands. A screensaver timeout does nothing against someone removing the drive or booting another system.",
+   "trap": "A screensaver lock seems protective, but it is bypassed by physical access to the storage.",
+   "hook": "Lost device, locked data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0010",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Process",
+   "stem": "An administrator must roll out a critical operating system patch to endpoints. What should be done BEFORE broad deployment?",
+   "options": [
+    "Let users decide whether to install the patch",
+    "Test the patch on a representative pilot group and have a rollback plan",
+    "Deploy to all endpoints at once to minimize the exposure window",
+    "Wait until the vendor releases the next major version"
+   ],
+   "answer": 1,
+   "explanation": "Pilot testing and rollback planning reduce the chance of widespread outages while still allowing timely patching. Deploying everywhere untested risks business disruption.",
+   "trap": "Immediate full deployment looks like the most security-minded move, but untested patches can cause outages that harm availability.",
+   "hook": "Pilot, patch, and keep a path back.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0011",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Judgment",
+   "stem": "EDR generates a large number of alerts, and the small security team cannot investigate them all. What is the BEST response by the security manager?",
+   "options": [
+    "Ask the vendor to turn off detection to eliminate noise",
+    "Disable alerting for low-severity detections permanently without review",
+    "Tune detection rules and prioritize alerts by risk and asset criticality, while documenting the rationale",
+    "Investigate alerts in the order received regardless of impact"
+   ],
+   "answer": 2,
+   "explanation": "Risk-based tuning and prioritization focus limited resources on the most important threats while keeping decisions documented. Permanently disabling categories without review can hide real attacks.",
+   "trap": "Silencing low-severity alerts offers instant relief, but it removes visibility into early-stage attack activity.",
+   "hook": "Tune the noise; do not mute the signal.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "sscp-d7-g0012",
+   "domain": 7,
+   "topic": "Endpoint hardening",
+   "tags": [
+    "Endpoint hardening"
+   ],
+   "style": "Definition",
+   "stem": "Which term describes a known-good, approved set of configuration settings against which endpoint systems are measured?",
+   "options": [
+    "Incident timeline",
+    "Penetration test report",
+    "Business impact analysis",
+    "Security baseline"
+   ],
+   "answer": 3,
+   "explanation": "A security baseline defines the minimum approved configuration for a class of system and serves as the reference for measuring compliance. A BIA addresses business continuity priorities, not system settings.",
+   "trap": "A penetration test report may feel related because it assesses security, but it records findings rather than defining the approved configuration.",
+   "hook": "Baseline: the yardstick for configuration.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

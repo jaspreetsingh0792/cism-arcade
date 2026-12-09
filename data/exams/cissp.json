@@ -650,6 +650,2274 @@
     null
    ],
    "source": "original"
+  },
+  {
+   "id": "cissp-d1-g0001",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "A CISSP-certified security manager at a regional water utility finds that the control system for chemical dosing has unpatched, remotely exploitable flaws. The operations director tells the manager to keep quiet to avoid alarming the board. Which action BEST reflects the ISC2 Code of Ethics?",
+   "options": [
+    "Give priority to protecting the public and infrastructure, and escalate the risk through governance, regulatory and legal channels",
+    "Quietly resign and say nothing, to avoid breaching confidentiality or harming the utility's reputation",
+    "Post the vulnerability details publicly so the utility is forced to fix them quickly",
+    "Follow the director's instruction, because the first duty of a practitioner is to the employer who pays for the service"
+   ],
+   "answer": 0,
+   "explanation": "The first canon, protecting society, the common good, public trust and infrastructure, takes precedence over duty to principals. Escalating through proper channels honors that canon, whereas silence or compliance leaves the public at risk.",
+   "trap": "Candidates pick compliance with the director because duty to the employer feels like the practical, professional choice.",
+   "hook": "Society first, employer second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0002",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Definition",
+   "stem": "How are the four canons of the ISC2 Code of Ethics intended to be applied when they appear to conflict in a specific situation?",
+   "options": [
+    "In order of the financial or legal exposure each decision creates for the organization",
+    "In the order listed, with earlier canons taking precedence over later ones",
+    "With equal weight, leaving the practitioner to choose the canon that best suits the situation",
+    "In the order set by the practitioner's employer, since the employer defines the principal's interests"
+   ],
+   "answer": 1,
+   "explanation": "The canons are listed in priority order, so protecting society and the common good outranks later duties such as service to principals. Treating them as equal removes the guidance the code gives for resolving conflicts.",
+   "trap": "Equal weighting seems fair and flexible, but it ignores that the code's ordering is deliberate.",
+   "hook": "The canons are a ladder, not a menu.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0003",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "A colleague preparing for the CISSP exam asks a newly certified professional to write down and share the specific questions remembered from the exam. What is the BEST response?",
+   "options": [
+    "Share the content because the certification has already been earned and the exam is over",
+    "Share only the harder questions so the colleague can focus study time effectively",
+    "Decline to share exam content and explain the obligation to protect the integrity of the certification",
+    "Share the questions only with colleagues who sign a nondisclosure agreement"
+   ],
+   "answer": 2,
+   "explanation": "Disclosing exam content undermines the credibility of the credential and breaches the duty to advance and protect the profession. An informal NDA does not change the fact that the content is protected.",
+   "trap": "The NDA option sounds like a reasonable safeguard, which makes disclosure seem acceptable.",
+   "hook": "Protect the exam, protect the profession.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0004",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's code of conduct permits employees to accept gifts from vendors up to a high value, but a security manager holding a CISSP believes this could compromise objectivity in vendor selection. What should the manager do?",
+   "options": [
+    "Accept the gifts and recuse from vendor decisions only if a vendor complains",
+    "Accept gifts up to the stated limit, because the organizational policy is the only standard that applies at work",
+    "Accept the gifts but keep them secret from the procurement team to avoid creating conflict",
+    "Decline gifts that could impair objectivity, hold to the stricter ethical standard, and raise the policy gap with management"
+   ],
+   "answer": 3,
+   "explanation": "A certified professional remains bound by the Code of Ethics even where employer policy is more permissive. Declining the gifts and raising the gap with management protects objectivity and improves the policy.",
+   "trap": "Employer policy appears to be the authoritative rule at work, so permissive limits seem to settle the question.",
+   "hook": "Policy sets the floor; ethics can raise it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0005",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "A CISSP learns, with credible evidence, that another certified professional fabricated continuing education records to maintain a certification. What is the BEST course of action?",
+   "options": [
+    "Ignore it, because the matter concerns the colleague's personal credential rather than the practitioner's own conduct",
+    "Confront the colleague publicly at a chapter meeting to shame them into correcting the records",
+    "Warn only clients the colleague works with, and leave ISC2 out of it",
+    "Report the evidence through the formal ISC2 ethics complaint process rather than handling it informally"
+   ],
+   "answer": 3,
+   "explanation": "Protecting the integrity of the profession includes using the formal complaint process when credible evidence of misconduct exists. Public confrontation or private warnings bypass due process and do not remedy the harm to the credential's value.",
+   "trap": "Ignoring the problem seems safe because it avoids a conflict with a peer.",
+   "hook": "Integrity of the credential is everyone's job.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0006",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Judgment",
+   "stem": "A security consultant is hired to recommend an endpoint protection product. The consultant owns a meaningful amount of stock in one of the vendors being evaluated. What should the consultant do FIRST?",
+   "options": [
+    "Disclose the financial interest to the client in writing before making any recommendation",
+    "Omit the disclosure because the shareholding is a private investment unrelated to the client",
+    "Recommend the vendor anyway, since the product scores best on technical merit",
+    "Recommend the vendor but quietly sell the shares after the contract is signed"
+   ],
+   "answer": 0,
+   "explanation": "Disclosure lets the client judge whether the advice is objective, which is what honest and diligent service to principals requires. Technical merit does not remove the appearance or reality of a conflict of interest.",
+   "trap": "A strong technical case makes it tempting to believe the conflict does not matter.",
+   "hook": "Conflicts get disclosed, not managed in secret.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0007",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Definition",
+   "stem": "Which action BEST demonstrates the canon to provide diligent and competent service to principals?",
+   "options": [
+    "Guaranteeing the client that no breach will occur if the recommended controls are implemented",
+    "Accepting every engagement offered to maximize revenue and then learning as the work proceeds",
+    "Declining or seeking qualified assistance for work that falls outside the practitioner's competence",
+    "Delegating all technical tasks to junior staff without review to meet the deadline"
+   ],
+   "answer": 2,
+   "explanation": "Competent service means recognizing the limits of one's expertise and obtaining help rather than risking the principal's interests. Guaranteeing outcomes or delegating without review fails the diligence expectation.",
+   "trap": "Accepting all work looks like dedication to the client, but it sacrifices competence.",
+   "hook": "Know your limits before you bill.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0008",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "A senior executive asks a security manager to backdate a risk assessment report so it appears to have been completed before an audit deadline. What is the BEST response?",
+   "options": [
+    "Complete the backdating but note the real date in a private email to the auditor after the audit ends",
+    "Refuse to falsify the record and escalate the request through compliance, legal or an ethics reporting channel",
+    "Backdate the report this one time, and keep a copy showing the actual completion date for protection",
+    "Backdate the report only if the executive confirms the request in writing"
+   ],
+   "answer": 1,
+   "explanation": "Falsifying records is dishonest and potentially illegal, which violates the canon to act honorably, honestly and legally. Written confirmation or a private record does not make the falsification acceptable.",
+   "trap": "Keeping a personal record of the real date feels like a way to protect oneself while still obeying the executive.",
+   "hook": "You can't paper over a falsified paper trail.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0009",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes the ISC2 Code of Ethics from an organization's code of conduct?",
+   "options": [
+    "The ISC2 code contains detailed operational procedures, while the organizational code is a high-level statement of principles",
+    "The ISC2 code applies only during working hours, while the organizational code applies in all professional activity",
+    "The ISC2 code sets professional principles tied to the certification and enforced through ISC2 disciplinary processes, while the organizational code sets employer rules enforced through employment action",
+    "The two serve the same purpose, so compliance with the organizational code automatically satisfies the ISC2 code"
+   ],
+   "answer": 2,
+   "explanation": "The ISC2 code is a profession-wide ethical framework that follows the certified individual and can lead to certification sanctions. An employer's code is specific to that organization, so satisfying it does not necessarily satisfy the ISC2 code.",
+   "trap": "Assuming employer compliance equals professional compliance is attractive because both are called codes.",
+   "hook": "Two codes, two enforcers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0010",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "While using a public hospital's online patient portal, a security professional accidentally notices a flaw that exposes other patients' records. The professional has no authorization to test the system. What is the BEST next step?",
+   "options": [
+    "Continue probing to confirm how many records are exposed before deciding whether to report",
+    "Stop interacting with the flaw and privately report it to the hospital through its disclosure or security contact",
+    "Offer the finding to a vulnerability broker, who can arrange disclosure",
+    "Publish the details online so the hospital is pressured into fixing it immediately"
+   ],
+   "answer": 1,
+   "explanation": "Stopping and reporting privately protects patients and keeps the practitioner acting legally and responsibly. Further probing exceeds authorization, and public or brokered disclosure creates additional risk to patients.",
+   "trap": "Continuing to confirm the impact seems diligent, but it moves from accidental discovery to unauthorized access.",
+   "hook": "Found by accident, reported by the book.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0011",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Judgment",
+   "stem": "During a cyber incident at a manufacturing plant, an analyst finds that the compromised safety system could cause a dangerous chemical release within minutes. Company policy says no external notifications until the legal department approves, which usually takes hours. What should the analyst do FIRST?",
+   "options": [
+    "Wait for legal approval, because the policy is the authorized communication path",
+    "Focus on containing data exfiltration, since that is the main objective of incident response",
+    "Document the evidence thoroughly so it can be presented to legal when it is available",
+    "Immediately alert the plant safety and emergency personnel so people can be protected"
+   ],
+   "answer": 3,
+   "explanation": "Protecting human life and safety takes priority over procedural and data concerns. Alerting those responsible for safety is the immediate action, and legal and forensic steps follow.",
+   "trap": "Following policy to the letter looks professional, but it ignores that life safety outranks communication protocols.",
+   "hook": "Life first, paperwork later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d1-g0012",
+   "domain": 1,
+   "topic": "Professional ethics",
+   "tags": [
+    "Professional ethics"
+   ],
+   "style": "Scenario",
+   "stem": "A CISSP joins a new company, and the manager asks them to reuse a former employer's confidential client list and proprietary assessment templates to speed up onboarding. What is the BEST response?",
+   "options": [
+    "Decline to use the former employer's confidential material and offer to build new resources from scratch",
+    "Use the materials but change the formatting and company names so they are not traceable",
+    "Use the materials because nothing in them was explicitly labeled confidential",
+    "Use the materials temporarily until original versions can be created"
+   ],
+   "answer": 0,
+   "explanation": "Using a former employer's confidential or proprietary information is dishonorable and likely unlawful, regardless of labeling or edits. Declining protects the practitioner, the new employer and the profession.",
+   "trap": "The lack of a confidential label makes the material look like free knowledge the practitioner can carry between jobs.",
+   "hook": "Take your skills, not their secrets.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0001",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Process",
+   "stem": "A newly hired security manager discovers that the organization has never inventoried its information assets or assigned classifications. Leadership asks for the most effective first step toward a data protection program. What should the manager do FIRST?",
+   "options": [
+    "Identify and inventory information assets and assign each an owner",
+    "Select encryption technologies for data at rest and in transit",
+    "Draft retention schedules for every department's records",
+    "Deploy a data loss prevention system across all endpoints"
+   ],
+   "answer": 0,
+   "explanation": "Protection decisions depend on knowing what assets exist and who is accountable for them; inventory and ownership come before controls. Deploying DLP is wrong because it cannot enforce rules for data that has not been identified or classified.",
+   "trap": "Deploying DLP is tempting because it is a visible, active control, but it has nothing to enforce without an inventory and classification.",
+   "hook": "You can't classify what you haven't counted.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0002",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Definition",
+   "stem": "Who is ultimately responsible for determining the classification level of a particular dataset, such as customer financial records?",
+   "options": [
+    "The security administrator who configures access controls",
+    "The data custodian who administers the storage systems",
+    "The system auditor who reviews compliance with policy",
+    "The data owner, typically a business executive or manager accountable for the data"
+   ],
+   "answer": 3,
+   "explanation": "The data owner is accountable for the asset and decides its classification based on business value and impact. The custodian implements protections but does not decide the classification level.",
+   "trap": "The custodian is tempting because they handle the data daily and manage the systems, but they act on the owner's decisions.",
+   "hook": "Owners decide, custodians do.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0003",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Judgment",
+   "stem": "A company handles both government contracts and commercial work. A project manager asks why the company uses sensitivity labels such as Confidential and Internal rather than simply protecting all data at the highest level. Which explanation is BEST?",
+   "options": [
+    "Classification is required by every privacy law regardless of the industry",
+    "Labels prevent insiders from ever accessing sensitive information",
+    "Classification allows protection spending to be proportional to the value and sensitivity of each asset",
+    "Uniform protection is technically impossible to implement on modern systems"
+   ],
+   "answer": 2,
+   "explanation": "The main purpose of classification is to apply controls commensurate with value and risk so resources are used efficiently. Claiming laws universally mandate labels is wrong; requirements vary by jurisdiction and sector.",
+   "trap": "The legal-mandate option is tempting because regulations often drive classification, but no single requirement applies to every organization.",
+   "hook": "Classify to spend protection wisely.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0004",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Scenario",
+   "stem": "After a merger, two departments use different classification schemes. One uses Public, Private, Sensitive, and Confidential, while the other uses Low, Medium, and High. Staff are mislabeling shared documents. What should the security manager do BEST?",
+   "options": [
+    "Allow each department to keep its scheme and rely on staff to translate",
+    "Establish one enterprise classification policy with a mapping from legacy labels, approved by senior management",
+    "Remove labels from shared documents and rely on access control lists only",
+    "Adopt the stricter scheme immediately and reclassify everything at the highest level"
+   ],
+   "answer": 1,
+   "explanation": "A single, management-approved scheme with a mapping ensures consistent handling across the merged organization. Leaving separate schemes in place perpetuates the confusion that is causing mislabeling.",
+   "trap": "Keeping both schemes seems respectful of existing practice, but it leaves inconsistent handling in place for shared data.",
+   "hook": "One enterprise, one scheme.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0005",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes classification from categorization of information?",
+   "options": [
+    "Classification determines retention periods, while categorization determines encryption algorithms",
+    "Classification reflects sensitivity to disclosure, while categorization groups information by type or by impact to support selecting controls",
+    "Classification is performed by auditors, while categorization is performed by custodians",
+    "Classification applies only to paper records, while categorization applies only to digital data"
+   ],
+   "answer": 1,
+   "explanation": "Classification expresses the sensitivity level that drives handling rules, whereas categorization groups information by type or impact, as in system categorization methods, to help choose controls. The media-based distinction is wrong because both concepts apply to any form of information.",
+   "trap": "The paper versus digital option is tempting because the terms sound like they might describe different media, but both apply to all formats.",
+   "hook": "Classify by sensitivity, categorize by type and impact.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0006",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's records manager notices that employees routinely print patient reports and leave them in shared areas. The classification policy exists, but printed pages carry no markings. Which action would BEST address the root cause?",
+   "options": [
+    "Lower the classification of printed reports to reduce handling burden",
+    "Move all patient data to a new database platform",
+    "Ban all printing across the hospital immediately",
+    "Require labeling and handling procedures for all media, including printed output, and train staff on them"
+   ],
+   "answer": 3,
+   "explanation": "Classification only works if markings and handling rules follow the data into every format, so labeling requirements plus training address the gap. Banning printing is excessive and ignores that labeling and handling are the missing controls.",
+   "trap": "A printing ban seems decisive, but it overreacts and does not fix the underlying marking and handling failure.",
+   "hook": "A label that vanishes on paper protects nothing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0007",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Process",
+   "stem": "A data owner wants to downgrade a dataset from Confidential to Internal because the project that generated it has ended. Which action should occur BEFORE the downgrade?",
+   "options": [
+    "Notification of the custodian only, so storage can be moved to cheaper media",
+    "Approval from the help desk, which manages access requests",
+    "A review confirming the sensitivity and impact of disclosure have actually decreased, following the declassification procedure",
+    "Automatic downgrade once the project closes, regardless of content"
+   ],
+   "answer": 2,
+   "explanation": "Declassification should follow a defined process that verifies disclosure impact has genuinely lessened, since project end does not guarantee data is no longer sensitive. Automatic downgrade is wrong because it ignores the content's continuing value.",
+   "trap": "Automatic downgrade at project end is tempting because it appears efficient, but sensitivity depends on content, not project status.",
+   "hook": "Downgrade on evidence, not on the calendar.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0008",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked which factor should MOST influence the classification level assigned to an information asset.",
+   "options": [
+    "The potential impact on the organization if the asset were disclosed, altered, or unavailable",
+    "The purchase cost of the system that stores the asset",
+    "The number of employees who currently access the asset",
+    "The age of the asset since it was created"
+   ],
+   "answer": 0,
+   "explanation": "Classification is driven by value and the business impact of compromise, not by hardware cost or user counts. Purchase cost of storage is wrong because inexpensive systems can hold highly sensitive data.",
+   "trap": "System cost is tempting because it is easy to measure, but it does not reflect the value of the information.",
+   "hook": "Classify by consequence, not by cost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d2-g0009",
+   "domain": 2,
+   "topic": "Information and asset identification and classification schemes",
+   "tags": [
+    "Information and asset identification and classification schemes"
+   ],
+   "style": "Scenario",
+   "stem": "An organization combines several individually Internal datasets into a single analytics repository. Analysts note that the combined data could reveal confidential business strategy when correlated. How should the security manager respond?",
+   "options": [
+    "Classify the repository as Public since the sources are not highly sensitive",
+    "Keep the Internal label because each source dataset carries it",
+    "Defer classification until a breach shows the real sensitivity",
+    "Evaluate the aggregate and classify the repository at the level its combined sensitivity warrants"
+   ],
+   "answer": 3,
+   "explanation": "Aggregation can raise sensitivity above that of the individual parts, so the combined collection should be classified on its own impact. Retaining the original label ignores the aggregation effect.",
+   "trap": "Inheriting the source label is tempting because it is simple, but it misses that combined data can be more sensitive than its parts.",
+   "hook": "The whole can outrank its parts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0001",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A database administrator has been granted permanent domain administrator rights 'in case something breaks.' An audit finds the rights have been used only twice in two years. What is the BEST action for the security manager to recommend?",
+   "options": [
+    "Remove the standing privileges and provide time-limited elevated access through a privileged access management process when needed",
+    "Keep the rights but require the administrator to sign an acceptable use agreement acknowledging the risk",
+    "Keep the rights and increase log review frequency of the administrator's account",
+    "Reduce the rights to a shared emergency account whose password is known to the entire database team"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege means granting only the access needed for the role, and just-in-time elevation through PAM limits exposure while still allowing emergency work. Added monitoring or signed agreements are detective or administrative controls that leave the excessive standing privilege in place.",
+   "trap": "Increasing log review feels like a reasonable compromise, but it only detects misuse after the fact and does not remove the excessive privilege.",
+   "hook": "Don't hold the keys all day; check them out when needed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0002",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "An organization protects its customer data with a perimeter firewall, network segmentation, host-based endpoint protection, application-layer input validation, and encryption of data at rest. Which security design principle does this architecture BEST illustrate?",
+   "options": [
+    "Separation of duties",
+    "Complete mediation",
+    "Defense in depth",
+    "Security through obscurity"
+   ],
+   "answer": 2,
+   "explanation": "Defense in depth uses multiple, layered and diverse controls so that failure of one does not expose the asset. Complete mediation concerns checking every access request against authorization, not layering different control types.",
+   "trap": "Complete mediation is tempting because several controls check access, but the scenario describes layering of different controls across tiers, not verification of every access.",
+   "hook": "Many layers, no single point of failure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0003",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A new network appliance is delivered with a default administrator password, Telnet enabled, and all management interfaces open. Which principle should the security architect cite when requiring a hardened baseline before deployment?",
+   "options": [
+    "Fail secure, so the system denies access when a component fails",
+    "Secure defaults, so the system is secure in its out-of-the-box configuration and features are enabled only when needed",
+    "Zero trust, so every packet is inspected by a central gateway",
+    "Psychological acceptability, so administrators find the configuration easy to use"
+   ],
+   "answer": 1,
+   "explanation": "Secure defaults means the initial configuration is the most secure reasonable state, with unnecessary services disabled and default credentials removed. Fail secure addresses behavior upon failure, not initial configuration.",
+   "trap": "Fail secure sounds similar because both involve safe states, but it governs behavior during failure rather than the starting configuration.",
+   "hook": "Ship it locked, let users open what they need.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0004",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A firewall protecting a payment processing segment suffers a software fault and can no longer evaluate its rule set. The security policy states that confidentiality of cardholder data takes precedence over availability. How should the firewall be designed to behave?",
+   "options": [
+    "Pass only traffic from the last 24 hours of approved sessions until the fault is corrected",
+    "Switch to a permissive mode and rely on host-based logs to detect misuse",
+    "Pass all traffic so transactions continue, following a fail-open approach",
+    "Block all traffic until the fault is corrected, following a fail-secure approach"
+   ],
+   "answer": 3,
+   "explanation": "Fail secure (fail closed) defaults to a protective state, denying access when controls cannot function, which fits a policy that prioritizes confidentiality. Fail open preserves availability but exposes the protected data.",
+   "trap": "Fail open is tempting because business transactions keep flowing, but it contradicts the stated priority on confidentiality.",
+   "hook": "When in doubt, shut the door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0005",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the core premise of a zero trust architecture as described in NIST SP 800-207?",
+   "options": [
+    "Trust is granted to devices that are owned by the organization regardless of their current posture",
+    "Trust is established once at the network perimeter and then extended to all internal systems",
+    "No implicit trust is granted based on network location; each access request is authenticated and authorized using policy and context",
+    "Users on the corporate network are trusted, while only remote users must authenticate"
+   ],
+   "answer": 2,
+   "explanation": "Zero trust removes implicit trust based on location or ownership and evaluates each request, typically per session, with dynamic policy. Perimeter-based trust is the model zero trust is designed to replace.",
+   "trap": "Trusting corporate-owned devices seems sensible, but zero trust requires ongoing verification of posture and identity regardless of ownership.",
+   "hook": "Never trust, always verify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0006",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "During a design review, a project team proposes delaying threat modeling and security requirements until after user acceptance testing to meet a launch date. As the security adviser, what is the BEST response?",
+   "options": [
+    "Recommend integrating security requirements and threat modeling during the design phase, following a secure by design approach",
+    "Agree, provided a penetration test is scheduled shortly after launch",
+    "Recommend that security be added through a patching program after deployment",
+    "Agree, since requirements are easier to identify once the functionality is stable"
+   ],
+   "answer": 0,
+   "explanation": "Secure by design builds security into requirements and architecture from the start, where fixes are cheapest and most effective. A post-launch penetration test is detective and leaves early design flaws expensive to correct.",
+   "trap": "Scheduling a pen test after launch seems like a reasonable compromise, but it defers security until flaws are already in production.",
+   "hook": "Build security in, don't bolt it on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0007",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes least privilege from need-to-know?",
+   "options": [
+    "Least privilege is a detective control, while need-to-know is a preventive control",
+    "Least privilege limits the permissions needed to perform tasks, while need-to-know limits access to information required for a job function",
+    "Least privilege applies only to data, while need-to-know applies only to system administration",
+    "Least privilege requires mandatory access control, while need-to-know requires discretionary access control"
+   ],
+   "answer": 1,
+   "explanation": "Least privilege concerns the rights and permissions granted to subjects to do their work, while need-to-know concerns restricting information even among those with clearance. They are related but not identical and are not tied to a particular access control model.",
+   "trap": "Many treat the terms as interchangeable, so the option implying they are tied to different access control models seems like a plausible technical distinction.",
+   "hook": "Privilege limits what you can do; need-to-know limits what you can see.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0008",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's life-critical infusion pump network is segmented, and a new security control would automatically lock the pumps if it cannot verify a central authentication server. Clinicians warn that an authentication outage could stop medication delivery to patients. What should the security manager do FIRST?",
+   "options": [
+    "Reassess the design with clinical and safety stakeholders so the failure mode preserves patient safety while compensating controls limit exposure",
+    "Reject the control and rely on perimeter defenses alone",
+    "Deploy the control and address outages through the incident response plan",
+    "Approve the control because fail secure is always the correct failure mode"
+   ],
+   "answer": 0,
+   "explanation": "Human safety takes priority, so the failure mode must be chosen with safety stakeholders and supported by compensating controls such as local caching or physical safeguards. Applying fail secure rigidly could endanger patients.",
+   "trap": "Approving the control because fail secure is the standard answer is tempting, but life safety outranks confidentiality when they conflict.",
+   "hook": "Life first, then lock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0009",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "An architect designs a system so that a contractor's access request to a sensitive application is evaluated at the time of each request using identity, device health, location, and risk signals, rather than relying on a prior VPN login. Which component of a zero trust architecture makes the decision to grant or deny that access?",
+   "options": [
+    "Data loss prevention gateway, which classifies the request content",
+    "Security information and event management system, which approves access in real time",
+    "Policy enforcement point alone, which both decides and enforces the access",
+    "Policy decision point, consisting of the policy engine and policy administrator"
+   ],
+   "answer": 3,
+   "explanation": "In NIST SP 800-207, the policy engine decides and the policy administrator establishes the session path, together forming the policy decision point, and the enforcement point carries out the decision. The enforcement point alone does not make the trust determination.",
+   "trap": "The enforcement point is tempting because it is where access is actually blocked or allowed, but it only carries out the decision made elsewhere.",
+   "hook": "Engine decides, enforcement point obeys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0010",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A company's developers can deploy code to production and also approve their own change requests. An auditor recommends separating these functions. Which design principle does the recommendation MOST directly support?",
+   "options": [
+    "Open design, to make the change process publicly reviewable",
+    "Economy of mechanism, to reduce the complexity of the change tool",
+    "Separation of duties, to prevent a single person from completing a critical process unchecked",
+    "Least common mechanism, to prevent shared use of the deployment server"
+   ],
+   "answer": 2,
+   "explanation": "Separation of duties divides critical tasks among different people so that fraud or error requires collusion to go undetected. Economy of mechanism concerns keeping designs simple rather than dividing responsibilities.",
+   "trap": "Least privilege is not offered here, but economy of mechanism may attract candidates who focus on streamlining the process rather than splitting authority.",
+   "hook": "No one approves their own work.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d3-g0011",
+   "domain": 3,
+   "topic": "Secure design principles",
+   "tags": [
+    "Secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager must prioritize which design principle to emphasize when a legacy application relies on a single shared service account with broad rights that is embedded in scripts across many servers. Which action BEST addresses the principle of least privilege first?",
+   "options": [
+    "Store the shared account credentials in an encrypted file on each server",
+    "Replace the shared account with individual or role-specific accounts granted only the permissions each task requires",
+    "Add a firewall rule restricting where the shared account can log on from",
+    "Rotate the shared account password more frequently"
+   ],
+   "answer": 1,
+   "explanation": "Least privilege is achieved by scoping rights to specific roles and tasks, which also improves accountability. Rotating passwords or restricting logon sources reduces risk but leaves the broad privileges intact.",
+   "trap": "More frequent password rotation feels like a direct fix for a shared credential, but it does nothing to reduce the excessive permissions the account holds.",
+   "hook": "Shrink the permissions, not just the password's lifespan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0001",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Process",
+   "stem": "A security manager reviewing a packet capture notices that a workstation's traffic is wrapped in an Ethernet frame, which contains an IP packet, which contains a TCP segment carrying HTTP data. Which statement BEST describes the process that produced this structure?",
+   "options": [
+    "Each layer adds its own header, and at the data link layer a trailer, to the data received from the layer above as it moves down the stack",
+    "Each layer removes the header added by the peer layer as data moves down the stack toward the physical medium",
+    "The application layer creates all headers in advance so lower layers only forward the data unchanged",
+    "Each layer encrypts the payload from the layer above using a separate key before passing it down"
+   ],
+   "answer": 0,
+   "explanation": "Encapsulation adds a header at each layer as data moves down, and the data link layer also adds a trailer (the frame check sequence). Removing headers is decapsulation, which occurs on the receiving side moving up the stack.",
+   "trap": "Removing headers is tempting because candidates confuse encapsulation with decapsulation, which happens in the opposite direction.",
+   "hook": "Down the stack you wrap, up the stack you unwrap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0002",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Definition",
+   "stem": "A network engineer is troubleshooting a link where frames are corrupted by electrical interference on a cable. At which OSI layer is the signaling and bit transmission occurring that is MOST directly affected?",
+   "options": [
+    "Transport layer",
+    "Network layer",
+    "Physical layer",
+    "Data link layer"
+   ],
+   "answer": 2,
+   "explanation": "The physical layer handles transmission of raw bits over the medium, so interference with the signal affects it directly. The data link layer detects the resulting frame errors, but it does not generate the signals, which makes it the strongest distractor.",
+   "trap": "The data link layer is tempting because frame errors are detected there, even though the cause lies in signal transmission at the physical layer.",
+   "hook": "Noise on the wire is a Layer 1 problem.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0003",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Definition",
+   "stem": "A company's firewall policy must filter traffic based on source and destination IP addresses and routing decisions between subnets. At which OSI layer do these functions primarily operate?",
+   "options": [
+    "Data link layer",
+    "Session layer",
+    "Transport layer",
+    "Network layer"
+   ],
+   "answer": 3,
+   "explanation": "IP addressing and routing are Network layer (Layer 3) functions. The transport layer deals with ports and end-to-end delivery, so it is wrong when the requirement concerns IP addresses and routes between subnets.",
+   "trap": "The transport layer is tempting because firewalls often also filter on ports, but IP addressing and routing belong to the network layer.",
+   "hook": "IP and routers live at Layer 3.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0004",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Comparison",
+   "stem": "An administrator is deciding between TCP and UDP for a new internal application. The application streams live voice calls, where low latency matters more than retransmitting lost packets. Which choice BEST fits the requirement?",
+   "options": [
+    "TCP, because its sequencing ensures a late packet is always played",
+    "UDP, because it is connectionless and avoids retransmission delays",
+    "TCP, because its three-way handshake guarantees timely voice delivery",
+    "UDP, because it encrypts the voice stream at the transport layer"
+   ],
+   "answer": 1,
+   "explanation": "UDP is connectionless with no retransmission or handshake overhead, which suits real-time voice where a late packet is useless. TCP's reliability mechanisms add delay, and UDP provides no encryption itself.",
+   "trap": "TCP is tempting because reliability sounds universally better, but retransmitting stale voice packets increases latency and harms call quality.",
+   "hook": "Live media prefers fast over perfect: UDP.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0005",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Definition",
+   "stem": "During a security assessment, an analyst finds that a legacy application relies on a protocol that establishes, manages and terminates dialogues between applications, including checkpointing and recovery. Which OSI layer is responsible for this function?",
+   "options": [
+    "Presentation layer",
+    "Session layer",
+    "Application layer",
+    "Transport layer"
+   ],
+   "answer": 1,
+   "explanation": "The session layer (Layer 5) establishes, manages and terminates sessions between applications and can provide checkpointing. The transport layer provides end-to-end delivery and segmentation, not dialogue control between applications, which is why it is the strongest distractor.",
+   "trap": "The transport layer is tempting because TCP also sets up and tears down connections, but dialogue management belongs to the session layer in the OSI model.",
+   "hook": "Session layer: start, manage, end the conversation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0006",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Comparison",
+   "stem": "A security manager is mapping the TCP/IP model to the OSI model for a training session. Which mapping is MOST accurate?",
+   "options": [
+    "The TCP/IP application layer corresponds to the OSI application, presentation and session layers",
+    "The TCP/IP internet layer corresponds to the OSI transport layer",
+    "The TCP/IP transport layer corresponds to the OSI session and transport layers only",
+    "The TCP/IP link layer corresponds to the OSI network and data link layers"
+   ],
+   "answer": 0,
+   "explanation": "The TCP/IP application layer combines the functions of the OSI application, presentation and session layers. The internet layer maps to the OSI network layer rather than the transport layer, and the link layer maps to the OSI data link and physical layers.",
+   "trap": "Candidates pick the internet-to-transport mapping because both involve end-to-end communication, but the internet layer is the equivalent of OSI Layer 3.",
+   "hook": "TCP/IP squeezes OSI's top three into one.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0007",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Scenario",
+   "stem": "A switch in a branch office forwards frames to the correct port based on the destination hardware address. An attacker floods the switch with frames containing many spoofed source addresses to overflow its table. Which layer's addressing is being exploited?",
+   "options": [
+    "Transport layer, using port numbers",
+    "Network layer, using IP addresses",
+    "Session layer, using session identifiers",
+    "Data link layer, using MAC addresses"
+   ],
+   "answer": 3,
+   "explanation": "Switches forward based on MAC addresses, which are Layer 2 addresses, and a MAC flooding attack overflows the CAM table. IP addresses are used by routers at Layer 3, so they are not the target here.",
+   "trap": "The network layer is tempting because many candidates associate all addressing with IP, but switches operate on MAC addresses.",
+   "hook": "Switches speak MAC, routers speak IP.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0008",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Definition",
+   "stem": "A security manager is asked which protocol should be examined first when a host cannot learn the MAC address that corresponds to a known IP address on its local network segment. Which protocol performs this resolution in IPv4?",
+   "options": [
+    "ICMP",
+    "DHCP",
+    "ARP",
+    "DNS"
+   ],
+   "answer": 2,
+   "explanation": "ARP resolves an IPv4 address to a MAC address on the local segment. DNS resolves names to IP addresses, not IP addresses to hardware addresses, so it is the strongest distractor.",
+   "trap": "DNS is tempting because it is also called a resolution service, but it maps names to IP addresses rather than IPs to MAC addresses.",
+   "hook": "ARP: IP in, MAC out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0009",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's IDS alerts on a series of packets that arrive with overlapping fragment offsets designed to evade inspection. A security adviser must identify the layer where fragmentation and reassembly of these datagrams is performed. Which layer is it?",
+   "options": [
+    "Application layer",
+    "Transport layer (TCP)",
+    "Data link layer",
+    "Network layer (IP)"
+   ],
+   "answer": 3,
+   "explanation": "IP fragmentation and reassembly of datagrams occur at the network layer, which is why overlapping fragment offsets are an IP-level evasion technique. TCP segments data at the transport layer, but it does not use IP fragment offsets, so it is not the answer.",
+   "trap": "The transport layer is tempting because TCP segmentation sounds similar to fragmentation, but fragment offsets are fields in the IP header.",
+   "hook": "Fragments are an IP header affair.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0010",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Scenario",
+   "stem": "Management wants to replace a legacy flat network with segmented VLANs and asks which OSI layer provides the logical separation of broadcast domains on a switch via 802.1Q tagging. What is the BEST answer?",
+   "options": [
+    "Data link layer",
+    "Physical layer",
+    "Network layer",
+    "Transport layer"
+   ],
+   "answer": 0,
+   "explanation": "802.1Q inserts a VLAN tag into the Ethernet frame, so VLAN segmentation is implemented at the data link layer. Inter-VLAN routing happens at the network layer, which is the strongest distractor, but the tagging and broadcast separation occur at Layer 2.",
+   "trap": "The network layer is tempting because separating networks sounds like routing, but VLAN tagging is applied to Ethernet frames at Layer 2.",
+   "hook": "VLAN tags ride on frames: Layer 2.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d4-g0011",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models",
+   "tags": [
+    "OSI and TCP/IP models"
+   ],
+   "style": "Definition",
+   "stem": "A user's web browser requests a page over HTTPS. An analyst wants to confirm which element identifies the specific application service on the destination server at the transport layer. What is it?",
+   "options": [
+    "The destination MAC address",
+    "The destination IP address",
+    "The destination port number",
+    "The TCP sequence number"
+   ],
+   "answer": 2,
+   "explanation": "Port numbers at the transport layer identify the application service, such as 443 for HTTPS. The IP address identifies the host, not the service on it, so it is the strongest distractor.",
+   "trap": "The destination IP address is tempting because it identifies the server, but it cannot distinguish among multiple services running on that host.",
+   "hook": "IP finds the host, port finds the service.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0001",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Scenario",
+   "stem": "A data center's fire alarm activates during business hours. Staff must evacuate, but the entrance uses a mantrap with fail-secure locks on the interior door. What should a security manager ensure the design provides FIRST?",
+   "options": [
+    "Maximum protection of equipment by keeping all doors locked until the fire department arrives",
+    "Safe egress for personnel, with locks that release on alarm or power loss for life-safety paths",
+    "Logging of each badge event so that evacuation can be audited after the incident",
+    "Continued enforcement of authentication at every door so unauthorized people cannot enter during the alarm"
+   ],
+   "answer": 1,
+   "explanation": "Protecting human life takes priority, so egress paths must be usable during emergencies, typically via fail-safe release on life-safety routes. Keeping doors locked to protect assets sacrifices safety and violates codes.",
+   "trap": "Candidates choose continued authentication or locked doors because asset protection and the fail-secure concept feel like the security-minded choice.",
+   "hook": "People first, property second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0002",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the difference between identification and authentication?",
+   "options": [
+    "Identification occurs after authorization, while authentication occurs before it",
+    "Identification asserts who a subject claims to be, while authentication proves that claim",
+    "Identification proves a claim using a second factor, while authentication supplies a username",
+    "Identification determines permitted actions, while authentication records those actions"
+   ],
+   "answer": 1,
+   "explanation": "Identification is the claim of identity (such as a username); authentication verifies it with evidence such as a password or token. Determining permitted actions is authorization and recording actions is accountability.",
+   "trap": "Candidates pick the option about permitted actions because authorization and authentication are easily conflated.",
+   "hook": "Identify = claim; authenticate = prove.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0003",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Scenario",
+   "stem": "A company's laptops are frequently stolen from vehicles and airports. Management is most concerned about exposure of data stored on the devices. Which control BEST addresses this risk?",
+   "options": [
+    "Full-disk encryption with pre-boot authentication",
+    "Asset tagging and an inventory database",
+    "Cable locks issued to every traveling employee",
+    "A policy requiring employees to keep laptops in sight"
+   ],
+   "answer": 0,
+   "explanation": "Full-disk encryption protects confidentiality even when the device is lost or stolen. Cable locks and tagging deter or help recover hardware but do not protect the data once a device is taken.",
+   "trap": "Cable locks are tempting because they physically address theft, yet the concern is data exposure, not hardware loss.",
+   "hook": "You can't always stop theft, but you can make it harmless.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0004",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Definition",
+   "stem": "Which access control model grants access based on security labels assigned to subjects and objects, with the system enforcing rules that owners cannot override?",
+   "options": [
+    "Rule-based access control using ACLs set by data owners",
+    "Discretionary access control",
+    "Mandatory access control",
+    "Role-based access control"
+   ],
+   "answer": 2,
+   "explanation": "Mandatory access control uses system-enforced labels such as clearance and classification, and users or owners cannot change them. Discretionary access control lets owners decide access, which is the opposite behavior.",
+   "trap": "Role-based access control is tempting because it is also centrally administered, but it is not based on labels enforced against owner discretion.",
+   "hook": "MAC: the system decides, not the owner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0005",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Scenario",
+   "stem": "A visitor follows an employee through a badge-controlled door without presenting a credential. Which control is MOST effective at preventing this tailgating at a high-security entrance?",
+   "options": [
+    "Posters reminding staff to challenge unbadged visitors",
+    "Reviewing door logs at the end of each week",
+    "Requiring visitors to wear brightly colored badges",
+    "A mantrap or turnstile that admits one person per authentication"
+   ],
+   "answer": 3,
+   "explanation": "A mantrap or turnstile physically enforces one-person-per-credential entry, which prevents tailgating. Awareness posters and badges are weaker, detective or administrative measures that depend on human behavior.",
+   "trap": "Colored visitor badges seem helpful, but they rely on people noticing and challenging rather than preventing entry.",
+   "hook": "One badge, one body.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0006",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Comparison",
+   "stem": "An organization is deciding between role-based and attribute-based access control for a cloud application used by partners, where access must depend on context such as department, device posture, location and time. Which model BEST fits?",
+   "options": [
+    "Role-based access control, because roles can encode every contextual condition",
+    "Discretionary access control, because partners can share access with each other",
+    "Mandatory access control, because it removes the need for policies",
+    "Attribute-based access control, which evaluates policies against subject, object and environment attributes"
+   ],
+   "answer": 3,
+   "explanation": "Attribute-based access control makes dynamic decisions from attributes of the user, resource and environment. Role-based access control is simpler but static, and would require an unmanageable number of roles to express all contextual conditions.",
+   "trap": "Role-based access control is the familiar default, but covering every context combination leads to role explosion.",
+   "hook": "Context-rich decisions call for attributes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0007",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Judgment",
+   "stem": "During an access review, a security manager finds that several employees who transferred departments still hold permissions from their old roles. What is the BEST action to address the root cause?",
+   "options": [
+    "Integrate the access provisioning process with HR transfer events and require re-certification of access",
+    "Grant the employees read-only access so the risk is lower",
+    "Remove the old permissions manually and take no further action",
+    "Add a clause to the acceptable use policy forbidding retention of old access"
+   ],
+   "answer": 0,
+   "explanation": "Tying provisioning to HR events and periodic re-certification fixes the process failure that causes privilege creep. A one-time cleanup treats only the symptom and the problem will recur.",
+   "trap": "Manual cleanup is tempting because it immediately resolves the findings but does not stop future accumulation.",
+   "hook": "Fix the process, not just the account.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0008",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Comparison",
+   "stem": "Which authentication combination represents true multi-factor authentication?",
+   "options": [
+    "A PIN and a password",
+    "A smart card and a PIN",
+    "A fingerprint and a retina scan",
+    "A password and a security question"
+   ],
+   "answer": 1,
+   "explanation": "A smart card is something you have and a PIN is something you know, which are two different factor types. The other combinations pair two items of the same type, so they are not multi-factor.",
+   "trap": "Fingerprint plus retina scan feels strong, but both are something you are, so it is single-factor.",
+   "hook": "Two different kinds, not two of a kind.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0009",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Process",
+   "stem": "A security manager is asked to implement the principle of least privilege for a new finance application. What should be done FIRST?",
+   "options": [
+    "Give administrators broad rights so support requests are resolved quickly",
+    "Assign all users the same standard access and adjust it after complaints",
+    "Define the job functions and the minimum access each requires to perform them",
+    "Enable logging on all accounts before determining who needs access"
+   ],
+   "answer": 2,
+   "explanation": "Least privilege depends on understanding what each role needs, so access requirements must be defined before permissions are assigned. Starting broad and trimming later leaves excessive access in place.",
+   "trap": "Logging first sounds prudent, but it is detective and does not establish appropriate access.",
+   "hook": "Know the need before granting the right.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0010",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Definition",
+   "stem": "Which protocol is designed to provide federated single sign-on by letting an identity provider send signed assertions to a service provider?",
+   "options": [
+    "SAML",
+    "LDAP",
+    "RADIUS",
+    "Kerberos"
+   ],
+   "answer": 0,
+   "explanation": "SAML uses XML assertions from an identity provider to a service provider, enabling federated web single sign-on across organizations. Kerberos provides ticket-based SSO within a realm and is not designed for cross-domain web federation.",
+   "trap": "Kerberos is tempting because it is a well-known SSO mechanism, but it operates within a trusted realm rather than federating across organizations.",
+   "hook": "SAML: assertions across boundaries.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d5-g0011",
+   "domain": 5,
+   "topic": "Physical and logical access control to assets",
+   "tags": [
+    "Physical and logical access control to assets"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital wants to ensure that when a nurse's employment ends, all access to clinical systems and the building is removed promptly. Which approach is MOST effective?",
+   "options": [
+    "Asking each department manager to email the help desk when convenient",
+    "Waiting for the next quarterly access review to detect terminated users",
+    "Letting accounts expire automatically after one year of inactivity",
+    "A coordinated offboarding process triggered by HR that disables logical accounts and physical credentials together"
+   ],
+   "answer": 3,
+   "explanation": "A process triggered by HR ensures timely and consistent removal of both logical and physical access. Quarterly reviews and inactivity expiry leave a long window of unauthorized access.",
+   "trap": "The quarterly review appears to be a proper control, but it is a detective control with a long delay.",
+   "hook": "When HR says gone, access is gone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0001",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Process",
+   "stem": "A security manager is planning the assessment strategy for the coming year. Which action should be performed FIRST?",
+   "options": [
+    "Schedule internal audits for all departments",
+    "Select the vulnerability scanning tools that will be used",
+    "Define the objectives and scope of the assessments based on risk and business requirements",
+    "Engage a third-party firm to conduct a penetration test"
+   ],
+   "answer": 2,
+   "explanation": "Assessment strategy must be driven by objectives, scope and risk so that methods, resources and assessors are chosen to meet business needs. Selecting tools or vendors first puts implementation ahead of purpose.",
+   "trap": "Engaging a third-party firm is tempting because it feels like decisive action, but it precedes defining what needs to be assessed and why.",
+   "hook": "Scope before tools, purpose before products.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0002",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Judgment",
+   "stem": "A financial services company must give its regulator and business partners assurance about the effectiveness of its controls. The board wants the assessment results to carry the greatest credibility with these outside parties. Which type of assessment is BEST?",
+   "options": [
+    "An internal audit reviewed by the chief information officer",
+    "A third-party assessment performed by an independent firm with no organizational ties",
+    "An internal assessment performed by the security team that designed the controls",
+    "A self-assessment questionnaire completed by control owners"
+   ],
+   "answer": 1,
+   "explanation": "Independent third-party assessments offer the highest objectivity and are most credible to external stakeholders. Internal audits can be strong but are viewed as less independent, especially when reporting lines run through management responsible for the controls.",
+   "trap": "Internal audit is tempting because it is rigorous and knows the environment, but external parties give less weight to assessors inside the organization.",
+   "hook": "For outsiders to trust it, an outsider must do it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0003",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes an advantage of internal assessments compared with external assessments?",
+   "options": [
+    "Assessors are fully independent of the management being assessed",
+    "Results are accepted as definitive proof of compliance by regulators",
+    "Assessors bring an unbiased view of the organization's culture",
+    "Assessors know the environment and can test frequently at lower cost"
+   ],
+   "answer": 3,
+   "explanation": "Internal teams understand systems and processes, and can assess often at lower marginal cost. Independence and unbiased perspective are strengths of external assessors, not internal ones.",
+   "trap": "Independence is tempting because auditors are often assumed to be objective, but internal staff share the organization's reporting lines and biases.",
+   "hook": "Internal is close and cheap; external is clear and credible.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0004",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Scenario",
+   "stem": "A company is acquiring a cloud-based payroll provider. The security manager needs assurance about the provider's controls but the provider will not permit the company to conduct its own on-site testing. What is the BEST approach?",
+   "options": [
+    "Accept the provider's marketing claims about security as sufficient",
+    "Request and review the provider's independent audit report, such as a SOC 2 Type II report, and assess whether its scope covers the needed controls",
+    "Perform unauthorized scanning of the provider's systems to verify its controls",
+    "Delay the acquisition until the provider agrees to on-site testing"
+   ],
+   "answer": 1,
+   "explanation": "Independent attestation reports provide reasonable assurance when direct testing is not allowed, provided their scope and period are relevant. Unauthorized scanning is illegal and breaches contract and ethics, and demanding on-site testing is not practical for a multi-tenant provider.",
+   "trap": "Waiting for on-site testing rights seems cautious, but it blocks the business without offering a workable assurance path.",
+   "hook": "Can't test them? Read the independent report.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0005",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is preparing to hire an outside firm to run a penetration test of the production environment. Which action is MOST important before testing begins?",
+   "options": [
+    "Ask the testers to begin and define scope as findings emerge",
+    "Notify all employees so that they can disable their workstations",
+    "Obtain written authorization from senior management that defines scope, rules of engagement and timing",
+    "Provide the testers with a copy of every system password"
+   ],
+   "answer": 2,
+   "explanation": "Written authorization with scope and rules of engagement protects the organization and testers legally and prevents unintended outages. Undefined scope creates legal and operational exposure.",
+   "trap": "Giving credentials seems helpful for thoroughness, but access level is a design decision made within the agreed rules, not the key precondition.",
+   "hook": "No signed scope, no test.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0006",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's internal audit function reports to the chief information officer, who also oversees the IT operations being audited. Auditors have been pressured to soften findings. What should the security manager recommend?",
+   "options": [
+    "Have the audit function report to the audit committee or board to preserve independence",
+    "Require that all findings be approved by the CIO before release",
+    "Move auditors into the IT operations team to improve their understanding",
+    "Replace internal audits with annual vendor self-attestations"
+   ],
+   "answer": 0,
+   "explanation": "Independence is best protected when audit reports to the board or audit committee rather than the management it audits. Requiring CIO approval of findings would worsen the conflict.",
+   "trap": "Embedding auditors in IT sounds like it improves knowledge, but it destroys independence and increases conflicts of interest.",
+   "hook": "Auditors answer upward, not to the audited.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0007",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Comparison",
+   "stem": "A security manager is deciding between a black-box and a white-box penetration test by a third party. The goal is to estimate what an external attacker with no prior knowledge could achieve. Which approach BEST fits this goal?",
+   "options": [
+    "A code review performed by the development team",
+    "Black-box testing, where the testers receive little or no information about the target",
+    "White-box testing, where the testers receive full documentation and credentials",
+    "A tabletop exercise with executives"
+   ],
+   "answer": 1,
+   "explanation": "Black-box testing simulates an uninformed external attacker. White-box testing provides greater depth and efficiency but does not mirror the attacker's lack of knowledge.",
+   "trap": "White-box testing is tempting because it finds more issues, but it does not answer the stated question about an uninformed attacker.",
+   "hook": "Blind attacker, black box.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0008",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Process",
+   "stem": "Following an external assessment, the report contains several high-risk findings. What should the security manager do FIRST?",
+   "options": [
+    "Validate and prioritize the findings by risk and report them to senior management with remediation options",
+    "Classify the report as confidential and wait for the next audit cycle",
+    "Immediately apply patches to every system listed in the report",
+    "Ask the assessor to remove findings that are costly to fix"
+   ],
+   "answer": 0,
+   "explanation": "Findings should be validated and prioritized by risk so management can make informed decisions about remediation. Altering results undermines integrity, and ignoring findings fails due care.",
+   "trap": "Patching everything at once feels responsible, but unvalidated, unprioritized changes can cause outages and waste resources.",
+   "hook": "Validate, rank, then report up.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0009",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Definition",
+   "stem": "Which characteristic MOST clearly distinguishes a third-party assessment from a second-party assessment?",
+   "options": [
+    "The assessor is an employee of the organization being assessed",
+    "The assessment is always performed remotely",
+    "The assessor has no business relationship with either the organization or its supplier",
+    "The assessment is limited to technical controls"
+   ],
+   "answer": 2,
+   "explanation": "A second-party assessment is performed by a customer on its supplier, while a third-party assessment is performed by an independent party with no stake in the relationship. Location and control type do not define the category.",
+   "trap": "Employee assessors are tempting to call second party, but that describes first-party or internal assessment.",
+   "hook": "First: self. Second: customer. Third: independent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d6-g0010",
+   "domain": 6,
+   "topic": "Assessment and test strategy design",
+   "tags": [
+    "Assessment and test strategy design"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's vulnerability scan is about to run against networked infusion pumps that deliver medication to patients. Past scans have caused some pumps to restart. What should the security manager do?",
+   "options": [
+    "Run the full scan to meet the compliance deadline",
+    "Run the scan during peak hours to observe real conditions",
+    "Skip assessment of the pumps permanently without documenting the decision",
+    "Exclude or modify scanning of the pumps and use a safer method, coordinating with clinical engineering"
+   ],
+   "answer": 3,
+   "explanation": "Patient safety and human life come first, so scanning must be adapted, such as with passive monitoring or scheduled coordinated testing. Meeting a deadline does not justify risking patient harm, and silently skipping the assets leaves risk unmanaged.",
+   "trap": "Running the full scan to meet the compliance deadline is tempting but puts patients at risk.",
+   "hook": "Life first, then the scan schedule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0001",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst responding to a suspected insider data theft finds the employee's workstation still powered on with an active session. Legal counsel has indicated that the matter may result in criminal charges. What should the analyst do FIRST?",
+   "options": [
+    "Power off the workstation immediately by pulling the plug to prevent further data loss",
+    "Photograph the screen and document the system state, then capture volatile data in order of volatility",
+    "Run antivirus and cleanup tools to remove any malicious software before collection",
+    "Ask the employee to log out and back in so that a clean session can be imaged"
+   ],
+   "answer": 1,
+   "explanation": "Documenting the current state and then collecting the most volatile data first preserves evidence that would be lost on shutdown and supports admissibility. Pulling the plug destroys memory contents and running network sessions, which may hold key evidence.",
+   "trap": "Pulling the plug feels like the safest way to stop the theft, but it destroys volatile evidence and is not the first step in a defensible process.",
+   "hook": "Document, then capture the fleeting before the fixed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0002",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of a chain of custody record?",
+   "options": [
+    "To document who handled evidence, when, why and where it was stored, showing it has not been altered or tampered with",
+    "To prove that the evidence is relevant to the case being investigated",
+    "To transfer legal ownership of seized evidence to the investigating organization",
+    "To provide a cryptographic hash that verifies the contents of a forensic image"
+   ],
+   "answer": 0,
+   "explanation": "Chain of custody tracks every handler and transfer of evidence to demonstrate integrity and accountability. Hashing supports integrity verification but is only one component and does not record custody or handling.",
+   "trap": "The hash option is tempting because hashes prove integrity, but they do not document who held the evidence and when.",
+   "hook": "Who, what, when, where, why: an unbroken trail.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0003",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Process",
+   "stem": "An investigator needs to create a forensic copy of a suspect's hard drive for analysis. Which approach BEST preserves the integrity and admissibility of the evidence?",
+   "options": [
+    "Boot the suspect's system from its own operating system and run an imaging tool",
+    "Mount the original drive in read-only mode through the operating system and copy the relevant files to a case folder",
+    "Use a file-level backup utility to copy all user documents from the original drive",
+    "Connect the original drive through a hardware write blocker, create a bit-for-bit image, and verify it with matching hash values"
+   ],
+   "answer": 3,
+   "explanation": "A write blocker prevents any modification of the original, and a bit-for-bit image with matching hashes proves the copy is exact. Software read-only mounts can still alter metadata or be misconfigured, making them weaker.",
+   "trap": "An OS-level read-only mount seems adequate, but it is software-controlled and can still alter timestamps or other data on the original.",
+   "hook": "Block the writes, copy every bit, prove it with a hash.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0004",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Judgment",
+   "stem": "During an investigation, the security manager learns that the forensic analyst working on a case is also the system administrator who manages the affected servers. What is the MOST important concern?",
+   "options": [
+    "The analyst may lack sufficient storage capacity for the forensic images",
+    "The analyst may be unable to attend routine operational meetings during the investigation",
+    "Conflict of interest or lack of impartiality could undermine the credibility of the findings",
+    "The server logs may be too large for the analyst to review thoroughly"
+   ],
+   "answer": 2,
+   "explanation": "Investigations require independence and objectivity, and an administrator may be implicated or biased, which weakens credibility and admissibility. Resource concerns are operational and secondary to the integrity of the process.",
+   "trap": "Candidates focus on workload or technical capacity because they seem practical, but the key issue is independence.",
+   "hook": "An investigator must not investigate their own house.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0005",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Definition",
+   "stem": "Which type of evidence is generally considered the LEAST reliable and is often inadmissible in court, with limited exceptions?",
+   "options": [
+    "Best evidence",
+    "Direct evidence",
+    "Corroborative evidence",
+    "Hearsay"
+   ],
+   "answer": 3,
+   "explanation": "Hearsay is secondhand information not based on the witness's personal knowledge and is generally inadmissible, though business-record exceptions exist. Corroborative evidence supports other evidence and is acceptable.",
+   "trap": "Corroborative evidence sounds weak because it only supports other evidence, but it is admissible and strengthens a case.",
+   "hook": "Hearsay is heard secondhand and rarely survives court.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0006",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Judgment",
+   "stem": "A company discovers that an employee may have been exfiltrating customer data. The security manager wants to collect evidence from the employee's email and laptop. What should be done BEFORE collection begins?",
+   "options": [
+    "Begin collecting immediately to prevent the employee from deleting data",
+    "Consult legal counsel and HR to confirm authority, policy basis and privacy requirements for the collection",
+    "Notify the employee in advance so that they can cooperate and preserve their files",
+    "Ask the employee's manager to review the messages and select relevant ones"
+   ],
+   "answer": 1,
+   "explanation": "Legal and HR review ensures the collection is authorized and consistent with policy and privacy law, protecting admissibility and the organization. Speed matters, but evidence collected unlawfully may be excluded and expose the company to liability.",
+   "trap": "Immediate collection feels like due diligence, yet skipping authorization risks tainting the evidence and violating privacy rights.",
+   "hook": "Authority before acquisition.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0007",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a forensic image from a standard backup?",
+   "options": [
+    "A forensic image is a bit-for-bit copy including deleted files and unallocated space, whereas a backup typically captures only active files",
+    "A forensic image is compressed and encrypted, whereas a backup is stored in plaintext",
+    "A forensic image is created only from servers, whereas a backup can come from any device",
+    "A forensic image is intended for disaster recovery, whereas a backup is intended for legal proceedings"
+   ],
+   "answer": 0,
+   "explanation": "Forensic imaging captures the entire storage medium, including slack space, deleted data and unallocated areas, which can hold crucial evidence. Backups focus on restoring active data and omit these artifacts.",
+   "trap": "The purpose-swap option is tempting because it mentions legal use, but it reverses the actual purposes of the two.",
+   "hook": "Backups save files; images save everything.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0008",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Process",
+   "stem": "An investigator must collect data from a running system. According to the order of volatility, which item should be collected FIRST?",
+   "options": [
+    "Temporary files on the local disk",
+    "Remote logging and monitoring data",
+    "CPU registers, cache and memory contents",
+    "Archived backup media"
+   ],
+   "answer": 2,
+   "explanation": "Memory and CPU state disappear when power is lost or processes change, so they are captured before disk and archival data. Backup media and remote logs persist and can be gathered later.",
+   "trap": "Disk files seem like the obvious source of evidence, but they are more persistent than memory and can wait.",
+   "hook": "Capture what vanishes fastest first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0009",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Scenario",
+   "stem": "A forensic analyst receives a sealed evidence bag containing a seized laptop. The seal appears broken and the transfer log has a gap of two days with no entry. What should the analyst do?",
+   "options": [
+    "Return the laptop to the previous custodian and request a replacement",
+    "Reseal the bag and fill in the missing log entries based on what is most likely to have happened",
+    "Discard the laptop and rely on witness statements instead",
+    "Document the discrepancy, notify the case manager and legal counsel, and continue handling under strict controls while preserving the record"
+   ],
+   "answer": 3,
+   "explanation": "The break in custody must be accurately recorded and escalated so counsel can assess the effect on admissibility. Falsifying or backfilling the log would compromise integrity and could be treated as tampering.",
+   "trap": "Backfilling the log looks like a tidy fix, but fabricating records is far worse than an honest, documented gap.",
+   "hook": "Record the gap; never paper over it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0010",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Comparison",
+   "stem": "Which standard of proof is generally required to obtain a conviction in a criminal case?",
+   "options": [
+    "Reasonable suspicion",
+    "Beyond a reasonable doubt",
+    "Preponderance of the evidence",
+    "Probable cause"
+   ],
+   "answer": 1,
+   "explanation": "Criminal convictions require proof beyond a reasonable doubt, the highest standard. Preponderance of the evidence is used in most civil cases and is a lower threshold.",
+   "trap": "Preponderance of the evidence is tempting because it is commonly cited in investigations, but it applies to civil matters.",
+   "hook": "Criminal needs beyond doubt; civil needs more likely than not.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d7-g0011",
+   "domain": 7,
+   "topic": "Investigations",
+   "tags": [
+    "Investigations"
+   ],
+   "style": "Judgment",
+   "stem": "A security team has collected disk images and logs for an incident that may lead to litigation. Which action BEST supports legal admissibility of the evidence over time?",
+   "options": [
+    "Delete the original media after the copies are made to avoid duplication",
+    "Store the evidence in a shared drive so that all stakeholders can review it",
+    "Store the original evidence in a secured, access-controlled location, work only on verified copies, and maintain the custody log for every access",
+    "Keep the original evidence on the analyst's workstation for convenience during analysis"
+   ],
+   "answer": 2,
+   "explanation": "Securing originals, analyzing only verified copies, and logging every access maintains integrity and a defensible chain of custody. Shared storage and deleting originals both destroy the ability to prove the evidence is authentic and unaltered.",
+   "trap": "Storing evidence on a shared drive seems collaborative, but uncontrolled access breaks custody and integrity.",
+   "hook": "Lock the original, work the copy, log every touch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0001",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A financial services company is moving from a waterfall model to an agile approach. The security manager is concerned that formal security reviews, previously performed at the end of each phase, will be skipped because there are no longer distinct phases. What is the BEST way to address this concern?",
+   "options": [
+    "Integrate security requirements into the definition of done and the backlog so that security activities occur in every sprint",
+    "Require the security team to approve every sprint planning meeting before work can begin",
+    "Schedule a single comprehensive penetration test after the final sprint before release",
+    "Exempt agile projects from phase-gate reviews and rely on developer training alone"
+   ],
+   "answer": 0,
+   "explanation": "Building security into backlog items and the definition of done makes security part of every iteration without destroying agility. A single end-of-project test recreates the late-discovery problem of waterfall and finds defects when they are costly to fix.",
+   "trap": "Many choose the final penetration test because it feels thorough, but it defers security to the end and ignores the iterative nature of agile.",
+   "hook": "In agile, security is in the definition of done, not at the finish line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0002",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Definition",
+   "stem": "Which characteristic BEST distinguishes the waterfall model from other software development methodologies?",
+   "options": [
+    "Each phase must be completed and reviewed before the next begins, with limited provision for returning to earlier phases",
+    "Development and operations teams share responsibility for continuous delivery",
+    "Development occurs in short time-boxed iterations that deliver working increments",
+    "Prototypes are repeatedly built and refined with user feedback until accepted"
+   ],
+   "answer": 0,
+   "explanation": "Waterfall is a sequential, phase-based model in which each stage is completed before the next starts. The iterative and prototype descriptions apply to agile or spiral-style approaches, and shared dev/ops responsibility describes DevOps.",
+   "trap": "Candidates pick the iterative option because they confuse waterfall's phases with any structured lifecycle that has stages.",
+   "hook": "Waterfall flows down; going back upstream is hard.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0003",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A development team practicing DevOps deploys to production several times a day. An auditor finds that the pipeline allows any developer to push code directly to production without review. What should the security manager recommend FIRST?",
+   "options": [
+    "Require the auditor to approve each deployment personally",
+    "Move production deployment responsibility to the developers who wrote the code",
+    "Enforce peer review and approval controls and automated security gates within the pipeline before code can be promoted",
+    "Reduce deployment frequency to once per quarter to allow manual inspection"
+   ],
+   "answer": 2,
+   "explanation": "Controls such as mandatory review, separation of duties and automated testing gates preserve speed while reducing risk. Slowing releases to quarterly abandons the business benefit of DevOps and does not itself fix the missing control.",
+   "trap": "Reducing deployment frequency seems safer, but it trades away the business objective instead of embedding the control in the pipeline.",
+   "hook": "Gate the pipeline, don't stop the pipeline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0004",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Definition",
+   "stem": "What does the term \"shift left\" mean in the context of DevSecOps?",
+   "options": [
+    "Transferring security responsibility from developers to a dedicated operations team",
+    "Delaying security testing until the application is running in production",
+    "Reducing the scope of security requirements to speed up delivery",
+    "Moving security activities such as threat modeling, code analysis and testing earlier in the development lifecycle"
+   ],
+   "answer": 3,
+   "explanation": "Shift left means performing security activities earlier, when defects are cheaper and easier to fix. Delaying testing to production is the opposite of the concept.",
+   "trap": "Some select the operations-ownership option because DevSecOps sounds like it adds security to operations rather than to early development.",
+   "hook": "Shift left: find flaws while they are cheap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0005",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "A company wants an objective way to measure how repeatable and well-managed its software development processes are and to plan improvements over time. Which approach is MOST appropriate?",
+   "options": [
+    "Ask each team lead to rate their own process informally",
+    "Adopt a software maturity model such as CMMI or OWASP SAMM and assess current practices against its levels",
+    "Switch to a different development methodology each year",
+    "Conduct a one-time vulnerability scan of all production applications"
+   ],
+   "answer": 1,
+   "explanation": "Maturity models provide defined levels and criteria for assessing and improving process capability. A vulnerability scan measures product flaws at a point in time, not process maturity.",
+   "trap": "The vulnerability scan is tempting because it produces measurable data, but it assesses software rather than the maturity of the process.",
+   "hook": "Maturity models measure the process, not just the product.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0006",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Definition",
+   "stem": "In the Capability Maturity Model Integration (CMMI), an organization whose processes are documented, standardized and consistently applied across the organization is at which maturity level?",
+   "options": [
+    "Level 5, Optimizing",
+    "Level 2, Managed",
+    "Level 3, Defined",
+    "Level 1, Initial"
+   ],
+   "answer": 2,
+   "explanation": "Level 3 is Defined, where organization-wide standards guide consistent processes. Level 2 is managed at the project level but not yet standardized across the organization.",
+   "trap": "Level 2 Managed is tempting because projects are planned and controlled, but standardization across the organization is what marks Level 3.",
+   "hook": "Defined means the whole organization follows the same playbook.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0007",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A product owner insists on releasing a new feature at the end of the sprint, but static analysis has identified a high-severity injection flaw in the new code. The release deadline is tied to a marketing commitment. What should the security manager do?",
+   "options": [
+    "Allow the release and plan to patch in a later sprint without informing management",
+    "Present the risk to management and recommend the release be held or the flaw remediated, since the decision on risk acceptance belongs to the business owner",
+    "Release the feature but remove the finding from the report to avoid conflict",
+    "Disable the static analysis tool for the remainder of the sprint"
+   ],
+   "answer": 1,
+   "explanation": "The security manager advises and communicates risk so that accountable management can make an informed decision, with remediation preferred for a high-severity flaw. Concealing or suppressing findings violates due care and professional ethics.",
+   "trap": "Releasing and patching later seems pragmatic given the deadline, but it bypasses the informed risk decision that management is entitled to make.",
+   "hook": "Advise on risk, never hide it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0008",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Process",
+   "stem": "Which practice BEST supports the DevSecOps goal of continuous security within a CI/CD pipeline?",
+   "options": [
+    "Automating static analysis, dependency scanning and dynamic testing as pipeline stages that can fail a build",
+    "Performing a manual code review only after the production release",
+    "Conducting an annual third-party audit of the development team",
+    "Storing credentials in the source repository for convenient pipeline access"
+   ],
+   "answer": 0,
+   "explanation": "Automated checks integrated into the pipeline give fast, repeatable feedback and can block risky builds. Storing credentials in the repository is itself a serious vulnerability, and annual audits are too infrequent for continuous delivery.",
+   "trap": "The annual audit looks like strong governance, but it cannot keep pace with frequent releases.",
+   "hook": "Automate the checks; let the pipeline say no.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cissp-d8-g0009",
+   "domain": 8,
+   "topic": "Software development lifecycle methodologies",
+   "tags": [
+    "Software development lifecycle methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "A team using the waterfall model discovers during acceptance testing that a major security requirement was never captured. Which characteristic of the methodology MOST directly explains the high cost of correcting this?",
+   "options": [
+    "Waterfall prohibits any documentation of requirements",
+    "Waterfall requires continuous deployment to production",
+    "Waterfall teams do not perform testing before release",
+    "Defects found in late phases require rework of earlier completed phases such as design and development"
+   ],
+   "answer": 3,
+   "explanation": "Because phases are sequential, a requirement missed early forces rework across design, build and test, raising cost. Waterfall does include testing and heavy documentation, so the other options misstate the model.",
+   "trap": "Candidates may choose the claim that waterfall lacks testing, confusing late testing with no testing.",
+   "hook": "The later a flaw is found, the more phases it hits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
   }
  ]
 }

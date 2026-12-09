@@ -6,9 +6,9 @@
   {
    "id": "secplus-d1-g0001",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A security analyst reviews the following firewall change request that was approved and implemented last week: 'Block inbound TCP 23 from the internet to all DMZ hosts.' Which control category does this firewall rule BEST represent?",
@@ -33,9 +33,9 @@
   {
    "id": "secplus-d1-g0002",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A company's security director publishes a new risk assessment policy requiring annual evaluations of all critical systems and assigns an owner to track the results. Which control category does this BEST describe?",
@@ -60,9 +60,9 @@
   {
    "id": "secplus-d1-g0003",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A data center installs an access control vestibule (mantrap) at the server room entrance, with badge readers on both doors. Which control category and type does this BEST represent?",
@@ -87,9 +87,9 @@
   {
    "id": "secplus-d1-g0004",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A SOC team has a written procedure stating that, whenever an analyst sees repeated failed logons such as 'EventID 4625' from a single source, they must open a ticket and notify the on-call incident handler within 15 minutes. Which control category does this procedure represent?",
@@ -114,9 +114,9 @@
   {
    "id": "secplus-d1-g0005",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Comparison",
    "stem": "Which statement BEST distinguishes technical controls from operational controls?",
@@ -141,9 +141,9 @@
   {
    "id": "secplus-d1-g0006",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Definition",
    "stem": "An organization conducts quarterly security awareness training and phishing simulations for all employees. Which control category does this BEST represent?",
@@ -168,9 +168,9 @@
   {
    "id": "secplus-d1-g0007",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A security engineer configures the following on a Linux file server: 'chmod 640 /srv/finance/payroll.xlsx' and assigns the file to the group 'hr-payroll'. Which control category and function BEST describe this action?",
@@ -195,9 +195,9 @@
   {
    "id": "secplus-d1-g0008",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "A facility has no budget to replace an aging badge system that cannot log entries. The security team assigns a guard to sign in every visitor and employee at the door until the system is replaced. Which control type does the guard BEST represent?",
@@ -222,9 +222,9 @@
   {
    "id": "secplus-d1-g0009",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "After a ransomware event, the team restores servers from offline backups and applies the missing patch that was exploited. Which control type do these actions BEST represent?",
@@ -249,9 +249,9 @@
   {
    "id": "secplus-d1-g0010",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Comparison",
    "stem": "Which of the following is the BEST example of a deterrent control that is also a physical control?",
@@ -276,9 +276,9 @@
   {
    "id": "secplus-d1-g0011",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Judgment",
    "stem": "A security manager must choose which single control would BEST detect, rather than prevent, someone entering a restricted wiring closet after hours. Which should the manager choose?",
@@ -303,9 +303,9 @@
   {
    "id": "secplus-d1-g0012",
    "domain": 1,
-   "topic": "Technical, managerial, operational, and physical control categories",
+   "topic": "Technical",
    "tags": [
-    "Technical, managerial, operational, and physical control categories"
+    "Technical"
    ],
    "style": "Scenario",
    "stem": "An auditor reviewing a company finds a written standard requiring multifactor authentication on all VPN access, but the VPN concentrator still allows password-only logins. Which statement BEST describes the gap?",
@@ -330,9 +330,9 @@
   {
    "id": "secplus-d1-g0013",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Scenario",
    "stem": "A SIEM correlation rule fires at 02:14 showing 40 failed SSH logins to a bastion host from a single external IP, followed by one success. The rule only generates an alert for the SOC queue; it does not block the source. Which control type does this rule represent?",
@@ -357,9 +357,9 @@
   {
    "id": "secplus-d1-g0014",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Scenario",
    "stem": "After a ransomware incident encrypted a file server, the team restored data from last night's immutable backup and rebuilt the server from a hardened golden image. Which control type does the restoration best represent?",
@@ -384,9 +384,9 @@
   {
    "id": "secplus-d1-g0015",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Scenario",
    "stem": "A legacy manufacturing controller runs an OS that cannot be patched against a known remote code execution flaw. The security team places it on an isolated VLAN, allows only the HMI's IP on TCP 502 through a firewall, and adds an IDS sensor on that segment. What is the BEST description of these measures?",
@@ -411,9 +411,9 @@
   {
    "id": "secplus-d1-g0016",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Definition",
    "stem": "An organization publishes an acceptable use policy that every employee must sign, stating that all network activity may be monitored and violations may result in termination. In terms of control type, the policy's primary purpose is to be which of the following?",
@@ -438,9 +438,9 @@
   {
    "id": "secplus-d1-g0017",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Scenario",
    "stem": "A company installs visible dome cameras and posts \"Area under 24/7 video surveillance\" signs at the entrance of its data center. A review finds the cameras are dummy units with no recording capability. Which control type do the signs and dummy cameras still provide?",
@@ -465,9 +465,9 @@
   {
    "id": "secplus-d1-g0018",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Scenario",
    "stem": "An administrator runs the following on a Linux web server after a vulnerability scan: `sudo ufw deny 23/tcp && sudo systemctl disable --now telnet.socket`. Which control type is BEST represented by this action?",
@@ -492,9 +492,9 @@
   {
    "id": "secplus-d1-g0019",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Comparison",
    "stem": "Which pairing of a control and its type is CORRECT?",
@@ -519,9 +519,9 @@
   {
    "id": "secplus-d1-g0020",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Judgment",
    "stem": "A SOC analyst reviews this firewall log line: `DENY TCP 203.0.113.45:51822 -> 10.0.5.20:3389 rule=Block-RDP-Inbound`. The same rule has blocked thousands of similar attempts this week. Which statement BEST describes the rule's role?",
@@ -546,9 +546,9 @@
   {
    "id": "secplus-d1-g0021",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Judgment",
    "stem": "Management cannot afford a 24/7 SOC for a small branch office. The security manager instead enables automated daily log review scripts that email exceptions and requires a supervisor to sign off on them each morning. Which classification BEST fits this arrangement?",
@@ -573,9 +573,9 @@
   {
    "id": "secplus-d1-g0022",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Process",
    "stem": "Following a phishing compromise, an analyst immediately disables the affected user's account, revokes active sessions, and removes the malicious inbox rule that forwards mail externally. Which category do these actions FIRST belong to?",
@@ -600,9 +600,9 @@
   {
    "id": "secplus-d1-g0023",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Comparison",
    "stem": "Which description BEST distinguishes a detective control from a preventive control?",
@@ -627,9 +627,9 @@
   {
    "id": "secplus-d1-g0024",
    "domain": 1,
-   "topic": "Preventive, detective, corrective, deterrent, compensating, and directive control types",
+   "topic": "Preventive",
    "tags": [
-    "Preventive, detective, corrective, deterrent, compensating, and directive control types"
+    "Preventive"
    ],
    "style": "Definition",
    "stem": "A security team is mapping controls for an audit. Which TWO attributes together describe a mandatory annual security awareness training program that employees must complete?",
@@ -654,9 +654,9 @@
   {
    "id": "secplus-d1-g0025",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Scenario",
    "stem": "A security analyst reviews a file integrity monitoring alert on a Linux web server. The baseline SHA-256 hash of /var/www/html/login.php no longer matches the current hash, yet no change ticket exists. Which security property has most directly been compromised?",
@@ -681,9 +681,9 @@
   {
    "id": "secplus-d1-g0026",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Scenario",
    "stem": "A legal team requires that an employee who approves wire transfers in the finance application cannot later claim someone else submitted the approval. Which control BEST supports this requirement?",
@@ -708,9 +708,9 @@
   {
    "id": "secplus-d1-g0027",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Scenario",
    "stem": "A company hosts an e-commerce site and notices the following in its firewall logs over 10 minutes: tens of thousands of SYN packets to 203.0.113.10:443 from thousands of distinct source IPs, with no completed handshakes. The site is now unreachable. Which part of the CIA triad is primarily affected?",
@@ -735,9 +735,9 @@
   {
    "id": "secplus-d1-g0028",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Comparison",
    "stem": "Which statement BEST describes the difference between authentication and non-repudiation?",
@@ -762,9 +762,9 @@
   {
    "id": "secplus-d1-g0029",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Scenario",
    "stem": "An administrator wants to confirm that a downloaded installer was not tampered with. The vendor publishes this on its site: SHA-256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08. The administrator runs a command locally. Which command and result BEST verifies integrity?",
@@ -789,9 +789,9 @@
   {
    "id": "secplus-d1-g0030",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Scenario",
    "stem": "A hospital must ensure that only treating clinicians can view patient records, even if a database backup tape is lost in transit. Which control BEST addresses this confidentiality concern?",
@@ -816,9 +816,9 @@
   {
    "id": "secplus-d1-g0031",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Judgment",
    "stem": "A security team reviews a Windows Security log and finds that the Event ID 1102 (audit log cleared) was recorded on a domain controller, and the account responsible was a shared administrator login used by five staff. Which principle does this situation MOST directly undermine?",
@@ -843,9 +843,9 @@
   {
    "id": "secplus-d1-g0032",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Calculation",
    "stem": "A company calculates that its order database must not lose more than 15 minutes of transactions and must be restored within 2 hours after an outage. The team schedules backups every 30 minutes. Which conclusion is correct?",
@@ -870,9 +870,9 @@
   {
    "id": "secplus-d1-g0033",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Judgment",
    "stem": "A developer proposes storing user passwords in the database as unsalted SHA-1 hashes so that the application can verify logins quickly. Which is the BEST response from a security perspective?",
@@ -897,9 +897,9 @@
   {
    "id": "secplus-d1-g0034",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Comparison",
    "stem": "Which scenario is an example of a control that supports availability but could weaken confidentiality if misconfigured?",
@@ -924,9 +924,9 @@
   {
    "id": "secplus-d1-g0035",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Judgment",
    "stem": "During an incident, an analyst discovers that an attacker with write access to a payroll file changed several employees' bank account numbers. The file was never copied off the server and the server stayed online. Which security property was primarily impacted?",
@@ -951,9 +951,9 @@
   {
    "id": "secplus-d1-g0036",
    "domain": 1,
-   "topic": "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)",
+   "topic": "Confidentiality",
    "tags": [
-    "Confidentiality, integrity, availability, and non-repudiation (CIA triad extensions)"
+    "Confidentiality"
    ],
    "style": "Process",
    "stem": "A security architect wants every change to a financial ledger to be provable and tamper-evident, so auditors can later confirm nothing was altered or deleted without detection. Which design BEST meets this goal?",
@@ -978,9 +978,9 @@
   {
    "id": "secplus-d1-g0037",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "A help desk analyst reviews RADIUS accounting records for a VPN concentrator and sees the following sequence for user jlee: Accounting-Request (Acct-Status-Type = Start), then several interim updates, then Accounting-Request (Acct-Status-Type = Stop) with Acct-Session-Time = 5400. Which AAA function do these records support?",
@@ -1005,9 +1005,9 @@
   {
    "id": "secplus-d1-g0038",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Definition",
    "stem": "A security engineer is configuring a switch for 802.1X port-based access control. Which component is the authenticator in this architecture?",
@@ -1032,9 +1032,9 @@
   {
    "id": "secplus-d1-g0039",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Comparison",
    "stem": "A company wants administrators to authenticate to network routers and switches with per-command authorization and detailed command-level accounting. The solution must encrypt the entire authentication payload. Which protocol BEST meets these requirements?",
@@ -1059,9 +1059,9 @@
   {
    "id": "secplus-d1-g0040",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "A security analyst reviews the following authentication log excerpt:\n\n02:14:03 sshd[2210]: Failed password for svc_backup from 203.0.113.45 port 51822 ssh2\n02:14:05 sshd[2210]: Failed password for svc_backup from 203.0.113.45 port 51824 ssh2\n02:14:07 sshd[2210]: Failed password for svc_backup from 203.0.113.45 port 51826 ssh2\n02:14:09 sshd[2210]: Accepted password for svc_backup from 203.0.113.45 port 51828 ssh2\n\nWhich action should the analyst take FIRST?",
@@ -1086,9 +1086,9 @@
   {
    "id": "secplus-d1-g0041",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Definition",
    "stem": "An organization requires users to sign in with a password and then approve a push notification on a registered smartphone. Which factor categories are being combined?",
@@ -1113,9 +1113,9 @@
   {
    "id": "secplus-d1-g0042",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "Users report receiving unexpected MFA push prompts at night. One user admits approving a prompt just to make it stop, and the attacker then accessed email. Which control would BEST reduce the risk of this attack?",
@@ -1140,9 +1140,9 @@
   {
    "id": "secplus-d1-g0043",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Definition",
    "stem": "A web application uses SAML for single sign-on with a third-party cloud service. In this arrangement, which entity asserts the user's identity to the cloud service?",
@@ -1167,9 +1167,9 @@
   {
    "id": "secplus-d1-g0044",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Comparison",
    "stem": "A developer wants a mobile app to access a user's calendar data from another service without ever receiving the user's password. Which framework is designed for this delegated authorization?",
@@ -1194,9 +1194,9 @@
   {
    "id": "secplus-d1-g0045",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "A Windows domain user can log in successfully but is denied access to a finance share. The administrator confirms the account is enabled, the password is valid, and the user is not in the Finance-Readers group, which is the only group on the share's ACL. Which AAA concept explains the denial?",
@@ -1221,9 +1221,9 @@
   {
    "id": "secplus-d1-g0046",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "A company deploys certificates to corporate laptops so that only managed devices can join the 802.1X wireless network. Which method is being used to authenticate the devices?",
@@ -1248,9 +1248,9 @@
   {
    "id": "secplus-d1-g0047",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Judgment",
    "stem": "A security team needs to ensure that the person who approves wire transfers cannot also create new payees in the banking system. Which principle does this requirement represent?",
@@ -1275,9 +1275,9 @@
   {
    "id": "secplus-d1-g0048",
    "domain": 1,
-   "topic": "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices",
+   "topic": "Authentication",
    "tags": [
-    "Authentication, authorization, and accounting (AAA) and authenticating people, systems, and devices"
+    "Authentication"
    ],
    "style": "Scenario",
    "stem": "An administrator reviews a Linux server and finds the following in /etc/sudoers:\n\nbackupsvc ALL=(ALL) NOPASSWD: ALL\n\nThe account is used only to run a nightly rsync job. Which change BEST aligns with least privilege?",
@@ -5649,9 +5649,9 @@
   {
    "id": "secplus-d2-g0073",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "A security analyst reviews a hypervisor host and finds that a guest VM running a public web application executed code that read memory and files belonging to other tenants' VMs on the same host. No credentials were stolen from the other tenants. Which attack BEST describes this activity?",
@@ -5676,9 +5676,9 @@
   {
    "id": "secplus-d2-g0074",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "A cloud engineer deletes a virtual machine and its block storage volume. Weeks later, a different tenant is assigned the same underlying storage and recovers fragments of the first tenant's customer records using a disk forensics tool. Which vulnerability does this represent?",
@@ -5703,9 +5703,9 @@
   {
    "id": "secplus-d2-g0075",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "An analyst investigates a Windows workstation where a signed, legitimate application \"ReportViewer.exe\" was copied to a user-writable folder. Process monitoring shows it loaded an unsigned \"version.dll\" from the same folder, which then opened an outbound connection on TCP 443 to an unknown host. Which technique is being used?",
@@ -5730,9 +5730,9 @@
   {
    "id": "secplus-d2-g0076",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Definition",
    "stem": "A company's mobile device management console reports that several employee phones are flagged as having a modified operating system with root-level access and the system partition writable. What is the term for this condition, and what is the PRIMARY risk?",
@@ -5757,9 +5757,9 @@
   {
    "id": "secplus-d2-g0077",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Judgment",
    "stem": "A vulnerability scan of a network switch shows it is running firmware that is four years old, with a known remote code execution flaw, and the vendor has published a fixed release. Management will not allow downtime until next quarter. Which action is the BEST immediate compensating measure?",
@@ -5784,9 +5784,9 @@
   {
    "id": "secplus-d2-g0078",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Judgment",
    "stem": "A security engineer wants assurance that a server's boot process has not been tampered with by a bootkit that replaced the bootloader. Which combination BEST provides this protection?",
@@ -5811,9 +5811,9 @@
   {
    "id": "secplus-d2-g0079",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "During an audit of a cloud environment, an analyst finds the following bucket policy fragment:\n\n\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::hr-records/*\"\n\nWhat is the MOST significant issue?",
@@ -5838,9 +5838,9 @@
   {
    "id": "secplus-d2-g0080",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Comparison",
    "stem": "Which statement correctly distinguishes a Type 1 hypervisor from a Type 2 hypervisor in terms of attack surface?",
@@ -5865,9 +5865,9 @@
   {
    "id": "secplus-d2-g0081",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "A penetration tester gains a shell as a low-privilege user on a Linux server and runs:\n\nfind / -perm -4000 -type f 2>/dev/null\n\nThe output includes /usr/bin/find itself with the SUID bit set and owned by root. What can the tester MOST likely do next?",
@@ -5892,9 +5892,9 @@
   {
    "id": "secplus-d2-g0082",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Scenario",
    "stem": "After a hypervisor update, an administrator notices that several VMs were created by a former project team, are unpatched, and are not tracked in any inventory. Which condition does this describe, and what is the BEST long-term control?",
@@ -5919,9 +5919,9 @@
   {
    "id": "secplus-d2-g0083",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Judgment",
    "stem": "An organization discovers a new cloud workload was deployed with the vendor's default administrator credentials and SSH (TCP 22) open to 0.0.0.0/0. Which FIRST action BEST reduces the immediate risk?",
@@ -5946,9 +5946,9 @@
   {
    "id": "secplus-d2-g0084",
    "domain": 2,
-   "topic": "Operating system, hardware, virtualization, and cloud vulnerabilities",
+   "topic": "Operating system",
    "tags": [
-    "Operating system, hardware, virtualization, and cloud vulnerabilities"
+    "Operating system"
    ],
    "style": "Definition",
    "stem": "A mobile device user installs an application by downloading an APK from a third-party website after enabling \"install unknown apps.\" The app requests excessive permissions and later exfiltrates contacts. Which term BEST describes how the app was installed?",
@@ -9213,9 +9213,9 @@
   {
    "id": "secplus-d3-g0061",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "A DLP scan of a file server flags a spreadsheet containing columns named PAN, Expiry, and CVV2 alongside customer names. The company processes card payments. Which data type does this represent, and which standard primarily governs its protection?",
@@ -9240,9 +9240,9 @@
   {
    "id": "secplus-d3-g0062",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Definition",
    "stem": "A beverage company keeps its secret syrup formula in a vault-protected document, shares it only under NDA, and has never filed a patent. Which classification BEST describes the formula?",
@@ -9267,9 +9267,9 @@
   {
    "id": "secplus-d3-g0063",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "An analyst opens a packet capture and sees a TLS 1.3 session carrying a file upload to a cloud storage API. Which data state is the file in while it travels across the network?",
@@ -9294,9 +9294,9 @@
   {
    "id": "secplus-d3-g0064",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "A forensic examiner loads a memory dump and finds a decrypted customer database fragment in the process space of a running reporting application. In which state was the data?",
@@ -9321,9 +9321,9 @@
   {
    "id": "secplus-d3-g0065",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Comparison",
    "stem": "Which statement BEST distinguishes human-readable data from non-human-readable data?",
@@ -9348,9 +9348,9 @@
   {
    "id": "secplus-d3-g0066",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Judgment",
    "stem": "A legal department issues a hold notice because of pending litigation. The security team finds that an automated job deletes email older than 90 days. What should the team do FIRST?",
@@ -9375,9 +9375,9 @@
   {
    "id": "secplus-d3-g0067",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "A software firm's proprietary source code repository is compromised. Which category of data is MOST directly at risk?",
@@ -9402,9 +9402,9 @@
   {
    "id": "secplus-d3-g0068",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Comparison",
    "stem": "A hospital's backup tapes contain patient diagnoses and billing records and are stored offsite. Which pairing correctly identifies the data type and state?",
@@ -9429,9 +9429,9 @@
   {
    "id": "secplus-d3-g0069",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Judgment",
    "stem": "A company classifies documents as Public, Internal, Confidential, and Restricted. A new draft of unreleased quarterly earnings is created before the public announcement. Which label is MOST appropriate?",
@@ -9456,9 +9456,9 @@
   {
    "id": "secplus-d3-g0070",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Definition",
    "stem": "A data owner asks who is responsible for applying the technical controls that protect a classified database, such as encryption and backups, according to the owner's policy. Which role does this describe?",
@@ -9483,9 +9483,9 @@
   {
    "id": "secplus-d3-g0071",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "A security engineer reviews this log line from a DLP gateway: 'ALERT policy=PII action=block file=hr_export.csv match=SSN(412) dest=personal-mail.example'. Which classification and handling best fits this file?",
@@ -9510,9 +9510,9 @@
   {
    "id": "secplus-d3-g0072",
    "domain": 3,
-   "topic": "Data types, classifications, and states",
+   "topic": "Data types",
    "tags": [
-    "Data types, classifications, and states"
+    "Data types"
    ],
    "style": "Scenario",
    "stem": "A retailer must retain sales invoices and tax records for seven years, then securely destroy them. Which data type does this requirement MOST directly relate to?",
@@ -11481,9 +11481,9 @@
   {
    "id": "secplus-d4-g0001",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "A vulnerability scan of a newly deployed Linux web server shows TCP 23 (Telnet) and TCP 21 (FTP) listening, although the application only needs HTTPS and SSH. Which hardening action BEST addresses these findings?",
@@ -11508,9 +11508,9 @@
   {
    "id": "secplus-d4-g0002",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "An administrator runs the command below on a Cisco-style switch and sees the output shown.\n\nSwitch# show running-config | include username\nusername admin privilege 15 password 0 cisco123\n\nWhich finding is MOST significant from a device hardening perspective?",
@@ -11535,9 +11535,9 @@
   {
    "id": "secplus-d4-g0003",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "A company wants every new Windows laptop to meet the same approved security configuration, including disabled SMBv1, enforced BitLocker, and a host firewall enabled. What is the BEST way to achieve and maintain this at scale?",
@@ -11562,9 +11562,9 @@
   {
    "id": "secplus-d4-g0004",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Definition",
    "stem": "Which term describes the process of comparing a system's current configuration against its approved secure baseline to find unauthorized changes?",
@@ -11589,9 +11589,9 @@
   {
    "id": "secplus-d4-g0005",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Judgment",
    "stem": "A security analyst reviews a mobile device management console and finds several corporate Android phones flagged as rooted and with an unknown APK sideloaded. Which action should the MDM policy trigger FIRST?",
@@ -11616,9 +11616,9 @@
   {
    "id": "secplus-d4-g0006",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Definition",
    "stem": "A server team is hardening a Windows Server that hosts a file share. Which configuration BEST reflects the principle of least functionality?",
@@ -11643,9 +11643,9 @@
   {
    "id": "secplus-d4-g0007",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "After a firmware audit, a network team finds routers still accepting SNMPv2c with the community string public. Which change BEST hardens the devices while preserving monitoring?",
@@ -11670,9 +11670,9 @@
   {
    "id": "secplus-d4-g0008",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Comparison",
    "stem": "Which comparison of application allow listing and deny listing on a hardened endpoint is accurate?",
@@ -11697,9 +11697,9 @@
   {
    "id": "secplus-d4-g0009",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "A technician reviews the SSH daemon configuration on a Linux jump host:\n\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\nPermitEmptyPasswords no\n\nThe auth log shows thousands of failed root logins from external addresses. Which change provides the MOST effective hardening?",
@@ -11724,9 +11724,9 @@
   {
    "id": "secplus-d4-g0010",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Judgment",
    "stem": "A hospital must secure legacy medical imaging workstations that can no longer receive vendor patches. Which compensating control is MOST appropriate?",
@@ -11751,9 +11751,9 @@
   {
    "id": "secplus-d4-g0011",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Scenario",
    "stem": "A security engineer wants to protect lost or stolen corporate smartphones so that data cannot be read from storage without the user's credentials. Which hardening setting BEST accomplishes this?",
@@ -11778,9 +11778,9 @@
   {
    "id": "secplus-d4-g0012",
    "domain": 4,
-   "topic": "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices",
+   "topic": "Secure baselines and hardening of endpoints",
    "tags": [
-    "Secure baselines and hardening of endpoints, servers, mobile devices, and network devices"
+    "Secure baselines and hardening of endpoints"
    ],
    "style": "Process",
    "stem": "An administrator needs to confirm that a hardened Ubuntu server is listening only on approved ports. Which command output is MOST useful for listing listening TCP sockets and their owning processes?",
@@ -13695,9 +13695,9 @@
   {
    "id": "secplus-d4-g0083",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "A SOC analyst reviews perimeter firewall logs and sees repeated entries: 'DENY TCP 203.0.113.45:51544 -> 10.1.20.15:3389'. The server at 10.1.20.15 should only be administered by the IT team from the 10.1.5.0/24 jump-host subnet. Which rule change BEST enforces this requirement while preserving legitimate access?",
@@ -13722,9 +13722,9 @@
   {
    "id": "secplus-d4-g0084",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "An organization wants to stop users from reaching known phishing and malware-hosting domains before a connection to the web server is even established, including for non-HTTP applications on the endpoint. Which control BEST meets this requirement?",
@@ -13749,9 +13749,9 @@
   {
    "id": "secplus-d4-g0085",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Definition",
    "stem": "A firewall administrator is building an ACL on a Linux host's iptables. The goal is to permit return traffic for connections the host initiated while dropping unsolicited inbound packets. Which firewall capability makes this possible?",
@@ -13776,9 +13776,9 @@
   {
    "id": "secplus-d4-g0086",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Judgment",
    "stem": "An EDR console raises this alert on a finance workstation: 'winword.exe spawned powershell.exe -nop -w hidden -enc JABzAD0A...' followed by an outbound connection to an unknown IP on TCP 443. What is the FIRST action the analyst should take?",
@@ -13803,9 +13803,9 @@
   {
    "id": "secplus-d4-g0087",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Comparison",
    "stem": "A security team compares two tools. One collects and correlates telemetry from endpoints, email, identity, and cloud workloads into a single detection and response platform. The other focuses on monitoring and responding to threats on individual hosts only. Which pairing correctly identifies them?",
@@ -13830,9 +13830,9 @@
   {
    "id": "secplus-d4-g0088",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "Users report that a third-party HR benefits portal is blocked. The proxy log shows: 'GET https://hr.example-partner.com/benefits action=BLOCKED category=Uncategorized'. The business owner confirms the site is legitimate and required. What is the BEST action?",
@@ -13857,9 +13857,9 @@
   {
    "id": "secplus-d4-g0089",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "A firewall rule set is evaluated top to bottom, first match wins. The rules are: 1) Allow TCP any -> 10.0.0.0/24 port 443; 2) Deny TCP 198.51.100.7 -> any any; 3) Allow ICMP any -> any. An analyst notices that host 198.51.100.7 can still connect to 10.0.0.10 on port 443. What is the cause?",
@@ -13884,9 +13884,9 @@
   {
    "id": "secplus-d4-g0090",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "An analyst reviews DNS logs and sees a single workstation making hundreds of queries per minute to names like 'a9f3k2.x7q1z.badcdn.example' and 'b2m8d4.x7q1z.badcdn.example', each with long random-looking subdomains and TXT record requests. Which activity do these indicators MOST likely suggest?",
@@ -13911,9 +13911,9 @@
   {
    "id": "secplus-d4-g0091",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Comparison",
    "stem": "A company deploys application allow listing on kiosk computers in a public lobby. Which outcome does this control provide that traditional signature-based antivirus does NOT reliably provide?",
@@ -13938,9 +13938,9 @@
   {
    "id": "secplus-d4-g0092",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Judgment",
    "stem": "A host-based firewall policy on laptops must be updated before employees travel to public Wi-Fi networks. Which configuration is MOST appropriate?",
@@ -13965,9 +13965,9 @@
   {
    "id": "secplus-d4-g0093",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "The EDR platform flags a process that reads memory from lsass.exe on a domain-joined server, and the command line includes 'sekurlsa::logonpasswords'. Which attack is being attempted?",
@@ -13992,9 +13992,9 @@
   {
    "id": "secplus-d4-g0094",
    "domain": 4,
-   "topic": "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools",
+   "topic": "Firewall rules",
    "tags": [
-    "Firewall rules, web filters, DNS filtering, EDR/XDR, and endpoint security tools"
+    "Firewall rules"
    ],
    "style": "Scenario",
    "stem": "A security engineer must choose the MOST effective way to stop an unmanaged laptop that has just connected to the corporate wired network from reaching internal servers until its patch level and EDR agent status are verified. Which solution fits?",
@@ -14953,6 +14953,2247 @@
    "explanation": "Phased deployment with automated stop conditions contains the blast radius if the patch causes problems. Patching everything at once maximizes impact if something breaks.",
    "trap": "Patching all at once seems to close the vulnerability fastest, but it removes any chance to catch a faulty patch early.",
    "hook": "Small ring first, then the rest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0001",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Comparison",
+   "stem": "A security analyst is drafting documents for a new remote-access program. The CISO wants one document that states mandatory minimum requirements, specifically that all VPN connections must use TLS 1.2 or higher with AES-256 and must require MFA. Which document type BEST fits this need?",
+   "options": [
+    "Policy",
+    "Guideline",
+    "Standard",
+    "Procedure"
+   ],
+   "answer": 2,
+   "explanation": "A standard defines specific, mandatory technical requirements that support a policy. A policy is higher level and states management intent without prescribing specific cipher or protocol settings.",
+   "trap": "Policy is tempting because it is also mandatory, but policies stay high level and do not specify technical values like TLS versions and ciphers.",
+   "hook": "Policy says why, standard says what exactly, procedure says how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0002",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "A help desk team keeps resetting user passwords differently, and an audit finding cites inconsistent identity verification. The security manager writes a numbered document: 1) Ask the caller for employee ID, 2) Call back the number on file, 3) Reset through the admin console, 4) Log the ticket number. What type of document was created?",
+   "options": [
+    "Procedure",
+    "Baseline",
+    "Standard",
+    "Policy"
+   ],
+   "answer": 0,
+   "explanation": "A procedure is a detailed, step-by-step set of instructions for completing a task consistently. A standard would state required values or settings, not ordered operational steps.",
+   "trap": "Standard is tempting because the steps are mandatory, but standards define requirements rather than sequential actions.",
+   "hook": "Numbered steps means procedure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0003",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "A company with customers in the EU opens a new data center in Germany to host a customer analytics platform. Which external consideration should the compliance team address FIRST regarding the personal data stored there?",
+   "options": [
+    "GDPR requirements for processing and transferring EU residents' personal data",
+    "PCI DSS requirements for cardholder data environments",
+    "HIPAA requirements for protected health information",
+    "SOX requirements for financial reporting controls"
+   ],
+   "answer": 0,
+   "explanation": "GDPR applies to personal data of individuals in the EU and governs processing, retention, and cross-border transfers. PCI DSS applies only if payment card data is handled, which the scenario does not state.",
+   "trap": "PCI DSS is tempting because customer data is often assumed to include payments, but nothing in the scenario indicates cardholder data.",
+   "hook": "EU personal data, think GDPR first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0004",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "A board forms a committee that includes representatives from legal, HR, IT, and finance to review proposed security policies, approve risk acceptance decisions, and prioritize security investments across the company. Which governance structure does this describe?",
+   "options": [
+    "Change advisory board",
+    "Incident response team",
+    "Internal audit function",
+    "Security steering committee"
+   ],
+   "answer": 3,
+   "explanation": "A steering or governance committee with cross-functional leaders sets direction, approves policies, and aligns security with business priorities. A change advisory board focuses on evaluating and approving individual changes to systems.",
+   "trap": "Change advisory board is tempting because it is also a cross-functional approval body, but its scope is change requests, not enterprise security strategy.",
+   "hook": "Steering sets direction; CAB approves changes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0005",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Comparison",
+   "stem": "Under a data governance model, a business unit head is accountable for deciding who may access the sales database and how it is classified, while the database administrator performs backups and applies the access settings. Which role does the business unit head hold?",
+   "options": [
+    "Data custodian",
+    "Data processor",
+    "Data owner",
+    "Data subject"
+   ],
+   "answer": 2,
+   "explanation": "The data owner is accountable for classification and access decisions. The custodian carries out technical tasks like backups and applying controls on the owner's behalf.",
+   "trap": "Data custodian is tempting because the DBA actually manages the data day to day, but the question describes the DBA, not the head who holds the decision authority.",
+   "hook": "Owner decides, custodian does.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0006",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "An organization stores customer records for a third-party client and processes them only under that client's documented instructions, never deciding why the data is collected. Under GDPR terminology, what is the organization's role?",
+   "options": [
+    "Data owner",
+    "Data processor",
+    "Data controller",
+    "Data subject"
+   ],
+   "answer": 1,
+   "explanation": "A processor handles personal data on behalf of and under instruction from a controller. The controller determines the purposes and means of processing, which this organization does not.",
+   "trap": "Data controller is tempting because the organization holds and manages the records, but control depends on who determines the purpose, not who stores the data.",
+   "hook": "Controller chooses why; processor follows orders.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0007",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Judgment",
+   "stem": "An auditor reviewing a firm's acceptable use policy notes that it was last updated in 2019, although the company has since moved to cloud services and a hybrid workforce. Which governance action is MOST appropriate?",
+   "options": [
+    "Perform a scheduled policy review and revise it to reflect current technology and risk",
+    "Replace the policy with a procedure document",
+    "Delegate rewriting the policy to each department independently",
+    "Leave the policy unchanged because policies should be permanent"
+   ],
+   "answer": 0,
+   "explanation": "Policies must be reviewed periodically and updated when the business, technology, or regulations change. Independent departmental rewrites would produce inconsistent, unapproved policy.",
+   "trap": "Leaving it unchanged is tempting because policies are meant to be stable, but stable does not mean exempt from periodic review.",
+   "hook": "A policy never reviewed is a policy gone stale.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0008",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Comparison",
+   "stem": "A vendor requests that a customer sign a document before a pilot begins. It states that neither party may disclose the other's proprietary information shared during evaluation, but it does not commit either party to buy or deliver services. Which document is this?",
+   "options": [
+    "Memorandum of understanding (MOU)",
+    "Service level agreement (SLA)",
+    "Statement of work (SOW)",
+    "Non-disclosure agreement (NDA)"
+   ],
+   "answer": 3,
+   "explanation": "An NDA restricts disclosure of confidential information shared between parties. An SLA defines measurable service performance commitments, which are not mentioned here.",
+   "trap": "MOU is tempting because it is a pre-engagement document, but an MOU describes general intent to cooperate rather than confidentiality restrictions.",
+   "hook": "NDA keeps secrets; SLA promises service levels.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0009",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Judgment",
+   "stem": "A new federal regulation requires the company to demonstrate that it classifies and protects sensitive data. The security team must show an external auditor how the policy is enforced in daily operations. Which evidence is MOST useful to demonstrate this?",
+   "options": [
+    "The policy document alone with executive signatures",
+    "A verbal statement from the CISO that controls are in place",
+    "Approved policy plus records such as access reviews, DLP alerts, and training logs",
+    "A list of security tools the company has purchased"
+   ],
+   "answer": 2,
+   "explanation": "Auditors expect proof that a policy is implemented and operating, shown through artifacts like access reviews, DLP records, and training logs. A signed policy alone shows intent but not enforcement.",
+   "trap": "The signed policy alone is tempting because it is the authoritative document, but compliance requires evidence of operation.",
+   "hook": "If it is not evidenced, it did not happen.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0010",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "A company wants to adopt a framework that provides a voluntary, risk-based set of outcomes organized around the functions Govern, Identify, Protect, Detect, Respond, and Recover. Which framework matches this structure?",
+   "options": [
+    "PCI DSS",
+    "NIST Cybersecurity Framework 2.0",
+    "ISO/IEC 27001 Annex A",
+    "CIS Controls Implementation Groups"
+   ],
+   "answer": 1,
+   "explanation": "NIST CSF 2.0 added the Govern function to the original five functions, giving six in total. PCI DSS is a prescriptive payment card standard, not a voluntary function-based framework.",
+   "trap": "ISO/IEC 27001 is tempting because it is a well-known governance-oriented standard, but it is organized around an ISMS and Annex A controls, not these six functions.",
+   "hook": "CSF 2.0 added Govern to make six.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0011",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "A government contractor must ensure that its cloud provider stores regulated data only within the country's borders and that the data remains subject to that country's laws. Which concept does this requirement describe?",
+   "options": [
+    "Data minimization",
+    "Data masking",
+    "Data retention",
+    "Data sovereignty"
+   ],
+   "answer": 3,
+   "explanation": "Data sovereignty means data is subject to the laws of the country where it is located, often driving residency requirements. Data retention governs how long data is kept, not where it resides or which laws apply.",
+   "trap": "Data retention is tempting because it is a common governance term for data handling, but it addresses duration rather than jurisdiction.",
+   "hook": "Where the data sits decides whose laws apply.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0012",
+   "domain": 5,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Process",
+   "stem": "During a policy exception request, a developer asks to run an unsupported legacy application on a server that cannot meet the patching standard. The compensating controls are network isolation and enhanced monitoring. What should the security team do FIRST?",
+   "options": [
+    "Modify the patching standard so the legacy server complies",
+    "Document the exception with a risk assessment, compensating controls, an expiration date, and management approval",
+    "Grant the exception verbally and note it in the ticket later",
+    "Deny all exceptions because standards cannot be waived"
+   ],
+   "answer": 1,
+   "explanation": "A formal exception process records the risk, compensating controls, a time limit, and approval from an authorized owner. Verbal approval leaves no audit trail and bypasses governance.",
+   "trap": "Denying every exception is tempting as the strictest option, but governance frameworks allow documented, risk-accepted exceptions when business need exists.",
+   "hook": "Exceptions are allowed only on paper, with an end date.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0013",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Calculation",
+   "stem": "A web server hosting an order portal has an asset value of $200,000. A risk analyst estimates that a successful SQL injection attack would destroy 25% of that value, and that such an attack is expected twice per year. What is the ALE?",
+   "options": [
+    "$100,000",
+    "$400,000",
+    "$25,000",
+    "$50,000"
+   ],
+   "answer": 0,
+   "explanation": "SLE = asset value x exposure factor = $200,000 x 0.25 = $50,000. ALE = SLE x ARO = $50,000 x 2 = $100,000. $50,000 is only the single loss expectancy and ignores the annual rate.",
+   "trap": "Candidates stop at $50,000 because it is the first number they calculate, forgetting to multiply by the ARO.",
+   "hook": "SLE is one hit; ALE is a year of hits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0014",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Definition",
+   "stem": "A security analyst is documenting a newly discovered risk in the organization's risk register. Which entry is MOST important to assign so that someone is accountable for monitoring and responding to the risk?",
+   "options": [
+    "A risk appetite statement",
+    "A risk threshold",
+    "A risk owner",
+    "A compensating control"
+   ],
+   "answer": 2,
+   "explanation": "A risk owner is the named individual accountable for managing the risk, tracking treatment, and reporting on it. A risk appetite statement is an organization-wide statement and is not assigned per register entry.",
+   "trap": "Risk appetite sounds like a governance term that belongs in every entry, but it is set at the organizational level and does not create accountability for a single risk.",
+   "hook": "No owner, no action.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0015",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Comparison",
+   "stem": "The board states that the company will accept no more than moderate financial loss from cyber incidents while pursuing new online services. A security manager later sets a rule that any single risk with an expected loss above $250,000 must be escalated to the CISO. Which terms correctly describe the board statement and the manager's rule?",
+   "options": [
+    "Board statement is risk appetite; manager's rule is risk tolerance",
+    "Board statement is inherent risk; manager's rule is residual risk",
+    "Board statement is risk tolerance; manager's rule is risk appetite",
+    "Board statement is risk avoidance; manager's rule is risk transference"
+   ],
+   "answer": 0,
+   "explanation": "Risk appetite is the broad, strategic amount and type of risk the organization is willing to pursue, set by leadership. Risk tolerance is the acceptable deviation or specific threshold operationalized from it, such as the $250,000 escalation limit.",
+   "trap": "The terms are often swapped because both describe acceptable risk, but appetite is the broad strategic level and tolerance is the measurable limit.",
+   "hook": "Appetite is the menu; tolerance is the portion limit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0016",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews a vulnerability scan and sees that a legacy file server running an unsupported OS has 14 critical findings. Management says the server cannot be patched or retired for 18 months because a vendor application depends on it. The analyst isolates it on its own VLAN with strict ACLs and obtains a signed exception with a review date. Which risk treatment does this represent?",
+   "options": [
+    "Risk transference",
+    "Risk avoidance",
+    "Risk acceptance with mitigating controls",
+    "Risk elimination"
+   ],
+   "answer": 2,
+   "explanation": "The risk is not removed; management formally accepts the residual risk after reducing exposure with segmentation, and documents it with an expiration for review. Avoidance would require ceasing the activity or decommissioning the system.",
+   "trap": "Mitigation is tempting because segmentation is a control, but the signed exception and unpatched vulnerabilities show the remaining risk is formally accepted.",
+   "hook": "Signed exception plus a review date equals documented acceptance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0017",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Definition",
+   "stem": "A company purchases a cyber insurance policy to cover ransom payments, forensic costs, and legal fees after a breach. Which risk response strategy does this represent?",
+   "options": [
+    "Accept",
+    "Transfer",
+    "Mitigate",
+    "Avoid"
+   ],
+   "answer": 1,
+   "explanation": "Insurance shifts the financial impact of a loss to a third party, which is risk transference. It does not reduce the likelihood of the event, so it is not mitigation.",
+   "trap": "Mitigation seems right because insurance is a way to reduce harm, but it only moves the financial burden and leaves likelihood unchanged.",
+   "hook": "Insurance moves the bill, not the breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0018",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Scenario",
+   "stem": "A risk analyst is asked to rank 200 identified risks quickly for a quarterly review. No reliable historical loss data exists, and the team scores each risk on a 1-5 scale for likelihood and impact to produce a heat map. Which approach is being used?",
+   "options": [
+    "Quantitative risk assessment",
+    "Residual risk calculation",
+    "Business impact analysis",
+    "Qualitative risk assessment"
+   ],
+   "answer": 3,
+   "explanation": "Scoring on relative scales and plotting a heat map is qualitative analysis, which suits situations without reliable numeric data. Quantitative assessment would use dollar values with SLE, ARO, and ALE.",
+   "trap": "Numbers on the 1-5 scale make it look quantitative, but they are ordinal ratings rather than monetary or statistical values.",
+   "hook": "Heat map means rank, not dollars.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0019",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Calculation",
+   "stem": "A control that costs $40,000 per year is proposed to protect a database. The current ALE for the main threat is $120,000, and the control is expected to reduce ALE to $50,000. What is the net annual benefit of implementing the control?",
+   "options": [
+    "$70,000",
+    "$80,000",
+    "$30,000",
+    "$10,000"
+   ],
+   "answer": 2,
+   "explanation": "The ALE reduction is $120,000 - $50,000 = $70,000. Subtracting the $40,000 annual cost gives a net benefit of $30,000, so the control is cost-justified.",
+   "trap": "The $70,000 figure is tempting because it is the raw ALE reduction, but it ignores the annual cost of the control.",
+   "hook": "Benefit is the drop in ALE minus the cost of the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0020",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Definition",
+   "stem": "After a remediation project, an analyst must report the risk that remains for a payment application once MFA, WAF rules, and encryption are in place. Which term describes this?",
+   "options": [
+    "Inherent risk",
+    "Residual risk",
+    "Control risk",
+    "Risk appetite"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk is what remains after controls have been applied. Inherent risk is the level before any controls are considered.",
+   "trap": "Inherent risk is tempting because it is the other commonly cited risk value, but it describes risk before controls, not after.",
+   "hook": "Residual is what is left after the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0021",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Judgment",
+   "stem": "A security team is preparing a monthly report for executives about open risks. Which content is BEST suited to this audience?",
+   "options": [
+    "Top risks by business impact, trend over time, and status against stated risk tolerance",
+    "Packet captures related to recent intrusion attempts",
+    "Firewall rule changes with source, destination, and port details",
+    "Raw vulnerability scanner output listing CVE IDs and affected hosts"
+   ],
+   "answer": 0,
+   "explanation": "Executives need summarized, business-oriented information tied to impact, trends, and tolerance so they can make decisions. Technical detail like CVE lists is meant for operational teams.",
+   "trap": "Scanner output feels thorough and evidence-based, but it lacks business context and overwhelms a non-technical audience.",
+   "hook": "Executives want impact and trend, not CVE dumps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0022",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Process",
+   "stem": "During a risk workshop, a manager notes that a vendor-hosted HR system has no tested backup, and the vendor's contract lacks a breach notification clause. What should the analyst do FIRST to handle these findings in the risk management process?",
+   "options": [
+    "Terminate the vendor contract immediately",
+    "Purchase additional cyber insurance",
+    "Deploy a DLP agent on the vendor's servers",
+    "Record both items in the risk register with likelihood, impact, and an owner"
+   ],
+   "answer": 3,
+   "explanation": "Identified risks must first be documented and assessed in the register so they can be prioritized and a treatment selected. Jumping to termination, insurance, or tooling skips analysis, and DLP on a vendor's servers is not within the organization's control.",
+   "trap": "Buying insurance or terminating the contract looks decisive, but treatment decisions come after the risk has been recorded and analyzed.",
+   "hook": "Register it before you treat it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0023",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Definition",
+   "stem": "A risk assessment shows that a retail company's ARO for a ransomware event on its point-of-sale servers is 0.1. Which statement about this value is correct?",
+   "options": [
+    "The event is expected roughly once every 10 years",
+    "The event will cause 10% loss of the asset value",
+    "The event is expected 10 times per year",
+    "The event has a 1% probability each year"
+   ],
+   "answer": 0,
+   "explanation": "ARO is the estimated frequency of occurrence per year, so 0.1 means about one occurrence every 10 years. Percent loss of asset value is the exposure factor, not the ARO.",
+   "trap": "Exposure factor confusion makes 10% asset loss tempting, but ARO measures frequency rather than damage.",
+   "hook": "ARO is how often; EF is how bad.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0024",
+   "domain": 5,
+   "topic": "Risk management",
+   "tags": [
+    "Risk management"
+   ],
+   "style": "Scenario",
+   "stem": "A company's risk register lists a risk with a likelihood of 4 and an impact of 5, and the risk tolerance states that any score above 15 must be treated within 30 days. The score is calculated as likelihood x impact. The risk has not been addressed after 45 days. What is the MOST appropriate action?",
+   "options": [
+    "Reclassify the risk as accepted without approval",
+    "Escalate the overdue risk to the risk owner's management as a tolerance breach",
+    "Remove the risk from the register until treatment is funded",
+    "Lower the likelihood score so it falls under the threshold"
+   ],
+   "answer": 1,
+   "explanation": "The score of 20 exceeds the threshold of 15, and the 30-day treatment window has been missed, so this is a breach of tolerance that should be escalated through reporting channels. Altering scores or accepting without approval undermines the integrity of the process.",
+   "trap": "Adjusting the likelihood score is tempting because it makes the report look compliant, but it falsifies the assessment rather than addressing the risk.",
+   "hook": "Over the line and overdue means escalate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0025",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Scenario",
+   "stem": "A company runs a legacy SCADA HMI on Windows XP that cannot be patched. A vulnerability scan shows SMBv1 (TCP 445) exposed with MS17-010 unpatched. Replacement is not budgeted for three years. Leadership formally documents the residual risk, assigns an owner, and sets a review date, while the security team places the host on an isolated VLAN with a deny-all ACL except the historian server. Which combination of risk strategies is being applied?",
+   "options": [
+    "Transfer through insurance, plus acceptance of the remaining residual risk",
+    "Avoidance through decommissioning, plus transfer of the remaining risk",
+    "Mitigation through network segmentation, plus acceptance of the remaining residual risk",
+    "Mitigation through patching, plus exemption from the scan policy"
+   ],
+   "answer": 2,
+   "explanation": "Isolating the host with ACLs reduces likelihood and exposure (mitigation), and the documented, owned, reviewed residual risk is acceptance. Avoidance would require removing the system or activity entirely, which is not happening.",
+   "trap": "Avoidance is tempting because the host is isolated, but isolation still leaves the system in operation, so the risk is reduced rather than eliminated.",
+   "hook": "Isolate what you can, sign for what's left.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0026",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Scenario",
+   "stem": "After a ransomware incident, a company's finance team reviews its cyber insurance policy. The insurer denies the claim, citing a policy condition that requires MFA on all remote access, and the VPN logs show a service account logged in with only a password. Which statement BEST explains the outcome?",
+   "options": [
+    "Cyber insurance eliminates the risk, so the insurer should have paid regardless of controls",
+    "Cyber insurance is a form of risk avoidance and so requires no control validation",
+    "Cyber insurance applies only to hardware losses and excludes data incidents",
+    "Cyber insurance transfers financial loss only, and coverage depends on meeting the policy's stated security conditions"
+   ],
+   "answer": 3,
+   "explanation": "Insurance transfers financial impact but policies carry conditions and exclusions, such as required controls like MFA. It does not remove the risk or its non-financial consequences.",
+   "trap": "The idea that insurance eliminates risk is tempting, but it only shifts some monetary loss and only when the policy terms are met.",
+   "hook": "Insurance pays only if you kept your promises.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0027",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Calculation",
+   "stem": "A hospital's annualized loss expectancy (ALE) for a ransomware event on its imaging servers is $400,000. A proposed EDR and immutable backup solution costs $90,000 per year and is expected to reduce the ALE to $150,000. What is the annual net benefit of the mitigation?",
+   "options": [
+    "$400,000",
+    "$250,000",
+    "$310,000",
+    "$160,000"
+   ],
+   "answer": 3,
+   "explanation": "The reduction in ALE is $400,000 − $150,000 = $250,000. Subtracting the $90,000 annual cost gives a net benefit of $160,000.",
+   "trap": "$250,000 is tempting because it is the raw ALE reduction, but it ignores the yearly cost of the control.",
+   "hook": "Risk reduced minus cost spent equals value earned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0028",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Comparison",
+   "stem": "A development team needs to keep a vendor-supplied application running that only supports TLS 1.0 on TCP 443. The security policy requires TLS 1.2 or higher. The CISO approves a time-limited, documented deviation from the policy with compensating controls and a remediation deadline. What is this approval BEST called?",
+   "options": [
+    "A risk transfer",
+    "A risk avoidance decision",
+    "An exception",
+    "An exemption"
+   ],
+   "answer": 2,
+   "explanation": "An exception is a temporary, approved deviation from a policy requirement that the organization is otherwise subject to, usually with compensating controls and an expiry. An exemption removes a system or group from a requirement's scope altogether, which is not the case here.",
+   "trap": "Exemption is tempting because both terms describe policy relief, but an exemption is a scope-based removal rather than a time-bound deviation with remediation.",
+   "hook": "Exception: you owe it, but may pay late.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0029",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst reviews a risk register and finds the entry: 'Risk: Loss of availability for the public marketing site. Likelihood: Low. Impact: Low. Mitigation cost: $60,000/yr. Decision: Do nothing, review annually, owner = VP Marketing.' Which strategy does this entry reflect?",
+   "options": [
+    "Transfer",
+    "Acceptance",
+    "Mitigation",
+    "Avoidance"
+   ],
+   "answer": 1,
+   "explanation": "Choosing not to add controls because the risk is low and cost of treatment exceeds benefit, while documenting an owner and review, is risk acceptance. Nothing is shifted, removed or reduced.",
+   "trap": "Mitigation might seem right because the risk is tracked and reviewed, but tracking alone does not reduce likelihood or impact.",
+   "hook": "Know it, own it, watch it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0030",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Judgment",
+   "stem": "An organization is negotiating a contract with a managed security service provider. Leadership wants the provider to bear financial penalties if a breach is caused by the provider's failure to follow agreed controls. Which contract element BEST supports this transfer-oriented goal?",
+   "options": [
+    "An indemnification clause combined with defined SLAs and liability terms",
+    "A statement of work listing the provider's staff names",
+    "A right-to-audit clause with no liability language",
+    "A nondisclosure agreement covering all shared documents"
+   ],
+   "answer": 0,
+   "explanation": "Indemnification and liability terms allocate financial responsibility to the provider, which is how contracts transfer loss. A right-to-audit clause supports assurance but does not shift loss.",
+   "trap": "Right-to-audit seems strong for risk, but it only lets you verify controls rather than move financial liability.",
+   "hook": "To transfer loss, put it in the liability clause.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0031",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Comparison",
+   "stem": "A manager asks to bypass the password-length requirement for a single batch-processing service account whose application cannot accept more than 12 characters. The governance board agrees to remove that account from the password-length standard permanently, noting that the account is non-interactive, vaulted, and restricted by IP. What has the board granted?",
+   "options": [
+    "A temporary exception",
+    "A compensating audit finding",
+    "A risk transfer",
+    "An exemption"
+   ],
+   "answer": 3,
+   "explanation": "Removing the account from the scope of the requirement on an ongoing basis is an exemption. A temporary exception would carry an expiry and remediation plan.",
+   "trap": "Exception is tempting because it is the more familiar term, but the permanent removal from scope is what marks an exemption.",
+   "hook": "Exemption leaves the rule; exception borrows time.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0032",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Judgment",
+   "stem": "During quarterly review, a risk owner sees that a previously accepted risk now has a new exploit publicly available (CVE listed in CISA KEV) for the affected web server on TCP 8443. What should the risk owner do FIRST?",
+   "options": [
+    "Reassess the risk and revisit the acceptance decision with updated likelihood",
+    "Delete the risk register entry because the risk is now known",
+    "Continue the acceptance until the next annual review",
+    "Purchase additional cyber insurance immediately"
+   ],
+   "answer": 0,
+   "explanation": "Acceptance depends on the risk staying within appetite, so changed conditions such as active exploitation require reassessment. Buying insurance is a possible later transfer option but is not the first step.",
+   "trap": "Insurance appeals as a quick fix, but the decision must first be based on the updated risk assessment.",
+   "hook": "Conditions change, so must decisions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0033",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Scenario",
+   "stem": "A company's cyber insurance renewal questionnaire asks whether EDR is deployed on all endpoints. Asset inventory shows 1,200 endpoints, but the EDR console reports 1,020 agents checking in. The CISO is asked to sign the attestation. What is the BEST action?",
+   "options": [
+    "Ask the insurer to waive the EDR requirement without disclosure",
+    "Remove the 180 endpoints from the inventory so the numbers match",
+    "Remediate or document the 180-endpoint gap and answer the questionnaire accurately",
+    "Sign the attestation as written, since most endpoints are covered"
+   ],
+   "answer": 2,
+   "explanation": "Accurate representation is essential because material misstatements can void coverage. Fixing or disclosing the gap protects the transfer benefit; altering inventory hides the problem.",
+   "trap": "Signing because most endpoints are covered is tempting, but a misrepresentation can lead to claim denial.",
+   "hook": "Insurance runs on honest answers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0034",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST distinguishes risk mitigation from risk transfer?",
+   "options": [
+    "Mitigation removes the risky activity, while transfer documents the risk and moves on",
+    "Mitigation reduces likelihood or impact through controls, while transfer shifts some financial consequence to another party",
+    "Mitigation shifts financial consequence to another party, while transfer applies technical controls",
+    "Mitigation and transfer both leave the organization with no residual risk"
+   ],
+   "answer": 1,
+   "explanation": "Mitigation uses controls to lower likelihood or impact; transfer, such as insurance or contracts, shifts financial loss while the organization still carries other consequences. Removing the activity is avoidance.",
+   "trap": "The reversed definition is tempting because both strategies involve spending money to handle risk.",
+   "hook": "Mitigate to shrink it, transfer to share it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0035",
+   "domain": 5,
+   "topic": "Risk management strategies",
+   "tags": [
+    "Risk management strategies"
+   ],
+   "style": "Judgment",
+   "stem": "A SaaS startup's board sets a risk appetite statement saying no single risk above $250,000 expected annual loss may remain untreated. A risk with an ALE of $600,000 has a mitigation that would reduce it to $200,000 for $50,000 per year, and the cheapest alternative is a cyber insurance policy covering $500,000 with a $100,000 deductible at $120,000 per year. Which choice BEST fits the board's statement and cost-effectiveness?",
+   "options": [
+    "Implement the mitigation, which brings the risk within appetite at the lowest cost",
+    "Buy the insurance policy, since it costs more and so provides more protection",
+    "Accept the risk, since both options cost money",
+    "Avoid the risk by exiting the market in which the SaaS operates"
+   ],
+   "answer": 0,
+   "explanation": "The mitigation lowers ALE from $600,000 to $200,000, within the $250,000 limit, for only $50,000 a year, which is cheaper than the insurance. Acceptance would leave the risk above appetite.",
+   "trap": "Insurance seems safer because it is a larger spend with a large payout, but it costs more and does not reduce the underlying likelihood.",
+   "hook": "Pick the cheapest treatment that fits appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0036",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's BIA shows that the patient scheduling database can lose no more than 15 minutes of transactions without harming operations. The infrastructure team is choosing a replication design. Which metric does the 15-minute figure define?",
+   "options": [
+    "Maximum tolerable downtime (MTD)",
+    "Recovery time objective (RTO)",
+    "Recovery point objective (RPO)",
+    "Mean time to repair (MTTR)"
+   ],
+   "answer": 2,
+   "explanation": "RPO defines the maximum acceptable amount of data loss measured in time, so it drives backup or replication frequency. RTO is about how long restoration may take, not how much data can be lost.",
+   "trap": "Candidates pick RTO because any time value on a recovery question feels like the recovery time objective.",
+   "hook": "RPO = how far back you can afford to roll the clock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0037",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "An e-commerce company's BIA states that the order-processing system must be restored within 2 hours of an outage, and the business accepts losing up to 30 minutes of orders. Nightly tape backups are currently the only protection. Which finding is MOST accurate?",
+   "options": [
+    "The backup strategy meets both objectives because backups are taken every day",
+    "The backup strategy meets the RTO but fails the MTBF requirement",
+    "The backup strategy exceeds the RPO because tape is faster than disk-based replication",
+    "The backup strategy cannot meet the RPO because the data loss window would be up to about 24 hours"
+   ],
+   "answer": 3,
+   "explanation": "Nightly backups mean up to roughly 24 hours of data could be lost, far beyond the 30-minute RPO. More frequent backups, journaling, or replication are needed. Daily backups do not satisfy a 30-minute tolerance.",
+   "trap": "People assume that having any regular backup satisfies the requirement without comparing backup interval to the RPO.",
+   "hook": "Backup interval must be shorter than the RPO.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0038",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which statement correctly distinguishes MTBF from MTTR?",
+   "options": [
+    "MTBF defines the maximum acceptable data loss, while MTTR defines the maximum acceptable downtime",
+    "MTBF measures the average time between failures of a repairable system, while MTTR measures the average time needed to restore it after a failure",
+    "MTBF applies only to software, while MTTR applies only to hardware",
+    "MTBF measures the average time to restore a system, while MTTR measures the average time between failures"
+   ],
+   "answer": 1,
+   "explanation": "MTBF is a reliability metric (uptime between failures), and MTTR is a maintainability metric (time to repair). The swapped definition is a common mix-up, and the RPO/RTO definitions describe different objectives.",
+   "trap": "The swapped definition is tempting because both acronyms start with 'mean time' and are easy to reverse.",
+   "hook": "MTBF = how long it runs; MTTR = how long it takes to fix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0039",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Judgment",
+   "stem": "A storage array vendor reports that a disk model has an MTBF of 600,000 hours. An analyst states that any individual disk will therefore run for about 68 years without failing. What is the BEST response?",
+   "options": [
+    "The statement is correct because MTBF is the guaranteed lifespan of a component",
+    "MTBF is a statistical average across a population of devices and does not guarantee the lifespan of any single disk",
+    "The statement is wrong because MTBF only measures the time to repair a disk",
+    "The statement is correct as long as the disk is covered by a warranty"
+   ],
+   "answer": 1,
+   "explanation": "MTBF is a population-based statistical estimate of failure rate, not a guaranteed service life for one unit. It helps plan for spares and redundancy, but individual disks can fail much sooner.",
+   "trap": "The large number looks like a lifespan, so candidates treat MTBF as a guarantee.",
+   "hook": "MTBF is a fleet average, not a promise.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0040",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Judgment",
+   "stem": "During a BIA workshop, the payroll application owner says the system must be back within 8 hours, but finance leadership says that an outage lasting more than 4 hours would cause missed legal wage deadlines and regulatory penalties. The documented maximum tolerable downtime (MTD) is therefore 4 hours. Which RTO is MOST appropriate to set?",
+   "options": [
+    "Less than 4 hours, leaving time for validation before the MTD is reached",
+    "Greater than 4 hours, because RTO can exceed MTD if approved",
+    "Exactly 8 hours, as requested by the application owner",
+    "Equal to the MTTR of the current hardware"
+   ],
+   "answer": 0,
+   "explanation": "The RTO must be shorter than the MTD so the business is back in operation, including testing and validation, before the outage becomes unacceptable. An 8-hour RTO would exceed the MTD.",
+   "trap": "Deferring to the application owner's 8 hours is tempting, but it exceeds the business-defined tolerance.",
+   "hook": "RTO must finish before MTD hits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0041",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Process",
+   "stem": "A BIA produced the following list of systems after an outage. In what order should recovery be performed, given the stated dependencies?\n\n- Customer web portal (RTO 4 h) - depends on DNS and database\n- Internal DNS/Active Directory (RTO 1 h) - no dependencies\n- Orders database (RTO 2 h) - depends on DNS/AD\n- Marketing blog (RTO 72 h) - depends on DNS",
+   "options": [
+    "Customer web portal, orders database, DNS/AD, marketing blog",
+    "Marketing blog, DNS/AD, orders database, customer web portal",
+    "DNS/AD, orders database, customer web portal, marketing blog",
+    "Orders database, customer web portal, DNS/AD, marketing blog"
+   ],
+   "answer": 2,
+   "explanation": "Recovery follows both criticality (shortest RTO) and dependencies: foundational services come first, then the database, then the portal that relies on them, and finally low-priority systems. Restoring the portal before its dependencies would leave it unusable.",
+   "trap": "Candidates put the customer-facing portal first because it seems most visible, ignoring that it depends on other services.",
+   "hook": "Restore the foundation before the front door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0042",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A company's recovery plan lists a database server with an MTTR of 6 hours for hardware replacement, but the BIA sets an RTO of 1 hour for the database. Which action BEST closes this gap?",
+   "options": [
+    "Document the gap and accept it without changes",
+    "Increase the backup retention period to 90 days",
+    "Raise the MTBF target in the vendor contract",
+    "Implement a high-availability cluster with automatic failover to a standby node"
+   ],
+   "answer": 3,
+   "explanation": "A clustered standby with automatic failover lets service resume within the RTO regardless of how long physical repair takes. Longer retention does not reduce downtime, and merely documenting the gap leaves the risk unmanaged.",
+   "trap": "Raising MTBF seems to reduce outages, but it does not shorten restoration time once a failure occurs.",
+   "hook": "If repair is slower than the RTO, fail over instead of fixing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0043",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Calculation",
+   "stem": "A system has an MTBF of 950 hours and an MTTR of 50 hours. Using the common formula Availability = MTBF / (MTBF + MTTR), what is its approximate availability?",
+   "options": [
+    "90%",
+    "99.5%",
+    "98%",
+    "95%"
+   ],
+   "answer": 3,
+   "explanation": "950 / (950 + 50) = 950 / 1000 = 0.95, or 95%. The other values result from miscalculating the denominator or using only MTTR.",
+   "trap": "Some candidates compute 1 - (50/500) or misuse the denominator and land on 90%.",
+   "hook": "Uptime divided by uptime plus repair.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0044",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Calculation",
+   "stem": "An analyst reviews this excerpt from a disaster recovery test report:\n\n  Failover initiated: 02:00\n  Service restored and validated: 04:45\n  Last replicated transaction timestamp: 01:50\n  Outage began: 01:58\n\nThe BIA specifies an RTO of 3 hours and an RPO of 15 minutes. What does the test show?",
+   "options": [
+    "The RTO was missed because recovery began after the outage started",
+    "Both objectives were met: about 2 h 47 min of downtime from outage start and about 8 min of data loss",
+    "The RTO was met but the RPO was missed because data loss exceeded 15 minutes",
+    "The RPO was missed because the last replicated transaction predates the failover"
+   ],
+   "answer": 1,
+   "explanation": "Downtime ran from 01:58 to 04:45, about 2 h 47 min, under the 3-hour RTO. Data from 01:50 to 01:58 was lost, about 8 minutes, under the 15-minute RPO. Both measures are taken relative to the outage, not the failover command.",
+   "trap": "Measuring data loss from the failover time (10 minutes would still pass, but 02:00 to 04:45 as the only window misleads) leads people to misjudge the RTO or RPO.",
+   "hook": "Measure from the outage, not from the button press.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0045",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which BIA output is MOST directly used to decide the order in which systems are restored after a major disruption?",
+   "options": [
+    "Prioritized list of critical functions with their RTOs and dependencies",
+    "Vulnerability scan results for each server",
+    "Annual loss expectancy for each asset",
+    "Vendor-published MTBF figures for network hardware"
+   ],
+   "answer": 0,
+   "explanation": "A BIA identifies critical functions, their recovery time requirements, and dependencies, which together define recovery priorities. ALE supports risk analysis cost decisions but does not set restoration order.",
+   "trap": "ALE is tempting because it is a quantitative output, but it supports cost-benefit analysis rather than sequencing recovery.",
+   "hook": "BIA answers what comes back first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0046",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Judgment",
+   "stem": "A SaaS provider's analyst finds that the customer billing system and the internal wiki are both currently assigned the same recovery tier. Interviews show billing outages cost $40,000 per hour in lost revenue, while wiki outages cause minor inconvenience. What should the analyst do FIRST?",
+   "options": [
+    "Lower the billing RPO target to match the wiki",
+    "Wait until the next annual penetration test to revisit the tiers",
+    "Re-evaluate the tiers using BIA impact data and assign billing a shorter RTO and higher priority",
+    "Move the wiki to the highest tier to match billing"
+   ],
+   "answer": 2,
+   "explanation": "Recovery tiers should reflect business impact quantified by the BIA, so billing warrants a stricter RTO and higher priority. Raising the wiki's tier wastes recovery resources, and delaying leaves a known mismatch.",
+   "trap": "Raising the wiki to match billing feels safe, but it ignores prioritizing resources by impact.",
+   "hook": "Spend recovery dollars where downtime costs dollars.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0047",
+   "domain": 5,
+   "topic": "Business impact analysis",
+   "tags": [
+    "Business impact analysis"
+   ],
+   "style": "Comparison",
+   "stem": "Compare the following recovery site options. Which one BEST fits a system with an RTO of 30 minutes and an RPO near zero?",
+   "options": [
+    "Warm site with weekly data restores",
+    "Cold site with offsite tape storage",
+    "Hot site with real-time data replication",
+    "Reciprocal agreement with a partner company"
+   ],
+   "answer": 2,
+   "explanation": "A hot site with synchronous or near-real-time replication provides fast failover and minimal data loss. Warm and cold sites require setup and data restoration that would exceed a 30-minute RTO and near-zero RPO.",
+   "trap": "A warm site is tempting because it balances cost, but weekly restores cannot meet a near-zero RPO.",
+   "hook": "Tight RTO and RPO point to hot.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0048",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Scenario",
+   "stem": "A company is onboarding a SaaS payroll provider that will store employee Social Security numbers. Before signing, the security team wants contractual language that lets the company send its own assessors to examine the provider's controls, facilities, and logs if a breach is suspected. Which contract provision BEST provides this?",
+   "options": [
+    "Right-to-audit clause",
+    "Statement of work milestone schedule",
+    "Service-level agreement uptime guarantee",
+    "Non-disclosure agreement"
+   ],
+   "answer": 0,
+   "explanation": "A right-to-audit clause gives the customer contractual authority to inspect or have a third party inspect the vendor's controls and records. An SLA defines performance targets such as availability but does not grant inspection rights.",
+   "trap": "Candidates pick the SLA because it is the main security-and-performance contract document, but it only measures service levels.",
+   "hook": "No audit right, no inspection rights.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0049",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Judgment",
+   "stem": "During vendor selection for a managed SOC, the procurement lead discovers that the CISO's spouse is a minority owner of the highest-scoring bidder. What should happen FIRST?",
+   "options": [
+    "Require the vendor to sign a stricter NDA",
+    "Disclose the relationship and have the CISO recused from the evaluation and selection decision",
+    "Disqualify all other bidders to avoid a protest",
+    "Proceed because the vendor scored highest on objective criteria"
+   ],
+   "answer": 1,
+   "explanation": "A conflict of interest must be disclosed and the conflicted person removed from the decision to preserve impartiality. Strong scores do not remove the appearance or risk of bias, and an NDA addresses confidentiality, not conflict of interest.",
+   "trap": "Proceeding on the objective score is tempting because the numbers look fair, but the conflict still taints the process.",
+   "hook": "Conflict found? Disclose and recuse.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0050",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Comparison",
+   "stem": "A security analyst reviewing a prospective cloud vendor receives a SOC 2 Type I report. The vendor will process regulated data for three years. Which limitation of this report should the analyst raise?",
+   "options": [
+    "It cannot be shared with customers under any circumstances",
+    "It validates only physical security of the data center",
+    "It covers only financial reporting controls",
+    "It only evaluates control design at a single point in time, not operating effectiveness over a period"
+   ],
+   "answer": 3,
+   "explanation": "A SOC 2 Type I report assesses the suitability of control design at a specific date, whereas Type II tests operating effectiveness over a period. Type I is not limited to physical controls or financial reporting.",
+   "trap": "Candidates assume any SOC 2 report proves controls work over time, but only Type II tests that.",
+   "hook": "Type I is a snapshot; Type II is a film.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0051",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Definition",
+   "stem": "A firm is evaluating a new vendor and sends a spreadsheet of several hundred questions about the vendor's policies, encryption, incident response, and subcontractors. Which term describes this document?",
+   "options": [
+    "Business partnership agreement",
+    "Security questionnaire used for due diligence",
+    "Memorandum of understanding",
+    "Rules of engagement"
+   ],
+   "answer": 1,
+   "explanation": "Vendor security questionnaires are a standard due diligence tool for assessing a third party's controls before and during the relationship. An MOU states intent between parties, and rules of engagement define penetration test scope.",
+   "trap": "Rules of engagement sounds like a formal assessment document, but it governs pen test boundaries, not vendor evaluation.",
+   "hook": "Questionnaire first, contract second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0052",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's build server pulls an open-source library during compilation. Output from a dependency scan shows:\n\n$ npm audit\nlogger-utils  <2.4.1\nSeverity: critical\nRemote code execution - https://github.com/advisories/GHSA-xxxx\nfix available via npm update\n\nThe library is a transitive dependency of a commercial vendor SDK. Which artifact would BEST help the team quickly identify every product affected by components like this?",
+   "options": [
+    "A business impact analysis",
+    "A data flow diagram of the finance network",
+    "A software bill of materials (SBOM)",
+    "A service-level agreement"
+   ],
+   "answer": 2,
+   "explanation": "An SBOM lists the components and dependencies in software, letting teams map vulnerable libraries to affected products. A BIA prioritizes business functions and does not enumerate software components.",
+   "trap": "A data flow diagram seems helpful for tracing exposure, but it does not list software libraries.",
+   "hook": "SBOM: the ingredients label for software.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0053",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Definition",
+   "stem": "Which activity is MOST characteristic of supply chain analysis for hardware procurement?",
+   "options": [
+    "Comparing the vendor's price against competitors",
+    "Reviewing the vendor's marketing materials for feature claims",
+    "Measuring the vendor's average ticket resolution time",
+    "Verifying the provenance of components and checking for counterfeit or tampered parts from upstream suppliers"
+   ],
+   "answer": 3,
+   "explanation": "Supply chain analysis examines upstream suppliers, provenance, and integrity of components to detect counterfeit or tampered goods. Ticket times and pricing relate to service quality and cost, not supply chain risk.",
+   "trap": "Ticket resolution time feels like vendor assessment, but it measures support performance, not supplier integrity.",
+   "hook": "Know where every part came from.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0054",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital plans to use a third-party billing processor that will handle protected health information. Which document BEST establishes the processor's legal obligation to safeguard that data?",
+   "options": [
+    "A business associate agreement (BAA)",
+    "A bill of sale",
+    "A work order for onsite cabling",
+    "A memorandum of agreement on marketing"
+   ],
+   "answer": 0,
+   "explanation": "Under HIPAA, a covered entity must have a business associate agreement with vendors handling PHI, defining safeguards and breach duties. The other documents do not impose HIPAA-required obligations.",
+   "trap": "Candidates choose a generic MOA because it sounds formal, but only a BAA satisfies the HIPAA requirement.",
+   "hook": "PHI vendor? Get the BAA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0055",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Judgment",
+   "stem": "After a vendor contract is signed, which action BEST supports ongoing third-party risk management?",
+   "options": [
+    "A single assessment performed at onboarding",
+    "Continuous monitoring with periodic reassessment and review of updated attestations",
+    "Relying solely on the vendor's self-reported satisfaction surveys",
+    "Waiting for a breach notification before reviewing the vendor"
+   ],
+   "answer": 1,
+   "explanation": "Vendor risk changes over time, so continuous monitoring and periodic reassessment catch new weaknesses. A one-time onboarding assessment becomes stale and misses later changes.",
+   "trap": "A thorough onboarding assessment feels sufficient, but risk posture drifts after signing.",
+   "hook": "Vendor risk is a lifecycle, not a checkbox.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0056",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer's vendor risk team found that a payment gateway provider uses a fourth-party hosting company in another country. The retailer has no contract with that hosting company. What risk does this BEST illustrate?",
+   "options": [
+    "Fourth-party risk that must be addressed through flow-down requirements in the gateway contract",
+    "Shadow IT within the retailer's network",
+    "Insider threat from the retailer's employees",
+    "Zero-day exposure in the retailer's firewall"
+   ],
+   "answer": 0,
+   "explanation": "Subcontractors of a vendor create fourth-party risk, which the retailer manages by requiring the primary vendor to flow down security obligations and disclose subprocessors. Shadow IT refers to unapproved internal technology use, not vendor subcontractors.",
+   "trap": "Shadow IT is tempting because the hosting is unmanaged by the retailer, but it was chosen by the vendor, not retailer staff.",
+   "hook": "Your vendor's vendor is still your risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0057",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Judgment",
+   "stem": "Two vendors score equally on security controls. One has a clear history of timely breach notification, ISO/IEC 27001 certification, and a contract allowing audits. The other offers a lower price but refuses audit rights. Which selection approach is MOST aligned with sound vendor risk management?",
+   "options": [
+    "Select the cheaper vendor and plan to accept the audit refusal",
+    "Select by coin flip since the control scores are equal",
+    "Select the vendor that accepts audit rights and has an independent certification, weighing risk alongside cost",
+    "Select neither and build every service in-house"
+   ],
+   "answer": 2,
+   "explanation": "Risk-based selection weighs cost against transparency, certification, and contractual oversight; refusing audit rights removes a key assurance mechanism. Cost alone should not outweigh missing oversight for sensitive services.",
+   "trap": "The lower price is tempting when scores are equal, but it hides the loss of verification ability.",
+   "hook": "Cheap but unauditable is costly later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0058",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Process",
+   "stem": "A vendor's contract is being renewed. The risk team wants a document that details how quickly the vendor must notify the company of a security incident, such as within 24 hours of confirmation. Where should this requirement BEST be specified?",
+   "options": [
+    "In the vendor's public website privacy banner",
+    "In the customer's acceptable use policy for employees",
+    "In an internal wiki page maintained by the vendor's help desk",
+    "In the contract's security and incident notification terms"
+   ],
+   "answer": 3,
+   "explanation": "Binding notification timelines must be written into the contract so they are enforceable. Internal vendor documents and the customer's own AUP do not create enforceable obligations on the vendor.",
+   "trap": "The customer's AUP seems relevant since it is a policy document, but it governs the customer's users, not the vendor.",
+   "hook": "If it isn't in the contract, it isn't enforceable.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0059",
+   "domain": 5,
+   "topic": "Third-party risk assessment",
+   "tags": [
+    "Third-party risk assessment"
+   ],
+   "style": "Judgment",
+   "stem": "A company wants to verify that a prospective software vendor's claims about secure development are accurate before purchase. Which activity provides the MOST independent evidence?",
+   "options": [
+    "Reviewing results of a third-party penetration test and independent audit report",
+    "Accepting a signed statement from the vendor's account manager",
+    "Reading the vendor's sales datasheet",
+    "Reviewing customer testimonials on the vendor's site"
+   ],
+   "answer": 0,
+   "explanation": "Independent assessments provide objective evidence validated by a party without a stake in the sale. Vendor-authored marketing and testimonials are self-serving and unverified.",
+   "trap": "A signed statement from the account manager looks formal, but it is still the vendor's own unverified assertion.",
+   "hook": "Trust, but verify independently.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0060",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "A hosting provider's contract promises 99.95% monthly availability for the company's production VPN concentrator. The agreement states that if uptime falls below that figure, the company receives a 10% credit on the monthly fee. Which agreement type contains these terms?",
+   "options": [
+    "Memorandum of understanding (MOU)",
+    "Non-disclosure agreement (NDA)",
+    "Service level agreement (SLA)",
+    "Business partners agreement (BPA)"
+   ],
+   "answer": 2,
+   "explanation": "An SLA defines measurable service targets such as uptime and the remedies, like credits, when they are missed. An MOU describes shared intentions at a high level and does not normally include enforceable metrics and penalties.",
+   "trap": "Candidates pick MOU because it sounds like a formal agreement between two parties, but it lacks measurable performance terms.",
+   "hook": "Uptime numbers and credits mean SLA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0061",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Judgment",
+   "stem": "A security consultant is about to receive network diagrams and firewall rule exports from a prospective client before any contract is signed. The client wants to ensure this information is not disclosed to third parties. Which document should be executed FIRST?",
+   "options": [
+    "Service level agreement (SLA)",
+    "Non-disclosure agreement (NDA)",
+    "Statement of work (SOW)",
+    "Master service agreement (MSA)"
+   ],
+   "answer": 1,
+   "explanation": "An NDA legally restricts disclosure of confidential information and is typically signed before sensitive details are shared. An MSA or SOW governs the commercial and work terms and can be negotiated afterward.",
+   "trap": "The MSA is tempting because it is the main contract, but it is not needed to protect information shared during pre-contract discussions.",
+   "hook": "Secrets before scope: sign the NDA first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0062",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "A company has an MSA with a penetration testing firm. For a new engagement, the security manager needs a document that lists the in-scope IP ranges 10.20.0.0/16, the testing window, the deliverables, and the fee. Which document should be created?",
+   "options": [
+    "Memorandum of agreement (MOA)",
+    "Business partners agreement (BPA)",
+    "Non-disclosure agreement (NDA)",
+    "Work order or statement of work (WO/SOW)"
+   ],
+   "answer": 3,
+   "explanation": "A WO/SOW defines the specifics of a single project, including scope, schedule, deliverables, and cost, under the umbrella of the existing MSA. An MOA is a more formal statement of mutual responsibilities and is not used to detail project tasks.",
+   "trap": "The NDA is tempting because pen tests involve sensitive data, but an NDA does not define scope or deliverables.",
+   "hook": "MSA sets the rules; SOW sets the job.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0063",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between a master service agreement (MSA) and a work order (WO)?",
+   "options": [
+    "The MSA sets general terms reused across projects, while each WO defines the specifics of an individual engagement",
+    "The MSA is a non-binding statement of intent, while each WO is a legally binding contract",
+    "The MSA is signed only after all work orders are completed, to close out the relationship",
+    "The MSA lists technical uptime metrics, while each WO defines the penalties for breach"
+   ],
+   "answer": 0,
+   "explanation": "An MSA establishes baseline terms such as payment, liability, and confidentiality so future work can be added quickly through WOs or SOWs. The other options misstate the purpose and timing of these documents.",
+   "trap": "Many choose the uptime and penalties option because they confuse the MSA with an SLA.",
+   "hook": "MSA is the frame; WO is the picture.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0064",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "Two government agencies agree to share threat intelligence indicators. They want a formal, documented statement of each party's responsibilities and the expected actions, but they do not need financial terms or a strictly enforceable contract. Which document BEST fits?",
+   "options": [
+    "Work order (WO)",
+    "Master service agreement (MSA)",
+    "Memorandum of understanding (MOU)",
+    "Service level agreement (SLA)"
+   ],
+   "answer": 2,
+   "explanation": "An MOU records mutual intent and general responsibilities, often between organizations without a commercial relationship, and is typically less binding. An SLA would focus on measurable service levels and remedies, which the agencies do not need.",
+   "trap": "The SLA appeals to those who think any documented service exchange requires measurable targets.",
+   "hook": "MOU: we agree on the direction, not the dollars.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0065",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Definition",
+   "stem": "Which agreement is typically used when two organizations form a partnership and need to define each partner's ownership, profit and loss sharing, decision-making authority, and obligations?",
+   "options": [
+    "Service level agreement (SLA)",
+    "Non-disclosure agreement (NDA)",
+    "Statement of work (SOW)",
+    "Business partners agreement (BPA)"
+   ],
+   "answer": 3,
+   "explanation": "A BPA governs the relationship between business partners, including their roles, financial arrangements, and responsibilities. An SOW only describes work for a specific project and does not establish the partnership structure.",
+   "trap": "The SOW is tempting because it lists duties, but it covers a project and not the partnership itself.",
+   "hook": "BPA: who owns, who owes, who decides.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0066",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "A SaaS vendor's quarterly report shows its help desk responded to priority-1 tickets in an average of 6 hours. The contract requires a 1-hour response. The customer wants to use the contract to demand remediation. Which document should the customer review FIRST?",
+   "options": [
+    "The memorandum of understanding (MOU)",
+    "The service level agreement (SLA)",
+    "The non-disclosure agreement (NDA)",
+    "The business partners agreement (BPA)"
+   ],
+   "answer": 1,
+   "explanation": "The SLA contains the response-time commitments and the remedies or escalation paths for missing them. An MOU is generally non-binding and would not hold the vendor to a 1-hour metric.",
+   "trap": "The MOU is tempting because it also documents a relationship, but it rarely carries enforceable performance metrics.",
+   "hook": "Missed the metric? Open the SLA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0067",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "During an incident, a contractor on a six-month engagement posts screenshots of the customer's internal SIEM dashboard, showing hostnames and alert details, to a public forum. Which agreement would MOST directly give the customer legal grounds to act?",
+   "options": [
+    "Non-disclosure agreement (NDA)",
+    "Service level agreement (SLA)",
+    "Memorandum of agreement (MOA)",
+    "Work order (WO)"
+   ],
+   "answer": 0,
+   "explanation": "The NDA specifically prohibits sharing confidential information and provides legal recourse for violations. A work order defines tasks and fees, and does not generally address confidentiality breaches.",
+   "trap": "The work order is tempting because it governs the contractor's engagement, but it does not typically restrict disclosure.",
+   "hook": "Leaked it? NDA bites.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0068",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY difference between a memorandum of agreement (MOA) and a memorandum of understanding (MOU)?",
+   "options": [
+    "An MOA applies only between an organization and its employees, while an MOU applies to vendors",
+    "An MOA is more formal and expresses a stronger commitment to specific responsibilities than an MOU",
+    "An MOA covers only technical uptime metrics, while an MOU covers legal liability",
+    "An MOA is an informal verbal agreement, while an MOU must be written and notarized"
+   ],
+   "answer": 1,
+   "explanation": "An MOA records mutual responsibilities with a more binding and formal tone, whereas an MOU generally outlines shared intent and is often less binding. The other options invent restrictions that do not exist.",
+   "trap": "Candidates choose the informal-verbal option because they assume the document with the lighter name is more casual in form, but both are written.",
+   "hook": "MOU is a handshake on paper; MOA is a firmer grip.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0069",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Judgment",
+   "stem": "A company is onboarding a managed security service provider (MSSP) for 24x7 SOC monitoring. The legal team wants one document that sets payment terms, liability limits, and dispute resolution that will cover this engagement and any future ones, such as a later incident response retainer. Which document BEST meets this need?",
+   "options": [
+    "Statement of work (SOW)",
+    "Non-disclosure agreement (NDA)",
+    "Memorandum of understanding (MOU)",
+    "Master service agreement (MSA)"
+   ],
+   "answer": 3,
+   "explanation": "An MSA sets reusable commercial and legal terms so that later projects need only a new SOW or WO. An SOW would need to be rewritten with these terms for each project, which defeats the goal.",
+   "trap": "The SOW is tempting because it is tied to the specific MSSP service, but it is not meant to carry general terms for future work.",
+   "hook": "One MSA, many SOWs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0070",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Scenario",
+   "stem": "A vendor risk analyst reviewing a cloud provider's contract finds this clause: \"Provider shall restore service within 4 hours of a Severity 1 outage; failure to do so entitles Customer to a 15% fee credit.\" Which element of the agreement does this clause represent?",
+   "options": [
+    "A project deliverable schedule, typical of a SOW",
+    "A confidentiality restriction, typical of an NDA",
+    "A service level objective with a defined remedy, typical of an SLA",
+    "A partnership profit-sharing term, typical of a BPA"
+   ],
+   "answer": 2,
+   "explanation": "A restoration time with a financial remedy is a classic SLA term. A SOW lists deliverables and schedules for a project, but does not usually define ongoing service targets and credits.",
+   "trap": "The SOW option tempts because it also contains timelines, but those are project milestones rather than ongoing service commitments.",
+   "hook": "Time target plus credit equals SLA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0071",
+   "domain": 5,
+   "topic": "Agreement types",
+   "tags": [
+    "Agreement types"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following would an organization MOST likely include in a statement of work for a vulnerability assessment engagement?",
+   "options": [
+    "General payment, liability, and dispute terms applicable to all future engagements",
+    "Perpetual restrictions on discussing any information learned during the engagement",
+    "Scan scope, testing schedule, deliverables, and acceptance criteria",
+    "Ownership percentages and profit distribution between the two firms"
+   ],
+   "answer": 2,
+   "explanation": "A SOW describes the specifics of a single project such as scope, schedule, deliverables, and how completion is accepted. General payment and liability terms belong in an MSA, and confidentiality restrictions belong in an NDA.",
+   "trap": "The general terms option is tempting because those items appear in contracts, but they belong in the MSA that sits above the SOW.",
+   "hook": "SOW answers: what, when, and done how?",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0072",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Definition",
+   "stem": "A company is onboarding a penetration testing firm to assess its customer portal. Legal wants a document that defines the in-scope IP ranges, permitted testing hours, prohibited techniques such as denial of service, and emergency contacts. Which document BEST meets this need?",
+   "options": [
+    "Non-disclosure agreement",
+    "Service level agreement",
+    "Memorandum of understanding",
+    "Rules of engagement"
+   ],
+   "answer": 3,
+   "explanation": "Rules of engagement define scope, timing, allowed and prohibited techniques, and contacts for a test. An SLA covers service performance targets, not testing boundaries.",
+   "trap": "Service level agreement is tempting because it is a vendor contract, but it governs performance metrics rather than testing limits.",
+   "hook": "Rules of engagement draw the lines before the first packet is sent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0073",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Judgment",
+   "stem": "During an authorized external penetration test, the tester discovers that a server at 203.0.113.50 is exploitable. The server is not listed in the signed scope, but it appears to belong to the same organization. What should the tester do FIRST?",
+   "options": [
+    "Stop and notify the designated client contact for scope clarification",
+    "Run a passive scan only and add the server to the final report as in scope",
+    "Exploit the server to demonstrate impact and report it afterward",
+    "Ignore the server and omit it from all reporting"
+   ],
+   "answer": 0,
+   "explanation": "Testing outside the documented scope is unauthorized, so the tester must pause and get written clarification or an amendment. Passive scanning still touches an unauthorized asset and does not resolve the authority question.",
+   "trap": "Exploiting to show impact is tempting because it seems helpful, but it exceeds authorization and may involve assets the client does not own.",
+   "hook": "Not in scope, not in play: ask first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0074",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Judgment",
+   "stem": "A hosting provider supplies infrastructure for a payment application. The security team wants ongoing assurance that the provider maintains its controls between annual contract reviews. Which approach provides the BEST continuous vendor monitoring?",
+   "options": [
+    "Performing a vendor risk assessment only after an incident",
+    "Reviewing the provider's current third-party audit reports and security ratings on a recurring schedule",
+    "Requiring a one-time questionnaire at onboarding only",
+    "Relying on the provider's marketing claims about security"
+   ],
+   "answer": 1,
+   "explanation": "Recurring review of independent audit reports (such as SOC 2) and security ratings gives ongoing evidence of control health. A one-time questionnaire becomes stale and shows only a point-in-time view.",
+   "trap": "The onboarding questionnaire is tempting because it is a formal due diligence step, but it is not ongoing monitoring.",
+   "hook": "Vendor trust expires; re-verify on a schedule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0075",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst reviews a vendor's remote-access log:\n\n2026-11-02 02:14:09 user=vend_support src=198.51.100.23 action=RDP_LOGIN target=db-prod-01 result=success\n2026-11-02 02:31:44 user=vend_support src=198.51.100.23 action=FILE_EXPORT target=customers.csv size=1.8GB\n\nThe contract permits vendor access only to the ticketing server during business hours with an approved change request. Which finding is MOST accurate?",
+   "options": [
+    "The activity only needs to be noted at the next annual review",
+    "The activity is a false positive because RDP is an approved protocol",
+    "The activity is acceptable because the login succeeded using valid credentials",
+    "The vendor violated the agreed access terms and the activity should be escalated as a potential incident"
+   ],
+   "answer": 3,
+   "explanation": "Access to a production database off-hours, outside the permitted system, and with a large data export breaches the contractual access limits and warrants incident escalation. Valid credentials do not equal authorized use.",
+   "trap": "Valid credentials make the login look legitimate, but authentication success does not prove the access was authorized.",
+   "hook": "Valid login does not mean valid access.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0076",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Definition",
+   "stem": "Which clause is MOST appropriate to include in a vendor contract to let the customer verify the vendor's security controls directly?",
+   "options": [
+    "Right-to-audit clause",
+    "Indemnification clause",
+    "Non-compete clause",
+    "Force majeure clause"
+   ],
+   "answer": 0,
+   "explanation": "A right-to-audit clause lets the customer assess or have assessed the vendor's controls and practices. Indemnification addresses liability for losses, not verification.",
+   "trap": "Indemnification is tempting because it is a common security-related clause, but it assigns financial responsibility rather than enabling inspection.",
+   "hook": "Right to audit: trust, then verify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0077",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Scenario",
+   "stem": "A red team engagement is scheduled with an outside firm. The rules of engagement state testing may occur only from 22:00 to 04:00 and that any critical finding must be reported to the client within 2 hours. At 23:30 the testers find an unauthenticated remote code execution flaw on an in-scope server. What should they do?",
+   "options": [
+    "Publish the finding to a vulnerability database to speed remediation",
+    "Pivot to out-of-scope networks to determine the full blast radius",
+    "Notify the client's designated contact within the 2-hour window while continuing within the agreed scope",
+    "Wait until the final report to disclose the finding"
+   ],
+   "answer": 2,
+   "explanation": "The rules of engagement set the reporting timeline for critical findings, so the testers must follow it and remain within scope. Pivoting beyond scope breaches the agreement.",
+   "trap": "Waiting for the final report is tempting because it is the normal deliverable, but it ignores the stated critical-finding notification requirement.",
+   "hook": "Critical finding? Call the contact, keep to the contract.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0078",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Comparison",
+   "stem": "A company wants a vendor agreement that specifies measurable uptime of 99.9 percent and defines credits if the vendor misses it. Which document is MOST appropriate?",
+   "options": [
+    "Business partners agreement",
+    "Service level agreement",
+    "Statement of work",
+    "Acceptable use policy"
+   ],
+   "answer": 1,
+   "explanation": "An SLA defines measurable service targets and remedies such as credits for missed targets. A statement of work describes tasks and deliverables but is not primarily the performance-metric instrument.",
+   "trap": "Statement of work is tempting because it is part of the contract package, but it scopes work rather than setting uptime metrics and penalties.",
+   "hook": "SLA: the numbers and the penalties.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0079",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Process",
+   "stem": "Before granting a new SaaS provider access to employee personal data, the security team wants to evaluate the provider's security posture and identify gaps. Which activity should occur FIRST?",
+   "options": [
+    "Request that the vendor sign an NDA only",
+    "Conduct a vendor risk assessment as part of due diligence",
+    "Sign the contract and assess the vendor after go-live",
+    "Grant temporary access to a test group for evaluation"
+   ],
+   "answer": 1,
+   "explanation": "Due diligence through a vendor risk assessment should precede onboarding so gaps can be addressed or the vendor rejected. An NDA protects confidentiality but does not evaluate security.",
+   "trap": "An NDA is tempting because it is a standard onboarding step, but it does not measure the vendor's controls.",
+   "hook": "Assess before you onboard.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0080",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Scenario",
+   "stem": "A security team uses an external service that reports the following on a key supplier: leaked credentials on paste sites, an expired TLS certificate on vendor.example.com, and open RDP on 3389 at a vendor-owned IP. What type of monitoring is this?",
+   "options": [
+    "Internal vulnerability scanning of vendor systems",
+    "Vendor financial viability review",
+    "Penetration testing under rules of engagement",
+    "Third-party security ratings based on outside-in observation"
+   ],
+   "answer": 3,
+   "explanation": "Security rating services observe publicly visible indicators about a vendor without needing access to its network. Internal scanning would require authorization and access to the vendor's environment.",
+   "trap": "Penetration testing is tempting because findings include exposed services, but no authorized active exploitation is occurring here.",
+   "hook": "Outside-in signals, no permission slip needed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0081",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a master service agreement (MSA) from a statement of work (SOW)?",
+   "options": [
+    "An MSA is a verbal understanding, while an SOW must be notarized",
+    "An MSA applies only to employees, while an SOW applies only to vendors",
+    "An MSA sets the general governing terms, while an SOW defines the specific tasks, deliverables and timelines for a project",
+    "An MSA lists technical test targets, while an SOW sets general legal terms"
+   ],
+   "answer": 2,
+   "explanation": "The MSA establishes the overarching terms so individual projects can be added through SOWs that detail the work. The reversed description is wrong because specific deliverables belong in the SOW.",
+   "trap": "The reversed option is tempting because both documents sound similar and candidates mix up general versus specific.",
+   "hook": "MSA is the umbrella; SOW is the raindrop.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0082",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Process",
+   "stem": "A vendor's contract expires and the relationship ends. The vendor still has a VPN account, an API key and a copy of exported configuration files. Which action BEST reduces the remaining risk?",
+   "options": [
+    "Execute the offboarding process: revoke accounts and keys, and obtain certified return or destruction of data",
+    "Wait for the vendor to contact the company if access is needed",
+    "Leave the accounts disabled but keep the API key active for convenience",
+    "Ask the vendor to promise verbally that it will delete the files"
+   ],
+   "answer": 0,
+   "explanation": "Offboarding should remove all access and confirm data return or destruction under the contract terms. A verbal promise provides no verifiable assurance.",
+   "trap": "The verbal promise is tempting because it seems cooperative, but it creates no evidence or enforceable control.",
+   "hook": "Ending a contract means ending access.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0083",
+   "domain": 5,
+   "topic": "Vendor monitoring and rules of engagement for third parties",
+   "tags": [
+    "Vendor monitoring and rules of engagement for third parties"
+   ],
+   "style": "Judgment",
+   "stem": "A penetration test is about to begin against a hospital's patient scheduling system. Which item should be confirmed in writing BEFORE testing starts to reduce legal risk to the testers?",
+   "options": [
+    "Confirmation that the findings will be published publicly",
+    "The tester's own opinion that the systems are low risk",
+    "Verbal approval from a help desk technician",
+    "Signed authorization from the system owner covering the scope and testing window"
+   ],
+   "answer": 3,
+   "explanation": "Written authorization from someone with authority over the systems protects both parties legally and defines what is permitted. A help desk technician typically lacks authority to approve testing.",
+   "trap": "Verbal approval is tempting because it is quick, but it lacks documentation and the approver may have no authority.",
+   "hook": "No signature, no scan.",
    "rationales": [
     null,
     null,

@@ -2,5 +2,2274 @@
  "bank": "cysa-public",
  "name": "Original CySA+ practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "cysa-d1-g0001",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst reviewing a Terraform plan notices the following block in a pull request for a production environment:\n\nresource \"aws_security_group_rule\" \"db\" {\n  type        = \"ingress\"\n  from_port   = 3306\n  to_port     = 3306\n  protocol    = \"tcp\"\n  cidr_blocks = [\"0.0.0.0/0\"]\n}\n\nWhich action BEST addresses this risk before it reaches production?",
+   "options": [
+    "Configure the WAF to inspect inbound MySQL traffic after deployment",
+    "Apply the change manually in the console so it can be reviewed after deployment",
+    "Increase the logging verbosity on the database instance",
+    "Add a static analysis (policy-as-code) check to the CI/CD pipeline that fails the build on world-open database rules"
+   ],
+   "answer": 3,
+   "explanation": "Scanning IaC templates in the pipeline catches insecure configurations such as 0.0.0.0/0 on port 3306 before deployment (shift left). A WAF inspects HTTP/S traffic and does not fix an exposed MySQL port.",
+   "trap": "Candidates pick the WAF because it sounds like a perimeter control, but it does not apply to raw MySQL traffic and acts only after deployment.",
+   "hook": "Scan the code before the cloud runs the code.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0002",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Judgment",
+   "stem": "An organization notices that servers built from the same template have gradually diverged, with administrators making manual changes directly on production hosts. Which infrastructure as code practice BEST prevents this problem?",
+   "options": [
+    "Mutable infrastructure with weekly manual configuration audits",
+    "Snapshotting each server after every manual change",
+    "Immutable infrastructure, where changes are made in code and hosts are redeployed rather than modified",
+    "Granting all administrators root access to speed up patching"
+   ],
+   "answer": 2,
+   "explanation": "Immutable infrastructure replaces servers from a versioned template instead of altering them, eliminating configuration drift. Manual audits only detect drift after it happens and do not prevent it.",
+   "trap": "Mutable infrastructure with audits is tempting because audits seem like a control, but they detect drift rather than prevent it.",
+   "hook": "Don't patch the pet; replace the cattle.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0003",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst reviews a container scan result and a runtime alert:\n\n$ docker inspect web01 --format '{{.HostConfig.Privileged}}'\ntrue\n\nFalco: Warning Shell spawned in container (user=root container=web01 shell=bash)\n\nWhat is the MOST significant risk indicated by this output?",
+   "options": [
+    "The container image is too large and will degrade performance",
+    "A compromise of the container could lead to escape and control of the host, because it runs in privileged mode",
+    "The container lacks a health check, so orchestration cannot restart it",
+    "The container is using a bridge network instead of an overlay network"
+   ],
+   "answer": 1,
+   "explanation": "A privileged container has nearly all host capabilities and device access, so an attacker with a shell can potentially break out to the host. Network driver and health checks are operational concerns, not the key risk here.",
+   "trap": "Health check or networking answers appeal as common container configuration issues, but neither explains the alert paired with privileged=true.",
+   "hook": "Privileged container, shared fate with the host.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0004",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes a key difference between virtual machines and containers?",
+   "options": [
+    "Containers share the host operating system kernel, while each virtual machine runs its own guest operating system on a hypervisor",
+    "Containers provide stronger isolation than virtual machines because they run closer to the hardware",
+    "Containers require a Type 1 hypervisor, while virtual machines do not",
+    "Containers each include a full guest kernel, while virtual machines share the host kernel"
+   ],
+   "answer": 0,
+   "explanation": "Containers use OS-level virtualization and share the host kernel, whereas VMs have separate guest OSs managed by a hypervisor, which generally gives stronger isolation. The reversed statement is wrong because it swaps the models.",
+   "trap": "Candidates choose the stronger-isolation claim for containers because they are lightweight and fast, confusing efficiency with isolation.",
+   "hook": "VMs bring their own OS; containers borrow the host's kernel.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0005",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A company moves an image-processing function to AWS Lambda. During a review, an analyst finds the function's execution role has the policy AdministratorAccess. Which principle is MOST directly violated?",
+   "options": [
+    "Security through obscurity",
+    "Separation of duties",
+    "Least privilege",
+    "Defense in depth"
+   ],
+   "answer": 2,
+   "explanation": "Granting full administrative permissions to a function that needs only limited access violates least privilege; a compromise of the function would expose the whole account. Separation of duties concerns dividing tasks among people, not scoping a role's permissions.",
+   "trap": "Separation of duties is tempting because it also relates to permissions, but it addresses splitting responsibilities rather than limiting access scope.",
+   "hook": "A tiny function should not hold the keys to the kingdom.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0006",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Definition",
+   "stem": "In a serverless architecture, which security responsibility typically remains with the customer rather than the cloud provider?",
+   "options": [
+    "Patching the underlying host operating system",
+    "Securing the function code and its permissions and dependencies",
+    "Maintaining the physical data center",
+    "Managing the hypervisor that runs the function"
+   ],
+   "answer": 1,
+   "explanation": "Under the shared responsibility model, the customer secures their code, dependencies, identity permissions and data, while the provider manages the OS, hypervisor and hardware. Host patching is the provider's job in serverless.",
+   "trap": "Host OS patching is tempting because it is a customer task on IaaS, but serverless shifts it to the provider.",
+   "hook": "Serverless: you own the code, they own the cloud under it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0007",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Process",
+   "stem": "A SOC analyst sees this Kubernetes audit event:\n\nverb=create resource=pods namespace=kube-system user=system:serviceaccount:dev:build-bot\n\nThe dev team's build-bot account should only deploy to the dev namespace. What should the analyst do FIRST?",
+   "options": [
+    "Treat it as a possible compromised service account, revoke or rotate its token and review its RBAC bindings",
+    "Ignore the event because service accounts are trusted by default",
+    "Delete the kube-system namespace to remove the unauthorized pod",
+    "Upgrade the cluster to the latest version before investigating"
+   ],
+   "answer": 0,
+   "explanation": "A service account from dev creating pods in kube-system indicates over-broad RBAC or token compromise, so contain by revoking credentials and review bindings. Deleting kube-system would destroy the cluster's core components.",
+   "trap": "Upgrading the cluster feels like a security fix, but it does not contain a potentially active compromise.",
+   "hook": "Odd identity, odd namespace: contain the credential first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0008",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Definition",
+   "stem": "A hypervisor administrator discovers that a compromised guest VM was able to read memory belonging to another VM on the same host. Which type of attack does this describe?",
+   "options": [
+    "VM sprawl",
+    "Cross-site scripting",
+    "Snapshot rollback",
+    "VM escape"
+   ],
+   "answer": 3,
+   "explanation": "VM escape occurs when code in a guest breaks isolation to access the hypervisor or other guests. VM sprawl is an uncontrolled growth of VMs and does not involve breaking isolation.",
+   "trap": "VM sprawl sounds like a virtualization risk, but it concerns unmanaged VM proliferation rather than an isolation breach.",
+   "hook": "Escape means the guest left its cell.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0009",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Judgment",
+   "stem": "A developer commits a Dockerfile containing:\n\nENV DB_PASSWORD=Summer2024!\n\nThe image is then pushed to a shared registry. Which remediation is BEST?",
+   "options": [
+    "Change the variable name to something less obvious",
+    "Make the registry repository private and leave the password in place",
+    "Remove the secret from the image, rotate the password, and inject it at runtime from a secrets manager",
+    "Encode the password in Base64 within the Dockerfile"
+   ],
+   "answer": 2,
+   "explanation": "Secrets baked into image layers persist in the image history, so the credential must be rotated and supplied at runtime from a secrets manager. Making the registry private does not remove the exposure to anyone with pull access.",
+   "trap": "Limiting the repository to private seems sufficient, but the secret remains in every layer and copy of the image.",
+   "hook": "If it's in the layer, it's already leaked.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0010",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Judgment",
+   "stem": "A team wants to reduce the blast radius of a compromised workload in a virtualized data center so that an attacker who gains a foothold on one VM cannot freely reach other VMs on the same VLAN. Which control is BEST?",
+   "options": [
+    "Adding more vCPUs to the virtual machines",
+    "Increasing the DHCP lease time",
+    "Enabling jumbo frames on the virtual switch",
+    "Microsegmentation with host-level firewall policies between workloads"
+   ],
+   "answer": 3,
+   "explanation": "Microsegmentation enforces granular east-west traffic policies between workloads, limiting lateral movement even inside one VLAN. Network tuning such as jumbo frames affects performance, not access control.",
+   "trap": "Candidates may pick a network setting like jumbo frames because it involves the virtual switch, but it has no security effect.",
+   "hook": "Segment small to stop lateral crawl.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0011",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst compares a Terraform state file with the live cloud environment and finds a security group that allows SSH from 0.0.0.0/0 but is not present in the code repository. What is this condition called, and what is the BEST response?",
+   "options": [
+    "Configuration drift; remove the manual change and redeploy from the version-controlled code",
+    "Blue/green deployment; switch traffic to the second environment",
+    "Version pinning; lock the Terraform provider version",
+    "Code signing; sign the template with a new certificate"
+   ],
+   "answer": 0,
+   "explanation": "A resource that differs from the declared code is configuration drift, and the fix is to revert to the code-defined state and enforce changes through the pipeline. Version pinning concerns dependency versions, not unmanaged changes.",
+   "trap": "Blue/green deployment sounds like a safe redeployment approach, but it is a release strategy and does not reconcile unauthorized changes.",
+   "hook": "If it isn't in code, it's drift.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0012",
+   "domain": 1,
+   "topic": "System and network architecture concepts",
+   "tags": [
+    "System and network architecture concepts"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst needs to investigate suspicious activity in a serverless function that runs for only a few seconds and leaves no persistent host. Which data source is MOST useful for reconstructing what the function did?",
+   "options": [
+    "NetFlow from the organization's on-premises edge router",
+    "Cloud provider function logs and API audit trails such as CloudTrail",
+    "Disk image of the underlying host server",
+    "Memory dump from the function's physical host"
+   ],
+   "answer": 1,
+   "explanation": "With serverless, customers cannot access the host, so function execution logs and control-plane audit logs are the primary evidence. On-premises NetFlow will not capture cloud-internal function activity.",
+   "trap": "A host disk image is the usual forensic choice, but in serverless the customer has no access to the underlying host.",
+   "hook": "No host to image, so read the logs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0013",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst reviews Azure AD sign-in logs and sees dozens of push-notification MFA prompts sent to one user between 02:10 and 02:25, followed by a successful sign-in from an unfamiliar IP address after the user finally approved one. Which attack technique does this MOST likely indicate?",
+   "options": [
+    "Pass-the-hash against a domain controller",
+    "Kerberoasting of a service account",
+    "MFA fatigue (prompt bombing) following credential theft",
+    "SIM swapping to intercept SMS codes"
+   ],
+   "answer": 2,
+   "explanation": "Repeated push prompts that end in a user approval are the signature of MFA fatigue, which requires the attacker to already know the password. SIM swapping involves SMS or voice codes, not push approvals on an authenticator app.",
+   "trap": "SIM swapping is tempting because it also defeats MFA, but it targets phone-number-based codes rather than flooding push prompts.",
+   "hook": "Many prompts, one tired tap: MFA fatigue.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0014",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Definition",
+   "stem": "A company wants employees to sign in once and reach several SaaS applications without separate passwords. The SaaS vendors trust the company's identity provider and consume signed XML assertions delivered through the browser. Which standard is being used?",
+   "options": [
+    "Kerberos",
+    "SAML 2.0",
+    "RADIUS",
+    "LDAP simple bind"
+   ],
+   "answer": 1,
+   "explanation": "SAML 2.0 uses signed XML assertions from an IdP to a service provider through the browser, enabling federated SSO to SaaS. Kerberos provides SSO but within a realm or domain using tickets, not browser-delivered XML assertions across organizations.",
+   "trap": "Kerberos is tempting because it is the best-known SSO protocol, but it is ticket-based and designed for internal realms.",
+   "hook": "XML assertion in the browser means SAML.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0015",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Comparison",
+   "stem": "An analyst is reviewing an OAuth 2.0 authorization flow and needs to explain to developers what an access token conveys. Which statement is accurate?",
+   "options": [
+    "It encrypts the session between the client and the identity provider",
+    "It stores the user's password hash for validation by the resource server",
+    "It proves the user's identity and contains the user's profile claims by definition",
+    "It grants delegated authorization to specific resources and scopes, but it does not by itself authenticate the user"
+   ],
+   "answer": 3,
+   "explanation": "OAuth 2.0 is an authorization framework; access tokens convey scoped permissions. Identity assertions come from OpenID Connect's ID token, which is why the identity-proving option is wrong.",
+   "trap": "Candidates pick the identity option because OAuth is often used for social login, but that identity layer is OpenID Connect.",
+   "hook": "OAuth authorizes; OIDC authenticates.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0016",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "A security team is deploying a PAM solution for domain administrator accounts. Admins must be able to perform tasks without ever knowing the account password, and each session must be recorded for audit. Which PAM capability BEST meets this requirement?",
+   "options": [
+    "Credential vaulting with session brokering and recording",
+    "Role-based access control on the file server",
+    "Quarterly access recertification",
+    "Password complexity enforcement in Group Policy"
+   ],
+   "answer": 0,
+   "explanation": "A PAM vault injects credentials into a brokered, recorded session so the admin never sees the secret. Group Policy complexity rules only strengthen passwords that users still know and do not record activity.",
+   "trap": "Password complexity feels like a privileged-account control, but it does nothing to hide credentials or capture sessions.",
+   "hook": "Vault the secret, record the session.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0017",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Judgment",
+   "stem": "A help desk keeps receiving requests from administrators who need occasional domain admin rights for maintenance. The security team wants to eliminate standing privileges while still allowing these tasks. Which approach is BEST?",
+   "options": [
+    "Add the administrators permanently to the Domain Admins group and enable auditing",
+    "Share one break-glass account among all administrators",
+    "Just-in-time privilege elevation with time-bound, approved access",
+    "Require a longer password for the Domain Admins group"
+   ],
+   "answer": 2,
+   "explanation": "Just-in-time access grants elevated rights only for an approved window, removing standing privilege and shrinking the attack surface. Permanent membership with auditing detects misuse but leaves the standing privilege in place.",
+   "trap": "Permanent membership with auditing seems sufficient, but detection after the fact does not remove the exposed standing privilege.",
+   "hook": "No standing admin: elevate just in time.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0018",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews this authentication log excerpt:\n\n03:14:02 user=jlee app=VPN result=FAIL src=203.0.113.50\n03:14:09 user=mruiz app=VPN result=FAIL src=203.0.113.50\n03:14:15 user=tchen app=VPN result=FAIL src=203.0.113.50\n03:14:22 user=pgupta app=VPN result=FAIL src=203.0.113.50\n\nEach user failed once with the same common password. Which attack is occurring?",
+   "options": [
+    "Password spraying",
+    "Credential stuffing",
+    "Pass-the-ticket",
+    "Brute force against a single account"
+   ],
+   "answer": 0,
+   "explanation": "One common password tried across many accounts from one source, with few attempts per account, is password spraying, designed to avoid lockout. Credential stuffing uses leaked username and password pairs unique to each account, not one shared password.",
+   "trap": "Credential stuffing is tempting because it also involves many accounts, but it replays breached pairs rather than one guessed password.",
+   "hook": "One password, many users: spray.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0019",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Comparison",
+   "stem": "A security architect compares authentication options for a new executive portal. Which choice is MOST resistant to phishing and adversary-in-the-middle proxy attacks?",
+   "options": [
+    "TOTP code from an authenticator app",
+    "FIDO2/WebAuthn hardware security key",
+    "SMS one-time passcode",
+    "Security questions with a complex answer"
+   ],
+   "answer": 1,
+   "explanation": "FIDO2/WebAuthn binds the credential to the legitimate origin, so a look-alike proxy site cannot obtain a usable assertion. TOTP is stronger than SMS but can still be relayed by a phishing proxy in real time.",
+   "trap": "TOTP seems phishing-proof because it is app-based, but a user can still type the code into a fake site that relays it.",
+   "hook": "Origin-bound keys defeat look-alike sites.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0020",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Definition",
+   "stem": "After a merger, users at Company A must access Company B's web applications using their own Company A credentials, with no new accounts created at Company B. Which concept BEST describes this arrangement?",
+   "options": [
+    "Local account provisioning at Company B",
+    "Network-level access control lists",
+    "Password synchronization between directories",
+    "Federation based on a trust relationship between identity providers"
+   ],
+   "answer": 3,
+   "explanation": "Federation lets one organization's IdP vouch for its users to another organization's applications through an established trust. Password synchronization copies secrets between systems and still requires accounts at both sides.",
+   "trap": "Password synchronization appears to give users one credential, but it duplicates accounts and secrets rather than establishing trust.",
+   "hook": "Federation: your IdP vouches, my app trusts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0021",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Judgment",
+   "stem": "During an incident, an analyst finds that an attacker with a stolen session cookie accessed a SaaS app as the victim without being prompted for MFA. What is the BEST immediate action for the affected user's account?",
+   "options": [
+    "Disable the SaaS application's logging to reduce noise",
+    "Reset only the user's MFA enrollment and leave sessions intact",
+    "Increase the password minimum length policy",
+    "Revoke active sessions and refresh tokens, then force reauthentication"
+   ],
+   "answer": 3,
+   "explanation": "A stolen session cookie is already authenticated, so the sessions and tokens must be revoked to cut off access. Changing policy or MFA enrollment alone leaves the existing valid session usable.",
+   "trap": "Resetting MFA feels like the right response to an MFA bypass, but the attacker never needed MFA because the session was already established.",
+   "hook": "Stolen cookie? Kill the session.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0022",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews Windows Security Event ID 4624 (Logon Type 3) followed immediately by Event ID 4672 (special privileges assigned to new logon) on a file server, showing a service account logging on over the network from a workstation at midnight. The account normally runs only on an application server. Which control would have BEST limited this misuse?",
+   "options": [
+    "Requiring the service account to change passwords at every logon",
+    "Restricting the service account to specific hosts and denying interactive or network logon elsewhere",
+    "Enabling screen-lock timeouts on workstations",
+    "Assigning the account to the Guests group"
+   ],
+   "answer": 1,
+   "explanation": "Windows logs 4624 first, and 4672 is generated right after for a logon that receives special privileges. Logon restrictions bind a service account to the hosts it needs, so use from other systems fails. Screen-lock timeouts address unattended sessions, not remote logons with stolen service credentials.",
+   "trap": "Screen-lock timeouts seem like an access control, but this is a network logon using a credential, not an unattended console.",
+   "hook": "Pin service accounts to their home hosts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0023",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Process",
+   "stem": "A Linux administrator wants privileged commands to be traceable to individual people instead of a shared root login. Which configuration BEST achieves this?",
+   "options": [
+    "Set PermitRootLogin yes and rotate the password monthly",
+    "Create a second account with UID 0 for each administrator",
+    "Disable direct root login over SSH and require named users to use sudo with logging",
+    "Share the root password through a team password manager entry"
+   ],
+   "answer": 2,
+   "explanation": "Named accounts using sudo produce per-user log entries for each privileged command, giving accountability. Multiple UID 0 accounts all act as root, making attribution unreliable and increasing risk.",
+   "trap": "Per-admin UID 0 accounts look individual, but the kernel treats them all as root, which weakens accountability.",
+   "hook": "Log in as you, act as root with sudo.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d1-g0024",
+   "domain": 1,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Definition",
+   "stem": "A company moves toward passwordless authentication on managed laptops using Windows Hello for Business. Which statement describes how this approach improves security?",
+   "options": [
+    "A private key stored in the device's TPM is unlocked locally by a PIN or biometric, so no shared secret crosses the network",
+    "A longer password is generated automatically and emailed to the user",
+    "The user's PIN is stored in the directory and validated by the domain controller",
+    "The biometric template is sent to the server for comparison at each sign-in"
+   ],
+   "answer": 0,
+   "explanation": "Windows Hello for Business uses an asymmetric key pair protected by the TPM, and the local PIN or biometric only unlocks the key on that device. The biometric data is not transmitted to the server, which is why the server-comparison option is wrong.",
+   "trap": "The server-comparison option is tempting because biometrics sound like something verified centrally, but templates stay on the device.",
+   "hook": "PIN unlocks the key; the key never leaves.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0001",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Scenario",
+   "stem": "A cybersecurity analyst runs a weekly authenticated vulnerability scan against the 10.20.0.0/16 range. The CMDB lists 412 servers in that range, but the scan report shows only 377 hosts. A review of the network team's DHCP leases shows several of the missing hosts are laptops and lab VMs that are powered off during the scan window. Which action BEST improves scan coverage of these assets?",
+   "options": [
+    "Remove the missing hosts from the CMDB so the counts match",
+    "Lower the scanner's timeout value so each host is probed faster",
+    "Adjust the scan schedule or deploy agent-based scanning so intermittently connected hosts are assessed when they are online",
+    "Switch the scan from authenticated to unauthenticated to reduce failures"
+   ],
+   "answer": 2,
+   "explanation": "Hosts that are powered off or intermittently connected cannot be scanned during a fixed window; agents or rescheduling capture them when online. Editing the CMDB hides the gap rather than fixing coverage.",
+   "trap": "Removing hosts from the CMDB is tempting because it makes the numbers reconcile, but it destroys inventory accuracy and leaves the assets unassessed.",
+   "hook": "Can't scan what's powered off: send an agent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0002",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Judgment",
+   "stem": "During scan scoping, a security team must decide which of the following systems to scan FIRST with the most frequent schedule. Which asset should receive the highest scan priority?",
+   "options": [
+    "A decommissioned server awaiting disposal, powered off",
+    "A developer workstation on an isolated lab VLAN",
+    "An internal print server with no sensitive data",
+    "An internet-facing payment API server that processes cardholder data"
+   ],
+   "answer": 3,
+   "explanation": "Internet exposure combined with regulated data makes the payment API the highest risk and most business-critical asset. The print server is lower impact and not externally exposed.",
+   "trap": "The developer workstation is tempting because developers often run vulnerable tools, but its isolation and low data value reduce priority.",
+   "hook": "Exposure plus sensitive data equals scan first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0003",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews the following Nmap output from a discovery sweep of a subnet documented as containing only printers:\n\nNmap scan report for 192.168.40.77\nHost is up (0.0021s latency).\nPORT     STATE SERVICE\n22/tcp   open  ssh\n3306/tcp open  mysql\nMAC Address: 00:0C:29:4E:1A:B2 (VMware)\n\nWhich conclusion is MOST supported by this output?",
+   "options": [
+    "The scan results are a false positive caused by ARP spoofing of a router",
+    "An undocumented virtual machine running a database service exists on the subnet and should be added to the inventory and assessed",
+    "The device is a network printer with a misconfigured web interface",
+    "The host is a physical switch running SNMP"
+   ],
+   "answer": 1,
+   "explanation": "The VMware MAC prefix and open SSH and MySQL ports indicate a VM hosting a database, which is an undocumented (shadow) asset. Printers would typically expose ports like 9100, 515 or 631.",
+   "trap": "Assuming it is a printer is tempting because the subnet documentation says so, but the evidence contradicts the documentation.",
+   "hook": "Trust the scan over the spreadsheet.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0004",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Definition",
+   "stem": "Which term describes IT systems, applications or cloud services deployed by a business unit without the knowledge or approval of the security or IT team, and therefore absent from the asset inventory?",
+   "options": [
+    "Shadow IT",
+    "Honeypot",
+    "Legacy system",
+    "Bring-your-own-device policy"
+   ],
+   "answer": 0,
+   "explanation": "Shadow IT refers to unmanaged, unapproved technology that creates blind spots in inventory and vulnerability scanning. A legacy system is known and managed but outdated.",
+   "trap": "Legacy system is tempting because such assets are often outdated, but legacy systems are usually known and inventoried.",
+   "hook": "Shadow IT: unseen, unapproved, unscanned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0005",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Process",
+   "stem": "A company is mapping assets to business value for vulnerability prioritization. A database server hosts the order-processing system that generates revenue and would cause major financial loss if unavailable for four hours. Which activity BEST supports assigning this server a criticality rating?",
+   "options": [
+    "Performing a business impact analysis to determine the system's recovery priorities and impact of downtime",
+    "Reviewing the server's hostname naming convention",
+    "Checking the server's CVSS base score for the operating system",
+    "Running a credentialed scan to count installed patches"
+   ],
+   "answer": 0,
+   "explanation": "A business impact analysis ties systems to business processes, downtime tolerance and financial impact, which defines criticality. CVSS describes vulnerability severity, not asset value.",
+   "trap": "CVSS is tempting because it is used for prioritization, but it measures flaw severity and not the business importance of the asset.",
+   "hook": "Criticality comes from the business, not the scanner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0006",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Judgment",
+   "stem": "A scan of a manufacturing network using default aggressive settings caused two PLCs to reboot, halting a production line. The analyst must scan this environment going forward. Which approach is BEST?",
+   "options": [
+    "Scan only during peak production to observe real-world behavior",
+    "Use a scoped, low-intensity or passive discovery approach, coordinate maintenance windows, and test settings on non-production equipment first",
+    "Run the same scan with more threads to finish before operators notice",
+    "Exclude the OT network from the inventory entirely"
+   ],
+   "answer": 1,
+   "explanation": "Fragile OT devices need gentle or passive methods, coordination and testing to avoid disruption. Excluding them from inventory leaves critical assets unknown and unmanaged.",
+   "trap": "Excluding OT from scanning feels safe after an outage, but it removes visibility of high-value assets; inventory can still be built passively.",
+   "hook": "Fragile devices: scan softly, plan loudly.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0007",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes active from passive asset discovery?",
+   "options": [
+    "Active discovery only reads DHCP logs, while passive discovery sends packets to every host",
+    "Active discovery finds only cloud assets, while passive discovery finds only on-premises assets",
+    "Active discovery requires agents on endpoints, while passive discovery requires credentials",
+    "Active discovery sends probes such as ICMP or TCP SYN packets to find hosts, while passive discovery observes existing network traffic without sending probes"
+   ],
+   "answer": 3,
+   "explanation": "Active methods generate traffic to elicit responses; passive methods listen via taps, SPAN ports or flow data, making them safer for sensitive devices. Agents and credentials are unrelated to this distinction.",
+   "trap": "Candidates confuse reading logs with active scanning, but log or traffic observation is passive because no probes are sent.",
+   "hook": "Active asks; passive listens.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0008",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst is preparing a scan scope and finds a CIDR block in the scope file that includes a third-party SaaS provider's IP addresses used for an integration. What should the analyst do FIRST?",
+   "options": [
+    "Scan them anyway because they connect to the company network",
+    "Scan them at reduced speed to avoid detection",
+    "Remove those addresses from scope unless the provider has given written authorization to scan them",
+    "Add them to the critical asset list and scan them daily"
+   ],
+   "answer": 2,
+   "explanation": "Scanning systems the organization does not own requires explicit authorization from the owner; otherwise it may violate contracts or law. Reduced speed does not make unauthorized scanning acceptable.",
+   "trap": "Scanning at low speed is tempting as a compromise, but the issue is authorization, not intensity.",
+   "hook": "No permission, no probe.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0009",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Scenario",
+   "stem": "A team uses the following criticality tiers: Tier 1 = outage stops revenue, Tier 2 = outage degrades a business unit, Tier 3 = minor inconvenience. Two servers have vulnerabilities with the same CVSS base score of 8.1. Server A is Tier 1 and internet-facing. Server B is Tier 3 and internal-only. How should remediation be prioritized?",
+   "options": [
+    "Remediate Server B first because internal systems are easier to patch",
+    "Treat both equally because the CVSS scores match",
+    "Remediate Server A first because asset criticality and exposure raise its overall risk",
+    "Defer both until the next quarterly patch cycle"
+   ],
+   "answer": 2,
+   "explanation": "Equal base scores do not mean equal risk; business criticality and exposure change the contextual priority. Ease of patching is a scheduling factor, not a risk factor.",
+   "trap": "Treating both equally is tempting because the numbers match, but base scores ignore environmental context.",
+   "hook": "Same score, different stakes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0010",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud engineer spins up and tears down hundreds of containers and autoscaled instances daily. The vulnerability team's monthly scan of a static IP list keeps missing assets. Which change BEST maintains accurate inventory and coverage?",
+   "options": [
+    "Ask engineers to email a list of instances each quarter",
+    "Integrate scanning with cloud provider APIs and tags to discover assets dynamically, and scan images in the CI/CD pipeline",
+    "Disable autoscaling so the environment becomes static",
+    "Increase the monthly scan to include a larger static IP range"
+   ],
+   "answer": 1,
+   "explanation": "API-driven discovery and tag-based scoping keep up with ephemeral workloads, and image scanning catches issues before deployment. Static IP lists become stale immediately.",
+   "trap": "Expanding the static IP range seems logical, but ephemeral assets change addresses and exist for short periods.",
+   "hook": "Ephemeral assets need dynamic discovery.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0011",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Process",
+   "stem": "An analyst compares the CMDB with a recent scan and sees an asset with hostname FIN-DB02 in the scan results but not in the CMDB. The host runs Microsoft SQL Server on TCP 1433 and belongs to the finance subnet. What is the MOST appropriate next step?",
+   "options": [
+    "Identify the owner, validate the asset's purpose and data classification, then add it to the inventory with a criticality rating",
+    "Ignore it until the next audit since it is not in the CMDB",
+    "Block TCP 1433 on the finance subnet immediately",
+    "Assign it the lowest criticality until someone complains"
+   ],
+   "answer": 0,
+   "explanation": "New assets must be validated, assigned an owner and classified so they can be prioritized appropriately. Blocking the port without understanding the business use could disrupt finance operations.",
+   "trap": "Blocking 1433 feels like a quick security win, but it may cause an outage before the asset's role is understood.",
+   "hook": "Find it, own it, rate it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0012",
+   "domain": 2,
+   "topic": "Asset discovery and criticality",
+   "tags": [
+    "Asset discovery and criticality"
+   ],
+   "style": "Calculation",
+   "stem": "A scan configuration lists targets as 172.16.0.0/22. How many addresses does this scope cover?",
+   "options": [
+    "256",
+    "512",
+    "2,048",
+    "1,024"
+   ],
+   "answer": 3,
+   "explanation": "A /22 leaves 10 host bits, so 2^10 = 1,024 addresses. A /23 would be 512 and a /24 would be 256.",
+   "trap": "256 is tempting because /24 is the most familiar subnet size, but a /22 is four times larger.",
+   "hook": "Each step down from /24 doubles the space: /23 is 512, /22 is 1,024.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0013",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Scenario",
+   "stem": "A vulnerability scan of a Windows file server returns only the open ports and banner information for TCP 135, 445, and 3389. The report lists no missing patches or local configuration findings, and the scan log shows 'Credentials not provided.' Which change would MOST improve the depth of findings from the next scan?",
+   "options": [
+    "Lower the scan's packet rate to avoid dropping responses",
+    "Increase the scan's port range to include all 65,535 TCP ports",
+    "Switch the scan from active probing to passive network monitoring",
+    "Run the scan with a service account that has local administrator rights on the target"
+   ],
+   "answer": 3,
+   "explanation": "A credentialed (authenticated) scan logs in and inspects patch levels, registry settings and installed software, which a non-credentialed scan cannot see. Scanning more ports still only reveals externally visible services, not local patch state.",
+   "trap": "Expanding the port range feels like more coverage, but it adds more exposed services rather than the internal patch and configuration data the report is missing.",
+   "hook": "No login, no local view.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0014",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes a passive vulnerability scanning technique?",
+   "options": [
+    "It exploits discovered weaknesses to prove that an attacker could gain access",
+    "It analyzes copies of network traffic, such as from a SPAN port or tap, to identify hosts and vulnerable software without sending probes",
+    "It logs into each host over SSH or WMI to enumerate installed packages and patch levels",
+    "It sends crafted packets to each host and evaluates responses to identify open ports and vulnerable services"
+   ],
+   "answer": 1,
+   "explanation": "Passive scanning observes traffic and infers hosts, services and versions without generating probe traffic. Sending crafted packets describes active scanning.",
+   "trap": "Candidates pick the crafted-packet option because it sounds like what all scanners do, but that is active scanning.",
+   "hook": "Passive listens; active pokes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0015",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital runs infusion pumps whose firmware is known to crash when they receive unexpected network probes. The security team still needs visibility into which pump models and firmware versions are on the clinical VLAN. Which approach is BEST?",
+   "options": [
+    "Perform an aggressive Nmap scan with OS detection (-A) against the VLAN",
+    "Run a full active scan with all plugins enabled during the night shift",
+    "Deploy passive monitoring on a network tap or SPAN port for the clinical VLAN",
+    "Run a credentialed scan using the pump vendor's default administrator account"
+   ],
+   "answer": 2,
+   "explanation": "Passive monitoring identifies devices and versions from observed traffic without risking disruption to fragile medical devices. Active scans, even at off-peak hours, can still crash devices that cannot tolerate probes.",
+   "trap": "A night-time active scan seems safe because of low clinical activity, but the risk is the device's fragility, not the traffic load.",
+   "hook": "Fragile device? Listen, don't poke.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0016",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst reviews this excerpt from a scanner's output for a Linux web server:\n\nPlugin 19506: Scan Information\nScan type: Normal\nCredentialed checks: no\nPlugin 10107: HTTP Server Type and Version - Apache/2.4.29 (Ubuntu)\nPlugin 12345: Apache 2.4.x < 2.4.52 multiple vulnerabilities (Remote check, version banner only)\n\nThe system owner states that Ubuntu backported security fixes to this package. What is the MOST likely issue with this finding?",
+   "options": [
+    "The finding may be a false positive because the banner-based check cannot see backported patches",
+    "The finding is a false negative because the scanner could not reach the web port",
+    "The scanner needs a newer plugin feed to detect the Apache version",
+    "The server is running a honeypot that spoofs the banner"
+   ],
+   "answer": 0,
+   "explanation": "Non-credentialed checks that rely on version banners can flag vulnerabilities that a distribution has fixed through backports without changing the version string. A credentialed scan would check the installed package changelog or version.",
+   "trap": "Candidates choose a plugin feed problem, but the plugin worked as designed; the limitation is the lack of local package inspection.",
+   "hook": "Banner says old, patch says fixed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0017",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement correctly contrasts agent-based scanning with network-based credentialed scanning?",
+   "options": [
+    "Agents can only perform non-credentialed checks, while network scans always use authenticated checks",
+    "Agents run on the endpoint and report results even when the device is off the corporate network, while network scans require the scanner to reach the target and authenticate",
+    "Agents require open inbound ports on every host, while network scans do not need any connectivity to the target",
+    "Agents scan only the network perimeter, while network scans inspect local file systems"
+   ],
+   "answer": 1,
+   "explanation": "An installed agent assesses the host locally and checks in to the management platform, which suits remote or roaming laptops. Network-based credentialed scans need connectivity and valid credentials from the scanner.",
+   "trap": "The inbound-port option is tempting, but agents typically initiate outbound communication to the platform, so no inbound port is required.",
+   "hook": "Agents travel with the laptop.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0018",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Scenario",
+   "stem": "A company has 600 remote laptops that rarely connect to the VPN. Quarterly credentialed network scans consistently miss most of them. Which solution BEST closes this visibility gap?",
+   "options": [
+    "Schedule the network scanner to run more frequently against the VPN subnet",
+    "Replace the credentialed scans with non-credentialed external scans",
+    "Deploy vulnerability scanning agents that check in to the cloud management console over HTTPS",
+    "Enable a passive sensor on the data center core switch"
+   ],
+   "answer": 2,
+   "explanation": "Agents assess the endpoint locally and report whenever it has internet access, regardless of VPN status. More frequent scans of the VPN subnet still miss laptops that are not connected.",
+   "trap": "Increasing the scan frequency seems logical, but the scanner cannot reach devices that are not on the network at scan time.",
+   "hook": "Can't reach it? Install an agent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0019",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Process",
+   "stem": "An analyst launches a credentialed scan against Windows servers. The report shows 'Authentication failed' for 40 hosts, and the scanner's log includes this:\n\nNT_STATUS_ACCESS_DENIED on \\\\10.20.4.17\\ADMIN$\nRemote Registry service: stopped\n\nWhat should the analyst do FIRST to restore authenticated results?",
+   "options": [
+    "Switch to a non-credentialed scan profile to avoid the errors",
+    "Reboot the scanner appliance to clear its credential cache",
+    "Disable the Windows firewall on all affected servers permanently",
+    "Verify the scan account's local administrative rights and ensure the Remote Registry service and SMB access are available on the targets"
+   ],
+   "answer": 3,
+   "explanation": "Access denied to ADMIN$ and a stopped Remote Registry service point to insufficient privileges or disabled services needed for Windows credentialed checks. Dropping to non-credentialed scanning abandons the goal rather than fixing it.",
+   "trap": "Disabling the firewall may seem to resolve connectivity, but the log shows an access and service issue, and doing so permanently weakens security.",
+   "hook": "Denied on ADMIN$? Fix the account and services.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0020",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Judgment",
+   "stem": "Which practice BEST follows least privilege when configuring accounts for authenticated vulnerability scans?",
+   "options": [
+    "Use a dedicated, non-interactive scan account with only the rights required for checks, and store its credentials in a vault",
+    "Use the domain administrator account so no check ever fails",
+    "Embed the scan account password in the scan template in plaintext for portability",
+    "Share one personal analyst account across all scan policies"
+   ],
+   "answer": 0,
+   "explanation": "A dedicated, restricted service account limits exposure if the credentials are stolen and supports auditing. Domain admin credentials in a scanner create a high-value target.",
+   "trap": "Domain administrator seems practical because it guarantees complete results, but it violates least privilege and greatly raises the impact of a scanner compromise.",
+   "hook": "Scan with a scoped key, not the master key.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0021",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst wants to enumerate open ports and services on a subnet from an external perspective, simulating what an attacker with no access would see. Which command is MOST appropriate?",
+   "options": [
+    "nmap -sS -sV -p- 203.0.113.0/24",
+    "nmap -sn 203.0.113.0/24",
+    "tcpdump -i eth0 -w capture.pcap",
+    "nmap --script smb-os-discovery -p 445 203.0.113.0/24 -u admin"
+   ],
+   "answer": 0,
+   "explanation": "A SYN scan with version detection across all ports is an active, non-credentialed scan that shows externally visible services. A ping sweep only finds live hosts and tcpdump is passive capture.",
+   "trap": "The -sn option is tempting as a quick discovery step, but it does not enumerate ports or service versions.",
+   "hook": "-sS -sV -p- : every port, every version.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0022",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Judgment",
+   "stem": "A scan policy is set to 'Safe checks only' and excludes denial-of-service plugins. A manager asks why a known remote code execution flaw on a test server was reported as 'potential' rather than confirmed. Which explanation is MOST accurate?",
+   "options": [
+    "Safe checks are a passive technique that cannot see the server",
+    "The scanner was credentialed, which prevents it from confirming any remote flaws",
+    "The server was out of scope, so the result was randomly generated",
+    "Confirming the flaw would require exploit-style testing that the safe-check setting avoids, so the scanner relied on version or banner inference"
+   ],
+   "answer": 3,
+   "explanation": "Safe checks avoid intrusive tests that could crash a service, so some findings are inferred from version data and flagged as potential. Credentialed scanning generally improves accuracy rather than preventing it.",
+   "trap": "Many assume that credentialed scans reduce confirmation, but they typically increase confidence by reading local state.",
+   "hook": "Safe checks trade certainty for stability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0023",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Comparison",
+   "stem": "An analyst compares two scan reports of the same host. The non-credentialed scan reported 3 medium findings. The credentialed scan reported 3 medium findings, 11 high findings for missing Windows updates, and a weak local password policy. Which conclusion is BEST supported?",
+   "options": [
+    "The non-credentialed scan is more accurate because it matches the attacker's view",
+    "The non-credentialed scan produced false negatives for issues that are only visible from inside the host",
+    "The two scans differ because passive scanning missed the patches",
+    "The credentialed scan produced false positives because it found more issues"
+   ],
+   "answer": 1,
+   "explanation": "Missing patches and local policy settings are not visible from the network, so the non-credentialed scan failed to detect them (false negatives). More findings does not mean false positives.",
+   "trap": "Assuming that more findings means false positives is tempting, but the extra findings come from the deeper local visibility.",
+   "hook": "More visibility, more truth.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d2-g0024",
+   "domain": 2,
+   "topic": "Vulnerability scanning methods",
+   "tags": [
+    "Vulnerability scanning methods"
+   ],
+   "style": "Judgment",
+   "stem": "A company must meet a requirement to validate PCI DSS controls on a cardholder data environment. Which scanning approach BEST provides the evidence needed for internal vulnerability assessment of the servers?",
+   "options": [
+    "Passive scans run once a year on the guest Wi-Fi network",
+    "A single ping sweep of the cardholder subnet",
+    "Authenticated internal scans of in-scope systems, with rescans after remediation",
+    "External non-credentialed scans from the internet only"
+   ],
+   "answer": 2,
+   "explanation": "Authenticated internal scans give the most accurate view of in-scope systems, and rescans show that findings were remediated. External-only scans do not assess internal patch and configuration status.",
+   "trap": "External scans are tempting because PCI also requires them, but they do not replace internal authenticated assessment.",
+   "hook": "Inside the CDE, log in and rescan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0001",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst confirms that a file server is beaconing to an external IP over TCP 443 every 60 seconds, and EDR shows a suspicious process spawned by a web shell. The server hosts production data that the business needs, and forensic evidence must be preserved. Which action should the analyst take FIRST to contain the threat?",
+   "options": [
+    "Delete the web shell and restart the web service",
+    "Isolate the server from the network using EDR network quarantine while leaving it powered on",
+    "Power off the server by holding the power button to stop the process immediately",
+    "Reimage the server from the last known good backup"
+   ],
+   "answer": 1,
+   "explanation": "Network isolation stops C2 communication and lateral movement while preserving volatile memory and disk evidence. Powering off destroys volatile data such as memory artifacts and running processes needed for analysis.",
+   "trap": "Powering off the server feels like the fastest way to stop the attacker, but it destroys volatile evidence.",
+   "hook": "Quarantine the network, keep the power on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0002",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "Which phase of the incident response lifecycle includes building and testing playbooks, establishing communication plans, and deploying logging and EDR tooling BEFORE any incident occurs?",
+   "options": [
+    "Preparation",
+    "Post-incident activity",
+    "Containment, eradication, and recovery",
+    "Detection and analysis"
+   ],
+   "answer": 0,
+   "explanation": "Preparation covers policies, playbooks, tooling, training, and contact lists established ahead of incidents. Post-incident activity occurs after an incident to capture lessons learned, so it would not cover pre-incident setup.",
+   "trap": "Post-incident activity is tempting because lessons learned improve playbooks, but the initial building happens in preparation.",
+   "hook": "Prepare before the pager rings.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0003",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "During an investigation, an analyst reviews this Linux auth log excerpt:\n\nDec 9 02:14:11 web01 sshd[2211]: Failed password for root from 203.0.113.50 port 51122 ssh2\nDec 9 02:14:12 web01 sshd[2213]: Failed password for root from 203.0.113.50 port 51124 ssh2\n...(900 more failures)...\nDec 9 02:31:40 web01 sshd[3001]: Accepted password for root from 203.0.113.50 port 52980 ssh2\n\nWhich conclusion BEST fits this evidence and should drive the next step?",
+   "options": [
+    "The activity is a normal user mistyping a password, so no action is needed",
+    "The scan was blocked by the firewall, so only monitoring is needed",
+    "A denial-of-service attack occurred, so bandwidth should be increased",
+    "A brute-force attack likely succeeded, so the incident should be declared and the host contained"
+   ],
+   "answer": 3,
+   "explanation": "Hundreds of failed root logins from one source followed by an accepted login indicates a successful brute-force compromise. Treating it as benign ignores the successful authentication following the failures.",
+   "trap": "Dismissing it as user error is tempting because failed logins are common, but the volume and the final success indicate compromise.",
+   "hook": "Many fails then one success equals breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0004",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Process",
+   "stem": "After containing a ransomware outbreak, the team has identified the initial access vector as a phished credential and found a scheduled task persisting on three hosts. Which action belongs to the eradication phase?",
+   "options": [
+    "Restore data from backups to affected hosts",
+    "Hold a lessons-learned meeting",
+    "Remove the malicious scheduled tasks and reset the compromised credentials",
+    "Notify executives of the incident status"
+   ],
+   "answer": 2,
+   "explanation": "Eradication removes the attacker's artifacts and access, such as persistence mechanisms and compromised credentials. Restoring data is part of recovery, which should only follow once the threat is removed.",
+   "trap": "Restoring from backup seems like fixing the problem, but it is recovery and is premature if persistence remains.",
+   "hook": "Eradicate the root, then rebuild.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0005",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "An organization restores a compromised database server from backup. Before returning it to production, which step is MOST important to verify during recovery?",
+   "options": [
+    "The server hostname matches the original naming convention",
+    "The restored backup predates the compromise and the system is patched and monitored for reinfection",
+    "The backup was taken most recently, regardless of compromise date",
+    "The server has more RAM than before"
+   ],
+   "answer": 1,
+   "explanation": "A backup must be from before the compromise and the vulnerability remediated, with enhanced monitoring, or the attacker can return. Choosing the newest backup may restore the attacker's persistence.",
+   "trap": "Using the most recent backup is tempting to minimize data loss, but it may contain the attacker's foothold.",
+   "hook": "Restore clean, patch, then watch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0006",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "Which deliverable of post-incident activity is BEST designed to identify what went wrong, what worked, and which process or control changes should be made to reduce the chance of recurrence?",
+   "options": [
+    "Chain of custody form",
+    "Business impact analysis",
+    "Vulnerability scan report",
+    "Lessons-learned review with a root cause analysis"
+   ],
+   "answer": 3,
+   "explanation": "A lessons-learned review with root cause analysis captures findings and improvement actions after the incident. A chain of custody form only documents evidence handling and does not drive process improvement.",
+   "trap": "Chain of custody is tempting because it is incident documentation, but it tracks evidence rather than improvements.",
+   "hook": "Learn the lesson, fix the cause.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0007",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A SIEM alert shows the following from a Windows workstation:\n\nEventID 4688: New Process: powershell.exe -nop -w hidden -enc JABjAGwAaQBlAG4AdAA...\nParent Process: winword.exe\n\nWhich is the BEST interpretation and immediate analysis step?",
+   "options": [
+    "Likely a malicious macro launching encoded PowerShell, so decode the Base64 payload and isolate the host",
+    "A printer driver install, so verify the driver signature only",
+    "A scheduled backup job, so confirm the backup completed",
+    "A normal Word update process, so close the alert as a false positive"
+   ],
+   "answer": 0,
+   "explanation": "Word spawning hidden, non-profile PowerShell with an encoded command is a classic macro-based execution indicator. Treating it as routine ignores the unusual parent-child relationship.",
+   "trap": "Calling it a false positive is tempting because PowerShell is a legitimate tool, but the Office parent and encoding are red flags.",
+   "hook": "Word spawning PowerShell is not a coincidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0008",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison correctly distinguishes containment strategies?",
+   "options": [
+    "Short-term containment rebuilds systems, while long-term containment disconnects hosts",
+    "Both strategies refer only to deleting malware from disk",
+    "Short-term containment quickly limits damage, such as isolating a host, while long-term containment applies temporary fixes that let systems operate until rebuilt",
+    "Short-term containment is done after recovery, while long-term containment is done before detection"
+   ],
+   "answer": 2,
+   "explanation": "Short-term containment stops spread immediately, and long-term containment keeps systems functioning with stopgap measures like temporary patches or segmentation until eradication. The reverse description misplaces rebuilding, which belongs to eradication and recovery.",
+   "trap": "Swapping the definitions is tempting because rebuilding sounds like a longer-term action, but rebuilding is eradication/recovery.",
+   "hook": "Short stops the bleed, long stabilizes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0009",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst must collect evidence from a suspected compromised server. According to order of volatility, which item should be collected FIRST?",
+   "options": [
+    "Archived backup tapes",
+    "Remote logging data stored on a syslog server",
+    "Memory contents and running processes",
+    "Disk image of the primary drive"
+   ],
+   "answer": 2,
+   "explanation": "Memory and running processes are the most volatile and are lost on power loss or reboot, so they are captured first. Disk images are less volatile and can be acquired afterward.",
+   "trap": "Imaging the disk first is tempting because it is a standard step, but it is less volatile than RAM.",
+   "hook": "Most fleeting first: RAM before disk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0010",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A security team observes this firewall log line and suspects data exfiltration:\n\nALLOW TCP 10.10.5.23:49822 -> 198.51.100.77:22 bytes_out=48.2GB duration=02:41:10\n\n10.10.5.23 is a finance database server that normally makes no outbound SSH connections. Which action BEST supports containment while preserving the investigation?",
+   "options": [
+    "Change the database administrator's password only",
+    "Block outbound traffic to 198.51.100.77 and isolate the server while capturing memory and logs",
+    "Disable the firewall logging to reduce storage usage",
+    "Allow the connection to finish so the transfer is not corrupted"
+   ],
+   "answer": 1,
+   "explanation": "Blocking the destination and isolating the host stops further exfiltration while evidence is collected. Changing only a password does not stop an active session from an already compromised host.",
+   "trap": "Changing the password is tempting as a standard response, but it leaves the active outbound channel open.",
+   "hook": "Cut the channel, keep the evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0011",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Process",
+   "stem": "Which activity is part of the detection and analysis phase rather than containment?",
+   "options": [
+    "Correlating alerts and determining the scope and severity of the incident",
+    "Segmenting the affected VLAN",
+    "Applying a vendor patch to the exploited service",
+    "Disabling a compromised account"
+   ],
+   "answer": 0,
+   "explanation": "Detection and analysis involves validating alerts, correlating data, and determining scope and severity to classify the incident. Disabling an account is a containment action taken after the incident is understood.",
+   "trap": "Disabling the account is tempting as an immediate reaction, but it is a containment step, not analysis.",
+   "hook": "Analyze to know, contain to stop.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0012",
+   "domain": 3,
+   "topic": "Incident response lifecycle",
+   "tags": [
+    "Incident response lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "Two weeks after a breach, management asks why the same phishing technique succeeded again. The prior incident report lists the cause but no one tracked remediation. Which post-incident practice would have BEST prevented this?",
+   "options": [
+    "Purchasing a second SIEM",
+    "Increasing the log retention period",
+    "Skipping the report to save time",
+    "Assigning owners and deadlines to lessons-learned action items and tracking them to completion"
+   ],
+   "answer": 3,
+   "explanation": "Lessons learned only reduce risk when corrective actions are assigned, tracked, and verified. More log retention helps investigations but does not fix the unremediated cause.",
+   "trap": "Extending log retention is tempting because logs support investigations, but it does not close the identified gaps.",
+   "hook": "A lesson untracked is a lesson repeated.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0013",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC analyst confirms that a file server is beaconing to a known command-and-control IP over TCP 443. The incident response plan defines severity levels and states that any confirmed compromise of a server holding regulated data is Severity 1. Which action should the analyst take FIRST according to a well-built incident response plan?",
+   "options": [
+    "Email all employees to warn them about the compromised server",
+    "Classify the incident using the plan's severity criteria and notify the incident commander per the escalation procedure",
+    "Contact law enforcement to request a forensic investigation",
+    "Reimage the file server immediately to remove the malware"
+   ],
+   "answer": 1,
+   "explanation": "The plan's severity matrix and escalation path drive who is engaged and how quickly, so classification and notification come first. Reimaging destroys evidence and skips coordination, which is why it is wrong even though it feels decisive.",
+   "trap": "Reimaging the server is tempting because it appears to eliminate the threat quickly, but it destroys volatile evidence and bypasses the escalation process.",
+   "hook": "Classify, then escalate; don't wipe before you tell.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0014",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Scenario",
+   "stem": "During a ransomware incident, the CEO asks a SOC analyst for a status update on the evening news about the outbreak, and a reporter has emailed the help desk for comment. Which role in the incident response plan should handle external media statements?",
+   "options": [
+    "The forensic investigator collecting disk images",
+    "The SOC analyst who first detected the incident",
+    "The designated public relations or communications lead, working with legal counsel",
+    "The system administrator restoring backups"
+   ],
+   "answer": 2,
+   "explanation": "External statements should come only from the designated communications/PR spokesperson, coordinated with legal, so messaging is consistent and does not create liability. The detecting analyst may know the most technical detail, but is not authorized to speak publicly.",
+   "trap": "The analyst who found the incident seems the most knowledgeable, but technical staff are not authorized spokespeople and may disclose damaging or inaccurate details.",
+   "hook": "One voice to the press, and it isn't the analyst.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0015",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the purpose of an out-of-band communication channel in an incident response communication plan?",
+   "options": [
+    "It lets the attacker be monitored through the same network they are using",
+    "It increases the throughput of log forwarding to the SIEM during an incident",
+    "It encrypts all internal email at rest with a stronger algorithm",
+    "It allows responders to coordinate when the corporate email and chat systems may be compromised or unavailable"
+   ],
+   "answer": 3,
+   "explanation": "Out-of-band channels such as a phone bridge or personal-managed secure messaging keep response coordination from being observed or disrupted by an attacker who controls corporate systems. It is not a logging or encryption feature.",
+   "trap": "Candidates pick the encryption answer because secure communication sounds related, but the key point is independence from the potentially compromised infrastructure.",
+   "hook": "If the network is burning, talk somewhere else.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0016",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst discovers that customer personal data was exfiltrated from a database. The incident response plan lists legal counsel, HR, PR, and executive management as stakeholders. Who should determine whether regulatory or customer breach notification is required?",
+   "options": [
+    "Legal counsel, using the facts supplied by the incident response team",
+    "The help desk lead, based on customer call volume",
+    "The SOC manager, based on the number of alerts generated",
+    "The network engineer, based on firewall logs alone"
+   ],
+   "answer": 0,
+   "explanation": "Notification obligations depend on laws, contracts, and jurisdiction, so legal counsel makes the determination using technical findings from responders. The SOC manager can supply facts but does not interpret legal duties.",
+   "trap": "The SOC manager is tempting because they lead the technical response, but legal applicability is a counsel decision.",
+   "hook": "Tech finds the facts; legal decides the duty.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0017",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Definition",
+   "stem": "A company is drafting its incident response plan. Which component specifies the criteria used to decide whether an event is a low-impact incident handled by the SOC or a major incident requiring executive involvement?",
+   "options": [
+    "Business impact analysis template",
+    "Incident classification and severity matrix",
+    "Acceptable use policy",
+    "Vulnerability scan schedule"
+   ],
+   "answer": 1,
+   "explanation": "A classification/severity matrix defines impact and scope thresholds that trigger escalation and resource commitment. A BIA informs recovery priorities but does not define incident escalation triggers.",
+   "trap": "The BIA is tempting because it measures business impact, but it is a planning input rather than the in-incident escalation criteria.",
+   "hook": "The matrix says how loud to sound the alarm.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0018",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Calculation",
+   "stem": "A team is reviewing its response to a phishing campaign. Credential harvesting alerts fired at 09:02, the analyst opened a ticket at 09:10, the incident commander was notified at 10:40, and affected accounts were disabled at 10:55. The plan requires Severity 2 incidents to be escalated within 30 minutes. Which finding is MOST accurate?",
+   "options": [
+    "The plan was followed because a ticket was opened within 10 minutes",
+    "The plan was followed because accounts were disabled within two hours",
+    "The requirement is irrelevant because escalation timing applies only to Severity 1",
+    "The escalation requirement was missed because notification took 98 minutes after the alert"
+   ],
+   "answer": 3,
+   "explanation": "From 09:02 to 10:40 is 98 minutes, well over the 30-minute requirement for Severity 2. Opening a ticket is not escalation to the incident commander.",
+   "trap": "Opening the ticket quickly looks like compliance, but the requirement concerns escalation, not documentation.",
+   "hook": "A ticket is not an escalation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0019",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Comparison",
+   "stem": "Which document is BEST suited to give responders step-by-step, scenario-specific instructions, such as isolating an infected host and collecting memory, while the overall incident response plan stays high level?",
+   "options": [
+    "Service-level agreement with the ISP",
+    "Data retention policy",
+    "Incident response playbook",
+    "Disaster recovery site contract"
+   ],
+   "answer": 2,
+   "explanation": "Playbooks provide detailed, repeatable procedures for specific incident types and sit beneath the higher-level IR plan. A data retention policy governs how long data is kept, not response actions.",
+   "trap": "The retention policy seems relevant because evidence handling is involved, but it does not prescribe response steps.",
+   "hook": "Plan is the map; playbook is the turn-by-turn.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0020",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Judgment",
+   "stem": "Midway through an investigation of a suspected insider, an analyst wants to share findings with the employee's manager to help decide next steps. According to sound incident communication practices, what should the analyst do?",
+   "options": [
+    "Share information only with those on the need-to-know list approved by HR and legal",
+    "Send the full report to the manager and the employee's team to be transparent",
+    "Discuss the findings with the employee informally to get their side first",
+    "Post updates in the general IT channel so everyone stays informed"
+   ],
+   "answer": 0,
+   "explanation": "Insider investigations require restricted, need-to-know distribution coordinated with HR and legal to protect the investigation and the individual's rights. Broad sharing could tip off the subject or create legal exposure.",
+   "trap": "Sharing with the manager feels natural, but the manager may be unrelated to the matter or conflicted, and distribution must be controlled.",
+   "hook": "Need to know, not nice to know.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0021",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Process",
+   "stem": "After an incident is contained, the team holds a lessons-learned meeting. Which output is MOST directly tied to improving the incident response plan?",
+   "options": [
+    "A list of all IP addresses blocked at the firewall during the incident",
+    "A signed statement from the attacker's ISP",
+    "Documented gaps in procedures and assigned corrective actions with owners and due dates",
+    "A copy of the packet capture stored on the evidence server"
+   ],
+   "answer": 2,
+   "explanation": "Lessons learned should yield actionable improvements to people, process, and tools, with accountability. IOC lists and packet captures are useful artifacts but do not themselves improve the plan.",
+   "trap": "The blocked IP list is tempting as a concrete deliverable, but it is tactical data rather than a process improvement.",
+   "hook": "No owner, no fix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0022",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Scenario",
+   "stem": "A SIEM alert shows a domain admin account authenticating from two countries within five minutes, followed by this command on a domain controller: `ntdsutil \"ac i ntds\" \"ifm\" \"create full c:\\temp\\x\"`. The plan defines an incident commander role. What is the incident commander's PRIMARY responsibility at this point?",
+   "options": [
+    "Coordinate the overall response, make decisions, and direct resources across technical and business teams",
+    "Perform the disk and memory forensic imaging of the domain controller",
+    "Write the signature to detect the ntdsutil activity",
+    "Reset passwords for every domain account personally"
+   ],
+   "answer": 0,
+   "explanation": "The incident commander leads and coordinates the response, authorizes actions, and communicates with leadership. Technical tasks such as imaging belong to specialists the commander directs.",
+   "trap": "Forensic imaging seems urgent given the credential theft indicator, but it is a task delegated to the forensics role.",
+   "hook": "The commander commands; specialists do the work.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0023",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Comparison",
+   "stem": "An organization uses a third-party managed security service provider for monitoring. Which element of the incident response plan MOST directly ensures the provider's analysts know whom to contact, how fast, and through what method when they detect a critical event?",
+   "options": [
+    "A vulnerability management policy",
+    "A communication plan with contact lists, escalation paths, and notification time frames",
+    "A change management calendar",
+    "A data classification scheme"
+   ],
+   "answer": 1,
+   "explanation": "The communication plan defines contacts, escalation, methods, and timelines for internal and external parties including providers. A data classification scheme labels data sensitivity but does not direct notifications.",
+   "trap": "Data classification is tempting because severity may depend on data sensitivity, but it does not specify who to call or when.",
+   "hook": "Know who to call before the call is needed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d3-g0024",
+   "domain": 3,
+   "topic": "Incident response plan components",
+   "tags": [
+    "Incident response plan components"
+   ],
+   "style": "Judgment",
+   "stem": "During an active intrusion, a responder is unsure whether to take a revenue-generating web server offline to contain the threat. Which approach BEST aligns with a mature incident response plan?",
+   "options": [
+    "Let the vendor's support team decide because they built the application",
+    "Leave the server online until the attack stops on its own",
+    "Take the server offline immediately without telling anyone to prevent delay",
+    "Follow the plan's predefined decision authority, escalating to the business owner or incident commander for approval"
+   ],
+   "answer": 3,
+   "explanation": "Actions with major business impact should follow documented authority so risk is weighed by those accountable for the business. Acting unilaterally may be justified only if the plan explicitly delegates that authority.",
+   "trap": "Immediate unilateral containment feels security-minded, but it ignores the plan's decision authority and business impact.",
+   "hook": "Contain with consent, per the plan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0001",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Scenario",
+   "stem": "A SOC manager reviews the monthly vulnerability dashboard. Critical findings on internet-facing assets were remediated in an average of 21 days, while the SLA in the vulnerability management policy is 7 days. Which metric is the manager reading, and what does it indicate?",
+   "options": [
+    "Mean time to remediate (MTTR), showing the SLA is not being met for critical exposed assets",
+    "False positive rate, showing the scanner is unreliable",
+    "Scan coverage, showing too few assets are being scanned",
+    "Vulnerability density, showing too many findings per asset"
+   ],
+   "answer": 0,
+   "explanation": "Average days from detection to fix is mean time to remediate, and 21 days against a 7-day SLA shows a policy breach. Scan coverage measures how many assets are scanned, not how fast fixes occur.",
+   "trap": "Scan coverage is tempting because it is a common dashboard tile, but it measures asset reach, not remediation speed.",
+   "hook": "Days to fix versus the SLA clock is MTTR.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0002",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst must show executives whether the organization's exposure is improving over time. Which dashboard element is BEST suited to this goal?",
+   "options": [
+    "A table of every CVE ID found in the latest scan",
+    "A list of scanner credentials used per scan",
+    "A line chart of open critical and high vulnerabilities by month",
+    "A raw export of scanner plugin output for each host"
+   ],
+   "answer": 2,
+   "explanation": "A trend line of open high-severity findings over time shows direction and progress at a glance for executives. A CVE table is point-in-time and too granular for this audience.",
+   "trap": "The CVE table feels thorough, but it is a snapshot with no trend and too technical for executives.",
+   "hook": "Executives want the slope, not the spreadsheet.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0003",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Calculation",
+   "stem": "A weekly scan of 400 in-scope servers reports on only 310 hosts. The remaining hosts timed out or were unreachable. Which KPI should the analyst flag as degraded?",
+   "options": [
+    "Remediation rate, which is 77.5%",
+    "Scan coverage, which is 77.5%",
+    "Mean time to detect, which is 77.5%",
+    "Risk acceptance ratio, which is 77.5%"
+   ],
+   "answer": 1,
+   "explanation": "310 of 400 is 77.5%, and the share of in-scope assets actually scanned is scan coverage. Low coverage means the other dashboard numbers understate real exposure.",
+   "trap": "Remediation rate is tempting because it is also a percentage, but it measures fixed findings, not assets scanned.",
+   "hook": "If you did not scan it, you cannot count it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0004",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Judgment",
+   "stem": "A vulnerability dashboard shows the number of open findings fell 30% this quarter. The analyst notices the scanner profile was changed to skip authenticated checks during that time. What should the analyst do FIRST before reporting the improvement?",
+   "options": [
+    "Report the 30% decrease as a success to leadership",
+    "Increase the CVSS threshold so fewer findings display",
+    "Remove the older scan data from the dashboard",
+    "Validate the data by comparing results under the same scan configuration before claiming the trend"
+   ],
+   "answer": 3,
+   "explanation": "Switching from authenticated to unauthenticated scanning reduces detected findings without fixing anything, so the trend is not comparable. Baselines must be consistent before reporting.",
+   "trap": "Reporting the drop is tempting because it looks like good news, but it is likely a scanning artifact.",
+   "hook": "Change the ruler, and the trend lies.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0005",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Scenario",
+   "stem": "A report lists a vulnerability with CVSS base score 9.8 on an isolated lab host and another with score 7.5 on a public payment web server that has a known exploit in the wild. Which reporting approach BEST supports prioritization for leadership?",
+   "options": [
+    "Sort strictly by CVSS base score only",
+    "Include context such as asset criticality, exposure, and exploit availability alongside the CVSS score",
+    "Report only the count of findings per severity band",
+    "Sort alphabetically by hostname"
+   ],
+   "answer": 1,
+   "explanation": "Risk-based reporting combines severity with asset value, exposure, and threat intelligence, so the exploited flaw on the payment server ranks higher. Sorting by base score alone ignores environment.",
+   "trap": "CVSS-only sorting is tempting because it is objective and simple, but it ignores exploitability and business impact.",
+   "hook": "Score is the start of risk, not the end.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0006",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes a key risk indicator (KRI) on a vulnerability management dashboard, as opposed to a KPI?",
+   "options": [
+    "It records the number of scanner licenses in use",
+    "It measures how many scans the team completed this week",
+    "It signals rising exposure, such as the count of exploited vulnerabilities open past SLA",
+    "It tracks analyst hours spent on report writing"
+   ],
+   "answer": 2,
+   "explanation": "KRIs warn of increasing risk, and exploited findings overdue for remediation are a direct risk signal. Scans completed and hours spent measure activity or performance, not risk.",
+   "trap": "Scans completed is tempting because it is a familiar metric, but it measures effort, not risk.",
+   "hook": "KPI shows how well we work; KRI shows how risky we are.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0007",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Calculation",
+   "stem": "A scanner report lists the following for one host: 'Plugin 97833 - MS17-010 SMB Remote Code Execution - Port 445/tcp - Severity: Critical - First seen: 2026-09-02 - Still open: 2026-12-09'. The SLA for critical findings is 15 days. How should the analyst show this item in an aging report?",
+   "options": [
+    "As a newly discovered critical finding within SLA",
+    "As a closed finding because the plugin is old",
+    "As an informational item because port 445 is internal",
+    "As an overdue critical finding about 98 days old, well past the SLA"
+   ],
+   "answer": 3,
+   "explanation": "From September 2 to December 9 is 98 days, far beyond the 15-day SLA, so it belongs in the overdue bucket. Plugin age does not close a finding that is still detected.",
+   "trap": "Treating it as closed due to the old plugin is tempting, but the scanner still detects it as open.",
+   "hook": "Still open means still aging.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0008",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Definition",
+   "stem": "A CISO asks why the same vulnerability keeps reappearing on the dashboard after being marked remediated. Which metric would BEST quantify this problem?",
+   "options": [
+    "Recurrence rate of previously closed findings",
+    "Number of scanner plugins updated",
+    "Total count of unique assets",
+    "Mean time to detect"
+   ],
+   "answer": 0,
+   "explanation": "Recurrence rate measures findings that reopen after closure, which points to issues such as bad golden images or incomplete patching. Asset count does not reveal reopening.",
+   "trap": "Mean time to detect is tempting as a general metric, but it does not show findings returning after closure.",
+   "hook": "Fixed twice is not fixed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0009",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Comparison",
+   "stem": "A technical team and the board both need vulnerability reports. Which pairing of content is MOST appropriate?",
+   "options": [
+    "Board: risk trends and SLA compliance summary; technical team: host-level findings with remediation steps",
+    "Board: plugin output for each host; technical team: a budget forecast",
+    "Board: raw scan XML; technical team: a one-page risk summary",
+    "Board and technical team: identical detailed reports"
+   ],
+   "answer": 0,
+   "explanation": "Reports should be tailored to the audience: leadership needs high-level risk and performance summaries, while engineers need actionable detail. Giving executives raw output hides the message.",
+   "trap": "Identical detailed reports seem fair and transparent, but they bury decision-makers in unusable detail.",
+   "hook": "Tailor the report to the reader's decision.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0010",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Process",
+   "stem": "After a patch cycle, an analyst wants to prove that remediation was effective rather than just completed in the ticketing system. What is the BEST evidence to include in the report?",
+   "options": [
+    "The original scan report from before patching",
+    "A screenshot of the closed change tickets",
+    "A validation rescan showing the findings no longer detected on the patched hosts",
+    "An email from the system owner stating it was fixed"
+   ],
+   "answer": 2,
+   "explanation": "A rescan confirms the vulnerability is actually gone and gives objective evidence. Tickets and emails show intent or claims, not technical verification.",
+   "trap": "Closed tickets are tempting because they are easy to export, but they do not prove the vulnerability is gone.",
+   "hook": "Trust the rescan, not the ticket.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0011",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Calculation",
+   "stem": "A dashboard shows 1,200 open vulnerabilities across 300 assets in the production segment and 900 across 100 assets in the development segment. Which metric reveals that development is carrying the greater relative burden?",
+   "options": [
+    "Total open count, since production has more findings",
+    "Vulnerability density, at 9 per asset in development versus 4 per asset in production",
+    "Scan duration per segment",
+    "Number of unique CVE IDs overall"
+   ],
+   "answer": 1,
+   "explanation": "Density normalizes findings by asset count: 900/100 is 9 and 1200/300 is 4, so development is worse per asset. Raw totals favor the larger segment and hide that.",
+   "trap": "Total open count is tempting because production has the bigger number, but it ignores the number of assets.",
+   "hook": "Normalize by asset, then compare.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cysa-d4-g0012",
+   "domain": 4,
+   "topic": "Vulnerability management reporting",
+   "tags": [
+    "Vulnerability management reporting"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst reports that 15 critical vulnerabilities cannot be patched because a legacy medical device vendor no longer supports it. The risk owner agrees to keep the devices running behind a segmented VLAN. How should these findings appear in the vulnerability report?",
+   "options": [
+    "Marked as remediated since the VLAN was added",
+    "Left as open findings with no annotation, counting against SLA indefinitely",
+    "Deleted from the report so metrics improve",
+    "As documented risk exceptions with compensating controls, an owner, and a review date"
+   ],
+   "answer": 3,
+   "explanation": "Accepted risks should be tracked transparently with compensating controls, ownership, and periodic review. Marking them remediated falsifies status, while leaving them unannotated distorts SLA metrics and hides the decision.",
+   "trap": "Marking them remediated is tempting because the VLAN reduces risk, but the vulnerability still exists and the status would be inaccurate.",
+   "hook": "Accepted is not fixed: document it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

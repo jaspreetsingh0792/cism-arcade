@@ -2,5 +2,2571 @@
  "bank": "aaism-public",
  "name": "Original AAISM practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "aaism-d1-g0001",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Judgment",
+   "stem": "A company's board has asked management to begin using generative AI across several business units. No AI-specific oversight exists today. What should the information security manager do FIRST to establish AI governance?",
+   "options": [
+    "Align AI governance objectives with business strategy and the enterprise's existing governance and risk appetite",
+    "Select and deploy a technical tool to monitor all AI model outputs",
+    "Draft detailed technical standards for model training pipelines",
+    "Ban all generative AI use until a full regulatory review is finished"
+   ],
+   "answer": 0,
+   "explanation": "Governance must start from business objectives and the enterprise's governance structure and risk appetite so that later policies and controls are relevant and supported. Deploying tooling first is wrong because controls without defined objectives and accountability are unfocused.",
+   "trap": "Deploying a monitoring tool is tempting because it looks like immediate, visible risk reduction, but it precedes defining what must be governed.",
+   "hook": "Strategy first, tools last.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0002",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the relationship between an AI governance framework and the enterprise governance framework?",
+   "options": [
+    "AI governance replaces enterprise risk management for AI-related decisions",
+    "AI governance should operate independently so that technical teams can move faster",
+    "AI governance applies only to the IT department and not to business units",
+    "AI governance should be integrated into and consistent with enterprise governance, using shared accountability and risk processes"
+   ],
+   "answer": 3,
+   "explanation": "AI governance is a specialization that must plug into enterprise governance, reusing risk appetite, reporting lines and accountability. Treating it as independent creates gaps and conflicting decisions.",
+   "trap": "Independence sounds agile and expert-led, but it fragments accountability and bypasses board-level risk oversight.",
+   "hook": "AI governance plugs in, it does not split off.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0003",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Judgment",
+   "stem": "An organization already has mature IT governance and enterprise risk management processes. Leadership wants to add AI governance. Which approach is MOST effective?",
+   "options": [
+    "Delegate all AI governance decisions to the data science team",
+    "Extend existing policies, committees and risk processes to cover AI-specific risks and decisions",
+    "Wait for AI regulation to be finalized before changing any governance documents",
+    "Build a separate parallel governance structure with new committees and reporting lines"
+   ],
+   "answer": 1,
+   "explanation": "Extending existing structures leverages established authority, reporting and risk methods and reduces duplication. A parallel structure creates overlap and confusion about decision rights.",
+   "trap": "A dedicated parallel structure seems to show seriousness, but it duplicates effort and weakens integration.",
+   "hook": "Extend before you invent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0004",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit has deployed an AI-based customer scoring tool without notifying security or risk functions. The executive sponsor says it supports a key revenue goal. What should the security manager do FIRST?",
+   "options": [
+    "Accept the risk because the sponsor has business authority",
+    "Require the vendor to provide a penetration test report before any other action",
+    "Identify the tool's use, data and risk exposure and bring it into the governance process for risk-based review",
+    "Order the tool to be shut down immediately"
+   ],
+   "answer": 2,
+   "explanation": "The first step is understanding the use case and risk so a governed, risk-based decision can be made, consistent with business objectives. Shutting it down immediately ignores business impact and the proper decision process.",
+   "trap": "Immediate shutdown feels decisive, but it is made without risk assessment or business input and may exceed the manager's authority.",
+   "hook": "Discover, assess, then decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0005",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important input when defining the scope of an AI governance framework?",
+   "options": [
+    "The AI governance structure of a competitor",
+    "The security team's preferred tooling",
+    "The newest AI model architectures on the market",
+    "The organization's business objectives and the ways AI is or will be used"
+   ],
+   "answer": 3,
+   "explanation": "Scope should reflect how the organization uses or intends to use AI in pursuit of its goals. Market technology trends do not determine what the enterprise needs to govern.",
+   "trap": "Following the latest model architectures seems relevant to AI, but governance scope is driven by business use, not technology novelty.",
+   "hook": "Govern the use, not the hype.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0006",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Definition",
+   "stem": "The board asks who should be ultimately accountable for the risks of AI systems used in the organization. Which answer BEST reflects sound governance?",
+   "options": [
+    "The AI vendor that supplied the model",
+    "The information security team that reviewed the systems",
+    "Senior management and the board retain accountability, with ownership assigned to business owners of each AI use case",
+    "The data science team that built the models"
+   ],
+   "answer": 2,
+   "explanation": "Accountability for risk cannot be delegated to technical teams or vendors; leadership remains accountable and assigns business ownership. Vendors may share responsibilities contractually but do not remove the organization's accountability.",
+   "trap": "Blaming the vendor or builders is tempting because they control the technology, but accountability for business risk stays with the organization.",
+   "hook": "You can outsource tasks, not accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0007",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Comparison",
+   "stem": "An organization is creating an AI governance committee. Which composition BEST supports effective oversight?",
+   "options": [
+    "Only members of the security department",
+    "Cross-functional members from business, legal, risk, privacy, security and technology with executive sponsorship",
+    "External consultants without internal decision authority",
+    "Only senior data scientists and engineers"
+   ],
+   "answer": 1,
+   "explanation": "AI risks span legal, ethical, operational and technical areas, so diverse representation with executive authority enables balanced decisions. A purely technical committee lacks the perspectives needed for risk-based decisions.",
+   "trap": "A technical-only group looks most knowledgeable, but it misses legal, ethical and business viewpoints.",
+   "hook": "AI risk is a team sport.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0008",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Scenario",
+   "stem": "During policy development, the security manager finds that the AI risk tolerance requested by a business unit exceeds the enterprise risk appetite. What should the manager do?",
+   "options": [
+    "Escalate to the appropriate governance body for a decision, since risk appetite is set at the enterprise level",
+    "Revise the enterprise risk appetite to match the business unit",
+    "Silently apply stricter controls without informing the business unit",
+    "Approve the business unit's tolerance to support its objectives"
+   ],
+   "answer": 0,
+   "explanation": "Deviations from enterprise risk appetite must be decided by those with authority through governance channels. Approving it unilaterally undermines the enterprise's approved appetite.",
+   "trap": "Approving the request seems to support the business, but it exceeds the manager's authority and the approved appetite.",
+   "hook": "Appetite is set at the top.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0009",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST indicates that an AI governance framework is aligned with enterprise governance?",
+   "options": [
+    "The AI team publishes its own separate technical reports",
+    "AI governance documents are kept confidential from other business units",
+    "AI-related risks and metrics are reported through existing enterprise risk and board reporting channels",
+    "AI policies are written in technical language only"
+   ],
+   "answer": 2,
+   "explanation": "Reporting through established enterprise channels shows AI risk is visible to decision makers and consistent with enterprise oversight. Separate technical reports leave executives without integrated risk information.",
+   "trap": "Detailed separate technical reports seem thorough, but they do not integrate AI risk into enterprise-level oversight.",
+   "hook": "If the board can't see it, it isn't governed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0010",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Comparison",
+   "stem": "A multinational organization operates under differing AI-related legal requirements across regions. Which approach to the AI governance framework is BEST?",
+   "options": [
+    "Apply only the least restrictive requirements everywhere",
+    "Write separate unrelated frameworks for each region",
+    "Apply the framework only to the headquarters region",
+    "Establish a common enterprise baseline and add region-specific requirements where laws demand them"
+   ],
+   "answer": 3,
+   "explanation": "A common baseline with regional additions keeps consistency and efficiency while ensuring compliance with local obligations. Using the least restrictive rules risks non-compliance in stricter jurisdictions.",
+   "trap": "Choosing the least restrictive requirements looks efficient, but it exposes the organization to legal violations elsewhere.",
+   "hook": "One baseline, local overlays.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0011",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY purpose of an AI policy within a governance framework?",
+   "options": [
+    "To communicate management's intent, principles and expectations for acceptable AI use",
+    "To describe step-by-step configuration of AI platforms",
+    "To list every approved AI vendor and version",
+    "To document the results of each model test"
+   ],
+   "answer": 0,
+   "explanation": "Policies express high-level management direction and expectations; procedures and standards provide detailed steps. Configuration detail belongs in standards and procedures, not policy.",
+   "trap": "Configuration steps seem practical, but they belong in lower-level documents, not high-level policy.",
+   "hook": "Policy states intent; procedures state steps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0012",
+   "domain": 1,
+   "topic": "AI governance framework design and alignment with enterprise governance",
+   "tags": [
+    "AI governance framework design and alignment with enterprise governance"
+   ],
+   "style": "Process",
+   "stem": "After an AI governance framework is approved, the security manager wants to show whether it is achieving its objectives. Which action is BEST?",
+   "options": [
+    "Count the number of AI policies published",
+    "Define metrics tied to governance objectives and risk appetite, and report them to leadership regularly",
+    "Track the number of AI models in production only",
+    "Report only incidents that become public"
+   ],
+   "answer": 1,
+   "explanation": "Metrics linked to objectives and appetite let leadership judge effectiveness and adjust direction. Counting policies or models measures activity, not whether governance works.",
+   "trap": "Counting policies is easy and looks like progress, but it measures output rather than effectiveness.",
+   "hook": "Measure outcomes, not paperwork.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0013",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's business units have independently started several AI pilots using third-party tools. The CISO is asked to establish AI security governance. What should be done FIRST?",
+   "options": [
+    "Select an AI risk management framework and mandate full compliance",
+    "Deploy technical controls to block unapproved AI tools at the network perimeter",
+    "Commission penetration tests of all AI pilots to find vulnerabilities",
+    "Inventory the AI initiatives and map each to business objectives and owners"
+   ],
+   "answer": 3,
+   "explanation": "Governance must start from understanding what AI is in use and the business purpose it serves, so that oversight and risk treatment are proportionate. Mandating a framework or blocking tools before visibility acts without knowing business value or exposure.",
+   "trap": "Blocking unapproved tools feels decisive and security-led, but it ignores business objectives and acts before the scope is understood.",
+   "hook": "Know what you have and why before you govern it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0014",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST demonstrates that an organization's AI strategy is aligned with its business objectives?",
+   "options": [
+    "Each AI initiative is traceable to a defined business objective with measurable outcomes and an accountable owner",
+    "The AI strategy document was approved by the IT steering committee",
+    "The organization has adopted the latest generative AI models available from leading vendors",
+    "AI initiatives are funded entirely from the security budget to ensure oversight"
+   ],
+   "answer": 0,
+   "explanation": "Traceability to objectives with measurable outcomes and ownership shows alignment in practice. Approval by a committee or adopting leading technology says nothing about whether the AI delivers business value.",
+   "trap": "Adopting the latest models looks like strategic ambition, but technology novelty is not alignment with business goals.",
+   "hook": "No objective, no owner, no AI.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0015",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Judgment",
+   "stem": "A board member asks how AI risk should be considered when the company sets its AI strategy. Which response is MOST appropriate?",
+   "options": [
+    "AI risk is a technical matter best handled by the data science team without board input",
+    "AI risk should be assessed only after the strategy is finalized and funded",
+    "AI strategy should be set within the organization's defined risk appetite, with risk tolerances guiding which use cases are pursued",
+    "AI strategy should avoid any use case with residual risk above zero"
+   ],
+   "answer": 2,
+   "explanation": "Risk appetite should shape strategic choices from the start, so that the organization pursues AI opportunities it can accept the risk for. Assessing risk afterward or demanding zero risk disconnects strategy from business reality.",
+   "trap": "Eliminating all residual risk sounds prudent, but it is unrealistic and would block value the business is willing to pursue.",
+   "hook": "Appetite sets the menu; strategy orders from it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0016",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Scenario",
+   "stem": "The marketing director wants to launch a generative AI customer-facing assistant within eight weeks to match a competitor. The security manager has concerns about data exposure. What should the security manager do FIRST?",
+   "options": [
+    "Approve the launch on the condition that incident response handles any issues",
+    "Assess the use case against business value and risk appetite, then propose controls that enable a secure launch",
+    "Recommend delaying the launch until a full organization-wide AI policy is finalized",
+    "Escalate to the board to request that the project be rejected"
+   ],
+   "answer": 1,
+   "explanation": "Security should act as an enabler by evaluating the use case against value and appetite and recommending proportionate controls. Delaying for a complete policy or rejecting the project outright fails to support the business objective.",
+   "trap": "Waiting for a complete policy seems the careful choice, but it makes security a blocker rather than a risk-based partner.",
+   "hook": "Enable safely; don't just say no.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0017",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY purpose of an AI governance committee with cross-functional representation?",
+   "options": [
+    "To ensure AI decisions balance business value, risk, legal, ethical and security considerations",
+    "To provide the data science team with development tools and resources",
+    "To replace the existing enterprise risk management function for AI matters",
+    "To approve all technical model architecture decisions"
+   ],
+   "answer": 0,
+   "explanation": "Cross-functional governance brings differing perspectives together so that AI decisions reflect business value and the full range of risks. It is not intended to make technical design decisions or replace enterprise risk management, which should be integrated with it.",
+   "trap": "Reviewing technical architecture seems like a natural committee role, but governance sets direction and accountability, not engineering detail.",
+   "hook": "Governance balances; engineers build.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0018",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's AI program is generating value, but executives only receive reports on model accuracy and uptime. Which change would BEST improve strategic oversight?",
+   "options": [
+    "Increase the frequency of model accuracy reports from monthly to weekly",
+    "Add metrics linking AI performance and risk indicators to business outcomes and risk appetite thresholds",
+    "Report only incidents that resulted in financial loss",
+    "Replace executive reporting with direct dashboard access for data scientists"
+   ],
+   "answer": 1,
+   "explanation": "Executives need metrics that connect AI results and risk to business outcomes and to tolerance thresholds in order to steer strategy. More frequent technical reporting still lacks business context.",
+   "trap": "More frequent accuracy reporting appears to improve oversight, but it adds volume rather than business relevance.",
+   "hook": "Report what the board steers by, not what the engineers tune.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0019",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes AI governance from AI management?",
+   "options": [
+    "Governance applies only to vendor-supplied AI, while management applies to internally built AI",
+    "Governance implements technical controls, while management approves strategy",
+    "Governance is performed once at program launch, while management is continuous",
+    "Governance sets direction, accountability and risk boundaries, while management executes within them"
+   ],
+   "answer": 3,
+   "explanation": "Governance provides direction, oversight and accountability, and management plans, builds and runs activities within that direction. Reversing the roles or tying them to build source or timing misrepresents both.",
+   "trap": "Assigning technical controls to governance is tempting because security is hands-on, but implementation is a management responsibility.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0020",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Judgment",
+   "stem": "A company's AI roadmap includes several high-value use cases. Resources allow only some to be funded. Which approach to prioritization is MOST appropriate from a security management perspective?",
+   "options": [
+    "Fund the use cases with the lowest development cost first",
+    "Fund only the use cases that involve no personal data",
+    "Rank use cases by expected business value weighed against risk exposure relative to risk appetite",
+    "Fund the use cases requested by the most senior executives first"
+   ],
+   "answer": 2,
+   "explanation": "Balancing value against risk within appetite supports decisions that serve business objectives while keeping risk acceptable. Cost or seniority ignores risk, and excluding all personal data may eliminate valuable and manageable opportunities.",
+   "trap": "Excluding every use case with personal data looks risk-averse, but it removes valuable options that could be adequately controlled.",
+   "hook": "Value over risk, inside appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0021",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Scenario",
+   "stem": "After a merger, the combined company discovers that the two legacy AI strategies have conflicting priorities and risk tolerances. What is the BEST course of action for the security leader?",
+   "options": [
+    "Keep both strategies in place until the integration is complete in all other areas",
+    "Adopt the stricter of the two security policies for all AI systems immediately",
+    "Allow each business unit to continue using its own approach to preserve agility",
+    "Facilitate harmonization of AI objectives and risk tolerances under a single governance structure approved by senior leadership"
+   ],
+   "answer": 3,
+   "explanation": "A unified governance structure with leadership-approved objectives and tolerances resolves conflict in a way that reflects the combined business direction. Simply adopting the stricter policy ignores business context and may not reflect the new risk appetite.",
+   "trap": "Adopting the stricter policy seems safe and fast, but it is made without business input and may not match the merged organization's appetite.",
+   "hook": "One company, one AI direction.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0022",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important factor in gaining executive support for funding an AI security program?",
+   "options": [
+    "Demonstrating how the program protects and enables the achievement of business objectives",
+    "Showing that the program meets every control in a published framework",
+    "Presenting a detailed catalog of known AI attack techniques",
+    "Citing the number of security tools used by peer organizations"
+   ],
+   "answer": 0,
+   "explanation": "Executives fund what supports business goals, so framing the program in terms of protection and enablement of those goals is most persuasive. Threat catalogs and framework checklists do not show business relevance.",
+   "trap": "A detailed threat catalog feels compelling to security staff, but executives respond to business impact rather than technical detail.",
+   "hook": "Speak business, get budget.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0023",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Comparison",
+   "stem": "An organization wants to use an established AI risk management framework to structure its AI strategy and governance. Which of the following is the MOST appropriate way to apply it?",
+   "options": [
+    "Apply it only to AI systems classified as high risk by the vendor",
+    "Tailor the framework to the organization's context, objectives and risk appetite",
+    "Adopt every practice exactly as written, regardless of organizational context",
+    "Use the framework only to prepare for external audits"
+   ],
+   "answer": 1,
+   "explanation": "Frameworks are intended to be adapted to the organization's context, objectives and risk appetite so that they are practical and proportionate. Rigid adoption or audit-only use fails to align the framework with the business.",
+   "trap": "Adopting every practice verbatim looks rigorous, but it disregards proportionality and the organization's own context.",
+   "hook": "Tailor the framework; don't wear it off the rack.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0024",
+   "domain": 1,
+   "topic": "AI strategy and alignment with business objectives",
+   "tags": [
+    "AI strategy and alignment with business objectives"
+   ],
+   "style": "Process",
+   "stem": "A year after launching an AI strategy, a review finds that several initiatives no longer support revised business priorities, yet they continue to consume resources. What is the BEST action?",
+   "options": [
+    "Transfer the initiatives to the IT department for operational support",
+    "Continue all initiatives to avoid wasting prior investment",
+    "Reassess each initiative against current objectives and risk appetite, and stop or redirect those that no longer fit",
+    "Request additional funding to add security controls to every initiative"
+   ],
+   "answer": 2,
+   "explanation": "Regular governance review ensures AI initiatives continue to align with changing objectives and risk appetite, allowing misaligned ones to be stopped or redirected. Continuing because of sunk cost or adding controls to misaligned projects does not address the misalignment. The correct option was shortened to remove a length cue.",
+   "trap": "Continuing to protect prior investment is tempting due to sunk cost, but it keeps resources tied to initiatives that no longer serve the business.",
+   "hook": "Realign or retire; sunk cost is not strategy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0025",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Scenario",
+   "stem": "A financial services company has deployed an AI-based credit scoring model. After a regulator inquiry, it becomes clear that no one can state who is accountable for the model's outcomes: data science built it, IT hosts it, and the lending business uses it. What should the AI security manager do FIRST?",
+   "options": [
+    "Propose that the business unit using the model be designated as the accountable risk owner, and document this in the governance framework",
+    "Add the model to the security operations center monitoring scope",
+    "Require data science to produce a full model documentation package",
+    "Commission an independent technical validation of the model's fairness and accuracy"
+   ],
+   "answer": 0,
+   "explanation": "Accountability for AI risk must be assigned to a business owner who can accept or treat the risk, so establishing ownership comes before other controls. Independent validation is valuable but does not resolve the underlying gap in accountability.",
+   "trap": "Independent technical validation is tempting because it looks like a decisive response to a regulator, but it does not fix who is accountable.",
+   "hook": "No owner, no accountability: name the owner before fixing the model.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0026",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary role of an AI governance board?",
+   "options": [
+    "Performing technical security testing of AI models before release",
+    "Developing the machine learning models requested by the business units",
+    "Managing day-to-day operation and tuning of production AI systems",
+    "Providing cross-functional oversight of AI strategy, risk appetite alignment and approval of high-risk AI use cases"
+   ],
+   "answer": 3,
+   "explanation": "An AI board provides oversight and decision authority across business, legal, risk, security and technical functions, aligned to enterprise risk appetite. Technical testing and operations are management and execution activities, not board functions.",
+   "trap": "Technical testing seems like the natural way to control AI risk, but a governance body oversees and decides rather than executes.",
+   "hook": "The board steers; teams row.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0027",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Definition",
+   "stem": "In a RACI matrix for approving a new high-risk AI use case, which party should be designated as Accountable?",
+   "options": [
+    "The security team that assesses the controls",
+    "The data science team that builds the model",
+    "A single senior business executive who owns the use case and its risk",
+    "The compliance team that reviews regulatory obligations"
+   ],
+   "answer": 2,
+   "explanation": "Accountable means one party ultimately answers for the outcome and has authority to approve it; for a use case this is the business owner. The data science team is typically Responsible for building, not ultimately accountable for the business risk.",
+   "trap": "The data science team is tempting because it does the work, but doing the work makes it Responsible, not Accountable.",
+   "hook": "One A per task, and it sits with the business.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0028",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit head wants to launch a generative AI customer assistant quickly. The security assessment shows a residual risk above the organization's stated risk appetite. Who is BEST positioned to decide whether to accept this risk?",
+   "options": [
+    "The vendor supplying the underlying model",
+    "The business risk owner, with approval from the level of authority defined in the risk acceptance policy",
+    "The chief information security officer acting alone",
+    "The AI security manager who performed the assessment"
+   ],
+   "answer": 1,
+   "explanation": "Risk acceptance belongs to the business owner at an authority level consistent with policy, especially when residual risk exceeds appetite. The security manager advises but does not own the business risk.",
+   "trap": "Letting the security manager decide is tempting because they understand the risk best, but advisors do not accept risk on behalf of the business.",
+   "hook": "Security advises; the business accepts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0029",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important reason to separate the roles of AI model developer and independent model validator?",
+   "options": [
+    "To speed up deployment by parallelizing work",
+    "To provide objective challenge and reduce the risk of undetected bias or error",
+    "To reduce the licensing cost of development tools",
+    "To allow developers to focus on infrastructure tasks"
+   ],
+   "answer": 1,
+   "explanation": "Segregation between building and validating creates effective challenge, which reduces the chance that errors or bias go unnoticed. Parallel work may happen but is not the governance purpose.",
+   "trap": "Efficiency is a tempting benefit, but the control exists for objectivity, not speed.",
+   "hook": "Never grade your own homework.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0030",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Scenario",
+   "stem": "An organization finds that several departments have adopted third-party AI tools without informing security or legal. Which action BEST supports accountable governance going forward?",
+   "options": [
+    "Establish a policy requiring registration and risk-based approval of AI use cases, with named owners in an AI inventory",
+    "Ask each department to self-certify annually that its AI tools are safe",
+    "Move all AI purchasing decisions to the IT department",
+    "Block all AI-related domains at the network perimeter permanently"
+   ],
+   "answer": 0,
+   "explanation": "A registered inventory with named owners and risk-based approval gives visibility and accountability while enabling the business. A permanent block is disproportionate and does not align with business objectives.",
+   "trap": "Blocking everything feels decisive and low effort, but it ignores business needs and drives usage further underground.",
+   "hook": "You cannot govern what you have not inventoried.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0031",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a risk owner from a control owner for an AI system?",
+   "options": [
+    "The risk owner operates the controls, while the control owner approves the risk",
+    "Both roles are held by the security team by default",
+    "The risk owner is accountable for the risk and its acceptance, while the control owner is responsible for operating a specific control that mitigates it",
+    "The risk owner is the vendor, while the control owner is the customer"
+   ],
+   "answer": 2,
+   "explanation": "Risk owners hold accountability for managing and accepting risk, whereas control owners implement and operate specific controls. Reversing the roles confuses accountability with execution.",
+   "trap": "The reversed option is tempting because the word control sounds like the owner of the risk treatment, but operating a control does not confer authority to accept risk.",
+   "hook": "Risk owner decides; control owner delivers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0032",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management asks the AI security manager how the organization will know that AI accountability roles are working effectively. Which approach is MOST appropriate?",
+   "options": [
+    "Report the number of AI models deployed each quarter",
+    "Provide the count of security tools used to protect AI workloads",
+    "Share the headcount of the data science team",
+    "Define metrics such as percentage of AI systems with an assigned owner, timeliness of risk reviews and exceptions escalated to the board"
+   ],
+   "answer": 3,
+   "explanation": "Metrics tied to ownership coverage, review timeliness and escalation show whether accountability operates in practice. Counts of models or tools describe activity or scale but not governance effectiveness.",
+   "trap": "Deployment counts are easy to collect and look like progress, but they do not measure accountability.",
+   "hook": "Measure ownership, not volume.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0033",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Judgment",
+   "stem": "An AI security manager is establishing an AI governance board. Which membership is MOST likely to make the board effective?",
+   "options": [
+    "Only members of the information security team",
+    "Only senior technical staff from data science and engineering",
+    "External vendors providing the AI platforms",
+    "Representatives from business, risk, legal, privacy, security and data science, with an executive sponsor"
+   ],
+   "answer": 3,
+   "explanation": "AI risks span ethical, legal, operational and security areas, so a cross-functional board with executive sponsorship can make balanced, authoritative decisions. A purely technical board lacks business and legal perspective.",
+   "trap": "A technical-only board seems competent for a technical subject, but it misses business accountability and legal and ethical perspectives.",
+   "hook": "AI risk is cross-functional, so the board must be too.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0034",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Scenario",
+   "stem": "A third-party vendor hosts an AI model that processes customer data for the organization. A data exposure incident occurs at the vendor. Which statement about accountability is MOST accurate?",
+   "options": [
+    "The organization remains accountable for the outcome and must ensure vendor responsibilities are defined in the contract and oversight processes",
+    "Accountability rests with the vendor's security team only",
+    "Accountability transfers fully to the vendor once the contract is signed",
+    "Accountability is shared equally with customers whose data was exposed"
+   ],
+   "answer": 0,
+   "explanation": "Outsourcing a service can delegate tasks but not accountability for the organization's data and obligations. Contracts and oversight make vendor duties enforceable, but they do not transfer ultimate accountability.",
+   "trap": "Full transfer to the vendor is tempting because the incident occurred on its systems, but accountability for the organization's data stays with the organization.",
+   "hook": "You can outsource the work, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0035",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Process",
+   "stem": "Which of the following should the AI security manager do FIRST when asked to define responsibilities for AI incident response across the organization?",
+   "options": [
+    "Draft a new standalone AI incident team independent of existing processes",
+    "Review existing incident response and governance structures to identify where AI-specific roles and escalation paths need to be added",
+    "Purchase an AI-specific incident detection tool",
+    "Wait until the first AI incident occurs to learn what roles are needed"
+   ],
+   "answer": 1,
+   "explanation": "Building on existing incident and governance structures avoids gaps and duplication and aligns with enterprise processes. Buying tools or creating a parallel team before understanding current roles skips this analysis.",
+   "trap": "Buying a tool is tempting as a visible action, but tools do not define who is responsible or accountable.",
+   "hook": "Map the roles before buying the tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d1-g0036",
+   "domain": 1,
+   "topic": "Roles",
+   "tags": [
+    "Roles"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST demonstrates that executive management is fulfilling its accountability for AI security?",
+   "options": [
+    "Signing off on each model's hyperparameter settings",
+    "Reviewing individual security alerts generated by AI systems",
+    "Approving an AI risk appetite and policy, allocating resources and reviewing risk reporting on a regular basis",
+    "Delegating all AI security decisions to the technical team and requesting no reports"
+   ],
+   "answer": 2,
+   "explanation": "Executives show accountability through setting direction and appetite, resourcing and oversight through reporting. Operational or technical involvement is not their role, and full delegation without reporting abdicates oversight.",
+   "trap": "Delegating everything to technical experts looks efficient, but oversight and accountability cannot be delegated away.",
+   "hook": "Executives set the tone, appetite and oversight.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0001",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's marketing team has begun using a public generative AI chatbot to draft campaign copy, and staff are pasting customer segment data into prompts. The AI security manager learns of this during a routine review. What should the manager do FIRST?",
+   "options": [
+    "Identify what data has been shared and with which AI services to assess the exposure and risk",
+    "Block access to all public generative AI services at the network perimeter",
+    "Require marketing staff to complete prompt-security awareness training",
+    "Draft a vendor contract addendum prohibiting the provider from retaining prompts"
+   ],
+   "answer": 0,
+   "explanation": "Understanding the scope and sensitivity of what has been exposed is needed before choosing proportionate treatment. Blocking everything is a reactive control applied before the risk is understood and may disrupt business without addressing data already shared.",
+   "trap": "Blocking all access feels decisive, but it skips risk assessment and ignores data that has already left the organization.",
+   "hook": "Scope the exposure before you pick the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0002",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Definition",
+   "stem": "Which description BEST characterizes a data poisoning attack against a machine learning system?",
+   "options": [
+    "An adversary queries the model repeatedly to reconstruct a functional copy of it",
+    "An adversary infers whether a specific record was in the training set by analyzing model outputs",
+    "An adversary manipulates training data so the model learns incorrect or attacker-chosen behavior",
+    "An adversary crafts inputs at inference time that cause a misclassification without altering the model"
+   ],
+   "answer": 2,
+   "explanation": "Poisoning corrupts the training data or process so the model's learned behavior is compromised. Crafting inputs at inference time describes an evasion (adversarial example) attack, which leaves the model and its training data untouched.",
+   "trap": "Evasion attacks are the most commonly discussed AI attack, so candidates label any manipulation of model behavior as poisoning.",
+   "hook": "Poisoning corrupts the lesson; evasion tricks the student on exam day.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0003",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Process",
+   "stem": "An organization is building an AI risk register for the first time. Which approach BEST ensures the identified risks are relevant to the business?",
+   "options": [
+    "Ask the data science team to list technical vulnerabilities in the models they have built",
+    "Commission an adversarial red-team exercise against the most advanced model",
+    "Adopt a published AI threat catalog and copy all listed threats into the register",
+    "Inventory AI use cases and map each to its business purpose, data, and affected stakeholders before identifying threats"
+   ],
+   "answer": 3,
+   "explanation": "Risk identification must be anchored in how AI is actually used and what it affects, and a taxonomy is then applied to that context. Copying a generic catalog produces a register disconnected from business impact.",
+   "trap": "A published threat catalog looks authoritative and complete, but without context it yields generic, unprioritized risks.",
+   "hook": "Know the use cases before you name the threats.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0004",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Scenario",
+   "stem": "A bank deploys a large language model assistant that reads internal documents and can send emails on behalf of employees. A security analyst warns that a malicious instruction hidden in a received document could cause the assistant to leak data. Which risk category does this describe?",
+   "options": [
+    "Model inversion",
+    "Indirect prompt injection",
+    "Training data poisoning",
+    "Model drift"
+   ],
+   "answer": 1,
+   "explanation": "Indirect prompt injection occurs when instructions embedded in external content the model processes override its intended behavior, which is amplified when the model has tool access. Poisoning concerns the training data, not content ingested at runtime.",
+   "trap": "Candidates choose poisoning because malicious content is involved, overlooking that the attack occurs at inference time through retrieved content.",
+   "hook": "Hidden words in the input, hijacked actions in the output.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0005",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes model extraction from model inversion?",
+   "options": [
+    "Extraction aims to replicate a model's functionality, while inversion aims to recover sensitive information about training data",
+    "Extraction alters training data, while inversion alters model weights",
+    "Extraction occurs only during training, while inversion occurs only after deployment",
+    "Extraction targets the hosting infrastructure, while inversion targets the user interface"
+   ],
+   "answer": 0,
+   "explanation": "Extraction steals the model's behavior or intellectual property through queries, while inversion reconstructs attributes of training data from the model's outputs. Both occur against a deployed model through its query interface, so the timing distinction is wrong.",
+   "trap": "Both attacks rely on repeated querying, so candidates assume they differ by lifecycle stage rather than by objective.",
+   "hook": "Extraction steals the model; inversion steals what the model learned from.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0006",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's AI diagnostic tool performed well at deployment, but clinicians report declining accuracy over the past year as patient demographics and equipment have changed. Which risk has MOST likely materialized?",
+   "options": [
+    "Insecure plugin design",
+    "Model extraction through the inference API",
+    "Model drift caused by changes in the data distribution",
+    "Adversarial evasion by an external attacker"
+   ],
+   "answer": 2,
+   "explanation": "Gradual degradation tied to changing real-world data is characteristic of drift, which is an operational AI risk that requires monitoring and revalidation. Nothing in the scenario suggests a deliberate attacker.",
+   "trap": "Candidates working in a security mindset assume an attack is behind any failure, when the scenario describes natural change.",
+   "hook": "When the world changes and the model does not, accuracy decays.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0007",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Judgment",
+   "stem": "The board asks why AI risk cannot be handled entirely through the existing information security risk process. Which response is MOST accurate?",
+   "options": [
+    "AI risk is solely a data privacy matter and belongs to the privacy office",
+    "AI introduces risks such as bias, opacity, and non-deterministic behavior that traditional confidentiality, integrity, and availability analysis may not capture",
+    "AI systems are exempt from existing controls because they are probabilistic",
+    "AI risk is limited to vendor-supplied models, which are covered by contracts"
+   ],
+   "answer": 1,
+   "explanation": "AI adds harms such as unfair outcomes, lack of explainability, and unpredictable behavior that extend beyond the traditional security triad, so existing processes need extending. The risk is not limited to privacy or vendors, and existing controls still apply.",
+   "trap": "Candidates pick privacy because it is the most familiar regulated AI-related concern, which narrows a broad risk domain.",
+   "hook": "AI risk extends past CIA into fairness, transparency, and behavior.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0008",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Judgment",
+   "stem": "A business unit wants to adopt a third-party AI-based résumé screening tool next month. Which action should the AI security manager take FIRST?",
+   "options": [
+    "Require the vendor to provide its full source code for review",
+    "Approve the tool conditionally and perform an assessment after the pilot",
+    "Run penetration tests against the vendor's hosted environment",
+    "Assess the tool's risks in the context of its intended use, including bias, data handling, and legal exposure"
+   ],
+   "answer": 3,
+   "explanation": "A contextual risk assessment of the use case determines what is at stake and what treatment is needed. Demanding source code is rarely feasible and addresses only part of the risk, while deferring assessment accepts unknown risk.",
+   "trap": "Technical testing feels rigorous, but it overlooks the bias and legal risks that matter most for a hiring use case.",
+   "hook": "Assess the use, not just the code.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0009",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Process",
+   "stem": "A company's AI risk workshop produces a list of 40 risks. Which action BEST enables management to decide where to focus treatment?",
+   "options": [
+    "Treat every risk with a control to achieve zero residual risk",
+    "Evaluate each risk by likelihood and business impact against the organization's risk appetite",
+    "Assign each risk to the team that built the related model",
+    "Rank the risks by how technically novel each threat is"
+   ],
+   "answer": 1,
+   "explanation": "Prioritization depends on likelihood and impact measured against risk appetite, which supports defensible management decisions. Technical novelty says nothing about business consequence, and eliminating all risk is neither feasible nor cost-effective.",
+   "trap": "Novel attack techniques attract attention, so candidates rank by sophistication rather than business impact.",
+   "hook": "Rank by impact and appetite, not by novelty.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0010",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is an example of a supply chain risk specific to AI systems?",
+   "options": [
+    "Failing to patch the operating system of a training server",
+    "Insufficient network bandwidth for inference workloads",
+    "Employees sharing credentials for the model monitoring dashboard",
+    "Using a pre-trained model from a public repository that contains a hidden backdoor"
+   ],
+   "answer": 3,
+   "explanation": "Reused pre-trained models, datasets, and libraries can carry tampering or backdoors, making provenance a distinctive AI supply chain concern. The other options are general IT hygiene or capacity issues that are not specific to AI.",
+   "trap": "Unpatched servers are a real supply chain-adjacent weakness, but they are generic IT risks rather than AI-specific ones.",
+   "hook": "Borrowed models carry borrowed risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0011",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Scenario",
+   "stem": "A logistics firm discovers that an internally developed demand-forecasting model has been run by several departments without being recorded anywhere. What does this MOST directly indicate about AI risk identification?",
+   "options": [
+    "The absence of a complete AI inventory undermines the ability to identify and manage AI risks",
+    "The firm should stop developing models internally",
+    "Access to the training environment is too permissive",
+    "The model's algorithm should be replaced with a simpler one"
+   ],
+   "answer": 0,
+   "explanation": "Risks cannot be identified for systems the organization does not know exist, so a complete inventory is foundational. Replacing the algorithm or stopping development does not address the visibility gap.",
+   "trap": "Candidates fix the technical component in front of them rather than the governance gap the scenario reveals.",
+   "hook": "You cannot assess what you have not inventoried.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0012",
+   "domain": 2,
+   "topic": "AI risk identification and AI-specific threat taxonomy",
+   "tags": [
+    "AI risk identification and AI-specific threat taxonomy"
+   ],
+   "style": "Comparison",
+   "stem": "A security team is choosing a framework to organize AI-specific threats so that attacks such as evasion, poisoning, and privacy attacks are described consistently. Which resource is MOST suitable for this purpose?",
+   "options": [
+    "A general-purpose financial controls framework",
+    "A business continuity maturity model",
+    "A published adversarial machine learning taxonomy, such as the NIST report on adversarial machine learning",
+    "A physical security assessment checklist"
+   ],
+   "answer": 2,
+   "explanation": "A purpose-built adversarial machine learning taxonomy defines attack classes, lifecycle stages, and attacker goals in a consistent vocabulary. General controls or continuity frameworks do not describe AI-specific attack types.",
+   "trap": "Candidates pick a familiar enterprise framework because it is already in use, though it lacks AI attack categories.",
+   "hook": "Use an AI-specific taxonomy to name AI-specific threats.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0013",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Process",
+   "stem": "A retail company is about to deploy an AI-based demand forecasting model. The security manager has been asked to begin the AI risk assessment. What should be done FIRST?",
+   "options": [
+    "Run adversarial robustness tests against the model to find vulnerabilities",
+    "Purchase a tool that continuously monitors model drift and bias",
+    "Select a quantitative model to calculate annualized loss expectancy for all AI risks",
+    "Identify the AI system's business purpose, context and assets in scope, and confirm the organization's risk criteria"
+   ],
+   "answer": 3,
+   "explanation": "A risk assessment must start by establishing context, scope and risk criteria so that results can be evaluated against business objectives and risk appetite. Adversarial testing is a valid later activity but is premature without knowing what matters and what is in scope.",
+   "trap": "Adversarial testing feels like real security work, so candidates jump to technical testing before scoping the assessment.",
+   "hook": "Context before controls, scope before scanning.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0014",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "An organization has little historical loss data for AI-related incidents such as model poisoning or harmful outputs. Which assessment approach is MOST appropriate for prioritizing these risks now?",
+   "options": [
+    "Deferring assessment until enough internal incident data has been collected",
+    "Assigning all AI risks the highest rating until evidence shows otherwise",
+    "A qualitative assessment using structured expert workshops and defined likelihood and impact scales",
+    "A purely quantitative Monte Carlo simulation using industry-wide averages as inputs"
+   ],
+   "answer": 2,
+   "explanation": "When data is scarce, qualitative methods based on structured expert judgment give defensible prioritization and can be refined later. Quantitative simulation built on unrelated averages implies false precision.",
+   "trap": "Quantitative methods look more rigorous, which tempts candidates to pick them even when the input data does not support them.",
+   "hook": "No data, no decimals: go qualitative.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0015",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes a key advantage of quantitative AI risk assessment over qualitative assessment?",
+   "options": [
+    "It requires no assumptions about likelihood or impact",
+    "It expresses risk in monetary or numeric terms, supporting cost-benefit comparison of mitigation options",
+    "It eliminates subjectivity from the assessment",
+    "It is faster and cheaper to perform when data is unavailable"
+   ],
+   "answer": 1,
+   "explanation": "Quantitative methods express exposure in financial or numeric terms, which helps compare control costs with risk reduction. They still depend on assumptions and input estimates, so they do not remove subjectivity.",
+   "trap": "Candidates assume numbers mean objectivity, but the inputs are still estimates.",
+   "hook": "Numbers support the business case, not certainty.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0016",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Calculation",
+   "stem": "A fraud-detection model failure is estimated to cost $500,000 per event. The estimated probability of such an event is 20% per year. A control costing $60,000 per year would reduce the probability to 5%. What is the annualized reduction in expected loss from the control, and is it cost-justified on this basis?",
+   "options": [
+    "$75,000 reduction; yes, because it exceeds the $60,000 control cost",
+    "$75,000 reduction; no, because residual loss remains",
+    "$25,000 reduction; no, because it is less than the control cost",
+    "$100,000 reduction; yes, because it exceeds the control cost"
+   ],
+   "answer": 0,
+   "explanation": "Expected loss before is $500,000 x 0.20 = $100,000; after is $500,000 x 0.05 = $25,000; the reduction is $75,000, which exceeds the $60,000 annual cost. Residual risk does not make a control unjustified.",
+   "trap": "Candidates cite the pre-control $100,000 expected loss as the benefit, forgetting that residual loss remains after the control.",
+   "hook": "Benefit is the loss avoided, not the loss before.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0017",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's risk team rates an AI credit-scoring risk as high using a 5x5 matrix. The business owner argues it should be medium, claiming the team's ratings are inconsistent across projects. What should the security manager do FIRST?",
+   "options": [
+    "Accept the business owner's rating to maintain a good working relationship",
+    "Escalate to the board for a final rating decision",
+    "Replace the matrix with a fully quantitative model across all projects",
+    "Review whether the likelihood and impact scales have clear, documented definitions aligned with the organization's risk appetite"
+   ],
+   "answer": 3,
+   "explanation": "Inconsistent ratings usually indicate poorly defined criteria, so clarifying scale definitions tied to risk appetite is the first step. Replacing the whole methodology or escalating to the board is premature.",
+   "trap": "Switching to a quantitative model seems like a decisive fix, but it ignores the root cause of inconsistent criteria.",
+   "hook": "Fix the ruler before arguing about the measurement.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0018",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes residual risk in the context of an AI risk assessment?",
+   "options": [
+    "The risk that exists before any controls are considered",
+    "The risk that remains after existing controls and treatments have been applied",
+    "The risk the organization transfers to a third-party AI vendor",
+    "The risk that is acceptable to the board by definition"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk is what remains after treatment and controls. Risk before controls is inherent risk, and residual risk must still be compared with risk appetite, not assumed acceptable.",
+   "trap": "Candidates confuse residual with inherent risk or assume residual risk is automatically accepted.",
+   "hook": "Residual is what's left after the controls do their work.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0019",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A company plans to use a third-party generative AI service to draft customer communications. The assessment team has limited time and must choose how to evaluate risk. Which approach is MOST appropriate?",
+   "options": [
+    "Assess every possible AI risk scenario at equal depth to ensure completeness",
+    "Rely on the vendor's marketing materials and general assurances",
+    "Use a risk-based approach that focuses depth on the use cases involving the most sensitive data and highest business impact",
+    "Limit the assessment to technical vulnerabilities in the vendor's API"
+   ],
+   "answer": 2,
+   "explanation": "Risk-based prioritization directs limited effort to the highest-impact use cases and data. Equal-depth assessment wastes resources, and vendor assurances or technical-only scoping miss data, legal and business risks.",
+   "trap": "Equal-depth coverage sounds thorough, but it ignores prioritization and constrained resources.",
+   "hook": "Spend assessment effort where the impact lives.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0020",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "After a qualitative assessment, the risk register shows an AI hiring tool with a high residual risk of discriminatory outcomes that exceeds the stated risk appetite. The business wants to proceed because of expected efficiency gains. What should the security manager do NEXT?",
+   "options": [
+    "Present the risk to senior management or the risk owner for a formal decision on additional treatment or documented acceptance",
+    "Approve the deployment because efficiency gains offset the risk",
+    "Lower the likelihood rating so that the residual risk falls within appetite",
+    "Remove the item from the register to avoid conflict with the business"
+   ],
+   "answer": 0,
+   "explanation": "Risks exceeding appetite must be escalated to the appropriate decision-maker for treatment or formal, documented acceptance. Altering ratings or removing entries undermines the integrity of the assessment.",
+   "trap": "Candidates feel pressure to be business-friendly and adjust the rating, but that compromises assessment integrity.",
+   "hook": "Over appetite? Escalate, don't edit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0021",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the MOST significant limitation of relying solely on a semi-quantitative risk scoring method (for example, multiplying 1-5 likelihood and impact scores) for AI risks?",
+   "options": [
+    "Ordinal scores can give a false impression of precision and may not reflect true differences in magnitude between risks",
+    "The method cannot be used to rank risks against each other",
+    "The method requires detailed historical loss data",
+    "The method cannot be communicated to executives"
+   ],
+   "answer": 0,
+   "explanation": "Multiplying ordinal ratings produces numbers that look precise but do not represent real proportional magnitude, which can distort prioritization. Such methods do rank risks and do not need detailed loss data.",
+   "trap": "Candidates assume any numeric score is quantitative and therefore precise.",
+   "hook": "A score of 20 is not twice a score of 10.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0022",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's AI risk assessment was completed at model launch. Six months later, the model has been retrained on new data sources and integrated with another critical system. Which action BEST maintains the validity of the risk assessment?",
+   "options": [
+    "Assume the original rating still applies because the model's purpose is unchanged",
+    "Rely on the data science team's informal confirmation that nothing significant changed",
+    "Reassess the risks because material changes to data, model and integration have altered the risk profile",
+    "Wait until the next annual assessment cycle to review the changes"
+   ],
+   "answer": 2,
+   "explanation": "AI risk assessment should be an ongoing process triggered by material changes such as new data sources or integrations. Waiting for the annual cycle leaves unassessed risk in the interim.",
+   "trap": "Candidates fall for the unchanged business purpose, overlooking that data and integration changes alter risk.",
+   "hook": "Change the model, change the assessment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0023",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "When deciding between qualitative and quantitative methods for assessing an AI risk, which factor should be considered MOST important?",
+   "options": [
+    "The seniority of the person who requested the assessment",
+    "Whether competitors use the same method",
+    "The technical complexity of the AI model being assessed",
+    "The availability and reliability of data, along with the decision the results must support"
+   ],
+   "answer": 3,
+   "explanation": "Method selection should be driven by data quality and the decision the assessment informs. Model complexity or peer practice does not determine whether a method yields defensible results.",
+   "trap": "Technical complexity seems to demand a more sophisticated method, but method fit depends on data and decision needs.",
+   "hook": "Choose the method the data and decision can support.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0024",
+   "domain": 2,
+   "topic": "AI risk assessment methodologies",
+   "tags": [
+    "AI risk assessment methodologies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of defining risk criteria, such as impact scales and risk appetite thresholds, before performing an AI risk assessment?",
+   "options": [
+    "To replace the need for risk owners to make decisions",
+    "To provide a consistent basis for evaluating and comparing risks and deciding which require treatment",
+    "To guarantee that all identified risks will be reduced to zero",
+    "To satisfy the technical team's need for model documentation"
+   ],
+   "answer": 1,
+   "explanation": "Predefined criteria let risks be evaluated consistently against the organization's appetite so that treatment decisions are defensible. They do not eliminate risk or remove accountability from risk owners.",
+   "trap": "Candidates see criteria as a documentation exercise instead of the foundation for consistent evaluation.",
+   "hook": "Criteria first, so rankings mean something.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0025",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "A retail bank's board has stated a low appetite for customer-facing AI decisions that could produce discriminatory outcomes. The AI security manager finds that a new credit-scoring model's measured bias metric slightly exceeds the tolerance set for that risk. What should the manager do FIRST?",
+   "options": [
+    "Update the tolerance threshold so it reflects the model's current measured performance",
+    "Record the finding as informational because the excess is only slight",
+    "Retrain the model immediately with additional data to bring the metric back within tolerance",
+    "Escalate the tolerance breach to the risk owner and governance body for a treatment or acceptance decision"
+   ],
+   "answer": 3,
+   "explanation": "A tolerance breach must go to the accountable risk owner and governance forum, who decide to treat, accept within authority, or halt. Retraining immediately may be a valid treatment, but it bypasses the decision-making authority and the appetite framework.",
+   "trap": "Retraining the model is tempting because it feels like decisive action, but it skips escalation to the accountable decision makers.",
+   "hook": "Breach the tolerance, call the owner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0026",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "An organization is preparing to deploy a generative AI assistant to customers. The enterprise has no documented appetite statement covering AI. Which action BEST enables consistent risk treatment decisions for this and future AI initiatives?",
+   "options": [
+    "Adopt the risk thresholds used by a peer organization in the same sector",
+    "Rely on the existing information security controls baseline as the definition of acceptable AI risk",
+    "Have senior management and the board define an AI risk appetite statement aligned with business strategy and translate it into measurable tolerances",
+    "Allow the project team to define acceptable risk levels for this deployment based on its own judgment"
+   ],
+   "answer": 2,
+   "explanation": "Appetite must be set by those accountable for strategy, then translated into tolerances so decisions are consistent. Copying peer thresholds ignores the organization's own objectives, capacity and obligations.",
+   "trap": "Adopting peer thresholds is tempting as a fast, defensible benchmark, but appetite is specific to each organization's strategy and capacity.",
+   "hook": "Appetite comes from the top, not from the project or the peer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0027",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "A risk register entry for an AI-driven fraud detection model shows residual risk above the approved tolerance. The business owner wants to proceed because the model delivers significant savings. What is the MOST appropriate course of action?",
+   "options": [
+    "Proceed and revisit the entry at the next annual review",
+    "Require a formal, documented risk acceptance or additional treatment decision by an authority with the right level of delegated approval",
+    "Let the security manager sign the acceptance, as security owns the register",
+    "Allow the project to proceed and lower the residual risk rating to match the tolerance"
+   ],
+   "answer": 1,
+   "explanation": "Exceeding tolerance requires a documented decision by an authorized party, either further treatment or an approved exception. Adjusting the rating without evidence misrepresents the risk and undermines the register's integrity.",
+   "trap": "Lowering the rating is tempting because it makes the register look compliant without delaying the business, but it falsifies the risk picture.",
+   "hook": "Over tolerance needs a signature, not a new number.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0028",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Calculation",
+   "stem": "A company's AI risk register lists a hallucination risk for an internal summarization tool with an annual loss expectancy of 200,000. A proposed control costing 60,000 per year is expected to reduce the annual loss expectancy by 70 percent. Ignoring other factors, what is the net annual benefit of the control?",
+   "options": [
+    "80,000",
+    "140,000",
+    "20,000",
+    "60,000"
+   ],
+   "answer": 0,
+   "explanation": "The reduction is 70 percent of 200,000, which is 140,000. Subtracting the 60,000 annual cost gives a net benefit of 80,000. The value 140,000 ignores the control cost.",
+   "trap": "Choosing 140,000 is tempting because candidates stop after calculating the loss reduction and forget to subtract the cost.",
+   "hook": "Benefit minus cost, not benefit alone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0029",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Definition",
+   "stem": "Management decides to stop using an AI hiring screening tool because its legal and reputational exposure exceeds the organization's appetite and cannot be reduced economically. Which risk treatment option does this represent?",
+   "options": [
+    "Risk acceptance",
+    "Risk transfer",
+    "Risk mitigation",
+    "Risk avoidance"
+   ],
+   "answer": 3,
+   "explanation": "Discontinuing the activity that creates the risk is avoidance. Mitigation would keep the activity and reduce likelihood or impact, which is not what is happening here.",
+   "trap": "Mitigation is tempting because it is the most commonly used treatment, but nothing is being reduced while the activity continues.",
+   "hook": "Stop the activity, avoid the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0030",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "A business unit proposes buying cyber insurance to cover losses from an AI model's data leakage and considers the risk handled. From a risk management perspective, what is the MOST important point to communicate?",
+   "options": [
+    "Insurance eliminates the risk and the register entry can be closed",
+    "Insurance transfers accountability for the risk to the insurer",
+    "Insurance transfers only part of the financial impact, and the organization retains residual risk including reputational and regulatory consequences that must be within appetite",
+    "Insurance is acceptable only if premiums are lower than the cost of technical controls"
+   ],
+   "answer": 2,
+   "explanation": "Transfer shifts some financial loss but not accountability, reputational damage or regulatory exposure. The retained residual risk still has to be evaluated against appetite.",
+   "trap": "Closing the entry is tempting because transfer sounds like the risk has moved elsewhere, but accountability stays with the organization.",
+   "hook": "You can transfer the loss, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0031",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST describes the difference between a risk register entry for an AI system at initial assessment and the same entry after treatment is implemented?",
+   "options": [
+    "Both entries should show the same rating because treatment does not change the register",
+    "Initial entry shows inherent risk; the later entry shows residual risk, which is compared with tolerance to confirm the treatment is sufficient",
+    "Initial entry shows tolerance; the later entry shows appetite",
+    "Initial entry shows residual risk; the later entry shows inherent risk to prove the control failed"
+   ],
+   "answer": 1,
+   "explanation": "Inherent risk is the exposure before controls, and residual risk is what remains after treatment. Residual risk is then judged against tolerance and appetite.",
+   "trap": "Reversing the terms is tempting because both terms sound like measures of leftover exposure.",
+   "hook": "Inherent before, residual after, tolerance judges.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0032",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "After a year of operation, a fraud model's drift monitoring shows its error rate has repeatedly approached but not exceeded the tolerance. The risk owner asks whether any register change is needed. What should the AI security manager recommend?",
+   "options": [
+    "Review the risk's likelihood and treatment plan, and consider adding an early-warning indicator at a trigger level below the tolerance",
+    "Leave the register unchanged because tolerance has not been breached",
+    "Raise the tolerance so the model is no longer close to the limit",
+    "Close the risk since monitoring is in place"
+   ],
+   "answer": 0,
+   "explanation": "A trend toward the limit indicates changed likelihood, so the entry and treatment should be reassessed with a leading indicator that triggers action before a breach. Waiting for an actual breach makes the register reactive.",
+   "trap": "Leaving it unchanged is tempting because no formal threshold has been crossed, but the trend is itself risk information.",
+   "hook": "Act on the trend, not just the breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0033",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Process",
+   "stem": "An AI security manager is asked to prioritize ten AI-related risks in the register for a limited treatment budget. Which approach is MOST aligned with sound risk management?",
+   "options": [
+    "Fund the risks that are cheapest to remediate first to close the most entries",
+    "Rank risks by their level relative to appetite and tolerance, considering business impact, then fund treatments that bring the largest exceedances within limits",
+    "Fund the risks involving the newest or most advanced technology first",
+    "Allocate equal budget to each risk to ensure fairness"
+   ],
+   "answer": 1,
+   "explanation": "Prioritization should reflect business impact and how far each risk exceeds appetite and tolerance. Choosing by cost or novelty ignores what matters to the organization's objectives.",
+   "trap": "Funding the cheapest fixes first is tempting because it shows many closed items, but it can leave the most serious exposures untreated.",
+   "hook": "Prioritize by distance beyond tolerance, not by ease.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0034",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "A department head has accepted the risk of using an unapproved external generative AI service with customer data, stating the department tolerates it. The manager discovers the department head has no delegated authority for risks of this magnitude. What should the manager do?",
+   "options": [
+    "Record the acceptance in the register and note the authority issue in a comment only",
+    "Reject the acceptance and block the service without involving management",
+    "Honor the acceptance because the business owner is closest to the operational risk",
+    "Escalate to the appropriate authority defined in the risk governance framework and have the acceptance reviewed"
+   ],
+   "answer": 3,
+   "explanation": "Risk acceptance is valid only within delegated authority, so the matter should go to the proper level for decision. Unilaterally blocking the service bypasses governance and the owner's role in the decision.",
+   "trap": "Honoring the acceptance is tempting because owners are supposed to accept risk, but their authority is limited by the governance framework.",
+   "hook": "Acceptance is only as valid as the authority behind it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d2-g0035",
+   "domain": 2,
+   "topic": "AI risk appetite",
+   "tags": [
+    "AI risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "Which element is MOST important for an AI risk register entry to support effective oversight by governance bodies?",
+   "options": [
+    "The projected return on investment of the AI project",
+    "A detailed technical description of the model architecture and training pipeline",
+    "A named accountable risk owner, with the assessed rating, treatment decision, and status against tolerance",
+    "A list of all vendors and open-source libraries used by the model"
+   ],
+   "answer": 2,
+   "explanation": "Oversight depends on clear ownership, current risk rating, the chosen treatment and where it stands against tolerance. Technical detail may support analysis but does not enable governance decisions on its own.",
+   "trap": "Technical detail is tempting because it seems thorough, but it does not show who is accountable or whether the risk is within limits.",
+   "hook": "No owner, no oversight.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0001",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Scenario",
+   "stem": "A retail bank's data science team has built a credit-limit model and wants to move straight to training using customer transaction data to meet an aggressive launch date. The AI security manager has not seen any documentation of the model's intended use. What should the manager do FIRST?",
+   "options": [
+    "Require a documented use case and risk assessment covering data sources, impact and applicable obligations before training begins",
+    "Deploy adversarial robustness testing tools in the training pipeline to detect poisoning early",
+    "Mandate encryption of all training datasets at rest and in transit before data is released to the team",
+    "Ask the team to build the model in a sandbox and defer risk review until validation results are available"
+   ],
+   "answer": 0,
+   "explanation": "Security and risk controls at the design stage must be anchored in a defined purpose and risk assessment, which drives data, control and validation choices. Encryption is a sound control but is selected after the risk context is understood, so it is not the first step.",
+   "trap": "Encrypting the data feels decisive and protective, but it is a control applied before anyone knows what risks the use case creates.",
+   "hook": "Define the purpose before protecting the pipeline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0002",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Definition",
+   "stem": "Which activity during the training phase of the AI lifecycle MOST directly mitigates the risk of data poisoning?",
+   "options": [
+    "Verifying the provenance and integrity of training data and restricting who can modify it",
+    "Retraining the model on a fixed schedule regardless of data source",
+    "Applying rate limiting to the production inference API",
+    "Publishing model cards to downstream users"
+   ],
+   "answer": 0,
+   "explanation": "Poisoning occurs when malicious or corrupted data enters the training set, so provenance, integrity checks and access control over data are the most direct mitigations. Rate limiting addresses abuse of a deployed endpoint, not corrupted training inputs.",
+   "trap": "Rate limiting is a familiar security control, but it protects the production API rather than the training data.",
+   "hook": "Poisoned well, poisoned model: guard the data source.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0003",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare company's validation team reports that a diagnostic-support model meets its overall accuracy target, but performance is markedly lower for one patient subgroup. Business leaders want to deploy on schedule. What is the BEST action for the AI security manager?",
+   "options": [
+    "Approve deployment because the overall accuracy target was met and monitor the subgroup afterward",
+    "Adjust the validation report to present the subgroup result as an acceptable variance",
+    "Reject the model permanently and require a complete redesign with a different algorithm",
+    "Escalate the finding to the risk owner for a documented decision against risk appetite before any deployment approval"
+   ],
+   "answer": 3,
+   "explanation": "Residual risk acceptance belongs to the accountable risk owner, informed by the subgroup finding and the organization's risk appetite. Approving based on the aggregate metric ignores a known harm and bypasses governance.",
+   "trap": "Meeting the headline accuracy target makes approval seem justified, but it hides a known subgroup risk that requires an owner's decision.",
+   "hook": "Averages hide harm; risk owners decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0004",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes model validation from model monitoring in the AI lifecycle?",
+   "options": [
+    "Validation focuses on infrastructure uptime, while monitoring focuses on model fairness only",
+    "Validation assesses fitness for purpose before release, while monitoring detects drift, degradation and misuse once the model is in production",
+    "Validation occurs only after deployment, while monitoring occurs only during training",
+    "Validation and monitoring are identical activities performed by the same team at different times"
+   ],
+   "answer": 1,
+   "explanation": "Validation is a pre-release gate confirming the model meets requirements and risk criteria; monitoring is continuous oversight after release. The distractor reversing their timing misplaces both activities in the lifecycle.",
+   "trap": "Candidates may treat them as interchangeable because both measure performance, overlooking the different lifecycle points and purposes.",
+   "hook": "Validate before launch, monitor after launch.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0005",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Judgment",
+   "stem": "An organization plans to fine-tune a third-party pre-trained model downloaded from a public repository for use in a customer-facing application. Which control is MOST important before it enters the development pipeline?",
+   "options": [
+    "Require the fine-tuning team to sign a confidentiality agreement",
+    "Confirm that the repository has a large number of downloads and positive community ratings",
+    "Assess the model's provenance and supply chain, including source integrity, licensing and scanning of model artifacts",
+    "Ensure the model is hosted in the same cloud region as the application"
+   ],
+   "answer": 2,
+   "explanation": "Third-party models can carry tampered weights, malicious serialized code or unsuitable licenses, so supply chain assessment is the key gate. Popularity indicates adoption, not trustworthiness, and can be manipulated.",
+   "trap": "High download counts look like social proof, but they do not verify integrity or provenance.",
+   "hook": "Vet the model like any third-party software.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0006",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Scenario",
+   "stem": "A company deploys a fraud-detection model. Six months later, the false-negative rate rises sharply although no code has changed, and transaction patterns have shifted. What is the MOST likely cause, and what should be done?",
+   "options": [
+    "Concept or data drift; trigger the defined review and retraining or recalibration process under change control",
+    "Insufficient encryption; upgrade cryptographic algorithms on the model server",
+    "A denial-of-service attack; block the source IP addresses at the network perimeter",
+    "Model theft; revoke all API keys and retire the model immediately"
+   ],
+   "answer": 0,
+   "explanation": "Degraded performance without code change alongside shifting input patterns indicates drift, which monitoring thresholds should escalate into a governed retraining or recalibration. A denial-of-service attack would affect availability, not detection accuracy.",
+   "trap": "Security-minded candidates jump to an attack explanation, though the evidence points to changing data rather than a hostile actor.",
+   "hook": "No code change, worse results: suspect drift.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0007",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Definition",
+   "stem": "Which is the PRIMARY reason to maintain an inventory of AI models and their versions throughout the lifecycle?",
+   "options": [
+    "It ensures every model uses the same algorithm family",
+    "It allows the team to reduce licensing costs for development tools",
+    "It provides visibility and accountability for risk assessment, change control, monitoring and eventual retirement",
+    "It replaces the need for periodic model validation"
+   ],
+   "answer": 2,
+   "explanation": "An inventory establishes ownership, risk classification and lifecycle status so governance activities can be applied to each model. It does not substitute for validation, which tests performance and risk separately.",
+   "trap": "Some believe a complete inventory proves models are controlled, but it only enables control and does not validate anything.",
+   "hook": "You cannot govern the models you cannot find.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0008",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Scenario",
+   "stem": "A product team wants to promote a model from testing to production by copying files directly because the release pipeline is slow. Which response BEST reflects sound deployment governance?",
+   "options": [
+    "Approve it if the production environment has an up-to-date antivirus solution",
+    "Require the release to follow the approved change management process with sign-off, versioning and a rollback plan",
+    "Allow the copy now and document the change retrospectively once the launch is complete",
+    "Permit the copy only if the data scientists personally attest the model is accurate"
+   ],
+   "answer": 1,
+   "explanation": "Controlled promotion with approval, versioning and rollback preserves integrity and accountability for what runs in production. Retrospective documentation leaves unapproved, untraceable changes in a live environment.",
+   "trap": "After-the-fact documentation seems pragmatic under time pressure, but it removes the preventive purpose of change control.",
+   "hook": "No sign-off, no shipping.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0009",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Judgment",
+   "stem": "An AI security manager is asked which deployment-stage measure BEST limits the impact if a production model is exposed to repeated probing aimed at extracting its behavior. What should be recommended?",
+   "options": [
+    "Retraining the model daily with newly collected production inputs",
+    "Disabling all monitoring to reduce the data an attacker could observe",
+    "Publishing detailed model architecture documentation to deter attackers",
+    "Authenticated access with rate limiting and logging of query patterns, reviewed against defined alerts"
+   ],
+   "answer": 3,
+   "explanation": "Authentication, throttling and query logging make extraction attempts harder and detectable. Frequent retraining on unvetted production inputs can introduce poisoning risk and does not address probing.",
+   "trap": "Frequent retraining sounds like it keeps the model ahead of attackers, but it adds risk without limiting extraction.",
+   "hook": "Limit the questions, log the askers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0010",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Process",
+   "stem": "A business unit decides to retire an AI system that was trained on personal data. Which action is MOST important during retirement from a security and governance perspective?",
+   "options": [
+    "Securely decommission the model, its artifacts and training data in line with retention and disposal requirements, and record the evidence",
+    "Archive all model files and datasets indefinitely in case they are needed later",
+    "Remove the model from the user interface but leave the underlying artifacts accessible",
+    "Transfer the model to another team without assessing its intended use"
+   ],
+   "answer": 0,
+   "explanation": "Retirement should ensure artifacts, data and access are disposed of or retained per policy and legal obligations, with evidence. Indefinite archiving creates ongoing exposure and may conflict with retention limits.",
+   "trap": "Keeping everything seems low-risk and convenient, yet it extends exposure and can breach data retention requirements.",
+   "hook": "Retire fully: model, data, access, evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0011",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Comparison",
+   "stem": "Which lifecycle stage is the MOST cost-effective point to embed security and privacy requirements for an AI system?",
+   "options": [
+    "Retirement, where residual risks can be cleaned up",
+    "Deployment, where controls can be added just before release",
+    "Monitoring, where gaps are found through incidents",
+    "Design, where requirements shape data, architecture and acceptance criteria"
+   ],
+   "answer": 3,
+   "explanation": "Addressing requirements at design avoids costly rework and ensures later stages can be tested against them. Adding controls just before deployment often forces redesign or accepts unresolved gaps.",
+   "trap": "Deployment feels like the natural place for security checks, but defects found then are far costlier to fix.",
+   "hook": "Shift left: build it in, don't bolt it on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0012",
+   "domain": 3,
+   "topic": "AI/ML lifecycle security",
+   "tags": [
+    "AI/ML lifecycle security"
+   ],
+   "style": "Judgment",
+   "stem": "After a model is retrained on new data, the development team proposes releasing it immediately because the same pipeline produced the previously approved version. What should the AI security manager require?",
+   "options": [
+    "No additional review, since the pipeline and code are unchanged",
+    "Review only if the training dataset has grown by more than half",
+    "Revalidation of the retrained model against defined acceptance and risk criteria, with approval before release",
+    "A security scan of the web server hosting the application, with no model testing"
+   ],
+   "answer": 2,
+   "explanation": "Retraining can change behavior, bias and vulnerabilities even with an unchanged pipeline, so the new version needs revalidation and approval. Relying on the pipeline alone assumes outputs are unchanged when they are not.",
+   "trap": "An identical, previously approved pipeline suggests equivalent results, but the new data produces a different model.",
+   "hook": "New data, new model, new approval.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0013",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer is about to feed three years of customer purchase history into a new demand-forecasting model. The data was collected for order fulfillment, and the privacy notice does not mention analytics or AI training. What should the AI security manager do FIRST?",
+   "options": [
+    "Restrict access to the training data to the data science team through role-based access control",
+    "Confirm with legal and privacy functions whether the intended AI training use is compatible with the original purpose and consent basis",
+    "Encrypt the training dataset at rest and in transit with keys held in a managed key service",
+    "Apply pseudonymization to all customer identifiers before the data is loaded into the training environment"
+   ],
+   "answer": 1,
+   "explanation": "Purpose limitation and lawful basis must be established before technical safeguards are layered on; if the use is incompatible, no technical control makes it acceptable. Pseudonymization reduces risk but does not by itself create a lawful basis for a new purpose.",
+   "trap": "Pseudonymization is tempting because it feels like a privacy fix, but it does not resolve whether the new use is permitted.",
+   "hook": "Legitimacy of use before security of storage.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0014",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of data lineage in an AI data pipeline from a governance perspective?",
+   "options": [
+    "Classifying data according to its sensitivity so that handling rules can be applied",
+    "Compressing historical datasets so that training jobs consume less storage",
+    "Providing traceability of data origin, transformations and movement so that model inputs can be audited and issues traced to a source",
+    "Verifying that each record in the dataset has been labeled by at least two annotators"
+   ],
+   "answer": 2,
+   "explanation": "Lineage documents where data came from and how it was changed, supporting audit, impact analysis and incident investigation. Classification addresses sensitivity, not provenance and transformation history.",
+   "trap": "Classification is tempting because it is also a data governance activity, but it answers how sensitive the data is rather than where it came from.",
+   "hook": "Lineage answers: where from, and what happened on the way?",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0015",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Scenario",
+   "stem": "An organization outsources image labeling for its computer vision model to a third-party vendor whose annotators work from multiple countries. The images include photos of employees and visitors. Which control is MOST important to establish before work begins?",
+   "options": [
+    "A requirement that the vendor use the same labeling tool the organization uses internally",
+    "A requirement that annotators sign a code of conduct once, at the start of the engagement",
+    "A service level agreement specifying the number of images labeled per day",
+    "A contract and data processing terms that define permitted use, location and access restrictions, confidentiality and audit rights for the labeled data"
+   ],
+   "answer": 3,
+   "explanation": "Because personal data will be exposed to external parties across jurisdictions, enforceable contractual and privacy terms with audit rights are the foundational control. Throughput SLAs address performance, not protection of personal data.",
+   "trap": "The SLA option is attractive because it ties to delivery goals, but it does nothing to govern exposure of personal images.",
+   "hook": "Outsourced labels, retained accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0016",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the PRIMARY risk of allowing a single annotator to label and also approve a high-value training dataset with no independent review?",
+   "options": [
+    "Undetected labeling errors or deliberate manipulation could be embedded in the model, with no check to catch them",
+    "The annotator may be unable to export the data into the format needed for training",
+    "The labeling process may take longer because of the added approval step",
+    "The dataset may exceed the storage capacity of the labeling platform"
+   ],
+   "answer": 0,
+   "explanation": "Lack of segregation of duties removes the opportunity to detect mistakes or malicious label tampering (a form of data poisoning). Efficiency and format concerns are operational and are not the primary risk here.",
+   "trap": "Candidates choose a process-efficiency answer because it sounds like a labeling concern, missing the integrity risk.",
+   "hook": "Whoever labels should not also be the one who approves.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0017",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Scenario",
+   "stem": "A data science team discovers that a data feed used for fraud model retraining began receiving records from a new upstream system last month, and field distributions have shifted noticeably. Model accuracy has not yet degraded. What is the BEST action for the AI security manager to recommend?",
+   "options": [
+    "Retrain the model immediately so it can adapt to the new data patterns",
+    "Quarantine the new feed from retraining until its provenance, schema and quality have been validated and the change formally approved",
+    "Continue retraining, since accuracy metrics show no degradation",
+    "Delete the model's previous training data to avoid mixing old and new distributions"
+   ],
+   "answer": 1,
+   "explanation": "Unvalidated changes in upstream sources can introduce quality problems or poisoning, so the data should be held until verified through change and data quality controls. Waiting for accuracy to degrade is reactive and may miss subtle manipulation.",
+   "trap": "Continuing because accuracy is fine is tempting since it relies on a visible metric, but it ignores unverified input integrity.",
+   "hook": "Trust the pipeline's inputs, not just the outputs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0018",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a data owner from a data steward in an AI data governance model?",
+   "options": [
+    "The data owner labels the data, while the steward writes the training code",
+    "The data owner is responsible only for retention, while the steward is responsible only for encryption",
+    "The data owner is accountable for decisions on data use and access, while the steward manages data quality and enforces standards day to day",
+    "The data owner administers the database servers, while the steward approves the model for deployment"
+   ],
+   "answer": 2,
+   "explanation": "Owners hold accountability for how data may be used and who may access it, while stewards operationalize policy and quality. Assigning infrastructure administration to the owner confuses the owner role with custodian duties.",
+   "trap": "The server administration option is tempting because people conflate owners with the technical custodians of the data.",
+   "hook": "Owners decide; stewards uphold.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0019",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Scenario",
+   "stem": "A company wants to share a customer dataset with a research partner to build a joint AI model. Leadership says the data is \"anonymized\" because names and email addresses were removed. What should the AI security manager do FIRST?",
+   "options": [
+    "Assess the re-identification risk of the remaining fields, including combinations of quasi-identifiers, against the sharing context",
+    "Approve the sharing, since direct identifiers have been removed",
+    "Require the partner to delete the data after the project ends before any sharing is approved",
+    "Move the dataset to a more secure file transfer mechanism"
+   ],
+   "answer": 0,
+   "explanation": "Removing direct identifiers is typically pseudonymization at best; remaining attributes can allow re-identification when combined, so the actual risk must be assessed first. A deletion clause is a useful safeguard but does not determine whether the data is truly anonymous.",
+   "trap": "Approving because names and emails are gone is tempting since those are the most obvious identifiers.",
+   "hook": "Removing names is not the same as removing identity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0020",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following controls BEST reduces the risk of training data being tampered with between ingestion and model training?",
+   "options": [
+    "Increasing the frequency of model accuracy reporting to management",
+    "Integrity verification such as hashing or signing of datasets, combined with restricted write access and logged changes",
+    "Storing an additional copy of the dataset in another region",
+    "Rotating the credentials of the data scientists every 30 days"
+   ],
+   "answer": 1,
+   "explanation": "Hashing or signing with write restrictions and change logging directly detects and deters unauthorized modification of data. A backup copy supports availability but could simply replicate tampered data.",
+   "trap": "A second copy feels protective, but it addresses availability rather than integrity.",
+   "hook": "If you can't prove it's unchanged, you can't trust it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0021",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Judgment",
+   "stem": "An AI security manager is asked to define retention rules for raw data, labeled datasets and derived features used by a production model. Which approach is MOST aligned with sound governance?",
+   "options": [
+    "Retain all data indefinitely so models can always be retrained and audited",
+    "Let each data science team decide retention based on project needs",
+    "Apply the shortest retention period in the company to all AI datasets for consistency",
+    "Set retention per data category based on legal, regulatory and business need, and document justification, including how deletion affects model reproducibility"
+   ],
+   "answer": 3,
+   "explanation": "Retention should be risk-based, tied to legal and business requirements, and consider trade-offs such as reproducibility. Keeping everything indefinitely increases exposure and may violate minimization and storage limitation principles.",
+   "trap": "Indefinite retention is tempting because it supports retraining and audit, but it increases privacy and breach risk.",
+   "hook": "Keep what you must, justify what you keep.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0022",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the MOST effective way to measure the quality of a labeled dataset produced by multiple annotators?",
+   "options": [
+    "Measure inter-annotator agreement and audit a sample against a vetted gold-standard set",
+    "Count the total number of labels produced per annotator per day",
+    "Ask annotators to self-report how confident they were in their labels",
+    "Confirm that all labels are stored in the approved file format"
+   ],
+   "answer": 0,
+   "explanation": "Agreement metrics plus comparison to expert-verified samples directly indicate label consistency and accuracy. Throughput measures speed, not correctness, and can even encourage lower quality.",
+   "trap": "Productivity counts are easy to collect and look objective, which makes them tempting despite saying nothing about accuracy.",
+   "hook": "Fast labels are not the same as right labels.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0023",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit wants to use a public web-scraped dataset to fine-tune a customer-facing model to meet an aggressive launch date. Which action BEST balances business objectives with risk?",
+   "options": [
+    "Approve use now and schedule a data review after launch",
+    "Block use of any externally sourced data for AI models as a policy",
+    "Approve use because the data is publicly accessible",
+    "Perform a risk-based review of the dataset's source, licensing, personal data content and bias before approving use, scaled to the model's impact"
+   ],
+   "answer": 3,
+   "explanation": "A proportionate, risk-based intake review enables the business to proceed while addressing licensing, privacy and quality concerns. A blanket ban ignores risk appetite and business needs, and public availability does not imply permission to use.",
+   "trap": "Public accessibility is tempting because it suggests free use, but accessible data can still carry licensing and privacy restrictions.",
+   "hook": "Public is not the same as permitted.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaism-d3-g0024",
+   "domain": 3,
+   "topic": "Secure data pipelines",
+   "tags": [
+    "Secure data pipelines"
+   ],
+   "style": "Comparison",
+   "stem": "In a secure AI data pipeline, which of the following BEST illustrates the principle of least privilege?",
+   "options": [
+    "All pipeline components share one service account to simplify credential management",
+    "A data labeling service account can read only the specific bucket of raw items and write only to the labeled-output location",
+    "Data engineers hold administrator rights on all pipeline stages so they can resolve issues quickly",
+    "Annotators are granted read access to the full data lake in case they need extra context"
+   ],
+   "answer": 1,
+   "explanation": "Scoping each identity to the minimum read and write access needed limits the impact of compromise or misuse. A shared service account removes accountability and expands blast radius, even though it is simpler to manage.",
+   "trap": "A shared account appeals because it simplifies operations, but it violates least privilege and weakens traceability.",
+   "hook": "Give each stage only the keys to its own door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

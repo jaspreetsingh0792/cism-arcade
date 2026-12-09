@@ -2,5 +2,2274 @@
  "bank": "cc-public",
  "name": "Original CC practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "cc-d1-g0001",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's patient-records system is altered by a malicious insider who changes medication dosages in several charts. No data was disclosed outside the organization, and the system stayed online. Which security principle was PRIMARILY violated?",
+   "options": [
+    "Non-repudiation",
+    "Availability",
+    "Integrity",
+    "Confidentiality"
+   ],
+   "answer": 2,
+   "explanation": "Unauthorized modification of data violates integrity, because the records are no longer accurate or trustworthy. Confidentiality is not the primary issue since nothing was disclosed, and availability was unaffected because the system stayed online.",
+   "trap": "Confidentiality is tempting because an insider abused access, but the harm here is changed data, not disclosed data.",
+   "hook": "Changed without permission means integrity is broken.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0002",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Scenario",
+   "stem": "A ransomware attack encrypts a company's order-processing servers. Customer data was not copied out, and the files were not altered, but employees cannot process orders for two days. Which element of the CIA triad was MOST directly affected?",
+   "options": [
+    "Confidentiality",
+    "Availability",
+    "Integrity",
+    "Authenticity"
+   ],
+   "answer": 1,
+   "explanation": "Encryption by ransomware prevents authorized users from accessing systems and data when needed, which is an availability failure. Integrity is a weaker choice because the underlying data content was not changed without authorization in this scenario.",
+   "trap": "Integrity is tempting because encrypted files are technically modified, but the business impact described is loss of timely access.",
+   "hook": "If you can't get to it, availability is the loss.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0003",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST defines confidentiality in information security?",
+   "options": [
+    "Ensuring information is accurate and has not been changed without authorization",
+    "Ensuring a sender cannot later deny having sent a message",
+    "Ensuring information and systems are usable by authorized users when needed",
+    "Ensuring information is accessible only to those authorized to view it"
+   ],
+   "answer": 3,
+   "explanation": "Confidentiality restricts information to authorized individuals, processes or systems. The statement about accuracy describes integrity, which is the closest distractor but a different principle.",
+   "trap": "The accuracy definition is tempting because people loosely link 'protecting data' with keeping it correct, but that is integrity.",
+   "hook": "Confidentiality: only the right eyes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0004",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Judgment",
+   "stem": "A security adviser is asked which control MOST directly supports data integrity for files downloaded from a vendor. Which should the adviser recommend?",
+   "options": [
+    "Verifying a cryptographic hash of each file against the vendor's published value",
+    "Restricting the download folder to the administrator group",
+    "Storing the files on a redundant disk array",
+    "Encrypting each file with a symmetric key after download"
+   ],
+   "answer": 0,
+   "explanation": "Comparing hashes detects whether a file was altered or corrupted in transit. Encryption after download protects confidentiality but does not show the file was unmodified when received.",
+   "trap": "Encryption is tempting because it feels like stronger protection, but it does not verify that the content is unaltered.",
+   "hook": "Hash it to prove it wasn't changed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0005",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Scenario",
+   "stem": "An e-commerce company must keep its website running during a hardware failure of a single web server. Which control BEST supports the availability objective?",
+   "options": [
+    "Digital signatures on web application code",
+    "Load-balanced redundant servers with failover",
+    "Role-based access control on the web servers",
+    "Transport-layer encryption for customer sessions"
+   ],
+   "answer": 1,
+   "explanation": "Redundant servers with failover allow service to continue if one component fails, directly supporting availability. Encryption protects confidentiality of sessions and does not keep the service running.",
+   "trap": "Transport encryption is tempting because it is a common web security measure, but it does not address hardware failure.",
+   "hook": "Redundancy keeps the lights on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0006",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison correctly distinguishes a confidentiality control from an integrity control?",
+   "options": [
+    "Hash checks protect availability, while encryption protects integrity",
+    "Backups protect confidentiality, while access control lists protect availability",
+    "Encrypting a database protects integrity, while a file hash check helps prevent disclosure",
+    "Encrypting a database protects confidentiality, while a file hash check helps detect unauthorized changes"
+   ],
+   "answer": 3,
+   "explanation": "Encryption limits who can read data, which supports confidentiality, while hashing reveals alteration, which supports integrity. The reversed pairing is wrong because hashes do not conceal content.",
+   "trap": "The reversed pairing is tempting because both encryption and hashing are cryptographic and are easily mixed up.",
+   "hook": "Encrypt to hide, hash to prove.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0007",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager finds that strengthening encryption and adding multiple approval steps for data access has made a critical system slow and frequently unavailable to staff who need it for time-sensitive work. What is the BEST way to view this situation?",
+   "options": [
+    "Availability should be reduced to ensure maximum integrity",
+    "The approval steps should be removed and encryption retained",
+    "Controls must balance confidentiality, integrity and availability according to business needs",
+    "Confidentiality should always take priority over the other two principles"
+   ],
+   "answer": 2,
+   "explanation": "The triad elements must be balanced based on business requirements and risk, not maximized independently. Always prioritizing confidentiality ignores that unavailable systems fail the mission.",
+   "trap": "Prioritizing confidentiality is tempting because security teams instinctively favor secrecy, but no single element always outranks the others.",
+   "hook": "Balance the triad to the business.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0008",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Scenario",
+   "stem": "An employee emails a spreadsheet of customer account numbers to a personal email address so they can work from home. Which principle is MOST directly at risk?",
+   "options": [
+    "Confidentiality",
+    "Accountability",
+    "Integrity",
+    "Availability"
+   ],
+   "answer": 0,
+   "explanation": "Sending sensitive data to an uncontrolled personal account risks disclosure to unauthorized parties, which is a confidentiality concern. Integrity is not the main issue because nothing indicates the data was changed.",
+   "trap": "Availability is tempting because the employee's goal is access from home, but the risk created is exposure of data.",
+   "hook": "Data leaving the fence is a confidentiality problem.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0009",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Definition",
+   "stem": "A company's disaster recovery plan states that the payroll system can be offline for no more than four hours. Which CIA element does this requirement primarily address?",
+   "options": [
+    "Confidentiality",
+    "Availability",
+    "Privacy",
+    "Integrity"
+   ],
+   "answer": 1,
+   "explanation": "A maximum tolerable downtime target defines how long a system may be unusable, which is an availability requirement. Integrity addresses data accuracy, not uptime.",
+   "trap": "Integrity is tempting because payroll accuracy matters, but the stated requirement concerns time offline.",
+   "hook": "Downtime limits mean availability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0010",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Scenario",
+   "stem": "A financial application records transactions, and an auditor discovers that a database administrator quietly adjusted several balances using direct database access, bypassing the application. Which control would MOST effectively help prevent this kind of integrity violation going forward?",
+   "options": [
+    "Increasing the bandwidth of the database network",
+    "Encrypting the database backups with stronger keys",
+    "Enforcing least privilege and separation of duties for database changes",
+    "Adding a second internet connection for failover"
+   ],
+   "answer": 2,
+   "explanation": "Least privilege and separation of duties restrict who can change data and require independent checks, directly reducing unauthorized modification. Backup encryption protects confidentiality of stored copies, not live record changes.",
+   "trap": "Stronger backup encryption is tempting because it sounds like data protection, but it does not control who can alter live data.",
+   "hook": "Limit who can write, and split who can approve.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0011",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Judgment",
+   "stem": "During a fire in a data center, a security manager must choose between protecting the availability of a critical server and ensuring staff evacuate the building. What should the manager do FIRST?",
+   "options": [
+    "Initiate a failover of the critical server",
+    "Shut down the server to preserve data integrity",
+    "Document the incident for the audit trail",
+    "Ensure all personnel safely evacuate"
+   ],
+   "answer": 3,
+   "explanation": "Protecting human life always takes priority over system availability or data. Failover and shutdown may be done only if they can be accomplished without endangering people.",
+   "trap": "Failing over the server is tempting because availability is a core objective, but life safety outranks it.",
+   "hook": "People first, data second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0012",
+   "domain": 1,
+   "topic": "CIA triad",
+   "tags": [
+    "CIA triad"
+   ],
+   "style": "Comparison",
+   "stem": "Which scenario is an example of a loss of integrity rather than a loss of confidentiality or availability?",
+   "options": [
+    "An attacker modifies a firmware update file so it contains hidden malicious code",
+    "A staff member views customer records out of curiosity without a business need",
+    "A denial-of-service attack takes a web portal offline",
+    "A laptop containing unencrypted records is stolen"
+   ],
+   "answer": 0,
+   "explanation": "Altering a file without authorization compromises its accuracy and trustworthiness, which is an integrity loss. The stolen laptop and curiosity browsing are confidentiality issues, and the denial-of-service attack affects availability.",
+   "trap": "The stolen laptop is tempting because it is a dramatic data incident, but it exposes data rather than altering it.",
+   "hook": "Tampered means integrity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0013",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital employee badges into a server room and must then enter a PIN on a keypad. Which statement BEST describes this authentication?",
+   "options": [
+    "It is single-factor because both steps occur at the same physical location",
+    "It is multifactor because the badge and PIN are both something the user has",
+    "It is single-factor because a PIN is weaker than a password",
+    "It is multifactor because it combines something the user has with something the user knows"
+   ],
+   "answer": 3,
+   "explanation": "A badge is a possession factor and a PIN is a knowledge factor, so two different categories are combined. Treating both as the same type is wrong because the PIN is memorized, not held.",
+   "trap": "Candidates choose the option calling both items 'something you have' because both feel like physical access controls at the door.",
+   "hook": "Different categories count; two of the same do not.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0014",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Scenario",
+   "stem": "A user logs in with a password and then must answer a security question about the name of their first pet. Which conclusion is MOST accurate?",
+   "options": [
+    "Both items are knowledge factors, so this is not true multifactor authentication",
+    "This is multifactor authentication because two separate prompts are used",
+    "This is stronger than a password plus a hardware token because it uses two secrets",
+    "This is multifactor authentication because security questions are inherence factors"
+   ],
+   "answer": 0,
+   "explanation": "Passwords and security question answers are both something you know, so only one factor category is used. Two prompts alone do not make MFA.",
+   "trap": "Candidates select the two-prompt option because two steps feel like two factors.",
+   "hook": "Two steps are not two factors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0015",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is an example of an inherence factor?",
+   "options": [
+    "A smart card",
+    "A one-time code sent to a phone",
+    "A fingerprint scan",
+    "A passphrase"
+   ],
+   "answer": 2,
+   "explanation": "Inherence factors are based on who the user is, such as biometrics. A smart card is a possession factor, which is the strongest distractor.",
+   "trap": "Candidates pick the smart card because it is often paired with biometrics at secure facilities.",
+   "hook": "Inherence means something you are.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0016",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is selecting a second factor for administrators who access critical systems remotely. Which option provides the BEST resistance to phishing of the second factor?",
+   "options": [
+    "A one-time code read aloud over a phone call",
+    "A FIDO2 hardware security key",
+    "A second password chosen by the user",
+    "A one-time code delivered by SMS"
+   ],
+   "answer": 1,
+   "explanation": "FIDO2 keys bind authentication to the legitimate site origin, so a phishing page cannot capture a reusable credential. SMS codes can be intercepted, SIM swapped or relayed to a fake site.",
+   "trap": "Candidates choose SMS codes because they are a widely deployed form of MFA and seem sufficient.",
+   "hook": "Bind the proof to the real site, and phishing fails.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0017",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Judgment",
+   "stem": "A company is rolling out multifactor authentication. Which action should the security manager take FIRST?",
+   "options": [
+    "Mandate MFA for all systems on the same day",
+    "Purchase hardware tokens for every employee",
+    "Disable password complexity rules since they will no longer be needed",
+    "Identify the systems and user groups by risk so MFA is prioritized where it matters most"
+   ],
+   "answer": 3,
+   "explanation": "A risk-based assessment lets management prioritize high-value systems and plan the rollout in line with business needs. Buying tokens first commits resources before requirements are known.",
+   "trap": "Candidates choose buying tokens because it feels like concrete progress toward MFA.",
+   "hook": "Assess risk before you buy tokens.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0018",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of authentication and authorization is MOST accurate?",
+   "options": [
+    "Authentication and authorization are the same process performed at different times",
+    "Authentication verifies who the user claims to be, while authorization determines what that verified user may do",
+    "Authentication records user actions, while authorization verifies identity",
+    "Authentication determines what a user may access, while authorization verifies identity"
+   ],
+   "answer": 1,
+   "explanation": "Authentication proves identity and authorization grants permissions based on that identity. Swapping them is the classic confusion, and accounting is the separate function of recording actions.",
+   "trap": "Candidates choose the reversed definition because both words sound like access decisions.",
+   "hook": "Authenticate who, authorize what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0019",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Scenario",
+   "stem": "An employee's phone, which runs the company authenticator app, is stolen. What should the security team do FIRST?",
+   "options": [
+    "Ask the employee to change the password at the next scheduled rotation",
+    "Wait to see if the thief attempts to log in",
+    "Revoke or reset the authenticator registration and active sessions for that account",
+    "Remove the account's access permanently"
+   ],
+   "answer": 2,
+   "explanation": "The stolen possession factor must be invalidated promptly, along with active sessions, to prevent misuse. Waiting leaves a window for attack, and permanent removal is disproportionate for a lost device.",
+   "trap": "Candidates choose waiting or a password rotation because MFA is assumed to protect the account on its own.",
+   "hook": "Lost factor, revoke fast.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0020",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Definition",
+   "stem": "A biometric system is tuned so that it rarely rejects legitimate users but sometimes accepts impostors. Which error rate is too high?",
+   "options": [
+    "False acceptance rate",
+    "Crossover error rate",
+    "Failure to enroll rate",
+    "False rejection rate"
+   ],
+   "answer": 0,
+   "explanation": "Accepting impostors is a false acceptance, which is a security failure. False rejection refers to legitimate users being denied, which is the opposite of what is described.",
+   "trap": "Candidates pick false rejection because they confuse which error relates to the legitimate user.",
+   "hook": "Accepting the wrong person is a false accept.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0021",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Scenario",
+   "stem": "A user authenticates to a web portal with a password and then approves a push notification on their phone. Later, an attacker who already has the password repeatedly triggers prompts until the user taps approve out of annoyance. Which control BEST reduces this risk?",
+   "options": [
+    "Increase password length requirements",
+    "Switch to security questions as a backup",
+    "Send the push notifications more frequently",
+    "Require number matching in the authenticator prompt and limit repeated attempts"
+   ],
+   "answer": 3,
+   "explanation": "Number matching forces the user to confirm they initiated the login, and rate limiting reduces fatigue attacks. Longer passwords do not help because the attacker already has the password.",
+   "trap": "Candidates choose longer passwords because strengthening the known factor feels like the obvious fix.",
+   "hook": "Make the approval prove intent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0022",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Definition",
+   "stem": "Which authentication approach allows a user to sign in once and access multiple separate applications without re-entering credentials?",
+   "options": [
+    "Mutual authentication",
+    "Challenge-response",
+    "Single sign-on",
+    "Role-based access control"
+   ],
+   "answer": 2,
+   "explanation": "Single sign-on lets one authentication event grant access to multiple applications. Mutual authentication means both parties verify each other, which is a different goal.",
+   "trap": "Candidates choose mutual authentication because it also involves a trust relationship between systems.",
+   "hook": "One login, many doors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0023",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Comparison",
+   "stem": "A manager wants to choose between a password manager-generated unique password and a password reused across sites with a strong second factor for a critical system. Which statement BEST reflects security guidance?",
+   "options": [
+    "Unique passwords make MFA unnecessary on critical systems",
+    "Unique credentials plus MFA is best because reuse exposes accounts to credential stuffing even when another factor exists",
+    "Reuse is preferred because it reduces help desk calls",
+    "Reuse is acceptable because MFA fully compensates for password weakness"
+   ],
+   "answer": 1,
+   "explanation": "Layered controls are the goal, so unique passwords and MFA together reduce risk. MFA lessens the damage of reuse but does not justify it, since defense in depth means no single control is relied upon.",
+   "trap": "Candidates select the reuse option because they overestimate MFA as a complete substitute for good password hygiene.",
+   "hook": "MFA adds a layer; it does not excuse a weak one.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d1-g0024",
+   "domain": 1,
+   "topic": "Authentication methods and factors",
+   "tags": [
+    "Authentication methods and factors"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager must decide what to do when a new MFA system is slow enough that clinicians in an emergency department are delayed in accessing patient records during urgent care. What is the MOST appropriate action?",
+   "options": [
+    "Work with clinical leadership to implement a faster approved authentication method that still protects records, while preserving emergency access procedures",
+    "Remove MFA for the emergency department permanently",
+    "Require clinicians to complete all MFA steps regardless of delays",
+    "Let clinicians share one logged-in account during shifts"
+   ],
+   "answer": 0,
+   "explanation": "Patient safety comes first, so a solution must preserve access in emergencies while keeping accountability and protection, such as tap-and-go badges or break-glass procedures with logging. Shared accounts destroy individual accountability.",
+   "trap": "Candidates choose enforcing MFA regardless because strict policy compliance seems like due care.",
+   "hook": "Life safety first, then secure the fast path.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0001",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Definition",
+   "stem": "A security manager is drafting a document that states the organization's high-level intent for protecting information and is mandatory for all staff. Senior management will formally approve it. Which document type is being created?",
+   "options": [
+    "Guideline",
+    "Procedure",
+    "Policy",
+    "Baseline"
+   ],
+   "answer": 2,
+   "explanation": "A policy is a high-level, mandatory statement of management's intent and direction, approved by senior leadership. A procedure is wrong because it gives detailed step-by-step instructions rather than high-level intent.",
+   "trap": "Procedure is tempting because it is also mandatory and written down, but it describes how to perform tasks, not management's intent.",
+   "hook": "Policy is the 'why and what' signed by the top.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0002",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Comparison",
+   "stem": "Which document type provides recommendations and suggested practices that staff may adapt to their circumstances, rather than requirements they must follow?",
+   "options": [
+    "Standard",
+    "Policy",
+    "Procedure",
+    "Guideline"
+   ],
+   "answer": 3,
+   "explanation": "Guidelines are discretionary advice that supports policy and allows flexibility. A standard is wrong because it specifies mandatory requirements such as approved technologies or configurations.",
+   "trap": "Standard is tempting because it also supports policy, but standards are mandatory while guidelines are optional.",
+   "hook": "Guidelines guide; standards demand.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0003",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Scenario",
+   "stem": "A company's policy requires that all data in transit be encrypted. The security team now needs to specify that only TLS 1.2 or higher with approved cipher suites may be used. What type of document BEST captures this specification?",
+   "options": [
+    "Guideline",
+    "Standard",
+    "Procedure",
+    "Policy statement"
+   ],
+   "answer": 1,
+   "explanation": "A standard defines mandatory, specific technical requirements that support a policy. A procedure is wrong because it would list the steps to configure or perform something, not the required specification itself.",
+   "trap": "Procedure is tempting because it is detailed and technical, but it explains how to do a task rather than defining what must be used.",
+   "hook": "Standard = the specific, mandatory spec.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0004",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Scenario",
+   "stem": "A new system administrator must provision user accounts. Which governance document would give this person the exact ordered steps to create an account correctly and consistently?",
+   "options": [
+    "Procedure",
+    "Policy",
+    "Guideline",
+    "Standard"
+   ],
+   "answer": 0,
+   "explanation": "A procedure provides detailed, step-by-step instructions for completing a specific task consistently. A standard is wrong because it defines required settings or technologies but not the sequence of actions.",
+   "trap": "Standard is tempting because it is mandatory and specific, but it does not walk the user through ordered steps.",
+   "hook": "Procedure answers 'how, step by step'.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0005",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Process",
+   "stem": "Which sequence correctly orders governance documents from the broadest, highest-level direction to the most detailed operational instruction?",
+   "options": [
+    "Policy, standard, procedure",
+    "Policy, procedure, standard",
+    "Standard, policy, procedure",
+    "Procedure, standard, policy"
+   ],
+   "answer": 0,
+   "explanation": "Policies set high-level direction, standards define specific mandatory requirements that implement them, and procedures give detailed steps. The reverse order is wrong because detailed instructions cannot be the foundation from which broad direction is derived.",
+   "trap": "Policy, procedure, standard is tempting because candidates remember that procedures are detailed but forget that standards come before the steps.",
+   "hook": "Direction, then rules, then steps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0006",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Scenario",
+   "stem": "An employee discovers that a documented procedure for backing up servers conflicts with the approved information security policy. What should the employee do FIRST?",
+   "options": [
+    "Choose whichever approach is faster and document it afterward",
+    "Follow the policy and report the conflict so the procedure can be corrected",
+    "Follow the procedure because it is more detailed and specific",
+    "Stop all backups until a new procedure is written"
+   ],
+   "answer": 1,
+   "explanation": "Policy is the higher-level authoritative document, so it takes precedence, and the conflict should be reported so the procedure can be fixed. Following the procedure is wrong because lower-level documents must support and not override policy.",
+   "trap": "Following the procedure is tempting because it feels more practical and specific to the task at hand.",
+   "hook": "When documents clash, policy wins and the fix gets reported.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0007",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Definition",
+   "stem": "Who is ultimately accountable for the approval and enforcement of the organization's information security policy?",
+   "options": [
+    "The help desk manager",
+    "The external auditor",
+    "Individual end users",
+    "Senior management"
+   ],
+   "answer": 3,
+   "explanation": "Senior management holds ultimate accountability and provides authority and support for policy. The external auditor is wrong because auditors assess compliance but do not own or enforce policy.",
+   "trap": "External auditor is tempting because auditors evaluate policy compliance, but they are independent and not accountable for enforcement.",
+   "hook": "No management backing, no real policy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0008",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager finds that staff routinely ignore a 40-page security policy because it mixes high-level principles with detailed configuration steps. What is the BEST corrective action?",
+   "options": [
+    "Convert the policy into a guideline so it is easier to read",
+    "Require staff to sign that they have read the policy annually",
+    "Keep the policy brief and high-level, and move technical details into standards and procedures",
+    "Add more detail to the policy so that no questions remain"
+   ],
+   "answer": 2,
+   "explanation": "Policies should be concise and stable, with technical detail placed in standards and procedures that can change more often. Adding more detail is wrong because it makes the policy longer, harder to maintain, and still ignored.",
+   "trap": "Adding more detail is tempting because it seems to remove ambiguity, but it worsens the readability and maintenance problem.",
+   "hook": "Short policy, detailed supporting documents.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0009",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Judgment",
+   "stem": "An organization is entering a new regulated market. Which action should the security manager take FIRST regarding governance documents?",
+   "options": [
+    "Draft new procedures for every system in the environment",
+    "Purchase tools to automate compliance reporting",
+    "Identify the applicable legal and regulatory requirements and assess current policies against them",
+    "Ask staff to follow best practices informally until the rules are clear"
+   ],
+   "answer": 2,
+   "explanation": "Governance documents must reflect legal and regulatory obligations, so these must be identified and gap-assessed before changing documents or buying tools. Buying tools is wrong because it commits resources before the requirements are known.",
+   "trap": "Purchasing tools is tempting because it appears to be decisive action, but it precedes understanding what is required.",
+   "hook": "Know the obligations before you write the rules.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0010",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes why policies should be reviewed on a regular schedule?",
+   "options": [
+    "Reviews are required to reset employee acknowledgment dates",
+    "Policies must be rewritten whenever the staff changes",
+    "Older policies become legally invalid after a year",
+    "Business needs, threats, technology, and regulations change over time"
+   ],
+   "answer": 3,
+   "explanation": "Regular review keeps policies aligned with changing risk, business direction, technology, and legal requirements. The claim that older policies become legally invalid is wrong because no such general rule exists; policies remain effective until revised or retired.",
+   "trap": "Legal invalidity after a year is tempting because it sounds like a firm compliance rule, but policies do not automatically expire.",
+   "hook": "Policies age; reviews keep them current.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0011",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Scenario",
+   "stem": "A manager asks to be exempted from the mandatory password standard because it slows a project. What is the BEST response from the security manager?",
+   "options": [
+    "Require a documented exception request with risk assessment and approval by the appropriate authority",
+    "Grant the exemption verbally to keep the project on schedule",
+    "Allow the exemption and update the standard to match the manager's practice",
+    "Deny all exceptions because standards can never be waived"
+   ],
+   "answer": 0,
+   "explanation": "A formal exception process records the risk, applies compensating controls where needed, and obtains authorized approval. Denying all exceptions is wrong because it ignores legitimate business needs and the accepted process for managing them.",
+   "trap": "Denying every exception is tempting because it looks strict and safe, but governance expects a controlled, risk-based exception path.",
+   "hook": "Exceptions need paperwork, risk review, and sign-off.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0012",
+   "domain": 2,
+   "topic": "Governance elements",
+   "tags": [
+    "Governance elements"
+   ],
+   "style": "Comparison",
+   "stem": "How does a baseline differ from a guideline in a governance framework?",
+   "options": [
+    "A baseline is optional advice, while a guideline defines the minimum required level",
+    "A baseline defines the minimum required security level, while a guideline is optional advice",
+    "A baseline applies only to physical security, while a guideline applies only to IT",
+    "A baseline lists step-by-step tasks, while a guideline sets management intent"
+   ],
+   "answer": 1,
+   "explanation": "A baseline sets a minimum, mandatory level of security or configuration, while a guideline is discretionary. The option reversing the two is wrong because it assigns the optional nature to the baseline.",
+   "trap": "The reversed definition is tempting because both terms sound like general reference material, causing candidates to swap their mandatory and optional roles.",
+   "hook": "Baseline is the floor; guideline is advice.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0013",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Scenario",
+   "stem": "A company's security manager learns that a new business initiative will collect personal data from residents of the European Union. What should the security manager do FIRST?",
+   "options": [
+    "Determine which privacy laws and regulations apply to the data and the processing activities",
+    "Ask the vendor to sign a contract limiting its liability for data loss",
+    "Deploy encryption on all databases that will hold the personal data",
+    "Draft a breach notification procedure for the incident response plan"
+   ],
+   "answer": 0,
+   "explanation": "Applicable obligations must be identified before controls and procedures can be designed to meet them. Encryption is a likely control, but choosing it before knowing the requirements risks missing or misdirecting effort.",
+   "trap": "Encrypting the databases feels like the decisive technical action, but it comes before understanding what the law actually requires.",
+   "hook": "Know the law before you build the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0014",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the difference between a law and an organizational policy?",
+   "options": [
+    "A law applies only to government agencies, while a policy applies only to private companies",
+    "A law is optional guidance, while a policy is a mandatory requirement",
+    "A law is created by the security team, while a policy is created by legislators",
+    "A law is enforced by government authority with legal penalties, while a policy is enforced internally by management through discipline"
+   ],
+   "answer": 3,
+   "explanation": "Laws carry external legal consequences imposed by government, while policies are internal rules enforced by the organization. The distractor that reverses mandatory and optional status confuses policy with guidelines.",
+   "trap": "People pick the option calling policy mandatory and law optional because they mix up policies with laws and guidelines.",
+   "hook": "Laws bind everyone; policies bind your people.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0015",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital in the United States discovers that a lost laptop contained unencrypted patient records. Which law is MOST directly concerned with the privacy and security of this information?",
+   "options": [
+    "FERPA",
+    "GLBA",
+    "HIPAA",
+    "SOX"
+   ],
+   "answer": 2,
+   "explanation": "HIPAA governs protected health information held by covered entities such as hospitals. GLBA is the strongest distractor because it also covers financial privacy, but it applies to financial institutions, not healthcare providers.",
+   "trap": "GLBA is tempting because it is also a well-known privacy law, but it addresses financial institutions rather than health data.",
+   "hook": "Health records mean HIPAA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0016",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of the Sarbanes-Oxley Act (SOX)?",
+   "options": [
+    "To regulate the collection of personal data from children online",
+    "To improve the accuracy and reliability of financial reporting by publicly traded companies",
+    "To protect the privacy of student education records",
+    "To require encryption of all payment card data"
+   ],
+   "answer": 1,
+   "explanation": "SOX was enacted to strengthen corporate accountability and the integrity of financial disclosures, including internal controls over financial reporting. Payment card encryption is addressed by PCI DSS, which is an industry standard rather than a law.",
+   "trap": "The payment card option is tempting because financial systems are involved, but that is the scope of PCI DSS, not SOX.",
+   "hook": "SOX keeps the books honest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0017",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Definition",
+   "stem": "An organization that processes credit card payments is told it must meet PCI DSS. Which description of PCI DSS is MOST accurate?",
+   "options": [
+    "A federal statute enforced by criminal prosecution",
+    "An international treaty ratified by national governments",
+    "A voluntary best-practice guide with no consequences for noncompliance",
+    "A contractual industry standard enforced through agreements with card brands and acquiring banks"
+   ],
+   "answer": 3,
+   "explanation": "PCI DSS is created by the payment card industry and enforced contractually, with consequences such as fines or loss of the ability to process cards. It is not a statute, although noncompliance can still be costly.",
+   "trap": "Calling it voluntary is tempting because it is not a law, but merchants who accept cards are contractually bound to comply.",
+   "hook": "PCI is a contract, not a statute.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0018",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Scenario",
+   "stem": "A multinational company operates in several countries with conflicting data retention requirements. What is the BEST action for the security manager to take?",
+   "options": [
+    "Choose the shortest retention period to reduce storage costs and exposure",
+    "Apply the retention period of the country where headquarters is located to all operations",
+    "Consult legal counsel to determine the requirements in each jurisdiction and reconcile them in the retention policy",
+    "Let each local office decide its own retention practices without central review"
+   ],
+   "answer": 2,
+   "explanation": "Legal counsel is best placed to interpret conflicting jurisdictional obligations so the policy can satisfy each applicable requirement. Applying only the headquarters rule may violate local law elsewhere.",
+   "trap": "Using the headquarters rule seems consistent and simple, but local laws still apply where the data is processed.",
+   "hook": "Local law follows the data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0019",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Judgment",
+   "stem": "A security analyst finds that a business unit is violating a regulatory requirement because compliance would slow a revenue project. What should the analyst do FIRST?",
+   "options": [
+    "Report the noncompliance through the proper escalation channel to management and compliance or legal",
+    "Quietly fix the issue without telling the business unit",
+    "Wait until the next scheduled audit to raise the finding",
+    "Document the issue privately and take no action unless asked"
+   ],
+   "answer": 0,
+   "explanation": "Known noncompliance must be escalated promptly so that management can make informed decisions and meet its due care obligations. Waiting for an audit delays response and increases legal exposure.",
+   "trap": "Waiting for the audit seems procedural, but it leaves a known violation unaddressed and undermines due care.",
+   "hook": "Known violation, prompt escalation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0020",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Comparison",
+   "stem": "Which term describes the effort an organization makes to continually investigate and understand its risks and legal obligations before acting, such as reviewing a vendor's security practices before signing a contract?",
+   "options": [
+    "Negligence",
+    "Due diligence",
+    "Due care",
+    "Liability"
+   ],
+   "answer": 1,
+   "explanation": "Due diligence is the research and investigation done to understand risks and obligations. Due care is acting on that knowledge by implementing reasonable protections.",
+   "trap": "Due care is tempting because the two terms sound alike, but due care is the action taken, not the prior investigation.",
+   "hook": "Diligence looks; care acts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0021",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Definition",
+   "stem": "A company stores personal data about EU residents and suffers a breach. Under the GDPR, what is the general deadline for notifying the supervisory authority after the controller becomes aware of a breach that poses a risk to individuals?",
+   "options": [
+    "Within 30 days",
+    "Within 7 days",
+    "Only after the investigation is fully completed",
+    "Without undue delay and, where feasible, within 72 hours"
+   ],
+   "answer": 3,
+   "explanation": "GDPR requires notification to the supervisory authority within 72 hours where feasible after becoming aware of a reportable breach. Waiting for a completed investigation is not allowed, since information can be provided in phases.",
+   "trap": "Waiting until the investigation is complete feels responsible, but the GDPR clock starts at awareness, not at the end of the investigation.",
+   "hook": "GDPR: 72 hours from awareness.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0022",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked why the organization must follow a regulation even though no auditor has ever checked on it. Which response is BEST?",
+   "options": [
+    "Compliance is only required when an external audit is scheduled",
+    "Regulations create legal obligations that apply regardless of whether an audit occurs, and violations can bring penalties and liability",
+    "Regulations apply only to organizations that have previously been audited",
+    "Compliance is required only if the cost of controls is lower than the potential fine"
+   ],
+   "answer": 1,
+   "explanation": "Legal and regulatory obligations apply independent of audit activity, and noncompliance can lead to fines, lawsuits and reputational harm. Weighing control costs against fines is not a justification for knowingly violating a law.",
+   "trap": "The cost-versus-fine option appeals to risk-based thinking, but legal obligations are not optional trade-offs.",
+   "hook": "The law applies even when no one is watching.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0023",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Scenario",
+   "stem": "A company wants to use a cloud provider to host customer data subject to a privacy regulation. Which statement is MOST accurate regarding accountability?",
+   "options": [
+    "The cloud provider becomes solely accountable once it takes custody of the data",
+    "Accountability transfers to the regulator when data is moved to the cloud",
+    "The company remains accountable for compliance even though the provider processes the data",
+    "Accountability is eliminated if the contract includes a service level agreement"
+   ],
+   "answer": 2,
+   "explanation": "Outsourcing processing does not outsource accountability, so the data owner or controller must ensure the provider meets obligations through contracts and oversight. An SLA addresses service performance and does not remove legal responsibility.",
+   "trap": "Believing the provider becomes solely responsible is tempting because it holds the data, but the organization keeps accountability.",
+   "hook": "You can outsource the work, not the responsibility.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d2-g0024",
+   "domain": 2,
+   "topic": "Laws",
+   "tags": [
+    "Laws"
+   ],
+   "style": "Process",
+   "stem": "An organization is deciding between several candidate actions after a new privacy law is enacted. Which action BEST demonstrates a mature compliance approach?",
+   "options": [
+    "Map the law's requirements to existing controls, identify gaps, and track remediation with management oversight",
+    "Wait for the first enforcement action in the industry before reacting",
+    "Assign compliance entirely to the IT help desk",
+    "Rely on the vendor's marketing statement that its products are compliant"
+   ],
+   "answer": 0,
+   "explanation": "A gap analysis that maps requirements to controls with tracked remediation and management oversight shows structured due care. Vendor claims alone cannot prove that the organization meets its own obligations.",
+   "trap": "Trusting a vendor's compliance claim is tempting because it saves effort, but compliance depends on how the organization uses and configures the product.",
+   "hook": "Map it, gap it, fix it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0001",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Scenario",
+   "stem": "A visitor to the data center is escorted by a receptionist to the server room door, where the receptionist is called away. The visitor badge is valid only for the lobby and meeting rooms. What should the security manager emphasize as the BEST policy to prevent unauthorized access in this situation?",
+   "options": [
+    "Visitors should wait in restricted areas until an escort becomes available",
+    "Visitors must be continuously escorted by authorized staff while in any restricted area",
+    "Visitors should receive badges with the same access rights as employees during business hours",
+    "Visitors should be trusted once they sign the visitor log at reception"
+   ],
+   "answer": 1,
+   "explanation": "Continuous escort ensures the visitor cannot wander or access areas beyond their authorization, supporting least privilege. Expanding badge rights or relying on a signed log does not control actual movement.",
+   "trap": "Signing the visitor log feels like adequate control, but a log records presence and does not restrict where the visitor goes.",
+   "hook": "Visitors never walk alone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0002",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Definition",
+   "stem": "Which physical access control is designed specifically to prevent tailgating by allowing only one person at a time to pass through, using two interlocking doors?",
+   "options": [
+    "Proximity badge reader alone",
+    "Turnstile-free open lobby",
+    "Security camera",
+    "Mantrap"
+   ],
+   "answer": 3,
+   "explanation": "A mantrap (access control vestibule) has two interlocking doors so the second door will not open until the first is closed and the person is authenticated. A badge reader alone does not stop a second person from following through the same door.",
+   "trap": "Proximity badge reader alone is tempting because it authenticates, but it cannot ensure only one person enters per authentication.",
+   "hook": "Mantrap: one door at a time, one person at a time.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0003",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Judgment",
+   "stem": "During a fire alarm, employees evacuate through a mantrap that normally locks one door while the other is open. Which design consideration is MOST important for the security manager to ensure?",
+   "options": [
+    "The mantrap must fail safe so people can exit and life safety is not compromised",
+    "The mantrap should stay locked until the security team verifies each person",
+    "The mantrap must fail secure in all situations to protect the assets",
+    "The mantrap should be bypassed by propping open the outer door during drills"
+   ],
+   "answer": 0,
+   "explanation": "Human life safety takes priority over asset protection, so egress paths must open during emergencies (fail safe or safe egress). Failing secure in all cases could trap occupants.",
+   "trap": "Fail secure sounds stronger for security, but protecting life outranks protecting assets.",
+   "hook": "Life first, locks second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0004",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Scenario",
+   "stem": "An employee knowingly holds a secured door open for a person carrying boxes who says they forgot their badge. What is this behavior called, and what is the BEST preventive response?",
+   "options": [
+    "Shoulder surfing; require privacy screens on monitors",
+    "Piggybacking is acceptable when the person looks like an employee",
+    "Piggybacking (tailgating); train staff to challenge or direct unbadged persons to reception",
+    "Social engineering is only a threat online, so no action is needed"
+   ],
+   "answer": 2,
+   "explanation": "Entering a secured area behind an authorized person without authenticating is piggybacking, often called tailgating. Here the employee knowingly allows it. Awareness training so staff politely challenge unknown persons or send them to reception is the best control. Treating appearance as proof of authorization defeats access control.",
+   "trap": "Letting in someone who looks legitimate feels polite and low-risk, but appearance is not authentication.",
+   "hook": "No badge, no entry, no exceptions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0005",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Process",
+   "stem": "An employee reports a lost access badge. What should the security team do FIRST?",
+   "options": [
+    "Ask the employee to file a written report before taking any action",
+    "Wait several days in case the badge is found",
+    "Issue a replacement badge to the employee at once",
+    "Immediately deactivate the badge in the access control system"
+   ],
+   "answer": 3,
+   "explanation": "Deactivating the lost badge immediately removes the risk of someone else using it. Issuing a replacement without disabling the original leaves two valid credentials.",
+   "trap": "Issuing a replacement quickly seems helpful to the employee, but the lost badge remains usable until disabled.",
+   "hook": "Lost badge: kill it, then replace it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0006",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes a badge reader that uses a PIN in addition to the badge from a badge reader alone?",
+   "options": [
+    "The badge plus PIN provides two-factor authentication, while the badge alone is a single factor",
+    "The badge alone provides two factors because it is both a card and a number",
+    "Both provide identical assurance because the badge identifies the user",
+    "The PIN provides something you are, while the badge provides something you know"
+   ],
+   "answer": 0,
+   "explanation": "A badge is something you have and a PIN is something you know, so combining them gives multifactor authentication. A badge alone proves only possession, which anyone holding it can use.",
+   "trap": "Many assume a badge identifies a person, but it only proves possession of an object.",
+   "hook": "Badge = have, PIN = know.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0007",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager finds that the visitor log at the front desk is a paper notebook where visitors can see prior entries and sign in with illegible names. Which improvement BEST addresses the weakness?",
+   "options": [
+    "Remove the log and rely on cameras to identify visitors",
+    "Use a managed visitor system that verifies photo ID, records the host and times, and prints a visible badge",
+    "Have visitors self-declare their company name at the desk",
+    "Keep the paper log but add a pen with darker ink"
+   ],
+   "answer": 1,
+   "explanation": "A managed system with ID verification, host and time records provides accountability and protects visitor privacy. Cameras alone do not create an accurate record of who was authorized and who hosted them.",
+   "trap": "Relying on cameras seems modern, but video does not establish identity, purpose or host approval.",
+   "hook": "Verify, record, badge, return.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0008",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Process",
+   "stem": "A contractor's visitor badge is returned at the end of a one-day visit. Which action is MOST important to complete the visitor management process?",
+   "options": [
+    "Leave the badge on the front desk for anyone to pick up",
+    "Delete the visitor's entry so the log stays short",
+    "Collect the badge, record the departure time and confirm the host acknowledges departure",
+    "Allow the contractor to keep the badge for future visits"
+   ],
+   "answer": 2,
+   "explanation": "Recording the exit and retrieving the badge ensures accountability and prevents reuse. Keeping the badge for future visits grants standing access that was never approved.",
+   "trap": "Letting a trusted contractor keep the badge saves time but creates unmanaged credentials.",
+   "hook": "What goes in must be signed out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0009",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Definition",
+   "stem": "Why do many organizations use badges that visibly differ in color or design for employees, contractors and visitors?",
+   "options": [
+    "To prove the badge holder has passed a background check",
+    "To eliminate the need for any electronic access control",
+    "To prevent badges from being cloned",
+    "To let staff quickly recognize a person's status and challenge anyone out of place"
+   ],
+   "answer": 3,
+   "explanation": "Visual distinction supports detection and enables staff to notice and challenge persons in areas where they should not be. It does not replace electronic controls or stop cloning.",
+   "trap": "Color coding is tempting to view as proof of vetting, but it only signals category.",
+   "hook": "Color tells status, not trust.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0010",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Scenario",
+   "stem": "The company's lobby has a single guard desk and a badge turnstile. After a recent audit, the findings show that a server room has only a key lock, and keys cannot be traced to individuals. What is the BEST recommendation?",
+   "options": [
+    "Post a sign asking staff to knock before entering",
+    "Move the key to an unlocked drawer near the door",
+    "Replace the key lock with an electronic badge reader that logs each entry by individual",
+    "Make additional copies of the key so each manager has one"
+   ],
+   "answer": 2,
+   "explanation": "Electronic badge control provides individual accountability through logs and allows rapid revocation. Duplicating keys worsens accountability because no record ties entries to a person.",
+   "trap": "Giving managers keys seems to improve control, but untraceable copies reduce accountability.",
+   "hook": "If you can't trace it, you can't trust it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0011",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Scenario",
+   "stem": "A new employee in the finance department asks to have a badge that opens every door in the building so they will not need to request access later. Which principle should the security manager apply?",
+   "options": [
+    "Defense in depth: add more doors to the building",
+    "Least privilege: grant only the physical access required for the job role",
+    "Separation of duties: split the badge across two employees",
+    "Implicit trust: approve because the employee was hired"
+   ],
+   "answer": 1,
+   "explanation": "Least privilege limits physical access to what the role needs, reducing exposure if the badge is lost or misused. Trusting employees because they were hired ignores the need for need-to-know.",
+   "trap": "Broad access is convenient and employees are trusted, but convenience does not justify excess privilege.",
+   "hook": "Open only the doors you need.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d3-g0012",
+   "domain": 3,
+   "topic": "Physical access controls",
+   "tags": [
+    "Physical access controls"
+   ],
+   "style": "Judgment",
+   "stem": "An employee leaves the organization on poor terms. Which action BEST protects the facility from unauthorized physical access?",
+   "options": [
+    "Disable the badge and collect all physical credentials at or before the time of separation",
+    "Ask the former employee to promise not to return",
+    "Allow the badge to expire on its own",
+    "Disable the badge after the next quarterly access review"
+   ],
+   "answer": 0,
+   "explanation": "Timely deprovisioning at separation removes access when the risk is highest. Waiting for a periodic review leaves a window in which a hostile former employee can enter.",
+   "trap": "Waiting for the quarterly review feels efficient, but it leaves access active during the highest-risk period.",
+   "hook": "Out the door, off the system.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0001",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Scenario",
+   "stem": "A network analyst captures traffic and sees that frames are being forwarded by a switch based solely on destination MAC addresses. At which OSI layer is this forwarding decision made?",
+   "options": [
+    "Transport layer",
+    "Physical layer",
+    "Data Link layer",
+    "Network layer"
+   ],
+   "answer": 2,
+   "explanation": "Traditional switches make forwarding decisions using MAC addresses, which are Layer 2 (Data Link) addresses. Network layer is wrong because that is where routers use IP addresses to forward packets.",
+   "trap": "Network layer is tempting because candidates associate any 'forwarding' with routing and IP, forgetting that switches work with MAC addresses.",
+   "hook": "MAC means Layer 2, IP means Layer 3.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0002",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Definition",
+   "stem": "Which OSI layer is responsible for establishing, managing and terminating sessions between applications, such as controlling dialogue and synchronization?",
+   "options": [
+    "Session layer",
+    "Transport layer",
+    "Application layer",
+    "Presentation layer"
+   ],
+   "answer": 0,
+   "explanation": "The Session layer (Layer 5) manages the setup, maintenance and teardown of dialogues between applications. Transport is wrong because it handles end-to-end delivery, segmentation and reliability rather than application dialogue control.",
+   "trap": "Transport layer is tempting because TCP also sets up and tears down connections, which sounds like session management.",
+   "hook": "Layer 5 holds the conversation; Layer 4 delivers the pieces.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0003",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager is reviewing a firewall that filters traffic only by source IP address, destination IP address and protocol type. At which TCP/IP model layer does this basic packet filtering primarily operate?",
+   "options": [
+    "Application layer",
+    "Link layer",
+    "Transport layer",
+    "Internet layer"
+   ],
+   "answer": 3,
+   "explanation": "IP addresses and protocol fields belong to the Internet layer of the TCP/IP model, which corresponds to OSI Layer 3. Transport layer is wrong because it would be needed only if the filter also evaluated port numbers.",
+   "trap": "Transport layer is tempting because the protocol type (TCP/UDP) seems to be a transport concept, although the field itself is carried in the IP header.",
+   "hook": "Addresses and protocol field live in the IP header: Internet layer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0004",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes encapsulation as data moves down the OSI model from sender to network?",
+   "options": [
+    "Data is divided into frames only at the Application layer",
+    "Each layer adds its own header information, and sometimes a trailer, to the data from the layer above",
+    "Data is encrypted once at the top layer and left unchanged below",
+    "Each layer removes the header added by the layer above it"
+   ],
+   "answer": 1,
+   "explanation": "Encapsulation means each layer wraps the data from the layer above with its own control information, such as headers and, at Layer 2, a trailer. Removing headers describes decapsulation at the receiver, which is the opposite process.",
+   "trap": "Removal of headers is tempting because candidates confuse encapsulation with decapsulation on the receiving side.",
+   "hook": "Down the stack you wrap; up the stack you unwrap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0005",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Comparison",
+   "stem": "An administrator wants a protocol for a video conferencing application where timely delivery matters more than retransmitting lost packets. Which protocol choice BEST fits this need?",
+   "options": [
+    "ARP, because it maps addresses for faster delivery",
+    "TCP, because it guarantees ordered delivery through acknowledgments",
+    "UDP, because it is connectionless and avoids retransmission delays",
+    "ICMP, because it provides reliable session management"
+   ],
+   "answer": 2,
+   "explanation": "UDP is connectionless with low overhead and no retransmission, which suits real-time media that tolerates some loss. TCP is wrong here because its acknowledgments and retransmissions add latency that harms real-time streams. ICMP carries control and error messages and does not provide session management, and ARP only resolves IP addresses to MAC addresses on the local network.",
+   "trap": "TCP is tempting because 'reliable' sounds always preferable, ignoring the latency cost for real-time traffic.",
+   "hook": "Real-time wants fast, not perfect: UDP.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0006",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Scenario",
+   "stem": "A help desk technician reports that a workstation has link lights off after a cable was cut during construction. At which OSI layer does this problem FIRST need to be addressed?",
+   "options": [
+    "Session layer",
+    "Physical layer",
+    "Data Link layer",
+    "Network layer"
+   ],
+   "answer": 1,
+   "explanation": "A severed cable is a failure of the transmission medium, which is a Physical layer (Layer 1) issue. Data Link is wrong because framing and MAC addressing cannot work until the physical connection is restored.",
+   "trap": "Data Link layer is tempting because link status lights seem related to the word 'link', but the root cause is the cable itself.",
+   "hook": "No cable, no anything: start at Layer 1.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0007",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Definition",
+   "stem": "Which protocol operates at the Network layer of the OSI model and is used to send error and diagnostic messages such as 'destination unreachable'?",
+   "options": [
+    "TCP",
+    "SMTP",
+    "ARP",
+    "ICMP"
+   ],
+   "answer": 3,
+   "explanation": "ICMP operates at the Network layer and carries control and error messages, such as those used by ping and traceroute. ARP is wrong because it resolves IP addresses to MAC addresses on the local network rather than reporting errors.",
+   "trap": "ARP is tempting because it is also a supporting protocol that sits close to Layer 3 and is often grouped with ICMP.",
+   "hook": "ICMP is the network's error messenger.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0008",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Scenario",
+   "stem": "A company's security team wants to inspect web traffic for malicious HTTP requests such as injection attempts. At which layer must a device operate to examine this content?",
+   "options": [
+    "Application layer",
+    "Network layer",
+    "Data Link layer",
+    "Physical layer"
+   ],
+   "answer": 0,
+   "explanation": "Inspecting HTTP request content requires visibility at the Application layer (Layer 7), as in a web application firewall. A Network layer filter is wrong because it sees only IP header information and cannot understand request content.",
+   "trap": "Network layer is tempting because many people think of firewalls generically as IP-based filters.",
+   "hook": "To read the request, you must reach Layer 7.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0009",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Comparison",
+   "stem": "How do the layers of the TCP/IP model compare with the seven layers of the OSI model?",
+   "options": [
+    "TCP/IP has more layers than OSI because it separates routing from addressing",
+    "TCP/IP and OSI have the same number of layers with different names",
+    "TCP/IP places encryption in a separate layer between Transport and Internet",
+    "TCP/IP combines the OSI Application, Presentation and Session layers into a single Application layer"
+   ],
+   "answer": 3,
+   "explanation": "The TCP/IP model merges OSI Layers 5 through 7 into one Application layer and typically merges OSI Layers 1 and 2 into a Link layer. The claim of equal layers is wrong because TCP/IP uses four layers (some texts use five), not seven.",
+   "trap": "Equal layers is tempting because candidates assume the two models are simply renamed versions of each other.",
+   "hook": "TCP/IP squeezes the top three OSI layers into one.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0010",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Definition",
+   "stem": "Which OSI layer is responsible for data formatting, translation between character encodings and, in some descriptions, encryption and compression?",
+   "options": [
+    "Application layer",
+    "Presentation layer",
+    "Transport layer",
+    "Session layer"
+   ],
+   "answer": 1,
+   "explanation": "The Presentation layer (Layer 6) handles data representation, translation, and often encryption and compression. Application layer is wrong because it provides network services directly to user applications rather than data formatting.",
+   "trap": "Application layer is tempting because users see data formats in applications, so it seems to own the formatting.",
+   "hook": "Layer 6 presents data in a form the receiver can read.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0011",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Judgment",
+   "stem": "After a recent incident, a security manager asks which layer's information is used to identify a TCP connection on a host by its port numbers. Which layer should the manager name?",
+   "options": [
+    "Session layer",
+    "Data Link layer",
+    "Transport layer",
+    "Network layer"
+   ],
+   "answer": 2,
+   "explanation": "Port numbers are part of TCP and UDP headers, which operate at the Transport layer (Layer 4). Network layer is wrong because it uses IP addresses to identify hosts, not the specific service or connection on the host.",
+   "trap": "Network layer is tempting because the IP address is also used when describing a connection, leading people to merge host and port identification.",
+   "hook": "IP finds the host; port finds the service.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d4-g0012",
+   "domain": 4,
+   "topic": "OSI and TCP/IP models and layer functions",
+   "tags": [
+    "OSI and TCP/IP models and layer functions"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager must decide where to place a control that blocks a specific compromised host from communicating with the internal network, and the only known identifier is its IP address. Which approach is BEST aligned with the layer where that identifier exists?",
+   "options": [
+    "Apply an access control rule on a router or firewall operating at the Network layer",
+    "Replace the cabling to the host at the Physical layer",
+    "Reconfigure the Presentation layer encoding on the host",
+    "Change the session timeout on the Application layer"
+   ],
+   "answer": 0,
+   "explanation": "An IP address is a Network layer identifier, so a router or firewall rule enforcing on IP addresses is the direct and appropriate control. Replacing cabling is wrong because it does not target the host by identity and is disruptive and ineffective for containment.",
+   "trap": "Physical disconnection is tempting because it feels decisive, but it ignores that the known identifier and the practical control live at Layer 3.",
+   "hook": "Match the control to the layer of the identifier.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0001",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Scenario",
+   "stem": "A security analyst at a hospital notices unusual outbound traffic from a server that hosts a patient monitoring system. Which phase of the incident response lifecycle is the analyst performing when determining whether this activity is an actual security incident?",
+   "options": [
+    "Preparation",
+    "Containment",
+    "Detection and analysis",
+    "Post-incident activity"
+   ],
+   "answer": 2,
+   "explanation": "Detection and analysis covers reviewing indicators and deciding whether an event is a true incident and how severe it is. Containment is wrong because it begins only after the event has been validated as an incident.",
+   "trap": "Candidates choose Containment because the traffic looks malicious and they want to act, but the activity has not yet been confirmed as an incident.",
+   "hook": "Confirm before you contain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0002",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Judgment",
+   "stem": "During a ransomware outbreak, a manager must decide the FIRST priority among several urgent actions. Infected systems include a building access control server and an infusion pump management console in a hospital. Which action should be taken FIRST?",
+   "options": [
+    "Preserve full disk images of every infected system for forensic review",
+    "Ensure the safety of patients and personnel by switching affected critical functions to safe manual operation",
+    "Notify the regulators and external legal counsel about the breach",
+    "Begin restoring all systems from the most recent backups"
+   ],
+   "answer": 1,
+   "explanation": "Protecting human life always comes first, so safe manual or alternative operation for life-affecting functions takes priority. Restoring from backups is wrong as a first step because it could reinfect systems and does nothing to immediately protect people.",
+   "trap": "Candidates choose restoring from backups because recovery feels like the goal, but it ignores the immediate risk to human safety.",
+   "hook": "People first, systems second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0003",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of the preparation phase of incident response?",
+   "options": [
+    "Returning affected systems to normal production operations",
+    "Identifying the root cause of an incident through forensic analysis",
+    "Removing malware and closing vulnerabilities that were exploited in an incident",
+    "Establishing the policy, team, tools and training needed to respond effectively before an incident occurs"
+   ],
+   "answer": 3,
+   "explanation": "Preparation builds the capability to respond, including the plan, roles, tools and training, before any incident occurs. Eradication is the phase that removes malware and closes exploited weaknesses, so it is not preparation.",
+   "trap": "Candidates pick the eradication description because it sounds proactive, but it takes place during an actual incident, not before one.",
+   "hook": "Prepare the playbook before the fire.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0004",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Scenario",
+   "stem": "A user reports that a workstation is behaving strangely, and the analyst confirms it is communicating with a known command-and-control server. The incident has been declared. What is the BEST next step to limit the spread of damage while preserving evidence?",
+   "options": [
+    "Isolate the workstation from the network while leaving it powered on",
+    "Power off the workstation and discard the hard drive",
+    "Ask the user to continue working so the attacker's behavior can be observed",
+    "Immediately reimage the workstation to remove the malware"
+   ],
+   "answer": 0,
+   "explanation": "Network isolation stops further communication and spread while preserving volatile data in memory for analysis. Reimaging is wrong because it destroys evidence and skips proper containment and analysis.",
+   "trap": "Candidates choose reimaging because it removes the malware quickly, but it destroys evidence and the information needed to find the root cause.",
+   "hook": "Isolate, don't obliterate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0005",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement correctly distinguishes eradication from recovery in the incident response lifecycle?",
+   "options": [
+    "Eradication restores services to users, while recovery removes the malware",
+    "Eradication limits the spread of the incident, while recovery documents the lessons learned",
+    "Eradication removes the cause of the incident, while recovery restores systems to normal operation and verifies they are sound",
+    "Eradication identifies the incident, while recovery assigns blame to responsible parties"
+   ],
+   "answer": 2,
+   "explanation": "Eradication eliminates the threat, such as malware, compromised accounts and exploited vulnerabilities, and recovery returns systems to operation with monitoring. The option reversing the two is wrong because restoring service before the threat is removed risks reinfection.",
+   "trap": "Candidates select the reversed definitions because both phases happen after containment and the terms feel interchangeable.",
+   "hook": "Eradicate the threat, then recover the service.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0006",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Judgment",
+   "stem": "After a phishing incident has been fully resolved and systems are back in production, the incident response team schedules a meeting. What is the MOST important goal of this meeting?",
+   "options": [
+    "Identify what worked, what did not, and which improvements to make to prevent and respond to future incidents",
+    "Confirm that the malware has been removed from all systems",
+    "Determine which employee should be disciplined for clicking the phishing link",
+    "Decide whether to notify law enforcement about the attack"
+   ],
+   "answer": 0,
+   "explanation": "The lessons-learned review in post-incident activity aims to improve processes, controls and the response plan. Confirming malware removal is wrong because that is an eradication and recovery task that should already be complete.",
+   "trap": "Candidates choose discipline because accountability seems like the natural outcome, but the review is meant to be a blameless process improvement.",
+   "hook": "Learn from it, don't blame for it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0007",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Scenario",
+   "stem": "An organization with an incident response plan has never tested it. A security manager wants to confirm that team members understand their roles and that the plan is workable without disrupting production. Which approach is BEST?",
+   "options": [
+    "Wait for a real incident and revise the plan afterward",
+    "Launch a simulated attack on production systems without warning the staff",
+    "Distribute the plan and ask each member to sign an acknowledgment",
+    "Conduct a tabletop exercise that walks the team through a simulated incident scenario"
+   ],
+   "answer": 3,
+   "explanation": "A tabletop exercise lets the team discuss roles and decisions in a simulated scenario without affecting operations. Signed acknowledgments are wrong because they show the plan was received, not that it works or that people can carry it out.",
+   "trap": "Candidates choose the acknowledgment because it is easy and documents compliance, but it validates nothing about the team's actual readiness.",
+   "hook": "Rehearse the plan around a table, not during the crisis.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0008",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Judgment",
+   "stem": "An analyst is reviewing an alert from a SIEM. Which of the following would be the strongest indicator that the alert represents a true security incident rather than a benign event?",
+   "options": [
+    "The alert was triggered by a rule with a high severity rating",
+    "Multiple independent log sources corroborate the suspicious activity",
+    "The alert involves a server that has been patched recently",
+    "The alert was generated outside of normal business hours"
+   ],
+   "answer": 1,
+   "explanation": "Correlating evidence across independent sources increases confidence that the activity is real. A high severity rule rating is wrong because it reflects how the rule was configured, not whether the specific activity is malicious.",
+   "trap": "Candidates choose the high severity rating because it looks authoritative, but rule severity does not validate an individual alert.",
+   "hook": "Corroborate before you declare.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0009",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Process",
+   "stem": "During a breach investigation, a responder collects a memory image, disk images and logs from a compromised server. To maintain the admissibility of this evidence, what must the responder do MOST importantly?",
+   "options": [
+    "Store all evidence on the compromised server for easy access",
+    "Document the chain of custody for each item from collection onward",
+    "Analyze the original evidence directly to avoid errors from copying",
+    "Share the evidence with all team members to speed up analysis"
+   ],
+   "answer": 1,
+   "explanation": "A documented chain of custody shows who handled evidence, when and why, which supports integrity and admissibility. Analyzing originals directly is wrong because it risks altering the evidence; analysts should work from verified copies.",
+   "trap": "Candidates choose analyzing the original because it seems the most authentic, but it risks changing the evidence and undermining its integrity.",
+   "hook": "No chain, no case.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0010",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Process",
+   "stem": "Which of the following is the correct order of the major phases in the traditional incident response lifecycle described in NIST SP 800-61 Revision 2?",
+   "options": [
+    "Preparation; containment, eradication and recovery; detection and analysis; post-incident activity",
+    "Detection and analysis; preparation; post-incident activity; containment, eradication and recovery",
+    "Preparation; detection and analysis; containment, eradication and recovery; post-incident activity",
+    "Post-incident activity; preparation; detection and analysis; containment, eradication and recovery"
+   ],
+   "answer": 2,
+   "explanation": "The four-phase lifecycle in NIST SP 800-61 Rev. 2 runs preparation, detection and analysis, containment, eradication and recovery, and post-incident activity. This is the model most commonly used in CC study. Revision 3 (2025) now aligns incident response with the NIST CSF 2.0 functions, but the sequence of activities is conceptually the same. The options that place containment before detection are wrong because you cannot contain what has not been identified.",
+   "trap": "Candidates choose an order that starts with detection because detection feels like the start of an incident, overlooking that preparation must come first.",
+   "hook": "Prepare, detect, contain, learn.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0011",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Scenario",
+   "stem": "A company discovers that an attacker has had access to a file server for several weeks. The response team wants to contain the incident immediately, but a senior executive asks that the server be kept running to avoid a business interruption. What should the incident manager do FIRST?",
+   "options": [
+    "Explain the risk of continued compromise and work with management to choose a containment strategy that balances business impact and risk",
+    "Comply with the request and delay containment until the next maintenance window",
+    "Ignore the request and shut the server down immediately",
+    "Let the executive take responsibility and document the decision, without further discussion"
+   ],
+   "answer": 0,
+   "explanation": "Containment decisions should weigh business impact against risk, and senior management needs accurate information to make an informed decision. Shutting down unilaterally is wrong because it disregards management priorities and due care in decision-making.",
+   "trap": "Candidates choose immediate shutdown because stopping the attacker feels decisive, but it bypasses the business-aligned decision process.",
+   "hook": "Advise, don't just act or obey.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cc-d5-g0012",
+   "domain": 5,
+   "topic": "Incident response lifecycle phases",
+   "tags": [
+    "Incident response lifecycle phases"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the primary objective of the containment phase of incident response?",
+   "options": [
+    "Restoring all affected services to their normal state",
+    "Permanently removing the root cause of the incident",
+    "Determining who was responsible for the incident",
+    "Preventing the incident from spreading and causing further damage"
+   ],
+   "answer": 3,
+   "explanation": "Containment limits the scope and impact of an incident so it can be dealt with in a controlled way. Permanently removing the root cause is wrong because that is eradication, which follows containment.",
+   "trap": "Candidates choose removing the root cause because it sounds like the ultimate fix, but that is the goal of eradication, not containment.",
+   "hook": "Contain stops the bleeding; eradicate removes the cause.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

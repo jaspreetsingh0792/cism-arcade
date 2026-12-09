@@ -2,5 +2,2166 @@
  "bank": "cgrc-public",
  "name": "Original CGRC practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "cgrc-d1-g0001",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "A newly appointed GRC manager finds that security, privacy, internal audit and legal each run separate risk and compliance activities with different terminology and no shared reporting. What is the BEST reason to establish an integrated GRC program?",
+   "options": [
+    "It guarantees that the organization will pass every external regulatory examination",
+    "It aligns governance, risk and compliance activities to organizational objectives and gives leadership a consistent, consolidated view",
+    "It eliminates the need for independent internal audit reviews",
+    "It transfers accountability for compliance failures from business owners to the GRC team"
+   ],
+   "answer": 1,
+   "explanation": "An integrated GRC program reduces duplication and gaps, uses common language, and supports decisions tied to business objectives. Guaranteeing regulatory success is wrong because no program can ensure that outcome.",
+   "trap": "Candidates choose the guarantee of passing audits because integration sounds like it ensures compliance, but programs only improve likelihood, not certainty.",
+   "hook": "GRC unifies the view, not the blame.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0002",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between governance and management in a GRC program?",
+   "options": [
+    "Governance and management are interchangeable terms for the same function",
+    "Governance applies only to technology decisions, while management covers business decisions",
+    "Governance performs daily control operations, while management sets the organization's risk appetite",
+    "Governance sets direction, objectives and accountability, while management implements and operates controls to achieve them"
+   ],
+   "answer": 3,
+   "explanation": "Governance provides oversight and direction, typically by the board and senior leadership, while management executes within that direction. The reversal of roles is wrong because daily operations are a management responsibility.",
+   "trap": "The swapped-roles option tempts people because both groups use the word 'risk,' but risk appetite is a governance-level decision.",
+   "hook": "Governance steers; management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0003",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Process",
+   "stem": "An organization is launching a GRC program. Which action should the GRC manager take FIRST?",
+   "options": [
+    "Obtain executive sponsorship and define the program's charter, scope and objectives aligned to business strategy",
+    "Purchase a GRC software platform to centralize risk registers",
+    "Perform technical vulnerability scans across all systems",
+    "Draft detailed procedures for every control in the control catalog"
+   ],
+   "answer": 0,
+   "explanation": "Without sponsorship, authority and defined objectives, the program lacks direction and resources. Buying a tool first is wrong because tools should support defined requirements rather than define them.",
+   "trap": "The software purchase is tempting because it feels like visible progress, but it puts technology ahead of mandate and requirements.",
+   "hook": "Charter before chassis.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0004",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of compliance within a GRC program?",
+   "options": [
+    "Identifying and quantifying all uncertainty that could affect strategic objectives",
+    "Setting the strategic direction and ethical tone of the organization",
+    "Ensuring the organization adheres to applicable laws, regulations, contractual obligations and internal policies",
+    "Selecting technical controls with the lowest implementation cost"
+   ],
+   "answer": 2,
+   "explanation": "Compliance addresses conformance with external and internal requirements. Identifying and quantifying uncertainty describes risk management, not compliance.",
+   "trap": "The risk-focused option is tempting because compliance and risk overlap, but compliance is driven by obligations rather than uncertainty analysis.",
+   "hook": "Compliance asks: are we following the rules?",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0005",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "A company's board wants assurance that its security and privacy program supports business goals rather than operating in isolation. Which GRC objective does this MOST directly reflect?",
+   "options": [
+    "Maximizing the number of controls implemented",
+    "Transferring all residual risk to insurers",
+    "Strategic alignment of security and privacy activities with organizational objectives",
+    "Minimizing the number of policies in the organization"
+   ],
+   "answer": 2,
+   "explanation": "Strategic alignment ensures that program activities enable and protect business goals. Maximizing controls is wrong because more controls do not mean better alignment and may be wasteful or burdensome.",
+   "trap": "More controls seems like stronger protection, but it ignores cost-effectiveness and business fit.",
+   "hook": "Security earns its seat by serving the mission.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0006",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Judgment",
+   "stem": "During a quarterly review, the chief financial officer asks why the GRC team reports key risk indicators to the board instead of only listing completed audits. What is the BEST response?",
+   "options": [
+    "Boards are required to review technical logs directly",
+    "Risk indicators provide forward-looking information that lets leaders make timely, risk-informed decisions",
+    "Audit results are unreliable and should never be reported",
+    "Risk indicators replace the need for a risk register"
+   ],
+   "answer": 1,
+   "explanation": "Key risk indicators signal changing exposure so leadership can act before losses occur. Saying audits are unreliable is wrong because audits remain valuable but are generally backward-looking.",
+   "trap": "Candidates may accept that audits are unreliable because indicators sound more modern, but both serve different purposes.",
+   "hook": "Audits look back; indicators look ahead.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0007",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Judgment",
+   "stem": "Which role is MOST appropriate for ultimate accountability for the organization's risk decisions regarding information assets?",
+   "options": [
+    "Senior management and the board, who set risk appetite and accept residual risk",
+    "The external auditor who reviewed the controls",
+    "The IT help desk that applies patches",
+    "The security analyst who identified the risk"
+   ],
+   "answer": 0,
+   "explanation": "Senior leadership owns risk acceptance because it bears accountability for business outcomes. The analyst identifies and reports risk but lacks authority to accept it on behalf of the organization.",
+   "trap": "The analyst option is tempting because that person understands the risk best, yet understanding is not the same as decision authority.",
+   "hook": "Experts advise; executives decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0008",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "A regional retailer discovers that its privacy team and its information security team have documented conflicting data retention requirements for customer records. Which GRC program feature would BEST prevent this recurring?",
+   "options": [
+    "Delegating all retention decisions to the IT operations team",
+    "Removing retention requirements from policy documents",
+    "Allowing each team to maintain independent policies for flexibility",
+    "A coordinated governance structure with a common policy framework and defined cross-functional communication"
+   ],
+   "answer": 3,
+   "explanation": "A shared framework and coordination mechanism resolves conflicts and clarifies authority. Independent policies are wrong because they are the cause of the inconsistency.",
+   "trap": "Independent policies seem to respect each team's expertise, but they perpetuate conflicting requirements.",
+   "hook": "One framework, many voices.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0009",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a GRC framework from a control?",
+   "options": [
+    "A framework measures residual risk, while a control measures inherent risk",
+    "A framework is always mandated by law, while a control is always voluntary",
+    "A framework provides a structured approach organizing objectives and practices, while a control is a specific safeguard that addresses a risk",
+    "A framework is technical only, while a control is administrative only"
+   ],
+   "answer": 2,
+   "explanation": "Frameworks provide structure and guidance for managing governance and risk, whereas controls are specific measures implemented to reduce risk. Claiming frameworks are always legally mandated is wrong because many are voluntary.",
+   "trap": "The legal-mandate option is tempting because some frameworks become required by regulation or contract, but this is not universal.",
+   "hook": "Framework is the map; control is the guardrail.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0010",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Judgment",
+   "stem": "A GRC manager is asked how to demonstrate that the program is effective to senior management. Which approach is BEST?",
+   "options": [
+    "Share raw technical logs from security tools",
+    "Present the program budget as evidence of maturity",
+    "Report the total number of policies written during the year",
+    "Define metrics tied to program objectives and report trends against agreed targets"
+   ],
+   "answer": 3,
+   "explanation": "Metrics linked to objectives show whether the program achieves intended outcomes and support decisions. Counting policies measures activity, not effectiveness.",
+   "trap": "The policy count is tempting because it is easy to produce, but output volume does not demonstrate results.",
+   "hook": "Measure outcomes, not output.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0011",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Scenario",
+   "stem": "After an incident, executives propose adding several new controls immediately. The GRC manager notes that the program's risk assessment has not been updated in two years. What should the manager recommend FIRST?",
+   "options": [
+    "Approve all proposed controls to show a rapid response",
+    "Update the risk assessment so control decisions reflect the current risk landscape and business priorities",
+    "Reduce the risk appetite to zero",
+    "Wait for the next scheduled external audit before acting"
+   ],
+   "answer": 1,
+   "explanation": "Control selection should be driven by current risk analysis so resources go to the most significant exposures. Approving everything immediately is wrong because it may waste resources and miss actual priorities.",
+   "trap": "Approving all controls seems decisive and responsible after an incident, but reactive spending without analysis is poor governance.",
+   "hook": "Assess first, then fortify.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d1-g0012",
+   "domain": 1,
+   "topic": "Governance",
+   "tags": [
+    "Governance"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY purpose of a risk appetite statement in a GRC program?",
+   "options": [
+    "To communicate the amount and type of risk the organization is willing to pursue to achieve its objectives",
+    "To assign blame after a control failure",
+    "To list every identified vulnerability and its remediation date",
+    "To document the technical configuration of security tools"
+   ],
+   "answer": 0,
+   "explanation": "Risk appetite provides leadership guidance on acceptable risk-taking and informs decisions across the program. A vulnerability list is an operational artifact and does not define acceptable risk levels.",
+   "trap": "The vulnerability list is tempting because it relates to risk, but appetite is about willingness to accept risk, not an inventory of weaknesses.",
+   "hook": "Appetite sets the menu limit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0001",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Scenario",
+   "stem": "A federal agency is preparing to authorize a new case management system. The system owner proposes drawing the authorization boundary around only the application servers because the database and identity services are managed by another team. Which action is BEST for the security manager to recommend?",
+   "options": [
+    "Expand the boundary to the entire agency network so that no component is left out of the assessment",
+    "Accept the proposed boundary because the authorization official can only authorize assets under the system owner's direct management",
+    "Exclude the database and identity services and omit them from documentation, since they are assessed under another system",
+    "Include all components that process, store or transmit the system's information, or document the shared services as external services with defined interconnections and inherited controls"
+   ],
+   "answer": 3,
+   "explanation": "A boundary must capture the components that process, store or transmit the system's information, or else clearly document dependencies as external services or interconnections with inherited controls. Drawing it by management ownership alone hides risk the authorizing official needs to see.",
+   "trap": "Accepting the owner's boundary is tempting because organizational responsibility feels like a natural dividing line, but boundaries are defined by function and information flow, not by team ownership.",
+   "hook": "Draw the boundary by data flow, not by org chart.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0002",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST defines an authorization boundary?",
+   "options": [
+    "The network segment protected by the organization's perimeter firewall",
+    "The physical perimeter of the building in which the system's servers are housed",
+    "All components of an information system to be authorized for operation by an authorizing official, excluding separately authorized systems to which the system is connected",
+    "The set of all systems an organization owns, grouped for the purpose of enterprise risk reporting"
+   ],
+   "answer": 2,
+   "explanation": "The authorization boundary encompasses the components the authorizing official accepts risk for, and it excludes separately authorized systems that are only connected. A physical or network perimeter may overlap but does not define it.",
+   "trap": "The network perimeter option is tempting because boundaries are often visualized on network diagrams, but authorization boundaries are about risk acceptance scope, not just network segmentation.",
+   "hook": "Boundary equals what the AO signs for.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0003",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Scenario",
+   "stem": "During scoping of a payroll system, the security manager learns that a third-party SaaS provider performs tax calculations and receives employee data through an API. What should be done FIRST regarding the boundary?",
+   "options": [
+    "Require the provider to adopt the organization's internal policies before any further scoping occurs",
+    "Identify and document the interconnection and the data exchanged, and determine what assurance and controls the provider offers and which are inherited",
+    "Include the provider's entire cloud infrastructure inside the payroll system's authorization boundary",
+    "Leave the provider out of all documentation because it is outside the organization's control"
+   ],
+   "answer": 1,
+   "explanation": "External services should be documented as interconnections or external dependencies, with agreements and assurance evidence supporting inheritance of controls. Pulling the provider's infrastructure into the boundary is impractical because the organization cannot authorize or assess it directly.",
+   "trap": "Including the provider's whole infrastructure seems thorough, but the organization lacks authority over it and the boundary would become unmanageable.",
+   "hook": "Outside the boundary is not outside the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0004",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Judgment",
+   "stem": "Which is the MOST important reason to define the system boundary accurately before selecting and assessing controls?",
+   "options": [
+    "It determines which components, information and controls are in scope, so risk is neither overlooked nor over-managed",
+    "It ensures the system can be categorized at the lowest possible impact level",
+    "It allows assessors to skip testing of components that are considered low value",
+    "It establishes the budget ceiling that senior management has approved for the system"
+   ],
+   "answer": 0,
+   "explanation": "The boundary drives categorization, control selection, assessment scope and authorization decisions. It is not meant to reduce testing or minimize impact ratings arbitrarily.",
+   "trap": "Lowering the impact level is tempting for cost reasons, but categorization must reflect the information and its potential impact, not a convenient boundary.",
+   "hook": "Wrong boundary, wrong risk picture.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0005",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital is defining the boundary for a clinical monitoring system. A ventilator integration component is found to have a legacy interface that cannot support the planned authentication control. Boundary discussions show that excluding it would shrink the assessment effort. What is the BEST course of action?",
+   "options": [
+    "Defer the entire authorization until the legacy interface is replaced, regardless of patient impact",
+    "Exclude the component from the boundary so the system can meet its authentication requirements",
+    "Remove the component from the inventory until the vendor releases a patch",
+    "Keep the component in the boundary, document the control limitation, and implement compensating controls with the authorizing official informed of the residual risk"
+   ],
+   "answer": 3,
+   "explanation": "Components that affect the system's function must stay in scope, with limitations documented and compensating controls and risk acceptance handled transparently. Human safety also argues against disruptive removal or delay without risk analysis. Excluding the component simply hides the risk.",
+   "trap": "Excluding the component looks like a clean way to achieve compliance, but it conceals risk that directly affects patient safety.",
+   "hook": "Never shrink the boundary to hide the problem.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0006",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Comparison",
+   "stem": "How does an authorization boundary differ from a system's logical network segment?",
+   "options": [
+    "The authorization boundary is set by the network team, while network segments are set by the authorizing official",
+    "The authorization boundary is defined by risk management responsibility and information handling, and may span multiple segments or locations",
+    "The authorization boundary is always identical to the network segment protected by a firewall",
+    "The authorization boundary applies only to physical assets, while network segments cover software"
+   ],
+   "answer": 1,
+   "explanation": "A boundary includes all components under the authorization scope regardless of where they sit on the network, such as cloud services and remote endpoints. A network segment is a technical construct that may not match that scope.",
+   "trap": "Treating them as identical is tempting because diagrams often align them, but a system can span several segments and sites.",
+   "hook": "Segments are technical; boundaries are risk-based.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0007",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Process",
+   "stem": "An organization plans to add a new analytics module that will receive data from an existing authorized system and store it in a separate cloud environment. What should the security manager do FIRST?",
+   "options": [
+    "Add the module to operations and update the boundary documentation at the next annual review",
+    "Assume the existing authorization covers the module since the data originated in an authorized system",
+    "Evaluate whether the change affects the boundary or categorization and follow change control, including a security impact analysis",
+    "Ask the cloud provider to certify the module and treat that as sufficient authorization"
+   ],
+   "answer": 2,
+   "explanation": "Changes that move information into new environments may alter the boundary, risk and categorization, so a security impact analysis through change control comes first. Relying on the existing authorization ignores that the new environment was never assessed.",
+   "trap": "Assuming existing authorization carries over is tempting because the data source is trusted, but the new storage location introduces unassessed risk.",
+   "hook": "New data home, new boundary question.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0008",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Judgment",
+   "stem": "A system owner wants to treat a shared enterprise directory service as outside the boundary of a new HR system, even though the HR system depends on it for all user authentication. Which approach is MOST appropriate?",
+   "options": [
+    "Treat the directory as an external or inherited common control provider, document the dependency, and obtain evidence of its authorization and control effectiveness",
+    "Include the directory in the HR system's boundary and assess it independently of its existing authorization",
+    "Replace the directory with a new service dedicated to the HR system to simplify scoping",
+    "Ignore the dependency because the directory is already used by other systems"
+   ],
+   "answer": 0,
+   "explanation": "Shared services can be handled as common control providers whose controls are inherited, provided the dependency is documented and assurance evidence is obtained. Duplicating the assessment or replacing the service adds cost without improving risk understanding.",
+   "trap": "Including the directory in the boundary seems safest, but it duplicates assessments and conflicts with the provider's own authorization responsibility.",
+   "hook": "Inherit with evidence, don't ignore or duplicate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d2-g0009",
+   "domain": 2,
+   "topic": "Defining system boundaries and authorization boundary",
+   "tags": [
+    "Defining system boundaries and authorization boundary"
+   ],
+   "style": "Process",
+   "stem": "Which of the following is the BEST input for identifying all components that should fall within a system's boundary?",
+   "options": [
+    "Interviews with end users about which screens they use most",
+    "The organization's annual budget allocations for IT assets",
+    "The vendor's marketing descriptions of the product's features",
+    "Data flow diagrams, asset inventories and interconnection documentation reviewed with the system owner and stakeholders"
+   ],
+   "answer": 3,
+   "explanation": "Data flows, inventories and interconnection records show where information is processed, stored and transmitted, which is what defines the boundary. Budget records and user impressions are incomplete or unrelated to actual information flows.",
+   "trap": "Budget allocations are tempting as an authoritative source of assets, but they do not reflect real components or data paths.",
+   "hook": "Follow the data to find the boundary.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0001",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A US federal agency is preparing to authorize a new cloud-hosted system and must select and tailor a baseline of security and privacy controls under its mandatory risk management process. Which framework catalog is the MOST appropriate source for the control baseline?",
+   "options": [
+    "NIST SP 800-53, because it provides a catalog of security and privacy controls with low, moderate and high baselines used in federal authorization",
+    "ISO/IEC 27001, because its certification audit is required by federal law for all agency systems",
+    "CIS Controls, because its implementation groups are the mandated baselines for federal authorization",
+    "COBIT, because its governance objectives define the technical safeguards for federal systems"
+   ],
+   "answer": 0,
+   "explanation": "NIST SP 800-53 supplies the control catalog and impact-based baselines that federal agencies tailor under the NIST Risk Management Framework. ISO/IEC 27001 is a voluntary certifiable management system standard and is not mandated for federal authorization.",
+   "trap": "Candidates choose ISO/IEC 27001 because it is the best-known certifiable standard, but it is not the federal control catalog.",
+   "hook": "Federal baselines come from 800-53.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0002",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary purpose of ISO/IEC 27001 compared with the other common frameworks?",
+   "options": [
+    "It provides a detailed catalog of technical controls with prioritized low, moderate and high baselines",
+    "It offers a prioritized list of defensive actions grouped by implementation groups for small organizations",
+    "It specifies requirements for establishing, implementing, maintaining and continually improving an information security management system that can be certified",
+    "It is an enterprise IT governance framework built around governance and management objectives"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27001 defines requirements for an ISMS and organizations can be certified against it by an accredited body. The 800-53 description is wrong because 800-53 is the detailed control catalog with baselines.",
+   "trap": "The catalog-with-baselines option tempts people who confuse ISO 27001 with NIST SP 800-53.",
+   "hook": "27001 certifies the system, not the single control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0003",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A small company with a two-person IT team and limited security budget wants a practical, prioritized set of actions to quickly reduce the most common cyber attack risks. Which framework is the BEST fit for this need?",
+   "options": [
+    "COBIT, implementing all of its governance and management objectives before any technical work",
+    "CIS Controls, using Implementation Group 1 as a starting point for essential cyber hygiene",
+    "ISO/IEC 27001, pursuing certification first before any controls are deployed",
+    "NIST SP 800-53, adopting the high baseline for all systems"
+   ],
+   "answer": 1,
+   "explanation": "CIS Controls are prioritized and practical, and Implementation Group 1 targets organizations with limited resources and expertise. The 800-53 high baseline would be disproportionate and costly for this organization.",
+   "trap": "The high baseline appeals because it seems the most secure, but it ignores resource constraints and proportionality.",
+   "hook": "Small team, start with IG1.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0004",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "Which framework is MOST focused on aligning enterprise IT with business goals and ensuring governance of information and technology, rather than prescribing specific technical safeguards?",
+   "options": [
+    "ISO/IEC 27001 Annex A",
+    "CIS Controls",
+    "NIST SP 800-53",
+    "COBIT"
+   ],
+   "answer": 3,
+   "explanation": "COBIT is an enterprise governance and management framework for information and technology that links IT to stakeholder and business goals. CIS Controls and 800-53 focus on specific safeguards, so they are less suited to a governance-alignment need.",
+   "trap": "ISO/IEC 27001 Annex A is tempting because it is also management-oriented, but it lists information security controls, not enterprise IT governance objectives.",
+   "hook": "COBIT governs; others protect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0005",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "The board asks the security manager to demonstrate to customers, through independent third-party attestation, that the organization operates a recognized information security management system. What should the security manager recommend FIRST?",
+   "options": [
+    "Implement COBIT and obtain a COBIT certificate for the organization",
+    "Adopt the CIS Controls and publish the results as a certification",
+    "Pursue ISO/IEC 27001 certification, since it is designed to be audited and certified by an accredited body",
+    "Adopt NIST SP 800-53 and request certification from NIST"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27001 is the framework with a formal organizational certification scheme through accredited certification bodies. NIST does not certify organizations against 800-53, so that option does not meet the customer assurance need.",
+   "trap": "NIST SP 800-53 is tempting because it is rigorous, but NIST does not issue organizational certifications.",
+   "hook": "Need a certificate? Think 27001.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0006",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Process",
+   "stem": "A security manager is asked to map the organization's existing ISO/IEC 27001 controls to NIST SP 800-53 because a new government customer requires 800-53 alignment. What is the BEST first step?",
+   "options": [
+    "Discard the current ISO/IEC 27001 controls and implement the 800-53 catalog from scratch",
+    "Perform a gap analysis using a crosswalk between the two control sets to identify missing or partially met controls",
+    "Assume the two are equivalent and report full compliance to the customer",
+    "Ask the customer to waive the requirement because the frameworks differ"
+   ],
+   "answer": 1,
+   "explanation": "A crosswalk and gap analysis leverages existing investments while identifying what the customer's required baseline still demands. Assuming equivalence is wrong because the frameworks differ in scope, granularity and requirements.",
+   "trap": "Reporting equivalence is tempting because it is fast and the frameworks overlap, but it risks inaccurate compliance claims.",
+   "hook": "Overlap is not equivalence; map the gaps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0007",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "Which characteristic distinguishes NIST SP 800-53 from the CIS Controls?",
+   "options": [
+    "800-53 is a comprehensive catalog organized into control families with both security and privacy controls, while CIS Controls are a shorter prioritized set of safeguards",
+    "800-53 is limited to technical controls, while CIS Controls cover governance and privacy",
+    "800-53 is a certification standard, while CIS Controls are legally mandated for all businesses",
+    "800-53 contains only a few dozen controls, while CIS Controls contain several hundred"
+   ],
+   "answer": 0,
+   "explanation": "800-53 Revision 5 integrates security and privacy controls into a large catalog of families, whereas CIS Controls are a concise prioritized set. The reversed size claim is wrong because 800-53 is far larger.",
+   "trap": "Reversing the size relationship is tempting because CIS is often described as comprehensive in practice, but its set is much smaller.",
+   "hook": "800-53 is the encyclopedia; CIS is the checklist.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0008",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "An organization operates in a regulated sector with multiple overlapping obligations and wants a single control set to reduce duplicated effort across audits. What approach is BEST?",
+   "options": [
+    "Select only the most stringent framework and ignore other obligations",
+    "Maintain a separate control set and audit cycle for each requirement",
+    "Implement controls based on each business unit's preference",
+    "Build a unified control framework that maps controls to each framework and regulatory requirement"
+   ],
+   "answer": 3,
+   "explanation": "A unified, mapped control framework reduces duplication and supports consistent evidence across audits. Applying only one framework fails because legal and contractual obligations still must be met.",
+   "trap": "Choosing the most stringent framework seems efficient, but it does not guarantee coverage of every specific obligation.",
+   "hook": "Test once, comply many.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0009",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is selecting a framework for a new program. Which factor should be weighed MOST heavily?",
+   "options": [
+    "Which framework has the largest number of controls",
+    "Legal, regulatory and contractual obligations along with business objectives and risk appetite",
+    "Which framework the previous security manager preferred",
+    "Which framework is most popular in industry surveys"
+   ],
+   "answer": 1,
+   "explanation": "Framework selection must be driven by obligations, business goals and risk appetite so that controls support the organization's mission. Popularity and preference do not demonstrate fit or due care.",
+   "trap": "Popularity is tempting because it feels like a safe, defensible choice, but it ignores the organization's specific requirements.",
+   "hook": "Fit the business, not the fashion.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0010",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Process",
+   "stem": "After selecting a control baseline, a security manager finds that several baseline controls do not apply to the system's technology and others are insufficient for a unique risk. Which activity addresses this situation?",
+   "options": [
+    "Tailoring the baseline by scoping, adjusting and supplementing controls with documented rationale",
+    "Replacing the baseline with an unrelated framework",
+    "Accepting the baseline unchanged to preserve consistency",
+    "Removing inapplicable controls without documentation"
+   ],
+   "answer": 0,
+   "explanation": "Tailoring adapts a baseline to the system's context and risk, and the rationale must be documented for accountability and review. Removing controls silently undermines auditability and due care.",
+   "trap": "Accepting the baseline unchanged looks consistent and safe, but it leaves real risks unaddressed and wastes effort on inapplicable controls.",
+   "hook": "Tailor it, and write down why.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0011",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which description of how ISO/IEC 27001 and ISO/IEC 27002 relate is MOST accurate?",
+   "options": [
+    "27002 is a privacy law that supersedes 27001",
+    "27001 provides implementation guidance, while 27002 is the certifiable requirements standard",
+    "27001 states the ISMS requirements, while 27002 provides guidance on implementing information security controls",
+    "Both are identical documents published under different numbers"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27001 contains the requirements against which an ISMS is certified, and 27002 offers guidance on the controls. Reversing them is wrong because organizations are certified against 27001, not 27002.",
+   "trap": "Candidates reverse the roles because 27002 is the document with the detailed control descriptions.",
+   "hook": "27001 requires; 27002 explains.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d3-g0012",
+   "domain": 3,
+   "topic": "Comparing control frameworks",
+   "tags": [
+    "Comparing control frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "An executive asks why the organization should adopt a governance framework such as COBIT when technical controls are already in place from another framework. What is the BEST response from the security manager?",
+   "options": [
+    "Governance is mainly intended to reduce the number of audits",
+    "Governance is required only for organizations that are publicly traded",
+    "Governance ensures that IT and security decisions, accountability and performance are aligned to business objectives and stakeholder value, which technical controls alone do not provide",
+    "Governance replaces the need for technical controls"
+   ],
+   "answer": 2,
+   "explanation": "Governance frameworks establish direction, accountability and oversight so that controls serve business goals. Saying governance replaces technical controls is wrong because the two work together.",
+   "trap": "The replacement option is tempting because governance can seem like a higher-level substitute, but it does not implement safeguards.",
+   "hook": "Governance steers; controls protect.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0001",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager has completed a risk assessment and received approval for 15 new controls. Budget and staff are limited, so not all can be implemented this quarter. What should the manager do FIRST when building the implementation plan?",
+   "options": [
+    "Schedule the controls in order of lowest cost so the largest number is completed quickly",
+    "Prioritize the controls based on the risk each one reduces, aligned to the organization's risk appetite and business objectives",
+    "Implement the controls that the most recent audit mentioned, regardless of residual risk",
+    "Assign the controls to teams according to which team has the most available staff"
+   ],
+   "answer": 1,
+   "explanation": "Sequencing should be driven by risk reduction and business priorities so limited resources address the greatest exposures first. Cost-based ordering maximizes the count of controls, not the reduction in risk.",
+   "trap": "Choosing lowest cost first is tempting because it shows fast visible progress, but it ignores which risks matter most.",
+   "hook": "Sequence by risk, not by convenience.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0002",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital plans to deploy a new access control system for its medical device network. Pilot testing shows the control could delay clinicians' access to life-support equipment during emergencies. What is the BEST action?",
+   "options": [
+    "Deploy as planned because security policy requires the control and clinicians can be retrained",
+    "Cancel the control permanently and accept the risk without further analysis",
+    "Deploy only to administrative staff and exclude all clinical users from the control",
+    "Redesign or adjust the control, such as adding a break-glass emergency access procedure, before deployment"
+   ],
+   "answer": 3,
+   "explanation": "Human safety comes first, so the control must be adapted to avoid delaying emergency care while still providing protection. Deploying as planned and relying on training puts patients at risk.",
+   "trap": "Deploying as planned is tempting because policy compliance seems to be the priority, but life safety outweighs strict enforcement.",
+   "hook": "Safety first, then security.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0003",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Definition",
+   "stem": "Which document BEST describes the activities, resources, responsibilities, milestones and schedule for putting selected security controls into place?",
+   "options": [
+    "Security implementation plan",
+    "Business impact analysis",
+    "Statement of applicability",
+    "Risk register"
+   ],
+   "answer": 0,
+   "explanation": "An implementation plan captures the who, what, when and with which resources for deploying controls. A risk register lists risks and their treatment status but does not schedule control deployment.",
+   "trap": "The risk register is tempting because it tracks treatment actions, but it is not a detailed delivery plan.",
+   "hook": "The plan says who does what by when.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0004",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Scenario",
+   "stem": "A company has selected a new data loss prevention (DLP) control. Two business units depend on a shared system that the DLP agent might affect. What should be done BEFORE enterprise-wide deployment?",
+   "options": [
+    "Ask the vendor to certify that the agent is compatible and skip internal testing",
+    "Test the control in a non-production or limited pilot environment and review the results with the affected business owners",
+    "Deploy to all systems at once so the implementation timeline is met",
+    "Deploy to production and rely on the help desk to report problems"
+   ],
+   "answer": 1,
+   "explanation": "Piloting and testing with stakeholders identifies operational impacts before they cause outages. Vendor assurances do not replace testing in the organization's own environment.",
+   "trap": "Relying on vendor certification is tempting because it seems authoritative, but it cannot account for the organization's specific configuration.",
+   "hook": "Pilot before you propagate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0005",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Judgment",
+   "stem": "Which factor should MOST influence the order in which security controls are implemented?",
+   "options": [
+    "The level of risk reduction relative to the organization's priorities and dependencies between controls",
+    "The vendor's product release schedule",
+    "The personal preference of the system administrator",
+    "The order in which controls appear in the framework catalog"
+   ],
+   "answer": 0,
+   "explanation": "Sequencing should reflect risk reduction, business priorities and technical dependencies, such as logging infrastructure before monitoring rules. Catalog order is organizational, not risk-based.",
+   "trap": "Following the catalog order feels systematic and defensible, but frameworks do not rank controls for a specific organization's risk.",
+   "hook": "Risk and dependency set the order.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0006",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Process",
+   "stem": "A project team intends to deploy a security information and event management (SIEM) correlation rule set, but log sources have not yet been configured to forward events. Which approach to sequencing is BEST?",
+   "options": [
+    "Deploy the correlation rules first so they are ready when logs arrive",
+    "Postpone log forwarding until the rules have been approved by auditors",
+    "Deploy both simultaneously and tune the rules after an incident occurs",
+    "Configure and validate log forwarding first, then deploy and tune the correlation rules"
+   ],
+   "answer": 3,
+   "explanation": "Correlation rules depend on reliable log data, so the data sources must be in place and validated first. Deploying rules first leaves them untestable and gives false assurance.",
+   "trap": "Deploying the rules first seems efficient since they are the visible deliverable, but they cannot operate without input data.",
+   "hook": "No data, no detection.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0007",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Scenario",
+   "stem": "Senior management has directed that a regulatory-driven encryption control be implemented within 90 days. The security manager finds that the schedule is unrealistic without additional resources. What should the manager do FIRST?",
+   "options": [
+    "Quietly extend the timeline and inform management after the deadline passes",
+    "Reduce testing to meet the deadline and document the shortcut internally",
+    "Present the gap to senior management with options, such as added resources, a phased scope or a revised date, and the associated risk",
+    "Refuse to proceed until the budget is doubled"
+   ],
+   "answer": 2,
+   "explanation": "The manager should communicate transparently and offer options so management can make an informed decision about risk and resources. Cutting testing silently transfers unmanaged risk to the organization.",
+   "trap": "Cutting testing to hit the date is tempting because it respects management's directive, but it undermines due care and hides risk.",
+   "hook": "Escalate with options, not surprises.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0008",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY benefit of a phased implementation approach compared with a single enterprise-wide cutover of a new control?",
+   "options": [
+    "It removes the need for testing and acceptance criteria",
+    "It limits operational disruption and allows lessons learned to be applied to later phases",
+    "It eliminates the need for stakeholder communication",
+    "It guarantees lower total project cost"
+   ],
+   "answer": 1,
+   "explanation": "Phasing reduces the blast radius of problems and lets the team refine the approach as it progresses. Total cost may in fact rise, and testing and communication remain necessary.",
+   "trap": "Lower cost is tempting because smaller steps feel cheaper, but phasing does not guarantee savings.",
+   "hook": "Small steps, safer landings.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0009",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Definition",
+   "stem": "An organization wants to ensure that every implemented control can be shown to address a specific requirement or risk. Which tool is MOST useful for this purpose?",
+   "options": [
+    "A traceability matrix linking requirements and risks to controls and their implementation status",
+    "An asset inventory sorted by purchase date",
+    "A list of approved vendors",
+    "A network topology diagram"
+   ],
+   "answer": 0,
+   "explanation": "A traceability matrix connects requirements and risks to controls and evidence, supporting planning, verification and audit. An asset inventory identifies what exists but does not show why controls were chosen.",
+   "trap": "The asset inventory is tempting because controls protect assets, but it does not map controls to requirements.",
+   "hook": "Trace every control to a reason.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0010",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Scenario",
+   "stem": "During implementation planning, a security manager identifies that a new multifactor authentication control requires changes to an application owned by another department. Which action is MOST important to include in the plan?",
+   "options": [
+    "Proceed with the changes without involving the application owner to avoid delays",
+    "Assign the application owner's tasks to the security team without discussion",
+    "Obtain commitment from the application owner and define their responsibilities, dependencies and timeline",
+    "Remove the application from scope to simplify the plan"
+   ],
+   "answer": 2,
+   "explanation": "Cross-department dependencies need owner buy-in and clear accountability or the plan will stall. Removing the application from scope leaves the risk unaddressed without a decision from the risk owner.",
+   "trap": "Removing the application from scope simplifies the plan, but it silently leaves a known gap.",
+   "hook": "No owner buy-in, no delivery.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0011",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a compensating control from a primary control in implementation planning?",
+   "options": [
+    "A compensating control is implemented only after a breach has occurred",
+    "A compensating control is optional and does not need to be documented or approved",
+    "A compensating control is always cheaper and so should replace the primary control whenever possible",
+    "A compensating control provides alternative protection when the primary control cannot feasibly be implemented, and must offer comparable risk reduction"
+   ],
+   "answer": 3,
+   "explanation": "Compensating controls are justified alternatives that meet the intent of the original requirement when it cannot be met directly, and they require documentation and approval. Lower cost alone is not a valid basis for substitution.",
+   "trap": "Choosing the cheaper replacement is tempting because cost savings look attractive, but the substitute must give equivalent protection.",
+   "hook": "Compensate for the constraint, not the cost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d4-g0012",
+   "domain": 4,
+   "topic": "Control implementation planning and sequencing",
+   "tags": [
+    "Control implementation planning and sequencing"
+   ],
+   "style": "Process",
+   "stem": "After a new control has been implemented according to plan, what should the security manager do NEXT before considering the work complete?",
+   "options": [
+    "Verify through testing that the control operates as intended and meets its acceptance criteria, then hand it over to operations with documentation",
+    "Assume the vendor's configuration is correct and move on to the next project",
+    "Close the project immediately because the installation is finished",
+    "Wait for the next annual audit to confirm effectiveness"
+   ],
+   "answer": 0,
+   "explanation": "Implementation is not complete until the control is validated against acceptance criteria and transitioned into operations with documentation. Waiting for an audit leaves an unverified control in place for months.",
+   "trap": "Closing the project once installed is tempting because the planned deliverable appears finished, but an untested control provides unproven protection.",
+   "hook": "Installed is not the same as effective.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0001",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Process",
+   "stem": "A GRC analyst is asked to begin planning a security controls assessment for a newly acquired business unit. Which activity should be performed FIRST?",
+   "options": [
+    "Select the testing tools and sampling methods to be used by the assessment team",
+    "Define the assessment objectives and scope in agreement with the system owner and senior management",
+    "Schedule interviews with the control operators in the business unit",
+    "Draft the assessment report template to be delivered to executives"
+   ],
+   "answer": 1,
+   "explanation": "Objectives and scope drive every later decision, including methods, resources, schedule and reporting. Selecting tools first is wrong because tools and techniques can only be chosen once it is clear what must be assessed and why.",
+   "trap": "Many choose tool and method selection first because it feels like concrete progress, but it presupposes a scope that has not yet been agreed.",
+   "hook": "Scope first, tools later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0002",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Judgment",
+   "stem": "During planning of an annual audit, the audit manager must decide which systems receive the most audit effort. Which approach is BEST aligned with good audit planning practice?",
+   "options": [
+    "Prioritize the systems that the IT department asks to have reviewed",
+    "Focus on the systems that failed the audit in the previous cycle only",
+    "Allocate effort based on a risk assessment of the systems and the business processes they support",
+    "Rotate through all systems evenly so every system gets the same amount of audit coverage"
+   ],
+   "answer": 2,
+   "explanation": "Risk-based planning directs limited audit resources to areas with the greatest potential impact on organizational objectives. Rotating evenly ignores differences in risk, and focusing only on prior failures can miss new or emerging high-risk areas.",
+   "trap": "Even rotation appears fair and defensible, but it wastes effort on low-risk systems while under-covering critical ones.",
+   "hook": "Audit where the risk is, not where it is convenient.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0003",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the purpose of an audit charter?",
+   "options": [
+    "It defines the technical configuration baselines that systems must meet",
+    "It lists the specific tests to be performed during each individual audit engagement",
+    "It documents the findings and recommendations from the most recent audit",
+    "It formally establishes the audit function's purpose, authority and responsibility within the organization"
+   ],
+   "answer": 3,
+   "explanation": "The audit charter, approved by senior management or the board, grants the audit function its authority, independence and responsibilities. A list of tests belongs in the engagement work program, not the charter.",
+   "trap": "Candidates confuse the charter with the audit plan or work program because both are planning documents, yet only the charter sets authority.",
+   "hook": "Charter gives the mandate; the plan gives the tasks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0004",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "A security assessor is preparing to evaluate controls for a payment processing system. The system owner suggests excluding a third-party hosted component from scope because it is managed by the vendor. What should the assessor do FIRST?",
+   "options": [
+    "Accept the exclusion since the vendor is contractually responsible for the component",
+    "Determine whether the hosted component stores, processes or transmits data in scope and affects the control environment",
+    "Include the component and test it directly without notifying the vendor",
+    "Escalate to the regulator to rule on whether the component is in scope"
+   ],
+   "answer": 1,
+   "explanation": "Scope should be based on how the component affects the in-scope data and risk, regardless of who operates it. Accepting the exclusion is wrong because contractual responsibility does not remove the organization's accountability for risk.",
+   "trap": "Accepting the exclusion is tempting because it reduces effort and appears to respect the vendor's responsibility, but accountability remains with the organization.",
+   "hook": "You can outsource the work, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0005",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY difference between an internal audit and a second-party audit?",
+   "options": [
+    "An internal audit is performed by an accredited certification body, while a second-party audit is performed by staff",
+    "An internal audit is voluntary, while a second-party audit is always required by law",
+    "An internal audit is performed by the organization on itself, while a second-party audit is performed by a customer or other interested party on a supplier",
+    "An internal audit examines only technical controls, while a second-party audit examines only policies"
+   ],
+   "answer": 2,
+   "explanation": "Internal (first-party) audits are conducted by or for the organization itself; second-party audits are conducted by parties with an interest in the organization, such as customers. Certification bodies perform third-party audits, so that distractor reverses the roles.",
+   "trap": "People mix up the party types because third-party and second-party are easily swapped when recalling who the independent auditor is.",
+   "hook": "First is us, second is our customer, third is independent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0006",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "An assessment team discovers midway through fieldwork that a critical system not listed in the approved scope shares a network segment with the in-scope system and may expose it to risk. What is the BEST action?",
+   "options": [
+    "Document the observation and request a formal scope change approval before testing the additional system",
+    "Begin testing the additional system immediately because it affects the in-scope system",
+    "Ignore the system since it is outside the approved scope",
+    "Remove the in-scope system from the assessment until the network is reorganized"
+   ],
+   "answer": 0,
+   "explanation": "Scope changes should be authorized through the agreed governance process so testing remains within approved authority. Testing immediately is wrong because it exceeds the authorization and could cause disruption or legal exposure.",
+   "trap": "Testing immediately seems diligent because the risk is real, but it breaches the rules of engagement without authorization.",
+   "hook": "New scope needs new sign-off.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0007",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Judgment",
+   "stem": "An auditor is planning an audit and wants the findings to be defensible and unbiased. Which factor is MOST important to establish before starting?",
+   "options": [
+    "The number of controls that will be tested during fieldwork",
+    "The seniority of the audit team members within the organization",
+    "The availability of automated tools to generate the report",
+    "Independence and objectivity of the audit team with respect to the area being audited"
+   ],
+   "answer": 3,
+   "explanation": "Independence and objectivity underpin the credibility of audit conclusions. Seniority does not guarantee impartiality, and an auditor who designed or operates the control being reviewed would have a conflict of interest regardless of rank.",
+   "trap": "Seniority is tempting because experienced staff seem more credible, but credibility depends on freedom from conflicts of interest.",
+   "hook": "No independence, no credibility.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0008",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Definition",
+   "stem": "When defining assessment objectives, which statement is MOST accurate?",
+   "options": [
+    "Objectives should be written after the final report to match the results",
+    "Objectives should be limited to a list of the tools used to test controls",
+    "Objectives should state what the assessment is intended to determine, such as whether controls are implemented correctly and operating as intended",
+    "Objectives should only address controls that are already known to be effective"
+   ],
+   "answer": 2,
+   "explanation": "Objectives define the questions the assessment must answer and guide procedures and evidence needs. Writing them after reporting defeats their purpose and introduces bias.",
+   "trap": "Listing tools feels precise and technical, but tools are methods, not objectives.",
+   "hook": "Objectives ask the question; methods find the answer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0009",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager is planning an assessment of an organization's privacy controls for a new customer data platform. Senior management wants results before a product launch in six weeks, but the full scope would take ten weeks. What is the BEST approach?",
+   "options": [
+    "Prioritize the scope using risk, agree on the reduced scope and any residual limitations with management, and document them",
+    "Run the full scope with fewer samples and not mention the reduced rigor in the report",
+    "Delay the product launch until the full assessment is complete",
+    "Assess only the controls the project team volunteers to demonstrate"
+   ],
+   "answer": 0,
+   "explanation": "A risk-based prioritization, agreed with management and transparently documented, balances the business timeline against assurance. Silently reducing sampling misrepresents the assurance provided and undermines the assessment's integrity.",
+   "trap": "Reducing samples quietly looks like a way to meet everyone's demands, but it hides a limitation from decision makers.",
+   "hook": "If scope shrinks, say so out loud.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0010",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Definition",
+   "stem": "Which document BEST describes the agreed boundaries, permitted activities, timing and contacts for a security assessment that includes active testing?",
+   "options": [
+    "Business impact analysis",
+    "Rules of engagement",
+    "Statement of applicability",
+    "Service level agreement"
+   ],
+   "answer": 1,
+   "explanation": "Rules of engagement set the authorized activities, constraints, schedule and communication paths for testing. A statement of applicability lists which controls apply under an ISMS and does not govern how a test is conducted.",
+   "trap": "The statement of applicability sounds like a scoping document, but it defines applicable controls rather than test boundaries.",
+   "hook": "Rules of engagement keep testing legal and safe.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0011",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Comparison",
+   "stem": "An assessor is selecting a sampling approach for testing access review controls across thousands of user accounts. The objective is to draw conclusions about the whole population with a measurable confidence level. Which approach is MOST appropriate?",
+   "options": [
+    "Testing only the most recently created accounts",
+    "Judgmental sampling of accounts selected by the assessor's intuition",
+    "Reviewing only accounts belonging to the IT department",
+    "Statistical sampling with a defined confidence level and tolerable error rate"
+   ],
+   "answer": 3,
+   "explanation": "Statistical sampling allows results to be projected to the population with quantifiable confidence. Judgmental sampling cannot support a measurable inference about the whole population.",
+   "trap": "Judgmental sampling is tempting because it targets suspected problem areas, but its results cannot be statistically extrapolated.",
+   "hook": "Want to project to the population? Sample statistically.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d5-g0012",
+   "domain": 5,
+   "topic": "Assessment and audit planning",
+   "tags": [
+    "Assessment and audit planning"
+   ],
+   "style": "Comparison",
+   "stem": "During planning, an assessor must choose between examining documents, interviewing staff and testing the control in operation to evaluate whether an access control is effective. Which approach provides the STRONGEST evidence of operating effectiveness?",
+   "options": [
+    "Testing the control in operation and observing the results directly",
+    "Reviewing the access control policy document",
+    "Interviewing the control owner about how the control works",
+    "Reading the vendor's product brochure for the access control tool"
+   ],
+   "answer": 0,
+   "explanation": "Direct testing provides firsthand evidence of how the control actually operates, whereas interviews and documents show only intent or description. Policy review is weaker because a documented policy does not prove it is followed.",
+   "trap": "Policy review is tempting because it is easy and looks official, yet it shows design intent rather than operation.",
+   "hook": "Trust, but test.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0001",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Scenario",
+   "stem": "A system owner submits an authorization package for a new payroll application. The security assessor notices that the plan of action and milestones (POA&M) lists several moderate findings but has no assigned owners or target completion dates. What should the security manager do FIRST?",
+   "options": [
+    "Remove the moderate findings from the POA&M because only high findings require tracking",
+    "Ask the assessor to rewrite the findings so that they appear less severe",
+    "Forward the package to the authorizing official with a note that the POA&M can be completed after the decision",
+    "Return the POA&M to the system owner to add responsible parties, resources and scheduled completion dates before the package moves forward"
+   ],
+   "answer": 3,
+   "explanation": "A POA&M must show accountability, resources and timelines so the authorizing official can make a risk-based decision. Forwarding it incomplete deprives the decision maker of accurate information, which is the strongest distractor's flaw.",
+   "trap": "Forwarding the package with a promise to fix it later is tempting because it keeps the schedule moving, but it undermines informed risk acceptance.",
+   "hook": "No owner, no date, no POA&M.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0002",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Definition",
+   "stem": "Which authorization package component describes how the security controls are implemented for a system and is maintained throughout its life cycle?",
+   "options": [
+    "Plan of action and milestones",
+    "System security plan",
+    "Security assessment report",
+    "Authorization decision letter"
+   ],
+   "answer": 1,
+   "explanation": "The system security plan documents the system boundary, categorization, and how each selected control is implemented. The assessment report documents the evaluation results, not the implementation description itself.",
+   "trap": "The security assessment report is tempting because it also discusses controls, but it records assessment findings rather than the planned and implemented design.",
+   "hook": "The SSP tells how; the SAR tells how well.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0003",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Definition",
+   "stem": "What is the primary purpose of the security assessment report in an authorization package?",
+   "options": [
+    "To commit management to specific remediation dates and funding",
+    "To grant formal permission for the system to operate",
+    "To give the authorizing official an independent record of control effectiveness findings and weaknesses to support a risk decision",
+    "To define the system boundary and the categorization of information types"
+   ],
+   "answer": 2,
+   "explanation": "The assessment report presents the assessor's findings on whether controls are implemented correctly and operating as intended. Remediation commitments belong in the POA&M, which is the closest distractor.",
+   "trap": "Candidates pick the remediation commitment option because findings and remediation are closely linked, but the report itself does not commit resources.",
+   "hook": "The SAR reports; the POA&M responds.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0004",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Scenario",
+   "stem": "An authorizing official is reviewing a package and finds that the security assessment was performed by the same team that built and configured the system. The organization considers the system high impact. What is the security manager's BEST recommendation?",
+   "options": [
+    "Accept the assessment because the builders know the system best",
+    "Arrange assessment by an independent party appropriate to the impact level before the authorization decision",
+    "Proceed with authorization and add independence as a future POA&M item",
+    "Replace the assessment with a self-attestation from the system owner"
+   ],
+   "answer": 1,
+   "explanation": "Higher-impact systems need assessor independence so that findings are credible and objective for the decision maker. Accepting builder knowledge as a substitute ignores the conflict of interest.",
+   "trap": "Technical familiarity makes the builders seem the best assessors, but it sacrifices the objectivity the authorizing official relies on.",
+   "hook": "Builders build; independent assessors judge.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0005",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes the role of the authorizing official from that of the system owner during package review?",
+   "options": [
+    "The authorizing official accepts the residual risk on behalf of the organization, while the system owner is responsible for the package and day-to-day security of the system",
+    "The authorizing official performs the assessment, while the system owner issues the authorization",
+    "Both roles share equal authority to accept risk for the organization",
+    "The authorizing official writes the system security plan, while the system owner decides whether risk is acceptable"
+   ],
+   "answer": 0,
+   "explanation": "The authorizing official is a senior leader who makes the risk acceptance decision for the organization. The system owner prepares and maintains the documentation and operates the system.",
+   "trap": "Reversing the roles is tempting because the owner knows the system best, but the owner does not hold organizational risk acceptance authority.",
+   "hook": "Owner prepares; AO accepts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0006",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Judgment",
+   "stem": "A system has several unresolved findings, but the business need is urgent and the risk is judged manageable with compensating measures. Which authorization decision is MOST appropriate if the authorizing official is willing to accept the risk only for a limited period?",
+   "options": [
+    "Defer the decision indefinitely until all findings are closed",
+    "Grant an unrestricted authorization with no further review",
+    "Deny authorization permanently and decommission the project",
+    "Grant an authorization to operate with conditions and a defined time limit, tied to POA&M milestones"
+   ],
+   "answer": 3,
+   "explanation": "A conditional, time-limited authorization lets the organization meet its mission while keeping risk under management oversight. An unrestricted approval ignores the open weaknesses.",
+   "trap": "Unrestricted authorization looks efficient given the urgency, but it removes accountability for closing the known weaknesses.",
+   "hook": "Urgent need, bounded risk, timed approval.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0007",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Scenario",
+   "stem": "During package review, the security manager finds that the system boundary in the system security plan omits a cloud-hosted database that stores regulated data and connects to the application. What is the MOST important concern?",
+   "options": [
+    "The network diagram will need a new color scheme",
+    "The cloud provider will lose its contract",
+    "Components with regulated data outside the boundary go unassessed, so the authorizing official would decide on incomplete risk information",
+    "The package will be longer than the organization's template allows"
+   ],
+   "answer": 2,
+   "explanation": "An incorrect boundary means controls for a critical component are never assessed, leaving risk understated. Formatting and contractual concerns are secondary to the integrity of the risk picture.",
+   "trap": "Focusing on documentation length or format is tempting because it is easy to check, but it misses the risk consequence.",
+   "hook": "What is outside the boundary is outside the assessment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0008",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Judgment",
+   "stem": "What should the security manager do FIRST when an assessor reports a critical finding on a system that has already been authorized and is operating?",
+   "options": [
+    "Quietly correct the control and leave the package unchanged",
+    "Wait until the next annual review to document it",
+    "Evaluate the risk and notify the authorizing official so a decision on continued operation or interim measures can be made",
+    "Reduce the finding's severity to avoid disrupting operations"
+   ],
+   "answer": 2,
+   "explanation": "A critical finding changes the risk basis of the authorization, so the authorizing official must be informed promptly to decide on action. Silent correction hides a material change from the risk decision maker.",
+   "trap": "Quietly fixing the control seems responsible, but it bypasses the accountable decision maker and leaves the package inaccurate.",
+   "hook": "Material risk change goes to the AO.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0009",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of an authorization decision document and a security assessment report is MOST accurate?",
+   "options": [
+    "The decision document lists technical test results, while the assessment report records the final approval",
+    "Both documents are prepared by the system owner and carry the same purpose",
+    "The decision document replaces the need for an assessment report",
+    "The decision document records the authorizing official's risk-based determination and terms, while the assessment report supplies the evidence of control effectiveness behind it"
+   ],
+   "answer": 3,
+   "explanation": "The assessment report is an input and the decision document is the output of the review. One cannot replace the other.",
+   "trap": "Candidates swap them because both appear near the end of the process, but approval and evidence are distinct functions.",
+   "hook": "Evidence in, decision out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0010",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Process",
+   "stem": "In what order do these activities generally occur when preparing and reviewing an authorization package?",
+   "options": [
+    "Assess the controls, prepare the assessment report, update the POA&M, then the authorizing official makes the decision",
+    "Draft the POA&M, grant authorization, then assess the controls",
+    "Authorizing official decides, assessor tests controls, owner writes the plan, POA&M is drafted",
+    "Make the decision, finalize the system boundary, then categorize the system"
+   ],
+   "answer": 0,
+   "explanation": "Findings from assessment feed the report and POA&M, which the authorizing official uses to decide. Deciding before assessment would be uninformed.",
+   "trap": "Reordering so the decision comes early is tempting under schedule pressure, but the decision depends on the evidence.",
+   "hook": "Test, report, plan, decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0011",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Scenario",
+   "stem": "A reviewer of an authorization package notices that the system security plan describes encryption that the assessor's report says was not found in the test environment. What is the BEST action?",
+   "options": [
+    "Trust the plan because it was written by the system owner",
+    "Resolve the discrepancy by verifying the actual implementation and correcting the plan or the control before the package goes forward",
+    "Submit both documents and let the authorizing official find the conflict",
+    "Trust the report and delete the encryption section from the plan without investigation"
+   ],
+   "answer": 1,
+   "explanation": "Inconsistent documents mean the risk picture is unreliable, so the facts must be verified and the package corrected. Deleting content without investigation may hide a real gap or an assessment error.",
+   "trap": "Trusting the owner's plan is tempting since the owner knows the design, but documentation must match tested reality.",
+   "hook": "Plan and proof must agree.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d6-g0012",
+   "domain": 6,
+   "topic": "Authorization package components and review",
+   "tags": [
+    "Authorization package components and review"
+   ],
+   "style": "Judgment",
+   "stem": "Which item is MOST important for a security manager to confirm before recommending that the authorizing official accept residual risk?",
+   "options": [
+    "That every finding has been fully remediated with no open items",
+    "That the project budget has been approved for the next three years",
+    "That the package accurately and completely presents the risks, findings and remediation plans in terms the official can weigh against mission needs",
+    "That the assessor has recommended approval"
+   ],
+   "answer": 2,
+   "explanation": "Risk acceptance requires accurate, complete information presented in business terms. Requiring zero open findings is unrealistic, because accepting residual risk is the very point of the decision.",
+   "trap": "Demanding zero open findings sounds rigorous, but authorization is about informed acceptance of residual risk, not elimination.",
+   "hook": "Informed acceptance, not zero risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0001",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Judgment",
+   "stem": "A system owner at a mid-sized agency asks how often the continuous monitoring program should assess a set of security controls. Which factor should the security manager treat as the MOST important when setting assessment frequency?",
+   "options": [
+    "The frequency used by peer organizations in the same industry",
+    "The amount of staff time currently available to the assessment team",
+    "The date the system's authorization or certification is due to expire",
+    "The volatility of the control and the risk to the organization if it fails, as determined by risk assessment"
+   ],
+   "answer": 3,
+   "explanation": "Frequency should be driven by control volatility, system impact and the risk of control failure, so critical or fast-changing controls are assessed more often. Peer practice may inform but does not reflect this organization's own risk, and staff availability is a constraint to manage, not the basis for the decision.",
+   "trap": "Peer benchmarking is tempting because it feels defensible, but it ignores the organization's own risk and the volatility of its controls.",
+   "hook": "Risk sets the rhythm, not the calendar or the headcount.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0002",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Definition",
+   "stem": "A security manager is asked to define the purpose of an information security continuous monitoring (ISCM) program. Which description is MOST accurate?",
+   "options": [
+    "Verifying that policies have been signed by all employees each year",
+    "Maintaining ongoing awareness of security, vulnerabilities and threats to support risk-based decisions",
+    "Collecting audit logs so that incidents can be investigated after they occur",
+    "Performing a full reassessment of all controls once every three years to renew authorization"
+   ],
+   "answer": 1,
+   "explanation": "ISCM, as described in NIST SP 800-137, is ongoing awareness of security, vulnerabilities and threats to support organizational risk management decisions. Periodic reassessment and log collection are components or inputs, not the purpose.",
+   "trap": "Log collection for investigations is tempting because logs are a visible monitoring activity, but it is reactive and only one input.",
+   "hook": "Monitoring exists to keep risk decisions current.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0003",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's continuous monitoring plan assesses all controls annually. A new critical vulnerability in an internet-facing patient portal is announced and actively exploited. What should the security manager do FIRST?",
+   "options": [
+    "Trigger an out-of-cycle assessment and remediation of the affected controls based on the elevated risk",
+    "Remove the portal from the monitoring scope until the vendor issues a patch",
+    "Update the risk register only after the next management review meeting",
+    "Wait until the scheduled annual assessment so the plan is followed consistently"
+   ],
+   "answer": 0,
+   "explanation": "Monitoring frequency must adapt to significant changes in threat or vulnerability, so an event-driven assessment is warranted for an exposed, actively exploited weakness. Waiting for the annual cycle leaves known exposure unaddressed.",
+   "trap": "Following the schedule feels disciplined, but a fixed cadence should never override a material change in risk.",
+   "hook": "Threat changes faster than the calendar.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0004",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes continuous monitoring from a traditional point-in-time audit?",
+   "options": [
+    "Continuous monitoring is performed only by external parties, while audits are performed only internally",
+    "Continuous monitoring replaces the need for any independent assessment, while audits are optional",
+    "Continuous monitoring covers only technical controls, while audits cover only administrative controls",
+    "Continuous monitoring provides ongoing, risk-based visibility into control effectiveness, while an audit evaluates controls at a specific moment"
+   ],
+   "answer": 3,
+   "explanation": "Continuous monitoring delivers near-real-time or recurring insight, whereas an audit is a snapshot. The claim that monitoring replaces independent assessment is wrong because monitoring complements, not eliminates, independent evaluation.",
+   "trap": "The idea that monitoring replaces assessment is attractive because automation seems to make audits redundant, but independent assurance is still needed.",
+   "hook": "Audit is a photo; monitoring is a video.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0005",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Process",
+   "stem": "When developing a continuous monitoring strategy, which activity should the security manager perform FIRST?",
+   "options": [
+    "Select and purchase automated monitoring tools",
+    "Set the assessment frequency for each individual control",
+    "Define the strategy based on organizational risk tolerance and the risk management strategy",
+    "Assign reporting responsibilities to individual system owners"
+   ],
+   "answer": 2,
+   "explanation": "The strategy must be grounded in the organization's risk tolerance and risk management approach, which then guide metrics, frequencies and tooling. Buying tools first risks building monitoring that does not match risk priorities.",
+   "trap": "Tool selection is tempting because it is concrete and visible, but technology should follow strategy.",
+   "hook": "Strategy before shopping.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0006",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is deciding which controls to monitor most frequently across a portfolio of systems. Which control should generally receive the MOST frequent assessment?",
+   "options": [
+    "A frequently changing control protecting a high-impact system, such as firewall rule sets on the payment environment",
+    "A policy document that is reviewed and approved annually",
+    "A stable physical control protecting a low-impact system, such as a locked storage cabinet",
+    "A control that has passed every assessment for five years on a low-impact system"
+   ],
+   "answer": 0,
+   "explanation": "Volatile controls on high-impact systems carry the greatest risk if they drift or fail, so they warrant the highest frequency. Stable controls on low-impact systems can be assessed less often.",
+   "trap": "A control with a clean history seems safe to skip, but past results do not offset high impact and frequent change.",
+   "hook": "High impact plus high change means high frequency.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0007",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Scenario",
+   "stem": "A continuous monitoring report shows that a key control has failed three consecutive automated checks, but the system owner says the failures are false positives and wants to lower the check frequency. What should the security manager do?",
+   "options": [
+    "Approve the reduced frequency because the system owner is accountable for the system",
+    "Investigate the failures to determine root cause and validate the checks before changing the frequency",
+    "Disable the failing checks until the tool vendor releases an update",
+    "Record the results as informational and continue as planned"
+   ],
+   "answer": 1,
+   "explanation": "Repeated failures must be validated; if they are false positives, tuning is appropriate, but if real, the control is failing. Reducing frequency without analysis could hide a genuine weakness.",
+   "trap": "Deferring to the system owner is tempting because of their accountability, but unverified claims should not override monitoring evidence.",
+   "hook": "Validate before you throttle.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0008",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Judgment",
+   "stem": "An organization's CISO wants monitoring metrics reported to senior management. Which metric type is MOST useful for supporting executive risk decisions?",
+   "options": [
+    "The count of monitoring tools deployed across the enterprise",
+    "The total number of events collected by the SIEM each month",
+    "Metrics tied to risk and control effectiveness, such as the percentage of high-impact systems with critical findings open beyond the remediation target",
+    "The number of scans completed by the vulnerability tool"
+   ],
+   "answer": 2,
+   "explanation": "Executives need information linked to risk and objectives, so outcome-oriented metrics on control effectiveness and remediation are most useful. Raw activity counts show effort but not risk posture.",
+   "trap": "Event and scan volumes look impressive and quantitative, but they measure activity rather than risk.",
+   "hook": "Report risk, not volume.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0009",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Scenario",
+   "stem": "A company moves a critical workload to a new cloud service provider. The existing continuous monitoring plan was written for the on-premises environment. What is the BEST action?",
+   "options": [
+    "Defer changes until the next annual policy review",
+    "Rely entirely on the provider's attestation reports and cease internal monitoring",
+    "Keep the current plan because the controls and policies have not changed",
+    "Review and update the monitoring strategy, scope and frequencies to reflect the changed environment and shared responsibility"
+   ],
+   "answer": 3,
+   "explanation": "A significant change in environment alters risk and control ownership, so the monitoring plan must be revised, including the customer's share of responsibility. Relying solely on provider reports ignores the customer's own monitoring duties.",
+   "trap": "Relying on the provider's reports seems efficient, but accountability for risk stays with the organization.",
+   "hook": "New environment, new monitoring plan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0010",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes how a continuous monitoring program supports ongoing authorization or compliance maintenance?",
+   "options": [
+    "It supplies current evidence of control effectiveness so authorizing officials can make timely risk-based decisions",
+    "It guarantees that no security incident can occur while the system is operating",
+    "It eliminates the need for a documented system security plan",
+    "It transfers risk ownership from the business to the security team"
+   ],
+   "answer": 0,
+   "explanation": "Ongoing evidence of control status lets decision makers maintain authorization or compliance based on current risk. Monitoring reduces uncertainty but cannot guarantee that incidents will not occur.",
+   "trap": "The guarantee option is tempting because monitoring sounds comprehensive, but no program can promise zero incidents.",
+   "hook": "Fresh evidence keeps the authorization honest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cgrc-d7-g0011",
+   "domain": 7,
+   "topic": "Continuous monitoring strategy and frequency determination",
+   "tags": [
+    "Continuous monitoring strategy and frequency determination"
+   ],
+   "style": "Judgment",
+   "stem": "A monitoring program reports that security controls are assessed on schedule, yet the same high-risk findings recur quarter after quarter without being resolved. What should the security manager do FIRST?",
+   "options": [
+    "Reclassify the findings as accepted risks to clear the backlog",
+    "Escalate to senior management with the risk impact and review the remediation process and ownership for the recurring findings",
+    "Increase the assessment frequency so the findings are detected sooner",
+    "Replace the monitoring tool with a more advanced product"
+   ],
+   "answer": 1,
+   "explanation": "Detection is working; the failure lies in remediation and accountability, so senior management must be informed and ownership clarified. More frequent assessment only finds the same issues again, and accepting risk without a proper decision bypasses due care.",
+   "trap": "Raising frequency feels like the natural response in a monitoring program, but the problem is unresolved remediation, not detection.",
+   "hook": "Finding it twice is not fixing it once.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

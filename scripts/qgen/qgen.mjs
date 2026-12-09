@@ -244,8 +244,8 @@ function assemble(exam) {
       added.push({
         id: `${exam.id}-d${domain}-g${String(counts[domain]).padStart(4, '0')}`,
         domain,
-        topic: q.topic.split(':')[0].trim(),
-        tags: [q.topic.split(':')[0].trim()],
+        topic: q.topic.split(/[:(,;]| - /)[0].trim(),
+        tags: [q.topic.split(/[:(,;]| - /)[0].trim()],
         style: q.style || 'Scenario',
         stem: q.stem,
         options,

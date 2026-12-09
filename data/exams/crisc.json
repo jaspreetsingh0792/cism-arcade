@@ -2,5 +2,2571 @@
  "bank": "crisc-public",
  "name": "Original CRISC practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "crisc-d1-g0001",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Scenario",
+   "stem": "A risk manager has been asked to introduce an enterprise risk management program based on ISO 31000. The board has not yet stated how much risk the organization is willing to accept. What should the risk manager do FIRST?",
+   "options": [
+    "Select a risk assessment tool and configure its scoring scales using industry benchmarks",
+    "Draft treatment plans for the risks that are already known to the security team",
+    "Obtain senior leadership commitment and agree on risk criteria that reflect the organization's objectives and risk appetite",
+    "Build a detailed enterprise risk register by interviewing each business unit about its top threats"
+   ],
+   "answer": 2,
+   "explanation": "ISO 31000 relies on leadership commitment and defined risk criteria so that risks can be evaluated against what the organization is willing to accept. A risk register built without agreed criteria cannot support consistent prioritization or treatment decisions.",
+   "trap": "Building the risk register first is tempting because it produces visible output quickly, but without approved criteria the ratings have no basis for decisions.",
+   "hook": "Criteria before catalogs: know the appetite before you rate the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0002",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is one of the five components of the COSO ERM framework published in 2017, Enterprise Risk Management: Integrating with Strategy and Performance?",
+   "options": [
+    "Governance and Culture",
+    "Risk Response Selection",
+    "Monitoring Activities",
+    "Control Environment"
+   ],
+   "answer": 0,
+   "explanation": "The 2017 COSO ERM components are Governance and Culture; Strategy and Objective-Setting; Performance; Review and Revision; and Information, Communication, and Reporting. Control Environment and Monitoring Activities belong to the COSO Internal Control framework, not the ERM components.",
+   "trap": "Control Environment is tempting because it is a well-known COSO term, but it belongs to the Internal Control Integrated Framework.",
+   "hook": "COSO ERM starts with Governance and Culture; Internal Control starts with Control Environment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0003",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Comparison",
+   "stem": "An organization is comparing ISO 31000 with the NIST Risk Management Framework (RMF) as a basis for its risk program. Which statement BEST describes how they differ?",
+   "options": [
+    "ISO 31000 prescribes the control baselines to be implemented, while NIST RMF leaves control selection to each organization",
+    "ISO 31000 is limited to financial and insurance risk, while NIST RMF covers all enterprise risk types",
+    "ISO 31000 is a certifiable control standard for information systems, while NIST RMF offers general principles applicable to any type of risk",
+    "ISO 31000 offers generic principles and guidelines for any organization and is not intended for certification, while NIST RMF prescribes a step-based process for managing security and privacy risk in systems"
+   ],
+   "answer": 3,
+   "explanation": "ISO 31000 is a general guidance standard for managing any kind of risk and is not used for certification. NIST RMF is a defined lifecycle focused on system security and privacy risk and ties to control catalogs such as SP 800-53.",
+   "trap": "Candidates choose the reversed description because ISO is associated with certifiable standards such as ISO 27001, but ISO 31000 is guidance only.",
+   "hook": "ISO 31000 guides any risk; NIST RMF walks a system through its steps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0004",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Process",
+   "stem": "A system owner using the NIST RMF has just finished implementing the selected security and privacy controls for a new application. What is the NEXT step in the RMF lifecycle?",
+   "options": [
+    "Monitor the controls for changes in the system and its operating environment",
+    "Assess the controls to determine whether they are implemented correctly and producing the desired outcome",
+    "Authorize the system so it can begin processing production data",
+    "Categorize the system based on the impact of losing confidentiality, integrity and availability"
+   ],
+   "answer": 1,
+   "explanation": "The RMF steps are Prepare, Categorize, Select, Implement, Assess, Authorize and Monitor, so assessment follows implementation. Authorization depends on assessment results and cannot be given before the controls are evaluated.",
+   "trap": "Authorize is tempting because implementation feels like the finish line, but the authorizing official needs assessment evidence to make a risk-based decision.",
+   "hook": "Implement, then Assess, then Authorize: no verdict without evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0005",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Process",
+   "stem": "In the NIST RMF, which activity MOST directly determines the control baseline that is chosen during the Select step?",
+   "options": [
+    "The technology platform chosen by the development team",
+    "The results of the most recent penetration test of a similar system",
+    "The budget approved for the project by the sponsoring business unit",
+    "The security categorization of the system, based on the potential impact of loss of confidentiality, integrity and availability"
+   ],
+   "answer": 3,
+   "explanation": "Categorization, using FIPS 199 impact levels, drives the initial control baseline selected under SP 800-53 and FIPS 200. Budget and platform may shape implementation but do not set the baseline.",
+   "trap": "The penetration test result is tempting because it looks like evidence of risk, but baseline selection is driven by system impact, not by the technical findings from another system.",
+   "hook": "Impact sets the baseline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0006",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Judgment",
+   "stem": "Under the NIST RMF, which statement BEST describes the authorization decision made by the authorizing official?",
+   "options": [
+    "It is a technical certification that all selected controls operate without deficiency",
+    "It is a formal acceptance of the residual risk to operations, assets and individuals, made by a senior official with the authority to accept it",
+    "It is an approval of the control assessment report, issued by the security assessor",
+    "It is a delegation of risk ownership to the system administrator who operates the system"
+   ],
+   "answer": 1,
+   "explanation": "Authorization is a risk-based management decision to accept residual risk, so it must be taken by a senior official accountable for the mission or business. A claim that controls are free of deficiencies is wrong because authorization routinely accepts known residual risk.",
+   "trap": "The technical certification option is tempting because authorization follows assessment, but authorization is a risk acceptance decision, not a statement that no weaknesses exist.",
+   "hook": "Authorization is risk acceptance with a signature, not a clean bill of health.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0007",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Scenario",
+   "stem": "A multinational company finds that each business unit rates risks using its own scales, so the risk committee cannot compare or aggregate results at the enterprise level. What should the chief risk officer do to BEST resolve this?",
+   "options": [
+    "Establish a common risk taxonomy and rating criteria, approved by executive management, for all business units to use",
+    "Require each business unit to hire a certified risk analyst to validate its own ratings",
+    "Replace all business unit ratings with scores produced by the central security team",
+    "Ask the internal audit function to normalize the ratings each quarter before reporting"
+   ],
+   "answer": 0,
+   "explanation": "Consistent criteria tied to enterprise objectives and appetite are what make risk information comparable and aggregable. Having a central team or audit rescore risks does not fix the underlying inconsistency, and audit doing so would impair its independence.",
+   "trap": "Quarterly normalization by internal audit is tempting because it seems to produce comparable numbers, but it compromises audit independence and leaves the root cause in place.",
+   "hook": "One language of risk, or no enterprise view.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0008",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Definition",
+   "stem": "Within the COSO ERM 2017 framework, at which point should management consider risk appetite?",
+   "options": [
+    "During the annual review of control deficiencies reported by auditors",
+    "Only after risks have been identified and rated in the performance component",
+    "When evaluating alternative strategies and setting business objectives",
+    "After incidents occur, to decide whether losses were acceptable"
+   ],
+   "answer": 2,
+   "explanation": "COSO ERM 2017 places risk appetite in Strategy and Objective-Setting so that it shapes which strategies are chosen and how objectives are set. Considering it only after risks are rated would treat risk as an afterthought rather than an input to strategy.",
+   "trap": "Considering appetite after risks are rated is tempting because ratings seem to need a yardstick, but COSO expects appetite to inform strategy before risks are assessed.",
+   "hook": "Appetite shapes strategy; it doesn't audit it afterward.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0009",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Judgment",
+   "stem": "A company is choosing between several recognized risk management frameworks. Which factor should be MOST important in the selection?",
+   "options": [
+    "How many other organizations in the industry have adopted the framework",
+    "Whether the framework contains the largest number of prescribed controls",
+    "How well the framework fits the organization's business objectives, regulatory obligations, culture and maturity",
+    "Whether the framework can be implemented by the IT department without involving other functions"
+   ],
+   "answer": 2,
+   "explanation": "A framework is only valuable if it supports the organization's objectives, meets its obligations and can be adopted by its people. Popularity and control volume do not indicate fit, and restricting it to IT conflicts with an enterprise-wide approach.",
+   "trap": "Industry adoption is tempting because it feels like safe, defensible benchmarking, but it says nothing about fit with this organization's needs.",
+   "hook": "Fit beats fame.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0010",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Scenario",
+   "stem": "A company completes a major acquisition that substantially changes its markets and technology. Its risk register is reviewed only once a year, so the new exposures will not be considered for months. Which ISO 31000 principle is MOST directly neglected?",
+   "options": [
+    "Risk management is dynamic, anticipating and responding to change in a timely way",
+    "Risk management is inclusive, involving stakeholders appropriately",
+    "Risk management is customized to the organization's context",
+    "Risk management considers human and cultural factors"
+   ],
+   "answer": 0,
+   "explanation": "The dynamic principle requires risks to be detected and addressed as internal and external context changes. Customization concerns tailoring the approach to the organization, which is not the failing described here.",
+   "trap": "Customized is tempting because the acquisition changes context, but the issue is the delay in responding to change, not a mismatch in tailoring.",
+   "hook": "Risk moves with the business; the register must keep pace.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0011",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Process",
+   "stem": "Within the ISO 31000 risk assessment process, what activity follows risk analysis?",
+   "options": [
+    "Risk treatment, implementing controls to reduce the risk",
+    "Risk evaluation, comparing analysis results against the risk criteria to decide whether action is needed",
+    "Risk identification, listing the sources and events that could affect objectives",
+    "Risk recording, archiving results for future audits"
+   ],
+   "answer": 1,
+   "explanation": "ISO 31000 risk assessment consists of identification, analysis and evaluation in that order. Evaluation uses the established criteria to decide whether risk needs treatment, so treatment cannot precede it.",
+   "trap": "Risk treatment is tempting because analysis seems to show what to fix, but a decision against the criteria must come first.",
+   "hook": "Identify, analyze, evaluate, then treat.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0012",
+   "domain": 1,
+   "topic": "Enterprise risk management frameworks and standards",
+   "tags": [
+    "Enterprise risk management frameworks and standards"
+   ],
+   "style": "Judgment",
+   "stem": "A system security team applies a risk threshold for a business application that is much stricter than what executives consider acceptable for the mission it supports. Under the multitier approach of NIST SP 800-39, which action BEST prevents this inconsistency?",
+   "options": [
+    "Require the security team to apply the strictest control baseline to every system",
+    "Allow each system owner to set the threshold, since they understand the application best",
+    "Delegate threshold setting to the assessor who evaluates the controls",
+    "Have senior leaders set the organization-level risk strategy and tolerance and communicate it to guide mission and system decisions"
+   ],
+   "answer": 3,
+   "explanation": "SP 800-39 places risk framing and tolerance at the organization tier, so lower tiers act consistently with executive direction. Letting each owner decide produces the same inconsistency, and applying the strictest baseline everywhere ignores business value and cost.",
+   "trap": "Applying the strictest baseline to every system is tempting because it seems conservative, but it disregards the organization's stated risk tolerance and wastes resources.",
+   "hook": "Tolerance flows down from the top tier, not up from the servers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0013",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Scenario",
+   "stem": "A newly appointed CRO finds that business unit managers believe risk management is solely the responsibility of the risk department. Which of the following is the BEST way to correct this misconception?",
+   "options": [
+    "Transfer risk ownership to the second line to ensure consistent assessment",
+    "Have the risk department perform all risk assessments to improve consistency",
+    "Require internal audit to assign risk owners in each business unit",
+    "Establish that business units own and manage risk, with risk management providing oversight and guidance"
+   ],
+   "answer": 3,
+   "explanation": "Under the three lines model, first-line management owns and manages risk while the second line provides expertise, monitoring and challenge. Centralizing assessment in the risk department reinforces the misconception and weakens accountability.",
+   "trap": "Having the risk department perform all assessments is tempting because it seems to improve consistency and quality, but it removes ownership from the business.",
+   "hook": "Risk is owned where it is created.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0014",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the role of the second line in the three lines model?",
+   "options": [
+    "Providing expertise, support, monitoring and challenge on risk-related matters",
+    "Providing independent and objective assurance to the governing body",
+    "Delivering products and services while directly managing operational risk",
+    "Setting the organization's strategic direction and risk appetite"
+   ],
+   "answer": 0,
+   "explanation": "The second line assists management with risk and control through expertise, monitoring and challenge. Independent assurance is the third line's role.",
+   "trap": "Independent assurance is tempting because second-line functions also review controls, but they remain part of management and are not independent of it.",
+   "hook": "Second line advises and challenges; third line assures.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0015",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Scenario",
+   "stem": "The internal audit function reports administratively to the CFO and has been asked by the CFO to design and implement a key risk indicator program. What should the audit head do FIRST?",
+   "options": [
+    "Accept the request to demonstrate value to executive management",
+    "Assess the threat to independence and raise it with the audit committee",
+    "Design the program but exclude it from future audit scope",
+    "Delegate the work to junior auditors to reduce the conflict"
+   ],
+   "answer": 1,
+   "explanation": "Designing and implementing management processes impairs the objectivity of the third line, so the matter should be escalated to the governing body oversight such as the audit committee. Excluding the area later does not remove the self-review conflict created by the involvement.",
+   "trap": "Accepting and excluding the program from future audits seems to manage the conflict, but it still compromises independence and sidesteps governance.",
+   "hook": "Auditors assure; they do not build and then audit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0016",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY responsibility of the board of directors in risk governance?",
+   "options": [
+    "Maintaining the risk register and reporting incidents",
+    "Selecting and configuring the controls to mitigate each risk",
+    "Setting risk appetite and overseeing that management manages risk accordingly",
+    "Identifying and assessing risks in daily operations"
+   ],
+   "answer": 2,
+   "explanation": "The governing body establishes direction, accountability and oversight, including approving risk appetite aligned with strategy. Operational identification and register maintenance are management activities.",
+   "trap": "Maintaining the risk register is tempting because it sounds like risk ownership, but it is a management duty, not governing body oversight.",
+   "hook": "The board sets the appetite and watches the appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0017",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit head accepts a high-rated risk that exceeds the approved risk appetite, stating that the revenue benefit justifies it. What should the risk manager do FIRST?",
+   "options": [
+    "Escalate to the executive risk committee or designated authority for a decision",
+    "Record the acceptance in the risk register and close the item",
+    "Ask internal audit to validate the revenue estimate",
+    "Override the decision since the risk exceeds appetite"
+   ],
+   "answer": 0,
+   "explanation": "Acceptance beyond appetite must be decided by someone with authority at the appropriate level, not by the unit head alone. Simply recording it bypasses governance, and the risk manager has no authority to override.",
+   "trap": "Recording the acceptance is tempting because the risk owner has the right to accept risk, but not beyond the delegated appetite and authority.",
+   "hook": "Beyond appetite, escalate; do not just accept.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0018",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes a risk owner from a control owner?",
+   "options": [
+    "The risk owner reports to audit; the control owner reports to the board",
+    "The risk owner is accountable for managing the risk; the control owner is responsible for operating a specific control",
+    "The risk owner is always in the second line; the control owner is in the first line",
+    "The risk owner designs all controls; the control owner approves risk acceptance"
+   ],
+   "answer": 1,
+   "explanation": "The risk owner is accountable for ensuring the risk is managed within appetite, while the control owner is responsible for the day-to-day operation of a given control. Ownership is not defined by line or reporting to audit.",
+   "trap": "Assigning risk ownership to the second line is tempting because it houses risk expertise, but accountability sits with the business.",
+   "hook": "Risk owner answers for the risk; control owner runs the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0019",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Judgment",
+   "stem": "An organization wants its risk function to challenge business decisions effectively. Which of the following reporting structures would BEST support this?",
+   "options": [
+    "The head of risk reports to the CIO since most risks are technology-related",
+    "The head of risk reports to the head of the largest business unit for better context",
+    "The head of risk is evaluated and compensated by business unit leaders",
+    "The head of risk has direct access to the board or its risk committee, independent of business line pressure"
+   ],
+   "answer": 3,
+   "explanation": "Direct access to the governing body and independence from revenue-generating functions allow credible challenge. Reporting to or being rewarded by the business undermines that challenge.",
+   "trap": "Reporting to the largest business unit is tempting because it promises business understanding, but it creates conflicts of interest.",
+   "hook": "Challenge needs independence and a direct line upward.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0020",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Scenario",
+   "stem": "Following a merger, two risk functions use different roles, terms and escalation paths. Which of the following should the risk practitioner recommend FIRST?",
+   "options": [
+    "Merge both risk teams into a single department immediately",
+    "Adopt the risk register tool from the larger entity",
+    "Define a unified risk governance structure with clear roles, responsibilities and escalation criteria",
+    "Let each entity continue its practices until the next audit"
+   ],
+   "answer": 2,
+   "explanation": "A clear governance structure and accountabilities must be set before tools or staffing, so that decisions and escalation are consistent with the combined entity's objectives. Choosing a tool first treats a governance issue as a technical one.",
+   "trap": "Adopting one tool is tempting because it looks like quick standardization, but tools cannot fix unclear roles and authority.",
+   "hook": "Define who decides before choosing what records.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0021",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Judgment",
+   "stem": "A risk committee is being established. Which of the following is MOST important to its effectiveness?",
+   "options": [
+    "A charter defining its authority, membership and decision rights, with senior business representation",
+    "Reporting only to the risk function",
+    "Membership limited to IT and security staff",
+    "Meeting frequency set by the availability of members"
+   ],
+   "answer": 0,
+   "explanation": "A charter with defined authority and cross-functional senior participation enables binding, business-aligned decisions. A committee limited to IT lacks enterprise perspective.",
+   "trap": "IT-only membership is tempting because many risks look technical, but it misses business ownership and decision authority.",
+   "hook": "No charter, no authority.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0022",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Definition",
+   "stem": "In the three lines model, which of the following is a responsibility of the third line?",
+   "options": [
+    "Operating preventive controls in business processes",
+    "Monitoring key risk indicators on behalf of the first line",
+    "Defining the risk assessment methodology for management",
+    "Providing independent assurance on the effectiveness of governance, risk management and controls"
+   ],
+   "answer": 3,
+   "explanation": "The third line gives independent, objective assurance and advice to management and the governing body. Defining methodology and monitoring KRIs are second-line activities.",
+   "trap": "Monitoring KRIs is tempting because it sounds like oversight, but it is a management function and would compromise audit independence if owned by audit.",
+   "hook": "Third line: independent eyes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0023",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Judgment",
+   "stem": "A risk practitioner finds that a critical process crosses three departments, and no one is accountable for its risk. What is the BEST action?",
+   "options": [
+    "Document the risk as shared among all departments",
+    "Assign the risk to the department with the most staff in the process",
+    "Recommend that senior management assign a single accountable risk owner for the end-to-end process",
+    "Have the risk function take ownership until the issue is resolved"
+   ],
+   "answer": 2,
+   "explanation": "Clear single accountability ensures the risk is managed and escalated, and the assignment is a management decision. Shared ownership with no named owner leaves accountability diffuse.",
+   "trap": "Documenting shared ownership seems fair and collaborative, but when everyone owns a risk, no one is accountable.",
+   "hook": "Shared risk, single owner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d1-g0024",
+   "domain": 1,
+   "topic": "Organizational structure",
+   "tags": [
+    "Organizational structure"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important reason for senior management to visibly sponsor the enterprise risk governance framework?",
+   "options": [
+    "It allows the risk function to approve business strategy",
+    "It establishes accountability and a risk-aware culture aligned with business objectives",
+    "It transfers legal liability for risk events to the risk function",
+    "It reduces the need for documented policies"
+   ],
+   "answer": 1,
+   "explanation": "Visible executive sponsorship, or tone at the top, drives accountability and culture so that risk practices are adopted and tied to objectives. It does not replace policies or shift liability to the risk function.",
+   "trap": "Reducing documented policies is tempting because strong leadership may feel like it substitutes for formal rules, but governance still needs formal documentation.",
+   "hook": "Culture follows the tone at the top.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0001",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company is launching a new e-commerce platform. The risk practitioner needs to identify risk scenarios, and the business, IT, legal and finance leaders each hold different views. What is the BEST technique to surface and consolidate these views early?",
+   "options": [
+    "Review the industry breach reports from the past year and adopt their scenarios",
+    "Send a standard questionnaire to each department head and merge the responses",
+    "Facilitate a cross-functional risk workshop with defined objectives and a neutral facilitator",
+    "Run an automated vulnerability scan on the platform's test environment"
+   ],
+   "answer": 2,
+   "explanation": "A facilitated cross-functional workshop brings the stakeholders together to share perspectives and agree on scenarios tied to business objectives. Questionnaires collect isolated views and do not allow discussion or challenge of assumptions.",
+   "trap": "People pick the questionnaire because it seems efficient and consistent, but it prevents the interaction that reveals interdependencies across functions.",
+   "hook": "Many functions, one table: workshops build shared risk views.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0002",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the Delphi technique when used in IT risk identification?",
+   "options": [
+    "Participants score likelihood and impact on a matrix during a single meeting",
+    "Experts provide input anonymously over multiple rounds, with feedback between rounds until consensus emerges",
+    "Participants generate as many ideas as possible in one open session without evaluating them",
+    "A facilitator interviews each executive separately about their top concerns"
+   ],
+   "answer": 1,
+   "explanation": "Delphi relies on anonymous, iterative rounds of expert input with controlled feedback to reach consensus. Brainstorming, by contrast, is a single open session where ideas are generated without evaluation.",
+   "trap": "Brainstorming is the tempting choice because both involve groups of people generating ideas, but only Delphi is anonymous and iterative.",
+   "hook": "Delphi: anonymous experts, repeated rounds, converging view.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0003",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Scenario",
+   "stem": "A risk practitioner is facilitating a risk identification workshop in which the CIO, a senior executive, repeatedly dominates the discussion and junior staff stay silent. Which approach would BEST improve the quality of identified risk?",
+   "options": [
+    "Ask the CIO to document the risk scenarios on behalf of the group",
+    "Cancel the workshop and conduct the identification solely from historical incident data",
+    "Continue the workshop and rely on the CIO's judgment as the most authoritative",
+    "Use the Delphi technique or anonymous input collection so that participants can contribute without being influenced by seniority"
+   ],
+   "answer": 3,
+   "explanation": "Anonymous input reduces authority bias and lets less senior participants share views freely, producing a more complete risk picture. Relying on the CIO alone ignores the operational knowledge of staff closer to the processes.",
+   "trap": "Deferring to the CIO seems politically safe, but it lets one viewpoint bias the results and hides risk known by others.",
+   "hook": "Anonymity beats authority bias.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0004",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the PRIMARY advantage of one-on-one interviews over group workshops for risk identification?",
+   "options": [
+    "Participants can discuss sensitive concerns candidly without peer or management pressure",
+    "They produce results faster because fewer people are involved",
+    "They guarantee consensus on risk ratings across the organization",
+    "They remove the need to validate the information gathered"
+   ],
+   "answer": 0,
+   "explanation": "Individual interviews allow candid discussion of sensitive or politically difficult issues. They are typically slower in total, do not create consensus, and information still needs validation.",
+   "trap": "Speed is tempting, but interviewing many individuals separately usually takes longer than a single workshop.",
+   "hook": "Private room, honest answers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0005",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Process",
+   "stem": "During a brainstorming session to identify risk related to a cloud migration, a participant dismisses several suggestions as unrealistic. What should the facilitator do FIRST?",
+   "options": [
+    "Remind participants that ideas are to be captured without criticism and evaluated later",
+    "Remove the participant from the session",
+    "Switch to a questionnaire for the remainder of the session",
+    "Immediately rate each suggested risk to filter out weak ideas"
+   ],
+   "answer": 0,
+   "explanation": "The brainstorming principle is to generate ideas freely and defer evaluation, so criticism does not suppress contributions. Rating ideas on the spot defeats this and discourages creative input.",
+   "trap": "Filtering ideas immediately seems to save time, but it stops the open generation that brainstorming relies on.",
+   "hook": "Generate first, judge later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0006",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Scenario",
+   "stem": "A risk practitioner must identify risk for a specialized emerging technology in which few internal staff have experience and no historical data exists. Which technique is MOST appropriate?",
+   "options": [
+    "Trend analysis of the organization's own incident logs",
+    "A checklist from the last project's risk register",
+    "Quantitative simulation using historical loss data",
+    "Delphi technique using external and internal subject-matter experts"
+   ],
+   "answer": 3,
+   "explanation": "Where historical data is absent, structured expert judgment such as Delphi is the best way to identify and agree on risk. Incident logs and prior registers cannot reflect risk of a technology the organization has never used.",
+   "trap": "Reusing the prior risk register is tempting because it is quick, but it does not cover risk specific to the new technology.",
+   "hook": "No data? Ask the experts, in rounds.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0007",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Judgment",
+   "stem": "What is the MOST important prerequisite for a successful risk identification workshop?",
+   "options": [
+    "Approved budget for all risk responses that may be identified",
+    "A detailed technical report of all system vulnerabilities",
+    "Clear objectives and scope aligned with business goals, with the right participants invited",
+    "A fixed list of risk scenarios prepared in advance by IT"
+   ],
+   "answer": 2,
+   "explanation": "Defined objectives, scope and the right participants ensure the output is relevant to business objectives. Pre-set scenarios restrict discussion, and response funding is decided after risk is analyzed.",
+   "trap": "A pre-prepared scenario list looks efficient, but it narrows thinking and may miss risk that stakeholders would raise.",
+   "hook": "Right scope, right people, right outcome.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0008",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Process",
+   "stem": "After a risk identification workshop, the practitioner finds that identified risk scenarios are described only as technical failures such as 'server outage' with no link to business impact. What should the practitioner do NEXT?",
+   "options": [
+    "Remove the scenarios because they are too technical",
+    "Work with business owners to restate the scenarios in terms of business objectives and impact",
+    "Assign risk ratings based on the severity scores from technical tools",
+    "Forward the list to IT operations to prioritize patching"
+   ],
+   "answer": 1,
+   "explanation": "Risk scenarios must be tied to business objectives and impact so that leaders can judge them against risk appetite. Handing them to IT for patching skips the analysis that gives them business meaning.",
+   "trap": "Sending the list to IT seems like a practical step, but it treats risk as a technical matter instead of a business one.",
+   "hook": "If it has no business impact, it is not yet a risk scenario.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0009",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is a LIMITATION of relying only on interviews for risk identification?",
+   "options": [
+    "Interviews cannot be used for new technologies",
+    "Interviews cannot capture opinions of senior management",
+    "Interviews always require external consultants",
+    "Results depend on the interviewees' knowledge and perceptions, which may be biased or incomplete"
+   ],
+   "answer": 3,
+   "explanation": "Interview results reflect subjective perspectives, so they should be corroborated with other sources such as data, documents and workshops. The other statements are incorrect, since interviews suit senior managers and new topics and do not require consultants.",
+   "trap": "People believe interviews are unsuitable for executives, but executives are often the most valuable interviewees.",
+   "hook": "One voice is a view, not the whole picture.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0010",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Comparison",
+   "stem": "An organization wants a risk identification approach for a critical business process that combines the diverse knowledge of process owners with the chance to build shared ownership of the results. Which technique BEST meets both needs?",
+   "options": [
+    "Facilitated workshop with process owners and stakeholders",
+    "Automated scanning of the process's supporting systems",
+    "Independent review by external auditors",
+    "Delphi round with anonymous experts only"
+   ],
+   "answer": 0,
+   "explanation": "A workshop engages process owners directly, which both gathers their knowledge and builds ownership of the identified risk. Anonymous Delphi rounds do not build shared ownership because participants do not interact.",
+   "trap": "Delphi is tempting because it collects expert views, but its anonymity does not create shared ownership.",
+   "hook": "Involve owners to earn ownership.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0011",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Scenario",
+   "stem": "A practitioner is preparing for a risk identification workshop for a business unit that has reported no incidents in the last three years. The business unit manager suggests the workshop is unnecessary. What is the BEST response?",
+   "options": [
+    "Proceed only if the manager approves the scope in writing",
+    "Explain that a lack of past incidents does not mean absence of risk, and that the workshop will identify forward-looking threats and weaknesses",
+    "Cancel the workshop and note the business unit as low risk",
+    "Replace the workshop with a review of the incident log"
+   ],
+   "answer": 1,
+   "explanation": "Risk identification is forward-looking and should not depend only on past events, since unreported or yet-to-occur events still pose risk. Treating the unit as low risk based on no incidents is an unsupported assumption.",
+   "trap": "Accepting the clean incident record feels evidence-based, but it confuses absence of past events with absence of risk.",
+   "hook": "No incidents yet is not no risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0012",
+   "domain": 2,
+   "topic": "IT risk identification techniques",
+   "tags": [
+    "IT risk identification techniques"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST ensures that risk identified in a workshop remains useful after the session ends?",
+   "options": [
+    "Archive the facilitator's notes for audit evidence",
+    "Distribute the workshop slides to all participants",
+    "Record the risk in the risk register with assigned owners and scenario descriptions",
+    "Schedule a follow-up workshop for the next year"
+   ],
+   "answer": 2,
+   "explanation": "Entering identified risk into the register with owners makes it traceable and enables analysis, response and monitoring. Slides and archived notes are not part of an actionable risk management process.",
+   "trap": "A follow-up workshop seems to keep momentum, but without a register and owners the risk is not tracked in the meantime.",
+   "hook": "If it is not in the register, it is not managed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0013",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's risk practitioner learns that a threat intelligence feed reports a new ransomware campaign targeting the retail sector. What should the practitioner do FIRST?",
+   "options": [
+    "Increase the cyber insurance coverage limit before the campaign reaches the organization",
+    "Assess the relevance of the threat to the organization's assets and existing vulnerabilities",
+    "Instruct the security team to deploy all vendor-recommended indicators of compromise immediately",
+    "Report the campaign to the board as a new top enterprise risk"
+   ],
+   "answer": 1,
+   "explanation": "Threat information has value only when evaluated against the organization's own assets, vulnerabilities and controls. Deploying indicators immediately is a reasonable operational step, but it is premature before relevance and exposure are understood.",
+   "trap": "Deploying indicators of compromise feels decisive, but it acts before determining whether the threat actually applies to the organization.",
+   "hook": "Relevance before reaction.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0014",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes a threat actor's capability in the context of IT risk assessment?",
+   "options": [
+    "The skills, resources and tools the actor has available to carry out an attack",
+    "The reason the actor wants to harm the organization",
+    "The weaknesses in systems that the actor can exploit",
+    "The financial loss the organization would suffer if the attack succeeds"
+   ],
+   "answer": 0,
+   "explanation": "Capability describes what an actor is able to do, including skills, tooling and funding. Motivation explains why they attack, which is a separate attribute of the actor.",
+   "trap": "Motivation is tempting because people often equate capability with intent, but intent describes why, not how able.",
+   "hook": "Capability is can; motivation is why.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0015",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Judgment",
+   "stem": "A risk practitioner is building threat profiles for the risk register. Which of the following is MOST important to include for each threat actor category?",
+   "options": [
+    "A list of all malware families the actor has used historically",
+    "The actor's geographic location and known aliases",
+    "The likely motivation and capability in relation to the organization's critical assets",
+    "The number of publicly reported incidents attributed to the actor"
+   ],
+   "answer": 2,
+   "explanation": "Motivation and capability tied to critical assets let management estimate likelihood and impact in business terms. Malware lists are technical detail that supports detection but do not by themselves drive risk decisions.",
+   "trap": "Malware family lists seem rigorous, but they are technical detail rather than the basis for assessing business risk.",
+   "hook": "Profile the actor against what you own.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0016",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Scenario",
+   "stem": "After a series of data thefts, an organization determines that a trusted employee with legitimate access copied customer records before resigning to join a competitor. Which threat actor type does this BEST represent?",
+   "options": [
+    "Nation-state actor",
+    "Hacktivist",
+    "Opportunistic script kiddie",
+    "Malicious insider"
+   ],
+   "answer": 3,
+   "explanation": "A current or departing employee who abuses authorized access intentionally is a malicious insider. A nation-state actor is wrong because there is no indication of state sponsorship or strategic espionage.",
+   "trap": "Nation-state actor is tempting because data theft is often associated with espionage, but the facts point to personal and competitive gain by an insider.",
+   "hook": "Legitimate access, illegitimate intent.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0017",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A financial institution's risk committee is deciding where to focus limited assessment resources. Threat intelligence shows that highly capable criminal groups are targeting the sector, but the institution's payment platform has strong layered controls while a legacy customer portal has known unpatched vulnerabilities. What is the BEST approach?",
+   "options": [
+    "Defer assessment until a threat actor is observed attacking the institution",
+    "Prioritize the payment platform because it has the highest transaction value regardless of control strength",
+    "Prioritize assessing the legacy portal because a credible threat combined with known vulnerabilities presents the highest likely exposure",
+    "Assess both equally to avoid bias in the risk ranking"
+   ],
+   "answer": 2,
+   "explanation": "Risk emerges where a credible threat meets exploitable vulnerabilities in valued assets. Focusing only on asset value ignores the effect of strong controls on likelihood.",
+   "trap": "The payment platform is tempting because of its value, but strong controls reduce its likelihood of loss relative to the weak portal.",
+   "hook": "Threat plus weakness points to the priority.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0018",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY benefit of using threat modeling when assessing a new application?",
+   "options": [
+    "Guaranteeing that all vulnerabilities in the application are found",
+    "Proving to auditors that penetration testing is unnecessary",
+    "Eliminating the need to maintain a risk register for the application",
+    "Identifying likely threats and attack paths early so risk can be addressed in design"
+   ],
+   "answer": 3,
+   "explanation": "Threat modeling structures analysis of who might attack and how, enabling risk-informed design decisions before costly rework. It complements rather than replaces testing and cannot guarantee finding every vulnerability.",
+   "trap": "Believing it guarantees complete vulnerability discovery is tempting because it sounds thorough, but it is an analytical approach, not an exhaustive test.",
+   "hook": "Think like the attacker before the attacker does.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0019",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's threat assessment last year concluded that hacktivism was a low threat. This year the organization announced a controversial partnership that drew public protests. What should the risk practitioner do NEXT?",
+   "options": [
+    "Keep the rating until the next scheduled annual assessment",
+    "Reassess the likelihood of hacktivist activity in light of the changed circumstances",
+    "Immediately implement additional technical controls against denial-of-service attacks",
+    "Remove hacktivism from the register because the protests are not cyber activity"
+   ],
+   "answer": 1,
+   "explanation": "Threat likelihood changes with business events and visibility, so the assessment should be refreshed when drivers change. Implementing controls before reassessing may be misdirected and not proportionate to the revised risk.",
+   "trap": "Adding technical controls feels proactive, but it skips the analysis needed to confirm the threat and size the response.",
+   "hook": "Change the context, change the threat rating.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0020",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following sources would provide the MOST relevant threat information for an organization to understand threats specific to its industry?",
+   "options": [
+    "Information sharing and analysis centers (ISACs) for the industry sector",
+    "General news reports about data breaches",
+    "The organization's own historical incident log only",
+    "Vendor marketing materials for security products"
+   ],
+   "answer": 0,
+   "explanation": "Sector ISACs share curated, actionable intelligence from peers facing similar threat actors. Internal incident history is useful but is limited to what has already happened to the organization.",
+   "trap": "The internal incident log is tempting because it is trusted and specific, but it misses emerging threats seen by peers.",
+   "hook": "Peers see the storm first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0021",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Comparison",
+   "stem": "A risk practitioner is comparing an advanced persistent threat (APT) with an opportunistic attacker. Which characteristic BEST distinguishes the APT?",
+   "options": [
+    "Use of widely available automated tools against any exposed system",
+    "Primary motivation of notoriety among peers",
+    "Sustained, targeted effort with significant resources toward specific strategic objectives",
+    "Reliance on a single short-lived exploit against many targets"
+   ],
+   "answer": 2,
+   "explanation": "APTs are well-resourced, patient and aim at specific targets for long-term objectives. Automated broad scanning is characteristic of opportunistic attackers.",
+   "trap": "Automated tool use is tempting because APTs also use tools, but they use them in a targeted, persistent manner rather than indiscriminately.",
+   "hook": "APT: patient, targeted, resourced.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0022",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Management asks the risk practitioner why threat scenarios should be developed with business owners rather than by the security team alone. What is the BEST response?",
+   "options": [
+    "It transfers accountability for the threat from the security team to the business",
+    "Business owners can describe how a threat event would affect business processes and objectives, making impact estimates realistic",
+    "It removes the need for subsequent validation of the scenarios",
+    "Business owners are accountable for configuring technical controls"
+   ],
+   "answer": 1,
+   "explanation": "Business input ties threat events to operational and financial consequences so risk can be prioritized against objectives. It does not shift technical responsibilities or eliminate validation.",
+   "trap": "Shifting accountability sounds like a governance benefit, but involvement improves accuracy, not blame allocation.",
+   "hook": "Scenarios without the business are just tech stories.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d2-g0023",
+   "domain": 2,
+   "topic": "Threat landscape and threat actor analysis",
+   "tags": [
+    "Threat landscape and threat actor analysis"
+   ],
+   "style": "Judgment",
+   "stem": "A risk practitioner is told that a new threat report ranks the organization's industry as the second most targeted globally. Which of the following is the BEST way to use this information in the risk assessment?",
+   "options": [
+    "Use it as one input to adjust threat likelihood, validated against the organization's specific exposure and controls",
+    "Treat it as proof the organization will be attacked within the year",
+    "Automatically raise the residual risk of all IT assets to high",
+    "Disregard it because industry statistics do not reflect individual organizations"
+   ],
+   "answer": 0,
+   "explanation": "Industry-level data is useful context for likelihood but must be tailored to the organization's own exposure and control environment. Raising all residual risk ignores asset and control differences.",
+   "trap": "Rating all assets high seems conservative, but it eliminates prioritization and ignores existing controls.",
+   "hook": "Industry data informs; local facts decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0001",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's risk assessment shows that a planned launch of a new online payment feature would expose the organization to a level of fraud risk well above its stated risk appetite. Compensating controls would be costly and only partially effective. Which risk response is MOST appropriate?",
+   "options": [
+    "Mitigate the risk by relying on existing detective controls",
+    "Transfer the entire risk to an insurer and proceed as planned",
+    "Accept the risk because the feature supports revenue growth",
+    "Avoid the risk by canceling or postponing the feature launch"
+   ],
+   "answer": 3,
+   "explanation": "When exposure exceeds appetite and available controls cannot reduce it to an acceptable level at reasonable cost, avoiding the activity is the appropriate response. Accepting the risk is wrong because acceptance is only valid when residual risk is within appetite or formally approved by the proper authority.",
+   "trap": "Accepting the risk is tempting because revenue growth supports business objectives, but it ignores that exposure exceeds appetite.",
+   "hook": "Over appetite and uncontrollable? Walk away from the activity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0002",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Definition",
+   "stem": "After a risk analysis, management decides to purchase cyber insurance to cover potential losses from a data breach. Which risk response does this represent, and what remains with the organization?",
+   "options": [
+    "Risk avoidance; the organization no longer processes sensitive data",
+    "Risk transfer; accountability and reputational impact remain with the organization",
+    "Risk acceptance; the organization bears all financial consequences of a breach",
+    "Risk mitigation; the likelihood of a breach is reduced to an acceptable level"
+   ],
+   "answer": 1,
+   "explanation": "Insurance shifts part of the financial impact to a third party, which is risk transfer, but accountability, legal obligations and reputational damage stay with the organization. Mitigation is wrong because insurance does not reduce the likelihood of an event.",
+   "trap": "Candidates choose mitigation because insurance feels like a protective measure, but it does not lower likelihood.",
+   "hook": "You can transfer the cost, never the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0003",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Judgment",
+   "stem": "A risk practitioner finds that the residual risk for a legacy system exceeds the risk appetite, and the system owner wants to accept it because remediation is expensive. What should the risk practitioner do FIRST?",
+   "options": [
+    "Document the acceptance in the risk register and close the issue",
+    "Recommend immediate replacement of the legacy system",
+    "Escalate to the appropriate level of management with the risk analysis for a decision on acceptance",
+    "Ask the system owner to purchase insurance to cover potential losses"
+   ],
+   "answer": 2,
+   "explanation": "Risk above appetite cannot be accepted by the system owner alone; it must be escalated to those with authority to approve exceptions, supported by analysis. Recording the acceptance and closing it bypasses governance and leaves the exposure unapproved.",
+   "trap": "Documenting the owner's acceptance seems efficient because the owner is accountable for the system, but it ignores authority limits tied to appetite.",
+   "hook": "Beyond appetite, acceptance needs a higher signature.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0004",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes risk mitigation?",
+   "options": [
+    "Implementing controls to reduce the likelihood or impact of a risk to an acceptable level",
+    "Sharing the financial consequences of a risk with an external party",
+    "Eliminating the business activity that gives rise to the risk",
+    "Acknowledging a risk and taking no action because it is within appetite"
+   ],
+   "answer": 0,
+   "explanation": "Mitigation reduces likelihood, impact or both through controls so residual risk falls within tolerance. Avoidance is described by the option about eliminating the activity, which removes rather than reduces the risk.",
+   "trap": "Eliminating the activity is tempting because it also lowers risk, but that is avoidance rather than mitigation.",
+   "hook": "Mitigate means shrink it, not shift it or shun it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0005",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Scenario",
+   "stem": "A company outsources its payroll processing to a service provider. The contract includes indemnification clauses for processing errors. Management believes the payroll risk is now eliminated. What is the risk practitioner's BEST response?",
+   "options": [
+    "Agree, since the contract fully transfers the risk to the provider",
+    "Recommend terminating the contract because outsourcing increases risk",
+    "Advise that indemnification clauses be removed to simplify the agreement",
+    "Explain that residual risk remains, including compliance, operational and reputational exposure, and must be monitored"
+   ],
+   "answer": 3,
+   "explanation": "Contractual transfer shifts some financial liability but the organization stays accountable to employees and regulators, so residual risk must still be managed and monitored. Agreeing that risk is fully transferred overlooks retained accountability.",
+   "trap": "Agreeing is tempting because indemnification sounds like a complete transfer of risk.",
+   "hook": "Outsourcing moves the work, not the responsibility.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0006",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Judgment",
+   "stem": "Which factor should be the PRIMARY consideration when selecting among risk response options for an identified risk?",
+   "options": [
+    "Alignment of the residual risk with the organization's risk appetite and business objectives",
+    "The response option used by peer organizations in the industry",
+    "The technical sophistication of the available control solutions",
+    "The lowest initial implementation cost among the available options"
+   ],
+   "answer": 0,
+   "explanation": "Response selection should bring residual risk within appetite while supporting business objectives, balancing cost and benefit. Choosing on lowest cost alone could leave risk above tolerance.",
+   "trap": "Lowest cost is tempting because cost-effectiveness matters, but it is a constraint on the choice, not the primary driver.",
+   "hook": "Pick the response that lands residual risk inside appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0007",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Calculation",
+   "stem": "A risk assessment estimates an annual loss expectancy of $200,000 for a threat. A control costing $50,000 per year would reduce the expected annual loss to $80,000. Insurance covering the same threat costs $150,000 per year and would fully cover losses. Based on cost-benefit alone, which response is MOST justified?",
+   "options": [
+    "Purchase the insurance, for a net benefit of $50,000 per year",
+    "Implement the control, for a net benefit of $70,000 per year",
+    "Implement the control, for a net benefit of $120,000 per year",
+    "Accept the risk, because the expected loss is lower than the cost of the control"
+   ],
+   "answer": 1,
+   "explanation": "The control reduces expected loss by $120,000 ($200,000 - $80,000) and costs $50,000, giving a net benefit of $70,000 per year. Insurance avoids $200,000 of loss at a cost of $150,000, a net benefit of only $50,000. Accepting the risk is wrong because the expected loss ($200,000) exceeds the control cost. The $120,000 option ignores the control cost.",
+   "trap": "Candidates pick the $120,000 figure by forgetting to subtract the control cost.",
+   "hook": "Benefit minus cost, not benefit alone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0008",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Process",
+   "stem": "During a risk review, a business unit proposes accepting a low-rated risk that is within appetite. Which action is MOST important to ensure the acceptance is appropriately managed?",
+   "options": [
+    "Transfer the risk to a third party to avoid ownership",
+    "Implement additional controls to reduce the risk to zero",
+    "Remove the risk from the register since it is accepted",
+    "Formally document the decision, approval and rationale in the risk register and monitor for changes"
+   ],
+   "answer": 3,
+   "explanation": "Accepted risk still needs documented approval, an owner and ongoing monitoring because conditions that justified acceptance can change. Removing it from the register would lose visibility of the exposure.",
+   "trap": "Removing the risk from the register is tempting because acceptance feels like closure.",
+   "hook": "Accepted is not forgotten.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0009",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes risk avoidance from risk mitigation?",
+   "options": [
+    "Avoidance shifts the loss to a third party, while mitigation accepts the loss",
+    "Avoidance is used for low risks, while mitigation is used only for high risks",
+    "Avoidance eliminates the activity that creates the risk, while mitigation keeps the activity and reduces the risk",
+    "Avoidance reduces impact only, while mitigation reduces likelihood only"
+   ],
+   "answer": 2,
+   "explanation": "Avoidance removes exposure by not undertaking or by ceasing the activity, whereas mitigation continues the activity with controls that lower risk. The option claiming avoidance shifts loss describes transfer.",
+   "trap": "Candidates confuse avoidance with transfer because both move exposure away from the organization's own operations.",
+   "hook": "Avoid = stop doing it; mitigate = do it safer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0010",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Process",
+   "stem": "A risk practitioner is told that a selected risk response, implementing multifactor authentication, has been completed. What should the practitioner do NEXT to confirm the response is effective?",
+   "options": [
+    "Begin identifying new risks unrelated to the response",
+    "Request budget for additional controls as a precaution",
+    "Close the risk item in the register immediately",
+    "Assess the residual risk to verify it is within appetite"
+   ],
+   "answer": 3,
+   "explanation": "After a response is implemented, residual risk should be reassessed to confirm the intended reduction was achieved and falls within appetite. Closing the item immediately assumes effectiveness without validation.",
+   "trap": "Closing the item is tempting because completion of the project looks like completion of the response.",
+   "hook": "Implemented is not the same as effective.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0011",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's risk committee reviews a risk for which mitigation would cost more than the potential loss, and the exposure is within appetite. Which response is MOST appropriate?",
+   "options": [
+    "Transfer the risk through insurance regardless of premium cost",
+    "Mitigate the risk anyway to demonstrate due diligence",
+    "Accept the risk with documented approval and periodic monitoring",
+    "Avoid the risk by discontinuing the affected service"
+   ],
+   "answer": 2,
+   "explanation": "When exposure is within appetite and the cost of response exceeds the benefit, informed acceptance is the rational choice. Mitigating anyway would spend more than the risk justifies and does not align with value for the business.",
+   "trap": "Mitigating anyway is tempting because doing something feels more diligent than doing nothing.",
+   "hook": "Do not spend a dollar to protect a dime.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0012",
+   "domain": 3,
+   "topic": "Risk response options",
+   "tags": [
+    "Risk response options"
+   ],
+   "style": "Scenario",
+   "stem": "A risk practitioner is evaluating response options for a risk that has low likelihood but very high impact, such as a data center fire. Which response is MOST commonly appropriate for this type of risk?",
+   "options": [
+    "Transfer part of the exposure through insurance, supported by baseline preventive controls",
+    "Avoid the risk by closing the data center immediately",
+    "Accept the risk because its likelihood is low",
+    "Rely solely on detective controls to identify the event quickly"
+   ],
+   "answer": 0,
+   "explanation": "Low-likelihood, high-impact risks are typically well suited to transfer through insurance, combined with reasonable preventive controls such as fire suppression. Acceptance based only on low likelihood ignores the severe impact that may exceed tolerance.",
+   "trap": "Accepting is tempting because the low likelihood makes the risk seem unlikely to matter.",
+   "hook": "Rare but ruinous? Insure it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0013",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Calculation",
+   "stem": "A risk practitioner is evaluating two proposed controls for the same risk. Control A costs $80,000 per year and reduces annualized loss expectancy (ALE) from $300,000 to $150,000. Control B costs $40,000 per year and reduces ALE from $300,000 to $240,000. Which conclusion is MOST appropriate?",
+   "options": [
+    "Control B provides the greater net benefit, because it has the lower annual cost",
+    "Control A provides the greater net benefit, because its risk reduction exceeds its cost by $70,000 per year",
+    "Control B is preferred, because its cost is lower than the risk reduction it provides",
+    "Neither control is justified, because both leave residual risk"
+   ],
+   "answer": 1,
+   "explanation": "Control A yields a $150,000 reduction minus $80,000 cost, a net benefit of $70,000; Control B yields $60,000 minus $40,000, a net benefit of $20,000. Choosing on lowest cost alone ignores the value delivered.",
+   "trap": "Choosing Control B because it is cheaper is tempting, but cost alone says nothing about net benefit.",
+   "hook": "Compare net benefit, not price tag.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0014",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "A risk assessment shows that a payment application has a residual risk rating above the organization's risk appetite. The business owner states that the cost of additional controls is prohibitive and asks to proceed as is. What should the risk practitioner do FIRST?",
+   "options": [
+    "Escalate to the board to halt the application's operation immediately",
+    "Implement the least expensive compensating control without further consultation",
+    "Accept the risk on behalf of the business owner and record it in the risk register",
+    "Present the residual risk and the options for response to the appropriate decision maker for a formal risk acceptance decision"
+   ],
+   "answer": 3,
+   "explanation": "Risk above appetite must be handled through governance, with the authorized owner or executive making an informed decision on the options. The practitioner advises and does not accept risk on the owner's behalf.",
+   "trap": "Recording the acceptance in the register feels efficient, but the practitioner lacks authority to accept risk beyond appetite.",
+   "hook": "Advise the decision; never own it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0015",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes risk transfer as a risk response?",
+   "options": [
+    "Shifting some of the financial impact of a risk to a third party, while the organization retains accountability for the risk",
+    "Eliminating the risk by discontinuing the activity that causes it",
+    "Acknowledging the risk and taking no action because the cost of response exceeds the benefit",
+    "Reducing the likelihood of the risk through additional controls"
+   ],
+   "answer": 0,
+   "explanation": "Transfer, such as through insurance or contractual arrangements, shifts part of the loss to another party but not accountability. Avoidance, by contrast, removes the activity altogether.",
+   "trap": "Many choose the avoidance definition because both involve moving the risk away, but avoidance ends the activity.",
+   "hook": "Transfer the loss, keep the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0016",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A company plans to outsource customer data processing to a cloud provider. The assessment finds that a breach could cause significant regulatory penalties. The contract places liability caps well below the potential loss. Which response BEST addresses the exposure while supporting the business objective?",
+   "options": [
+    "Rely on the provider's security certification as a sufficient control",
+    "Accept the liability cap since the provider is a reputable vendor",
+    "Negotiate higher liability terms and obtain cyber insurance, then monitor the residual risk against appetite",
+    "Cancel the outsourcing initiative because the risk cannot be fully transferred"
+   ],
+   "answer": 2,
+   "explanation": "Combining contractual and insurance transfer with ongoing monitoring brings exposure toward appetite while still enabling the business goal. Cancelling the initiative is excessive when other options remain.",
+   "trap": "Cancelling looks safest, but it sacrifices the business objective without evaluating less drastic responses.",
+   "hook": "Enable the business, then bound the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0017",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important consideration when selecting a risk response?",
+   "options": [
+    "That the response uses the newest available technology",
+    "That the residual risk after the response falls within the organization's risk appetite and tolerance",
+    "That the response eliminates the risk entirely",
+    "That the response has the lowest implementation cost"
+   ],
+   "answer": 1,
+   "explanation": "The purpose of a response is to bring risk within acceptable levels set by governance. Lowest cost may leave risk above appetite, so it cannot be the primary criterion.",
+   "trap": "Lowest cost is attractive to budget-minded candidates, yet an inexpensive response may not achieve acceptable risk.",
+   "hook": "Appetite sets the target; cost picks the route.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0018",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Calculation",
+   "stem": "A control would cost $120,000 per year. The asset has an expected single loss of $500,000, and the event is expected to occur once every 5 years. The control would reduce the likelihood to once every 20 years. What is the annual net benefit of the control?",
+   "options": [
+    "-$45,000, so the control is not financially justified",
+    "-$95,000, so the control is not financially justified",
+    "$100,000, so the control is financially justified",
+    "$75,000, so the control is financially justified"
+   ],
+   "answer": 0,
+   "explanation": "ALE before is $500,000 x 0.2 = $100,000; after is $500,000 x 0.05 = $25,000, a reduction of $75,000. Subtracting the $120,000 cost gives a net benefit of -$45,000, so the control is not justified on financial terms alone. Subtracting the cost from the residual ALE alone (-$95,000) is a common error.",
+   "trap": "Candidates report the $75,000 risk reduction as the benefit and forget to subtract the control cost.",
+   "hook": "Benefit minus cost, not benefit alone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0019",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Comparison",
+   "stem": "A risk practitioner is comparing mitigation options for a risk with a high rating. Which approach BEST supports a cost-effective response?",
+   "options": [
+    "Select the option that most closely matches industry peers",
+    "Select the option favored by the technical team",
+    "Evaluate each option's cost against the reduction in expected loss and the resulting residual risk",
+    "Select the option that can be deployed the fastest"
+   ],
+   "answer": 2,
+   "explanation": "Cost-effectiveness requires comparing cost with the risk reduction achieved and confirming residual risk is acceptable. Peer practice or speed does not show alignment to this organization's appetite.",
+   "trap": "Following industry peers seems defensible, but peers may have different risk appetite and exposure.",
+   "hook": "Price the reduction, not the popularity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0020",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Process",
+   "stem": "Following a risk assessment, management chooses to accept a moderate risk because mitigation cost exceeds expected loss. What should the risk practitioner do NEXT?",
+   "options": [
+    "Reclassify the risk as low to reflect management's decision",
+    "Ensure the decision is documented in the risk register with an owner and a review date",
+    "Implement monitoring only if the risk rating increases",
+    "Close the risk item since no further action is required"
+   ],
+   "answer": 1,
+   "explanation": "Accepted risk remains a risk and must be recorded, owned and periodically reviewed, since conditions and impact can change. Closing it removes visibility.",
+   "trap": "Closing the item seems logical once a decision is made, but acceptance does not remove the risk.",
+   "hook": "Accepted is not erased.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0021",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Scenario",
+   "stem": "A retail organization discovers that a legacy system supporting a minor product line has high operating risk and costs more to secure than the revenue it generates. Which response is MOST appropriate?",
+   "options": [
+    "Add several overlapping controls to reduce risk regardless of cost",
+    "Purchase insurance to cover all possible losses without changing the system",
+    "Accept the risk indefinitely without review",
+    "Consider risk avoidance by retiring the system or the product line, subject to business owner approval"
+   ],
+   "answer": 3,
+   "explanation": "When the cost of control exceeds the value of the activity, avoidance by discontinuing it is often the most sensible choice. Piling on controls would worsen the cost-benefit position.",
+   "trap": "Adding controls feels responsible, but spending more than the activity returns is poor value.",
+   "hook": "If it costs more than it earns, consider exit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0022",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes residual risk from inherent risk?",
+   "options": [
+    "Residual risk is the risk after a security incident, while inherent risk is the risk before it",
+    "Residual risk is the level of risk remaining after controls and responses are applied, while inherent risk exists before them",
+    "Residual risk applies only to technology risk, while inherent risk applies to business risk",
+    "Residual risk is the risk accepted by management, while inherent risk is the risk that is transferred"
+   ],
+   "answer": 1,
+   "explanation": "Inherent risk is the exposure without considering controls, and residual risk is what remains after responses. Acceptance and transfer are response types, not definitions of these terms.",
+   "trap": "The incident-based definition is tempting because it uses before and after language, but the dividing point is controls.",
+   "hook": "Inherent minus controls equals residual.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0023",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Judgment",
+   "stem": "The cost of a proposed control is being challenged by the finance department, which argues that the benefit cannot be precisely quantified. What should the risk practitioner do to BEST support the cost-benefit analysis?",
+   "options": [
+    "Remove the control from consideration",
+    "Rely solely on the technical impact of the risk",
+    "Postpone the analysis until exact loss data are available",
+    "Use a combination of quantitative estimates and qualitative judgment, stating assumptions and ranges"
+   ],
+   "answer": 3,
+   "explanation": "Cost-benefit analysis can combine quantitative ranges and qualitative input with documented assumptions, giving decision makers a usable basis. Waiting for exact data delays decisions and may never succeed.",
+   "trap": "Waiting for precise data sounds rigorous, but risk decisions must be made with imperfect information.",
+   "hook": "Reasoned estimates beat perfect delays.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d3-g0024",
+   "domain": 3,
+   "topic": "Risk response selection and cost-benefit analysis",
+   "tags": [
+    "Risk response selection and cost-benefit analysis"
+   ],
+   "style": "Process",
+   "stem": "After a risk response has been implemented, the risk practitioner notes that the residual risk still exceeds appetite. What is the BEST course of action?",
+   "options": [
+    "Update the risk appetite so that the residual risk is within it",
+    "Mark the response as effective because it was completed on schedule",
+    "Report the gap to the risk owner and senior management and recommend additional responses or a formal decision",
+    "Wait for the next annual assessment to reassess"
+   ],
+   "answer": 2,
+   "explanation": "A response is judged by its result, so a gap against appetite must be reported to those with authority to decide on further action. Changing appetite to fit the outcome undermines governance.",
+   "trap": "Considering the response complete because it was delivered confuses activity with effectiveness.",
+   "hook": "Done is not the same as effective.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0001",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's newly appointed CISO finds that security controls are applied uniformly to all information assets, causing high costs and user complaints. What should the CISO do FIRST to align protection with business needs?",
+   "options": [
+    "Classify information assets based on business value and impact of compromise",
+    "Implement a data loss prevention tool across all endpoints",
+    "Reduce controls on all assets to lower operating costs",
+    "Commission a penetration test of the most critical systems"
+   ],
+   "answer": 0,
+   "explanation": "Classification identifies which assets matter most to the business so controls can be proportionate to value and risk. Deploying a DLP tool is a technical fix that would still apply controls without knowing what needs protection.",
+   "trap": "Many choose DLP deployment because it is a visible control, but it does not resolve the lack of risk-based prioritization.",
+   "hook": "Classify first, then protect in proportion.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0002",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the confidentiality objective of the CIA triad?",
+   "options": [
+    "Information remains accurate and unaltered except by authorized changes",
+    "Information is available to authorized users when required",
+    "Information is accessible only to those authorized to view it",
+    "Actions can be traced to the individual who performed them"
+   ],
+   "answer": 2,
+   "explanation": "Confidentiality restricts disclosure to authorized parties. Accountability, by contrast, is about tracing actions to individuals and is not one of the three CIA elements.",
+   "trap": "The traceability option is tempting because access control and logging are often discussed together with confidentiality.",
+   "hook": "Confidentiality: only the right eyes.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0003",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's patient records are encrypted at rest and in transit, but an attacker with valid but stolen credentials modifies medication dosage data. Which security principle was MOST directly compromised?",
+   "options": [
+    "Integrity",
+    "Availability",
+    "Non-repudiation",
+    "Confidentiality"
+   ],
+   "answer": 0,
+   "explanation": "Unauthorized modification of data violates integrity, regardless of encryption protecting the data from disclosure. Confidentiality is not the primary failure because the issue is alteration, not disclosure.",
+   "trap": "Confidentiality is tempting because stolen credentials and encryption are mentioned, but the harm described is data alteration.",
+   "hook": "Altered data means broken integrity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0004",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Judgment",
+   "stem": "An organization's e-commerce platform must be restored quickly after outages. Management wants to decide how much downtime is acceptable for the order system. Which approach BEST supports this decision?",
+   "options": [
+    "Ask IT operations to set targets based on current capability",
+    "Conduct a business impact analysis to determine recovery time objectives",
+    "Purchase redundant hardware for all production systems",
+    "Adopt the recovery time used by industry competitors"
+   ],
+   "answer": 1,
+   "explanation": "A BIA quantifies the business impact of downtime so recovery objectives reflect business tolerance. Setting targets from current IT capability ignores what the business actually needs.",
+   "trap": "Letting IT set targets seems practical, but it bases availability on what exists rather than what the business requires.",
+   "hook": "The business sets the clock, not IT.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0005",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Comparison",
+   "stem": "A risk practitioner is comparing two controls. A hash of a file is stored separately and checked periodically, while a digital signature is applied to the file by its author. Which statement BEST distinguishes them?",
+   "options": [
+    "Both provide confidentiality of the file contents",
+    "A hash provides non-repudiation, while a digital signature only detects changes",
+    "A hash authenticates the sender, while a digital signature provides availability",
+    "A digital signature supports non-repudiation and origin authentication, while a hash alone only detects changes"
+   ],
+   "answer": 3,
+   "explanation": "A digital signature binds a hash to the signer's private key, supporting authenticity and non-repudiation as well as integrity. A standalone hash only shows the data changed, not who created it.",
+   "trap": "People assume any hash proves origin, but without a private-key binding anyone can recompute it.",
+   "hook": "Hash detects change; signature proves who.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0006",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Judgment",
+   "stem": "Management proposes giving all IT support staff administrator rights on every server to speed up ticket resolution. Which principle should the risk practitioner cite MOST strongly to challenge this?",
+   "options": [
+    "Separation of duties",
+    "Least privilege",
+    "Defense in depth",
+    "Security by obscurity"
+   ],
+   "answer": 1,
+   "explanation": "Least privilege limits users to the access needed for their roles, and broad admin rights exceed that need. Separation of duties is related but addresses splitting conflicting tasks, not the amount of access granted.",
+   "trap": "Separation of duties is tempting as an access-related principle, but the core problem is excessive rights rather than conflicting responsibilities.",
+   "hook": "Give only what the job needs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0007",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Judgment",
+   "stem": "A payment processor's security team proposes a very strict control that would reduce fraud risk but increase transaction time enough to cause customer abandonment. What should the risk practitioner recommend?",
+   "options": [
+    "Evaluate the control against business objectives and risk appetite before deciding",
+    "Reject the control because it affects revenue",
+    "Implement the control because security takes priority over usability",
+    "Implement it only in the testing environment"
+   ],
+   "answer": 0,
+   "explanation": "Security controls should be balanced against business impact and the organization's risk appetite, so the tradeoff must be assessed. Mandating the control regardless of business impact treats security as an end in itself.",
+   "trap": "Choosing the strongest control feels safe, yet it disregards that security exists to support business objectives.",
+   "hook": "Security serves the business, not itself.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0008",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Definition",
+   "stem": "Which concept ensures that a user cannot credibly deny having performed a transaction?",
+   "options": [
+    "Authorization",
+    "Authentication",
+    "Non-repudiation",
+    "Data minimization"
+   ],
+   "answer": 2,
+   "explanation": "Non-repudiation provides evidence, such as digital signatures and secure logs, that binds an action to a party. Authentication only verifies identity at a moment in time and does not by itself provide proof that withstands denial.",
+   "trap": "Authentication is tempting because it confirms identity, but it does not produce lasting proof of an action.",
+   "hook": "Non-repudiation: no take-backs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0009",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Scenario",
+   "stem": "After a ransomware attack encrypted a company's file servers, executives ask which CIA element was primarily affected for the business. Backups were intact, no data was copied out, and files were unchanged once decrypted. What is the BEST answer?",
+   "options": [
+    "Integrity, because the files were encrypted",
+    "Confidentiality, because attackers controlled the files",
+    "Accountability, because attackers were not identified",
+    "Availability, because authorized users could not access data when needed"
+   ],
+   "answer": 3,
+   "explanation": "With no exfiltration and unaltered content, the main impact was loss of access, which is availability. Encryption by an attacker is not itself a change to the meaning or accuracy of the data, so integrity is not the primary loss here.",
+   "trap": "Integrity is tempting because the files were technically modified by encryption, yet the business impact is lack of access.",
+   "hook": "Locked out means availability lost.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0010",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Judgment",
+   "stem": "A company stores customer data in a cloud service. The board asks who is ultimately accountable for protecting that data. What is the BEST response?",
+   "options": [
+    "The IT department, because it selected the provider",
+    "The organization, as data owner, remains accountable even when processing is outsourced",
+    "The cloud provider, because it hosts the data",
+    "The external auditor, because it reviews the controls"
+   ],
+   "answer": 1,
+   "explanation": "Responsibility for operations may be transferred, but accountability for protecting data remains with the data owner. The provider's contract defines its responsibilities but does not shift ultimate accountability.",
+   "trap": "Blaming the provider is tempting because it runs the infrastructure, but accountability cannot be outsourced.",
+   "hook": "You can outsource tasks, not accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0011",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Comparison",
+   "stem": "A security architect proposes placing a firewall, network segmentation, endpoint protection, and access reviews around a critical database. Which principle does this layered approach BEST illustrate?",
+   "options": [
+    "Least privilege",
+    "Risk transfer",
+    "Defense in depth",
+    "Zero trust verification only"
+   ],
+   "answer": 2,
+   "explanation": "Defense in depth uses multiple independent layers so that failure of one control does not expose the asset. Least privilege is only one element and does not describe layering of different control types.",
+   "trap": "Least privilege is tempting because access reviews are included, but the question concerns multiple overlapping control layers.",
+   "hook": "Many layers, no single point of failure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0012",
+   "domain": 4,
+   "topic": "Information security principles and the CIA triad with related concepts",
+   "tags": [
+    "Information security principles and the CIA triad with related concepts"
+   ],
+   "style": "Process",
+   "stem": "A risk practitioner learns that a department classified its data as public to avoid the handling requirements, though it contains customer contact and purchase details. What should the practitioner do FIRST?",
+   "options": [
+    "Report the misclassification to the data owner and ensure it is reviewed against the classification policy",
+    "Add stronger encryption to the department's servers",
+    "Update the classification policy to include fewer categories",
+    "Reclassify the data directly as confidential"
+   ],
+   "answer": 0,
+   "explanation": "The data owner is responsible for classification, so the issue should be escalated for review against policy to correct the classification properly. Unilaterally reclassifying bypasses ownership and governance.",
+   "trap": "Reclassifying directly feels decisive, but it bypasses the data owner who holds the accountability for classification.",
+   "hook": "Owners classify; practitioners escalate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0013",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Scenario",
+   "stem": "A risk practitioner discovers that several departing employees retained active accounts with access to the finance application for weeks after their termination dates. What should be done FIRST?",
+   "options": [
+    "Disable all accounts that have not logged in during the last 90 days",
+    "Implement an automated identity governance tool to handle deprovisioning",
+    "Update the HR policy to shorten the notice period before account removal",
+    "Determine whether any of the orphaned accounts were used after termination and assess the business impact"
+   ],
+   "answer": 3,
+   "explanation": "The first step is to understand actual exposure by checking whether the accounts were used inappropriately, which drives the risk rating and response. Buying a tool is a longer-term corrective action that should follow the impact assessment.",
+   "trap": "Candidates choose the automated tool because it fixes the root cause, but it is premature before the exposure is understood.",
+   "hook": "Assess the damage before you buy the cure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0014",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the principle of least privilege?",
+   "options": [
+    "Users are limited to a single account across all enterprise systems",
+    "Users must be approved by two separate people before any access is granted",
+    "Users are granted access based on seniority and the length of their service",
+    "Users are granted only the access required to perform their assigned job functions"
+   ],
+   "answer": 3,
+   "explanation": "Least privilege restricts access rights to the minimum needed for job duties. Dual approval is a control over the approval process and does not define the scope of access granted.",
+   "trap": "Dual approval sounds restrictive and secure, so it is mistaken for least privilege even though it addresses approval rather than access scope.",
+   "hook": "Only what the job needs, nothing more.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0015",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Scenario",
+   "stem": "An organization wants to reduce the risk of fraud in its accounts payable process, where one user can currently create vendors and also approve payments. Which control BEST addresses this risk?",
+   "options": [
+    "Require users to change passwords every 30 days",
+    "Enforce segregation of duties by separating vendor creation from payment approval roles",
+    "Log all vendor and payment transactions for quarterly review",
+    "Require multifactor authentication for the accounts payable application"
+   ],
+   "answer": 1,
+   "explanation": "Segregation of duties prevents a single person from completing conflicting steps of a fraudulent transaction. Logging and review are detective and would only identify fraud after it occurred.",
+   "trap": "Logging and review feels like strong oversight, but it is detective rather than preventing the conflict of duties.",
+   "hook": "No one person should hold both the pen and the checkbook.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0016",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important consideration when implementing a privileged access management (PAM) solution?",
+   "options": [
+    "Rotating all administrator passwords immediately every 24 hours",
+    "Selecting the vendor with the most integrations to other security tools",
+    "Identifying and inventorying all privileged accounts, including service and shared accounts",
+    "Granting all system administrators access to the vault by default"
+   ],
+   "answer": 2,
+   "explanation": "A PAM program cannot protect accounts it does not know about, so discovery and inventory of privileged accounts is foundational. Frequent rotation without scope knowledge leaves unknown accounts unmanaged and may break services.",
+   "trap": "Aggressive password rotation seems like the core PAM benefit, but it is ineffective and risky without a complete inventory.",
+   "hook": "You can't vault what you haven't found.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0017",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Scenario",
+   "stem": "A company's access recertification reviews are consistently completed by managers who approve all access without examination. What is the BEST way to improve the effectiveness of the control?",
+   "options": [
+    "Provide reviewers with role context and risk-based reports highlighting high-risk and unusual access, and hold them accountable",
+    "Move the review frequency from annual to monthly for all applications",
+    "Have the IT department perform the reviews on behalf of managers",
+    "Remove the review and rely on automated provisioning rules"
+   ],
+   "answer": 0,
+   "explanation": "Rubber-stamping is a quality and accountability problem, so giving reviewers meaningful information and accountability improves the control. Increasing frequency alone would likely multiply the rubber-stamping.",
+   "trap": "More frequent reviews seem like stronger oversight, but they amplify the same weak behavior.",
+   "hook": "A review no one reads is a ritual, not a control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0018",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the PRIMARY difference between authentication and authorization?",
+   "options": [
+    "Authentication applies to systems, while authorization applies only to people",
+    "Authentication determines user permissions, while authorization verifies user identity",
+    "Authentication verifies who a user is, while authorization determines what the user is permitted to do",
+    "Authentication occurs after access is granted, while authorization occurs before"
+   ],
+   "answer": 2,
+   "explanation": "Authentication establishes identity and authorization decides the permitted actions once identity is established. The reverse description in the strongest distractor swaps the two concepts.",
+   "trap": "The swapped definition is tempting because the two terms are often confused under time pressure.",
+   "hook": "Authenticate who, authorize what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0019",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, a risk practitioner finds that a business-critical application uses a shared administrator account whose password is known to eight staff members. What is the BEST recommendation?",
+   "options": [
+    "Replace the shared account with individually assigned privileged accounts or vaulted checkout with session accountability",
+    "Change the shared password and distribute it again to the same staff",
+    "Add a policy statement forbidding password sharing",
+    "Move the application to a less sensitive network segment"
+   ],
+   "answer": 0,
+   "explanation": "Individual accountability is needed so actions can be traced to a person, which vaulted checkout or named privileged accounts provide. Changing the password and redistributing it leaves accountability unresolved.",
+   "trap": "Changing the password looks like a quick fix, but the shared use and lack of traceability remain.",
+   "hook": "Shared credentials share blame, which means no one's.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0020",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST describes the main advantage of role-based access control (RBAC) over assigning permissions to individual users?",
+   "options": [
+    "It guarantees that no segregation of duties conflicts can occur",
+    "It simplifies administration and supports consistent, least-privilege access based on job functions",
+    "It removes the need for periodic access reviews",
+    "It eliminates the need for authentication"
+   ],
+   "answer": 1,
+   "explanation": "RBAC groups permissions by job function, making provisioning consistent and easier to manage and review. It does not remove the need for reviews, and poorly designed roles can still create SoD conflicts.",
+   "trap": "Candidates assume well-structured roles guarantee no SoD conflicts, but conflicts depend on how roles are designed and combined.",
+   "hook": "Assign the role, not the pile of permissions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0021",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Judgment",
+   "stem": "Management wants to allow a third-party vendor remote access to a production system for a three-month project. What should the risk practitioner recommend FIRST?",
+   "options": [
+    "Issue the vendor a standard employee account with full VPN access",
+    "Allow access and rely on the vendor's own security certifications",
+    "Have the vendor share an existing administrator account to speed up the project",
+    "Define the access requirements and approve time-bound, least-privilege access aligned with the contract and risk assessment"
+   ],
+   "answer": 3,
+   "explanation": "Access should be based on documented need, limited in scope and duration, and consistent with contractual and risk requirements. Relying on vendor certifications does not substitute for the organization's own access controls.",
+   "trap": "Vendor certifications seem to provide assurance, yet they do not limit the access the organization grants.",
+   "hook": "Borrowed access should be narrow and expire.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0022",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Definition",
+   "stem": "A company is evaluating multifactor authentication (MFA) for remote access. Which combination represents true multifactor authentication?",
+   "options": [
+    "A password and a security question answer",
+    "A password and a one-time code from a hardware token",
+    "A username and a password",
+    "A PIN and a password"
+   ],
+   "answer": 1,
+   "explanation": "True MFA combines factors from different categories, such as something you know and something you have. A password with a security question uses two knowledge factors, so it is not multifactor.",
+   "trap": "A password plus a security question looks like two steps, but both are the same factor type.",
+   "hook": "Two of a kind is not two factors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0023",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following metrics would BEST indicate the effectiveness of an organization's privileged access controls?",
+   "options": [
+    "Percentage of privileged sessions and credential checkouts that are approved, logged and reviewed",
+    "Total number of employees who completed security awareness training",
+    "Average time to resolve help desk password reset tickets",
+    "Number of firewall rules changed per quarter"
+   ],
+   "answer": 0,
+   "explanation": "Coverage of approved, logged and reviewed privileged activity directly measures whether privileged access is controlled. Help desk resolution time measures service efficiency, not control effectiveness.",
+   "trap": "Password reset speed relates to credentials and is easy to measure, but it reflects service quality rather than privileged access control.",
+   "hook": "Measure what privileged users actually do.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "crisc-d4-g0024",
+   "domain": 4,
+   "topic": "Identity and access management and privileged access controls",
+   "tags": [
+    "Identity and access management and privileged access controls"
+   ],
+   "style": "Scenario",
+   "stem": "A business unit requests that an employee who transferred from procurement to finance keep the old procurement access for 'continuity.' What is the MOST appropriate action for the risk practitioner?",
+   "options": [
+    "Grant the access but only for the first year",
+    "Approve the request because the employee has already been vetted",
+    "Deny all access in the finance department until the transfer is finalized by HR next quarter",
+    "Require the access to be reassessed and approved by the data owner, considering segregation of duties conflicts"
+   ],
+   "answer": 3,
+   "explanation": "Role changes should trigger reassessment against current job needs, and the data owner must approve any retained access while weighing SoD conflicts. Prior vetting does not justify accumulating privileges, known as privilege creep.",
+   "trap": "Because the employee was already vetted, approval seems low risk, but accumulated access can create toxic combinations.",
+   "hook": "New role, new review: don't let privileges tag along.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

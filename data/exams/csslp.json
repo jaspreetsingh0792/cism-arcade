@@ -2,5 +2,2085 @@
  "bank": "csslp-public",
  "name": "Original CSSLP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "csslp-d1-g0001",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's mobile app lets customers view statements. During a design review, the security manager notes that a customer could change an account number in the request and view another customer's statement, even though login is working correctly. Which security principle is MOST directly violated?",
+   "options": [
+    "Availability, because the statement service could be overloaded by repeated requests",
+    "Authorization, because the application does not verify that the authenticated user is permitted to access the requested record",
+    "Accountability, because the application does not record who logged in",
+    "Authentication, because the login process failed to identify the user correctly"
+   ],
+   "answer": 1,
+   "explanation": "The user was properly authenticated, but the application did not enforce object-level access checks on the requested resource, which is an authorization failure. Authentication is the strongest distractor, but identity was correctly established; the failure is in what that identity may access.",
+   "trap": "Candidates choose authentication because the problem involves one customer seeing another's data, but login itself worked correctly.",
+   "hook": "Logged in is not the same as allowed in.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0002",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the security property of integrity in software?",
+   "options": [
+    "Actions can be traced to the identity of the individual who performed them",
+    "Data is accessible to authorized users whenever it is needed",
+    "Data and code are protected from unauthorized or improper modification, whether accidental or deliberate",
+    "Data is disclosed only to those with a legitimate need to know"
+   ],
+   "answer": 2,
+   "explanation": "Integrity concerns the accuracy and trustworthiness of data and software by preventing unauthorized or improper change. The distractor about disclosure describes confidentiality, which is a different property.",
+   "trap": "Protecting data from disclosure feels like the core of security, so candidates pick the confidentiality definition.",
+   "hook": "Integrity means it has not been tampered with.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0003",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Scenario",
+   "stem": "A development team implements digital signatures on software update packages so that client devices can verify them before installation. Which pair of properties does this control MOST directly support?",
+   "options": [
+    "Integrity and authenticity of the update",
+    "Accountability and availability of the update server",
+    "Authorization and confidentiality of the device",
+    "Confidentiality and availability of the update"
+   ],
+   "answer": 0,
+   "explanation": "A valid signature shows the package was not altered and that it originated from the holder of the signing key, supporting integrity and authenticity. Confidentiality is not provided because signing does not hide the contents of the package.",
+   "trap": "Candidates associate cryptography with confidentiality, but signing does not encrypt anything.",
+   "hook": "Sign to prove, encrypt to hide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0004",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Judgment",
+   "stem": "An application writes audit logs to a database table where the application's own service account has full update and delete rights. Which design improvement BEST strengthens accountability?",
+   "options": [
+    "Increase log retention from 90 days to one year",
+    "Add a second application account with the same rights to act as a backup",
+    "Encrypt the log table so that outsiders cannot read the entries",
+    "Send logs to a separate write-once or append-only store that the application account cannot alter"
+   ],
+   "answer": 3,
+   "explanation": "Accountability depends on trustworthy records, so logs must be protected from modification by the very account whose actions they record. Longer retention is a plausible choice, but it does not stop tampering with the records being retained.",
+   "trap": "Retention length looks like an accountability improvement, but retained logs that can be altered are still unreliable.",
+   "hook": "A log you can edit is a story, not evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0005",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Comparison",
+   "stem": "What is the key difference between authentication and authenticity in the context of secure software?",
+   "options": [
+    "Authentication protects data in transit, while authenticity protects data at rest",
+    "Authentication applies only to people, while authenticity applies only to hardware",
+    "Authentication verifies the claimed identity of a user or system, while authenticity is assurance that data or a source is genuine and what it claims to be",
+    "Authentication limits what a user may do, while authenticity records what a user did"
+   ],
+   "answer": 2,
+   "explanation": "Authentication is the process of verifying an identity claim, whereas authenticity is the property of being genuine, such as a message from its claimed origin. The first distractor describes authorization and accountability, not authenticity.",
+   "trap": "The terms sound nearly identical, so candidates describe authorization or logging instead of the genuineness of the source or data.",
+   "hook": "Authentication checks who you are; authenticity checks it is real.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0006",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Scenario",
+   "stem": "A company's order-processing API is hardened against injection and has strong access control. During a sales event, a flood of legitimate-looking requests exhausts the application's connection pool and orders fail. Which property was MOST directly impacted, and what should the security manager recommend FIRST for the design?",
+   "options": [
+    "Integrity; add digital signatures to every order",
+    "Availability; add rate limiting and resource quotas in the design",
+    "Confidentiality; encrypt all API traffic with stronger ciphers",
+    "Authenticity; require multifactor authentication for every API call"
+   ],
+   "answer": 1,
+   "explanation": "Resource exhaustion that stops legitimate orders is an availability failure, and rate limiting and quotas address it directly. Stronger encryption is wrong because the problem is not disclosure of data.",
+   "trap": "Candidates default to encryption as the universal fix, though it does nothing for resource exhaustion.",
+   "hook": "If it runs out of resources, it runs out of service.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0007",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Judgment",
+   "stem": "A developer proposes that a payment application authorize each transaction request only at login time and then trust the session for all later actions. Which principle does a security adviser BEST recommend to address this weakness?",
+   "options": [
+    "Complete mediation, so every access to a protected resource is checked for authorization",
+    "Defense in depth, so a second firewall is placed in front of the application",
+    "Separation of duties, so a different developer reviews the code",
+    "Least common mechanism, so that all users share one component"
+   ],
+   "answer": 0,
+   "explanation": "Complete mediation requires that every access attempt be checked against current authorization rules rather than relying on a one-time decision. Defense in depth is valuable in general, but adding a firewall does not fix the missing per-request checks.",
+   "trap": "Defense in depth sounds comprehensive and is tempting, but it does not address the specific flaw of unchecked requests.",
+   "hook": "Check every request, not just the front door.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0008",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare application must ensure that a physician cannot later deny having changed a patient's medication order. Which control BEST provides this assurance?",
+   "options": [
+    "Regular backups of the order database",
+    "Encryption of the medication database at rest",
+    "Role-based access control limiting who may edit orders",
+    "Digitally signed, timestamped transaction records tied to the individual's unique identity"
+   ],
+   "answer": 3,
+   "explanation": "Non-repudiation and accountability require evidence that binds an action to a unique individual, which signed and timestamped records provide. Role-based access control limits who may act but does not prove who actually did.",
+   "trap": "Access control seems to answer the who-can-change question, but it does not create proof of what a specific person did.",
+   "hook": "Permission says may; evidence says did.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0009",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Process",
+   "stem": "During requirements gathering for a new internal application, stakeholders disagree on whether confidentiality or availability should take priority for a particular data set. What should the security manager do FIRST?",
+   "options": [
+    "Defer the decision until after the first penetration test",
+    "Implement every control for both properties to avoid a decision",
+    "Classify the data and assess business impact so the priority is based on documented risk and owner decisions",
+    "Choose confidentiality, because it is the most important security property"
+   ],
+   "answer": 2,
+   "explanation": "Priorities among security properties depend on the value of the data and the business impact, which the data owner and management determine through classification and risk assessment. Always choosing confidentiality ignores that some systems, such as safety or operational ones, rank availability or integrity higher.",
+   "trap": "Confidentiality is the most familiar property, so candidates assume it always takes priority.",
+   "hook": "Let business impact set the priority, not habit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d1-g0010",
+   "domain": 1,
+   "topic": "Confidentiality",
+   "tags": [
+    "Confidentiality"
+   ],
+   "style": "Comparison",
+   "stem": "Which scenario is an example of a failure of accountability rather than authorization or authentication?",
+   "options": [
+    "A web service rejects requests from clients that lack a valid token",
+    "A standard user accesses an administrative function by changing a URL",
+    "An attacker guesses a weak password and logs in as a customer",
+    "Several administrators share one generic account, so a destructive change cannot be traced to an individual"
+   ],
+   "answer": 3,
+   "explanation": "Shared accounts prevent actions from being attributed to a specific person, which defeats accountability. The URL manipulation example is an authorization failure, and weak passwords reflect an authentication weakness.",
+   "trap": "The weak password scenario is tempting because shared and weak credentials both involve identity, but only the shared account breaks traceability to an individual.",
+   "hook": "One account for all means no one to blame.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0001",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A project team is building a payroll system using a strict waterfall model. The security manager discovers that security requirements were never captured and the project is now in the design phase. What is the BEST action?",
+   "options": [
+    "Perform requirements elicitation for security now, including risk assessment, and formally update the requirements baseline through change control before design continues",
+    "Defer security requirements until the testing phase, where penetration testing will reveal any missing controls",
+    "Document the omission as accepted risk and continue so the schedule is not affected",
+    "Add security requirements directly into the design document without stakeholder review to save time"
+   ],
+   "answer": 0,
+   "explanation": "Security requirements must be captured and baselined before design proceeds, since waterfall depends on each phase's outputs feeding the next. Deferring to testing is wrong because defects found late are costly and testing cannot reveal requirements that were never defined.",
+   "trap": "Deferring to penetration testing is tempting because testing seems like where security gets verified, but it cannot substitute for missing requirements.",
+   "hook": "In waterfall, a missed requirement is baked into every phase after it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0002",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "Which characteristic of the waterfall model MOST increases the cost of fixing security defects?",
+   "options": [
+    "Documentation requirements slow the identification of vulnerabilities",
+    "Security flaws are often discovered in late verification phases, after design and code are complete",
+    "Each phase is performed by a different security team",
+    "Waterfall prohibits the use of threat modeling"
+   ],
+   "answer": 1,
+   "explanation": "Waterfall's sequential nature means flaws introduced early are commonly found late, when rework is most expensive. The claim that waterfall prohibits threat modeling is false; it can be performed during design.",
+   "trap": "Candidates choose the threat modeling prohibition because waterfall seems rigid, but the method does not forbid any security activity.",
+   "hook": "Late discovery, expensive recovery.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0003",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A team developing a large defense-related system with many unknowns wants to explicitly identify and reduce risks, including security risks, at each development cycle before committing to the next. Which methodology BEST fits this need?",
+   "options": [
+    "Waterfall model",
+    "Big bang model",
+    "Spiral model",
+    "Rapid throwaway coding with no formal reviews"
+   ],
+   "answer": 2,
+   "explanation": "The spiral model centers each iteration on risk analysis, planning, engineering and evaluation, making it well suited to high-risk, uncertain projects. Waterfall is wrong because it does not revisit risk systematically after the early phases.",
+   "trap": "Waterfall is tempting because it is formal and documentation-heavy, but formality is not the same as iterative risk reduction.",
+   "hook": "Spiral spins on risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0004",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "In the V-model, which pairing BEST reflects how security activities are integrated across the lifecycle?",
+   "options": [
+    "Security requirements are validated by unit testing, and code review replaces all design activities",
+    "Security requirements are validated by acceptance testing, and security architecture is verified by integration testing",
+    "Penetration testing replaces the need for security requirements",
+    "Threat modeling is performed only after system testing is complete"
+   ],
+   "answer": 1,
+   "explanation": "The V-model pairs each development phase on the left with a corresponding test phase on the right, so security requirements trace to acceptance testing and architecture to integration testing. Unit testing validates component-level design, not high-level requirements.",
+   "trap": "Unit testing is tempting because it is the most familiar kind of testing, but it sits opposite detailed design, not requirements.",
+   "hook": "Every left-side artifact needs a right-side test.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0005",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Process",
+   "stem": "During a V-model project, the test team finds that several security requirements have no corresponding test cases. What should the security manager do FIRST?",
+   "options": [
+    "Use the traceability matrix to identify the untested requirements and have test cases developed for each",
+    "Rely on a final vulnerability scan to cover all requirements",
+    "Remove the untested requirements from the baseline to match the current test plan",
+    "Wait for the operations phase and monitor for incidents"
+   ],
+   "answer": 0,
+   "explanation": "Traceability between requirements and tests is a core V-model control, and gaps should be closed by creating tests. A vulnerability scan is wrong because it cannot demonstrate that each specific requirement is satisfied.",
+   "trap": "The vulnerability scan option appeals because it seems like broad coverage, but coverage of known flaws does not prove requirement compliance.",
+   "hook": "No test, no proof.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0006",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A company moves from waterfall to an iterative model for a customer portal. Which approach BEST ensures security is maintained across the iterations?",
+   "options": [
+    "Conduct a single comprehensive security review at the end of the final iteration",
+    "Let developers decide per iteration whether security activities are needed",
+    "Perform security work only in the first iteration, since later ones reuse its design",
+    "Embed security activities such as threat modeling, secure code review and security testing into every iteration"
+   ],
+   "answer": 3,
+   "explanation": "Iterative development repeatedly changes the product, so security activities must recur with each cycle. A single final review is wrong because it recreates the late-discovery problem iteration is meant to avoid.",
+   "trap": "The final comprehensive review is tempting because it seems efficient, but it lets flaws accumulate across iterations.",
+   "hook": "Every loop, every control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0007",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "An executive asks why a project using the spiral model should perform security risk analysis in every loop rather than once at the start. What is the BEST response?",
+   "options": [
+    "New functionality and changed requirements in each loop can introduce new threats and alter existing risk levels",
+    "Initial risk analysis is always inaccurate and should be discarded",
+    "Risk analysis is only a regulatory formality that must be repeated for audit evidence",
+    "Repeating it lets the project team reduce the budget for later phases"
+   ],
+   "answer": 0,
+   "explanation": "Each spiral loop adds or changes scope, so threats and risks shift and must be reassessed. Treating it as audit paperwork is wrong because the purpose is to inform decisions, not just to generate evidence.",
+   "trap": "The audit formality answer is tempting because compliance often drives repeated documentation, but it misses the risk-management purpose.",
+   "hook": "New loop, new risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0008",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes a key difference between waterfall and iterative models regarding security feedback?",
+   "options": [
+    "Waterfall integrates security testing in every phase more thoroughly than iterative models",
+    "Iterative models eliminate the need for security requirements",
+    "Iterative models provide earlier and more frequent opportunities to find and correct security issues",
+    "Waterfall allows security requirements to change freely at any phase without impact"
+   ],
+   "answer": 2,
+   "explanation": "Iterations produce working increments that can be evaluated repeatedly, giving earlier feedback. The claim that waterfall changes freely is wrong because changes late in waterfall are costly and disruptive.",
+   "trap": "Candidates may choose the waterfall testing option because they assume formal phases mean more security testing, but feedback is concentrated late.",
+   "hook": "Iterate to learn early.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0009",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A project manager on a V-model project proposes cutting the security architecture review to recover schedule, arguing that system testing will catch any problems. As the security adviser, what is the MOST appropriate response?",
+   "options": [
+    "Agree, since the V-model guarantees testing covers all design weaknesses",
+    "Explain that architectural flaws found at system testing are far costlier to fix, and recommend keeping the review while presenting the risk to senior management for any schedule decision",
+    "Cut the review but assign the findings to the operations team after release",
+    "Approve the change because schedule is always the top project priority"
+   ],
+   "answer": 1,
+   "explanation": "Design-level flaws are cheaper to correct early, and testing may not reveal fundamental architectural weaknesses. Senior management should decide on residual risk with full information, so approving the cut outright is wrong.",
+   "trap": "Prioritizing schedule is tempting because delivery pressure is real, but a security adviser must make risk visible to decision makers.",
+   "hook": "Fix the blueprint before pouring the concrete.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d2-g0010",
+   "domain": 2,
+   "topic": "Secure SDLC methodologies",
+   "tags": [
+    "Secure SDLC methodologies"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of defining security gates between phases in a sequential lifecycle such as waterfall or the V-model?",
+   "options": [
+    "To allow the project to skip later security activities if early ones pass",
+    "To transfer accountability for security from the project team to the auditors",
+    "To replace risk assessments with a checklist",
+    "To confirm required security deliverables and criteria are met before the project proceeds to the next phase"
+   ],
+   "answer": 3,
+   "explanation": "Security gates verify that defined security outputs and exit criteria are satisfied, preventing defects from propagating forward. They do not eliminate later activities, so the option about skipping them is wrong.",
+   "trap": "The skipping option is tempting because passing an early gate feels like proof of low risk, but later phases introduce new risks.",
+   "hook": "No pass, no proceed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0001",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A project team is building a patient-portal application. During requirements workshops, a stakeholder states that 'only authenticated clinicians may view patient lab results.' How should the security analyst classify this requirement?",
+   "options": [
+    "Nonfunctional requirement, because it concerns security and security is always a quality attribute",
+    "Business constraint, because it originates from a stakeholder rather than from a regulation",
+    "Functional security requirement, because it specifies a behavior the system must perform through access control",
+    "Design specification, because it dictates which authentication mechanism to implement"
+   ],
+   "answer": 2,
+   "explanation": "A requirement describing a specific protective behavior of the system (restricting access based on identity and role) is a functional security requirement. Treating all security as nonfunctional is wrong because many security needs are specific features, not qualities.",
+   "trap": "Candidates choose nonfunctional because security is commonly labeled a quality attribute, but this requirement states a concrete behavior.",
+   "hook": "If the system must DO it, it's functional, even when it's about security.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0002",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST distinguishes a nonfunctional security requirement from a functional one?",
+   "options": [
+    "A nonfunctional requirement describes a quality or constraint on how well the system protects, such as resilience or performance of security controls",
+    "A nonfunctional requirement is optional and can be deferred until after release",
+    "A nonfunctional requirement applies only to infrastructure, while functional ones apply only to application code",
+    "A nonfunctional requirement cannot be tested, while a functional requirement can"
+   ],
+   "answer": 0,
+   "explanation": "Nonfunctional requirements specify qualities and constraints (for example, availability targets or encryption strength) rather than discrete behaviors. They are still mandatory and testable, so the claim that they cannot be tested is wrong.",
+   "trap": "Candidates pick the untestable option because nonfunctional qualities seem vague, but good ones are written to be measurable.",
+   "hook": "Functional = what it does; nonfunctional = how well and under what limits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0003",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Judgment",
+   "stem": "A product owner asks the security team to add the line 'The system shall be secure' to the requirements document. What is the BEST response?",
+   "options": [
+    "Replace it with a list of preferred security tools to ensure consistent implementation",
+    "Accept the statement because it covers all security needs without limiting design choices",
+    "Defer the statement to the testing phase, where testers will define what secure means",
+    "Work with stakeholders to decompose the statement into specific, measurable, testable security requirements"
+   ],
+   "answer": 3,
+   "explanation": "Requirements must be specific, unambiguous and verifiable, so vague statements need to be broken down through elicitation. Prescribing tools is wrong because it jumps to solutions rather than stating needs.",
+   "trap": "Candidates accept the broad statement because it seems to cover everything, but an untestable requirement cannot be verified.",
+   "hook": "If you can't test it, it isn't a requirement.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0004",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Process",
+   "stem": "A team is eliciting security requirements for a new payment application. Which activity should be performed FIRST?",
+   "options": [
+    "Develop penetration test cases for the finished application",
+    "Identify applicable regulatory, contractual and organizational obligations and the data the system will handle",
+    "Select the encryption algorithms to be used for cardholder data",
+    "Choose the cloud provider whose security features best match the design"
+   ],
+   "answer": 1,
+   "explanation": "Understanding the data, stakeholders and compliance obligations drives which requirements are needed. Selecting algorithms is a design decision that should follow, not precede, requirements.",
+   "trap": "Selecting encryption algorithms feels like a concrete security step, but it presupposes requirements not yet established.",
+   "hook": "Know the obligations before you pick the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0005",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Scenario",
+   "stem": "During elicitation, a team identifies that the application must retain audit logs for seven years to satisfy a regulation. How is this requirement BEST classified?",
+   "options": [
+    "A purely functional requirement with no compliance implication",
+    "A design decision that should be left to developers",
+    "A nonfunctional (constraint) requirement derived from compliance, which also drives functional logging behavior",
+    "An assumption that does not need to be traced"
+   ],
+   "answer": 2,
+   "explanation": "A retention period is a compliance-derived constraint that shapes functional features such as logging and archival. Calling it a design decision is wrong because the obligation exists independent of any design and must be traceable.",
+   "trap": "Candidates call it a design decision because storage seems like an implementation detail, yet the retention period is a mandated requirement.",
+   "hook": "Compliance creates constraints that must be traced, not guessed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0006",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Comparison",
+   "stem": "Which elicitation technique is MOST effective for discovering how an attacker might abuse a feature that stakeholders have described only in terms of normal use?",
+   "options": [
+    "Reviewing the final user interface mockups",
+    "Conducting a post-release customer satisfaction survey",
+    "Running a performance test on the planned architecture",
+    "Developing misuse and abuse cases alongside use cases"
+   ],
+   "answer": 3,
+   "explanation": "Misuse and abuse cases explicitly model adversary behavior and reveal security requirements that normal use cases omit. UI reviews focus on usability and normal flows, so they rarely expose abuse paths.",
+   "trap": "UI mockup reviews seem to examine the feature closely, but they emphasize intended use rather than attacker behavior.",
+   "hook": "Use cases show the sunny day; abuse cases show the storm.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0007",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Scenario",
+   "stem": "A requirements document states: 'The login function shall lock an account for 15 minutes after five consecutive failed attempts.' Which quality of a good requirement does this statement BEST demonstrate?",
+   "options": [
+    "It is specific and verifiable, so a tester can confirm it",
+    "It is flexible enough to allow developers to choose any lockout behavior",
+    "It is a nonfunctional attribute because it mentions a time value",
+    "It is a high-level business goal that needs no further refinement"
+   ],
+   "answer": 0,
+   "explanation": "The statement has measurable thresholds that can be tested directly. Mentioning a time value does not make it nonfunctional, since it describes a specific system behavior.",
+   "trap": "The time value tempts candidates to call it nonfunctional, but it prescribes a behavior and is therefore functional.",
+   "hook": "Numbers make requirements testable.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0008",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager reviews requirements and finds that availability, confidentiality and integrity needs for a new system were never documented. What is the MOST appropriate action?",
+   "options": [
+    "Assume the highest protection level for every requirement to be safe",
+    "Perform a data classification and impact analysis with the business owners to derive these requirements",
+    "Let developers decide based on their experience with similar systems",
+    "Wait for the penetration test to reveal which protections are missing"
+   ],
+   "answer": 1,
+   "explanation": "Business owners understand data value and impact, so classification and impact analysis produce justified requirements. Assuming maximum protection everywhere wastes resources and ignores risk-based, business-aligned decision-making.",
+   "trap": "Applying the highest level everywhere seems cautious, but it is not risk-based and can inflate cost and delay.",
+   "hook": "Classify first, then protect proportionally.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0009",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following is the BEST example of a nonfunctional security requirement?",
+   "options": [
+    "The system shall require users to select a role at registration",
+    "The system shall display a banner after three failed logins",
+    "The system shall email a confirmation when a password is changed",
+    "The system shall remain available at least 99.9 percent of each month, including during authentication service failures"
+   ],
+   "answer": 3,
+   "explanation": "An availability target describes a quality of the system under defined conditions, which is nonfunctional. The other options each describe a specific behavior or feature, making them functional.",
+   "trap": "The password-change notification sounds security-focused, but it describes a discrete behavior and is functional.",
+   "hook": "Percentages and ratings signal a quality, not a feature.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0010",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Judgment",
+   "stem": "Stakeholders in an agile project disagree about whether to include security requirements in the backlog, arguing they slow delivery. As security adviser, what is the BEST approach?",
+   "options": [
+    "Hold all security requirements until a dedicated hardening sprint near release",
+    "Mandate every control from the corporate policy as a blocking item for the first sprint",
+    "Express security needs as backlog items and acceptance criteria that are prioritized with business stakeholders based on risk",
+    "Exempt the project from security requirements because agile favors speed"
+   ],
+   "answer": 2,
+   "explanation": "Integrating security as stories and acceptance criteria prioritized by risk aligns security with business value and iterative delivery. Deferring to a hardening sprint is wrong because late discovery makes defects costlier to fix.",
+   "trap": "A final hardening sprint seems to protect velocity, but it postpones security and increases rework.",
+   "hook": "Put security in the backlog, not at the finish line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d3-g0011",
+   "domain": 3,
+   "topic": "Eliciting and classifying security requirements",
+   "tags": [
+    "Eliciting and classifying security requirements"
+   ],
+   "style": "Definition",
+   "stem": "A requirements analyst traces each security requirement to a source such as a regulation, a risk assessment finding or a stakeholder need. What is the PRIMARY benefit of this practice?",
+   "options": [
+    "It guarantees that all requirements will be implemented without defects",
+    "It demonstrates why each requirement exists and supports verification and change impact analysis",
+    "It removes the need for security testing later in the lifecycle",
+    "It allows requirements to be modified without stakeholder approval"
+   ],
+   "answer": 1,
+   "explanation": "Traceability links requirements to their origins and to design and test artifacts, enabling justification, verification and impact assessment. It does not replace testing, which is still needed to confirm the requirements were actually met.",
+   "trap": "Candidates believe traceability eliminates later testing, but it only organizes and links the evidence testing must produce.",
+   "hook": "Trace it to its source, trace it to its test.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0001",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A payment application team is about to begin design of a new module. Security staff want to identify threats systematically while changes are still inexpensive. Which action is BEST?",
+   "options": [
+    "Create a data flow diagram of the module and enumerate threats against each element and trust boundary",
+    "Run a static analysis tool against the legacy code base to find threats",
+    "Rank known vulnerabilities from the previous release by CVSS score",
+    "Wait until the penetration test to discover threats in the completed module"
+   ],
+   "answer": 0,
+   "explanation": "Threat modeling during design, starting with a data flow diagram showing elements and trust boundaries, finds design flaws when they are cheapest to fix. Penetration testing happens too late and finds implementation issues rather than design threats.",
+   "trap": "Penetration testing is tempting because it is a recognized security activity, but it occurs after design decisions are fixed and is costly to act on.",
+   "hook": "Model the threats while the design is still clay, not concrete.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0002",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Definition",
+   "stem": "During a STRIDE review, an architect notes that a user could deny having submitted a fund transfer because the application keeps no reliable record of the action. Which STRIDE category does this threat represent?",
+   "options": [
+    "Information disclosure",
+    "Repudiation",
+    "Spoofing",
+    "Tampering"
+   ],
+   "answer": 1,
+   "explanation": "Repudiation is the ability to deny performing an action when the system cannot prove otherwise; non-repudiation controls such as secure audit logs and digital signatures mitigate it. Spoofing concerns impersonating an identity, not disputing one's own actions.",
+   "trap": "Spoofing is tempting because identity is involved, but the issue here is the lack of proof of an action, not false identity.",
+   "hook": "Repudiation: 'I never did that' and nobody can prove otherwise.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0003",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary focus of PASTA (Process for Attack Simulation and Threat Analysis)?",
+   "options": [
+    "A scoring model that rates threats by damage, reproducibility, exploitability, affected users and discoverability",
+    "A mnemonic that classifies threats into six categories applied to each element in a data flow diagram",
+    "A risk-centric, seven-stage methodology that aligns business objectives with technical threat analysis and attack simulation",
+    "A graphical notation that decomposes an attacker goal into a tree of sub-goals"
+   ],
+   "answer": 2,
+   "explanation": "PASTA is a risk-centric, attacker-focused, seven-stage process that begins with business objectives and ends with risk and impact analysis. The six-category mnemonic describes STRIDE, not PASTA.",
+   "trap": "The STRIDE description is tempting because STRIDE is the best-known methodology and candidates default to it.",
+   "hook": "PASTA: seven stages, business risk first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0004",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A team has identified 40 threats using STRIDE and wants to prioritize remediation consistently across reviewers. Which approach is MOST appropriate?",
+   "options": [
+    "Apply a defined rating model, such as DREAD or an organizational risk matrix, using agreed criteria to rank threats",
+    "Address only the threats for which a technical fix is inexpensive",
+    "Remediate threats in the order in which they were discovered",
+    "Let each developer decide which threats are important to their own components"
+   ],
+   "answer": 0,
+   "explanation": "STRIDE identifies threats but does not rank them, so a consistent rating model with agreed criteria is needed to prioritize by risk. Ordering by discovery or by cost ignores business impact and likelihood.",
+   "trap": "Fixing the cheapest threats first is tempting for quick wins, but it ignores risk and may leave the most severe threats open.",
+   "hook": "STRIDE finds them; a rating model ranks them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0005",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "In the DREAD model, which pair of factors most directly addresses the likelihood that a threat will be realized rather than its impact?",
+   "options": [
+    "Damage potential and discoverability only",
+    "Damage potential and affected users",
+    "Affected users and reproducibility",
+    "Reproducibility and exploitability"
+   ],
+   "answer": 3,
+   "explanation": "Reproducibility and exploitability reflect how reliably and easily an attacker can carry out the attack, which drives likelihood. Damage potential and affected users describe impact.",
+   "trap": "Pairing affected users with reproducibility is tempting because it mixes one impact factor with one likelihood factor and looks balanced.",
+   "hook": "DREAD: damage and users are 'how bad'; repro and exploit are 'how easy'.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0006",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A security architect wants to analyze how an attacker might achieve the goal of stealing customer records, showing alternative paths and the combination of steps required for each. Which technique is BEST suited?",
+   "options": [
+    "Attack tree",
+    "Business impact analysis",
+    "Data classification matrix",
+    "Code coverage analysis"
+   ],
+   "answer": 0,
+   "explanation": "An attack tree places the attacker's goal at the root and decomposes it into sub-goals joined by AND/OR logic, showing alternative attack paths. A business impact analysis assesses effects of disruption and does not model attacker steps.",
+   "trap": "Business impact analysis is tempting because it is a risk-related tool, but it does not map how an attack would be carried out.",
+   "hook": "Attack tree: the goal is the root, the paths are the branches.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0007",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Calculation",
+   "stem": "An attack tree for a web portal shows that a goal can be reached through an OR node with three branches. The estimated cost to the attacker is $5,000 for the first branch, $2,000 for the second and $12,000 for the third. Assuming the attacker is rational and cost is the only criterion, what is the cost of achieving the goal at that node?",
+   "options": [
+    "$12,000, because the attacker must overcome the hardest branch",
+    "$6,333, because the average of the branches is used",
+    "$2,000, because the attacker chooses the cheapest alternative",
+    "$19,000, because costs of all branches are added"
+   ],
+   "answer": 2,
+   "explanation": "At an OR node, any one branch is sufficient, so the attacker takes the lowest-cost path and the node cost is the minimum. Summing applies to AND nodes, where all children must be completed.",
+   "trap": "Adding the costs is tempting because it is the rule for AND nodes and candidates misapply it to OR nodes.",
+   "hook": "OR means cheapest wins; AND means add them up.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0008",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A development lead says threat modeling is unnecessary because the product will undergo a full penetration test before release. As the security adviser, what is the BEST response?",
+   "options": [
+    "Agree, because penetration testing is a superset of threat modeling",
+    "Explain that threat modeling finds design-level flaws early and complements testing, which finds implementation and configuration issues later",
+    "Insist on threat modeling only for products handling regulated data",
+    "Agree, provided static analysis is also performed"
+   ],
+   "answer": 1,
+   "explanation": "Threat modeling and penetration testing address different phases and flaw types; design flaws found late are expensive to fix and may be missed by testing. Treating testing as a superset ignores that purpose.",
+   "trap": "Agreeing is tempting because penetration testing seems more thorough and hands-on, but it cannot replace early design analysis.",
+   "hook": "Testing checks what was built; threat modeling questions what should be built.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0009",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Process",
+   "stem": "Which of the following is the correct sequence of the activities in a typical threat modeling process?",
+   "options": [
+    "Rate threats, decompose the application, determine mitigations, then identify threats",
+    "Identify threats, determine mitigations, rate threats, then decompose the application",
+    "Determine mitigations, identify threats, decompose the application, then rate threats",
+    "Decompose the application, identify threats, rate and prioritize them, then determine mitigations"
+   ],
+   "answer": 3,
+   "explanation": "You must first understand the system through decomposition (assets, entry points, trust boundaries, data flows) before threats can be identified, ranked and mitigated. Selecting mitigations before identifying threats leaves controls unjustified.",
+   "trap": "Starting with mitigations is tempting because teams want to jump to solutions, but controls must respond to identified and ranked threats.",
+   "hook": "Draw it, break it, rank it, fix it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0010",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Comparison",
+   "stem": "During a STRIDE-per-element analysis, a team finds that a message queue between two internal services accepts messages that any process on the network can modify in transit. Which STRIDE category is MOST directly involved, and which security property is violated?",
+   "options": [
+    "Denial of service, violating availability",
+    "Information disclosure, violating confidentiality",
+    "Elevation of privilege, violating authorization",
+    "Tampering, violating integrity"
+   ],
+   "answer": 3,
+   "explanation": "Modification of data in transit is tampering, which violates integrity; mitigations include message signing or authenticated, encrypted channels. Information disclosure concerns unauthorized reading rather than altering.",
+   "trap": "Information disclosure is tempting because unprotected network traffic is often associated with eavesdropping, but the stated problem is modification.",
+   "hook": "Tampering touches integrity; disclosure touches confidentiality.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0011",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Scenario",
+   "stem": "A company is building a threat model for a new platform and wants the analysis to be driven by business objectives, attacker perspective and quantified business impact so that results are meaningful to senior management. Which methodology BEST fits?",
+   "options": [
+    "Use of a generic checklist of common vulnerabilities",
+    "STRIDE used alone",
+    "PASTA",
+    "DREAD used alone"
+   ],
+   "answer": 2,
+   "explanation": "PASTA is risk-centric and begins by defining business objectives, then carries through attacker simulation to risk and impact analysis, which suits management reporting. STRIDE alone categorizes threats but does not tie them to business objectives.",
+   "trap": "STRIDE is tempting as the most familiar methodology, but on its own it is threat-categorization focused and not business-risk driven.",
+   "hook": "Business goals in, business risk out: PASTA.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d4-g0012",
+   "domain": 4,
+   "topic": "Threat modeling methodologies",
+   "tags": [
+    "Threat modeling methodologies"
+   ],
+   "style": "Judgment",
+   "stem": "A team's threat model for a released product was completed two years ago. Since then, the product has added a mobile client, a third-party API integration and cloud hosting. What should the security manager do FIRST?",
+   "options": [
+    "Continue using the existing model because it was approved previously",
+    "Require the threat model to be revisited and updated to reflect the changed architecture and trust boundaries",
+    "Update only the documentation of the model's version number",
+    "Replace threat modeling with an annual vulnerability scan"
+   ],
+   "answer": 1,
+   "explanation": "Threat models must be maintained as the architecture, data flows and trust boundaries change; new clients, integrations and hosting introduce new attack surface. Relying on an outdated approved model gives false assurance.",
+   "trap": "Continuing with the approved model is tempting because it avoids rework, but it ignores new attack surface and exposes the organization to unassessed risk.",
+   "hook": "New architecture, new threat model.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0001",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Scenario",
+   "stem": "A development team is starting a new Java web service. The security manager wants developers to have a consistent, defensible baseline for avoiding common coding errors. Which action is BEST?",
+   "options": [
+    "Adopt a recognized secure coding standard such as the SEI CERT Oracle Coding Standard for Java and map its rules into code review checklists and static analysis",
+    "Let each developer choose personal secure coding practices based on experience and review them after release",
+    "Publish a list of past vulnerabilities and ask developers to avoid repeating them",
+    "Rely on the framework's default settings and skip a formal standard to avoid slowing delivery"
+   ],
+   "answer": 0,
+   "explanation": "A recognized standard gives a consistent, auditable baseline that can be enforced through review and tooling, which demonstrates due care. Individual choice or a retrospective list is inconsistent and reactive.",
+   "trap": "Letting experienced developers choose their own practices is tempting because it seems efficient, but it produces inconsistent and unauditable security.",
+   "hook": "Standard first, then enforce it with tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0002",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of the OWASP Top 10?",
+   "options": [
+    "To raise awareness of the most critical web application security risks as a starting point for secure development",
+    "To act as a certification standard that products must pass to be sold",
+    "To provide a complete, exhaustive list of every possible web application vulnerability",
+    "To define mandatory legal requirements for web application security"
+   ],
+   "answer": 0,
+   "explanation": "The OWASP Top 10 is an awareness document that highlights the most critical risk categories and is a starting point, not a full checklist. Treating it as exhaustive or as a legal standard misrepresents its purpose.",
+   "trap": "Candidates choose the exhaustive-list option because the Top 10 is so widely cited that it feels like a complete requirements set.",
+   "hook": "Top 10 is a starting line, not the finish line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0003",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Comparison",
+   "stem": "A team wants detailed, verifiable security requirements it can use to test a web application and to specify what level of assurance a customer should expect. Which OWASP resource BEST fits this need?",
+   "options": [
+    "OWASP Top 10",
+    "OWASP Cheat Sheet Series",
+    "OWASP Juice Shop",
+    "Application Security Verification Standard (ASVS)"
+   ],
+   "answer": 3,
+   "explanation": "ASVS provides a structured set of testable security requirements organized by verification level, suitable for specifying and verifying assurance. The Top 10 is awareness-oriented and not a verification baseline.",
+   "trap": "The Top 10 is tempting because it is the best-known OWASP document, but it does not define testable requirements at graded levels.",
+   "hook": "ASVS verifies; Top 10 raises awareness.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0004",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Scenario",
+   "stem": "During a code review, a developer builds a SQL query by concatenating user input into the query string. The developer argues that a web application firewall already blocks injection. What should the reviewer require?",
+   "options": [
+    "Add a custom blacklist of SQL keywords to the input handling",
+    "Accept the code because the WAF provides sufficient protection",
+    "Use parameterized queries so user input is never interpreted as SQL, keeping the WAF as an additional layer",
+    "Encode the query output before displaying results to users"
+   ],
+   "answer": 2,
+   "explanation": "Parameterized queries remove the root cause by separating code from data, and the WAF remains defense in depth. Blacklists are easily bypassed, and output encoding does not stop injection into the database.",
+   "trap": "Keyword blacklisting is tempting because it looks like direct input validation, but attackers can evade it and it does not fix the unsafe construction.",
+   "hook": "Fix the flaw in the code; do not outsource it to the perimeter.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0005",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Definition",
+   "stem": "Which practice does the SEI CERT secure coding approach emphasize for handling input that crosses a trust boundary?",
+   "options": [
+    "Trust data from internal systems without validation to improve performance",
+    "Validate and sanitize data from untrusted sources before using it in sensitive operations",
+    "Log all input and rely on later analysis to detect misuse",
+    "Validate input only on the client side to reduce server load"
+   ],
+   "answer": 1,
+   "explanation": "CERT guidance treats data from untrusted sources as potentially malicious and calls for validation and sanitization before use. Client-side validation alone can be bypassed by an attacker.",
+   "trap": "Client-side validation is tempting because it gives users fast feedback, but attackers can bypass it entirely.",
+   "hook": "Cross the boundary, check the data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0006",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager reviews static analysis results and finds that developers frequently mark findings as false positives without explanation, and several were later confirmed as real vulnerabilities. What should the manager do FIRST?",
+   "options": [
+    "Disable the rules that generate the most findings",
+    "Remove static analysis from the pipeline and rely on penetration testing",
+    "Penalize developers who closed findings incorrectly",
+    "Establish a triage process requiring documented justification and independent review before findings are dismissed"
+   ],
+   "answer": 3,
+   "explanation": "A documented, reviewed triage process fixes the control weakness and keeps the tool's value. Disabling rules or removing the tool reduces coverage, and punishment does not correct the process gap.",
+   "trap": "Disabling noisy rules is tempting because it cuts the workload, but it hides real risk.",
+   "hook": "No finding closes without a reason.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0007",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Scenario",
+   "stem": "A web application displays user-submitted comments to other users. Which control BEST prevents stored cross-site scripting?",
+   "options": [
+    "Requiring HTTPS for all connections",
+    "Encrypting the comments in the database",
+    "Context-aware output encoding when rendering the comments, combined with input validation",
+    "Limiting comment length to a short maximum"
+   ],
+   "answer": 2,
+   "explanation": "Context-aware output encoding prevents the browser from interpreting user data as executable script. HTTPS protects data in transit and does not stop script stored and later rendered.",
+   "trap": "HTTPS is tempting because it is a core web security control, but it does not affect how the browser interprets rendered content.",
+   "hook": "Encode on the way out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0008",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of secure coding guidance is MOST accurate?",
+   "options": [
+    "CERT coding standards give language-specific rules and recommendations, while the OWASP Top 10 describes broad categories of web application risk",
+    "CERT and the OWASP Top 10 are both regulatory requirements enforced by law",
+    "The OWASP Top 10 gives language-specific coding rules, while CERT standards describe web risk categories",
+    "CERT standards apply only to web applications, while the OWASP Top 10 applies only to embedded systems"
+   ],
+   "answer": 0,
+   "explanation": "CERT standards are tied to specific languages such as C, C++ and Java, while the OWASP Top 10 is a risk awareness list centered on web applications. Neither is a law.",
+   "trap": "Swapping the two is tempting because both are well known and candidates blur their scope.",
+   "hook": "CERT is language rules; OWASP Top 10 is web risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0009",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Scenario",
+   "stem": "A C development team is writing code that copies user-supplied strings into fixed-size buffers. Which approach BEST aligns with secure coding standards to reduce memory corruption risk?",
+   "options": [
+    "Rely on the operating system's address space randomization alone",
+    "Use bounds-checked operations, verify lengths before copying, and enable compiler and static analysis checks",
+    "Test only with typical input sizes to confirm normal operation",
+    "Increase buffer sizes so overflows are unlikely"
+   ],
+   "answer": 1,
+   "explanation": "Explicit length checks and safe functions remove the flaw at its source, and tools help catch misses. ASLR is a mitigation that does not fix the defect, and larger buffers merely make overflows less likely.",
+   "trap": "Relying on ASLR is tempting because it is automatic, but mitigations do not remove the underlying vulnerability.",
+   "hook": "Check the length before you copy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0010",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Judgment",
+   "stem": "A company must show auditors that its secure coding standard is actually followed. Which evidence is MOST convincing?",
+   "options": [
+    "Enforcement records such as automated rule scans, code review results and tracked remediation of violations",
+    "A signed policy stating that developers must follow the standard",
+    "Training attendance records for the annual security course",
+    "A statement from the development manager that the team is compliant"
+   ],
+   "answer": 0,
+   "explanation": "Operational records show the standard is applied and exceptions are handled, which is direct evidence of compliance. A policy or training record shows intent, not practice.",
+   "trap": "A signed policy is tempting because it is formal documentation, but it proves only that a requirement exists.",
+   "hook": "Auditors trust evidence, not intentions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0011",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Process",
+   "stem": "Which sequence BEST describes how to introduce a new secure coding standard into an existing project with a large legacy code base?",
+   "options": [
+    "Apply the standard only to new code and ignore legacy code permanently",
+    "Wait until a breach occurs in legacy code before applying the standard",
+    "Apply the standard to all new code immediately, prioritize legacy findings by risk, and track remediation over time",
+    "Require all legacy code to be rewritten before any new feature work resumes"
+   ],
+   "answer": 2,
+   "explanation": "A risk-based approach secures new work now and reduces legacy exposure in a manageable, tracked way. Halting all work is impractical, and ignoring legacy code leaves known risk unmanaged.",
+   "trap": "Requiring a full rewrite sounds thorough, but it is unrealistic and ignores business priorities.",
+   "hook": "Stop new debt, pay old debt by risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d5-g0012",
+   "domain": 5,
+   "topic": "Secure coding standards and guidelines",
+   "tags": [
+    "Secure coding standards and guidelines"
+   ],
+   "style": "Scenario",
+   "stem": "A developer's code catches an exception from a failed database call and returns the full stack trace and SQL error text to the user's browser. Which secure coding principle is MOST directly violated?",
+   "options": [
+    "Encrypt all error messages before display",
+    "Avoid disclosing sensitive internal details in error messages, and log them securely instead",
+    "Always use the newest version of the programming language",
+    "Minimize the number of functions in each module"
+   ],
+   "answer": 1,
+   "explanation": "Verbose errors reveal internals such as schema and code paths that help attackers, so details should be logged server-side with a generic message shown to the user. Encrypting the message does not help because the user still sees the content.",
+   "trap": "Encrypting error messages is tempting because it sounds protective, but the browser would still display the readable information.",
+   "hook": "Show users a generic message and log the detail.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0001",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Process",
+   "stem": "A project team is beginning work on a new payment application. The security manager wants testing to be effective and defensible to senior management. Which activity should be performed FIRST when building the security test plan?",
+   "options": [
+    "Create a library of test cases copied from a previous project's test suite",
+    "Select automated scanning tools and license them for the test environment",
+    "Schedule an external penetration test for just before release",
+    "Identify security requirements and risk-based test objectives from the threat model and applicable compliance obligations"
+   ],
+   "answer": 3,
+   "explanation": "A test plan must be driven by requirements, risk, and compliance obligations so that testing traces back to what the business needs protected. Selecting tools first is wrong because tool choice should follow the objectives and scope, not define them.",
+   "trap": "Choosing tool selection is tempting because tools feel like concrete progress, but they do not establish what needs to be verified.",
+   "hook": "Objectives first, tools second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0002",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Scenario",
+   "stem": "A requirement states: 'The system shall lock a user account after five consecutive failed login attempts.' Which security test case is MOST directly derived from this requirement?",
+   "options": [
+    "Submit five consecutive invalid passwords for a valid account and verify the account is locked and a sixth attempt with the correct password is rejected",
+    "Verify that passwords are stored using a salted hash in the database",
+    "Measure login page response time under heavy concurrent load",
+    "Run a vulnerability scanner against the login page and review the findings for missing headers"
+   ],
+   "answer": 0,
+   "explanation": "The test directly exercises the stated threshold and verifies the expected outcome, including that the correct credential is rejected once locked. Checking password storage is a valid test but is derived from a different requirement.",
+   "trap": "Password storage verification is tempting because it is authentication-related, but it does not validate the lockout requirement.",
+   "hook": "Test what the requirement says, at its boundary.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0003",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Definition",
+   "stem": "Which term describes a document or matrix that links each security requirement to the test cases that verify it?",
+   "options": [
+    "Risk register",
+    "Defect log",
+    "Requirements traceability matrix",
+    "Threat model diagram"
+   ],
+   "answer": 2,
+   "explanation": "A requirements traceability matrix maps requirements to design elements and test cases, showing coverage and gaps. A risk register tracks risks and treatments, not test coverage of requirements.",
+   "trap": "Risk register is tempting because it is also a governance artifact tied to security, but it does not map requirements to tests.",
+   "hook": "Trace it or you can't prove you tested it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0004",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Judgment",
+   "stem": "During test planning review, an auditor notes that several security requirements have no associated test cases. What is the BEST action for the security manager?",
+   "options": [
+    "Document the gap and defer it to the next release without a risk assessment",
+    "Develop test cases for the uncovered requirements, prioritizing by risk, and update the traceability matrix",
+    "Remove the uncovered requirements from scope to align with the existing tests",
+    "Rely on the penetration test to cover all untested requirements"
+   ],
+   "answer": 1,
+   "explanation": "Every security requirement should be verifiable, so missing tests must be created and prioritized by risk. Relying on a penetration test is wrong because it is sampling-based and does not provide systematic requirement coverage.",
+   "trap": "Relying on the penetration test is tempting because it sounds comprehensive, but it cannot guarantee coverage of each requirement.",
+   "hook": "No test, no assurance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0005",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Scenario",
+   "stem": "A requirement says 'The application must be secure against injection attacks.' A tester complains it cannot be verified. What is the BEST way to address this?",
+   "options": [
+    "Accept the requirement as written and let testers decide what secure means",
+    "Remove the requirement because vague requirements cannot be tested",
+    "Replace it with a requirement to run a scanner before release",
+    "Refine the requirement into measurable, testable criteria, such as all user-supplied input being validated and database queries being parameterized"
+   ],
+   "answer": 3,
+   "explanation": "Requirements must be specific and measurable to derive meaningful test cases. Replacing it with a scanner requirement changes the control into an activity and does not define the expected security behavior.",
+   "trap": "The scanner replacement is tempting because it is easy to verify, but it measures activity rather than the security property needed.",
+   "hook": "If you can't measure it, you can't test it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0006",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Comparison",
+   "stem": "Which type of test case is designed to verify that the system does NOT allow behavior that violates a security requirement?",
+   "options": [
+    "Regression test case",
+    "Smoke test case",
+    "Negative (abuse or misuse) test case",
+    "Positive functional test case"
+   ],
+   "answer": 2,
+   "explanation": "Negative or abuse test cases attempt prohibited actions and confirm the system rejects them. Positive functional tests confirm that intended behavior works but do not show that misuse is blocked.",
+   "trap": "Positive functional tests are tempting because they validate requirements, but they only confirm allowed behavior.",
+   "hook": "Test the 'no' as hard as the 'yes'.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0007",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Judgment",
+   "stem": "A team has limited time and budget for security testing before a release. Which approach to the test strategy is MOST appropriate?",
+   "options": [
+    "Prioritize testing by risk, focusing on high-impact assets and the most likely attack paths",
+    "Test only the components that changed most recently in the final sprint",
+    "Test every feature equally to ensure fairness across components",
+    "Skip security testing for internal components because they are not exposed"
+   ],
+   "answer": 0,
+   "explanation": "Risk-based prioritization makes the best use of constrained resources and reflects due care. Testing only recent changes ignores high-risk components that were unchanged but still critical.",
+   "trap": "Testing only recent changes is tempting because it seems efficient, but it overlooks existing high-risk components and integration effects.",
+   "hook": "Spend test effort where risk lives.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0008",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Scenario",
+   "stem": "An organization uses an iterative delivery model with frequent releases. The security manager must design a test strategy that keeps pace without lowering assurance. Which approach is BEST?",
+   "options": [
+    "Run a single comprehensive security test phase at the end of the project",
+    "Perform security testing only after production deployment",
+    "Require manual penetration testing for every commit",
+    "Integrate automated security tests into the CI/CD pipeline and reserve deeper manual testing for high-risk changes"
+   ],
+   "answer": 3,
+   "explanation": "Automation in the pipeline gives fast, repeatable feedback while manual effort is focused where risk is highest. Manual testing of every commit is unsustainable and would block delivery.",
+   "trap": "Manual testing of every commit is tempting because it seems most thorough, but it is impractical and does not scale.",
+   "hook": "Automate the routine, hand-test the risky.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0009",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of defining entry and exit criteria in a security test plan?",
+   "options": [
+    "To determine which team members are responsible for fixing defects",
+    "To establish objective conditions for starting testing and for deciding when results are acceptable for release",
+    "To select the tools used for dynamic analysis",
+    "To document the threat actors the system must defend against"
+   ],
+   "answer": 1,
+   "explanation": "Entry and exit criteria provide objective gates, such as no open critical findings, supporting consistent go/no-go decisions. Assigning remediation owners is a separate planning concern and does not define readiness.",
+   "trap": "Assigning responsibility is tempting because test plans do cover roles, but that is not what entry and exit criteria are for.",
+   "hook": "Gates, not guesses.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0010",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Comparison",
+   "stem": "A security tester wants to verify that a user with a standard role cannot access an administrative function. Which requirement type is this test case MOST likely derived from?",
+   "options": [
+    "Availability requirement",
+    "Performance requirement",
+    "Authorization (access control) requirement",
+    "Data retention requirement"
+   ],
+   "answer": 2,
+   "explanation": "Confirming that a lower-privileged role is denied an administrative function validates authorization rules. Availability concerns uptime and resilience rather than who may perform an action.",
+   "trap": "Availability is tempting only because a denied request can look like a service failure, but the test concerns permission enforcement.",
+   "hook": "Role in, rights out: test the boundary.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0011",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Scenario",
+   "stem": "A test lead proposes using production customer data in the test environment to make security test cases more realistic. What should the security manager do FIRST?",
+   "options": [
+    "Approve the request because realistic data improves test quality",
+    "Permit it as long as testers sign a confidentiality agreement",
+    "Allow it if the test environment is on the internal network",
+    "Require that sensitive data be masked or replaced with synthetic data unless approved controls and legal justification exist"
+   ],
+   "answer": 3,
+   "explanation": "Test data should protect confidentiality and meet privacy and regulatory obligations, so masked or synthetic data is the default. A confidentiality agreement alone does not provide adequate technical or legal safeguards.",
+   "trap": "The confidentiality agreement is tempting because it appears to manage the risk, but it does not replace data protection controls.",
+   "hook": "Test with fake data, not real people.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d6-g0012",
+   "domain": 6,
+   "topic": "Test planning",
+   "tags": [
+    "Test planning"
+   ],
+   "style": "Judgment",
+   "stem": "A team finishes security testing and every planned test case passed. The security manager is asked whether the application is secure. Which response is MOST accurate?",
+   "options": [
+    "Passing tests are only meaningful if a scanner also reports zero findings",
+    "Passing tests show that the tested requirements were met, but they do not prove the absence of other vulnerabilities",
+    "The result is unreliable because testing can never provide any assurance",
+    "Passing all tests proves that the application has no vulnerabilities"
+   ],
+   "answer": 1,
+   "explanation": "Testing demonstrates conformance for the cases executed and cannot prove the absence of flaws, so results should be reported with their coverage and limits. Claiming proof of no vulnerabilities overstates what testing can show.",
+   "trap": "Claiming proof of no vulnerabilities is tempting because a fully passing suite feels conclusive.",
+   "hook": "Passing tests show presence of assurance, not absence of flaws.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0001",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Scenario",
+   "stem": "A development team has passed all functional tests and wants to push a release to production tonight. The security manager discovers that the release package has no verifiable integrity information. What should be done FIRST?",
+   "options": [
+    "Generate and verify a cryptographic hash and digital signature for the package before release approval",
+    "Proceed with deployment and run a vulnerability scan after release",
+    "Deploy only to a small subset of production users",
+    "Ask the operations team to document the package contents in the change ticket"
+   ],
+   "answer": 0,
+   "explanation": "Integrity of the release artifact must be established before deployment so tampering can be detected; signing and hash verification provide that assurance. Limiting deployment to a subset still exposes production to a potentially tampered package.",
+   "trap": "Deploying to a subset of users feels risk-reducing, but it still runs unverified code in production.",
+   "hook": "No signature, no ship.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0002",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Definition",
+   "stem": "Which practice BEST supports separation of duties in a secure release process?",
+   "options": [
+    "All team members share a single deployment account to simplify auditing",
+    "Developers who write code cannot promote it to production; a separate authorized role performs the deployment",
+    "The project manager approves and performs each deployment personally",
+    "Developers deploy their own code but a peer reviews the logs afterward"
+   ],
+   "answer": 1,
+   "explanation": "Separating the authors of code from those who release it prevents a single person from introducing and deploying unauthorized changes. Post-deployment log review is detective only and does not prevent misuse.",
+   "trap": "Peer log review sounds like oversight, but it is after the fact and does not separate the duties.",
+   "hook": "Those who build don't push.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0003",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Comparison",
+   "stem": "A release manager wants to reduce the risk that a new version will harm all users if it contains an undetected defect. Which deployment approach BEST addresses this concern?",
+   "options": [
+    "Big-bang release during a weekend maintenance window",
+    "Deploying directly to production and patching defects as reported",
+    "Canary release exposing the new version to a small percentage of traffic with monitoring and rollback criteria",
+    "Releasing only to the development environment and promoting without further testing"
+   ],
+   "answer": 2,
+   "explanation": "A canary release limits the blast radius and allows monitoring before wider rollout. A big-bang release, even in a maintenance window, exposes all users at once.",
+   "trap": "The weekend window seems to reduce impact, but all users are still affected if the release is faulty.",
+   "hook": "Test the water before the dive.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0004",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Scenario",
+   "stem": "Before a new application version is approved for production, the security manager finds that the build pipeline's service account has permanent administrative rights in the production environment. What is the BEST recommendation?",
+   "options": [
+    "Apply least privilege by granting the pipeline only the scoped, time-limited permissions needed for deployment",
+    "Rotate the account password every 90 days",
+    "Keep the access but enable additional logging on the account",
+    "Move the pipeline to a different server but retain the same permissions"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege reduces the damage if the pipeline or its credentials are compromised. Logging and rotation are useful but do not reduce the excessive standing permissions.",
+   "trap": "Extra logging looks like a control, but it detects abuse rather than limiting what the account can do.",
+   "hook": "Pipelines get passes, not master keys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0005",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of a rollback plan in release management?",
+   "options": [
+    "To document which features were removed from the product",
+    "To replace the need for testing before release",
+    "To transfer accountability for defects to the operations team",
+    "To restore a known good state quickly if the release causes failure or a security issue"
+   ],
+   "answer": 3,
+   "explanation": "A rollback plan enables rapid recovery to a trusted previous state, limiting impact. It does not substitute for testing, which is meant to prevent defects reaching production.",
+   "trap": "Some think a reliable rollback reduces the need for pre-release testing, but it is only a recovery control.",
+   "hook": "Plan the exit before you enter.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0006",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Judgment",
+   "stem": "An urgent security fix must be deployed outside the normal release schedule. Which action is MOST appropriate?",
+   "options": [
+    "Let the developer deploy the fix directly and record it later if time allows",
+    "Wait for the next scheduled release to ensure full process compliance",
+    "Bypass change management because the fix is security related",
+    "Follow the emergency change process with expedited approval, minimum necessary testing, and retrospective documentation review"
+   ],
+   "answer": 3,
+   "explanation": "Emergency change procedures balance urgency with accountability, preserving authorization and traceability. Waiting leaves a known vulnerability exposed, and bypassing the process removes oversight.",
+   "trap": "Bypassing change control seems justified by urgency, but it undermines accountability and can introduce new failures.",
+   "hook": "Fast is fine; unmanaged is not.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0007",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes blue-green deployment from rolling deployment?",
+   "options": [
+    "Blue-green switches traffic between two complete parallel environments, while rolling updates instances gradually within one environment",
+    "Blue-green is used only for databases, while rolling is used only for web servers",
+    "Blue-green updates servers one at a time, while rolling uses two identical environments",
+    "Blue-green requires no rollback capability, while rolling does"
+   ],
+   "answer": 0,
+   "explanation": "Blue-green maintains two full environments and cuts over traffic, giving a fast rollback by switching back. Rolling replaces instances incrementally in the same environment, so the options that reverse these are wrong.",
+   "trap": "The reversed description is tempting because the word rolling suggests gradual steps and blue-green is easily mixed up.",
+   "hook": "Blue-green swaps; rolling trickles.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0008",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Scenario",
+   "stem": "During pre-release review, a security manager finds that production database credentials are hard-coded in the deployment scripts stored in the repository. What should be done FIRST?",
+   "options": [
+    "Add a comment in the scripts warning that the credentials are sensitive",
+    "Restrict repository access to the deployment team and proceed",
+    "Remove the credentials from the scripts, rotate them as compromised, and move to a secrets management solution",
+    "Accept the risk because the repository is internal"
+   ],
+   "answer": 2,
+   "explanation": "Credentials committed to a repository must be considered exposed, so they should be rotated and managed through a secrets store. Restricting access does not undo exposure already present in history or clones.",
+   "trap": "Restricting repository access feels sufficient, but the credentials remain valid and visible in history.",
+   "hook": "Committed secrets are spent secrets.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0009",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Definition",
+   "stem": "A team plans to release software to customers and wants them to be able to confirm that the downloaded installer came from the vendor and was not altered. Which control BEST meets this need?",
+   "options": [
+    "Compressing the installer with a password-protected archive",
+    "Code signing with the vendor's private key and a certificate customers can validate",
+    "Publishing the installer on an HTTP site with a version number",
+    "Emailing customers a description of the installer's file size"
+   ],
+   "answer": 1,
+   "explanation": "Code signing provides both origin authentication and integrity verification through a trusted certificate chain. A password-protected archive offers confidentiality at best and does not prove who produced the file.",
+   "trap": "Password-protected archives seem secure, but they do not authenticate the publisher or reliably show tampering.",
+   "hook": "Sign it so they can trust it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "csslp-d7-g0010",
+   "domain": 7,
+   "topic": "Secure deployment and release management",
+   "tags": [
+    "Secure deployment and release management"
+   ],
+   "style": "Judgment",
+   "stem": "Which item is MOST important to verify before approving a production release from a security governance standpoint?",
+   "options": [
+    "That required security testing results and findings have been reviewed, and any residual risk has been formally accepted by the appropriate owner",
+    "That the development team has completed all of its sprint tasks",
+    "That the release has the latest user interface design approved by marketing",
+    "That the release date aligns with the quarterly business newsletter"
+   ],
+   "answer": 0,
+   "explanation": "Release approval should depend on evidence that security requirements were met and that remaining risk is knowingly accepted by an accountable owner. Sprint completion shows delivery progress, not security readiness.",
+   "trap": "Sprint completion looks like a readiness signal, but it says nothing about whether security criteria were satisfied.",
+   "hook": "Ship on evidence, not on enthusiasm.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

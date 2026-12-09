@@ -2,5 +2,2274 @@
  "bank": "aaia-public",
  "name": "Original AAIA practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "aaia-d1-g0001",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's business units have independently adopted several AI tools, and no one is clearly accountable for AI outcomes. The CEO asks the IS auditor what the board should do FIRST to establish effective AI governance. Which recommendation is BEST?",
+   "options": [
+    "Standardize on a single AI vendor to reduce the number of tools in use",
+    "Commission a technical review of every model's architecture and training data",
+    "Define an AI governance structure with clear roles and accountability, aligned to business strategy and risk appetite",
+    "Draft detailed model validation procedures for the data science teams"
+   ],
+   "answer": 2,
+   "explanation": "Governance begins with defined accountability and decision rights tied to strategy and risk appetite; technical and procedural controls then follow from that. A technical review of models addresses symptoms without establishing who owns decisions and risk.",
+   "trap": "Candidates choose the technical model review because it feels thorough, but it skips the governance foundation of ownership and risk appetite.",
+   "hook": "Owners and appetite first, controls second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0002",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Judgment",
+   "stem": "During an audit of AI governance, the IS auditor finds that an AI steering committee exists but its charter does not define decision rights or escalation criteria. What is the MOST significant risk this creates?",
+   "options": [
+    "The committee may meet less often than the project teams would prefer",
+    "The organization may be unable to negotiate favorable licensing terms",
+    "Model documentation may use inconsistent formatting across departments",
+    "High-risk AI decisions may be made inconsistently or without appropriate authority and oversight"
+   ],
+   "answer": 3,
+   "explanation": "Without defined decision rights and escalation paths, accountability is ambiguous and significant AI risks may go unreviewed or be approved by the wrong people. Formatting and meeting cadence are secondary concerns.",
+   "trap": "Documentation inconsistency seems like a natural audit finding, but it is a minor operational issue compared with unclear authority over risk decisions.",
+   "hook": "A committee without decision rights is a discussion club.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0003",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary purpose of an AI governance framework?",
+   "options": [
+    "To transfer accountability for AI outcomes to the technology vendor",
+    "To ensure AI use is directed and controlled in line with organizational objectives, risk appetite and stakeholder expectations",
+    "To guarantee that no AI system will ever produce an incorrect output",
+    "To specify the technical algorithms approved for use in production systems"
+   ],
+   "answer": 1,
+   "explanation": "Governance provides direction, oversight and accountability so AI supports objectives within acceptable risk. It cannot guarantee error-free output, and accountability cannot be fully transferred to a vendor.",
+   "trap": "The technical-standards option is tempting because AI seems like a technical topic, but governance is about direction and accountability rather than algorithm selection.",
+   "hook": "Governance steers; it does not code.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0004",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer's data science team wants to deploy a customer-scoring model that affects credit offers. The model has passed all technical tests. Under a sound AI operating model, who should ultimately be accountable for accepting the residual risk of deploying it?",
+   "options": [
+    "The business owner of the process the model supports, within risk appetite set by senior management",
+    "The IT help desk that will support the production system",
+    "The internal audit function that reviewed the model",
+    "The data scientist who built the model"
+   ],
+   "answer": 0,
+   "explanation": "Risk acceptance belongs to the business owner who benefits from and is accountable for the outcome, within the risk appetite set by management. Auditors provide independent assurance and must not own or accept risk.",
+   "trap": "Candidates select the data scientist because they know the model best, but expertise in building is not the same as accountability for business risk.",
+   "hook": "Builders build; owners own the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0005",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes the role of the board from the role of management in AI governance?",
+   "options": [
+    "The board performs model validation while management monitors regulatory changes",
+    "The board approves each individual AI use case while management only records the decisions",
+    "The board provides oversight and approves risk appetite and strategic direction, while management implements and operates AI controls",
+    "The board selects the machine learning tools while management approves the budget"
+   ],
+   "answer": 2,
+   "explanation": "Boards oversee and set direction and risk appetite; management executes and operates the controls. Approving every use case or validating models would blur oversight with operational duties.",
+   "trap": "Approving every use case sounds like strong oversight, but it pulls the board into management's operational role.",
+   "hook": "Board steers, management rows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0006",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Judgment",
+   "stem": "An organization is establishing an AI governance operating model. The IS auditor is asked which design feature would MOST help ensure independence in the oversight of high-risk AI systems. What should the auditor recommend?",
+   "options": [
+    "A second-line risk function that reviews and challenges AI systems separately from the teams that develop and run them",
+    "Allowing each development team to review its own models using agreed checklists",
+    "Assigning oversight to the vendor that supplied the AI platform",
+    "Rotating all oversight duties among developers each quarter"
+   ],
+   "answer": 0,
+   "explanation": "Independent challenge from a function separate from builders and operators is the core of effective oversight. Self-review and vendor review lack the independence needed, even if checklists are used.",
+   "trap": "Self-review with checklists seems efficient and controlled, but it leaves the same people judging their own work.",
+   "hook": "No one grades their own model.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0007",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Process",
+   "stem": "A company's executives want to adopt a generative AI assistant quickly. The IS auditor learns there is no inventory of AI systems in use across the enterprise. What should the auditor recommend FIRST?",
+   "options": [
+    "Require every employee to complete advanced machine learning training",
+    "Block all generative AI tools at the network perimeter permanently",
+    "Implement continuous automated bias testing on all systems",
+    "Establish an inventory of AI systems and classify them by risk so governance can be applied proportionately"
+   ],
+   "answer": 3,
+   "explanation": "An inventory with risk classification is the basis for proportionate governance because unknown AI uses cannot be governed. Blanket blocking ignores business objectives and bias testing cannot be targeted without knowing what exists.",
+   "trap": "Blocking everything feels like the safest control, but it conflicts with business objectives and does not create visibility.",
+   "hook": "You can't govern what you haven't counted.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0008",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Scenario",
+   "stem": "The IS auditor reviews an RACI chart for AI model lifecycle management. Which finding represents the GREATEST governance weakness?",
+   "options": [
+    "The compliance team is consulted on regulatory matters",
+    "The same individual is listed as both the approver and the developer of a high-risk model",
+    "Several informed parties are listed for low-risk model changes",
+    "Model monitoring is assigned to an operations team"
+   ],
+   "answer": 1,
+   "explanation": "A single person developing and approving a high-risk model removes segregation of duties and independent challenge. The other items are normal and appropriate role assignments.",
+   "trap": "Candidates may flag the many informed parties as excessive, but communication breadth is not a control failure the way lack of segregation is.",
+   "hook": "Developer and approver in one chair is no control at all.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0009",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important input when an organization defines the escalation thresholds for its AI governance committee?",
+   "options": [
+    "The computing capacity available for model training",
+    "The number of data scientists employed by the organization",
+    "The vendor's recommended default settings",
+    "The organization's approved risk appetite and tolerance for AI-related impacts"
+   ],
+   "answer": 3,
+   "explanation": "Escalation thresholds should reflect how much risk the organization is willing to accept, which is expressed in its risk appetite and tolerance. Capacity, headcount and vendor defaults do not reflect organizational risk tolerance.",
+   "trap": "Vendor defaults appear convenient and standardized, but they are not tailored to the organization's own risk appetite.",
+   "hook": "Thresholds follow appetite.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0010",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's AI governance policy was approved two years ago and has not been revisited, while the bank has since deployed several new AI use cases. What is the BEST action for the IS auditor to recommend?",
+   "options": [
+    "Let each business unit maintain its own separate policy",
+    "Retain the policy unchanged because it was formally approved by the board",
+    "Review and update the policy periodically and when significant changes in AI use, regulation or risk occur",
+    "Replace the policy with the vendor's published guidelines"
+   ],
+   "answer": 2,
+   "explanation": "Governance policies must evolve with the organization's AI use, risk profile and regulatory environment, so a trigger-based and periodic review is appropriate. Approval alone does not keep a policy current, and separate unit policies fragment accountability.",
+   "trap": "Keeping the approved policy seems to respect board authority, but a stale policy leaves new risks ungoverned.",
+   "hook": "A policy that never changes is already out of date.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0011",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST describes the difference between a centralized and a federated AI governance operating model?",
+   "options": [
+    "Centralized applies only to generative AI, while federated applies only to predictive models",
+    "Centralized places decision authority in one enterprise body, while federated shares responsibility between a central function and business units within common standards",
+    "Centralized relies on external auditors, while federated relies on internal staff",
+    "Centralized lets each business unit set its own AI standards, while federated uses one enterprise body for all decisions"
+   ],
+   "answer": 1,
+   "explanation": "A centralized model concentrates authority, whereas a federated model balances central standards with local ownership and execution. The reversed description is a common error.",
+   "trap": "The reversed definition is tempting because \"federated\" is easily confused with independent local autonomy without common standards.",
+   "hook": "Federated means shared power under common rules.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0012",
+   "domain": 1,
+   "topic": "AI governance frameworks and operating models",
+   "tags": [
+    "AI governance frameworks and operating models"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor finds that an AI system supporting hiring decisions was approved by the CIO alone, without involvement from legal, HR or risk functions. Which governance improvement would BEST address this weakness?",
+   "options": [
+    "Require cross-functional review and approval of high-impact AI use cases before deployment",
+    "Require the CIO to sign off on all future AI projects personally",
+    "Reduce the number of people with access to the model's documentation",
+    "Move the system to a different hosting provider"
+   ],
+   "answer": 0,
+   "explanation": "High-impact use cases such as hiring carry legal, ethical and operational risk that needs multidisciplinary review before approval. Putting more reliance on a single executive repeats the weakness.",
+   "trap": "Further CIO sign-off appears to strengthen accountability, but it keeps decision-making siloed and ignores legal and HR risk perspectives.",
+   "hook": "High-impact AI needs many eyes before go-live.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0013",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's executive team wants to launch several generative AI initiatives this year. An IS auditor reviewing the AI program finds that projects were approved by individual business units without reference to the enterprise strategy. What should the auditor recommend FIRST?",
+   "options": [
+    "Perform a technical vulnerability assessment of every deployed AI model",
+    "Establish an AI governance framework that requires each initiative to be mapped to strategic objectives and approved against defined risk appetite",
+    "Standardize on a single AI vendor platform to reduce integration costs",
+    "Require each business unit to document its model training datasets"
+   ],
+   "answer": 1,
+   "explanation": "The root issue is the lack of governance linking AI initiatives to enterprise strategy and risk appetite, so a governance framework with strategic alignment and approval criteria is the foundational fix. Technical assessments or documentation address symptoms and do not ensure initiatives support business objectives.",
+   "trap": "Many choose the technical vulnerability assessment because it feels rigorous, but it does not address the missing strategic alignment.",
+   "hook": "Align first, then assess: governance before technology.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0014",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of defining an AI risk appetite statement?",
+   "options": [
+    "To assign accountability for incident response on AI systems",
+    "To specify the technical thresholds for model accuracy in each system",
+    "To set the level and types of AI-related risk the organization is willing to accept in pursuit of its objectives",
+    "To list every AI risk identified in the organization's risk register"
+   ],
+   "answer": 2,
+   "explanation": "Risk appetite expresses the amount and type of risk the organization is willing to accept to achieve its objectives, giving direction to AI decisions. A risk register is an inventory of identified risks, not a statement of acceptable exposure.",
+   "trap": "The risk register option is tempting because it is also risk-related, but it records risks rather than defining acceptable levels.",
+   "hook": "Appetite is how much risk you will accept, not a list of risks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0015",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's board has stated a low appetite for regulatory and reputational risk. Management proposes an AI-driven credit-decisioning tool that would automate approvals with no human review to maximize speed. What should the IS auditor recommend?",
+   "options": [
+    "Approve the tool because speed supports the revenue objective",
+    "Proceed with deployment and rely on post-implementation monitoring to detect issues",
+    "Transfer all risk by purchasing cyber insurance and proceeding as planned",
+    "Redesign the proposal so that the level of automation and human oversight is consistent with the board's stated risk appetite before approval"
+   ],
+   "answer": 3,
+   "explanation": "Initiatives must operate within approved risk appetite, so the design should be adjusted, for example with human oversight of high-impact decisions, before approval. Monitoring after deployment is detective and does not bring the initiative within appetite beforehand.",
+   "trap": "Post-implementation monitoring seems prudent, but it accepts exposure that exceeds appetite instead of preventing it.",
+   "hook": "Appetite sets the guardrails before launch, not after.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0016",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important consideration when determining whether an AI initiative aligns with enterprise strategy?",
+   "options": [
+    "The initiative demonstrably supports defined business objectives and has measurable outcomes tied to them",
+    "The initiative has a lower cost than comparable projects",
+    "The initiative has been endorsed by the data science team",
+    "The initiative uses the most advanced model architecture available"
+   ],
+   "answer": 0,
+   "explanation": "Alignment means the initiative contributes to stated business objectives with measurable results. Technical sophistication or low cost does not show that it serves the strategy.",
+   "trap": "Advanced technology appeals because it signals innovation, but innovation without a business objective is not alignment.",
+   "hook": "No objective, no alignment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0017",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Process",
+   "stem": "An IS auditor is asked to evaluate whether an organization's AI strategy is aligned with enterprise objectives. Which of the following audit procedures would provide the BEST evidence?",
+   "options": [
+    "Interview the data science team about the models in use",
+    "Trace a sample of AI initiatives to documented strategic objectives, approval records and defined success metrics",
+    "Review the vendor contracts for AI service providers",
+    "Compare the AI budget with that of industry peers"
+   ],
+   "answer": 1,
+   "explanation": "Tracing initiatives to strategic objectives, approvals and metrics gives direct, verifiable evidence of alignment. Interviews are weaker evidence and do not confirm formal linkage.",
+   "trap": "Interviews are easy to obtain and feel informative, but they are less reliable than documented traceability.",
+   "hook": "Trace it to the strategy, or it is not aligned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0018",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes risk appetite from risk tolerance in the context of AI governance?",
+   "options": [
+    "Appetite is the broad level of risk the organization will accept to meet objectives, while tolerance is the acceptable deviation from that level for specific objectives",
+    "Appetite is set by the data science team, while tolerance is set by the board",
+    "Appetite is measured after incidents, while tolerance is set before deployment",
+    "Appetite applies only to technical risks, while tolerance applies to business risks"
+   ],
+   "answer": 0,
+   "explanation": "Risk appetite is the broad, strategic level of risk accepted, and tolerance is the acceptable variation around it for particular objectives or metrics. Neither is limited to technical or business risks, and both are set by leadership in advance.",
+   "trap": "The ownership option is tempting because it sounds structured, but the board and senior management own appetite, not the technical team.",
+   "hook": "Appetite is the target; tolerance is the allowed wobble.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0019",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "A manufacturer's AI steering committee notices that several approved AI projects have unclear benefits and no owners, and funding continues each quarter. Which of the following would BEST improve alignment with enterprise objectives?",
+   "options": [
+    "Increase the budget for the data science team",
+    "Replace the steering committee with a technical review board",
+    "Implement a portfolio management process with defined business owners, benefit metrics and periodic review of continued funding",
+    "Require that all projects use open-source models"
+   ],
+   "answer": 2,
+   "explanation": "Portfolio management with ownership, benefit metrics and periodic reviews ensures funding follows value and strategic fit. A technical board would shift focus away from business alignment.",
+   "trap": "Increasing the data science budget appears supportive of AI, but it adds spending without accountability for outcomes.",
+   "hook": "Own it, measure it, or defund it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0020",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's management wants to deploy an AI model for fraud detection. The model's expected residual risk is above the board-approved risk appetite, but the business case is strong. What should the risk committee do?",
+   "options": [
+    "Approve the model because the business case is strong",
+    "Reject all AI initiatives until risk is eliminated",
+    "Delegate the decision to the model developers",
+    "Require additional controls or design changes to reduce residual risk within appetite, or obtain formal acceptance from the appropriate authority for a documented exception"
+   ],
+   "answer": 3,
+   "explanation": "Residual risk above appetite must be treated with further controls or escalated for formal, documented exception by those with authority. A strong business case does not override appetite on its own.",
+   "trap": "Approving based on the business case is tempting because value is real, but it bypasses the governance process for exceeding appetite.",
+   "hook": "Over appetite? Treat it or escalate it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0021",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following should be the PRIMARY input when an organization develops its AI strategy?",
+   "options": [
+    "The skills currently held by the IT department",
+    "The enterprise's business strategy, objectives and risk appetite",
+    "The capabilities of available AI tools",
+    "Competitors' published AI announcements"
+   ],
+   "answer": 1,
+   "explanation": "An AI strategy should be derived from business strategy and constrained by risk appetite so that AI serves the enterprise's goals. Tool capabilities or competitor actions may inform it but should not drive it.",
+   "trap": "Competitor announcements create urgency, yet copying them can lead to initiatives that do not fit the organization's own objectives.",
+   "hook": "Strategy pulls technology, not the reverse.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0022",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Scenario",
+   "stem": "A company's executive sponsor pushes to deploy a generative AI assistant quickly to avoid falling behind competitors. The enterprise has no defined position on acceptable AI risk. What should the IS auditor advise management to do FIRST?",
+   "options": [
+    "Define and obtain board approval of AI-related risk appetite and objectives to guide which use cases proceed",
+    "Ban employees from using any generative AI tools",
+    "Wait until regulators publish detailed AI rules",
+    "Launch a pilot immediately to learn from real usage"
+   ],
+   "answer": 0,
+   "explanation": "Without a defined appetite, decisions about use cases cannot be evaluated consistently, so defining it comes first. A pilot without guardrails may create exposures that the organization has not agreed to accept.",
+   "trap": "A pilot sounds low-risk and agile, but without an agreed appetite there is no basis to judge whether its risks are acceptable.",
+   "hook": "Set the boundaries before you run the pilot.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0023",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the BEST indicator that AI governance is effectively aligned with enterprise objectives?",
+   "options": [
+    "The number of AI models in production has increased",
+    "The AI policy was reviewed by the legal department",
+    "Key AI risk and performance metrics are reported to senior management and the board and are linked to strategic goals",
+    "All AI models have passed a technical accuracy test"
+   ],
+   "answer": 2,
+   "explanation": "Reporting metrics linked to strategic goals to leadership shows that AI is being steered and overseen in relation to objectives. Model count or accuracy testing does not show strategic linkage.",
+   "trap": "Accuracy testing feels like proof of quality, but a model can be accurate and still not serve any business objective.",
+   "hook": "If the board cannot see it tied to goals, it is not governed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0024",
+   "domain": 1,
+   "topic": "AI strategy alignment with enterprise objectives and risk appetite",
+   "tags": [
+    "AI strategy alignment with enterprise objectives and risk appetite"
+   ],
+   "style": "Comparison",
+   "stem": "An organization is comparing two approaches to AI oversight. Approach 1 lets each business unit set its own AI risk thresholds. Approach 2 applies an enterprise-wide risk appetite with defined business-unit tolerances. Which of the following is the PRIMARY advantage of Approach 2?",
+   "options": [
+    "Faster deployment of AI in every business unit",
+    "Lower licensing costs for AI tools",
+    "Elimination of the need for risk assessments",
+    "Consistent risk-taking across the enterprise that is aligned with overall objectives"
+   ],
+   "answer": 3,
+   "explanation": "An enterprise-wide appetite with unit-level tolerances keeps risk-taking consistent and aggregated against the organization's objectives. It does not remove the need for assessments or guarantee speed.",
+   "trap": "Faster deployment is tempting because local autonomy seems quicker, but that describes Approach 1 and it risks inconsistent exposure.",
+   "hook": "One appetite, many tolerances.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0025",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Scenario",
+   "stem": "An internal audit team discovers that employees across several business units are using public generative AI tools to summarize customer contracts. No AI acceptable use policy exists. What should the IS auditor recommend FIRST?",
+   "options": [
+    "Block all generative AI domains at the network perimeter immediately and permanently",
+    "Require each business unit to perform its own vendor assessment of the tools it uses",
+    "Commission a technical penetration test of the public AI tools being used",
+    "Establish an interim acceptable use directive approved by management that defines permitted tools and prohibited data types, pending a full policy"
+   ],
+   "answer": 3,
+   "explanation": "An interim, management-approved directive quickly establishes governance and limits data exposure while the full policy is developed. A permanent blanket block is a reactive technical control that ignores business value and risk appetite, and does not create governance.",
+   "trap": "Blocking all AI domains feels decisive and fast, but it is a technical fix that bypasses governance and business objectives.",
+   "hook": "Govern first, then restrict: rules before blocks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0026",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of an AI acceptable use policy?",
+   "options": [
+    "To document the technical architecture and model training parameters of each AI system",
+    "To define permitted and prohibited uses of AI systems, data handling expectations and accountability for users in alignment with organizational risk appetite",
+    "To specify the detailed procedures for retraining and deploying machine learning models",
+    "To establish the legal liability limits between the organization and its AI vendors"
+   ],
+   "answer": 1,
+   "explanation": "An acceptable use policy sets behavioral expectations and boundaries for users, tied to risk appetite. Technical documentation and procedures belong in standards, procedures and design records, not the policy itself.",
+   "trap": "Candidates choose the technical documentation option because AI seems to demand technical specifics, but policies state intent and boundaries, not implementation.",
+   "hook": "Policy says what and who; procedures say how.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0027",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's AI policy states that all AI systems must be explainable to affected individuals. A data science team proposes deploying a highly accurate but opaque model for credit decisions. What should the IS auditor recommend?",
+   "options": [
+    "Require the proposal to go through the defined exception or risk acceptance process with senior management approval, or select an alternative that meets the policy",
+    "Approve the deployment because accuracy is the primary measure of model value",
+    "Amend the policy immediately to remove the explainability requirement",
+    "Allow deployment and have the team document explainability after go-live"
+   ],
+   "answer": 0,
+   "explanation": "Deviations from policy must follow a formal exception process with accountable risk acceptance. Retroactively changing the policy or deferring compliance undermines governance integrity.",
+   "trap": "Accuracy-first reasoning is tempting because it supports business results, but it ignores that the policy is the approved risk position.",
+   "hook": "Policy bends only through approved exceptions.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0028",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Judgment",
+   "stem": "What is the MOST important factor in ensuring that an AI acceptable use policy is effective across the organization?",
+   "options": [
+    "Distribution of the policy only to the IT and data science departments",
+    "Inclusion of detailed technical specifications for each approved AI tool",
+    "Senior management endorsement combined with communication and training that make expectations clear to all users",
+    "Annual review by external legal counsel only"
+   ],
+   "answer": 2,
+   "explanation": "Effectiveness depends on visible leadership commitment and user awareness across the entire organization. Limiting distribution to technical teams leaves most AI users unaware of their obligations.",
+   "trap": "Restricting the policy to IT and data science seems logical because they build AI, yet most misuse occurs among general business users.",
+   "hook": "A policy nobody knows is a policy nobody follows.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0029",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes an AI standard from an AI policy?",
+   "options": [
+    "A standard specifies mandatory, measurable requirements that support the policy, while the policy states high-level management intent",
+    "A standard is approved by users, while a policy is approved by IT staff",
+    "A standard is optional guidance, while a policy is mandatory",
+    "A standard describes step-by-step tasks, while a policy defines technical configurations"
+   ],
+   "answer": 0,
+   "explanation": "Policies express high-level management intent; standards translate it into mandatory, specific requirements. Step-by-step tasks describe procedures, and optional advice describes guidelines.",
+   "trap": "Many confuse standards with procedures because both are more detailed than policy, but procedures give steps while standards give required criteria.",
+   "hook": "Policy intends, standard specifies, procedure instructs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0030",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, an IS auditor finds that the AI policy was approved three years ago and has not been updated, although the organization has since adopted several generative AI tools and new regulations have emerged. What is the auditor's BEST recommendation?",
+   "options": [
+    "Wait until a regulator formally requests an update before revising the policy",
+    "Replace the policy with the vendor's published terms of use",
+    "Establish a periodic and event-triggered policy review process with defined ownership and approval",
+    "Delegate policy changes to individual project managers as tools are adopted"
+   ],
+   "answer": 2,
+   "explanation": "A defined review cycle with owners keeps policy aligned with changing technology, laws and risk. Relying on vendor terms or project-level changes yields inconsistent coverage and no organizational accountability.",
+   "trap": "Vendor terms look like ready-made rules, but they protect the vendor and do not reflect the organization's risk appetite.",
+   "hook": "Stale policy is hidden risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0031",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Judgment",
+   "stem": "A marketing department wants to use a third-party generative AI service that retains prompts for model improvement. Which action should the risk manager take FIRST?",
+   "options": [
+    "Instruct the department to use personal accounts to avoid corporate liability",
+    "Assess the use case against the AI policy and classify the data that would be entered to determine the risk",
+    "Sign the vendor agreement to avoid delaying the campaign",
+    "Ask the vendor to confirm the model is free of bias"
+   ],
+   "answer": 1,
+   "explanation": "Evaluating the use case and data classification against policy establishes the actual risk and drives subsequent decisions on controls or contract terms. Using personal accounts creates shadow IT and removes oversight.",
+   "trap": "Contract negotiation seems like the natural next step, but it should follow risk assessment of the use case and data.",
+   "hook": "Know the data before you sign the deal.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0032",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST appropriate way for an AI policy to address the risk of employees entering confidential data into external AI tools?",
+   "options": [
+    "Rely on the AI vendor's privacy statement to protect all inputs",
+    "State that employees should use good judgment when handling data",
+    "Prohibit all use of AI regardless of business need",
+    "Define data classification rules specifying which data types may never be entered into unapproved AI tools, supported by monitoring and training"
+   ],
+   "answer": 3,
+   "explanation": "Clear classification-based rules, reinforced by awareness and monitoring, give users actionable limits. A vague call for judgment is unenforceable, and a total prohibition ignores business objectives.",
+   "trap": "Relying on good judgment sounds flexible, but it gives auditors nothing measurable to test and users nothing concrete to follow.",
+   "hook": "Name the data, not just the danger.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0033",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST demonstrates that AI governance is aligned with the organization's risk appetite?",
+   "options": [
+    "A requirement that all AI projects use the same vendor",
+    "Quarterly reports on the number of AI models trained",
+    "Approval criteria for AI use cases that tier required controls according to risk level and are approved by senior management",
+    "A list of every AI tool currently deployed in the organization"
+   ],
+   "answer": 2,
+   "explanation": "Risk-tiered approval criteria endorsed by leadership translate risk appetite into decisions about what is permitted and what controls apply. An inventory is useful but does not express appetite.",
+   "trap": "An AI inventory is a valuable control, so it is tempting, but it records what exists rather than defining acceptable risk.",
+   "hook": "Appetite becomes real when it sets thresholds.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0034",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor reviewing AI governance finds that the acceptable use policy is well written, but there is no mechanism to detect unapproved AI tool usage. What is the auditor's MOST significant concern?",
+   "options": [
+    "Employees have not been surveyed about their AI preferences",
+    "The policy wording is longer than industry norms",
+    "The policy references AI concepts that are not yet widely adopted",
+    "The organization cannot assess policy compliance or enforce it, so risk from shadow AI may be unmanaged"
+   ],
+   "answer": 3,
+   "explanation": "Without detection and monitoring, compliance cannot be verified and violations go unaddressed, leaving shadow AI risk unmanaged. Wording length and user preferences do not affect control effectiveness.",
+   "trap": "Policy quality draws attention first, but a good policy without compliance monitoring provides little assurance.",
+   "hook": "A rule you cannot monitor is a wish.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0035",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Process",
+   "stem": "Which of the following should be defined FIRST when establishing an organizational approach to governing AI use?",
+   "options": [
+    "Roles, accountability and decision rights for AI oversight, aligned with business strategy and risk appetite",
+    "The technical monitoring tools to be deployed",
+    "The list of specific AI vendors to be approved",
+    "The training schedule for data scientists"
+   ],
+   "answer": 0,
+   "explanation": "Governance begins with clear accountability and decision rights so later choices on tools, vendors and controls have authority and direction. Selecting vendors or tools first risks misaligned and unaccountable decisions.",
+   "trap": "Vendor and tool selection feels like concrete progress, but without defined accountability those choices lack governance authority.",
+   "hook": "Owners before tools.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d1-g0036",
+   "domain": 1,
+   "topic": "AI policies",
+   "tags": [
+    "AI policies"
+   ],
+   "style": "Scenario",
+   "stem": "A company's AI policy permits employees to use approved AI tools for drafting content but requires human review before external release. An auditor finds that review is frequently skipped due to time pressure. Which action BEST addresses the root cause?",
+   "options": [
+    "Remove the review requirement to improve productivity",
+    "Embed the review requirement into the content workflow as a mandatory approval step with defined accountability",
+    "Send a reminder email to all employees about the policy",
+    "Discipline the employees found skipping the review"
+   ],
+   "answer": 1,
+   "explanation": "Building review into the workflow makes compliance part of the process and assigns accountability, addressing why the control fails. Reminders and discipline treat symptoms without removing the process gap.",
+   "trap": "Disciplinary action appears to enforce the policy, but it does not fix a process that makes compliance difficult.",
+   "hook": "Make the right way the built-in way.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0001",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's data science team has built a promising AI model to predict customer churn and wants to move directly into development. As the IS auditor reviewing the design phase, which of the following should be confirmed FIRST?",
+   "options": [
+    "The training dataset has been fully cleansed and labeled for model development",
+    "The model architecture has been benchmarked against alternative algorithms",
+    "The business case defines the problem, intended use, success criteria and risk appetite for the AI system",
+    "The production environment has sufficient compute capacity for expected inference loads"
+   ],
+   "answer": 2,
+   "explanation": "A documented business case with intended use, success criteria and risk tolerance anchors every later lifecycle decision. Data cleansing is important but premature if the objective and acceptable risk are not defined.",
+   "trap": "Candidates pick data preparation because it feels like the most concrete early task, but it is meaningless without an approved purpose.",
+   "hook": "Purpose before pipeline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0002",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Judgment",
+   "stem": "During an audit of an AI lifecycle, the auditor finds that a model moved from testing to production based only on the data science team's accuracy report. Which control gap is MOST significant?",
+   "options": [
+    "No independent approval gate with risk, compliance and business owner sign-off before deployment",
+    "The model documentation was written by the same team that built it",
+    "The accuracy metric was not compared with industry competitors",
+    "The testing was performed in a non-production environment"
+   ],
+   "answer": 0,
+   "explanation": "Promotion to production needs a formal, independent go/no-go decision involving accountable owners. Documentation authorship is a weakness but is secondary to the missing governance gate.",
+   "trap": "Many choose the documentation authorship issue because it signals self-review, but it does not address the absent deployment authorization.",
+   "hook": "No sign-off, no go-live.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0003",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes model drift monitoring as part of AI operations?",
+   "options": [
+    "Scanning of model code repositories for security vulnerabilities",
+    "Periodic review of vendor contracts for AI service providers",
+    "A one-time validation of model accuracy before deployment",
+    "Ongoing comparison of production input data and model performance against baselines to detect degradation"
+   ],
+   "answer": 3,
+   "explanation": "Drift monitoring tracks shifts in input data distributions and performance over time against established baselines. A pre-deployment validation is point-in-time and cannot detect post-deployment degradation.",
+   "trap": "Pre-deployment validation seems like a quality check, but it cannot reveal change that occurs after release.",
+   "hook": "Models age in production.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0004",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's credit scoring model has been in production for two years. Monitoring shows the population of applicants has changed significantly due to a new market segment. What should the AI risk manager do FIRST?",
+   "options": [
+    "Continue operating the model until a customer complaint is received",
+    "Assess the impact on model performance and risk, then decide whether revalidation or retraining is required",
+    "Immediately retrain the model using the most recent applicant data",
+    "Replace the model with a vendor solution"
+   ],
+   "answer": 1,
+   "explanation": "A structured impact assessment determines whether the change is material and which response is proportionate. Retraining immediately skips validation and change control and may introduce new risk.",
+   "trap": "Retraining feels like the direct technical fix, but acting before assessing impact bypasses governance.",
+   "hook": "Assess, then act.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0005",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following is the MOST important consideration when an organization plans to retire an AI system?",
+   "options": [
+    "Reducing infrastructure costs as quickly as possible",
+    "Notifying the vendor to stop invoicing",
+    "Determining retention, archival and secure disposal of the model, training data, logs and outputs in line with legal and policy requirements",
+    "Reassigning the data science staff to new projects"
+   ],
+   "answer": 2,
+   "explanation": "Retirement must address data, model artifacts and decision records, including legal retention and privacy obligations. Cost savings are a benefit but do not manage the residual risk.",
+   "trap": "Cost reduction is the visible business driver of decommissioning, which makes it tempting over the less obvious data obligations.",
+   "hook": "Retire the system, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0006",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes model validation from model monitoring in the AI lifecycle?",
+   "options": [
+    "Validation focuses on cost, while monitoring focuses on security",
+    "Validation evaluates fitness for intended use at defined points, while monitoring continuously tracks behavior in production",
+    "Validation occurs only in production, while monitoring occurs only during development",
+    "Validation is performed by end users, while monitoring is performed by regulators"
+   ],
+   "answer": 1,
+   "explanation": "Validation provides independent assurance at gates such as before deployment or after major change, whereas monitoring is continuous operational oversight. The distractors misassign timing and responsibility.",
+   "trap": "Candidates blur the two because both measure performance, overlooking the difference in timing and purpose.",
+   "hook": "Validate at the gate, monitor on the road.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0007",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Judgment",
+   "stem": "An auditor discovers that a production AI model was retrained last month by an engineer who pushed the new version without a change request. What is the BEST recommendation?",
+   "options": [
+    "Require AI model changes, including retraining, to follow formal change management with testing, approval and versioning",
+    "Restrict retraining to the most senior engineer on the team",
+    "Increase the frequency of accuracy reporting to management",
+    "Add a note about the retrained model to the next annual review"
+   ],
+   "answer": 0,
+   "explanation": "Retraining alters system behavior and must be governed like any material change, with traceable versions and approvals. More reporting detects issues but does not prevent unauthorized changes.",
+   "trap": "Increased reporting appears to improve oversight, yet it is detective only and leaves the uncontrolled process in place.",
+   "hook": "Retraining is a change, not a tweak.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0008",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer deploys a third-party AI recommendation service. The vendor releases a major model update with little notice. Which action BEST manages the lifecycle risk?",
+   "options": [
+    "Accept all vendor updates automatically since the vendor is responsible for quality",
+    "Freeze the model version permanently and decline all updates",
+    "Build an identical model in-house immediately",
+    "Establish contract and governance requirements for update notification, testing and rollback rights before adopting new versions"
+   ],
+   "answer": 3,
+   "explanation": "The organization remains accountable for outcomes, so it needs notice, testing and rollback terms to control third-party changes. Permanent freezing ignores security and performance fixes and creates different risk.",
+   "trap": "Assuming the vendor is fully responsible is tempting, but accountability for business use cannot be outsourced.",
+   "hook": "You can outsource the model, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0009",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Process",
+   "stem": "During the development phase of an AI system, which activity BEST supports traceability for later audits?",
+   "options": [
+    "Storing only the final trained model file",
+    "Maintaining versioned records of data sources, code, parameters, experiments and approval decisions",
+    "Publishing a summary of model performance to users",
+    "Relying on team members' memory of design choices"
+   ],
+   "answer": 1,
+   "explanation": "Versioned lineage across data, code and decisions allows results to be reproduced and decisions explained. Keeping only the final model hides how it was built and cannot support an audit.",
+   "trap": "Saving the final model seems sufficient as the deliverable, but it lacks the lineage needed to reproduce or justify it.",
+   "hook": "If you can't trace it, you can't defend it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0010",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following BEST indicates that AI lifecycle governance is operating effectively?",
+   "options": [
+    "The AI policy was approved by the board several years ago",
+    "The data science team reports no incidents",
+    "The organization has deployed a large number of AI systems quickly",
+    "Each AI system has a named owner, a documented risk classification and defined review criteria at every lifecycle stage"
+   ],
+   "answer": 3,
+   "explanation": "Clear ownership, risk-based classification and stage-based review criteria show governance is applied in practice. The absence of reported incidents may reflect weak detection rather than good control.",
+   "trap": "A clean incident record sounds like success, but it can simply mean issues are not being identified or reported.",
+   "hook": "Owned, classified, reviewed.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0011",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Scenario",
+   "stem": "A company wants to extend an existing AI model, built for internal HR screening, to also support external hiring decisions. What should be done FIRST?",
+   "options": [
+    "Reassess the intended use, risks and compliance obligations and obtain approval through the lifecycle governance process",
+    "Increase the model's training data volume",
+    "Deploy the model and monitor results for bias after launch",
+    "Ask the vendor whether the model can handle higher traffic"
+   ],
+   "answer": 0,
+   "explanation": "A new use context changes risk exposure, so the system must pass through governance review before reuse. Post-launch bias monitoring is reactive and exposes the organization to harm before risks are understood.",
+   "trap": "Monitoring after launch looks like a practical safeguard, but it accepts harm before the change is assessed.",
+   "hook": "New use, new review.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0012",
+   "domain": 2,
+   "topic": "AI lifecycle management from design through retirement",
+   "tags": [
+    "AI lifecycle management from design through retirement"
+   ],
+   "style": "Process",
+   "stem": "An AI system is scheduled for retirement. Which of the following would the auditor consider the BEST evidence that decommissioning was properly controlled?",
+   "options": [
+    "An email from the system owner stating that the system is no longer used",
+    "Cancellation of the cloud subscription",
+    "Approved decommission plan with evidence of access revocation, dependency review, data disposition and stakeholder notification",
+    "A reduction in the number of support tickets"
+   ],
+   "answer": 2,
+   "explanation": "A documented, approved plan with completion evidence demonstrates that risks like orphaned access, dependent processes and data were addressed. Cancelling the subscription shows the service ended but not that data and dependencies were handled.",
+   "trap": "Cancelling the subscription appears conclusive because the system stops, yet it leaves data, access and dependencies unverified.",
+   "hook": "Switching off is not shutting down.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0013",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Scenario",
+   "stem": "An IS auditor is reviewing a newly deployed credit-scoring model and learns that the training dataset was assembled from several internal systems and a purchased third-party file. Documentation of where each data element originated is incomplete. What should the auditor do FIRST?",
+   "options": [
+    "Test the model's accuracy against a recent holdout sample to confirm its performance",
+    "Assess the extent of the lineage and provenance gaps and the risk they create for model reliability and compliance",
+    "Request that the vendor provide a copy of its data quality certification and accept it as assurance",
+    "Recommend that the model be retrained immediately using only internally sourced data"
+   ],
+   "answer": 1,
+   "explanation": "The auditor must first understand the scope and risk impact of the gaps before recommending remedies or relying on tests. Retraining on internal data only is a premature technical fix that is not yet justified by the risk assessment.",
+   "trap": "Retraining on internal data feels decisive, but it acts before the risk and scope of the gaps are understood.",
+   "hook": "Size the provenance gap before prescribing the cure.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0014",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes data lineage in the context of AI governance?",
+   "options": [
+    "A traceable record of data's origin, movements and transformations from source through to use in a model",
+    "A documented assignment of accountability for each dataset to a business owner",
+    "A classification of data according to its sensitivity and handling requirements",
+    "A measure of how complete, accurate and timely a dataset is for its intended use"
+   ],
+   "answer": 0,
+   "explanation": "Lineage tracks where data came from and how it was transformed along the way, enabling traceability and impact analysis. Quality measurement describes fitness for use, not the data's path.",
+   "trap": "Data quality measures are tempting because lineage is often used to investigate quality problems, but quality describes condition, not path.",
+   "hook": "Lineage is the data's travel log.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0015",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer's demand-forecasting model began producing unreliable outputs after an upstream team changed how a field was calculated, without notice. Which control would have MOST effectively prevented the issue from reaching the model?",
+   "options": [
+    "Restricting access to the upstream system to a smaller group of administrators",
+    "Increasing the frequency of scheduled model retraining",
+    "A change management process that requires notification of and impact analysis on downstream data consumers, supported by lineage records",
+    "Adding more features to the model so it depends less on any single field"
+   ],
+   "answer": 2,
+   "explanation": "Lineage-informed change management ensures upstream changes are assessed for downstream impact before release. Retraining more often would only learn from the altered data and would not detect or prevent the change.",
+   "trap": "More frequent retraining seems to adapt the model, but it silently absorbs the changed definition rather than controlling it.",
+   "hook": "Know who eats your data before you change the recipe.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0016",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY distinction between data provenance and data quality?",
+   "options": [
+    "Provenance applies only to external data, while quality applies only to internal data",
+    "Provenance is measured quantitatively, while quality is assessed only qualitatively",
+    "Provenance concerns data security controls, while quality concerns data retention schedules",
+    "Provenance concerns the origin and custody history of data, while quality concerns its fitness for the intended purpose"
+   ],
+   "answer": 3,
+   "explanation": "Provenance establishes where data came from and who handled it, supporting trust and legal use. Quality assesses attributes such as accuracy, completeness and timeliness relative to use.",
+   "trap": "The internal versus external split is tempting because provenance questions often arise with purchased data, but it applies to all data.",
+   "hook": "Provenance: where from. Quality: good enough for what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0017",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Judgment",
+   "stem": "An organization wants to use customer service transcripts to train a generative AI assistant. The data science team has already extracted the transcripts. Which of the following is the MOST important matter for the auditor to verify?",
+   "options": [
+    "That the transcripts have been tokenized with the same vocabulary as the base model",
+    "That the intended use is consistent with the purposes for which the data was collected and the applicable consent and legal basis",
+    "That the transcripts are stored in the lowest-cost storage tier available",
+    "That the team has documented the expected improvement in response times"
+   ],
+   "answer": 1,
+   "explanation": "Using data beyond its collected purpose or without a legal basis creates regulatory and reputational exposure that can invalidate the model. Efficiency and technical compatibility matter less than lawful and authorized use.",
+   "trap": "The expected benefit documentation looks like good governance, but benefits do not establish the right to use the data.",
+   "hook": "Permission to collect is not permission to train.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0018",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's AI governance committee asks how to BEST ensure that data quality for its AI models is managed consistently across business units. Which approach should the IS auditor recommend?",
+   "options": [
+    "Perform a one-time data cleansing before each model launch",
+    "Rely on the model validation team to correct data issues found during validation",
+    "Establish enterprise data quality standards with defined thresholds, ownership and ongoing monitoring tied to model risk tiers",
+    "Allow each model team to define its own quality criteria to suit its use case"
+   ],
+   "answer": 2,
+   "explanation": "Consistent standards, accountable owners and continuous monitoring aligned to risk provide governance across units. Letting each team define criteria produces inconsistent practice and weak accountability.",
+   "trap": "Team-defined criteria seem sensible because use cases differ, but without enterprise standards, consistency and oversight are lost.",
+   "hook": "Standards set once, owned clearly, monitored always.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0019",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Scenario",
+   "stem": "During an audit, an IS auditor finds that a hiring-screening model was trained on ten years of historical hiring decisions. Which data quality concern is MOST significant from a risk perspective?",
+   "options": [
+    "The dataset may be larger than needed for the model architecture",
+    "The data may lack a consistent naming convention for columns",
+    "The data may be stored in multiple file formats",
+    "The data may embed historical bias, causing the model to reproduce discriminatory outcomes"
+   ],
+   "answer": 3,
+   "explanation": "Historical decisions can reflect past discrimination, and a model trained on them can perpetuate it, creating legal and reputational harm. Formatting and naming problems are operational issues of lower consequence.",
+   "trap": "Naming and format inconsistencies are real quality defects, but they carry far less risk than biased representation.",
+   "hook": "Biased history trains biased futures.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0020",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Judgment",
+   "stem": "Which of the following provides the BEST evidence that training data for a production AI model can be traced to its sources?",
+   "options": [
+    "Lineage records linking each training dataset version to its source systems, transformations and approvals",
+    "Backup logs showing the training dataset was stored successfully",
+    "A statement from the project manager that sources were reviewed",
+    "A data dictionary describing the fields in the final dataset"
+   ],
+   "answer": 0,
+   "explanation": "Versioned lineage records show origin, transformation and authorization, giving verifiable traceability. A data dictionary describes content and meaning but not origin or movement.",
+   "trap": "A data dictionary is documentation people often mistake for lineage, but it explains fields, not their path.",
+   "hook": "A dictionary defines; lineage proves.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0021",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Scenario",
+   "stem": "A company plans to supplement its training data with web-scraped content from a third party that cannot document how the content was collected. What should management do FIRST?",
+   "options": [
+    "Apply automated cleansing to remove duplicates and malformed records",
+    "Use the data in a limited pilot to see whether model performance improves",
+    "Evaluate the legal, ethical and reliability risks of the data against the organization's risk appetite before any use",
+    "Ask the third party to sign a statement that it owns the content"
+   ],
+   "answer": 2,
+   "explanation": "Without documented provenance, the organization cannot know whether the data is lawfully usable or reliable, so risk must be assessed against appetite before use. A signed ownership statement does not substitute for evidence of how data was collected.",
+   "trap": "A limited pilot feels low-risk, but using data of unknown origin even in a pilot can create legal exposure and contaminate the model.",
+   "hook": "No provenance, no pilot.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0022",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Process",
+   "stem": "An organization retrains a fraud detection model monthly. Which practice BEST supports the ability to investigate and reproduce a past model decision?",
+   "options": [
+    "Retaining only the most recent training dataset to limit storage cost",
+    "Retaining versioned snapshots of training data together with associated metadata and model versions",
+    "Documenting the model's algorithm without recording the data used",
+    "Logging only the model's final prediction scores"
+   ],
+   "answer": 1,
+   "explanation": "Reproducibility requires linking each model version to the exact data used to train it. Keeping only the latest dataset makes earlier decisions impossible to reconstruct.",
+   "trap": "Retaining only the latest data looks efficient, but it destroys the evidence needed to explain earlier outcomes.",
+   "hook": "No snapshot, no reproduction.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0023",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the MOST important responsibility of a data owner with respect to data used for AI?",
+   "options": [
+    "Being accountable for the data's quality, permitted use and access decisions based on business requirements and risk",
+    "Performing the day-to-day backup and recovery of the data",
+    "Managing the technical infrastructure on which the data is hosted",
+    "Selecting the algorithm that will be trained on the data"
+   ],
+   "answer": 0,
+   "explanation": "The data owner is accountable for how data is used, protected and maintained to meet business needs. Infrastructure and backup tasks are performed by custodians, not owners.",
+   "trap": "Infrastructure management is tempting because it sounds like control, but it is a custodian responsibility.",
+   "hook": "Owners decide; custodians deliver.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d2-g0024",
+   "domain": 2,
+   "topic": "Data governance for AI",
+   "tags": [
+    "Data governance for AI"
+   ],
+   "style": "Scenario",
+   "stem": "An auditor reviewing an AI program finds data quality checks are performed only when the training dataset is first built. The model now receives live data feeds. What is the MOST appropriate recommendation?",
+   "options": [
+    "Increase the size of the validation dataset",
+    "Rebuild the original training dataset to a higher quality standard",
+    "Disable the live feeds until the next scheduled retraining cycle",
+    "Implement continuous data quality monitoring on production inputs with defined thresholds and escalation procedures"
+   ],
+   "answer": 3,
+   "explanation": "Production data can drift or degrade, so ongoing monitoring with thresholds and escalation is needed to detect issues in time. Improving the original dataset does not address new problems in live inputs.",
+   "trap": "Rebuilding the training set seems thorough, but it cannot catch degradation that occurs after deployment.",
+   "hook": "Quality at launch is not quality for life.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0001",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Judgment",
+   "stem": "An internal audit function is building its annual plan and has just learned that business units have deployed AI tools without central registration. What should the AI auditor do FIRST to support a risk-based audit universe?",
+   "options": [
+    "Request that vendors supply their independent certification reports for all AI products",
+    "Select the highest-profile AI model and begin detailed testing of its training data",
+    "Establish an inventory of AI systems and use cases across the organization, including shadow AI",
+    "Draft a standard audit program to be applied uniformly to every AI use case"
+   ],
+   "answer": 2,
+   "explanation": "A risk-based audit universe depends on knowing what AI exists, so completing an inventory comes first. Testing a single high-profile model skips the step of identifying and ranking all auditable entities.",
+   "trap": "Testing the most visible model feels productive and technical, but it presumes that model is the highest risk without an inventory.",
+   "hook": "You can't scope what you haven't found.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0002",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Judgment",
+   "stem": "When prioritizing AI systems for inclusion in the annual audit plan, which factor should be given the MOST weight?",
+   "options": [
+    "The recency of the model's last retraining cycle",
+    "The potential impact of the system on individuals, regulatory exposure and business-critical processes",
+    "The technical complexity of the algorithm architecture used",
+    "The number of data scientists assigned to the system's development"
+   ],
+   "answer": 1,
+   "explanation": "Risk-based planning ranks auditable entities by inherent risk, driven by impact and exposure to the business and affected parties. Complexity alone is a weaker proxy, since a simple model making high-stakes decisions can carry more risk.",
+   "trap": "Technical complexity seems to equal risk, but impact on people and the business is what drives audit priority.",
+   "hook": "Rank by consequence, not by cleverness.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0003",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's audit committee asks the AI auditor to include a newly deployed credit-decisioning model in this year's plan. The plan is already fully resourced. What is the BEST course of action?",
+   "options": [
+    "Assess the model's risk relative to planned engagements and propose a re-prioritization or resource adjustment to the committee",
+    "Decline the request because the plan has already been approved",
+    "Add the engagement and absorb the work by shortening all other audits proportionally",
+    "Defer the model to next year's plan because new deployments need a year of operating history"
+   ],
+   "answer": 0,
+   "explanation": "A risk-based plan is dynamic; the auditor should evaluate relative risk and bring a transparent trade-off to the committee for decision. Cutting every audit proportionally degrades coverage without regard to risk.",
+   "trap": "Absorbing the work looks accommodating, but it silently erodes quality and ignores risk-based prioritization.",
+   "hook": "New risk in, re-rank the plan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0004",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the purpose of defining scope for an AI audit engagement?",
+   "options": [
+    "It lists the technical tools the audit team will use to test model performance",
+    "It documents the findings the auditor expects to report to management",
+    "It determines the remediation actions management must complete",
+    "It sets the boundaries of systems, processes, lifecycle stages and time period to be examined in line with engagement objectives"
+   ],
+   "answer": 3,
+   "explanation": "Scope defines what is covered and what is not, tied to objectives and risk. Tools are part of the approach, and remediation is management's responsibility.",
+   "trap": "Listing tools feels like scoping, but tools are a method choice and not the coverage boundary.",
+   "hook": "Scope draws the line; tools come after.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0005",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "An auditor is scoping a review of a vendor-provided AI service that processes customer data. The contract has no audit-rights clause, and the vendor offers only a summary of its internal testing. What should the auditor do FIRST?",
+   "options": [
+    "Accept the vendor's summary as sufficient evidence and rate the control effective",
+    "Evaluate the limitation, inform the audit sponsor of the scope constraint and determine alternative assurance, such as independent reports or controls over the vendor relationship",
+    "Conclude that the vendor's AI service is out of scope and exclude it from the plan",
+    "Perform penetration testing on the vendor's environment without permission to obtain evidence"
+   ],
+   "answer": 1,
+   "explanation": "Scope limitations must be communicated to the sponsor, and the auditor should seek alternative assurance while still addressing the risk. Quietly excluding the service leaves a material risk uncovered.",
+   "trap": "Excluding the vendor seems clean, but it hides a significant risk rather than reporting the limitation.",
+   "hook": "Limit the scope openly, never silently.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0006",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST distinguishes inherent risk from residual risk when ranking AI use cases in the audit universe?",
+   "options": [
+    "Inherent risk is the level of risk before considering controls, while residual risk remains after controls are applied",
+    "Inherent risk arises from the data and residual risk arises from the algorithm",
+    "Inherent risk applies to purchased AI and residual risk applies to internally built AI",
+    "Inherent risk is measured quantitatively and residual risk is measured qualitatively"
+   ],
+   "answer": 0,
+   "explanation": "Inherent risk is the exposure absent controls; residual risk is what remains after control effectiveness is considered. The other options invent distinctions unrelated to the definitions.",
+   "trap": "Splitting by build versus buy sounds structured, but the distinction is about the effect of controls.",
+   "hook": "Inherent is naked risk; residual is after the armor.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0007",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "An organization uses an AI-enabled hiring screening tool across several countries. In planning the audit, which consideration is MOST important for setting the scope?",
+   "options": [
+    "The number of candidates processed in the last quarter",
+    "The vendor's marketing claims about bias reduction",
+    "The speed at which the tool ranks candidates compared with human recruiters",
+    "Applicable legal and regulatory obligations in each jurisdiction where candidates are assessed, together with organizational policy"
+   ],
+   "answer": 3,
+   "explanation": "Scope should be anchored in the obligations and policies the system must meet, which vary by jurisdiction for employment-related AI. Volume and speed describe usage but do not define compliance criteria.",
+   "trap": "Volume of candidates suggests materiality, but it does not establish the criteria against which the audit must assess.",
+   "hook": "Criteria before coverage.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0008",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Comparison",
+   "stem": "Comparing a risk-based audit approach with a cyclical (rotational) audit approach for AI systems, which is the PRIMARY advantage of the risk-based approach?",
+   "options": [
+    "It guarantees that every AI system is audited at equal intervals",
+    "It removes the need for management input during planning",
+    "It directs limited audit resources to the AI systems and processes with the greatest exposure and adapts as risk changes",
+    "It eliminates the need to update the audit universe after deployment of new models"
+   ],
+   "answer": 2,
+   "explanation": "Risk-based planning focuses scarce resources on the highest exposures and adjusts as conditions change, which suits fast-evolving AI. Equal intervals describe the cyclical approach.",
+   "trap": "Equal coverage sounds fair and comprehensive, but it spends effort on low-risk systems.",
+   "hook": "Follow the risk, not the calendar.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0009",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Judgment",
+   "stem": "During risk assessment for the audit plan, an AI auditor finds that two use cases have the same inherent risk rating. One has well-tested, documented controls and the other has no formal governance. Which should the auditor generally prioritize?",
+   "options": [
+    "The use case with documented controls, because it is easier to test",
+    "The use case without formal governance, because its residual risk is likely higher",
+    "Neither, until management completes its own self-assessment",
+    "Both equally, because inherent ratings are identical"
+   ],
+   "answer": 1,
+   "explanation": "With equal inherent risk, weaker controls mean higher residual risk and a stronger case for audit attention. Ease of testing is an efficiency concern and not a risk criterion.",
+   "trap": "Choosing the easier audit appeals to efficiency but ignores where assurance is most needed.",
+   "hook": "Same exposure, weaker controls, first in line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0010",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Process",
+   "stem": "An AI auditor is defining the objectives for an audit of a generative AI assistant used by customer service staff. Which objective is BEST aligned with a governance-focused, risk-based engagement?",
+   "options": [
+    "Verify that the developers used the preferred programming language",
+    "Determine whether the underlying large language model is the most advanced available",
+    "Evaluate whether governance, risk management and oversight controls ensure the assistant operates within approved use, policy and risk appetite",
+    "Confirm the assistant produces the fastest response times in the industry"
+   ],
+   "answer": 2,
+   "explanation": "Audit objectives should connect to governance, control effectiveness and the organization's risk appetite. Benchmarking technology or speed does not address assurance over risk.",
+   "trap": "Assessing how advanced the model is feels relevant to AI, but it is a performance or strategy question and not an assurance objective.",
+   "hook": "Audit the guardrails, not the horsepower.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0011",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Scenario",
+   "stem": "A senior manager asks the AI auditor to help design and implement bias-mitigation controls for a model, then to include the same model in next quarter's audit plan to assess those controls. What is the auditor's BEST response?",
+   "options": [
+    "Refuse any involvement at all and avoid communicating with management about AI controls",
+    "Agree to both, because the auditor has the most expertise in the area",
+    "Design and implement the controls, then audit them using a different team member to preserve objectivity",
+    "Advise on the control requirements in general terms but avoid designing or implementing them, to preserve independence for the later audit, and disclose the matter to the audit leadership"
+   ],
+   "answer": 3,
+   "explanation": "Auditors may provide advice but must not assume management responsibilities such as designing and implementing controls they will later assess, as that impairs independence. Using a colleague does not remove the organizational impairment.",
+   "trap": "Assigning a different team member seems to solve the conflict, but the audit function's independence is still compromised.",
+   "hook": "Advise, don't build what you'll later judge.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0012",
+   "domain": 3,
+   "topic": "AI audit planning",
+   "tags": [
+    "AI audit planning"
+   ],
+   "style": "Process",
+   "stem": "In building the AI audit universe, which approach BEST ensures it remains current as the organization adopts AI?",
+   "options": [
+    "Link the universe to an ongoing AI inventory and intake process, refreshing it when new use cases, models or material changes are identified",
+    "Refresh the universe once every three years during a strategic planning cycle",
+    "Limit the universe to AI systems developed in-house by the IT department",
+    "Rely on each business unit to notify audit informally when it feels a system is risky"
+   ],
+   "answer": 0,
+   "explanation": "Continuous linkage to inventory and change intake keeps the universe aligned with real deployments, including third-party and embedded AI. Infrequent refreshes or informal self-reporting leave gaps.",
+   "trap": "Relying on business units to flag risk sounds collaborative, but it depends on their judgment and leaves unknown AI uncovered.",
+   "hook": "A living inventory feeds a living universe.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0013",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Judgment",
+   "stem": "An IS auditor is assigned to audit a newly deployed AI-based credit scoring model. Before defining the scope and procedures, what should the auditor do FIRST?",
+   "options": [
+    "Select a control framework and map every control to a test procedure",
+    "Understand the business objectives of the model and the risks it is intended to manage",
+    "Request the model's source code and training dataset for independent testing",
+    "Interview the data scientists about the algorithm's technical performance metrics"
+   ],
+   "answer": 1,
+   "explanation": "Audit objectives must derive from the business purpose and associated risks, so understanding these comes first. Selecting a framework or testing code before knowing what matters risks auditing the wrong things.",
+   "trap": "Requesting code and data feels rigorous and evidence-driven, but it is a technique chosen before the objectives and scope exist.",
+   "hook": "Objectives before artifacts: risk first, tests second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0014",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the role of audit criteria in an AI audit engagement?",
+   "options": [
+    "A list of findings the auditor expects to report",
+    "Technical test scripts used to detect bias in model outputs",
+    "Benchmarks against which the AI system's governance, controls and performance are evaluated",
+    "The financial threshold above which a model failure becomes material"
+   ],
+   "answer": 2,
+   "explanation": "Criteria are the standards or benchmarks (policies, regulations, frameworks, contractual commitments) used to judge the audit subject. Test scripts are procedures, not criteria.",
+   "trap": "Bias test scripts seem like criteria because they produce pass/fail results, but they are procedures that apply criteria.",
+   "hook": "Criteria are the yardstick; procedures are the act of measuring.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0015",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer's internal audit team plans to audit a customer-facing generative AI chatbot. The organization has an approved AI policy that mandates alignment with the NIST AI Risk Management Framework. Which approach to selecting audit criteria is MOST appropriate?",
+   "options": [
+    "Use the organization's AI policy and its referenced NIST AI RMF as primary criteria, supplemented by applicable laws and contractual obligations",
+    "Develop new criteria from the auditor's own experience to avoid bias from existing frameworks",
+    "Use only the vendor's published model documentation as criteria",
+    "Use the most stringent framework available globally regardless of the organization's obligations"
+   ],
+   "answer": 0,
+   "explanation": "Criteria should reflect what the organization has committed to and is obligated to meet, such as its policy, the adopted framework, and applicable law. Using the vendor's documentation or an arbitrary strict framework would not measure the organization's actual obligations.",
+   "trap": "Applying the most stringent global framework looks conservative, but it measures against standards the organization never adopted and can distort findings.",
+   "hook": "Audit against what the organization owes, not what the auditor prefers.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0016",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST distinguishes the NIST AI Risk Management Framework from ISO/IEC 42001 for audit purposes?",
+   "options": [
+    "NIST AI RMF applies only to government agencies, while ISO/IEC 42001 applies only to private companies",
+    "NIST AI RMF is certifiable by accredited bodies, while ISO/IEC 42001 is a voluntary guidance document",
+    "NIST AI RMF focuses solely on data privacy, while ISO/IEC 42001 focuses solely on model accuracy",
+    "NIST AI RMF is a voluntary risk management framework, while ISO/IEC 42001 specifies requirements for an AI management system that can be certified"
+   ],
+   "answer": 3,
+   "explanation": "ISO/IEC 42001 is a management system standard with auditable requirements and certification, whereas NIST AI RMF is voluntary guidance organized around Govern, Map, Measure and Manage. The reversed option misstates which one supports certification.",
+   "trap": "The reversed option is tempting because NIST is widely cited and authoritative, leading candidates to assume it is the certifiable one.",
+   "hook": "NIST guides; ISO 42001 certifies.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0017",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Scenario",
+   "stem": "During planning of an AI audit, management asks the auditor to confirm that the AI system is 'fair.' The organization has not defined fairness criteria. What should the auditor do NEXT?",
+   "options": [
+    "Proceed with testing and define fairness in the report based on observed outcomes",
+    "Select a standard statistical fairness metric and report results against it",
+    "Decline the engagement until the organization completes its own fairness assessment",
+    "Work with management to define measurable fairness criteria aligned to policy, law and risk appetite before testing"
+   ],
+   "answer": 3,
+   "explanation": "Without agreed, measurable criteria the audit conclusion would be subjective and disputable. Agreeing on criteria grounded in obligations and risk appetite makes the objective auditable. Picking a metric unilaterally may not reflect what the organization is accountable for.",
+   "trap": "Choosing a standard fairness metric seems decisive and technical, but unilaterally imposing criteria undermines the validity and acceptance of the conclusion.",
+   "hook": "No agreed criteria, no defensible conclusion.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0018",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Judgment",
+   "stem": "An organization uses a third-party AI vendor to screen job applicants. The auditor's objective is to provide assurance over risks arising from this arrangement. Which of the following is MOST important to consider when setting the audit scope?",
+   "options": [
+    "Whether the vendor uses the latest model architecture",
+    "Whether the vendor is located in the same jurisdiction as the auditor",
+    "Whether contractual rights to audit, transparency and performance evidence exist, since the organization remains accountable for outcomes",
+    "Whether the vendor's marketing materials describe the model as unbiased"
+   ],
+   "answer": 2,
+   "explanation": "Accountability cannot be outsourced, so the scope must reflect what evidence and access the organization can obtain through contracts and oversight. Marketing claims are not reliable evidence.",
+   "trap": "Vendor claims of unbiased performance seem to address the risk directly, but they are unverified assertions, not assurance evidence.",
+   "hook": "You can outsource the model, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0019",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Judgment",
+   "stem": "An auditor is designing an engagement over an AI-enabled fraud detection system. Which audit objective is BEST aligned with the organization's governance needs?",
+   "options": [
+    "Determine whether the system uses the most accurate algorithm available",
+    "Determine whether controls provide reasonable assurance that the system operates within approved risk tolerances and supports fraud reduction goals",
+    "Determine whether the data science team follows a preferred coding style",
+    "Determine whether the system has zero false positives"
+   ],
+   "answer": 1,
+   "explanation": "Good objectives link controls to business goals and risk appetite and are achievable as reasonable assurance. Perfect accuracy or algorithm superiority are not governance outcomes and are unattainable or irrelevant.",
+   "trap": "Zero false positives sounds like a strong, measurable objective, but it is unrealistic and ignores the accepted tradeoff within risk tolerance.",
+   "hook": "Audit to risk tolerance, not to perfection.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0020",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Scenario",
+   "stem": "An organization has no AI-specific control framework. Its auditor must assess an internally developed machine learning model used for pricing. Which approach is MOST appropriate?",
+   "options": [
+    "Adapt an established framework such as NIST AI RMF or ISO/IEC 42001 and existing IT governance controls, documenting the rationale and agreeing on it with management",
+    "Defer the audit until an AI-specific framework is implemented",
+    "Design a bespoke framework covering every possible AI risk before beginning fieldwork",
+    "Rely solely on traditional general IT controls testing, since AI introduces no new risks"
+   ],
+   "answer": 0,
+   "explanation": "Established frameworks can be tailored to supply criteria, and agreement with management keeps the audit credible. Relying only on traditional ITGC ignores AI-specific risks such as drift, bias and explainability.",
+   "trap": "Traditional ITGC testing feels safe and familiar, but it leaves model-specific risks unassessed.",
+   "hook": "No framework? Borrow, tailor, agree.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0021",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of mapping audit objectives to a control framework in an AI engagement?",
+   "options": [
+    "To transfer responsibility for control design to the framework's authors",
+    "To ensure tests address the risks and control expectations relevant to the objectives and to support traceable conclusions",
+    "To minimize the number of controls the auditor must test",
+    "To replace the need for a risk assessment"
+   ],
+   "answer": 1,
+   "explanation": "Mapping links objectives, risks, controls and evidence so conclusions are traceable and coverage is complete. It supplements, not replaces, the risk assessment.",
+   "trap": "Candidates choose replacing the risk assessment because a framework seems to pre-define the risks, but it must still be tailored to context.",
+   "hook": "Map it so you can trace it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0022",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Judgment",
+   "stem": "While planning an audit of an AI hiring tool, the auditor learns that the organization operates in a jurisdiction with a new AI regulation covering high-risk employment systems. What should the auditor do FIRST?",
+   "options": [
+    "Determine with legal and compliance whether the regulation applies and incorporate its requirements into the audit criteria",
+    "Add a finding stating that the organization is non-compliant",
+    "Request that the model be suspended until compliance is confirmed",
+    "Exclude the regulation because it is not part of the existing policy"
+   ],
+   "answer": 0,
+   "explanation": "Applicability must be confirmed with legal and compliance before the requirements can serve as criteria. Reporting non-compliance or recommending suspension is premature without that determination.",
+   "trap": "Reporting non-compliance seems proactive, but it asserts a conclusion before applicability and evidence are established.",
+   "hook": "Confirm applicability before you cite obligation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0023",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Scenario",
+   "stem": "Which of the following audit objectives for an AI model's lifecycle is MOST likely to provide assurance over ongoing model reliability after deployment?",
+   "options": [
+    "Confirm that the model's original developers remain employed",
+    "Assess whether the model documentation uses standard templates",
+    "Evaluate whether monitoring, drift detection and retraining or retirement criteria are defined, operating and reviewed",
+    "Verify that the initial training data was collected in the past year"
+   ],
+   "answer": 2,
+   "explanation": "Reliability after deployment depends on continuous monitoring and defined responses to drift or degradation. The other items are peripheral and do not address performance over time.",
+   "trap": "Documentation template compliance appears to be an easy, verifiable control, but it does not indicate the model remains reliable in production.",
+   "hook": "Deployed is not done: watch the drift.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "aaia-d3-g0024",
+   "domain": 3,
+   "topic": "Audit objectives",
+   "tags": [
+    "Audit objectives"
+   ],
+   "style": "Judgment",
+   "stem": "An auditor reports that an AI system is 'effective' based only on the development team's validation results. Which weakness in the engagement is MOST significant?",
+   "options": [
+    "The auditor did not meet with the model's end users",
+    "The validation results were presented in a summary format",
+    "The report did not include a description of the algorithm",
+    "The conclusion lacks independent, sufficient and appropriate evidence tied to defined criteria"
+   ],
+   "answer": 3,
+   "explanation": "Audit conclusions require sufficient, reliable evidence gathered independently and evaluated against criteria. Relying solely on auditee-generated results compromises objectivity and reliability.",
+   "trap": "Missing the algorithm description seems like a significant gap, but it is a reporting detail, not a flaw in evidence sufficiency.",
+   "hook": "Self-reported results are a lead, not proof.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

@@ -2,5 +2,2274 @@
  "bank": "issep-public",
  "name": "Original ISSEP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "issep-d1-g0001",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Definition",
+   "stem": "A systems security engineer is told that ISO/IEC/IEEE 15288 defines the system life cycle processes. Which statement BEST describes how the standard is intended to be applied?",
+   "options": [
+    "It defines a common set of processes and terminology that organizations tailor to their own life cycle model and project needs",
+    "It defines a certification scheme that auditors use to accredit systems for operation",
+    "It prescribes a single sequential waterfall model that every project must follow in the same order",
+    "It specifies the security controls that must be implemented in every system"
+   ],
+   "answer": 0,
+   "explanation": "ISO/IEC/IEEE 15288 provides a process framework and common vocabulary that is tailored to the organization and project. It does not mandate a specific life cycle model, and a waterfall mandate is wrong because processes may be applied iteratively, recursively and concurrently.",
+   "trap": "Candidates choose the waterfall option because life cycle stages look like a fixed sequence.",
+   "hook": "15288 gives the processes, you pick the model.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0002",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Judgment",
+   "stem": "A program manager wants to skip the stakeholder needs and requirements definition process because the customer has already named the technology to be used. As the security engineer, what is the BEST response?",
+   "options": [
+    "Defer requirements work until the verification stage when test results are available",
+    "Agree, because a customer-selected technology removes the need for requirements analysis",
+    "Replace requirements definition with a vulnerability scan of the selected technology",
+    "Advise that stakeholder protection needs must still be elicited and traced into requirements so the chosen technology is justified against them"
+   ],
+   "answer": 3,
+   "explanation": "Security requirements must derive from stakeholder needs and drive design, not follow a technology choice. Deferring them to verification is wrong because there would be nothing to verify against and rework costs rise sharply.",
+   "trap": "Skipping requirements seems efficient when the customer is decisive and the solution seems fixed.",
+   "hook": "Needs first, technology second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0003",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Process",
+   "stem": "During the concept stage of a new system, which activity BEST reflects the security engineer's primary contribution?",
+   "options": [
+    "Writing the operations runbook for incident response",
+    "Helping identify stakeholder protection needs and security concerns that shape the concept and the later requirements",
+    "Securely sanitizing media from the retired predecessor system",
+    "Performing penetration testing on the prototype hardware"
+   ],
+   "answer": 1,
+   "explanation": "Early stages establish needs, constraints and concepts, and security input here is cheapest and most influential. Penetration testing is a later verification activity that cannot occur before a prototype exists.",
+   "trap": "Penetration testing sounds like the most visible security activity, so it tempts people regardless of stage.",
+   "hook": "Security enters at the concept, not the cleanup.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0004",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Scenario",
+   "stem": "A team has completed the system design and is about to begin building. A new, significant security requirement arrives from a regulator. What should the security engineer do FIRST?",
+   "options": [
+    "Implement the control immediately in the build to meet the regulatory date",
+    "Ask the testers to add a test case and wait for the result",
+    "Assess the impact on requirements, architecture and traceability through the change control process before changing the design",
+    "Document the requirement as a lessons-learned item for the next project"
+   ],
+   "answer": 2,
+   "explanation": "Changes must be evaluated for impact and handled through configuration and change control so baselines and traceability stay consistent. Implementing immediately risks uncontrolled changes and untraced requirements.",
+   "trap": "Immediate implementation seems responsible given the regulatory pressure, but it bypasses control of baselines.",
+   "hook": "Assess, then change, never the reverse.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0005",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison correctly distinguishes verification from validation in the life cycle processes?",
+   "options": [
+    "Verification is performed only by the customer, while validation is performed only by the developer",
+    "Verification confirms the system meets its specified requirements, while validation confirms it meets stakeholder needs in its intended operational environment",
+    "Verification confirms the system meets stakeholder needs, while validation confirms conformance to written specifications",
+    "Verification occurs only after disposal, while validation occurs during design"
+   ],
+   "answer": 1,
+   "explanation": "Verification asks whether the system was built right against requirements, and validation asks whether the right system was built for stakeholder needs. Reversing them is a common mix-up that leaves needs unchecked.",
+   "trap": "The reversed definition is tempting because both terms sound like confirming conformance.",
+   "hook": "Verify the spec, validate the need.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0006",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Scenario",
+   "stem": "A security engineer reviewing a project plan notices that security activities are scheduled only after integration. Which risk is MOST significant?",
+   "options": [
+    "Integration testing will take less time than planned",
+    "Stakeholders will be unable to approve the project charter",
+    "The system will be disposed of before it enters operation",
+    "Defects in security requirements and architecture will be found late, making correction costly and disruptive"
+   ],
+   "answer": 3,
+   "explanation": "Late discovery of security flaws drives expensive rework, and security is best integrated across all stages. Shortened integration time is not a risk caused by this scheduling.",
+   "trap": "Candidates may pick a schedule-related outcome since the stem concerns the project plan.",
+   "hook": "Late security is expensive security.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0007",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Definition",
+   "stem": "In the system life cycle, which stage is MOST concerned with maintaining the system's security posture through monitoring, patching and handling incidents?",
+   "options": [
+    "Concept",
+    "Development",
+    "Utilization and support",
+    "Production"
+   ],
+   "answer": 2,
+   "explanation": "The utilization and support stages cover operating the system and sustaining its capability, including security maintenance. Production concerns manufacturing or building the system, which comes before operation.",
+   "trap": "Production is tempting because it sounds like keeping something running.",
+   "hook": "Operate and sustain is where posture is kept.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0008",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Scenario",
+   "stem": "A legacy system is being retired. The data owner asks whether any security work remains. What is the BEST answer from a security engineer?",
+   "options": [
+    "Yes, disposal must address data retention and sanitization, key and credential revocation, and removal of access and interfaces",
+    "Only physical security of the facility needs to be reviewed",
+    "No, security responsibilities end when the system leaves operation",
+    "Only if the hardware is going to be resold"
+   ],
+   "answer": 0,
+   "explanation": "Disposal and retirement processes carry security duties such as data handling, sanitization and revoking access, regardless of resale. Limiting the work to resale ignores data in backups, interfaces and credentials.",
+   "trap": "Resale seems to be the only moment of exposure, but residual data exists whenever the system is retired.",
+   "hook": "Retirement is not the end of risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0009",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Definition",
+   "stem": "Which technical process in ISO/IEC/IEEE 15288 is MOST directly responsible for turning stakeholder needs into a defined, verifiable set of system requirements?",
+   "options": [
+    "System requirements definition",
+    "Disposal",
+    "Transition",
+    "Implementation"
+   ],
+   "answer": 0,
+   "explanation": "System requirements definition transforms stakeholder needs into technical requirements that can be verified. Implementation realizes the design later and does not define what is required.",
+   "trap": "Implementation appeals to those who equate engineering with building things.",
+   "hook": "Requirements definition translates needs into the spec.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0010",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Judgment",
+   "stem": "A life safety system is being developed, and the schedule is tight. A trade study shows that dropping an integrity-related security requirement would save a month, but it could allow a manipulated sensor value to disable an alarm. What is the BEST course of action?",
+   "options": [
+    "Remove the requirement and monitor the system after release",
+    "Move the requirement to a future release without informing anyone",
+    "Accept the risk on behalf of the project and record it quietly",
+    "Retain the requirement and escalate the schedule impact to senior management with the risk rationale"
+   ],
+   "answer": 3,
+   "explanation": "Protecting human life comes first, and decisions about residual risk and schedule belong to accountable management, informed by the engineer. Postponing the requirement quietly removes the opportunity for informed risk decisions.",
+   "trap": "Deferring to a future release looks like a compromise that preserves the schedule.",
+   "hook": "Life safety outranks the schedule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0011",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Process",
+   "stem": "Which practice BEST supports traceability across the life cycle processes?",
+   "options": [
+    "Storing all project documents in a single shared folder with no versioning",
+    "Reviewing requirements once at the end of the project",
+    "Linking each stakeholder need to requirements, design elements, and verification evidence, and keeping these links under configuration control",
+    "Relying on developers to remember why each design decision was made"
+   ],
+   "answer": 2,
+   "explanation": "Bidirectional links from needs through design to verification, kept current via configuration management, show that each need is satisfied and each element is justified. A single folder lacks relationships and version control.",
+   "trap": "A shared repository feels organized but does not create the relationships traceability requires.",
+   "hook": "Need to proof, with every link controlled.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0012",
+   "domain": 1,
+   "topic": "Systems engineering life cycle models and processes",
+   "tags": [
+    "Systems engineering life cycle models and processes"
+   ],
+   "style": "Comparison",
+   "stem": "An organization uses an agile, iterative approach for a new system. An auditor asks how this conforms with ISO/IEC/IEEE 15288. What is the BEST response?",
+   "options": [
+    "It cannot conform, because the standard requires strictly sequential stages",
+    "The standard's processes can be applied iteratively, recursively and concurrently, so an agile model can be mapped to them",
+    "Conformance applies only to hardware systems, so agile software teams are exempt",
+    "Agile projects must add a separate standard that replaces its processes"
+   ],
+   "answer": 1,
+   "explanation": "The processes are not tied to a sequence and may be tailored and repeated in any model, including agile. Claiming a strict sequence misreads the standard.",
+   "trap": "The sequential-stage claim is tempting because stages are often drawn as a linear chain.",
+   "hook": "Processes are not a schedule.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0013",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A systems security engineer is reviewing the design of a new records platform. Administrators currently hold permanent domain-level rights so they can respond quickly to incidents. Which design change BEST applies the principle of least privilege?",
+   "options": [
+    "Keep the permanent rights but require administrators to sign an acceptable use agreement each year",
+    "Add a second administrator account with identical rights to be used only for emergencies",
+    "Assign role-based rights scoped to specific tasks and grant elevated privileges only when needed, for a limited time, with logging",
+    "Restrict administrator access to business hours while leaving the rights themselves unchanged"
+   ],
+   "answer": 2,
+   "explanation": "Least privilege limits subjects to the minimum access needed for their tasks and duration, which just-in-time, task-scoped elevation achieves. Limiting hours only restricts when rights can be used, not how broad they are, so excess privilege remains.",
+   "trap": "Restricting access to business hours is tempting because it looks like a meaningful control, but it leaves the over-broad rights intact.",
+   "hook": "Least privilege: only what, only when.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0014",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A firewall at the edge of a hospital network fails because of a software fault. According to the fail-safe defaults principle, which outcome is the MOST appropriate design?",
+   "options": [
+    "The firewall passes traffic only from internal addresses and blocks the rest",
+    "The firewall allows all traffic so clinical care is never interrupted",
+    "The firewall continues with its last known rule set cached in memory and ignores the fault",
+    "The firewall denies traffic until it is restored, with life-critical clinical systems protected by separately engineered, documented continuity measures"
+   ],
+   "answer": 3,
+   "explanation": "Fail-safe defaults means that on failure access is denied rather than granted, and critical availability needs are met through separate planned measures. Failing open exposes the network to attack, and it is not an acceptable substitute for engineered continuity for human-safety functions.",
+   "trap": "Failing open is tempting because patient care and availability seem to come first, but it removes protection instead of engineering safe continuity.",
+   "hook": "When in doubt, deny; plan continuity separately.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0015",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST defines defense in depth?",
+   "options": [
+    "Deploying the strongest available control at the network perimeter",
+    "Layering multiple, diverse protective controls so that failure of one does not result in compromise of the asset",
+    "Duplicating the same control several times in the same location for redundancy",
+    "Requiring two people to complete a sensitive task"
+   ],
+   "answer": 1,
+   "explanation": "Defense in depth uses multiple complementary layers across people, process and technology so one failure does not expose the asset. Duplicating the same control shares a single weakness and does not provide diverse layers.",
+   "trap": "Duplicating the same control is tempting because it sounds like layering, but identical controls fail in the same way.",
+   "hook": "Many different walls, not one tall wall.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0016",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A design team proposes that a payment application's security depends on keeping its proprietary encryption algorithm confidential. Which secure design principle does this approach MOST directly violate?",
+   "options": [
+    "Open design, because security should not depend on secrecy of the mechanism",
+    "Separation of duties, because one team designed the algorithm",
+    "Least common mechanism, because the algorithm is shared",
+    "Psychological acceptability, because users must learn the algorithm"
+   ],
+   "answer": 0,
+   "explanation": "Open design holds that a system's security should rest on protected keys rather than secrecy of its design, allowing public scrutiny. Least common mechanism concerns minimizing shared mechanisms between users, which does not address reliance on secrecy.",
+   "trap": "Separation of duties is tempting because a single team is involved, but the central flaw is dependence on obscurity.",
+   "hook": "Secret keys, not secret designs.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0017",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Comparison",
+   "stem": "An engineer must choose between two designs for a new access control service. Design A lists the users and groups permitted to access each resource. Design B lists resources a user is denied and grants access to everything else. Which statement BEST compares them against fail-safe defaults?",
+   "options": [
+    "Design A aligns with fail-safe defaults because access is based on explicit permission and anything not granted is denied",
+    "Neither aligns because fail-safe defaults concerns only hardware failure",
+    "Both align equally since each uses an explicit list",
+    "Design B aligns better because it is easier to maintain as resources grow"
+   ],
+   "answer": 0,
+   "explanation": "Fail-safe defaults bases access decisions on permission rather than exclusion, so the default is no access. Design B's deny-list grants access to anything not listed, so omissions create exposure.",
+   "trap": "Design B is tempting because deny-lists are easier to maintain, but ease of upkeep does not make the default safe.",
+   "hook": "Default deny, explicit allow.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0018",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "During a design review, a project manager wants to remove a second approval step from a funds-transfer workflow because it slows processing. As the security adviser, what should you do FIRST?",
+   "options": [
+    "Escalate to the CEO to overrule the project manager",
+    "Refuse the change because separation of duties can never be altered",
+    "Assess the risk the control mitigates and the business impact, then recommend alternatives or compensating controls if the step is to change",
+    "Approve the change and rely on after-the-fact audit review"
+   ],
+   "answer": 2,
+   "explanation": "A security adviser first understands the risk the control addresses and the business need, then supports a risk-based decision with options. Flatly refusing ignores business context and approving without analysis ignores due care.",
+   "trap": "Refusing outright is tempting for security-minded candidates, but advisers inform risk decisions rather than act as absolute gatekeepers.",
+   "hook": "Understand the risk before touching the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0019",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "A security engineer wants a design in which a compromise of one component does not give an attacker access to unrelated components. Which principle does this MOST directly support?",
+   "options": [
+    "Economy of mechanism, which keeps designs simple",
+    "Compartmentalization, which isolates components so a breach is contained",
+    "Work factor, which raises the cost of attack",
+    "Complete mediation, which checks every access"
+   ],
+   "answer": 1,
+   "explanation": "Compartmentalization or isolation limits the blast radius of a compromise to one component. Complete mediation ensures each access is checked but does not by itself contain a compromised component's reach.",
+   "trap": "Complete mediation is tempting because it is a strong access control principle, but it does not isolate components from one another.",
+   "hook": "Isolate to contain.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0020",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A team designing a controller for an industrial plant debates whether to fail open or fail closed for a door lock on a chemical-storage room that is also a primary emergency exit. Which approach is BEST?",
+   "options": [
+    "Fail closed and issue keys to all staff for emergencies",
+    "Fail closed to protect the chemicals, since asset protection is the priority",
+    "Remove the lock entirely to avoid the dilemma",
+    "Prioritize human life by letting the door fail open for egress, and compensate with other physical and monitoring controls"
+   ],
+   "answer": 3,
+   "explanation": "Protecting human life takes precedence, so egress must remain possible on failure, with compensating controls such as guards, cameras and alarms. Failing closed risks trapping people, and handing out keys is not a reliable emergency mechanism.",
+   "trap": "Failing closed is tempting because fail-safe usually means deny, but life safety overrides that default.",
+   "hook": "Life safety beats lock security.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0021",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Definition",
+   "stem": "Which design practice BEST demonstrates the principle of economy of mechanism?",
+   "options": [
+    "Building a small, simple security component that is easy to analyze and verify",
+    "Encrypting all data with multiple algorithms in sequence",
+    "Adding many overlapping features to handle all future cases",
+    "Using several vendors for the same function"
+   ],
+   "answer": 0,
+   "explanation": "Economy of mechanism favors simple, small designs because they have fewer flaws and are easier to review and test. Adding many features expands complexity and the attack surface.",
+   "trap": "Adding overlapping features is tempting because it looks like thoroughness, but complexity undermines assurance.",
+   "hook": "Simple designs have fewer places to hide flaws.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0022",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Scenario",
+   "stem": "A web service validates a user's authorization at login but then caches the decision for the entire eight-hour session, even if the user's role is revoked. Which principle does this design MOST clearly violate?",
+   "options": [
+    "Least common mechanism, because the session is shared",
+    "Open design, because the cache is hidden",
+    "Complete mediation, because every access should be checked against current authorization",
+    "Separation of privilege, because only one factor is used"
+   ],
+   "answer": 2,
+   "explanation": "Complete mediation requires that each access to an object be checked for current authority, so cached decisions can allow access after revocation. Separation of privilege concerns requiring multiple conditions, not the freshness of authorization checks.",
+   "trap": "Separation of privilege is tempting because it sounds like an access control topic, but the flaw is stale authorization rather than a single factor.",
+   "hook": "Check every time, not just once.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0023",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "A deployment pipeline requires one person to approve a change and a different person to release it to production. Which risk does this separation of duties MOST directly address?",
+   "options": [
+    "Use of outdated encryption protocols in the pipeline",
+    "Loss of source code due to hardware failure",
+    "Network latency during deployments",
+    "A single compromised or malicious individual introducing unauthorized changes into production"
+   ],
+   "answer": 3,
+   "explanation": "Separation of duties divides a sensitive process among different people so that no single individual, or one stolen credential, can complete an unauthorized change alone. The other options are availability, backup or cryptographic concerns that splitting approval does not address.",
+   "trap": "Loss of source code is tempting because pipelines hold critical assets, but dividing approvals does nothing for data loss.",
+   "hook": "No single key opens the vault.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d1-g0024",
+   "domain": 1,
+   "topic": "Security engineering principles and secure design principles",
+   "tags": [
+    "Security engineering principles and secure design principles"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management asks why the security architecture uses firewalls, host hardening, encryption, monitoring and trained staff when the budget is limited. What is the BEST justification to present?",
+   "options": [
+    "Each layer eliminates its risk completely, so more layers guarantee no incidents",
+    "Layered, diverse controls reduce the likelihood that any single failure leads to compromise, aligning protection with the value of the assets and management's risk tolerance",
+    "Auditors expect to see at least five technical controls in every system",
+    "Using more controls shifts liability for incidents to vendors"
+   ],
+   "answer": 1,
+   "explanation": "Defense in depth is justified by reducing the chance a single failure causes compromise, tied to asset value and risk appetite. No set of layers guarantees zero incidents, so claiming elimination of risk is inaccurate.",
+   "trap": "Claiming layers guarantee no incidents is tempting because it sounds persuasive to management, but controls only reduce risk.",
+   "hook": "Layers lower risk; they never erase it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0001",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Process",
+   "stem": "A systems security engineer is asked to explain the seven steps of the NIST Risk Management Framework in SP 800-37 Rev. 2. Which sequence correctly lists them?",
+   "options": [
+    "Categorize, Select, Implement, Assess, Authorize, Monitor, Prepare",
+    "Prepare, Select, Categorize, Implement, Authorize, Assess, Monitor",
+    "Prepare, Categorize, Select, Assess, Implement, Authorize, Monitor",
+    "Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor"
+   ],
+   "answer": 3,
+   "explanation": "SP 800-37 Rev. 2 added the Prepare step at the start of the process, followed by Categorize, Select, Implement, Assess, Authorize and Monitor. The sequence that ends with Prepare is wrong because Prepare is the first step. The earlier Rev. 1 model had six steps and no Prepare step, so that sequence is neither the old nor the current model.",
+   "trap": "Candidates choose the sequence beginning with Categorize because the original six-step RMF started there and they forget Prepare was added in Rev. 2.",
+   "hook": "Prepare first, Monitor forever.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0002",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Process",
+   "stem": "A project team has just been assigned to build a new system that will process patient records. Following the NIST RMF, what should the security engineer do FIRST when categorizing the system?",
+   "options": [
+    "Perform a penetration test on the prototype to find likely vulnerabilities",
+    "Select a baseline of controls from SP 800-53 and tailor it to the project budget",
+    "Identify the types of information processed, stored and transmitted and determine their impact levels for confidentiality, integrity and availability",
+    "Obtain an authorization to operate from the authorizing official so development can proceed"
+   ],
+   "answer": 2,
+   "explanation": "Categorization starts with identifying information types and assessing the potential impact of loss of confidentiality, integrity and availability (per FIPS 199 and SP 800-60). Selecting controls comes after categorization because the baseline depends on the impact level.",
+   "trap": "Selecting a control baseline is tempting because controls feel like the concrete security work, but the baseline cannot be chosen until the impact level is known.",
+   "hook": "Know the data's impact before you pick the armor.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0003",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Definition",
+   "stem": "During the Select step, an engineer wants to adjust a moderate-impact control baseline to fit the organization's mission, environment and technology. Which activity does this describe?",
+   "options": [
+    "Tailoring the baseline, including scoping, compensating controls and organization-defined parameter values",
+    "Waiving the controls that the project team finds too costly to implement",
+    "Recategorizing the system to a lower impact level so fewer controls apply",
+    "Replacing the baseline with a custom list selected from a different standard"
+   ],
+   "answer": 0,
+   "explanation": "Tailoring adapts a baseline through activities such as scoping, parameter assignment and compensating controls while still meeting the risk-based security needs. Lowering the impact level just to reduce controls is wrong because categorization must reflect actual potential impact, not cost.",
+   "trap": "Recategorizing to a lower impact level looks like an easy way to shrink the baseline, but it misrepresents risk and violates the integrity of the process.",
+   "hook": "Tailor the suit; don't shrink the wearer.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0004",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "An authorizing official is reviewing a security authorization package for a system. The assessment found several moderate-risk weaknesses that cannot be fixed before the planned go-live date. Which decision is MOST consistent with the RMF?",
+   "options": [
+    "Authorize the system and remove the weaknesses from the package to keep the record clean",
+    "Make a risk-based decision, accepting the residual risk with documented conditions and a plan of action and milestones for the weaknesses",
+    "Deny any authorization until every weakness is fully remediated, regardless of mission need",
+    "Delegate the decision to the system administrator because the weaknesses are technical"
+   ],
+   "answer": 1,
+   "explanation": "The authorizing official is accountable for making a risk-based decision, which may include authorization with conditions tracked in a POA&M. Requiring zero weaknesses ignores risk tolerance and mission needs, which the RMF does not demand.",
+   "trap": "Denying authorization until everything is fixed sounds cautious, but RMF authorizations are risk-based decisions, not zero-risk guarantees.",
+   "hook": "Authorize risk, not perfection.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0005",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A company's security team uses the RMF to manage risk. Six months after authorization, a vendor announces a critical vulnerability in a component of the system, and the configuration is about to change significantly. What is the BEST action?",
+   "options": [
+    "Wait until the authorization expires in three years and handle the issue at reauthorization",
+    "Ask the vendor to certify the component as safe and close the issue",
+    "Apply the patch and skip documentation since the system was already authorized",
+    "Perform an impact analysis through the continuous monitoring process and, if the change affects risk significantly, notify the authorizing official and reassess the affected controls"
+   ],
+   "answer": 3,
+   "explanation": "The Monitor step requires ongoing assessment of changes and reporting of significant risk changes to the authorizing official. Waiting for the end of the authorization period contradicts continuous monitoring, which is meant to keep authorization decisions current.",
+   "trap": "Waiting for reauthorization is tempting because authorization feels like a point-in-time event, but RMF expects ongoing authorization informed by continuous monitoring.",
+   "hook": "Authorization is a living decision, not a trophy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0006",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST describes the relationship between ISO 31000 and the NIST RMF?",
+   "options": [
+    "ISO 31000 provides general principles, a framework and a process for managing any type of risk, while the RMF gives a prescriptive process for managing information system security and privacy risk",
+    "ISO 31000 is a certifiable set of security controls, while the RMF is a general risk guideline",
+    "The two are incompatible, so an organization must choose only one",
+    "ISO 31000 applies only to information technology, while the RMF applies to all organizational risk"
+   ],
+   "answer": 0,
+   "explanation": "ISO 31000 is a generic guideline on risk management principles, framework and process that is not specific to any industry, and it is not intended for certification. The RMF is a more detailed US-oriented process for systems, so they can complement each other.",
+   "trap": "Many assume ISO 31000 is a certifiable control standard like ISO 27001, but it is a guidance document without certification requirements.",
+   "hook": "31000 is the compass; RMF is the road map.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0007",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Definition",
+   "stem": "In the ISO 31000 risk management process, which activity includes risk identification, risk analysis and risk evaluation?",
+   "options": [
+    "Communication and consultation",
+    "Risk treatment",
+    "Risk assessment",
+    "Monitoring and review"
+   ],
+   "answer": 2,
+   "explanation": "In ISO 31000, risk assessment is the overall process of identifying, analyzing and evaluating risk. Risk treatment follows by selecting and implementing options to modify risk, so it is not the umbrella for those three activities.",
+   "trap": "Risk treatment is tempting because candidates associate the later actions with the whole process, yet treatment only begins after assessment is complete.",
+   "hook": "Identify, analyze, evaluate: that's assessment.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0008",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is establishing the risk management program for a large organization. Under the RMF Prepare step, which task at the organization level is MOST important to complete before individual system teams begin their work?",
+   "options": [
+    "Purchase a standard set of security tools for all systems",
+    "Establish risk management roles and an organization-wide risk management strategy that includes risk tolerance",
+    "Complete security assessments for all systems in the portfolio",
+    "Request authorization to operate for the enterprise network"
+   ],
+   "answer": 1,
+   "explanation": "Prepare at the organization level includes assigning risk management roles and establishing a risk management strategy with risk tolerance, which guides system-level decisions. Buying tools is premature because tool choices should follow the strategy and requirements.",
+   "trap": "Purchasing tools feels productive, but without defined roles and risk tolerance the tools may not align with organizational priorities.",
+   "hook": "Set the risk appetite before the shopping list.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0009",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's infusion pump system is being assessed. The assessment identifies a control weakness that could allow an unauthorized change to dosage settings. The project manager wants to postpone the fix until after launch to meet a deadline. What should the security engineer do FIRST?",
+   "options": [
+    "Ask the vendor to remove the dosage feature from the assessment scope",
+    "Escalate the weakness and its potential for patient harm to the authorizing official as a safety-impacting risk",
+    "Document the weakness in the POA&M and let the launch continue as scheduled",
+    "Accept the risk on behalf of the project manager to avoid delay"
+   ],
+   "answer": 1,
+   "explanation": "Potential harm to human life takes priority, so the issue must be escalated to the official accountable for the risk decision before any launch. Simply logging it in the POA&M treats it as routine and bypasses the required decision by the authorizing official.",
+   "trap": "Logging it in the POA&M seems compliant and efficient, but it fails to give the decision maker visibility into a life-safety risk.",
+   "hook": "Life safety goes straight to the top.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0010",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Definition",
+   "stem": "Which role in the RMF is responsible for formally accepting the risk to organizational operations, assets and individuals that results from operating a system?",
+   "options": [
+    "Information system security engineer",
+    "System owner",
+    "Security control assessor",
+    "Authorizing official"
+   ],
+   "answer": 3,
+   "explanation": "The authorizing official is a senior official with the authority to accept risk on behalf of the organization and to issue the authorization decision. The system owner is responsible for the system's operation and security but does not make the organizational risk acceptance decision.",
+   "trap": "The system owner is tempting because they own the system day to day, but acceptance of risk to the organization rests with the authorizing official.",
+   "hook": "The AO signs for the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0011",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Judgment",
+   "stem": "A team is implementing the RMF and wants to ensure that security and privacy requirements are built into the system during design rather than added at the end. Which approach BEST achieves this?",
+   "options": [
+    "Conduct a single comprehensive assessment immediately before go-live",
+    "Rely on the vendor's marketing claims about built-in security",
+    "Apply systems security engineering practices so that requirements derived from the selected controls are integrated throughout the system life cycle",
+    "Defer privacy requirements to the operations team after deployment"
+   ],
+   "answer": 2,
+   "explanation": "The RMF is designed to be integrated into the system development life cycle, with security engineering ensuring requirements are addressed from the start. A single late assessment finds problems when they are the most expensive to correct.",
+   "trap": "A final comprehensive assessment seems thorough, but it is too late to influence design and encourages costly rework.",
+   "hook": "Build security in, don't bolt it on.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0012",
+   "domain": 2,
+   "topic": "Risk management frameworks",
+   "tags": [
+    "Risk management frameworks"
+   ],
+   "style": "Scenario",
+   "stem": "An organization uses a common control provided by its enterprise data center for several systems. Under the RMF, how should the system owner of one hosted system treat these controls?",
+   "options": [
+    "Inherit the controls and rely on the assessment and authorization evidence provided by the common control provider",
+    "Reimplement and reassess each inherited control separately for every system",
+    "Ignore the controls because they are not under the system owner's control",
+    "Treat the controls as system-specific and assign full responsibility to the hosted system's team"
+   ],
+   "answer": 0,
+   "explanation": "Common controls are developed, implemented and assessed once by the provider, and systems inherit them, which reduces duplication. Reimplementing them for each system wastes resources and may cause inconsistent protection.",
+   "trap": "Reassessing everything seems more rigorous, but it defeats the purpose of common controls and duplicates effort.",
+   "hook": "Inherit once, assess once, benefit many.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0013",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital is categorizing a medication management system. Scheduling and billing data are provisionally Low for all objectives. Dosing parameters are provisionally Moderate for confidentiality, High for integrity and Moderate for availability, because altered values could cause patient death. What is the BEST security categorization for the system?",
+   "options": [
+    "Confidentiality Low, integrity High, availability Low, because only the dosing data is life-critical",
+    "Confidentiality Moderate, integrity Moderate, availability Moderate, because most data in the system is Low or Moderate",
+    "Overall Moderate, because averaging the impact levels across all information types gives the fairest result",
+    "Confidentiality Moderate, integrity High, availability Moderate, so the overall system impact level is High"
+   ],
+   "answer": 3,
+   "explanation": "Categorization uses the highest impact for each objective across all information types, and the overall level follows the highest of the three. Averaging or going by the majority understates the risk to human life.",
+   "trap": "Averaging to Moderate is tempting because it looks balanced, but categorization never averages and life safety drives the integrity rating.",
+   "hook": "High-water mark, never the average.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0014",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Definition",
+   "stem": "Under FIPS 199, which description matches a High potential impact?",
+   "options": [
+    "The loss could be expected to have a limited adverse effect, such as minor financial loss",
+    "The loss could be expected to have a serious adverse effect, such as significant degradation of mission capability",
+    "The loss of confidentiality, integrity or availability could be expected to have a severe or catastrophic adverse effect on operations, assets or individuals",
+    "The loss would cause a measurable regulatory penalty, regardless of its effect on the mission"
+   ],
+   "answer": 2,
+   "explanation": "FIPS 199 defines High as a severe or catastrophic adverse effect. The serious-effect wording describes Moderate, so that option is the strongest distractor.",
+   "trap": "Serious adverse effect is tempting because it sounds the most severe, but it defines Moderate.",
+   "hook": "Limited, serious, severe: Low, Moderate, High.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0015",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Process",
+   "stem": "A project team has finished the system description for a new case-management system and wants to start selecting a control baseline right away. As the information systems security engineer, what should you advise they do FIRST?",
+   "options": [
+    "Perform a vulnerability scan of the development environment to find the likely weaknesses",
+    "Identify the information types the system will process, store and transmit, and determine the impact for each",
+    "Select the SP 800-53 baseline that most other agency systems use, then tailor it",
+    "Draft the incident response plan so that the controls reflect likely incident scenarios"
+   ],
+   "answer": 1,
+   "explanation": "Information types must be identified and their impacts determined before a system category can be assigned. Baseline selection depends on that category, so choosing a baseline first puts the process in the wrong order.",
+   "trap": "Copying the usual baseline is tempting because it saves time, but it skips the categorization that justifies the baseline.",
+   "hook": "Know the data before you pick the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0016",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Judgment",
+   "stem": "An SP 800-60 provisional availability impact for an information type is Low. The organization's analysis shows that outages longer than one hour would disrupt time-critical emergency dispatch. What is the BEST action?",
+   "options": [
+    "Adjust the availability impact upward based on the mission-specific factor and document the rationale",
+    "Keep the Low rating, because the SP 800-60 provisional levels are mandatory and cannot be changed",
+    "Raise confidentiality and integrity to match, to keep the three objectives consistent",
+    "Keep the Low rating and add compensating redundancy later through control tailoring"
+   ],
+   "answer": 0,
+   "explanation": "Provisional levels are starting points that organizations should review and adjust for mission-specific factors, with the rationale documented. Treating them as fixed ignores that purpose and understates risk.",
+   "trap": "Treating the published provisional levels as mandatory is tempting because they look authoritative.",
+   "hook": "Provisional means review, then adjust.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0017",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes the roles of FIPS 199 and NIST SP 800-60?",
+   "options": [
+    "FIPS 199 defines the security objectives and impact levels used for categorization, while SP 800-60 guides mapping information types to provisional impact levels",
+    "FIPS 199 lists the minimum security controls for each impact level, while SP 800-60 defines the impact levels",
+    "FIPS 199 applies only to national security systems, while SP 800-60 applies only to civilian systems",
+    "FIPS 199 prescribes the assessment procedures for controls, while SP 800-60 prescribes the authorization process"
+   ],
+   "answer": 0,
+   "explanation": "FIPS 199 is the standard that defines categories and impact levels. SP 800-60 is the guide to applying them to information types. The control minimums come from FIPS 200 and SP 800-53.",
+   "trap": "Assigning the control minimums to FIPS 199 is tempting because categorization drives control selection.",
+   "hook": "199 defines, 800-60 maps.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0018",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Scenario",
+   "stem": "A data warehouse will combine thousands of records. Individually, each source dataset is Low for confidentiality, but together they would reveal detailed profiles of individuals. What is the BEST approach to categorizing the warehouse?",
+   "options": [
+    "Assign the level of the most sensitive source system, regardless of what is in the warehouse",
+    "Assess the aggregated information and raise the confidentiality impact if the compilation increases potential harm",
+    "Assign Low, because each contributing dataset was categorized Low",
+    "Assign Low now and re-categorize only after the first breach shows the actual harm"
+   ],
+   "answer": 1,
+   "explanation": "Aggregation can make the combined information more sensitive than its parts, so the impact should be judged on the compiled data. Inheriting Low from the sources ignores that effect.",
+   "trap": "Assigning Low is tempting because every source was already categorized Low.",
+   "hook": "The whole can outweigh its parts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0019",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Process",
+   "stem": "An information systems security engineer has completed the security categorization of a system and documented the supporting rationale. What should happen BEFORE control selection begins?",
+   "options": [
+    "The vendor confirms that the product supports the chosen baseline",
+    "The system owner signs a risk acceptance for any residual risk",
+    "The assessor tests the controls that the system will inherit from the hosting provider",
+    "The authorizing official or designated representative reviews and approves the categorization"
+   ],
+   "answer": 3,
+   "explanation": "In the RMF, categorization results are reviewed and approved by the authorizing official or designated representative before moving on, so that the baseline rests on an agreed foundation. Risk acceptance comes later, after assessment.",
+   "trap": "Risk acceptance by the system owner is tempting because it sounds like management sign-off, but it belongs at the authorization stage, not before control selection.",
+   "hook": "Approve the category before you build on it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0020",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Judgment",
+   "stem": "During asset discovery, a security engineer finds an unregistered cloud storage bucket holding what appears to be customer records. What is the BEST first response?",
+   "options": [
+    "Delete the bucket immediately to remove the unmanaged exposure",
+    "Add it to the asset inventory with a Low classification until the next annual review",
+    "Identify the owner and the information it holds, and determine its categorization so protection can match its impact",
+    "Wait for the next scheduled audit cycle so that the finding goes through the normal channel"
+   ],
+   "answer": 2,
+   "explanation": "Identification, ownership and categorization let protection match the impact, and they preserve the data and evidence. Deleting could destroy records and business data without understanding the impact.",
+   "trap": "Immediate deletion is tempting because it removes the exposure, but it is destructive and uninformed.",
+   "hook": "Find the owner, know the data, then act.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0021",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Calculation",
+   "stem": "A system processes three information types. Type A: confidentiality Low, integrity Moderate, availability Low. Type B: confidentiality High, integrity Low, availability Low. Type C: confidentiality Low, integrity Low, availability Moderate. What is the correct security category of the system?",
+   "options": [
+    "Confidentiality High, integrity High, availability High",
+    "Confidentiality High, integrity Moderate, availability Moderate",
+    "Confidentiality Low, integrity Low, availability Low",
+    "Confidentiality Moderate, integrity Moderate, availability Moderate"
+   ],
+   "answer": 1,
+   "explanation": "For each objective, take the highest value across the information types: C High, I Moderate, A Moderate. Raising every objective to High would be over-categorizing, because it is only the overall impact level that is High.",
+   "trap": "Setting all three objectives to High is tempting because the overall level is High, but each objective keeps its own value.",
+   "hook": "Highest per objective, not per system.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0022",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Scenario",
+   "stem": "An attacker silently alters calibration values stored in an industrial monitoring system, and operators continue to rely on the false readings. Which FIPS 199 security objective was primarily compromised?",
+   "options": [
+    "Integrity, because information was improperly modified",
+    "Availability, because the system's readings were no longer trustworthy",
+    "Non-repudiation, because the operators cannot prove who made the change",
+    "Confidentiality, because the values were accessed without authorization"
+   ],
+   "answer": 0,
+   "explanation": "FIPS 199 defines loss of integrity as improper modification or destruction of information. The system remained accessible and nothing was disclosed. Non-repudiation is not one of the three FIPS 199 objectives.",
+   "trap": "Availability is tempting because the readings became unusable, but the data was altered, not made inaccessible.",
+   "hook": "Altered, not stolen or blocked: integrity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0023",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Judgment",
+   "stem": "A business owner asks the engineer to lower a system's integrity impact from Moderate to Low to reduce control costs. The documented impact analysis does not support the change. What should the engineer do?",
+   "options": [
+    "Record Low in the plan while implementing Moderate controls quietly",
+    "Lower the rating, since the business owner is accountable for the information",
+    "Advise that the analysis supports Moderate, and escalate the disagreement to the authorizing official if it persists",
+    "Lower the rating and compensate with extra monitoring later"
+   ],
+   "answer": 2,
+   "explanation": "Categorization must reflect documented impact, and a disagreement about risk is resolved by the authorizing official, not by silently changing the rating. Lowering it for cost misstates the risk to senior management.",
+   "trap": "Deferring to the business owner is tempting because owners are accountable for the information, but they cannot override evidence-based impact analysis.",
+   "hook": "Cost does not change impact.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d2-g0024",
+   "domain": 2,
+   "topic": "Asset identification",
+   "tags": [
+    "Asset identification"
+   ],
+   "style": "Definition",
+   "stem": "A defense agency is categorizing a national security system. Which guidance governs its categorization and control selection in place of the civilian approach?",
+   "options": [
+    "ISO/IEC 27002, because it applies to all government classified systems",
+    "FIPS 200 alone, because it covers all federal systems equally",
+    "SP 800-60 Volume 2 alone, because it lists every information type",
+    "CNSSI 1253, which provides categorization and control selection guidance for national security systems"
+   ],
+   "answer": 3,
+   "explanation": "National security systems follow CNSS policy, and CNSSI 1253 gives their categorization and control selection guidance. FIPS 200 and SP 800-60 apply to non-national-security federal systems.",
+   "trap": "FIPS 200 is tempting because it is widely cited for federal systems, but it does not govern national security systems.",
+   "hook": "National security systems answer to CNSS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0001",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Scenario",
+   "stem": "A systems security engineer is reviewing stakeholder input for a new hospital medication-dispensing system. The clinical director states that 'the system must be secure and never delay care.' What should the engineer do FIRST to turn this statement into usable security requirements?",
+   "options": [
+    "Select a control baseline and assign all of its controls to the system as requirements",
+    "Ask the developers to propose the cryptographic algorithms that will make the system secure",
+    "Elicit and clarify the stakeholder's needs, then decompose them into specific, measurable, verifiable requirements",
+    "Record the statement as written in the requirements document and begin architectural design"
+   ],
+   "answer": 2,
+   "explanation": "Vague stakeholder needs must be clarified and refined into specific, testable requirements before design can proceed. Adopting a control baseline first skips the needs analysis and may yield controls that do not reflect the actual mission, safety and availability concerns.",
+   "trap": "Selecting a control baseline feels efficient and compliance-minded, but it substitutes generic controls for the stakeholder's actual needs.",
+   "hook": "Vague need in, verifiable requirement out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0002",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the primary purpose of a requirements traceability matrix (RTM) in security engineering?",
+   "options": [
+    "It links each requirement to its source and forward to design elements, implementation and verification activities",
+    "It records the residual risk accepted by the authorizing official for each control",
+    "It lists all identified threats ranked by likelihood and impact for the system",
+    "It maps the organization's assets to their owners and classification levels"
+   ],
+   "answer": 0,
+   "explanation": "An RTM provides bidirectional linkage from stakeholder needs through requirements to design, implementation and test evidence, showing coverage and supporting change impact analysis. A risk register captures threats and risk ratings, not requirement lineage.",
+   "trap": "The threat ranking option is tempting because requirements often stem from risks, but the RTM tracks requirement lineage rather than risk scoring.",
+   "hook": "Need to test, and back again.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0003",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Judgment",
+   "stem": "During verification planning, the team discovers that several security requirements have no corresponding test case or other verification method in the traceability matrix. What is the MOST significant concern?",
+   "options": [
+    "The requirements are probably too strict and should be removed",
+    "Those requirements cannot be shown to be satisfied, so the system's compliance with them is unproven",
+    "The requirements are likely duplicated elsewhere in the specification",
+    "The project schedule will probably be extended by the added documentation"
+   ],
+   "answer": 1,
+   "explanation": "A requirement without a verification method cannot be demonstrated as met, leaving unknown gaps in assurance. Schedule impact is a project concern, but it is secondary to the loss of assurance evidence.",
+   "trap": "Schedule impact is tempting because managers focus on delivery, but the central issue is missing evidence that requirements are met.",
+   "hook": "No test, no proof.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0004",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Scenario",
+   "stem": "An engineer finds a design component in the architecture that does not trace back to any stakeholder need or security requirement. What does this MOST likely indicate?",
+   "options": [
+    "Proof that the traceability matrix is working as intended and no action is needed",
+    "A gap in the disaster recovery plan",
+    "A confirmed violation of the least privilege principle",
+    "Possible unnecessary functionality or an undocumented requirement that should be investigated"
+   ],
+   "answer": 3,
+   "explanation": "Backward traceability exposes orphan design elements, which may represent scope creep, added attack surface or a missing requirement, so it needs investigation. It is not automatically a least privilege violation, because the issue is unjustified lineage rather than excess permissions.",
+   "trap": "Calling it a least privilege violation sounds security-savvy, but the finding concerns missing lineage, not access rights.",
+   "hook": "No parent, no place in the design.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0005",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison correctly distinguishes a derived security requirement from an allocated security requirement?",
+   "options": [
+    "A derived requirement comes only from regulation, while an allocated requirement comes only from the customer",
+    "A derived requirement applies to hardware, while an allocated requirement applies to software",
+    "A derived requirement is optional, while an allocated requirement is mandatory",
+    "A derived requirement is a more detailed requirement that results from analysis of a higher-level one, while an allocated requirement is assigned to a specific system element"
+   ],
+   "answer": 3,
+   "explanation": "Derivation decomposes or elaborates parent requirements into lower-level ones, while allocation assigns requirements to particular components, subsystems or functions. The source and technology distinctions in the other options do not define these terms.",
+   "trap": "The regulation-versus-customer option is tempting because both are common requirement sources, but derivation and allocation describe how requirements are refined and assigned.",
+   "hook": "Derive to detail, allocate to assign.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0006",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Scenario",
+   "stem": "A program manager wants to reduce documentation effort and suggests abandoning the traceability matrix midway through development. Late in the project, a major stakeholder need changes. What is the BEST argument for maintaining the matrix?",
+   "options": [
+    "It removes the need to re-verify any requirement after a change",
+    "It guarantees that the system will pass authorization",
+    "It enables impact analysis by showing which requirements, design elements and tests are affected by the change",
+    "It transfers responsibility for requirement accuracy to the customer"
+   ],
+   "answer": 2,
+   "explanation": "Traceability supports change impact analysis by identifying every downstream artifact affected by a changed need. It does not eliminate re-verification or guarantee authorization, which depend on evidence and risk decisions.",
+   "trap": "The authorization guarantee sounds like a strong business benefit, but traceability supports assurance and does not ensure any outcome.",
+   "hook": "Change one need, find every ripple.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0007",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Judgment",
+   "stem": "A security requirement states: 'The system shall use strong authentication.' Which revision BEST makes this a well-formed requirement?",
+   "options": [
+    "The system shall require multifactor authentication for all administrative access, verified by test case TC-114",
+    "The system shall use the best available authentication technology",
+    "The system shall be designed with authentication in mind",
+    "The system should generally authenticate users before granting access"
+   ],
+   "answer": 0,
+   "explanation": "A good requirement is specific, unambiguous, necessary, feasible and verifiable, and the first option defines scope, mechanism and verification method. The other options use vague or non-binding language that cannot be tested.",
+   "trap": "The best available technology option sounds rigorous but is unmeasurable and cannot be verified.",
+   "hook": "If you can't test it, it isn't a requirement.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0008",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Process",
+   "stem": "A systems security engineer is tailoring a control baseline for a system. Which activity BEST demonstrates that security requirements are being derived from the mission and risk context rather than applied generically?",
+   "options": [
+    "Applying every control in the highest baseline to avoid any gaps",
+    "Adjusting, scoping and supplementing baseline controls based on the system's mission, environment and assessed risk",
+    "Removing controls that the development team finds difficult to implement",
+    "Copying the control set used by a similar system at another organization"
+   ],
+   "answer": 1,
+   "explanation": "Tailoring adapts a baseline to the actual mission, operating environment and risk, producing justified and relevant requirements. Applying the highest baseline wholesale ignores cost and context, and it may still miss system-specific needs.",
+   "trap": "Applying the highest baseline seems the safest choice, but it is not risk-based and ignores mission-specific supplementation.",
+   "hook": "Tailor to the mission, not the template.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0009",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Scenario",
+   "stem": "A system will process data that could affect patient safety if altered. Two stakeholder groups disagree: clinicians want minimal authentication steps, while the security team wants strict controls. What should the systems security engineer do?",
+   "options": [
+    "Adopt the security team's position, since security requirements always take precedence",
+    "Defer the decision until after deployment to see how users behave",
+    "Adopt the clinicians' position, since users know the workflow best",
+    "Analyze the conflict against safety and mission priorities, negotiate with stakeholders and document the resolved requirements and rationale"
+   ],
+   "answer": 3,
+   "explanation": "Conflicting requirements should be resolved through analysis and stakeholder negotiation, with patient safety as the overriding priority, and the rationale should be documented for traceability. Automatically favoring one group ignores the trade-off analysis needed for a sound decision.",
+   "trap": "Favoring the security team seems appropriate for a security role, but requirements conflicts must be resolved through analysis against safety and mission, not by default priority.",
+   "hook": "Resolve conflicts with analysis, not rank.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0010",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Definition",
+   "stem": "Which characteristic of a requirement is MOST directly tested by asking, 'How will we demonstrate that this requirement has been met?'",
+   "options": [
+    "Consistency",
+    "Feasibility",
+    "Verifiability",
+    "Atomicity"
+   ],
+   "answer": 2,
+   "explanation": "Verifiability means a requirement can be proven through test, inspection, analysis or demonstration. Feasibility asks whether it can be achieved within constraints, which is a different question.",
+   "trap": "Feasibility is tempting because it also involves practical concerns, but the question is about how to prove satisfaction.",
+   "hook": "Verifiable means you can prove it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0011",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Comparison",
+   "stem": "Which traceability direction BEST helps an engineer confirm that every stakeholder need has been addressed by at least one requirement and test?",
+   "options": [
+    "Horizontal traceability between hardware vendors",
+    "Forward traceability from needs through requirements to design and verification",
+    "Lateral traceability between unrelated projects",
+    "Backward traceability from tests to code modules only"
+   ],
+   "answer": 1,
+   "explanation": "Forward traceability follows each need downstream to confirm coverage by requirements, design and verification. Backward traceability is better for finding orphaned elements that lack a source.",
+   "trap": "Backward traceability is tempting because it is also part of the matrix, but it detects unjustified elements rather than uncovered needs.",
+   "hook": "Forward finds gaps, backward finds orphans.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d3-g0012",
+   "domain": 3,
+   "topic": "Security requirements definition",
+   "tags": [
+    "Security requirements definition"
+   ],
+   "style": "Process",
+   "stem": "After a security requirement is approved and baselined, a developer requests a change to weaken it because it is hard to implement. What should the engineer do FIRST?",
+   "options": [
+    "Submit the request through the change control process and assess its impact on risk, traceability and verification",
+    "Approve the change if the developer's manager agrees",
+    "Update the requirement directly and notify stakeholders afterward",
+    "Reject the request without review because baselined requirements never change"
+   ],
+   "answer": 0,
+   "explanation": "Changes to baselined requirements must go through formal change control, with impact assessment on risk, related artifacts and tests, before a decision is made. Rejecting automatically is wrong because valid changes can be approved after proper review.",
+   "trap": "Automatic rejection seems protective of security, but sound governance evaluates changes through a defined process rather than refusing all of them.",
+   "hook": "Baselined means controlled, not frozen.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0001",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A web application's login page builds its SQL query by concatenating the username field directly into the query string. A penetration tester demonstrates that entering a crafted string returns every user record. As the security engineer, which remediation is BEST?",
+   "options": [
+    "Add a blacklist filter that removes the words SELECT, UNION and DROP from all input fields",
+    "Replace the concatenated query with parameterized queries (prepared statements) so user input is never interpreted as SQL",
+    "Deploy a web application firewall in front of the application and leave the code unchanged",
+    "Encrypt the database columns that store user records using transparent data encryption"
+   ],
+   "answer": 1,
+   "explanation": "Parameterized queries separate code from data, eliminating the root cause of SQL injection. A WAF or blacklist can be bypassed through encoding and variations and should only be a supplementary layer.",
+   "trap": "The WAF option is tempting because it is fast to deploy, but it treats the symptom and leaves the vulnerable code in place.",
+   "hook": "Fix the code, not just the perimeter: parameterize.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0002",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Definition",
+   "stem": "Which condition BEST describes a buffer overflow vulnerability?",
+   "options": [
+    "A program writes more data to a memory buffer than it was allocated to hold, corrupting adjacent memory",
+    "A program accesses a variable after the memory it points to has been freed",
+    "A program fails to release memory after use, gradually exhausting available resources",
+    "A program accepts input that is interpreted as an operating system command"
+   ],
+   "answer": 0,
+   "explanation": "A buffer overflow occurs when data exceeds the allocated buffer boundary and overwrites adjacent memory. Use-after-free involves dereferencing freed memory, which is a different memory safety flaw.",
+   "trap": "Use-after-free is tempting because it is also a memory safety issue, but it concerns lifetime of memory rather than writing beyond bounds.",
+   "hook": "Overflow means writing past the edge of the box.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0003",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Process",
+   "stem": "A development team is starting a new project and asks the security architect when secure coding standards and threat modeling should be introduced. What is the BEST guidance?",
+   "options": [
+    "Apply them after release, using findings from production monitoring",
+    "Introduce them during final acceptance testing, when the full application can be assessed",
+    "Require them only for components that handle payment or health data",
+    "Define them during requirements and design so security is built in throughout the lifecycle"
+   ],
+   "answer": 3,
+   "explanation": "Addressing security early is cheaper and more effective than retrofitting it, which is the principle behind shifting left in a secure development lifecycle. Waiting until testing leaves design flaws that are expensive to correct.",
+   "trap": "Late testing seems logical because the finished product can be assessed, but design-level flaws are costly to fix at that stage.",
+   "hook": "Shift left: security starts at requirements.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0004",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A security engineer reviews a web application that lets users view invoices by changing the invoice ID in the URL. Any authenticated user can view any other customer's invoice by altering the number. Which OWASP Top 10 category does this MOST directly represent?",
+   "options": [
+    "Security logging and monitoring failures",
+    "Cryptographic failures",
+    "Broken access control",
+    "Vulnerable and outdated components"
+   ],
+   "answer": 2,
+   "explanation": "The application does not enforce authorization on the object being requested, which is an insecure direct object reference and falls under broken access control. Cryptographic failures concern protection of data in transit or at rest, not missing authorization checks.",
+   "trap": "Cryptographic failures is tempting because customer data is exposed, but the cause is missing authorization, not weak encryption.",
+   "hook": "Authenticated is not the same as authorized.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0005",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison between static application security testing (SAST) and dynamic application security testing (DAST) is MOST accurate?",
+   "options": [
+    "SAST tests the running application with simulated attacks, while DAST analyzes source code without execution",
+    "SAST analyzes source code or binaries without executing the application, while DAST tests the running application from the outside",
+    "SAST requires a production environment, while DAST can only be run on developer workstations",
+    "SAST and DAST both require access to source code, but DAST adds runtime logging"
+   ],
+   "answer": 1,
+   "explanation": "SAST is a white-box technique examined early in development, while DAST is a black-box technique that probes a running application. The reversed option confuses which technique needs execution.",
+   "trap": "The reversed definition is tempting because the terms static and dynamic are easy to swap under pressure.",
+   "hook": "Static reads the code; dynamic pokes the running app.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0006",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Scenario",
+   "stem": "During a code review, an engineer finds that a web form echoes user-supplied input back into the HTML page without any processing. Which control is MOST effective at preventing cross-site scripting in this situation?",
+   "options": [
+    "Requiring users to authenticate with multifactor authentication",
+    "Limiting the length of the input field to 50 characters",
+    "Context-aware output encoding of untrusted data before it is rendered",
+    "Storing session identifiers in server-side memory only"
+   ],
+   "answer": 2,
+   "explanation": "Encoding output for the specific context (HTML, attribute, JavaScript) ensures untrusted data is treated as text rather than executable script. Length limits do not stop short, effective payloads.",
+   "trap": "Input length limits seem protective, but short script payloads still work.",
+   "hook": "Encode on the way out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0007",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Judgment",
+   "stem": "A company must choose a language for a new embedded component that processes untrusted network data and where memory corruption would have severe consequences. Which approach BEST reduces the risk of memory safety vulnerabilities?",
+   "options": [
+    "Choose a memory-safe language that enforces bounds checking and automatic memory management",
+    "Use compiler warnings alone to detect all overflow conditions",
+    "Increase the size of all buffers to twice the expected input length",
+    "Use a language with manual memory management and rely on developer training to avoid errors"
+   ],
+   "answer": 0,
+   "explanation": "Memory-safe languages eliminate whole classes of flaws such as buffer overflows and use-after-free by design. Training helps but cannot guarantee the absence of errors in manual memory management.",
+   "trap": "Training is tempting as a familiar control, but it relies on human perfection rather than removing the vulnerability class.",
+   "hook": "Remove the bug class, don't just hope to avoid it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0008",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Process",
+   "stem": "A team discovers that its application uses a third-party library with a publicly disclosed critical vulnerability. The vendor has released a patched version. What should the security engineer do FIRST?",
+   "options": [
+    "Wait until the next scheduled annual release to apply the update",
+    "Remove the library from the codebase immediately without testing",
+    "Accept the risk because the library is maintained by a third party",
+    "Determine whether the vulnerable function is reachable and exposed in the application, then prioritize the update accordingly through change management"
+   ],
+   "answer": 3,
+   "explanation": "Assessing exposure and impact lets the team prioritize patching under controlled change management with testing. Ignoring or delaying a critical, publicly known flaw fails due care, and untested removal can break the system.",
+   "trap": "Immediate removal feels decisive, but doing it without testing or change control may cause outages.",
+   "hook": "Assess, prioritize, patch under control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0009",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Definition",
+   "stem": "An application accepts a filename parameter and uses it to read files from the server. An attacker submits a value containing sequences such as ../ to read files outside the intended directory. What is this attack called?",
+   "options": [
+    "Clickjacking",
+    "Path traversal",
+    "Cross-site request forgery",
+    "Session fixation"
+   ],
+   "answer": 1,
+   "explanation": "Path traversal manipulates file paths to access files outside the permitted directory. Cross-site request forgery tricks an authenticated user's browser into submitting unwanted requests and does not involve file path manipulation.",
+   "trap": "Cross-site request forgery is tempting because it is a well-known web attack, but it involves forged requests rather than file path manipulation.",
+   "hook": "Dots and slashes climb out of the folder.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0010",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Comparison",
+   "stem": "Which input validation strategy provides the STRONGEST protection for a field that should only contain a five-digit postal code?",
+   "options": [
+    "Sanitizing input by removing suspicious characters and accepting the remainder",
+    "Block-listing: reject input containing known malicious characters",
+    "Validating only on the client side using JavaScript",
+    "Allow-listing: accept only input that matches the expected format of exactly five digits and reject everything else"
+   ],
+   "answer": 3,
+   "explanation": "Allow-listing defines precisely what is valid, so unexpected input is rejected by default. Client-side validation can be bypassed by an attacker who sends requests directly to the server.",
+   "trap": "Client-side validation seems sufficient because it gives instant feedback, but attackers can bypass the browser entirely.",
+   "hook": "Define good, reject the rest.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0011",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Judgment",
+   "stem": "A security engineer is asked to verify that developers consistently follow the organization's secure coding standard. Which activity is MOST effective for providing ongoing assurance across all code changes?",
+   "options": [
+    "Integrate automated static analysis and peer code review into the build pipeline as required gates",
+    "Send a reminder email about the standard to all developers each quarter",
+    "Rely on developers to self-certify compliance at project closure",
+    "Conduct one annual penetration test of the production system"
+   ],
+   "answer": 0,
+   "explanation": "Automated gates and peer review check every change and provide consistent, repeatable evidence of compliance. An annual penetration test is a point-in-time assessment and misses most changes.",
+   "trap": "A penetration test is tempting because it is independent, but it covers only one moment rather than every change.",
+   "hook": "Gate every commit, not once a year.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d4-g0012",
+   "domain": 4,
+   "topic": "Secure coding practices and common vulnerabilities",
+   "tags": [
+    "Secure coding practices and common vulnerabilities"
+   ],
+   "style": "Scenario",
+   "stem": "An error in a web application displays a full stack trace, database connection details and server version to users when an unhandled exception occurs. What is the BEST corrective action?",
+   "options": [
+    "Encrypt the stack trace before showing it to the user",
+    "Keep the detailed messages but display them only on the login page",
+    "Show users a generic error message and log the detailed information securely on the server",
+    "Disable all application logging to prevent sensitive data from being recorded"
+   ],
+   "answer": 2,
+   "explanation": "Generic client messages prevent information disclosure while detailed server-side logs preserve the ability to troubleshoot. Disabling logging would remove detection and forensic capability.",
+   "trap": "Disabling logging seems to stop leakage, but it removes visibility and does not address what users see.",
+   "hook": "Tell users little; tell logs everything.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0001",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Judgment",
+   "stem": "A security engineer is drafting an information security continuous monitoring (ISCM) strategy for a federal system. Leadership wants to know where to begin before selecting tools. What should the engineer do FIRST?",
+   "options": [
+    "Benchmark metrics against those published by peer organizations",
+    "Define the organization's risk tolerance and monitoring objectives based on its risk management strategy",
+    "Establish the reporting frequency for all dashboards delivered to executives",
+    "Select and deploy automated vulnerability scanners across all system components"
+   ],
+   "answer": 1,
+   "explanation": "An ISCM strategy must derive from the organization's risk tolerance and objectives, which determine what to monitor and how often. Deploying tools first risks collecting data that does not support risk decisions.",
+   "trap": "Tool deployment is tempting because it feels like tangible progress, but tools without defined objectives produce noise.",
+   "hook": "Strategy before scanners: risk drives monitoring.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0002",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the purpose of a security metric in a continuous monitoring program?",
+   "options": [
+    "It records every event generated by system components for later forensic use",
+    "It replaces the need for periodic control assessments",
+    "It proves to auditors that every control is implemented",
+    "It provides quantifiable data that supports decisions about risk and control effectiveness"
+   ],
+   "answer": 3,
+   "explanation": "Metrics turn monitoring data into measurable information that informs risk-based decisions. They complement, not replace, assessments, and raw event logging is a different function.",
+   "trap": "Many choose the option about replacing assessments because continuous data seems more complete, but metrics only cover what is measured.",
+   "hook": "A metric is a number that drives a decision.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0003",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Scenario",
+   "stem": "A system owner's monitoring dashboard shows 98% of servers are patched, yet the CISO asks whether the figure reflects actual risk reduction. Which improvement would MOST increase the metric's value for decision making?",
+   "options": [
+    "Increase the polling frequency of the patch management agent",
+    "Add the total number of patches released by vendors this quarter",
+    "Weight patch compliance by asset criticality and vulnerability severity, and report time to remediate",
+    "Replace the percentage with a simple pass or fail indicator"
+   ],
+   "answer": 2,
+   "explanation": "Context such as asset criticality, severity and remediation time ties the metric to risk. A higher polling rate only makes the same limited number more current.",
+   "trap": "Increased polling feels like better accuracy, but it does not address the lack of risk context.",
+   "hook": "Percent patched is not percent protected.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0004",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison correctly distinguishes a leading indicator from a lagging indicator in a security monitoring program?",
+   "options": [
+    "Leading indicators, such as the percentage of unpatched critical vulnerabilities, signal future risk, while lagging indicators, such as incidents per quarter, report past outcomes",
+    "Leading indicators measure past incidents, while lagging indicators predict upcoming threats",
+    "Leading indicators come from audits, while lagging indicators come from automated tools",
+    "Leading indicators are qualitative, while lagging indicators are always financial"
+   ],
+   "answer": 0,
+   "explanation": "Leading indicators reflect conditions that may cause future events, enabling proactive action. Lagging indicators confirm what has already happened.",
+   "trap": "The reversed definition is tempting because incidents seem like warning signs, but they are results rather than predictors.",
+   "hook": "Leading looks ahead; lagging looks back.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0005",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Scenario",
+   "stem": "During continuous monitoring, a sensor reports that a production database server has had its audit logging disabled for six hours, outside any approved change. What should the security engineer do FIRST?",
+   "options": [
+    "Verify the finding and follow the incident response process to determine whether the change was unauthorized",
+    "Re-enable logging and close the alert without further action",
+    "Wait for the next scheduled assessment to review the configuration",
+    "Update the monitoring baseline to reflect the new state"
+   ],
+   "answer": 0,
+   "explanation": "An unapproved change to a security control may indicate compromise, so the finding should be validated and handled through incident response. Simply restoring logging loses the chance to investigate cause and exposure.",
+   "trap": "Re-enabling logging seems efficient, but it skips investigation and may destroy evidence or leave a compromise undetected.",
+   "hook": "Unapproved control change: investigate, don't just fix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0006",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Comparison",
+   "stem": "An organization uses a tiered approach to continuous monitoring across organization, mission/business process and system levels. What is the PRIMARY benefit of this approach?",
+   "options": [
+    "Each system can define its own monitoring requirements independently",
+    "Executives avoid needing to review any security data",
+    "Monitoring is concentrated at the system level to reduce cost",
+    "Monitoring data and decisions are aligned so that system-level results inform enterprise risk management"
+   ],
+   "answer": 3,
+   "explanation": "Tiering links system-level monitoring to mission and enterprise risk decisions, giving leaders aggregated, relevant information. Independent system definitions would fragment the picture.",
+   "trap": "System autonomy sounds efficient, but it prevents consistent enterprise-wide risk visibility.",
+   "hook": "Tiers connect the server room to the boardroom.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0007",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Judgment",
+   "stem": "A monitoring program reports 4,000 vulnerability findings each month, and management is overwhelmed. As an adviser, what is the BEST recommendation?",
+   "options": [
+    "Close all low and medium findings automatically",
+    "Prioritize findings using risk-based criteria such as severity, exploitability and asset criticality",
+    "Reduce scan frequency until the volume drops",
+    "Assign all findings equally across teams for faster remediation"
+   ],
+   "answer": 1,
+   "explanation": "Risk-based prioritization focuses limited resources on the findings that matter most to the mission. Reducing scanning merely hides the problem rather than managing it.",
+   "trap": "Reducing scan frequency appears to solve overload, but the vulnerabilities still exist and simply go unseen.",
+   "hook": "Fix what hurts most first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0008",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Definition",
+   "stem": "Which factor should MOST directly determine the monitoring frequency for a given security control?",
+   "options": [
+    "The size of the security team",
+    "The frequency used by the previous system owner",
+    "The volatility of the control and the risk to the system if it fails",
+    "The default interval supplied by the tool vendor"
+   ],
+   "answer": 2,
+   "explanation": "Frequency should reflect how quickly the control or its environment changes and the impact of failure. Vendor defaults and staffing are practical constraints, not risk drivers.",
+   "trap": "Vendor defaults seem authoritative, but they do not reflect the organization's own risk.",
+   "hook": "Faster-changing, higher-risk means more frequent checks.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0009",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Process",
+   "stem": "A security manager is reviewing the process by which monitoring results lead to action. Which sequence BEST reflects an effective continuous monitoring cycle?",
+   "options": [
+    "Analyze findings, define strategy, implement monitoring, then close the program",
+    "Implement monitoring, respond to alerts, define strategy, then archive results",
+    "Define strategy, implement monitoring, analyze findings, respond, then review and update the strategy",
+    "Respond, define strategy, analyze findings, then implement monitoring"
+   ],
+   "answer": 2,
+   "explanation": "The cycle begins with a defined strategy, then collection, analysis and response, and ends with review that feeds back into the strategy. The other sequences place action before direction.",
+   "trap": "Starting with implementation is tempting since monitoring feels operational, but it lacks guiding objectives.",
+   "hook": "Plan, monitor, analyze, respond, refine.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0010",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Calculation",
+   "stem": "A monitoring program tracks mean time to detect (MTTD). Over four incidents, the times from compromise to detection were 2, 4, 6 and 12 hours. What is the MTTD?",
+   "options": [
+    "6 hours",
+    "5 hours",
+    "12 hours",
+    "7 hours"
+   ],
+   "answer": 0,
+   "explanation": "The sum is 24 hours, divided by 4 incidents gives 6 hours. Using 12 reflects the worst case rather than the mean.",
+   "trap": "Picking 5 comes from taking the median of the middle values incorrectly or rounding, but the mean is the sum divided by the count.",
+   "hook": "Add them up, divide by the count.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0011",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Scenario",
+   "stem": "A new cloud workload is added to a system, and the monitoring tools do not yet cover it. The engineer's manager asks about the BEST course of action. What should the engineer recommend?",
+   "options": [
+    "Wait until the next annual assessment to include the workload",
+    "Exclude the workload because it was not in the original authorization",
+    "Rely on the cloud provider's general assurances without verification",
+    "Treat the addition as a change, assess its security impact and extend monitoring coverage before or as it goes live"
+   ],
+   "answer": 3,
+   "explanation": "Changes must be assessed for security impact, and monitoring must be updated so the new component is visible. Waiting leaves an unmonitored asset exposed.",
+   "trap": "Relying on the provider seems reasonable due to shared responsibility, but the organization still owns monitoring of its own workloads.",
+   "hook": "New asset, new monitoring.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "issep-d5-g0012",
+   "domain": 5,
+   "topic": "Continuous monitoring strategy and metrics",
+   "tags": [
+    "Continuous monitoring strategy and metrics"
+   ],
+   "style": "Judgment",
+   "stem": "Senior management asks why security metrics presented to them focus on a few key risk indicators rather than all collected data. What is the BEST explanation?",
+   "options": [
+    "Detailed data is confidential and cannot be shared with managers",
+    "Executives need concise, relevant information tied to risk and mission to make timely decisions",
+    "Technical staff are unable to produce detailed reports",
+    "Regulations prohibit reporting more than five metrics"
+   ],
+   "answer": 1,
+   "explanation": "Reporting should be tailored to the audience so decision makers can act on risk-relevant information. Detailed data remains available to operational teams.",
+   "trap": "Confidentiality seems a plausible reason, but the real driver is audience relevance, not secrecy.",
+   "hook": "Tailor the metric to the audience.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }

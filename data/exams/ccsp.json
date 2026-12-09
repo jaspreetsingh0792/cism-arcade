@@ -2,5 +2,2247 @@
  "bank": "ccsp-public",
  "name": "Original CCSP practice",
  "disclaimer": "Original practice questions only. None are taken from official exam materials.",
- "questions": []
+ "questions": [
+  {
+   "id": "ccsp-d1-g0001",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company's developers provision virtual machines and storage through a web portal at any hour without opening a ticket or waiting for a provider employee to approve the request. Which NIST essential cloud characteristic does this BEST describe?",
+   "options": [
+    "Measured service",
+    "On-demand self-service",
+    "Resource pooling",
+    "Rapid elasticity"
+   ],
+   "answer": 1,
+   "explanation": "On-demand self-service means consumers provision computing capabilities unilaterally, automatically, without human interaction with the provider. Rapid elasticity concerns scaling capacity up and down, not the absence of provider involvement in provisioning.",
+   "trap": "Rapid elasticity is tempting because provisioning more resources feels like scaling, but the scenario stresses unilateral provisioning without human interaction.",
+   "hook": "Self-service: no ticket, no human, just click.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0002",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the NIST essential characteristic of broad network access?",
+   "options": [
+    "Capabilities are available over the network and accessed through standard mechanisms that support diverse client platforms",
+    "Capabilities are accessible only from the organization's private WAN using dedicated circuits",
+    "Capabilities are monitored and reported so usage can be billed transparently",
+    "Capabilities are dynamically assigned to consumers from a shared pool based on demand"
+   ],
+   "answer": 0,
+   "explanation": "Broad network access means services are reachable over the network via standard mechanisms by heterogeneous thin and thick clients such as phones, tablets and laptops. Restricting access to private circuits contradicts the characteristic, which does not require any specific network type.",
+   "trap": "Candidates pick the private WAN option because it sounds secure, but broad access does not mean restricted to dedicated links.",
+   "hook": "Broad access: any standard client, over the network.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0003",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A provider hosts workloads for many tenants on the same physical hardware, and dynamically assigns and reassigns physical and virtual resources according to demand. Customers generally do not know the exact physical location of their resources. Which characteristic is being described?",
+   "options": [
+    "On-demand self-service",
+    "Broad network access",
+    "Resource pooling",
+    "Measured service"
+   ],
+   "answer": 2,
+   "explanation": "Resource pooling is the multi-tenant model in which provider resources serve multiple consumers and are dynamically assigned, with location independence. Measured service is about metering and reporting, not about sharing infrastructure.",
+   "trap": "Measured service is tempting because dynamic assignment relates to usage, but the scenario describes shared multi-tenant pooling rather than metering.",
+   "hook": "Pooling: one pile of resources, many tenants.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0004",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Scenario",
+   "stem": "An e-commerce site experiences a ten-fold traffic spike during a flash sale and then returns to normal levels. The cloud environment automatically adds capacity during the spike and releases it afterward, so the customer pays only for what was used. Which pairing of NIST characteristics BEST explains this outcome?",
+   "options": [
+    "On-demand self-service and broad network access",
+    "Measured service and resource pooling",
+    "Resource pooling and broad network access",
+    "Rapid elasticity and measured service"
+   ],
+   "answer": 3,
+   "explanation": "Rapid elasticity allows capabilities to scale out and in automatically with demand, while measured service meters usage so the customer pays only for consumption. Resource pooling and broad network access do not themselves explain scaling or consumption-based billing.",
+   "trap": "Resource pooling with measured service is tempting because pooling supplies the capacity, but it does not explain automatic scale-out and release.",
+   "hook": "Elastic scales it, metered bills it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0005",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of the measured service characteristic from a security and governance perspective?",
+   "options": [
+    "Resource usage is monitored, controlled and reported, providing transparency for both provider and consumer",
+    "Consumers can provision capacity without human interaction from the provider",
+    "Resources are shared among multiple tenants using a multi-tenant model",
+    "Resources are scaled automatically to match workload demand"
+   ],
+   "answer": 0,
+   "explanation": "Measured service means cloud systems automatically control and optimize resource use through metering, with usage monitored and reported transparently. This metering also supports chargeback, capacity planning and detection of anomalous consumption. Automatic scaling is rapid elasticity, a separate characteristic.",
+   "trap": "Rapid elasticity is tempting because it also uses metrics to trigger scaling, but the characteristic defined here is metering and reporting.",
+   "hook": "Measured: if it's used, it's metered and reported.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0006",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager notices a cloud account's monthly bill tripled overnight, while no change requests were approved. Which cloud characteristic is MOST useful in the FIRST step of detecting that this may indicate compromised credentials being used for cryptomining?",
+   "options": [
+    "Resource pooling, because shared infrastructure isolates tenant activity",
+    "Measured service, because usage metering and reporting reveal anomalous consumption",
+    "Rapid elasticity, because it prevents capacity from exceeding approved limits",
+    "Broad network access, because it limits the client devices that may connect"
+   ],
+   "answer": 1,
+   "explanation": "Metered usage data and reports expose anomalous consumption that may signal abuse, making measured service a natural detection source. Rapid elasticity actually enables an attacker to consume large amounts of capacity quickly rather than preventing it.",
+   "trap": "Rapid elasticity is tempting because it relates to capacity changes, but it enables the spike rather than detecting it.",
+   "hook": "Bill spike? The meter is your first witness.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0007",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of NIST essential characteristics is MOST accurate?",
+   "options": [
+    "Resource pooling concerns provisioning without human interaction, while on-demand self-service concerns multi-tenancy",
+    "Rapid elasticity concerns metering usage, while measured service concerns scaling capacity automatically",
+    "Broad network access concerns billing accuracy, while measured service concerns client device diversity",
+    "Rapid elasticity concerns adjusting capacity to demand, while resource pooling concerns sharing provider resources among multiple consumers"
+   ],
+   "answer": 3,
+   "explanation": "Elasticity addresses scaling capabilities out and in with demand, whereas pooling describes the multi-tenant sharing of dynamically assigned resources. The other options swap definitions between characteristics.",
+   "trap": "The swapped elasticity and measured service option is tempting because both relate to usage, yet their definitions are reversed.",
+   "hook": "Elastic stretches; pooled shares.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0008",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Judgment",
+   "stem": "A CISO is reviewing a proposal and is told the vendor's offering is \"cloud\" because it runs in a remote data center and is accessed over the internet. The contract requires a purchase order and a two-week lead time for every capacity change, with fixed monthly fees regardless of use. What is the MOST appropriate conclusion?",
+   "options": [
+    "The offering qualifies as cloud because remote hosting is the defining characteristic",
+    "The offering is cloud but must be classified as a private deployment model",
+    "The offering lacks key NIST essential characteristics such as on-demand self-service, rapid elasticity and measured service, so it is more like traditional hosting",
+    "The offering qualifies as cloud because broad network access alone is sufficient"
+   ],
+   "answer": 2,
+   "explanation": "NIST defines cloud by its set of essential characteristics, and remote hosting with internet access alone does not meet them. Fixed fees, manual orders and slow capacity changes show missing self-service, elasticity and metering.",
+   "trap": "Broad network access is tempting because it is clearly present, but cloud requires the full set of characteristics rather than one.",
+   "hook": "Remote isn't cloud; all five traits make it cloud.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0009",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is NOT one of the five essential characteristics of cloud computing defined by NIST?",
+   "options": [
+    "Measured service",
+    "Rapid elasticity",
+    "Multifactor authentication",
+    "Broad network access"
+   ],
+   "answer": 2,
+   "explanation": "NIST's five essential characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Multifactor authentication is a security control, not a defining cloud characteristic.",
+   "trap": "Candidates may overlook that security controls are not part of the NIST definition because security feels central to cloud discussions.",
+   "hook": "Five traits define cloud; security is not one of them.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0010",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Judgment",
+   "stem": "A company's capacity planning team wants to purchase enough hardware to cover peak demand for a seasonal application in their move to cloud. As the security manager advising on cloud benefits, what is the BEST point to raise?",
+   "options": [
+    "Resource pooling guarantees dedicated hardware for peak periods",
+    "Rapid elasticity lets capacity scale with demand, so peak-sized fixed provisioning is generally unnecessary and cost-inefficient",
+    "Measured service eliminates the need for any capacity planning",
+    "Broad network access ensures capacity automatically increases during peak periods"
+   ],
+   "answer": 1,
+   "explanation": "Elasticity allows capacity to be provisioned and released as demand changes, reducing the need to buy for peak. Capacity and cost planning are still needed, including quotas and budgets, so measured service does not eliminate them.",
+   "trap": "The option claiming measured service eliminates planning is tempting because metering seems to automate everything, but governance and limits are still required.",
+   "hook": "Don't build for the peak; stretch to it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0011",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Scenario",
+   "stem": "A customer asks why its data might be processed on hardware shared with other organizations, and the provider cannot guarantee a specific server. From a risk perspective, which characteristic introduces the security concern the customer should FIRST evaluate?",
+   "options": [
+    "Measured service, because metering exposes billing data",
+    "On-demand self-service, because it removes provider approvals",
+    "Broad network access, because it limits available client platforms",
+    "Resource pooling, because multi-tenancy requires strong logical isolation between tenants"
+   ],
+   "answer": 3,
+   "explanation": "Resource pooling creates multi-tenancy, so isolation controls such as hypervisor and network segmentation are the primary concern. Broad network access does raise exposure considerations but it does not cause shared hardware and, as defined, does not limit client platforms.",
+   "trap": "On-demand self-service is tempting as a risk source, but it does not explain hardware shared among tenants.",
+   "hook": "Pooled means shared; verify the isolation.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0012",
+   "domain": 1,
+   "topic": "Cloud computing characteristics and service capabilities",
+   "tags": [
+    "Cloud computing characteristics and service capabilities"
+   ],
+   "style": "Process",
+   "stem": "Which sequence BEST represents the order a security manager should follow when assessing whether a proposed service genuinely delivers cloud capabilities before approving cloud-specific controls?",
+   "options": [
+    "Compare the service against the NIST essential characteristics, identify the service and deployment models, then select controls matching the shared responsibility split",
+    "Select controls first, then confirm the contract, then identify the service model",
+    "Define the audit schedule, then compare vendors by price, then review characteristics",
+    "Identify the vendor's marketing claims, accept the cloud label, then define controls"
+   ],
+   "answer": 0,
+   "explanation": "Confirming the offering meets the NIST characteristics and identifying its service and deployment models determines the responsibility split, which then drives control selection. Accepting marketing labels or choosing controls first risks applying the wrong controls.",
+   "trap": "Accepting the vendor's cloud label is tempting because it saves time, but it skips verification and may misplace responsibilities.",
+   "hook": "Verify the traits, then pick the controls.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0013",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company moves its customer order system from an on-premises data center to a virtual machine offering from a public cloud provider. The security manager is asked who is responsible for patching the guest operating system. Which answer is correct under the shared responsibility model?",
+   "options": [
+    "The customer, because in IaaS the provider secures the hypervisor and physical layers while the customer manages the guest OS",
+    "Responsibility is split equally between the customer and provider for every layer of the stack",
+    "The cloud provider, because patching is included in the base fee for every service model",
+    "The cloud provider, because it owns the physical hosts on which the virtual machine runs"
+   ],
+   "answer": 0,
+   "explanation": "In IaaS the provider secures facilities, hardware, and virtualization, while the customer retains the guest OS, applications, and data. Assuming the provider patches the guest OS confuses ownership of the hardware with control of the operating system.",
+   "trap": "Candidates choose the provider because it owns the physical hosts, overlooking that the customer controls and administers the guest OS in IaaS.",
+   "hook": "IaaS: they secure the host, you secure everything you install on it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0014",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the Platform as a Service (PaaS) model?",
+   "options": [
+    "The provider supplies virtualized compute, storage, and networking, and the customer manages the operating system and middleware",
+    "The provider delivers a complete application over the internet, and the customer only manages user access and configuration",
+    "The provider supplies dedicated hardware in a customer facility, and the customer manages the entire software stack",
+    "The provider supplies a managed runtime and development environment, and the customer deploys and controls its own applications and data"
+   ],
+   "answer": 3,
+   "explanation": "PaaS gives customers a platform on which to build and run applications without managing the underlying OS and infrastructure. The second description is IaaS, where the customer still manages the OS and middleware.",
+   "trap": "The IaaS description is tempting because both models provide infrastructure, but IaaS leaves OS and middleware with the customer.",
+   "hook": "PaaS: you bring the code, they run the platform.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0015",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Comparison",
+   "stem": "A company adopts a SaaS customer relationship management application. Which responsibility MOST clearly remains with the customer regardless of the provider's security controls?",
+   "options": [
+    "Hardening the hypervisor that runs the application",
+    "Patching the application servers that host the service",
+    "Governing who is granted access to the application and what data is entered into it",
+    "Maintaining the physical security of the data center"
+   ],
+   "answer": 2,
+   "explanation": "In SaaS, the customer always retains accountability for its data, user identities, and access decisions. Server patching, physical security, and hypervisor hardening are handled by the provider in this model.",
+   "trap": "Candidates select server patching because it is a familiar customer duty on premises, but the SaaS provider handles it.",
+   "hook": "In SaaS you hand over the stack, never the accountability for your data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0016",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's board approves moving its patient scheduling system to a SaaS provider. The contract is silent on data protection duties. As the security manager, what should you do FIRST?",
+   "options": [
+    "Deploy a cloud access security broker and begin monitoring usage immediately",
+    "Work with legal and procurement to define security and privacy responsibilities in the contract and service level agreement before go-live",
+    "Accept the provider's standard certifications as proof that all data protection duties are covered",
+    "Delay the project until the provider agrees to give the hospital access to its data center"
+   ],
+   "answer": 1,
+   "explanation": "Responsibilities must be documented contractually so due care and regulatory obligations can be demonstrated. Deploying a monitoring tool first addresses a control but leaves ownership of duties undefined.",
+   "trap": "The CASB option is tempting because it is a concrete technical control, but it does not resolve the missing contractual allocation of responsibility.",
+   "hook": "Contract first, controls second.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0017",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Scenario",
+   "stem": "A development team runs containerized workloads on a provider's managed container platform where the provider operates the control plane and the underlying nodes. Which responsibility is MOST likely to remain with the customer?",
+   "options": [
+    "Securing the data center's power and cooling systems",
+    "Securing the container images, application code, and runtime configuration the team deploys",
+    "Maintaining the provider's control plane availability",
+    "Patching the physical servers hosting the nodes"
+   ],
+   "answer": 1,
+   "explanation": "Even with a managed platform, the customer is responsible for what it deploys: images, code, secrets, and configuration. The provider handles the physical hosts, control plane, and facility.",
+   "trap": "Candidates assume a managed service transfers all security duties, but workload content always stays with the customer.",
+   "hook": "Managed platform, unmanaged mistakes: your image is your risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0018",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison of customer control across service models is accurate?",
+   "options": [
+    "Customer control and responsibility are greatest in IaaS and decrease progressively through PaaS to SaaS",
+    "Customer control and responsibility are greatest in SaaS and decrease progressively through PaaS to IaaS",
+    "Customer control is identical in all three models because the customer always owns its data",
+    "Customer control is greatest in PaaS because the provider manages nothing in that model"
+   ],
+   "answer": 0,
+   "explanation": "Moving from IaaS to PaaS to SaaS, the provider takes over more of the stack, so customer control and operational responsibility shrink. Data accountability remains with the customer in every model, but that does not make control identical.",
+   "trap": "The identical-control option is tempting because data ownership never transfers, but control over the stack differs significantly.",
+   "hook": "Up the stack, down the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0019",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Scenario",
+   "stem": "An organization runs an internal audit of its IaaS environment and finds that a storage bucket holding customer records was publicly readable because of a customer-defined permission setting. The provider's infrastructure was functioning as designed. Who is BEST described as responsible for the exposure?",
+   "options": [
+    "Both parties equally, because any security incident in the cloud is jointly owned",
+    "The provider, because it should block any public access by default under all circumstances",
+    "No one, because the provider's infrastructure was not compromised",
+    "The customer, because configuring access controls on its own cloud resources is a customer duty"
+   ],
+   "answer": 3,
+   "explanation": "Misconfiguration of resources the customer controls is a customer responsibility under shared responsibility, even if the provider offers safeguards. Blaming the provider ignores that the customer chose the setting.",
+   "trap": "Candidates blame the provider because the data is stored in its environment, ignoring that the customer set the permission.",
+   "hook": "Your config, your breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0020",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked to explain to executives why using a major cloud provider does not remove the organization's accountability for protecting regulated customer data. Which explanation is MOST accurate?",
+   "options": [
+    "Accountability is held by regulators until the organization completes a cloud certification",
+    "Accountability transfers to the provider once a contract is signed and data is uploaded",
+    "Responsibility for operating some controls can be delegated to the provider, but accountability for protecting the data stays with the data owner",
+    "Accountability remains only with the provider's auditors, who attest to the controls"
+   ],
+   "answer": 2,
+   "explanation": "Tasks can be outsourced, but legal and regulatory accountability stays with the organization that owns the data. Claiming that it transfers by contract misunderstands due care and due diligence obligations.",
+   "trap": "The transfer-by-contract option appeals because outsourcing sounds like shifting risk, but only some risk can be shared or transferred financially, not accountability.",
+   "hook": "You can outsource the work, never the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0021",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the provider's responsibility in ALL three service models (IaaS, PaaS, and SaaS)?",
+   "options": [
+    "Classification of customer data",
+    "Management of customer user identities and entitlements",
+    "Physical security of the facilities housing the infrastructure",
+    "Configuration of customer application settings"
+   ],
+   "answer": 2,
+   "explanation": "Physical facilities and underlying hardware are always operated by the provider in public cloud service models. Data classification, identity governance, and configuration decisions remain with the customer, at least in part.",
+   "trap": "Candidates choose identity management because SaaS providers offer login features, but the customer still decides who gets access.",
+   "hook": "Concrete and cables are always the provider's.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0022",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Scenario",
+   "stem": "A startup wants to launch a web application quickly with a small team that has no systems administrators. It does not want to manage operating systems or patching but needs to deploy its own custom code. Which service model BEST fits this need?",
+   "options": [
+    "SaaS",
+    "IaaS",
+    "On-premises private hosting",
+    "PaaS"
+   ],
+   "answer": 3,
+   "explanation": "PaaS removes OS and middleware management while still allowing deployment of custom code. SaaS would not permit custom application development, and IaaS would require the team to manage and patch the OS.",
+   "trap": "Candidates pick SaaS because it removes the most management work, but it does not let the team run its own code.",
+   "hook": "Custom code without server chores means PaaS.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0023",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Process",
+   "stem": "After migrating to IaaS, an organization discovers that its on-premises vulnerability scanning process no longer covers virtual machines deployed by business units. Which action is the BEST way to address the gap in line with the shared responsibility model?",
+   "options": [
+    "Accept the risk because the provider is responsible for the infrastructure",
+    "Extend the vulnerability management program to cover cloud-hosted virtual machines and assign clear ownership for remediation",
+    "Rely on the provider's infrastructure scanning to detect weaknesses in the guest operating systems",
+    "Prohibit all business unit use of cloud services until a new policy is written"
+   ],
+   "answer": 1,
+   "explanation": "In IaaS the customer owns guest OS and application vulnerabilities, so its program must follow the workloads into the cloud. Provider scanning covers the provider's own infrastructure, not the customer's virtual machines.",
+   "trap": "Relying on provider scanning is tempting because it sounds like coverage, but it does not extend to customer-managed guest systems.",
+   "hook": "Move the workload, move the scanner.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d1-g0024",
+   "domain": 1,
+   "topic": "Cloud service models",
+   "tags": [
+    "Cloud service models"
+   ],
+   "style": "Definition",
+   "stem": "Which description BEST identifies the purpose of a shared responsibility matrix when onboarding a new cloud service?",
+   "options": [
+    "It documents which party performs and is accountable for each security control across the service stack",
+    "It lists the encryption algorithms the provider is permitted to use",
+    "It ranks cloud providers by cost and performance for procurement decisions",
+    "It records the provider's incident history for use in insurance claims"
+   ],
+   "answer": 0,
+   "explanation": "A responsibility matrix maps controls to the provider or customer so gaps and overlaps are visible and can be addressed in contracts and operations. The other options describe unrelated artifacts such as technical standards, vendor scoring, or incident records.",
+   "trap": "Candidates may choose the procurement ranking because the matrix is used during vendor selection, but its purpose is control ownership, not scoring.",
+   "hook": "Matrix: who owns which control, no guessing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0001",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Definition",
+   "stem": "A company's developers create customer records in a cloud application. The security manager wants to ensure data is classified at the earliest appropriate point in the cloud data lifecycle. Which phase should classification FIRST occur in?",
+   "options": [
+    "Create",
+    "Store",
+    "Use",
+    "Share"
+   ],
+   "answer": 0,
+   "explanation": "Data should be classified at creation or as soon as it is acquired, so that appropriate controls follow it through every later phase. Waiting until Store or later leaves data unprotected or under-protected in the interim.",
+   "trap": "Store is tempting because people associate classification with where data is saved and which controls apply to the storage location.",
+   "hook": "Classify at birth, not at burial.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0002",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare provider stores patient records in a public cloud object storage service. An auditor asks which control most directly protects the data while it is in the Store phase against exposure if the provider's physical disks are removed from the data center. What is the BEST answer?",
+   "options": [
+    "Tokenization of data in the development environment",
+    "Encryption at rest using keys managed by the customer",
+    "Transport Layer Security on all API endpoints",
+    "Data loss prevention rules on outbound email"
+   ],
+   "answer": 1,
+   "explanation": "Encryption at rest, ideally with customer-controlled keys, renders data on removed media unreadable. TLS protects data in transit, not stored data on physical disks.",
+   "trap": "TLS is tempting because it is a widely known encryption control, but it does not protect data at rest.",
+   "hook": "Disks walk away; encryption keeps secrets home.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0003",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Definition",
+   "stem": "A security manager is reviewing controls for the Use phase of the cloud data lifecycle. Which control is MOST relevant to this phase?",
+   "options": [
+    "Cryptographic erasure of keys",
+    "Retention schedule approval by legal counsel",
+    "Offline tape backup rotation",
+    "Access controls with logging and monitoring of data access by authorized users"
+   ],
+   "answer": 3,
+   "explanation": "The Use phase involves data being viewed or processed, so access control, authorization and activity monitoring are most relevant. Cryptographic erasure belongs to the Destroy phase.",
+   "trap": "Cryptographic erasure is tempting because it is a strong, well-known control, but it applies at the end of the lifecycle.",
+   "hook": "In use, watch who touches it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0004",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Scenario",
+   "stem": "A company shares a sensitive design dataset with a partner through a cloud collaboration service. The partner's staff must be able to view documents but not forward, print or copy them, even after download. Which control BEST meets this requirement?",
+   "options": [
+    "Data masking of the stored files",
+    "Server-side encryption by the cloud provider",
+    "Information rights management applied to the documents",
+    "Network segmentation between tenants"
+   ],
+   "answer": 2,
+   "explanation": "Information rights management (digital rights management) travels with the document and enforces usage restrictions after sharing. Server-side encryption protects stored data but does not restrict what authorized recipients do with downloaded copies.",
+   "trap": "Server-side encryption is tempting because it sounds like strong protection, but it ends once data is decrypted for an authorized user.",
+   "hook": "Rights travel with the file.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0005",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes the Archive phase from the Store phase of the cloud data lifecycle?",
+   "options": [
+    "Archive holds data for long-term retention and is less frequently accessed, so retrieval, key availability and media longevity must be planned",
+    "Archive means data has been securely destroyed and cannot be recovered",
+    "Archive applies only to data in transit between regions",
+    "Archive is where data is first classified and labeled"
+   ],
+   "answer": 0,
+   "explanation": "Archive is long-term retention of inactive data, raising concerns such as key management over long periods, legal retention and retrieval. It is not destruction, which is a separate phase.",
+   "trap": "Destruction is tempting because archived data is out of active use, but it still exists and must be protected.",
+   "hook": "Archive is asleep, not dead.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0006",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud customer must delete data at the end of its retention period from a multi-tenant provider, where it cannot physically access or shred storage media. Which approach is MOST appropriate to achieve secure destruction?",
+   "options": [
+    "Overwrite the data three times with random values at the file level",
+    "Request that the provider degauss the disks",
+    "Delete the files and empty the recycle bin in the console",
+    "Encrypt the data with customer-held keys and destroy the keys (crypto-shredding)"
+   ],
+   "answer": 3,
+   "explanation": "Crypto-shredding makes data unrecoverable by destroying the keys, and it works where physical access is impossible. File-level overwriting is unreliable in the cloud because data may be replicated or relocated by the provider.",
+   "trap": "Overwriting is tempting because it is a traditional sanitization method, but customers cannot guarantee which physical blocks are overwritten.",
+   "hook": "Can't shred the disk? Shred the key.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0007",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Judgment",
+   "stem": "A legal hold is issued for a set of records scheduled for deletion next week under the retention policy. What should the security manager do FIRST?",
+   "options": [
+    "Re-encrypt the records with a new key",
+    "Suspend the scheduled deletion for the affected records and preserve them",
+    "Move the records to a different cloud region",
+    "Delete the records on schedule to comply with the retention policy"
+   ],
+   "answer": 1,
+   "explanation": "A legal hold overrides the normal retention schedule, so destruction of the relevant data must be suspended and the data preserved. Following the schedule would risk spoliation of evidence.",
+   "trap": "Deleting on schedule is tempting because policy compliance seems to be the priority, but legal obligations take precedence.",
+   "hook": "Hold means hands off the delete button.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0008",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Scenario",
+   "stem": "A retailer wants developers to test an application using production-like customer data in a non-production cloud environment while minimizing exposure of real personal data. Which control is BEST?",
+   "options": [
+    "Give developers read-only access to production data",
+    "Encrypt the test environment with the same keys as production",
+    "Apply data masking or tokenization before data is copied to the test environment",
+    "Allow copies only if developers sign a confidentiality agreement"
+   ],
+   "answer": 2,
+   "explanation": "Masking or tokenization removes or replaces real sensitive values, reducing risk in lower-trust environments. Read-only production access still exposes real data.",
+   "trap": "Read-only access is tempting because it prevents modification, but it does not reduce the confidentiality exposure.",
+   "hook": "Test with lookalikes, not the real thing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0009",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Definition",
+   "stem": "Which lifecycle phase is MOST associated with the risk that data is moved or replicated to a geographic region that violates a regulatory data residency requirement?",
+   "options": [
+    "Destroy",
+    "Use",
+    "Create",
+    "Store"
+   ],
+   "answer": 3,
+   "explanation": "The Store phase determines where data physically resides, including replication and backup regions, which drives residency compliance. Configuration of storage location and replication policy is the key control.",
+   "trap": "Use is tempting because users access data from many locations, but residency is determined by where it is stored.",
+   "hook": "Where it sleeps decides the law.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0010",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager discovers that a cloud storage bucket containing confidential customer data is publicly accessible. What should be done FIRST?",
+   "options": [
+    "Delete the bucket and its contents",
+    "Notify the press and affected customers immediately",
+    "Restrict access to the bucket to stop the exposure, preserving logs for investigation",
+    "Begin a root cause analysis before changing any settings"
+   ],
+   "answer": 2,
+   "explanation": "Containing the exposure comes first, while preserving evidence such as access logs, so notification and analysis can follow. Deleting the bucket destroys evidence and may violate retention obligations.",
+   "trap": "Root cause analysis first is tempting because it seems thorough, but leaving data exposed increases harm.",
+   "hook": "Stop the bleeding, keep the evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0011",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Comparison",
+   "stem": "An organization is deciding between storing data with provider-managed encryption keys and customer-managed keys held in an external key management system. Senior management's priority is retaining control over data if the provider is compelled to hand over data or the relationship ends. Which choice BEST supports this?",
+   "options": [
+    "Customer-managed keys held in an external key management system",
+    "Provider-managed keys rotated automatically every year",
+    "Provider-managed keys with a strong contractual confidentiality clause",
+    "Storing keys in the same cloud account as the encrypted data"
+   ],
+   "answer": 0,
+   "explanation": "Keys held outside the provider's control let the customer retain control over decryption and enable crypto-shredding on exit. Contract clauses and rotation do not remove the provider's technical ability to access the keys.",
+   "trap": "Provider-managed keys with a contract are tempting because they are convenient and legally framed, but they leave technical control with the provider.",
+   "hook": "Whoever holds the key holds the data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d2-g0012",
+   "domain": 2,
+   "topic": "Cloud data lifecycle phases and associated security controls",
+   "tags": [
+    "Cloud data lifecycle phases and associated security controls"
+   ],
+   "style": "Process",
+   "stem": "A company's data retention policy requires financial records to be kept for seven years. In which order should the security manager ensure these lifecycle activities occur for a record?",
+   "options": [
+    "Create, destroy, archive, store, share",
+    "Create and classify, store with protection, use and share under access control, archive for retention, destroy at end of retention",
+    "Store, create, archive, use, destroy",
+    "Classify, destroy, use, store, archive"
+   ],
+   "answer": 1,
+   "explanation": "The cloud data lifecycle proceeds from Create through Store, Use, Share, Archive and Destroy, with classification applied at creation. The other options place phases in impossible or illogical order.",
+   "trap": "The reordered sequences are tempting for candidates who memorize the phase names but not their flow.",
+   "hook": "Create, Store, Use, Share, Archive, Destroy.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0001",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Judgment",
+   "stem": "During a fire alarm at a cloud provider's data center, a technician is partway through a maintenance task on a live rack. What should the technician do FIRST?",
+   "options": [
+    "Evacuate the facility following the posted procedure",
+    "Verify that the fire suppression system has discharged",
+    "Notify the customers whose workloads run on the rack",
+    "Gracefully shut down the equipment in the rack"
+   ],
+   "answer": 0,
+   "explanation": "Protecting human life takes priority over equipment, data and notifications. Shutting down equipment is a legitimate continuity step, but it must never delay evacuation.",
+   "trap": "Gracefully shutting down the equipment is tempting because it protects data and uptime, but it puts people at risk.",
+   "hook": "People first, packets later.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0002",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Comparison",
+   "stem": "A security manager is reviewing the design of a new colocation data center for a cloud service. Which control BEST prevents an unauthorized person from following an authorized employee through a secured door?",
+   "options": [
+    "A badge reader at the outer door",
+    "A visitor sign-in log kept at reception",
+    "A mantrap (airlock) with interlocking doors",
+    "CCTV cameras covering the entrance"
+   ],
+   "answer": 2,
+   "explanation": "A mantrap allows only one person to pass at a time and physically prevents tailgating. CCTV is detective and only records the event after the fact.",
+   "trap": "CCTV is tempting because it is visible and widely deployed, but it detects rather than prevents tailgating.",
+   "hook": "Mantrap: one in, door locks, check, next.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0003",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Judgment",
+   "stem": "Which fire suppression approach is generally MOST appropriate for a data hall containing energized servers, where water damage and leftover residue must be minimized and occupants must be able to evacuate?",
+   "options": [
+    "A wet-pipe sprinkler system with water always in the pipes",
+    "A clean-agent gaseous system, with a pre-action sprinkler as backup",
+    "A dry chemical powder extinguishing system",
+    "A foam deluge system covering the whole room"
+   ],
+   "answer": 1,
+   "explanation": "Clean-agent systems extinguish fires without conductive residue and are designed with safety margins for occupants. Wet-pipe sprinklers risk accidental discharge over live equipment, which is why pre-action designs are preferred in data halls.",
+   "trap": "Wet-pipe sprinklers are tempting because they are cheap and standard in buildings, but water always sits above the equipment.",
+   "hook": "Clean agent for servers, never water on live gear.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0004",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Definition",
+   "stem": "A company is selecting a public cloud region for regulated workloads. The provider's audit report states that its data centers have redundant power, but the customer wants to confirm that the facility's design can tolerate maintenance without downtime. Which Uptime Institute tier characteristic is the MINIMUM that provides concurrent maintainability?",
+   "options": [
+    "Tier II",
+    "Tier I",
+    "Tier IV",
+    "Tier III"
+   ],
+   "answer": 3,
+   "explanation": "Tier III provides concurrent maintainability, so components can be removed for maintenance without shutting down the IT load. Tier IV adds fault tolerance and exceeds the minimum requirement, while Tier I and II do not allow maintenance without downtime.",
+   "trap": "Tier IV is tempting because it is the highest, but the question asks for the minimum that meets the need.",
+   "hook": "Tier III: maintain without pause; Tier IV: survive a fault.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0005",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Scenario",
+   "stem": "An auditor visits a cloud provider's data center and finds that the cooling system's temperature and humidity sensors are not being monitored, though the equipment is currently operating normally. What is the auditor's MOST appropriate recommendation?",
+   "options": [
+    "Implement continuous environmental monitoring with alerting thresholds based on equipment guidelines",
+    "Increase the frequency of manual walkthroughs to once per week",
+    "Wait for an environmental incident before investing in monitoring",
+    "Lower the temperature setpoint across the entire facility"
+   ],
+   "answer": 0,
+   "explanation": "Continuous monitoring with alerts enables timely response before heat or humidity damage hardware. Weekly walkthroughs are too infrequent to catch fast-developing failures.",
+   "trap": "More manual walkthroughs seem like a cheap fix, but they cannot detect rapid environmental changes.",
+   "hook": "If you can't see the heat, you can't stop the fire.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0006",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud customer wants assurance about the physical security of a provider's data centers but cannot visit them. Under the shared responsibility model, what is the BEST way to obtain this assurance?",
+   "options": [
+    "Add a contract clause shifting accountability for physical security to the provider",
+    "Request the provider's floor plans and guard schedules",
+    "Review the provider's independent audit reports such as SOC 2 Type II or ISO/IEC 27001 certification",
+    "Rely on the provider's marketing statements about security"
+   ],
+   "answer": 2,
+   "explanation": "Independent third-party audit reports give verified evidence of the provider's physical controls. Contract clauses can assign liability but do not remove the customer's accountability for protecting its data.",
+   "trap": "Shifting accountability by contract is tempting, but the customer remains accountable for its data even when responsibilities are delegated.",
+   "hook": "Trust, but verify with an audit report.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0007",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Definition",
+   "stem": "What is the PRIMARY purpose of arranging data center racks in a hot aisle/cold aisle configuration?",
+   "options": [
+    "To reduce the risk of fire spreading between racks",
+    "To separate cool intake air from hot exhaust air and improve cooling efficiency",
+    "To restrict physical access to individual racks",
+    "To provide redundancy for power distribution"
+   ],
+   "answer": 1,
+   "explanation": "Rows face each other so equipment draws cool air from one aisle and exhausts hot air into another, preventing mixing. It does not provide access control, fire isolation or power redundancy.",
+   "trap": "Fire spread reduction is tempting because spacing between rows seems protective, but the layout is about airflow.",
+   "hook": "Cold in the front, hot out the back.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0008",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Process",
+   "stem": "A data center's utility power fails during a storm. The facility has a UPS and a diesel generator. In what order do these systems normally take over?",
+   "options": [
+    "The UPS runs the load for the entire outage until utility power returns",
+    "The generator supplies power immediately, then the UPS takes over",
+    "Both systems start simultaneously and share the load permanently",
+    "UPS bridges the load immediately, then the generator starts and assumes it"
+   ],
+   "answer": 3,
+   "explanation": "A UPS provides instant battery power to cover the gap while the generator starts and stabilizes, typically within seconds to minutes. Batteries are sized for short durations, not for an extended outage.",
+   "trap": "Generator first is tempting because generators supply long-term power, but they cannot start instantaneously.",
+   "hook": "UPS bridges the gap, generator carries the load.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0009",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Judgment",
+   "stem": "A provider is choosing a location for a new data center. Which factor should a security manager give the MOST weight in the initial site selection?",
+   "options": [
+    "Proximity to the provider's headquarters for executive convenience",
+    "Availability of the cheapest land in the region",
+    "Exposure to natural hazards such as flooding and earthquakes, and the cost of mitigating them",
+    "Visibility of the building to attract customers"
+   ],
+   "answer": 2,
+   "explanation": "Natural hazard exposure is difficult and costly to mitigate after construction and directly affects availability. Low land cost or visibility can increase risk, since conspicuous facilities attract attention.",
+   "trap": "Cheap land is tempting for budget reasons, but a hazardous location raises long-term risk and cost.",
+   "hook": "Pick the site before the risk picks you.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0010",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud provider's data center uses a single power feed and one cooling unit. Management accepts the risk of outage to save costs, but a customer's contract requires 99.99% availability. What should the security manager do FIRST?",
+   "options": [
+    "Add redundancy immediately without approval",
+    "Report the gap between the architecture and contractual availability to senior management for a decision",
+    "Ignore the gap since management accepted the risk",
+    "Reduce the SLA in the customer's contract unilaterally"
+   ],
+   "answer": 1,
+   "explanation": "The manager's role is to advise senior management of the conflict so risk is addressed with proper authority and budget. Acting unilaterally bypasses governance, and ignoring it neglects due care.",
+   "trap": "Adding redundancy immediately feels proactive, but it bypasses management authority and budgeting.",
+   "hook": "Advise up before you act out.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0011",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Scenario",
+   "stem": "Which data center control BEST addresses the risk of a water leak from an overhead pipe damaging equipment in a raised-floor environment?",
+   "options": [
+    "Raising the humidity setpoint",
+    "Installing biometric readers at the entrance",
+    "Increasing the number of fire extinguishers",
+    "Water detection sensors under the raised floor and near pipes with alerts to operations"
+   ],
+   "answer": 3,
+   "explanation": "Leak detection sensors give early warning so staff can isolate the water before it reaches equipment. Biometric readers control access but do nothing about water.",
+   "trap": "Fire extinguishers are tempting because they involve water-related safety, but they do not detect leaks.",
+   "hook": "Catch the drip before it hits the rack.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d3-g0012",
+   "domain": 3,
+   "topic": "Physical data center and environmental security considerations",
+   "tags": [
+    "Physical data center and environmental security considerations"
+   ],
+   "style": "Process",
+   "stem": "A cloud provider decommissions failed storage drives that held customer data. Which approach BEST ensures data cannot be recovered while maintaining a verifiable chain of custody?",
+   "options": [
+    "Physically destroy the drives on site with documented, witnessed destruction and certificates",
+    "Delete the volumes and return the drives to the vendor",
+    "Reformat the drives and resell them",
+    "Store the drives in a locked cage indefinitely"
+   ],
+   "answer": 0,
+   "explanation": "Physical destruction of failed drives, which often cannot be reliably wiped, combined with documented custody provides verifiable assurance. Deleting or reformatting leaves recoverable data.",
+   "trap": "Returning drives to the vendor is tempting as a warranty practice, but it releases data outside the provider's control.",
+   "hook": "If it can't be wiped, destroy it and document it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0001",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud-native startup is moving from a waterfall approach to an Agile approach. The security manager is concerned that security activities will be skipped because there is no longer a formal design phase. What is the BEST way to address this concern?",
+   "options": [
+    "Embed security requirements, threat modeling and automated testing into each sprint and the definition of done",
+    "Keep waterfall for all security-relevant features and use Agile only for low-risk features",
+    "Add a single security review gate at the end of the final sprint before production release",
+    "Require a full penetration test by a third party after every sprint is completed"
+   ],
+   "answer": 0,
+   "explanation": "Agile removes formal phase gates, so security must be built into the iterative cycle through sprint-level requirements, threat modeling and automated checks. A single end-of-project gate finds defects late and reintroduces the cost problem Agile tries to avoid.",
+   "trap": "A single final security review feels like a simple control, but it is late-stage and does not fit iterative delivery.",
+   "hook": "In Agile, security lives in the sprint, not at the finish line.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0002",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Process",
+   "stem": "A development team has just completed the requirements phase of a new customer-facing cloud application. Which activity is MOST appropriate to perform FIRST in the next phase to support secure design?",
+   "options": [
+    "Conducting a penetration test of the production environment",
+    "Threat modeling the planned architecture and data flows",
+    "Running dynamic application security testing against a staging build",
+    "Performing a code review of the authentication module"
+   ],
+   "answer": 1,
+   "explanation": "The design phase is where threat modeling identifies risks and drives security controls before any code exists. DAST, code review and penetration testing all require built software and therefore occur later.",
+   "trap": "Penetration testing is a well-known security activity, but it cannot be done before something exists to test.",
+   "hook": "No code yet? Model the threats.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0003",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes the principle behind a shift-left approach to application security?",
+   "options": [
+    "Security testing should be performed only by developers rather than a separate team",
+    "Production monitoring replaces the need for pre-release testing",
+    "Security controls should be applied only to the left-most tier of the architecture",
+    "Security defects are cheaper and easier to fix when found earlier in the lifecycle"
+   ],
+   "answer": 3,
+   "explanation": "Shift-left moves security activities such as requirements, design review and static analysis earlier, where remediation cost is lowest. It does not eliminate other testing or monitoring; it complements them.",
+   "trap": "The idea that developers alone own testing sounds like shift-left, but the principle is about timing, not who performs the work.",
+   "hook": "Find it left, fix it cheap.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0004",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "A project using a traditional waterfall model discovers during acceptance testing that a major access control requirement was never captured. The security manager is asked why the cost to fix it is so high. Which characteristic of the model BEST explains this?",
+   "options": [
+    "Waterfall does not permit any security activities to be performed",
+    "Waterfall requires continuous deployment to production, so defects reach users quickly",
+    "Phases are sequential, so issues from early phases surface late and require rework across completed phases",
+    "Waterfall relies on short iterations that make requirements unstable"
+   ],
+   "answer": 2,
+   "explanation": "Waterfall is sequential with limited feedback, so a missed requirement propagates through design and build before being found. It does allow security activities; they are simply tied to phases.",
+   "trap": "Saying waterfall forbids security is tempting because it is seen as outdated, but security can be built into each phase.",
+   "hook": "Late discovery, long rework.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0005",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Comparison",
+   "stem": "Which comparison BEST distinguishes static application security testing (SAST) from dynamic application security testing (DAST)?",
+   "options": [
+    "SAST analyzes source or compiled code without running it, while DAST tests a running application from the outside",
+    "SAST tests a running application, while DAST analyzes source code at rest",
+    "SAST is performed only in production, while DAST is performed only during design",
+    "SAST requires user credentials, while DAST never does"
+   ],
+   "answer": 0,
+   "explanation": "SAST is a white-box analysis of code without execution and can run early, while DAST is a black-box test of a running application that finds runtime and configuration issues. The reversed definition is a common confusion.",
+   "trap": "Reversing the two definitions is tempting because 'static' and 'dynamic' are easy to mix up under pressure.",
+   "hook": "Static reads the code; dynamic pokes the app.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0006",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "A company wants to adopt DevSecOps for its cloud deployment pipeline. Which approach BEST reflects the intent of DevSecOps?",
+   "options": [
+    "Perform security testing quarterly outside the pipeline to avoid slowing releases",
+    "Automate security checks such as code scanning, dependency analysis and infrastructure-as-code validation within the CI/CD pipeline",
+    "Create a separate security team that approves every deployment manually",
+    "Delegate all security decisions to the operations team after deployment"
+   ],
+   "answer": 1,
+   "explanation": "DevSecOps integrates automated, repeatable security checks into the pipeline so feedback is fast and continuous. A manual approval gate for every deployment becomes a bottleneck and defeats the speed benefits.",
+   "trap": "Manual approval by security looks like strong control, but it does not scale and works against continuous delivery.",
+   "hook": "Automate the guardrails, not the gatekeeper.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0007",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Scenario",
+   "stem": "During the testing phase, a team finds that an open-source library used in the application has a critical known vulnerability. Release is scheduled in two days and management is pressing to proceed. What should the security manager do FIRST?",
+   "options": [
+    "Remove the open-source library from the project without analysis",
+    "Approve the release and plan to patch after deployment",
+    "Cancel the release and report the developers for negligence",
+    "Assess the exploitability and business impact in the application's context and present options to management"
+   ],
+   "answer": 3,
+   "explanation": "A risk-based assessment lets management make an informed decision about patching, mitigating or accepting the risk. Approving blindly ignores due care, and unilateral cancellation or blame skips analysis and the decision-making authority of management.",
+   "trap": "Approving with a later patch seems to respect business pressure, but it accepts risk without first understanding it.",
+   "hook": "Assess, then advise; do not guess.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0008",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Process",
+   "stem": "In which phase of a secure SDLC is a software bill of materials (SBOM) MOST directly useful for managing third-party component risk?",
+   "options": [
+    "Disposal, where it is used to sanitize storage media",
+    "Initial funding approval, where it sets the project budget",
+    "Build and release, where dependencies are inventoried and checked against known vulnerabilities",
+    "Requirements gathering, where it replaces functional specifications"
+   ],
+   "answer": 2,
+   "explanation": "An SBOM lists the components in a build so they can be tracked against vulnerability data during build, release and ongoing operations. It is not a requirements or budget document.",
+   "trap": "Requirements gathering is tempting because inventory sounds like planning, but an SBOM describes what actually ships.",
+   "hook": "Know what is in the box before you ship it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0009",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager reviews a project plan that places all security testing in a hardening phase after development is complete. Which concern should the manager raise MOST strongly?",
+   "options": [
+    "Security testing cannot be automated in a hardening phase",
+    "Defects found late cost more to fix and may delay release or be accepted without remediation",
+    "Testing after development is prohibited by all major secure development frameworks",
+    "Developers will have no access to the test results"
+   ],
+   "answer": 1,
+   "explanation": "Late testing increases remediation cost and creates pressure to accept risk to meet deadlines. Frameworks encourage earlier testing but do not prohibit later testing, and automation is possible at any stage.",
+   "trap": "Claiming that frameworks prohibit late testing sounds authoritative but is inaccurate; the real issue is cost and risk.",
+   "hook": "Late findings are expensive findings.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0010",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Definition",
+   "stem": "Which phase of the secure SDLC is MOST directly concerned with securely handling data and decommissioning systems, such as cryptographic key destruction and data sanitization?",
+   "options": [
+    "Design",
+    "Testing",
+    "Disposal or retirement",
+    "Requirements"
+   ],
+   "answer": 2,
+   "explanation": "The disposal or retirement phase covers archiving, sanitizing data, destroying keys and decommissioning resources so data is not exposed after use. Earlier phases may plan for it, but execution happens at retirement.",
+   "trap": "Design is tempting because retention and disposal requirements are planned there, but the actual activities occur at end of life.",
+   "hook": "End of life is still a security phase.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0011",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Comparison",
+   "stem": "A team is choosing between a spiral model and a pure waterfall model for a high-risk cloud payment platform with uncertain requirements. Which statement BEST supports choosing the spiral model?",
+   "options": [
+    "It repeats cycles of planning, risk analysis, engineering and evaluation, allowing risks to be addressed progressively",
+    "It requires all risk analysis to be completed before any development begins",
+    "It eliminates the need for requirements by prototyping only",
+    "It is designed for projects with no security or regulatory concerns"
+   ],
+   "answer": 0,
+   "explanation": "The spiral model's defining feature is iterative risk analysis in each cycle, which suits high-risk projects with evolving requirements. Waterfall assumes stable requirements and offers limited feedback.",
+   "trap": "Completing all risk analysis up front sounds prudent, but that is closer to waterfall and ignores the iterative nature of spiral.",
+   "hook": "Spiral: loop, assess risk, repeat.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d4-g0012",
+   "domain": 4,
+   "topic": "Secure software development lifecycle",
+   "tags": [
+    "Secure software development lifecycle"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager is asked to recommend a gate before a new cloud application moves from development to production. Which gate BEST demonstrates due care?",
+   "options": [
+    "A review of only the functional test results by the project manager",
+    "A verbal confirmation from the lead developer that the code is ready",
+    "An automatic promotion once the scheduled release date arrives",
+    "A documented security sign-off based on test results, vulnerability remediation status and any formally accepted residual risk"
+   ],
+   "answer": 3,
+   "explanation": "A documented sign-off tied to evidence and formal risk acceptance shows due care and accountability. Verbal assurance and schedule-driven promotion provide no verifiable basis for the decision.",
+   "trap": "A developer's verbal confirmation is tempting because they know the code best, but it is undocumented and lacks independent assurance.",
+   "hook": "No evidence, no release.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0001",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Process",
+   "stem": "A company is migrating dozens of virtual machines to an IaaS provider. The security manager wants every new server to start from a known secure state. What should be done FIRST?",
+   "options": [
+    "Define and approve a hardened baseline configuration for each system type, based on a recognized benchmark and the organization's risk requirements",
+    "Enable full packet logging on all virtual networks to detect configuration drift",
+    "Allow each application team to harden its own servers and report exceptions later",
+    "Deploy a vulnerability scanner across all new instances after they go into production"
+   ],
+   "answer": 0,
+   "explanation": "A baseline is the standard against which systems are built and measured, so it must exist before deployment, scanning or drift detection can be meaningful. Scanning after production only finds problems after exposure and has no approved standard to compare against.",
+   "trap": "Deploying a vulnerability scanner feels like the proactive security step, but it detects issues rather than establishing the secure starting state.",
+   "hook": "No baseline, no benchmark to measure against.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0002",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Judgment",
+   "stem": "A security architect is asked why the organization should use CIS Benchmarks rather than writing hardening guidance from scratch. Which statement is the BEST justification?",
+   "options": [
+    "They are maintained by each cloud provider and apply only to that provider's managed services",
+    "They are consensus-based, vendor-neutral configuration guidelines developed by a community of experts and can be tailored to the organization's risk",
+    "They replace the need for risk assessment because they define the only acceptable settings",
+    "They are legally mandated for all cloud workloads and guarantee regulatory compliance"
+   ],
+   "answer": 1,
+   "explanation": "CIS Benchmarks are community consensus best-practice configuration guides that organizations adapt to their own risk and requirements. They are not legally mandated and do not guarantee compliance, which makes the compliance-guarantee claim wrong.",
+   "trap": "The compliance-guarantee option is tempting because benchmarks are widely cited in audits, but using them does not by itself ensure compliance.",
+   "hook": "Benchmarks guide; risk decides.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0003",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Scenario",
+   "stem": "During a quarterly review, a cloud security engineer finds that several production virtual machines no longer match the approved hardened image because administrators changed settings manually to troubleshoot issues. What is the MOST appropriate long-term response?",
+   "options": [
+    "Rebuild the affected servers once a year to reset them",
+    "Remove administrator access to all production systems permanently",
+    "Implement configuration management with automated drift detection and remediation, and require changes to go through change control",
+    "Update the baseline to match whatever settings are currently in production"
+   ],
+   "answer": 2,
+   "explanation": "Automated drift detection combined with change control keeps systems aligned to the approved baseline while allowing legitimate, controlled change. Updating the baseline to match production legitimizes unapproved and possibly insecure changes.",
+   "trap": "Updating the baseline to match production seems pragmatic and removes the finding, but it abandons the control rather than enforcing it.",
+   "hook": "Detect the drift, don't drift the baseline.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0004",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes system hardening in a cloud environment?",
+   "options": [
+    "Moving workloads from public cloud to a private cloud to reduce exposure",
+    "Replicating workloads across multiple regions to improve availability",
+    "Encrypting all data at rest using the provider's default key management",
+    "Reducing the attack surface by removing or disabling unnecessary services, accounts and ports and applying secure settings"
+   ],
+   "answer": 3,
+   "explanation": "Hardening minimizes the attack surface by configuring systems securely and eliminating unneeded functionality. Encryption is a valuable control but does not itself reduce the exposed services and configurations of the system.",
+   "trap": "Encrypting everything feels like the strongest protective measure, but it addresses data confidentiality rather than system configuration.",
+   "hook": "Harden by subtracting.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0005",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Scenario",
+   "stem": "A DevOps team builds virtual machines from a golden image. A new critical vulnerability requires a configuration change on all servers. Which approach BEST maintains baseline integrity at scale?",
+   "options": [
+    "Apply the change only to internet-facing servers and defer the rest",
+    "Update and test the golden image or infrastructure-as-code template, then redeploy through the pipeline under change management",
+    "Ask each application owner to decide whether to apply the change",
+    "Log in to each server and apply the change manually, documenting it afterward"
+   ],
+   "answer": 1,
+   "explanation": "Updating the source image or template and redeploying keeps all instances consistent, tested and traceable. Manual per-server changes create inconsistency and drift and are hard to verify at scale.",
+   "trap": "Manual fixes look fastest for an urgent issue, but they produce undocumented variance across the fleet.",
+   "hook": "Fix the template, not the instance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0006",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Judgment",
+   "stem": "An organization uses a CIS Benchmark with two levels of recommendations. Level 1 is intended to be practical with limited impact on functionality, while Level 2 is for environments needing greater security and may reduce functionality. What should the security manager do when selecting a profile for a business-critical application?",
+   "options": [
+    "Always apply the most restrictive profile regardless of operational impact",
+    "Let the cloud provider choose the profile on the organization's behalf",
+    "Choose the profile based on the application's risk and business needs, and document any approved deviations",
+    "Apply the least restrictive profile to avoid any possible downtime"
+   ],
+   "answer": 2,
+   "explanation": "Profile selection should be risk-based and balance security with business requirements, with exceptions formally documented. Applying the most restrictive profile everywhere ignores business impact and may break critical services.",
+   "trap": "The most restrictive option appeals to security-minded candidates, but ISC2 expects risk-based decisions aligned to business needs.",
+   "hook": "Match the level to the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0007",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Comparison",
+   "stem": "Under the cloud shared responsibility model, a customer uses a provider's managed database platform service (PaaS). Which hardening responsibility typically remains with the customer?",
+   "options": [
+    "Patching the physical hosts that run the database service",
+    "Hardening the hypervisor underlying the service",
+    "Securing the provider's data center facilities",
+    "Configuring access controls, network exposure and encryption settings that the service makes available to the customer"
+   ],
+   "answer": 3,
+   "explanation": "Even in PaaS, customers must configure the settings they control, such as identities, permissions, network access and encryption options. The provider handles the underlying host, hypervisor and facility layers.",
+   "trap": "Candidates assume that managed means the provider handles all security, overlooking customer-configurable settings that are frequently misconfigured.",
+   "hook": "Managed service, still your settings.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0008",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Scenario",
+   "stem": "A cloud security team runs a configuration scan and finds a storage bucket containing customer records that is publicly accessible. What should be done FIRST?",
+   "options": [
+    "Restrict public access to the bucket in line with the incident response process, preserving evidence",
+    "Wait until the next change advisory board meeting to schedule a fix",
+    "Delete the bucket to eliminate the exposure",
+    "Update the baseline to document public access as acceptable"
+   ],
+   "answer": 0,
+   "explanation": "Active exposure of customer data should be contained promptly under the incident response process, while preserving logs and evidence for investigation. Deleting the bucket destroys evidence and data, and waiting leaves the exposure active.",
+   "trap": "Deleting the bucket seems decisive, but it destroys evidence and may cause data loss that harms the business.",
+   "hook": "Contain, preserve, then investigate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0009",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Definition",
+   "stem": "Which tool category is MOST directly suited to continuously assessing cloud resources against configuration benchmarks and flagging misconfigurations?",
+   "options": [
+    "Security information and event management (SIEM) correlation rules only",
+    "Data loss prevention (DLP)",
+    "Cloud security posture management (CSPM)",
+    "Web application firewall (WAF)"
+   ],
+   "answer": 2,
+   "explanation": "CSPM tools continuously evaluate cloud configurations against benchmarks and policies and identify misconfigurations. A WAF protects web applications from attacks at runtime and does not assess infrastructure configuration.",
+   "trap": "A SIEM is tempting because it collects cloud logs, but it is primarily for event correlation rather than benchmark-based configuration assessment.",
+   "hook": "CSPM checks the settings, not the traffic.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0010",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager must justify to executives the cost of maintaining and auditing hardened baselines. Which argument BEST aligns with senior management priorities?",
+   "options": [
+    "Consistent baselines reduce the likelihood of breaches from misconfiguration and support demonstrable due care and audit readiness",
+    "Baselines are required only to satisfy the cloud provider's contract",
+    "Baselines eliminate all vulnerabilities in cloud workloads",
+    "Baselines remove the need for patching and monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Baselines lower risk from misconfiguration and provide evidence of due care that supports audits and governance. They do not eliminate all vulnerabilities and do not replace patching or monitoring.",
+   "trap": "Claiming that baselines eliminate vulnerabilities sounds persuasive but is an overstatement that an expert would reject.",
+   "hook": "Baselines reduce risk, not remove it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0011",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Comparison",
+   "stem": "What is the PRIMARY difference between a security baseline and a security benchmark?",
+   "options": [
+    "A baseline applies only to network devices and a benchmark only to servers",
+    "A baseline is the organization's approved minimum configuration for a system type, while a benchmark is an external reference of recommended settings used to inform and compare it",
+    "A baseline is vendor-neutral and a benchmark is always vendor-specific",
+    "A baseline is a scan result and a benchmark is a penetration test report"
+   ],
+   "answer": 1,
+   "explanation": "The baseline is the organization's own approved standard, often derived from an external benchmark such as those from CIS and adapted to its needs. The two terms are not distinguished by vendor neutrality or by device type.",
+   "trap": "Candidates treat the two terms as synonyms or invert them, since both involve recommended settings.",
+   "hook": "Benchmark informs; baseline commits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d5-g0012",
+   "domain": 5,
+   "topic": "Secure configuration and baselining of cloud systems",
+   "tags": [
+    "Secure configuration and baselining of cloud systems"
+   ],
+   "style": "Process",
+   "stem": "A company wants to ensure that infrastructure deployed through code meets its hardened configuration standards before it reaches production. Which approach is MOST effective?",
+   "options": [
+    "Perform a manual configuration review of production systems each year",
+    "Rely on developers to read the hardening guide before writing templates",
+    "Scan only after deployment and notify the owners of any findings",
+    "Integrate automated policy and configuration checks into the CI/CD pipeline so noncompliant templates fail before deployment"
+   ],
+   "answer": 3,
+   "explanation": "Automated checks in the pipeline prevent noncompliant configurations from being deployed, shifting detection left and enforcing the baseline consistently. Post-deployment scanning only finds issues after systems are already exposed.",
+   "trap": "Post-deployment scanning feels sufficient because it finds issues, but it detects them only after production exposure.",
+   "hook": "Fail the build, not the breach.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0001",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Judgment",
+   "stem": "A multinational retailer plans to move its EU customer database to a public cloud provider whose data centers are in several countries. Which action should the security manager take FIRST?",
+   "options": [
+    "Negotiate service-level penalties for downtime with the provider",
+    "Select the encryption algorithm to be used for data at rest",
+    "Identify the applicable legal and regulatory requirements for the data, including cross-border transfer restrictions",
+    "Request the provider's list of third-party penetration testers"
+   ],
+   "answer": 2,
+   "explanation": "Legal and regulatory obligations define the constraints that every later design and contract decision must meet, so they must be identified first. Encryption is important, but choosing it before knowing the legal requirements may leave transfer or residency obligations unmet.",
+   "trap": "Candidates pick encryption because it feels like the core security control, but it is a design choice that follows requirement discovery.",
+   "hook": "Know the law before you pick the location or the lock.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0002",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Definition",
+   "stem": "Which statement BEST describes data sovereignty?",
+   "options": [
+    "Data is subject to the laws and governance of the country in which it is collected or stored",
+    "Data is encrypted with keys that only the data owner holds",
+    "Data is classified according to its business value and sensitivity",
+    "Data is stored only within a specific physical data center chosen by the customer"
+   ],
+   "answer": 0,
+   "explanation": "Data sovereignty means data is subject to the legal jurisdiction of the nation where it resides or is collected. Data residency is only about physical location, which is a narrower concept than the legal authority that applies.",
+   "trap": "Many choose the physical storage option because residency and sovereignty are used interchangeably, but sovereignty is about legal authority, not just location.",
+   "hook": "Residency is where data sits; sovereignty is whose law applies.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0003",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Scenario",
+   "stem": "A company's contract requires that regulated customer data remain within a specific country. The cloud provider offers automatic replication to other regions for resilience. What is the BEST way for the security manager to address this?",
+   "options": [
+    "Accept the provider's default settings because it is responsible for resilience",
+    "Disable all backups and replication to avoid any cross-border movement",
+    "Rely on a verbal assurance from the provider's sales team that data will stay in-country",
+    "Configure the service to restrict storage and replication to approved regions and verify this through contract terms and audit evidence"
+   ],
+   "answer": 3,
+   "explanation": "The customer remains accountable for residency commitments, so it should enforce region restrictions technically and back them with contractual terms and evidence. Disabling all backups would undermine availability and is an excessive response.",
+   "trap": "Disabling replication seems the safest way to prevent leaving the country, but it sacrifices resilience when a region-restricted configuration meets both needs.",
+   "hook": "Pin the regions, paper the promise, prove it with evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0004",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST differentiates data residency from data sovereignty?",
+   "options": [
+    "Residency concerns encryption of data in transit, while sovereignty concerns encryption at rest",
+    "Residency concerns the physical or geographic location of data, while sovereignty concerns which jurisdiction's laws govern it",
+    "Residency is set by the cloud provider, while sovereignty is set by the customer",
+    "Residency applies only to structured data, while sovereignty applies only to unstructured data"
+   ],
+   "answer": 1,
+   "explanation": "Residency is about location; sovereignty is about the legal regime that applies to data, which can extend beyond its location. The other options invent distinctions based on data type, responsibility or encryption that do not define either term.",
+   "trap": "The responsibility-based option tempts candidates who link every cloud concept to the shared responsibility model.",
+   "hook": "Residency = where. Sovereignty = whose law.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0005",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare organization based in the EU wants to transfer personal data to a processor in a country that has no adequacy decision under GDPR. Which approach is generally the MOST appropriate way to enable a lawful transfer?",
+   "options": [
+    "Obtain a verbal agreement from the processor's executive team",
+    "Transfer the data after pseudonymizing the patient names, with no further legal mechanism",
+    "Rely on the processor's general privacy policy posted on its website",
+    "Use appropriate safeguards such as standard contractual clauses, supported by a transfer impact assessment and supplementary measures where needed"
+   ],
+   "answer": 3,
+   "explanation": "Without an adequacy decision, GDPR requires appropriate safeguards such as standard contractual clauses, and the exporter should assess the destination country's laws and add supplementary measures if needed. Pseudonymization alone is still personal data and does not substitute for a transfer mechanism.",
+   "trap": "Pseudonymization sounds like it removes the problem, but pseudonymized data is still personal data under GDPR.",
+   "hook": "No adequacy? Bring safeguards, not slogans.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0006",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Judgment",
+   "stem": "A cloud customer learns that its provider may be compelled to disclose data under a foreign government's lawful access request. What should the customer's security manager do to BEST manage this risk?",
+   "options": [
+    "Remove the requirement from the risk register because it is outside the organization's control",
+    "Assess the legal exposure, review contractual notification and challenge obligations, and apply controls such as customer-managed encryption keys",
+    "Terminate the contract immediately without further analysis",
+    "Assume that the risk is solely the provider's responsibility"
+   ],
+   "answer": 1,
+   "explanation": "The customer remains accountable for its data, so it should analyze the exposure and apply contractual and technical mitigations such as key control. Immediate termination is a premature reaction made before the risk is analyzed or weighed against business needs.",
+   "trap": "Walking away looks decisive, but a security manager should assess and treat risk in line with business needs rather than react without analysis.",
+   "hook": "Assess, contract, encrypt—then decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0007",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is a unique risk of cloud computing that complicates legal compliance compared with traditional on-premises hosting?",
+   "options": [
+    "Data may be stored, processed or replicated across multiple jurisdictions, each with different legal requirements",
+    "Regulations stop applying once data is outsourced",
+    "The customer has full physical control of all hardware",
+    "Service agreements are always identical across providers"
+   ],
+   "answer": 0,
+   "explanation": "Distributed, multi-region architectures can place data under several legal regimes at once, which complicates compliance. Outsourcing never removes regulatory obligations, so the idea that regulations stop applying is false.",
+   "trap": "Some believe outsourcing transfers legal accountability to the provider, but the data owner stays accountable.",
+   "hook": "Cloud spreads data; law follows it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0008",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Scenario",
+   "stem": "An organization is drafting a contract with a cloud provider for processing personal data. Which clause is MOST important for supporting cross-border transfer compliance?",
+   "options": [
+    "A clause allowing the provider to relocate data at any time for cost efficiency",
+    "A clause limiting the customer's right to audit to once per decade",
+    "A requirement that the provider disclose processing and storage locations, including subprocessors, and obtain approval before changing them",
+    "A statement that the provider will use industry-standard marketing language about privacy"
+   ],
+   "answer": 2,
+   "explanation": "Transparency and control over locations and subprocessors let the customer maintain lawful transfer mechanisms and residency commitments. Allowing unrestricted relocation would remove the customer's ability to manage jurisdictional exposure.",
+   "trap": "The relocation clause may seem like a normal efficiency term, but it undermines residency control.",
+   "hook": "Know where data goes and who touches it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0009",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Comparison",
+   "stem": "Which role is ultimately accountable for compliance with data protection laws when a data controller engages a cloud provider acting as a processor?",
+   "options": [
+    "The cloud provider, because it hosts the data",
+    "The data controller, which remains accountable even when processing is outsourced",
+    "The provider's subcontractors, because they handle the data physically",
+    "The regulator, which oversees all processing"
+   ],
+   "answer": 1,
+   "explanation": "Under frameworks such as GDPR, the controller determines purposes and means and remains accountable, though processors have their own direct obligations. The provider's role does not transfer the controller's accountability.",
+   "trap": "Candidates pick the provider because it physically holds and manages the data, overlooking that accountability stays with the data owner.",
+   "hook": "You can outsource the work, not the accountability.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0010",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Process",
+   "stem": "A company discovers that its cloud provider moved a workload containing regulated personal data to a region outside the approved list without notice. What should the security manager do FIRST?",
+   "options": [
+    "Publicly announce a breach to customers immediately",
+    "Ignore the event because the data was not accessed by unauthorized persons",
+    "Migrate all workloads to a new provider that same day",
+    "Invoke the incident and contract processes to confirm the facts, contain the issue and assess legal and notification obligations"
+   ],
+   "answer": 3,
+   "explanation": "The first step is to verify what happened and contain it while engaging legal to determine obligations, which supports a measured, accurate response. Announcing publicly before facts and legal analysis can be inaccurate and premature.",
+   "trap": "Immediate public disclosure feels transparent, but it skips fact-finding and legal assessment that should guide notification.",
+   "hook": "Verify, contain, then notify as the law requires.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "ccsp-d6-g0011",
+   "domain": 6,
+   "topic": "Legal requirements and unique cloud risks",
+   "tags": [
+    "Legal requirements and unique cloud risks"
+   ],
+   "style": "Judgment",
+   "stem": "A global organization must satisfy several countries' data localization requirements while keeping a consistent security program. Which approach is BEST?",
+   "options": [
+    "Map the legal requirements per jurisdiction, classify data accordingly, and design region-specific architecture and governance under one common policy framework",
+    "Ask each local office to build independent, unrelated controls without central oversight",
+    "Apply the least strict country's requirements to all regions to reduce cost",
+    "Store all data in a single region and ignore local rules"
+   ],
+   "answer": 0,
+   "explanation": "A common framework with jurisdiction-specific implementation allows consistent governance while meeting each local requirement. Applying only the least strict rules would leave stricter jurisdictions unmet and create legal exposure.",
+   "trap": "Using the least strict standard everywhere looks efficient, but it fails the jurisdictions with stronger rules.",
+   "hook": "One policy framework, many regional implementations.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  }
+ ]
 }
