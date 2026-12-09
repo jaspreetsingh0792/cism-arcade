@@ -285,11 +285,14 @@ test('sync maps rows and a fake client round-trips', async () => {
   assert.equal(sessionToRow(pulled.sessions[0], 'user-1').question_count, 1);
 });
 
-test('public CISM bank keeps its 103 hand-written domain 1 questions, all with four options', () => {
+test('public CISM bank keeps its 103 first domain 1 questions and the 100-question manager set, all with four options', () => {
   const bank = JSON.parse(readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8'));
-  const original = bank.questions.filter((question) => question.source === 'original');
-  assert.equal(original.length, 103);
-  assert.ok(original.every((question) => question.domain === 1));
+  const first = bank.questions.filter((question) => /^d1-/.test(question.id));
+  assert.equal(first.length, 103);
+  assert.ok(first.every((question) => question.domain === 1 && question.source === 'original'));
+  const manager = bank.questions.filter((question) => question.id.startsWith('cism-sim-'));
+  assert.equal(manager.length, 100);
+  assert.deepEqual([...new Set(manager.map((question) => question.domain))].sort(), [1, 2, 3, 4]);
   const ids = new Set();
   for (const question of bank.questions) {
     assert.equal(question.options.length, 4);

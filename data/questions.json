@@ -2967,6 +2967,2706 @@
    "source": "original"
   },
   {
+   "id": "cism-sim-001",
+   "domain": 1,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A pharma company's security architecture team publishes reference patterns, runs design reviews and scores well in audits. Yet three new digital initiatives this year, including a patient app, went live without any security architecture review. What is the MOST likely root cause?",
+   "options": [
+    "Security architecture is not embedded in enterprise architecture governance.",
+    "No reference architectures exist yet for cloud-native and digital initiatives.",
+    "The organisation adopted Zachman, which lacks SABSA's business-driven traceability.",
+    "The security architecture team lacks capacity to review every initiative on time."
+   ],
+   "answer": 0,
+   "explanation": "Initiatives flow through EA governance. If security is not part of it, they bypass security by design however mature the architecture is.",
+   "trap": "Symptom vs root cause",
+   "hook": "Architecture fails at the seams with EA, not in the framework.",
+   "rationales": [
+    null,
+    "A contributing gap, but initiatives would still bypass review even if patterns existed.",
+    "Framework choice does not cause bypassing. Integration with EA does.",
+    "Capacity affects review speed, not whether initiatives are routed to architecture at all."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-002",
+   "domain": 1,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A retail group's board questions the value of its new security architecture program after two years of investment. What BEST demonstrates that the architecture delivers business value?",
+   "options": [
+    "Traceability from business attributes to implemented controls.",
+    "Percentage of controls mapped to ISO/IEC 27001:2022 Annex A requirements.",
+    "Year-on-year reduction in open critical vulnerabilities across the estate.",
+    "An independent architecture maturity rating improving from level 2 to level 4."
+   ],
+   "answer": 0,
+   "explanation": "It proves every control exists for a business reason, which is value in board language.",
+   "trap": "Technical over managerial",
+   "hook": "Boards buy outcomes linked to objectives, not maturity scores.",
+   "rationales": [
+    null,
+    "Shows compliance coverage, not business value.",
+    "An operational outcome with no link to business objectives.",
+    "Maturity of practice is not the same as demonstrated business value."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-003",
+   "domain": 1,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A pharma company is choosing a security architecture framework while its enterprise architects already follow TOGAF. What should be the PRIMARY criterion for the selection?",
+   "options": [
+    "Depth and granularity of the framework's security control catalogue.",
+    "Adoption rate of the framework among peer organisations in the same sector.",
+    "Fit with the enterprise's existing architecture approach and governance.",
+    "Availability of certified architects in the local job market."
+   ],
+   "answer": 2,
+   "explanation": "Choose by form, fit and function. Integration with EA decides, unless an organisational standard is mandated.",
+   "trap": "Near-miss term",
+   "hook": "Fit beats fashion.",
+   "rationales": [
+    "Architecture frameworks are not control catalogues, and depth does not ensure adoption.",
+    "Popularity does not guarantee fit with your EA.",
+    null,
+    "A resourcing factor, secondary to fit."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-004",
+   "domain": 1,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A fintech wants to check its architecture is described completely from every stakeholder's perspective. Which is MOST suitable?",
+   "options": [
+    "SABSA",
+    "Zachman Framework",
+    "TOGAF ADM",
+    "NIST CSF 2.0"
+   ],
+   "answer": 1,
+   "explanation": "Zachman is a classification schema (what, how, where, who, when, why × perspectives) built to check completeness.",
+   "trap": "Near-miss term",
+   "hook": "Zachman = WHAT to describe · TOGAF = HOW to develop · SABSA = WHY each control exists.",
+   "rationales": [
+    "Uses a Zachman-derived matrix, but its purpose is business-driven security design, not completeness of description.",
+    null,
+    "A development method: how to build an architecture, not a completeness check.",
+    "A cyber-risk outcomes framework, not an architecture description schema."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-005",
+   "domain": 1,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A fintech is applying SABSA to a new open-banking platform and has completed the contextual layer. The next, conceptual layer should PRIMARILY define:",
+   "options": [
+    "The business attributes profile and control objectives.",
+    "The business needs, business drivers and business risk model.",
+    "The security services, policies and domain definitions.",
+    "The security mechanisms, technologies and infrastructure."
+   ],
+   "answer": 0,
+   "explanation": "The conceptual (architect's) layer defines WHAT security must achieve.",
+   "trap": "Near-miss term",
+   "hook": "Each SABSA layer answers a different stakeholder's question.",
+   "rationales": [
+    null,
+    "That is the contextual layer.",
+    "That is the logical layer.",
+    "That is the physical layer."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-006",
+   "domain": 1,
+   "topic": "AI Governance",
+   "tags": [
+    "AI Governance"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's board has approved an AI strategy and asked the ISM to apply the enterprise risk framework to AI. Several business units already use AI tools, some bought on corporate credit cards, and a vendor platform has quietly added AI features. What should the ISM do FIRST?",
+   "options": [
+    "Publish an AI acceptable use policy and require all staff to attest to it.",
+    "Risk-assess the AI tools with the highest annual spend across business units.",
+    "Block AI tools purchased outside procurement until each is formally approved.",
+    "Build an inventory of AI systems, including shadow AI, and classify them by risk."
+   ],
+   "answer": 3,
+   "explanation": "You cannot assess or govern what you do not know exists. Inventory and classification come before assessment.",
+   "trap": "Wrong sequence",
+   "hook": "Inventory → classify → assess → treat.",
+   "rationales": [
+    "Important, but written without knowing actual use it may miss the real risks.",
+    "Spend is not risk, and you need the full inventory to set priorities.",
+    "An over-reaction before business dependency and risk are understood.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-007",
+   "domain": 1,
+   "topic": "AI Governance",
+   "tags": [
+    "AI Governance"
+   ],
+   "style": "Judgment",
+   "stem": "A European bank is classifying its AI use cases under the EU AI Act. Which of the following use cases is MOST likely to be classified as high-risk?",
+   "options": [
+    "AI that evaluates consumers' creditworthiness.",
+    "AI that detects fraudulent card transactions for retail customers.",
+    "A customer-service chatbot that answers account queries.",
+    "AI that forecasts warehouse demand from sales history."
+   ],
+   "answer": 0,
+   "explanation": "Credit scoring of natural persons is listed as high-risk in Annex III.",
+   "trap": "Near-miss term",
+   "hook": "The risk tier follows the impact on people, not technical sophistication.",
+   "rationales": [
+    null,
+    "Explicitly carved out of that high-risk category, even though it looks similar.",
+    "Limited risk: transparency obligations only.",
+    "Minimal risk: no impact on individuals' rights."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-008",
+   "domain": 1,
+   "topic": "AI Governance",
+   "tags": [
+    "AI Governance"
+   ],
+   "style": "Judgment",
+   "stem": "A consulting firm finds staff pasting client documents into free public GenAI tools to save time. What MOST effectively reduces this data leakage risk?",
+   "options": [
+    "Blocking all public GenAI domains at the web proxy and firewall.",
+    "DLP rules that inspect and block uploads to known GenAI sites.",
+    "A sanctioned enterprise GenAI service, backed by policy.",
+    "Mandatory GenAI risk awareness training with annual attestation."
+   ],
+   "answer": 2,
+   "explanation": "It meets the business need safely and removes the incentive for shadow AI.",
+   "trap": "Over-reaction",
+   "hook": "Enable safely. Blocking alone creates shadow AI.",
+   "rationales": [
+    "Pushes use onto personal devices, so shadow AI grows.",
+    "A useful layer, but new tools appear daily and the business need goes unmet.",
+    null,
+    "Helpful, but relies on behaviour alone."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-009",
+   "domain": 1,
+   "topic": "AI Governance",
+   "tags": [
+    "AI Governance"
+   ],
+   "style": "Scenario",
+   "stem": "An insurer's AI model auto-approves low-value motor claims. The AI ethics committee reviewed its fairness, the CDO owns the training data, the CISO approved its security design, and the claims director requested it. Who should PRIMARILY accept its residual risk?",
+   "options": [
+    "The claims business owner.",
+    "The AI ethics committee that reviewed the model.",
+    "The chief data officer who owns the training data.",
+    "The CISO who approved the security design."
+   ],
+   "answer": 0,
+   "explanation": "Risk acceptance sits with the owner of the business process and its outcomes.",
+   "trap": "Wrong owner",
+   "hook": "Committees advise; business owners accept.",
+   "rationales": [
+    null,
+    "An oversight and advisory body: it reviews, but does not own process risk.",
+    "Owns data governance, not claims decisions.",
+    "Approves the security design. Does not accept business risk."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-010",
+   "domain": 1,
+   "topic": "AI Governance",
+   "tags": [
+    "AI Governance"
+   ],
+   "style": "Scenario",
+   "stem": "An insurer's regulator asks for evidence of governance over its underwriting models. In this context, model cards and AI system documentation PRIMARILY support:",
+   "options": [
+    "Improving model accuracy and reducing bias during retraining cycles.",
+    "Transparency and accountability for model use and limits.",
+    "Protecting the intellectual property embedded in proprietary models.",
+    "Obtaining formal regulatory certification of the model before release."
+   ],
+   "answer": 1,
+   "explanation": "They document purpose, data, limitations and performance so decisions can be governed.",
+   "trap": "Near-miss term",
+   "hook": "If you cannot explain it, you cannot govern it.",
+   "rationales": [
+    "Documentation does not change performance.",
+    null,
+    "It does the opposite: it discloses information.",
+    "They support compliance evidence but do not certify anything."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-011",
+   "domain": 1,
+   "topic": "Digital Trust & Culture",
+   "tags": [
+    "Digital Trust & Culture"
+   ],
+   "style": "Judgment",
+   "stem": "After a data breach, a fintech kept almost all its customers. What MOST likely preserved digital trust?",
+   "options": [
+    "Timely, transparent communication and visible remediation.",
+    "Strong encryption of the stolen data, rendering it largely unusable.",
+    "Cyber insurance that fully compensated affected customers' losses.",
+    "Avoiding a regulatory fine through prompt cooperation with authorities."
+   ],
+   "answer": 0,
+   "explanation": "Trust depends on how the organisation behaves, especially under stress.",
+   "trap": "Technical over managerial",
+   "hook": "Digital trust is earned in the response, not only in prevention.",
+   "rationales": [
+    null,
+    "Reduces impact, but customers rarely see or value it directly.",
+    "Financial transfer does not build confidence by itself.",
+    "A regulatory outcome, not what drives customer trust."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-012",
+   "domain": 1,
+   "topic": "Digital Trust & Culture",
+   "tags": [
+    "Digital Trust & Culture"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital group wants a meaningful measure of whether its security culture is improving across clinical and corporate staff. Which is the BEST indicator?",
+   "options": [
+    "Phishing simulation click rates consistently below 3% for two years.",
+    "100% completion of annual security training across all business units.",
+    "Staff voluntarily report their own mistakes and suspicious events.",
+    "Very few requests for exceptions to security policies each quarter."
+   ],
+   "answer": 2,
+   "explanation": "Self-reporting shows psychological safety and ownership.",
+   "trap": "False assurance",
+   "hook": "Culture is what people do when no one is checking.",
+   "rationales": [
+    "Can be gamed and measures a single behaviour.",
+    "Shows compliance, not culture.",
+    null,
+    "May indicate people working around policy, not accepting it."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-013",
+   "domain": 1,
+   "topic": "Digital Trust & Culture",
+   "tags": [
+    "Digital Trust & Culture"
+   ],
+   "style": "Judgment",
+   "stem": "A listed food company suffers a customer-data breach. The CFO asks the ISM to hold the internal incident report until after next week's quarterly results. What is the BEST response?",
+   "options": [
+    "Comply, since timing of disclosure is a business decision owned by finance.",
+    "Report the breach directly to the regulator to protect the company's position.",
+    "Escalate through the governance process, involving legal and the audit committee.",
+    "Document the disagreement formally in an email to the CFO, then comply."
+   ],
+   "answer": 2,
+   "explanation": "Reporting and disclosure timing is not the CFO's or the ISM's to decide alone. Governance channels decide.",
+   "trap": "Wrong owner",
+   "hook": "Use the governance channel: don't bypass it, don't bury it.",
+   "rationales": [
+    "Ignores legal deadlines and the ISM's ethical duty.",
+    "Bypasses legal and governance, and is premature.",
+    null,
+    "Leaves the conflict unresolved and the risk unmanaged."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-014",
+   "domain": 1,
+   "topic": "Governance & Strategy",
+   "tags": [
+    "Governance & Strategy"
+   ],
+   "style": "Scenario",
+   "stem": "After a major breach at an energy company, the board asks who is ultimately answerable for the security program. Accountability for program effectiveness ULTIMATELY rests with:",
+   "options": [
+    "The CISO.",
+    "The board and senior management.",
+    "The IT steering committee.",
+    "Internal audit."
+   ],
+   "answer": 1,
+   "explanation": "Governance accountability sits at the top of the organisation.",
+   "trap": "Wrong owner",
+   "hook": "Responsibility can be delegated; accountability cannot.",
+   "rationales": [
+    "Responsible for managing the program, but not ultimately accountable.",
+    null,
+    "Coordinates priorities; does not hold ultimate accountability.",
+    "Provides independent assurance only."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-015",
+   "domain": 1,
+   "topic": "Governance & Strategy",
+   "tags": [
+    "Governance & Strategy"
+   ],
+   "style": "Judgment",
+   "stem": "A telecom CISO has completed a gap analysis between the current state and the target state defined in the security strategy. What is the MOST important output?",
+   "options": [
+    "A prioritised road map from current to desired state.",
+    "A current-state maturity score for each control domain.",
+    "A detailed list of missing and partially implemented controls.",
+    "The approved security program budget for the next fiscal year."
+   ],
+   "answer": 0,
+   "explanation": "Gap analysis exists to drive prioritised action.",
+   "trap": "Partial answer",
+   "hook": "Analysis without a road map is just a report.",
+   "rationales": [
+    null,
+    "An input to the analysis, not its purpose.",
+    "Unprioritised; does not guide sequence or investment.",
+    "Derived later, from the road map."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-016",
+   "domain": 1,
+   "topic": "Governance & Strategy",
+   "tags": [
+    "Governance & Strategy"
+   ],
+   "style": "Judgment",
+   "stem": "A food manufacturer's ISM is preparing a business case to fund an identity modernisation program for the executive committee. The business case is MOST persuasive when it:",
+   "options": [
+    "Shows risk to objectives brought within appetite at acceptable cost.",
+    "Benchmarks security spending as a percentage of IT budget against peers.",
+    "Highlights the maximum regulatory penalties for non-compliance.",
+    "Calculates the return on investment of the proposed tooling."
+   ],
+   "answer": 0,
+   "explanation": "It links the investment to objectives and risk appetite.",
+   "trap": "Technical over managerial",
+   "hook": "Speak in objectives and appetite, not tools and fear.",
+   "rationales": [
+    null,
+    "Peers' spending says nothing about your risk.",
+    "Fear-based, and covers only one type of impact.",
+    "Security rarely has a direct ROI; risk reduction is the right language."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-017",
+   "domain": 1,
+   "topic": "Legal & Regulatory",
+   "tags": [
+    "Legal & Regulatory"
+   ],
+   "style": "Scenario",
+   "stem": "A European frozen-food manufacturer has been notified that it falls within NIS2 scope. The CISO has drafted cybersecurity risk-management measures, the DPO has reviewed them for privacy impact, and the CIO is ready to fund them. Who must PRIMARILY approve and oversee these measures?",
+   "options": [
+    "The CISO, as the senior security officer.",
+    "The entity's management body.",
+    "The national CSIRT, as competent authority.",
+    "The data protection officer."
+   ],
+   "answer": 1,
+   "explanation": "NIS2 (Art. 20) requires management bodies to approve and oversee the measures, and holds them liable.",
+   "trap": "Wrong owner",
+   "hook": "Regulation is putting cyber accountability on the board table.",
+   "rationales": [
+    "Proposes and implements, but cannot carry the legal accountability.",
+    null,
+    "Supports incident handling; does not approve internal measures.",
+    "A privacy role, not responsible for NIS2 measures."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-018",
+   "domain": 1,
+   "topic": "Legal & Regulatory",
+   "tags": [
+    "Legal & Regulatory"
+   ],
+   "style": "Judgment",
+   "stem": "A new data regulation is announced in a market where the company operates. What should the ISM do FIRST?",
+   "options": [
+    "Perform a gap analysis of current controls against the new requirements.",
+    "Update security and privacy policies to reflect the new obligations.",
+    "Determine its applicability and impact with legal counsel.",
+    "Launch targeted training on the regulation for affected staff."
+   ],
+   "answer": 2,
+   "explanation": "Establish whether and how it applies before acting.",
+   "trap": "Act before assess",
+   "hook": "Applicability before gap analysis before action.",
+   "rationales": [
+    "Comes after applicability is confirmed.",
+    "Premature before the requirements are understood.",
+    null,
+    "Too early."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-019",
+   "domain": 1,
+   "topic": "Metrics & KRIs",
+   "tags": [
+    "Metrics & KRIs"
+   ],
+   "style": "Judgment",
+   "stem": "A payments company is redesigning its security dashboard for the risk committee and wants leading indicators. Which metric is BEST classified as a KRI rather than a KPI?",
+   "options": [
+    "Mean time to remediate critical vulnerabilities across all systems.",
+    "Percentage of staff who completed annual security awareness training.",
+    "Number of firewall rule changes approved through change control monthly.",
+    "% of internet-facing systems with known-exploited vulnerabilities past SLA."
+   ],
+   "answer": 3,
+   "explanation": "It signals rising exposure: a forward-looking risk measure.",
+   "trap": "Near-miss term",
+   "hook": "A KRI warns of risk; a KPI measures how well you perform.",
+   "rationales": [
+    "Measures process performance (a KPI).",
+    "An activity/performance metric.",
+    "An activity count with no risk signal.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-020",
+   "domain": 1,
+   "topic": "Governance & Strategy",
+   "tags": [
+    "Governance & Strategy"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's security program is fully compliant with regulation, yet suffers repeated incidents. What BEST explains this?",
+   "options": [
+    "Regulations have not kept pace with the current threat landscape.",
+    "Controls are largely manual and lack automation and orchestration.",
+    "The security budget is below the industry benchmark for banks.",
+    "The program is compliance-driven rather than risk-driven."
+   ],
+   "answer": 3,
+   "explanation": "Compliance sets a minimum baseline; risk-based programs address the actual threats.",
+   "trap": "Compliance ≠ security",
+   "hook": "Compliant is not the same as secure.",
+   "rationales": [
+    "Possibly true, but the program owner still chose to stop at compliance.",
+    "A possible efficiency issue, not the root cause.",
+    "Budget is spent according to how the program is driven.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-021",
+   "domain": 2,
+   "topic": "Threat Intelligence",
+   "tags": [
+    "Threat Intelligence"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital group subscribes to a premium commercial threat feed and loads its indicators into the SIEM. Within a week, analysts face over 4,000 new alerts, none of which turn out to be true positives, and real alerts are being missed. What is the MOST LIKELY issue?",
+   "options": [
+    "The feed is not relevant to the organisation's threat profile.",
+    "SIEM correlation rules are misconfigured for the new indicator format.",
+    "Attackers are rotating infrastructure faster than the feed updates.",
+    "The SOC lacks analysts to investigate the alert volume properly."
+   ],
+   "answer": 0,
+   "explanation": "Intelligence must meet defined requirements; irrelevant IOCs only create noise.",
+   "trap": "Symptom vs root cause",
+   "hook": "Start with intelligence requirements, not feeds.",
+   "rationales": [
+    null,
+    "Possible, but the feed is the variable that changed.",
+    "Unproven, and does not explain mass false positives.",
+    "Capacity does not explain zero true positives."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-022",
+   "domain": 2,
+   "topic": "Threat Intelligence",
+   "tags": [
+    "Threat Intelligence"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's SOC has limited detection engineers and wants to focus effort where it matters most. Which type of threat intelligence BEST helps it prioritise detection engineering?",
+   "options": [
+    "Adversary TTPs relevant to the sector, mapped to MITRE ATT&CK.",
+    "File hashes and domains from the latest campaigns against the sector.",
+    "Annual strategic threat landscape reports from national agencies.",
+    "Vendor vulnerability advisories prioritised by CVSS score."
+   ],
+   "answer": 0,
+   "explanation": "TTPs are hard for attackers to change (top of the pyramid of pain) and drive durable detections.",
+   "trap": "Near-miss term",
+   "hook": "Detect behaviours, not artefacts.",
+   "rationales": [
+    null,
+    "Trivial for attackers to change.",
+    "Strategic; not actionable for detection.",
+    "Vulnerability intelligence, not adversary behaviour."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-023",
+   "domain": 2,
+   "topic": "Threat Intelligence",
+   "tags": [
+    "Threat Intelligence"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's SOC has mapped all its SIEM and EDR detection rules to MITRE ATT&CK. For the ISM, what is the PRIMARY benefit of this mapping?",
+   "options": [
+    "Demonstrating compliance with regulatory detection requirements.",
+    "Identifying coverage gaps against relevant adversary behaviours.",
+    "Predicting which specific attacks the bank will face next year.",
+    "Replacing the qualitative threat component of the risk assessment."
+   ],
+   "answer": 1,
+   "explanation": "ATT&CK shows which techniques you can and cannot detect.",
+   "trap": "False assurance",
+   "hook": "Coverage maps tell you where you are blind.",
+   "rationales": [
+    "ATT&CK is not a compliance framework.",
+    null,
+    "It describes behaviours; it does not predict them.",
+    "It complements risk assessment rather than replacing it."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-024",
+   "domain": 2,
+   "topic": "Threat Modelling",
+   "tags": [
+    "Threat Modelling"
+   ],
+   "style": "Judgment",
+   "stem": "A healthcare start-up is building a telehealth app that will handle patient video consultations and prescriptions. Threat modelling for this app is MOST effective when performed:",
+   "options": [
+    "During design, and updated as the design changes.",
+    "Before go-live, once functional and integration testing are complete.",
+    "After the penetration test, to interpret and prioritise findings.",
+    "Annually, as part of a portfolio-wide application risk review."
+   ],
+   "answer": 0,
+   "explanation": "Design flaws are cheapest to fix before they are built.",
+   "trap": "Wrong sequence",
+   "hook": "Model threats when you can still change the design.",
+   "rationales": [
+    null,
+    "Too late: design flaws are now expensive.",
+    "A pen test validates; it does not replace design analysis.",
+    "Not tied to the design decisions it should inform."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-025",
+   "domain": 2,
+   "topic": "Threat Modelling",
+   "tags": [
+    "Threat Modelling"
+   ],
+   "style": "Judgment",
+   "stem": "A payment app customer denies authorising a transfer, and the logs cannot prove otherwise. Which STRIDE threat was BEST left unaddressed?",
+   "options": [
+    "Spoofing",
+    "Tampering",
+    "Repudiation",
+    "Information disclosure"
+   ],
+   "answer": 2,
+   "explanation": "The control gap is the lack of non-repudiation evidence.",
+   "trap": "Near-miss term",
+   "hook": "Non-repudiation is evidence design, not just authentication.",
+   "rationales": [
+    "Would apply if someone impersonated the customer. The issue here is proving the customer's own action.",
+    "Concerns modification of data.",
+    null,
+    "Concerns confidentiality."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-026",
+   "domain": 2,
+   "topic": "Threat Assessment",
+   "tags": [
+    "Threat Assessment"
+   ],
+   "style": "Scenario",
+   "stem": "An airline is assessing threats to its booking and loyalty platforms ahead of a major sporting event it sponsors. The assessment should PRIMARILY evaluate:",
+   "options": [
+    "Results of authenticated vulnerability scans of the platforms.",
+    "The number and severity of incidents over the past three years.",
+    "Threat actors' intent, capability and opportunity.",
+    "Control maturity of the platforms against ISO/IEC 27001."
+   ],
+   "answer": 2,
+   "explanation": "A threat assessment characterises who would attack, why and how.",
+   "trap": "Technical over managerial",
+   "hook": "Threat = intent × capability × opportunity.",
+   "rationales": [
+    "That is a vulnerability assessment.",
+    "Historical, not forward-looking.",
+    null,
+    "That is a control assessment."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-027",
+   "domain": 2,
+   "topic": "Threat Assessment",
+   "tags": [
+    "Threat Assessment"
+   ],
+   "style": "Scenario",
+   "stem": "A telecom's annual threat assessment rates the likelihood of a targeted intrusion as 'low' because no successful attacks have been recorded in five years. Its SOC monitors only perimeter devices and has no endpoint telemetry. What is the GREATEST concern?",
+   "options": [
+    "Likelihood is rated on a qualitative rather than quantitative scale.",
+    "The five-year look-back period is too long to reflect current threats.",
+    "Absence of detected attacks is being treated as absence of threat.",
+    "Impact was not rated alongside likelihood for each threat."
+   ],
+   "answer": 2,
+   "explanation": "Undetected compromise or weak detection would give the same history.",
+   "trap": "Wrong intel level",
+   "hook": "No evidence of attack is not evidence of no attack.",
+   "rationales": [
+    "Qualitative scales are acceptable.",
+    "Five years of data is not itself the flaw.",
+    null,
+    "A separate issue; the question concerns the likelihood logic."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-028",
+   "domain": 2,
+   "topic": "Vulnerability Management",
+   "tags": [
+    "Vulnerability Management"
+   ],
+   "style": "Judgment",
+   "stem": "A logistics company's vulnerability team adds EPSS scores alongside CVSS and the CISA KEV catalogue in its prioritisation model. EPSS is BEST used to:",
+   "options": [
+    "Confirm whether a vulnerability is being actively exploited in the wild.",
+    "Measure the technical severity of a vulnerability on a 0–10 scale.",
+    "Estimate the likelihood of exploitation in the near term.",
+    "Quantify the business impact of a vulnerability on critical assets."
+   ],
+   "answer": 2,
+   "explanation": "EPSS predicts the likelihood of exploitation (next 30 days).",
+   "trap": "Near-miss term",
+   "hook": "CVSS = how bad · EPSS = how likely · KEV = already happening.",
+   "rationales": [
+    "That is the role of the CISA KEV catalogue.",
+    "That is CVSS.",
+    null,
+    "Neither score does this; it needs asset context."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-029",
+   "domain": 2,
+   "topic": "Vulnerability Management",
+   "tags": [
+    "Vulnerability Management"
+   ],
+   "style": "Judgment",
+   "stem": "A medical device manufacturer now requires every supplier to provide an SBOM for software embedded in its products. An SBOM is MOST valuable when:",
+   "options": [
+    "Validating a software vendor's secure coding and code review practices.",
+    "Negotiating licence compliance terms for open-source components.",
+    "Scoping a penetration test of a third-party application.",
+    "A new component vulnerability must be traced to affected products."
+   ],
+   "answer": 3,
+   "explanation": "Knowing what is inside your software is what lets you respond to the next Log4j.",
+   "trap": "Partial answer",
+   "hook": "You cannot patch what you don't know you are running.",
+   "rationales": [
+    "An SBOM lists components; it does not show how code is written.",
+    "A legitimate but secondary, non-security use.",
+    "Pen testing finds exploitable weaknesses, not a component list.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-030",
+   "domain": 2,
+   "topic": "Vulnerability Management",
+   "tags": [
+    "Vulnerability Management"
+   ],
+   "style": "Scenario",
+   "stem": "At an energy utility, monthly reports show that critical-vulnerability remediation SLAs are missed on 30% of assets, mainly in substations. The enterprise risk register, reviewed by the risk committee, shows no open exceptions for vulnerability management. What is the GREATEST concern?",
+   "options": [
+    "The patching team is under-resourced for the volume of findings.",
+    "The remediation SLAs are unrealistic for operational technology assets.",
+    "Risk is being accepted implicitly without risk-owner approval.",
+    "The scanner may be generating false positives on legacy assets."
+   ],
+   "answer": 2,
+   "explanation": "Exposure exists with no accountable decision: a governance failure.",
+   "trap": "False assurance",
+   "hook": "Unmanaged exceptions are silent risk acceptance.",
+   "rationales": [
+    "May be the cause, but the governance gap is the bigger risk.",
+    "They may need revisiting; missed SLAs still need exceptions.",
+    null,
+    "Speculative."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-031",
+   "domain": 2,
+   "topic": "Third-party & Nth-party Risk",
+   "tags": [
+    "Third-party & Nth-party Risk"
+   ],
+   "style": "Scenario",
+   "stem": "A retail bank is extending its third-party risk program to cover the suppliers of its critical cloud and payment providers. What is the GREATEST challenge in managing this fourth-party risk?",
+   "options": [
+    "The higher cost and effort of assessing each supplier's suppliers.",
+    "The sheer number of suppliers in a modern digital supply chain.",
+    "No direct contractual relationship and limited visibility.",
+    "The lack of regulatory requirements covering fourth parties."
+   ],
+   "answer": 2,
+   "explanation": "You must rely on your supplier's oversight of its own suppliers.",
+   "trap": "Partial answer",
+   "hook": "Your risk extends to your suppliers' suppliers.",
+   "rationales": [
+    "Secondary.",
+    "A scale issue that applies to all third-party risk.",
+    null,
+    "Regulations increasingly do require it (e.g., DORA, NIS2)."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-032",
+   "domain": 2,
+   "topic": "Third-party & Nth-party Risk",
+   "tags": [
+    "Third-party & Nth-party Risk"
+   ],
+   "style": "Judgment",
+   "stem": "A bank finds that 70% of its critical services, including payments and customer channels, depend on one hyperscale cloud provider. This is BEST described as:",
+   "options": [
+    "Concentration risk",
+    "Vendor lock-in",
+    "Fourth-party risk",
+    "Systemic risk"
+   ],
+   "answer": 0,
+   "explanation": "Over-reliance on a single provider for critical services.",
+   "trap": "Near-miss term",
+   "hook": "Name the risk precisely to treat it correctly.",
+   "rationales": [
+    null,
+    "Concerns how hard it is to switch. Related, but not the exposure described.",
+    "Concerns suppliers' suppliers.",
+    "A sector-wide risk; this is the bank's own exposure."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-033",
+   "domain": 2,
+   "topic": "AI Supply Chain",
+   "tags": [
+    "AI Supply Chain"
+   ],
+   "style": "Judgment",
+   "stem": "A pharma R&D team wants to use a popular open-source pre-trained model from a public repository to speed up molecule screening. The model has thousands of downloads and good reviews, and the team plans to fine-tune it on proprietary compound data. What is the MOST important control before use?",
+   "options": [
+    "Review the licence terms for commercial and research use.",
+    "Verify model provenance and integrity; scan for malicious code.",
+    "Benchmark the model's accuracy against internal datasets.",
+    "Fine-tune it on internal data to improve domain relevance."
+   ],
+   "answer": 1,
+   "explanation": "Model files can carry backdoors or malicious serialised code.",
+   "trap": "Act before assess",
+   "hook": "Treat models like code from the internet: verify before trust.",
+   "rationales": [
+    "A legal risk; important, but not the critical security control.",
+    null,
+    "Quality, not security.",
+    "Puts sensitive data into a model you have not yet verified."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-034",
+   "domain": 2,
+   "topic": "AI Supply Chain",
+   "tags": [
+    "AI Supply Chain"
+   ],
+   "style": "Judgment",
+   "stem": "The payroll SaaS provider adds an AI analytics firm as a sub-processor of employee data, as the contract permits. What should the ISM do FIRST?",
+   "options": [
+    "Formally object to the sub-processor under the contract's notice clause.",
+    "Invoke the contract's exit clause and start migrating to another provider.",
+    "Update the third-party inventory to record the new fourth party.",
+    "Assess the risk, including data location, model-training use and assurance."
+   ],
+   "answer": 3,
+   "explanation": "A contractual permission does not remove accountability. Assess before acting.",
+   "trap": "Act before assess",
+   "hook": "New Nth party = new risk. Assess first.",
+   "rationales": [
+    "Action before understanding the risk.",
+    "Drastic, with no evidence the risk exceeds appetite.",
+    "Good hygiene, but it does not address the risk.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-035",
+   "domain": 2,
+   "topic": "Risk Management",
+   "tags": [
+    "Risk Management"
+   ],
+   "style": "Judgment",
+   "stem": "A pharma board has approved a low risk appetite for patient-data loss and asks the ISM to define related tolerances. Risk tolerance is BEST described as:",
+   "options": [
+    "The total amount of risk the enterprise is willing to accept.",
+    "The acceptable deviation from risk appetite for an objective.",
+    "The maximum loss the enterprise can absorb without failing.",
+    "The level of risk remaining after controls are applied."
+   ],
+   "answer": 1,
+   "explanation": "The acceptable deviation from risk appetite for an objective. Appetite (willing) ≤ capacity (able); tolerance = acceptable deviation.",
+   "trap": "Near-miss term",
+   "hook": "Appetite (willing) ≤ capacity (able); tolerance = acceptable deviation.",
+   "rationales": [
+    "That is risk appetite.",
+    null,
+    "That is risk capacity.",
+    "That is residual risk."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-036",
+   "domain": 2,
+   "topic": "Risk Management",
+   "tags": [
+    "Risk Management"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's digital services owner wants to accept a residual risk on a new patient portal that exceeds the approved risk appetite. Remediation would delay launch by three months, and the owner argues the board wants the portal live this quarter. What should the ISM do?",
+   "options": [
+    "Accept the business owner's decision and record it in the risk register.",
+    "Require additional compensating controls before the service launches.",
+    "Record a time-limited exception with a remediation date.",
+    "Escalate to senior management with authority to accept risk beyond appetite."
+   ],
+   "answer": 3,
+   "explanation": "Acceptance must match the authority level; appetite is set above the business owner.",
+   "trap": "Wrong owner",
+   "hook": "Authority to accept must match the size of the risk.",
+   "rationales": [
+    "The owner lacks authority beyond appetite.",
+    "The ISM cannot impose this; it is a management decision.",
+    "Exceptions still need the right authority.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-037",
+   "domain": 2,
+   "topic": "Risk Management",
+   "tags": [
+    "Risk Management"
+   ],
+   "style": "Scenario",
+   "stem": "An airline's ISM is replacing a long technical risk register with risk scenarios for the board's quarterly review. Risk scenarios are useful PRIMARILY because they:",
+   "options": [
+    "Provide precise, defensible loss estimates for each risk.",
+    "Link threats to business impact in management's terms.",
+    "Remove the need for quantitative risk analysis methods.",
+    "Satisfy auditors' requirements for documented risk analysis."
+   ],
+   "answer": 1,
+   "explanation": "Link threats to business impact in management's terms. Scenarios translate technical risk into business stories.",
+   "trap": "Partial answer",
+   "hook": "Scenarios translate technical risk into business stories.",
+   "rationales": [
+    "Scenarios support estimates, not precision.",
+    null,
+    "They complement it.",
+    "A by-product, not the purpose."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-038",
+   "domain": 2,
+   "topic": "Risk Management",
+   "tags": [
+    "Risk Management"
+   ],
+   "style": "Judgment",
+   "stem": "A conglomerate finds that several low-rated risks in different business units all stem from the same unpatched shared platform. What is the BEST approach?",
+   "options": [
+    "Treat each risk within its own business unit's risk process.",
+    "Aggregate them and assess the combined exposure at enterprise level.",
+    "Accept them, as each is individually rated within appetite.",
+    "Raise each individual rating by one level to reflect the overlap."
+   ],
+   "answer": 1,
+   "explanation": "Aggregated low risks can exceed appetite.",
+   "trap": "Symptom vs root cause",
+   "hook": "Many small risks can make one big one.",
+   "rationales": [
+    "Misses the combined exposure.",
+    null,
+    "Ignores aggregation.",
+    "Arbitrary; does not reflect actual exposure."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-039",
+   "domain": 2,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Judgment",
+   "stem": "A genomics start-up stores some data encrypted with AES-256, shares results with partner hospitals over TLS using RSA key exchange, and issues short-lived session tokens to researchers. A nation-state is believed to be collecting its traffic. Which data is MOST exposed to 'harvest now, decrypt later'?",
+   "options": [
+    "Long-term backups encrypted with AES-256 in a vault.",
+    "Genomic patient data sent over RSA-based key exchange.",
+    "Web session tokens valid for 15 minutes.",
+    "Passwords hashed with salted SHA-384."
+   ],
+   "answer": 1,
+   "explanation": "Long confidentiality life combined with quantum-vulnerable public-key cryptography.",
+   "trap": "Near-miss term",
+   "hook": "Risk = data lifetime + vulnerable algorithm.",
+   "rationales": [
+    "256-bit symmetric encryption is considered quantum-resistant.",
+    null,
+    "Worthless long before quantum decryption is possible.",
+    "Hash functions are only modestly weakened by quantum attacks."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-040",
+   "domain": 2,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's board asks why quantum computing is a threat to the RSA certificates protecting its online banking. Quantum computers threaten RSA PRIMARILY because:",
+   "options": [
+    "Grover's algorithm halves the effective strength of RSA keys.",
+    "Shor's algorithm can factor large integers efficiently.",
+    "Qubits can test every possible private key simultaneously.",
+    "Quantum key distribution allows interception of RSA key exchanges."
+   ],
+   "answer": 1,
+   "explanation": "Factoring is the hard problem behind RSA.",
+   "trap": "Near-miss term",
+   "hook": "Shor breaks public key; Grover weakens symmetric.",
+   "rationales": [
+    "Grover speeds up search, affecting symmetric keys and hashes.",
+    null,
+    "A popular misconception.",
+    "QKD is a key distribution method, not an attack."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-041",
+   "domain": 2,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Judgment",
+   "stem": "A defence supplier is reviewing the quantum resilience of its AES-128 file encryption and SHA-256 integrity checks. What is the BEST response to Grover's algorithm for its symmetric encryption?",
+   "options": [
+    "Migrate to ML-KEM.",
+    "Deploy quantum key distribution.",
+    "Replace symmetric ciphers with PQC signatures.",
+    "Use 256-bit keys."
+   ],
+   "answer": 3,
+   "explanation": "Grover roughly halves effective strength, so AES-256 keeps about 128-bit security.",
+   "trap": "Near-miss term",
+   "hook": "Symmetric crypto survives quantum with bigger keys.",
+   "rationales": [
+    "A key-establishment algorithm for public-key crypto, not a symmetric replacement.",
+    "Specialised; does not fix algorithm strength.",
+    "Signatures do not encrypt.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-042",
+   "domain": 2,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Judgment",
+   "stem": "A national payments operator has been told by its regulator to prepare a post-quantum cryptography migration plan. Before planning the migration, what should the ISM do FIRST?",
+   "options": [
+    "Create a cryptographic inventory of systems, data and dependencies.",
+    "Prioritise the systems holding data with the longest confidentiality life.",
+    "Request post-quantum road maps from all critical technology vendors.",
+    "Build a budget for replacing hardware security modules."
+   ],
+   "answer": 0,
+   "explanation": "You cannot prioritise or migrate what you have not found.",
+   "trap": "Wrong sequence",
+   "hook": "Find your crypto before you fix it.",
+   "rationales": [
+    null,
+    "Requires the inventory first.",
+    "Useful later, once you know which vendors matter.",
+    "Premature."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-043",
+   "domain": 2,
+   "topic": "Metrics & KRIs",
+   "tags": [
+    "Metrics & KRIs"
+   ],
+   "style": "Judgment",
+   "stem": "A manufacturing group's board wants a single metric that warns of rising ransomware exposure before an incident happens. Which KRI gives the BEST early warning?",
+   "options": [
+    "Number of ransomware incidents reported in the last quarter.",
+    "Number of malicious phishing emails blocked per month.",
+    "Mean time to restore critical systems from backup.",
+    "% of remote and privileged access without phishing-resistant MFA."
+   ],
+   "answer": 3,
+   "explanation": "A leading indicator of the most common entry and escalation paths.",
+   "trap": "Lagging vs leading",
+   "hook": "KRIs should warn before the event, not count it.",
+   "rationales": [
+    "Lagging.",
+    "An activity measure, not exposure.",
+    "A response capability measure, not a warning.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-044",
+   "domain": 3,
+   "topic": "Zero Trust",
+   "tags": [
+    "Zero Trust"
+   ],
+   "style": "Judgment",
+   "stem": "A fintech is designing its Zero Trust architecture using NIST SP 800-207. Which component BEST describes the element that decides whether a request for access is granted?",
+   "options": [
+    "Policy enforcement point",
+    "Identity provider",
+    "Policy engine",
+    "Threat intelligence feeds"
+   ],
+   "answer": 2,
+   "explanation": "The policy engine makes the grant/deny decision; with the policy administrator it forms the PDP.",
+   "trap": "Near-miss term",
+   "hook": "Decide (PE/PDP) ≠ enforce (PEP).",
+   "rationales": [
+    "Enforces the decision; does not make it.",
+    "Authenticates users; does not authorise access to the resource.",
+    null,
+    "Inputs that inform the decision."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-045",
+   "domain": 3,
+   "topic": "Zero Trust",
+   "tags": [
+    "Zero Trust"
+   ],
+   "style": "Judgment",
+   "stem": "An insurer's CIO wants to start Zero Trust and asks whether to begin with ZTNA, microsegmentation or MFA everywhere. What should the ISM recommend FIRST?",
+   "options": [
+    "Deploy ZTNA to replace the legacy VPN for all remote users.",
+    "Microsegment the data centre to isolate critical workloads.",
+    "Identify critical data, assets, applications and their flows.",
+    "Enforce MFA for every user and every application."
+   ],
+   "answer": 2,
+   "explanation": "Zero Trust starts by defining what you protect (protect surfaces); technology follows.",
+   "trap": "Technology first",
+   "hook": "Know what you protect before choosing how.",
+   "rationales": [
+    "Technology before knowing what to protect.",
+    "Segmenting without known flows breaks applications.",
+    null,
+    "Valuable, but still technology-first."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-046",
+   "domain": 3,
+   "topic": "Zero Trust",
+   "tags": [
+    "Zero Trust"
+   ],
+   "style": "Scenario",
+   "stem": "An insurer is implementing microsegmentation in its data centre as part of a Zero Trust program after a ransomware near miss. Microsegmentation PRIMARILY reduces:",
+   "options": [
+    "Initial access via phishing.",
+    "Lateral movement after a compromise.",
+    "Data exfiltration over permitted egress.",
+    "The number of vulnerabilities."
+   ],
+   "answer": 1,
+   "explanation": "It limits the blast radius inside the network.",
+   "trap": "Near-miss term",
+   "hook": "Assume breach; contain the blast radius.",
+   "rationales": [
+    "Happens before segmentation applies.",
+    null,
+    "Needs egress and DLP controls.",
+    "Segmentation does not remove vulnerabilities."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-047",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A retailer migrates its customer database to a PaaS managed database service from a hyperscaler. Which security responsibility BEST remains with the retailer after migration?",
+   "options": [
+    "Patching the database engine and its dependencies.",
+    "Hardening the host operating system.",
+    "Access management and data classification.",
+    "Securing the hypervisor and physical hosts."
+   ],
+   "answer": 2,
+   "explanation": "Data and identity stay with the customer in every service model.",
+   "trap": "Near-miss term",
+   "hook": "Data and identity are always yours.",
+   "rationales": [
+    "The provider's responsibility in PaaS.",
+    "The provider's responsibility.",
+    null,
+    "The provider's responsibility."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-048",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A SaaS company runs 40 cloud accounts under one organisation. A recent red-team exercise showed that a single phished DevOps credential could delete production databases and backups across every account. Which control BEST prevents this impact?",
+   "options": [
+    "Mandatory phishing-resistant MFA for all DevOps engineers.",
+    "CSPM monitoring with real-time alerts on destructive changes.",
+    "Immutable, centralised audit logging of all API activity.",
+    "Organisation-level guardrails with segregated production accounts."
+   ],
+   "answer": 3,
+   "explanation": "Preventive guardrails cap the blast radius even when a credential is compromised.",
+   "trap": "Detect vs prevent",
+   "hook": "Design for the credential that WILL be stolen.",
+   "rationales": [
+    "Lowers the chance of compromise, not the blast radius once compromised.",
+    "Detects misconfiguration; does not block destructive actions.",
+    "Detective only.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-049",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A SaaS company is evaluating tools to secure its multicloud environment, and a vendor proposes a CNAPP. For the ISM, CNAPP is BEST described as:",
+   "options": [
+    "A unified platform combining CSPM and CWPP across the life cycle.",
+    "A broker that discovers and controls employee use of SaaS applications.",
+    "Converged networking and security services delivered from the cloud edge.",
+    "A cloud-native SIEM that correlates logs across multiple providers."
+   ],
+   "answer": 0,
+   "explanation": "A unified platform combining CSPM and CWPP across the life cycle. Know the acronyms by the JOB each one does.",
+   "trap": "Near-miss term",
+   "hook": "Know the acronyms by the JOB each one does.",
+   "rationales": [
+    null,
+    "That is CASB.",
+    "That is SASE.",
+    "A SIEM correlates logs; it does not protect posture and workloads."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-050",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A cloud audit finds identities use under 5% of their granted permissions. Which capability BEST addresses this?",
+   "options": [
+    "PAM",
+    "CSPM",
+    "CASB",
+    "CIEM"
+   ],
+   "answer": 3,
+   "explanation": "Cloud infrastructure entitlement management right-sizes permissions across accounts.",
+   "trap": "Near-miss term",
+   "hook": "Excess entitlements are the new open ports.",
+   "rationales": [
+    "Manages privileged credentials and sessions, not right-sizing cloud entitlements.",
+    "Focuses on resource misconfiguration.",
+    "Governs SaaS usage.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-051",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A pharma company runs clinical systems in a private cloud and analytics in a public cloud. Overall security of this hybrid cloud is PRIMARILY driven by:",
+   "options": [
+    "The weaker element.",
+    "The stronger element.",
+    "The public provider's contract.",
+    "Private cloud staffing levels."
+   ],
+   "answer": 0,
+   "explanation": "Correct (manual Fig 3.5).",
+   "trap": "Near-miss term",
+   "hook": "Hybrid: security = weakest link; reliability = strongest link.",
+   "rationales": [
+    null,
+    "That applies to reliability, not security.",
+    "That applies to public cloud alone.",
+    "That applies to private cloud alone."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-052",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A retailer is negotiating a five-year contract for its core e-commerce SaaS platform holding all customer and order data. Which contract clause MOST directly manages exit risk?",
+   "options": [
+    "An uptime SLA of 99.95% backed by service credits.",
+    "A right to audit the provider's controls annually.",
+    "Breach notification within 24 hours of detection.",
+    "Return of data in a usable format, with exit assistance."
+   ],
+   "answer": 3,
+   "explanation": "Without it, leaving the provider can mean losing your data or your operations.",
+   "trap": "Partial answer",
+   "hook": "Plan the exit on day one.",
+   "rationales": [
+    "Covers availability, not exit.",
+    "Covers assurance, not exit.",
+    "Covers incidents, not exit.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-053",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A Swiss private bank is moving client data analytics to a US hyperscaler. Its regulator requires that the provider must not be able to access client data, even if served with a foreign legal order. Which option BEST meets this requirement?",
+   "options": [
+    "BYOK, with keys generated by the bank and imported into the provider's KMS.",
+    "Provider-managed encryption at rest using AES-256 and HSMs.",
+    "A contractual commitment that the provider will challenge foreign orders.",
+    "Encryption keys held in an external KMS/HSM controlled solely by the bank."
+   ],
+   "answer": 3,
+   "explanation": "Hold-your-own-key keeps key custody outside the provider's reach.",
+   "trap": "Near-miss term",
+   "hook": "Whoever holds the key controls the data.",
+   "rationales": [
+    "The provider still operates the key service, so access remains possible.",
+    "The provider holds the keys.",
+    "A legal mitigation, not technical prevention.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-054",
+   "domain": 3,
+   "topic": "Cloud Architecture",
+   "tags": [
+    "Cloud Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "A wealth manager discovers that advisers upload customer portfolios to unsanctioned file-sharing and note-taking SaaS apps. Which control BEST provides visibility and control over this activity?",
+   "options": [
+    "Secure web gateway URL filtering",
+    "CASB",
+    "CSPM",
+    "Endpoint DLP alone"
+   ],
+   "answer": 1,
+   "explanation": "Built for SaaS discovery, data controls and shadow IT.",
+   "trap": "Near-miss term",
+   "hook": "Match the tool to the cloud layer.",
+   "rationales": [
+    "Sees traffic but has limited app and data context.",
+    null,
+    "Covers your own IaaS/PaaS configuration.",
+    "Misses unmanaged devices and API-level SaaS sharing."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-055",
+   "domain": 3,
+   "topic": "OT Security",
+   "tags": [
+    "OT Security"
+   ],
+   "style": "Scenario",
+   "stem": "A chemical company is redesigning its plant network using the Purdue model, including an IT/OT DMZ at level 3.5. The DMZ PRIMARILY ensures:",
+   "options": [
+    "Central patching of OT systems through a relay server.",
+    "No direct traffic between the enterprise and control networks.",
+    "Encryption of industrial protocols between levels.",
+    "Strong authentication of remote vendors to OT assets."
+   ],
+   "answer": 1,
+   "explanation": "All flows terminate in the DMZ.",
+   "trap": "Near-miss term",
+   "hook": "IT and OT meet only in the DMZ.",
+   "rationales": [
+    "A DMZ may host patch relays, but that is not its primary purpose.",
+    null,
+    "Not provided.",
+    "Part of the access design, not the DMZ's main purpose."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-056",
+   "domain": 3,
+   "topic": "OT Security",
+   "tags": [
+    "OT Security"
+   ],
+   "style": "Judgment",
+   "stem": "A chemical company needs an accurate inventory of PLCs, HMIs and engineering workstations in a plant that runs 24×7. Which asset discovery method is MOST appropriate?",
+   "options": [
+    "Authenticated active scanning during low-production hours.",
+    "Agent-based inventory through the EDR platform.",
+    "A detailed manual walk-down each year.",
+    "Passive network traffic monitoring."
+   ],
+   "answer": 3,
+   "explanation": "No packets are injected into fragile control systems.",
+   "trap": "IT mindset in OT",
+   "hook": "In OT, observe; don't poke.",
+   "rationales": [
+    "Can crash PLCs and disrupt the process.",
+    "Agents are often unsupported on OT devices.",
+    "Too infrequent to stay accurate.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-057",
+   "domain": 3,
+   "topic": "OT Security",
+   "tags": [
+    "OT Security"
+   ],
+   "style": "Judgment",
+   "stem": "A food manufacturer is segmenting its production network using IEC 62443 to separate packaging lines from utilities. In IEC 62443, a conduit is BEST described as:",
+   "options": [
+    "A group of assets with common security requirements.",
+    "A controlled communication path between zones.",
+    "The firewall between IT and OT.",
+    "The IT/OT DMZ."
+   ],
+   "answer": 1,
+   "explanation": "A controlled communication path between zones. Zones = rooms; conduits = guarded doors.",
+   "trap": "Near-miss term",
+   "hook": "Zones = rooms; conduits = guarded doors.",
+   "rationales": [
+    "That is a zone.",
+    null,
+    "A firewall may implement a conduit but is not the concept.",
+    "The DMZ is itself a zone."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-058",
+   "domain": 3,
+   "topic": "OT Security",
+   "tags": [
+    "OT Security"
+   ],
+   "style": "Judgment",
+   "stem": "A water utility's SCADA vendor needs urgent remote access to fix a pump-control fault affecting supply to 200,000 homes. Vendors currently connect through an always-on VPN straight into the control network, and the vendor shares one account among its engineers. What is the BEST approach?",
+   "options": [
+    "Brokered DMZ jump-host access with MFA, JIT and recording.",
+    "Keep the existing VPN but enforce MFA on every connection.",
+    "Disable remote access and require on-site vendor visits.",
+    "Monitor all vendor VPN sessions in the SIEM with alerting."
+   ],
+   "answer": 0,
+   "explanation": "Meets the urgent need while removing the direct, standing path.",
+   "trap": "Wrong trade-off",
+   "hook": "Secure the path AND keep the plant running.",
+   "rationales": [
+    null,
+    "Still a direct, always-on path into OT.",
+    "Harms availability during an urgent fault.",
+    "Detective only."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-059",
+   "domain": 3,
+   "topic": "IAM & API Security",
+   "tags": [
+    "IAM & API Security"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's red team bypassed MFA on several accounts using a reverse-proxy phishing kit. Which MFA method BEST resists this adversary-in-the-middle phishing technique?",
+   "options": [
+    "FIDO2 passkeys or security keys.",
+    "Push notifications with number matching.",
+    "TOTP authenticator app.",
+    "SMS one-time passcode."
+   ],
+   "answer": 0,
+   "explanation": "Origin-bound cryptography cannot be relayed by a proxy site.",
+   "trap": "Near-miss term",
+   "hook": "Phishing-resistant means origin-bound.",
+   "rationales": [
+    null,
+    "Stops MFA fatigue but can still be relayed in an AiTM attack.",
+    "Codes can be phished and replayed.",
+    "Phishable, and exposed to SIM swap."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-060",
+   "domain": 3,
+   "topic": "IAM & API Security",
+   "tags": [
+    "IAM & API Security"
+   ],
+   "style": "Judgment",
+   "stem": "A fintech API returns another customer's statement when the account ID in the URL is changed. This BEST describes:",
+   "options": [
+    "Broken authentication.",
+    "Excessive data exposure.",
+    "Injection.",
+    "Broken object level authorisation."
+   ],
+   "answer": 3,
+   "explanation": "The top risk in the OWASP API Top 10.",
+   "trap": "Near-miss term",
+   "hook": "Authenticated ≠ authorised for THIS object.",
+   "rationales": [
+    "The user is properly authenticated; the authorisation check is missing.",
+    "Concerns returning too many fields, not another user's object.",
+    "No malicious payload is involved.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-061",
+   "domain": 3,
+   "topic": "IAM & API Security",
+   "tags": [
+    "IAM & API Security"
+   ],
+   "style": "Judgment",
+   "stem": "An e-commerce company's 40 cloud administrators hold permanent global administrator rights so they can respond quickly during peak sales. Access is reviewed quarterly and admins use MFA. An audit flags this as high risk. What BEST reduces the risk without slowing operations?",
+   "options": [
+    "Increase access reviews from quarterly to monthly.",
+    "Just-in-time privilege elevation with approval and expiry.",
+    "Enforce phishing-resistant MFA on all admin logons.",
+    "Provide separate, dedicated admin accounts for each administrator."
+   ],
+   "answer": 1,
+   "explanation": "It removes standing privilege, the root of the exposure.",
+   "trap": "Partial answer",
+   "hook": "Zero standing privilege beats better reviews.",
+   "rationales": [
+    "Detective, and privilege still stands.",
+    null,
+    "Protects authentication, but standing privilege remains.",
+    "Good practice, but they remain permanently privileged."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-062",
+   "domain": 3,
+   "topic": "IAM & API Security",
+   "tags": [
+    "IAM & API Security"
+   ],
+   "style": "Scenario",
+   "stem": "At a telecom, API keys, service accounts and certificates now outnumber human users 20:1, and most were created by former project teams. What is the GREATEST risk?",
+   "options": [
+    "Lack of MFA on service accounts and API keys.",
+    "Unowned, long-lived secrets with no life-cycle management.",
+    "Directory performance and replication degradation.",
+    "Rising licensing costs for identity platforms."
+   ],
+   "answer": 1,
+   "explanation": "No owner and no expiry mean silent, persistent access paths.",
+   "trap": "Partial answer",
+   "hook": "Every identity needs an owner and an expiry.",
+   "rationales": [
+    "MFA rarely fits machines; ownership and rotation are the real issue.",
+    null,
+    "An operational issue.",
+    "Not a security risk."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-063",
+   "domain": 3,
+   "topic": "Policy-as-Code & DevSecOps",
+   "tags": [
+    "Policy-as-Code & DevSecOps"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's cloud team proposes converting its written cloud security standards into policy-as-code enforced in the pipeline. What is the PRIMARY benefit of policy-as-code?",
+   "options": [
+    "Faster, self-service infrastructure deployments.",
+    "Consistent, automated and auditable enforcement.",
+    "Eliminating the need for written security policies.",
+    "Removing the need for manual security design reviews."
+   ],
+   "answer": 1,
+   "explanation": "Consistent, automated and auditable enforcement. Code makes policy enforceable and testable.",
+   "trap": "Near-miss term",
+   "hook": "Code makes policy enforceable and testable.",
+   "rationales": [
+    "A side effect, not the purpose.",
+    null,
+    "Policy intent is still needed.",
+    "Rules themselves need governance."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-064",
+   "domain": 3,
+   "topic": "Policy-as-Code & DevSecOps",
+   "tags": [
+    "Policy-as-Code & DevSecOps"
+   ],
+   "style": "Judgment",
+   "stem": "An automotive company manages its cloud guardrails as policy-as-code. To hit sprint deadlines, developers have started merging changes that relax guardrails blocking their own deployments; the changes pass automated tests. What is the BEST control?",
+   "options": [
+    "Peer-reviewed rule changes with security sign-off in version control.",
+    "Lock the repository so only the security team can change any rule.",
+    "Audit all merged rule changes weekly and reverse inappropriate ones.",
+    "Train developers on why each guardrail exists."
+   ],
+   "answer": 0,
+   "explanation": "Restores segregation of duties without blocking collaboration.",
+   "trap": "Segregation of duties",
+   "hook": "Whoever is blocked by a rule shouldn't approve its removal.",
+   "rationales": [
+    null,
+    "Creates a bottleneck and pushes teams to work around it.",
+    "Detective, after the fact.",
+    "Does not remove the conflict of interest."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-065",
+   "domain": 3,
+   "topic": "Policy-as-Code & DevSecOps",
+   "tags": [
+    "Policy-as-Code & DevSecOps"
+   ],
+   "style": "Judgment",
+   "stem": "A fintech releases code to production 30 times a day, and its pen tests keep finding the same vulnerability types. What MOST effectively reduces vulnerabilities reaching production?",
+   "options": [
+    "Mandatory manual security code review before each release.",
+    "Annual penetration tests of all internet-facing applications.",
+    "Automated security tests with risk-based CI/CD gates.",
+    "A runtime WAF in blocking mode in front of every application."
+   ],
+   "answer": 2,
+   "explanation": "Shift-left, at scale.",
+   "trap": "Wrong sequence",
+   "hook": "Fix early, automatically.",
+   "rationales": [
+    "Does not scale and comes late.",
+    "Point-in-time and late.",
+    null,
+    "Shields, but the vulnerabilities still reach production."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-066",
+   "domain": 3,
+   "topic": "Policy-as-Code & DevSecOps",
+   "tags": [
+    "Policy-as-Code & DevSecOps"
+   ],
+   "style": "Judgment",
+   "stem": "After a widely exploited flaw in a logging library, an insurer wants to find vulnerable open-source components across 300 applications. Which tool BEST supports this?",
+   "options": [
+    "SCA",
+    "SAST",
+    "DAST",
+    "IAST"
+   ],
+   "answer": 0,
+   "explanation": "Software composition analysis inventories dependencies against vulnerability data.",
+   "trap": "Near-miss term",
+   "hook": "SCA = what you imported; SAST = what you wrote.",
+   "rationales": [
+    null,
+    "Analyses your own source code for flaws.",
+    "Tests the running application from outside.",
+    "Instruments the running app; not a dependency inventory."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-067",
+   "domain": 3,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Scenario",
+   "stem": "A global retailer's architecture team is publishing security reference architectures for cloud, identity and integration. Security reference architectures PRIMARILY:",
+   "options": [
+    "Document the as-built configuration of individual systems.",
+    "Replace the need for project-level security design reviews.",
+    "Define control objectives derived from business risk.",
+    "Promote reuse of approved patterns across solutions."
+   ],
+   "answer": 3,
+   "explanation": "Promote reuse of approved patterns across solutions. Build once, reuse everywhere.",
+   "trap": "Near-miss term",
+   "hook": "Build once, reuse everywhere.",
+   "rationales": [
+    "That is solution architecture documentation.",
+    "They inform reviews.",
+    "That comes from risk and the conceptual layer.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-068",
+   "domain": 3,
+   "topic": "Security Architecture",
+   "tags": [
+    "Security Architecture"
+   ],
+   "style": "Judgment",
+   "stem": "To meet a contractual launch date, a logistics company's architecture review board approves a driver app whose identity design deviates from the reference pattern by using local accounts instead of the corporate IdP. What is MOST important?",
+   "options": [
+    "A documented exception with risk-owner acceptance and a remediation date.",
+    "Update the reference architecture so the new pattern is permitted.",
+    "Block the launch until the design conforms to the reference pattern.",
+    "Add enhanced monitoring of the application's identity events."
+   ],
+   "answer": 0,
+   "explanation": "Keeps the deviation visible, owned and time-bound.",
+   "trap": "False assurance",
+   "hook": "Exceptions must be owned and expire.",
+   "rationales": [
+    null,
+    "Weakens the standard for everyone.",
+    "Ignores the business need when risk can be managed.",
+    "May help, but the exception still needs ownership."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-069",
+   "domain": 3,
+   "topic": "AI Security",
+   "tags": [
+    "AI Security"
+   ],
+   "style": "Judgment",
+   "stem": "A SaaS company has deployed 12 AI agents that call internal APIs to issue refunds, update orders and resolve customer tickets. To simplify integration, all agents share one highly privileged service account. What is the BEST control?",
+   "options": [
+    "Rotate the shared service account password every month.",
+    "Restrict agent activity to business hours with alerts outside them.",
+    "Filter agent outputs for sensitive data before responses are sent.",
+    "Give each agent a distinct least-privilege identity with logged actions."
+   ],
+   "answer": 3,
+   "explanation": "Enables accountability, scoped permissions and containment.",
+   "trap": "Shared identity",
+   "hook": "Agents are identities too.",
+   "rationales": [
+    "Still shared and over-privileged.",
+    "Limits the time window, not the privilege.",
+    "Does not limit API actions.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-070",
+   "domain": 3,
+   "topic": "Metrics & KRIs",
+   "tags": [
+    "Metrics & KRIs"
+   ],
+   "style": "Judgment",
+   "stem": "A retail CISO reports 99% EDR coverage to the board for three consecutive quarters. A month later, ransomware enters through a server that was never in the CMDB and spreads to stores. What should the ISM question FIRST about the metric?",
+   "options": [
+    "The EDR product's detection rate in independent tests.",
+    "Whether all agents run the current version and signatures.",
+    "The SOC's mean time to respond to EDR alerts.",
+    "Whether the asset inventory used as the denominator is complete."
+   ],
+   "answer": 3,
+   "explanation": "Coverage is only as good as the inventory it is measured against.",
+   "trap": "False assurance",
+   "hook": "Question the denominator.",
+   "rationales": [
+    "Irrelevant for an asset with no agent.",
+    "Secondary.",
+    "Not the metric's flaw.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-071",
+   "domain": 3,
+   "topic": "Controls & Assurance",
+   "tags": [
+    "Controls & Assurance"
+   ],
+   "style": "Judgment",
+   "stem": "A legacy core banking system cannot support the MFA required by policy, and replacement is three years away. What is the BEST option for the ISM?",
+   "options": [
+    "Formal risk acceptance by the ISM for the missing control.",
+    "A deterrent control such as warning banners and policy reminders.",
+    "A compensating control that meets the same control objective.",
+    "A policy exception recorded without further review."
+   ],
+   "answer": 2,
+   "explanation": "A compensating control that meets the same control objective. Meet the objective, even if not by the original control.",
+   "trap": "Near-miss term",
+   "hook": "Meet the objective, even if not by the original control.",
+   "rationales": [
+    "The ISM lacks authority to accept business risk.",
+    "May not meet the objective.",
+    null,
+    "Unmanaged risk."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-072",
+   "domain": 3,
+   "topic": "Controls & Assurance",
+   "tags": [
+    "Controls & Assurance"
+   ],
+   "style": "Judgment",
+   "stem": "A pharma company's internal control team must give the audit committee assurance that key security controls are effective. Control effectiveness is BEST validated by:",
+   "options": [
+    "Reviewing the design of the control against the requirement.",
+    "Control owner self-assessment with sign-off.",
+    "Testing operating effectiveness over a period.",
+    "Annual policy attestation by control owners."
+   ],
+   "answer": 2,
+   "explanation": "Proves the control works consistently in practice.",
+   "trap": "Design vs operation",
+   "hook": "Well designed ≠ working.",
+   "rationales": [
+    "Design can be sound while operation fails.",
+    "Not independent.",
+    null,
+    "A statement, not evidence."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-073",
+   "domain": 3,
+   "topic": "Awareness & Training",
+   "tags": [
+    "Awareness & Training"
+   ],
+   "style": "Scenario",
+   "stem": "A bank's CEO and CFO were recently targeted by whaling emails and a voice-cloning attempt. Security awareness for these executives should PRIMARILY focus on:",
+   "options": [
+    "How technical controls such as EDR and SIEM operate.",
+    "Password complexity and acceptable use rules.",
+    "The same content as staff, to ensure consistency.",
+    "Their accountability and the threats targeting them."
+   ],
+   "answer": 3,
+   "explanation": "Their accountability and the threats targeting them. Tailor awareness to role and risk.",
+   "trap": "One-size-fits-all",
+   "hook": "Tailor awareness to role and risk.",
+   "rationales": [
+    "The wrong level for this audience.",
+    "Generic.",
+    "Ignores role-specific risk such as whaling.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-074",
+   "domain": 3,
+   "topic": "Third-party & Nth-party Risk",
+   "tags": [
+    "Third-party & Nth-party Risk"
+   ],
+   "style": "Judgment",
+   "stem": "An insurer is outsourcing its claims processing and customer data handling to a new provider in another country. Security requirements for this provider are MOST effectively addressed:",
+   "options": [
+    "During selection and before contract signature.",
+    "During onboarding, through the provider's security questionnaire.",
+    "In the first annual review, once services are stable.",
+    "After the first incident, when requirements are clearer."
+   ],
+   "answer": 0,
+   "explanation": "Leverage is highest before signing.",
+   "trap": "Wrong sequence",
+   "hook": "Security leverage peaks before the signature.",
+   "rationales": [
+    null,
+    "Leverage is reduced after signing.",
+    "Too late.",
+    "Far too late."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-075",
+   "domain": 3,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Judgment",
+   "stem": "A bank's CISO includes crypto-agility as a key principle in the post-quantum road map presented to the board. What is the PRIMARY purpose of crypto-agility?",
+   "options": [
+    "Running classical and post-quantum algorithms together in hybrid mode.",
+    "Rotating cryptographic keys automatically on a defined schedule.",
+    "Improving encryption performance on constrained devices.",
+    "Replacing cryptographic algorithms with minimal disruption."
+   ],
+   "answer": 3,
+   "explanation": "Replacing cryptographic algorithms with minimal disruption. Agility is the ability to change, not a specific algorithm.",
+   "trap": "Near-miss term",
+   "hook": "Agility is the ability to change, not a specific algorithm.",
+   "rationales": [
+    "That is hybrid mode: a technique, not the purpose.",
+    "Key management, not agility.",
+    "Unrelated.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-076",
+   "domain": 3,
+   "topic": "Quantum Computing",
+   "tags": [
+    "Quantum Computing"
+   ],
+   "style": "Judgment",
+   "stem": "A payments company is updating its TLS design to protect sessions against future quantum attacks. Which NIST post-quantum standard is BEST suited for key establishment?",
+   "options": [
+    "ML-DSA (FIPS 204)",
+    "ML-KEM (FIPS 203)",
+    "SLH-DSA (FIPS 205)",
+    "AES-256"
+   ],
+   "answer": 1,
+   "explanation": "Formerly CRYSTALS-Kyber.",
+   "trap": "Near-miss term",
+   "hook": "KEM = keys · DSA = signatures.",
+   "rationales": [
+    "Digital signatures.",
+    null,
+    "Hash-based signatures.",
+    "Symmetric encryption, not a PQC standard."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-077",
+   "domain": 4,
+   "topic": "APT",
+   "tags": [
+    "APT"
+   ],
+   "style": "Judgment",
+   "stem": "A telecom's SOC is debating whether a recent intrusion is an advanced persistent threat or commodity malware. Which characteristic BEST distinguishes an APT?",
+   "options": [
+    "Use of previously unknown zero-day exploits.",
+    "Attribution to a nation-state actor.",
+    "Use of custom-developed malware.",
+    "A targeted campaign that keeps stealthy, long-term access."
+   ],
+   "answer": 3,
+   "explanation": "Persistence and intent define an APT.",
+   "trap": "Near-miss term",
+   "hook": "APT = patience + purpose.",
+   "rationales": [
+    "Possible but not defining; many APTs use known vulnerabilities.",
+    "Not required.",
+    "Not defining; many APTs live off the land.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-078",
+   "domain": 4,
+   "topic": "APT",
+   "tags": [
+    "APT"
+   ],
+   "style": "Scenario",
+   "stem": "A pharma company discovers an APT in its R&D network that has been exfiltrating trial data for months. Five infected hosts are identified, and the CIO wants them wiped and rebuilt tonight. What is the MOST LIKELY reason the ISM advises against immediate eradication?",
+   "options": [
+    "Forensic images must first be taken in case legal action follows.",
+    "Wiping the hosts tonight will cause unplanned R&D downtime.",
+    "Regulators must be consulted before eradication actions begin.",
+    "The full scope is unknown; acting now may tip off the attacker."
+   ],
+   "answer": 3,
+   "explanation": "Partial eradication leads the APT to re-establish through footholds it still has.",
+   "trap": "Speed over safety",
+   "hook": "Scope first, then evict all at once.",
+   "rationales": [
+    "Valid, but secondary to scoping.",
+    "Downtime would happen anyway.",
+    "Not required.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-079",
+   "domain": 4,
+   "topic": "APT",
+   "tags": [
+    "APT"
+   ],
+   "style": "Judgment",
+   "stem": "A defence contractor suspects an APT has compromised one workstation and may be moving towards engineering servers. Which data source is MOST valuable for detecting this lateral movement?",
+   "options": [
+    "Perimeter firewall and proxy logs.",
+    "Email gateway and sandbox logs.",
+    "Internal authentication and endpoint telemetry.",
+    "Antivirus alerts from endpoints."
+   ],
+   "answer": 2,
+   "explanation": "Lateral movement happens inside the network.",
+   "trap": "Wrong data source",
+   "hook": "Watch identities moving east–west.",
+   "rationales": [
+    "Mostly see north–south traffic.",
+    "Cover initial access.",
+    null,
+    "Miss use of legitimate credentials and tools."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-080",
+   "domain": 4,
+   "topic": "APT",
+   "tags": [
+    "APT"
+   ],
+   "style": "Judgment",
+   "stem": "Attackers in an energy company's network use only built-in PowerShell and WMI to move and collect data, leaving no malware files. This activity is BEST detected by:",
+   "options": [
+    "Application allowlisting of approved executables.",
+    "Behavioural analytics on endpoint telemetry.",
+    "Signature-based antivirus on all endpoints.",
+    "Blocklists of known-bad hashes and domains."
+   ],
+   "answer": 1,
+   "explanation": "The tools are legitimate, so behaviour is the signal.",
+   "trap": "Signature thinking",
+   "hook": "When tools are legitimate, watch behaviour.",
+   "rationales": [
+    "Native admin tools are normally allowed.",
+    null,
+    "There is no malicious file to sign.",
+    "No static indicators exist."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-081",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Scenario",
+   "stem": "Ransomware is spreading across a retailer's store servers, and the incident commander declares the start of the containment phase. Short-term containment PRIMARILY aims to:",
+   "options": [
+    "Remove the attacker and all persistence mechanisms.",
+    "Restore normal business operations quickly.",
+    "Determine the root cause of the incident.",
+    "Stop the damage spreading while preserving evidence."
+   ],
+   "answer": 3,
+   "explanation": "Stop the damage spreading while preserving evidence. Contain → eradicate → recover.",
+   "trap": "Near-miss term",
+   "hook": "Contain → eradicate → recover.",
+   "rationales": [
+    "That is eradication.",
+    "That is recovery.",
+    "That is analysis.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-082",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Judgment",
+   "stem": "A logistics firm's incident team has isolated an intruder but cannot rebuild its warehouse systems until the weekend shutdown. Which BEST describes long-term containment in this situation?",
+   "options": [
+    "Temporary measures that keep the business running safely.",
+    "Isolating infected hosts from the network immediately.",
+    "Rebuilding affected systems from known-clean images.",
+    "Permanent architecture changes to prevent recurrence."
+   ],
+   "answer": 0,
+   "explanation": "Temporary measures that keep the business running safely. Long-term containment buys time safely.",
+   "trap": "Near-miss term",
+   "hook": "Long-term containment buys time safely.",
+   "rationales": [
+    null,
+    "Short-term containment.",
+    "Eradication/recovery.",
+    "Post-incident improvement."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-083",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Judgment",
+   "stem": "At 02:00, a cloud detection alert shows that an access key belonging to a fintech's CI/CD pipeline is being used from an unfamiliar country to enumerate storage buckets holding customer KYC documents. What should the responder do FIRST?",
+   "options": [
+    "Deactivate the key and invalidate its active sessions.",
+    "Snapshot the affected resources and logs for forensic analysis.",
+    "Rotate every access key in the cloud account at once.",
+    "Notify the cloud provider's security team."
+   ],
+   "answer": 0,
+   "explanation": "The attack is live; the cloud audit logs already preserve the evidence.",
+   "trap": "Evidence over containment",
+   "hook": "Live attack: contain first. Know where your evidence lives.",
+   "rationales": [
+    null,
+    "Evidence is in the logs; containment comes first.",
+    "Over-broad as a first step; it can break production.",
+    "Doesn't stop the attacker."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-084",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Judgment",
+   "stem": "A bank wants SOAR playbooks to contain threats automatically and reduce analyst workload overnight. Automated SOAR containment is BEST suited to:",
+   "options": [
+    "High-confidence detections with low business impact.",
+    "All alerts rated critical severity by the SIEM.",
+    "Novel attack patterns not seen before.",
+    "Incidents involving executive accounts."
+   ],
+   "answer": 0,
+   "explanation": "Automation without confidence causes self-inflicted outages.",
+   "trap": "Over-automation",
+   "hook": "Automate the certain; escalate the uncertain.",
+   "rationales": [
+    null,
+    "Critical alerts may need human judgement.",
+    "Low confidence; needs analysts.",
+    "Sensitive; needs human judgement."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-085",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Judgment",
+   "stem": "Ransomware has encrypted a food manufacturer's file servers in one plant, and the network segment has been isolated. Shipping is stopped, and the COO demands that last night's backups be restored immediately. What must be confirmed FIRST?",
+   "options": [
+    "Senior management has formally approved the downtime.",
+    "The regulator and the insurer have been notified.",
+    "The backups are clean and the entry vector is closed.",
+    "The insurer has approved the recovery costs."
+   ],
+   "answer": 2,
+   "explanation": "Otherwise you restore the infection, or the attacker returns.",
+   "trap": "Wrong sequence",
+   "hook": "Don't restore onto an open door.",
+   "rationales": [
+    "Doesn't address reinfection.",
+    "Runs in parallel.",
+    null,
+    "Not a safety precondition."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-086",
+   "domain": 4,
+   "topic": "Forensics",
+   "tags": [
+    "Forensics"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's server is suspected of running fileless malware that may be exfiltrating patient data, and the server is still running. Which evidence should be collected FIRST?",
+   "options": [
+    "A full disk image.",
+    "A memory capture.",
+    "Centralised SIEM logs.",
+    "System backups."
+   ],
+   "answer": 1,
+   "explanation": "Fileless malware lives in RAM, which is lost at shutdown.",
+   "trap": "Order of volatility",
+   "hook": "Most volatile first.",
+   "rationales": [
+    "Less volatile; collect afterwards.",
+    null,
+    "Already preserved centrally.",
+    "Least volatile."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-087",
+   "domain": 4,
+   "topic": "Forensics",
+   "tags": [
+    "Forensics"
+   ],
+   "style": "Scenario",
+   "stem": "A fintech's investigators have imaged a laptop for an insider case that may go to court. Hash values of the forensic image PRIMARILY demonstrate that:",
+   "options": [
+    "The evidence was handled by authorised people.",
+    "The image is a complete copy.",
+    "The source device is authentic.",
+    "The image has not changed since acquisition."
+   ],
+   "answer": 3,
+   "explanation": "Integrity.",
+   "trap": "Near-miss term",
+   "hook": "Hash = integrity; custody log = who and when.",
+   "rationales": [
+    "That is chain of custody.",
+    "Completeness depends on the acquisition method.",
+    "A hash proves integrity, not origin.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-088",
+   "domain": 4,
+   "topic": "BC/DR",
+   "tags": [
+    "BC/DR"
+   ],
+   "style": "Judgment",
+   "stem": "An insurer plans its annual disaster recovery test and wants assurance without risking live claims processing. A parallel test is MOST appropriate when the goal is to:",
+   "options": [
+    "Walk stakeholders through the plan's logic and decisions.",
+    "Cut operations over fully to the recovery site.",
+    "Check the plan documents for completeness and currency.",
+    "Verify the recovery site works without disrupting production."
+   ],
+   "answer": 3,
+   "explanation": "Verify the recovery site works without disrupting production. Match the test type to the goal and the risk.",
+   "trap": "Near-miss term",
+   "hook": "Match the test type to the goal and the risk.",
+   "rationales": [
+    "A tabletop exercise.",
+    "A full interruption test.",
+    "A checklist review.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-089",
+   "domain": 4,
+   "topic": "BC/DR",
+   "tags": [
+    "BC/DR"
+   ],
+   "style": "Judgment",
+   "stem": "A stock exchange's BIA states that no committed trade data may be lost during a data centre failure. An RPO of zero MOST likely requires:",
+   "options": [
+    "Asynchronous replication.",
+    "A hot site.",
+    "Synchronous replication.",
+    "Hourly snapshots."
+   ],
+   "answer": 2,
+   "explanation": "No committed data can be lost.",
+   "trap": "Near-miss term",
+   "hook": "RPO = data; RTO = time.",
+   "rationales": [
+    "Has a lag, so some data loss is possible.",
+    "Addresses RTO, not RPO.",
+    null,
+    "Up to an hour of data loss."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-090",
+   "domain": 4,
+   "topic": "BC/DR",
+   "tags": [
+    "BC/DR"
+   ],
+   "style": "Judgment",
+   "stem": "A food manufacturer is building its business continuity program and has just completed its business impact analysis. What is the PRIMARY output of the BIA?",
+   "options": [
+    "Recovery strategies for each business process.",
+    "A risk register with treatment plans.",
+    "A threat profile for critical processes.",
+    "Prioritised critical processes with recovery time targets."
+   ],
+   "answer": 3,
+   "explanation": "Prioritised critical processes with recovery time targets. BIA defines WHAT matters and HOW FAST.",
+   "trap": "Partial answer",
+   "hook": "BIA defines WHAT matters and HOW FAST.",
+   "rationales": [
+    "They come after the BIA.",
+    "Comes from risk assessment.",
+    "Comes from threat assessment.",
+    null
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-091",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Scenario",
+   "stem": "A pharma company's SOC receives several simultaneous incidents and must decide which to escalate to the crisis team. Incident severity should be PRIMARILY based on:",
+   "options": [
+    "Business impact.",
+    "The number of systems affected.",
+    "Attack sophistication.",
+    "The volume of data involved."
+   ],
+   "answer": 0,
+   "explanation": "Business impact. Severity is a business judgement.",
+   "trap": "Technical over managerial",
+   "hook": "Severity is a business judgement.",
+   "rationales": [
+    null,
+    "Volume is not impact.",
+    "A technical attribute.",
+    "Sensitivity matters more than volume."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-092",
+   "domain": 4,
+   "topic": "Incident Communication",
+   "tags": [
+    "Incident Communication"
+   ],
+   "style": "Judgment",
+   "stem": "A cloud payroll processor discovers a personal-data breach. Under GDPR, what must the processor do FIRST?",
+   "options": [
+    "Notify the supervisory authority within 72 hours.",
+    "Notify the controller without undue delay.",
+    "Notify the affected data subjects.",
+    "Confirm the breach, then notify within 72 hours."
+   ],
+   "answer": 1,
+   "explanation": "Processors notify the controller; the controller notifies the authority.",
+   "trap": "Wrong owner",
+   "hook": "Know whose clock is ticking.",
+   "rationales": [
+    "That is the controller's obligation.",
+    null,
+    "The controller's decision.",
+    "Delays notification, and is still the wrong recipient."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-093",
+   "domain": 4,
+   "topic": "AI-enabled Threats",
+   "tags": [
+    "AI-enabled Threats"
+   ],
+   "style": "Judgment",
+   "stem": "A logistics firm's finance head joins a video call with what appears to be the CEO and two directors, and approves an urgent US$2M transfer to a 'new supplier'. An hour later the real CEO denies the call. What should be done FIRST?",
+   "options": [
+    "Deploy deepfake detection on video-conferencing platforms.",
+    "Invoke incident response and ask the bank to recall the funds.",
+    "Run deepfake awareness training for the finance team.",
+    "Report the incident to law enforcement and preserve evidence."
+   ],
+   "answer": 1,
+   "explanation": "Recovery chances drop sharply within hours.",
+   "trap": "Wrong priority",
+   "hook": "Contain the loss first, then prevent recurrence.",
+   "rationales": [
+    "A future control, not containment.",
+    null,
+    "Prevention for next time.",
+    "Needed, but the bank recall is more time-critical."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-094",
+   "domain": 4,
+   "topic": "Containment & Response",
+   "tags": [
+    "Containment & Response"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's clinical systems have been encrypted for 36 hours and patients are being diverted. The board is considering paying the ransom, and the insurer is engaged. What should the ISM ensure is addressed FIRST?",
+   "options": [
+    "Whether the attacker's decryptor will reliably restore data.",
+    "Whether the cyber insurer will consent to and reimburse payment.",
+    "Legal review, including sanctions screening of the threat actor.",
+    "Whether a negotiator can reduce the ransom amount."
+   ],
+   "answer": 2,
+   "explanation": "Paying a sanctioned entity may be illegal, which makes every other point moot.",
+   "trap": "Wrong priority",
+   "hook": "Legality gates every ransom decision.",
+   "rationales": [
+    "Relevant, but secondary to legality.",
+    "Relevant, but legality comes first.",
+    null,
+    "Premature."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-095",
+   "domain": 4,
+   "topic": "BC/DR",
+   "tags": [
+    "BC/DR"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's board asks what single capability matters most if ransomware encrypts its clinical and administrative systems. What is MOST important for ransomware recovery readiness?",
+   "options": [
+    "Daily full backups retained for 30 days.",
+    "Backups encrypted with strong, centrally managed keys.",
+    "Immutable or isolated backups with regularly tested restores.",
+    "Weekly off-site tape rotation to a secure vault."
+   ],
+   "answer": 2,
+   "explanation": "Attackers target backups first.",
+   "trap": "Partial answer",
+   "hook": "A backup you haven't restored is a hope, not a plan.",
+   "rationales": [
+    "Frequency is useless if the backups are encrypted too.",
+    "Protects confidentiality, not availability.",
+    null,
+    "Helps, but restores are often untested and slow."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-096",
+   "domain": 4,
+   "topic": "Post-incident & Hunting",
+   "tags": [
+    "Post-incident & Hunting"
+   ],
+   "style": "Judgment",
+   "stem": "An energy company's last three incident reviews produced similar recommendations that were never implemented. What BEST ensures post-incident lessons actually reduce future risk?",
+   "options": [
+    "Holding the post-incident review within two weeks of closure.",
+    "Track improvement actions to owners and verify closure.",
+    "Circulating the incident report to all managers.",
+    "Adding the findings to annual awareness training."
+   ],
+   "answer": 1,
+   "explanation": "Lessons not implemented are not learned.",
+   "trap": "Partial answer",
+   "hook": "Lessons learned = actions closed.",
+   "rationales": [
+    "Timely, but no follow-through.",
+    null,
+    "Awareness only.",
+    "Covers one channel only."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-097",
+   "domain": 4,
+   "topic": "Post-incident & Hunting",
+   "tags": [
+    "Post-incident & Hunting"
+   ],
+   "style": "Judgment",
+   "stem": "After containing an intrusion, a bank wants to share its IOCs with the financial-sector ISAC to help peers. Before sharing, the ISM should BEST ensure:",
+   "options": [
+    "Attribution to a specific threat actor is confirmed.",
+    "The incident has been formally closed.",
+    "The data is sanitised and labelled with the right TLP.",
+    "The regulator has approved the disclosure."
+   ],
+   "answer": 2,
+   "explanation": "The data is sanitised and labelled with the right TLP. Share fast, but safely.",
+   "trap": "Near-miss term",
+   "hook": "Share fast, but safely.",
+   "rationales": [
+    "Not required for sharing.",
+    "Sharing early helps peers.",
+    null,
+    "Not required."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-098",
+   "domain": 4,
+   "topic": "Post-incident & Hunting",
+   "tags": [
+    "Post-incident & Hunting"
+   ],
+   "style": "Judgment",
+   "stem": "A telecom's CISO asks the SOC to start a threat-hunting program in addition to its alert monitoring. Threat hunting is BEST described as:",
+   "options": [
+    "Sweeping historical logs for newly published indicators of compromise.",
+    "Investigating and triaging alerts raised by the SIEM.",
+    "A hypothesis-driven, proactive search for threats that evaded detection.",
+    "Running red team exercises against production."
+   ],
+   "answer": 2,
+   "explanation": "A hypothesis-driven, proactive search for threats that evaded detection. Hunting starts with a hypothesis, not an alert.",
+   "trap": "Near-miss term",
+   "hook": "Hunting starts with a hypothesis, not an alert.",
+   "rationales": [
+    "A retrospective IOC search: useful, but not hypothesis-driven.",
+    "Reactive triage.",
+    null,
+    "Simulate attacks; they don't search for real ones."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-099",
+   "domain": 4,
+   "topic": "AI-enabled Threats",
+   "tags": [
+    "AI-enabled Threats"
+   ],
+   "style": "Judgment",
+   "stem": "An airline's customer chatbot is jailbroken by a user, who posts its full system prompt on social media. The prompt contains a live API key for the booking system that allows itinerary changes. What should be done FIRST?",
+   "options": [
+    "Take the chatbot offline until the issue is investigated.",
+    "Revoke and rotate the exposed API key.",
+    "Remove the API key from the system prompt and redeploy.",
+    "Review booking-system logs for signs of misuse."
+   ],
+   "answer": 1,
+   "explanation": "The key remains usable wherever it was copied.",
+   "trap": "Wrong priority",
+   "hook": "Exposed secret = revoke first.",
+   "rationales": [
+    "Closes the channel, but the leaked key still works.",
+    null,
+    "Doesn't invalidate the copy already exposed.",
+    "Necessary, but after containment."
+   ],
+   "source": "original"
+  },
+  {
+   "id": "cism-sim-100",
+   "domain": 4,
+   "topic": "Insider Threat",
+   "tags": [
+    "Insider Threat"
+   ],
+   "style": "Judgment",
+   "stem": "DLP alerts and access logs suggest a senior trader at a fintech has been copying client portfolios to personal cloud storage over two weeks. The trader resigned yesterday and is serving notice. What should the ISM do FIRST?",
+   "options": [
+    "Disable the trader's accounts and access immediately.",
+    "Confront the trader with the evidence to stop the activity.",
+    "Engage HR and legal before taking any action.",
+    "Covertly image the trader's laptop overnight."
+   ],
+   "answer": 2,
+   "explanation": "Protects the investigation, evidence admissibility and employee rights.",
+   "trap": "Act before assess",
+   "hook": "Insider cases need legal and HR first.",
+   "rationales": [
+    "May tip them off and destroy evidence without due process.",
+    "Tips them off.",
+    null,
+    "Needs legal authorisation first."
+   ],
+   "source": "original"
+  },
+  {
    "id": "cism-d1-g0001",
    "domain": 1,
    "topic": "Alignment of information security strategy with organizational goals and objectives",
