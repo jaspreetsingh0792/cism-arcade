@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12081F" />
+  <meta name="description" content="CISM Daily Day 4 — twenty exam-style Domain 1 (Governance) questions with instant feedback." />
+  <title>CISM Daily – Day 4</title>
+  <style>
+    :root { --bg:#12081F; --panel:#1C1233; --ink:#F8F4FF; --muted:#C4B5E0; --card:#2A1848; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { min-height:100%; }
+    #app { position:relative; max-width:560px; margin:0 auto; padding:16px 16px 48px; }
+    h1,h2,p { margin:0; }
+    button, a.btn { font-family:inherit; }
+    a.btn { display:block; text-decoration:none; color:#fff; }
+    .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:var(--muted); }
+    .title { font-size:22px; font-weight:800; line-height:1.2; }
+    .pts { font-size:18px; font-weight:800; text-align:right; }
+    .muted { color:var(--muted); font-size:13px; }
+    .panel { background:var(--panel); border-radius:14px; padding:10px 12px; margin-top:12px; }
+    .bar { height:10px; border-radius:999px; background:#2A1848; overflow:hidden; }
+    .bar > i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); transition:width .25s ease; }
+    .note { margin-top:12px; background:#FBBF24; color:#1C0A0A; border-radius:14px; padding:12px; font-weight:800; font-size:16px; }
+    .btn { background:#2A1848; color:#fff; border:none; border-radius:14px; padding:14px 16px; font-size:16px; font-weight:700; width:100%; min-height:48px; cursor:pointer; text-align:center; white-space:normal; line-height:1.35; }
+    .btn.left { text-align:left; font-weight:600; font-size:15px; display:flex; gap:10px; align-items:flex-start; }
+    .btn:disabled { cursor:default; }
+    .letter { flex:0 0 28px; width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,.15); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; margin-top:1px; }
+    .stack { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+    .wrap { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; display:inline-block; color:#fff; }
+    .card { color:#fff; border-radius:24px; padding:22px; min-height:160px; box-shadow:0 12px 32px rgba(0,0,0,.35); }
+    .q { font-size:20px; font-weight:800; line-height:1.35; }
+    .hook { margin-top:16px; background:rgba(255,255,255,.12); border-radius:16px; padding:14px; font-size:16px; line-height:1.45; font-weight:700; color:#fff; }
+    .hook-lab, .trap label { font-size:11px; font-weight:800; letter-spacing:.6px; opacity:.85; margin-bottom:6px; display:block; }
+    .fb { margin-top:12px; background:var(--panel); border-radius:16px; padding:16px; animation:pop .28s ease; }
+    .ok { color:#34D399; font-weight:800; font-size:18px; }
+    .bad { color:#FB7185; font-weight:800; font-size:18px; }
+    .trap { margin-top:12px; font-size:14px; line-height:1.45; color:#FECACA; }
+    .expl { margin-top:10px; font-size:15px; line-height:1.45; }
+    #confetti { position:absolute; top:0; left:0; width:100%; height:320px; pointer-events:none; z-index:20; }
+    .lead { margin-top:16px; color:var(--muted); font-size:15px; line-height:1.45; }
+    .result { margin-top:24px; background:var(--panel); border-radius:24px; padding:22px; animation:pop .3s ease; }
+    .scorebig { font-size:56px; font-weight:800; line-height:1; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .codebox { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16px; font-weight:700; letter-spacing:.3px; word-break:break-word; }
+    .review { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; }
+    .pulse { animation:pulse .45s ease; }
+    @keyframes pop { from { transform:scale(.96); opacity:0; } to { transform:scale(1); opacity:1; } }
+    @keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.015); } 100% { transform:scale(1); } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const DAY = 4;
+    const THEME = {
+      Strategy: { bg:'#7C3AED', emoji:'🚀' },
+      Governance: { bg:'#2563EB', emoji:'🏛️' },
+      Roles: { bg:'#DB2777', emoji:'👥' },
+      Policy: { bg:'#059669', emoji:'📜' },
+      Metrics: { bg:'#D97706', emoji:'📊' },
+      Culture: { bg:'#E11D48', emoji:'🧬' },
+      EA: { bg:'#0D9488', emoji:'🏗️' },
+      Legal: { bg:'#EA580C', emoji:'⚖️' }
+    };
+    const QUESTIONS = [{"id": 70, "n": 1, "k": "Scenario", "t": "EA", "q": "An architecture review lists policy, standard, procedure, and guideline as the four architecture implementation layers. What are the four architecture implementation layers in Module 1’s governance cascade, from high-level to day-to-day?", "choices": ["Evaluate, direct, plan, and build.", "Policy, standard, procedure, and guideline.", "Conceptual (high-level blueprint aligning security and IT with business functions); Logical (system relationships, flows, and components); Physical (hardware, infrastructure, and placements); and Operational (day-to-day processes and mechanisms).", "Financial, customer, internal process, and learning and growth."], "answer": "C", "x": "Four architecture layers, high to daily: Conceptual → Logical → Physical → Operational (CLPO). Do not confuse them with the policy pyramid, the balanced scorecard, or EDM/PBRM.", "b": "- Conceptual — high-level blueprint aligning security and IT with business functions • Logical — system relationships, flows, and components • Physical — hardware, infrastructure, and placements • Operational — day-to-day processes and mechanisms that make the architecture work securely", "m": "📚 Four architecture layers, high to daily: Conceptual → Logical → Physical → Operational (CLPO)."}, {"id": 67, "n": 2, "k": "Scenario", "t": "Strategy", "q": "The draft security strategy is a list of perimeter products. Insider misuse, social engineering, and fraud are not addressed. A security strategy that addresses only perimeter and technical controls is incomplete. What else must it include, and why?", "choices": ["Only a cyber-insurance policy, which removes the need for cultural and process measures.", "Only additional perimeter products, because insiders are already covered by the firewall.", "Nothing else: a list of security products is a complete strategy.", "Controls for nontechnical attacks (insider misuse, social engineering, fraud), using process and cultural measures."], "answer": "D", "x": "A strategy of products is incomplete — include nontechnical attacks: insiders, social engineering, and fraud. Equating “strategy” with a product list is the trap.", "b": "Controls for nontechnical attacks—insider misuse, social engineering, and fraud—using process and cultural measures (e.g., RBAC, SoD, behavior monitoring, awareness, whistleblower channels). Insider threats are often underestimated; many breaches involve insiders. Strategy must include technical and nontechnical approaches.", "m": "👤 A strategy of products is incomplete — include nontechnical attacks: insiders, social engineering, and fraud."}, {"id": 43, "n": 3, "k": "Scenario", "t": "Policy", "q": "A team calls its firewall zoning diagram the data classification scheme, and a vendor tool auto-tags files with no enterprise ownership or criticality rules. Which of the following BEST describes a data classification scheme (ISACA wording)?", "choices": ["A vendor-product feature that auto-tags files without enterprise ownership or criticality rules.", "A records-retention schedule that only lists deletion dates.", "An enterprise scheme for classifying data by factors such as criticality, sensitivity and ownership. The classification level indicates the value or importance of the data to the enterprise and is used to apply appropriate controls.", "A network-zoning diagram used to place firewalls."], "answer": "C", "x": "A classification scheme sorts data by criticality, sensitivity, and ownership so the right controls can be applied. It is not just a firewall diagram or a retention calendar.", "b": "An enterprise scheme for classifying data by factors such as criticality, sensitivity and ownership. The classification level indicates the value or importance of the data to the enterprise and is used to apply appropriate controls.", "m": "📊 A classification scheme sorts data by criticality, sensitivity, and ownership."}, {"id": 45, "n": 4, "k": "Scenario", "t": "Legal", "q": "A compliance map covers only statutes that carry criminal penalties. Customer-contract security clauses and the ISO 27001 standard the business has committed to are left out. Which four categories of regulatory and compliance obligations must a CISM integrate into governance?", "choices": ["Internal audit findings, SOC ticket volumes, patch SLAs, and tool coverage metrics.", "Only laws that carry criminal penalties; contracts and voluntary standards are out of scope.", "Legal and statutory requirements; industry-specific regulations; contractual obligations; and standards and frameworks that may be voluntary or mandated (LICS).", "Only ISO 27001 and NIST CSF, because they cover all legal and contractual duties automatically."], "answer": "C", "x": "Four obligation buckets — LICS: Legal/statutory, Industry-specific, Contractual, Standards/frameworks. Do not ignore contracts or voluntary-but-expected standards.", "b": "- Legal and statutory requirements (e.g., GDPR, CCPA, national cybersecurity/breach-reporting laws) • Industry-specific regulations (e.g., HIPAA, PCI DSS, GLBA, NERC CIP) • Contractual obligations (security clauses, SLAs, NDAs, SOC 2 commitments) • Standards and frameworks that may be voluntary or mandated by regulators/stakeholders (ISO/IEC 27001, NIST CSF, COBIT) Failure can mean fines, lawsuits, reputational damage, or lost business relationships. Adopting standards also supports governance, audit readiness, and customer confidence even when not legally binding.", "m": "📚 Four obligation buckets — LICS: Legal/statutory, Industry-specific, Contractual, Standards/frameworks."}, {"id": 92, "n": 5, "k": "Scenario", "t": "Strategy", "q": "To keep a strategy deck short, the CISO leaves out the reputational impact of a major incident. When presenting strategy to senior management, what risk do they often underestimate?", "choices": ["Only hardware depreciation risk, which should crowd out reputational impact.", "Only residual technical risk already accepted in the risk register, which needs no explanation.", "No risk is typically underestimated; brevity means skipping impact discussion.", "Reputational risk — so the presenter should clarify potential impacts."], "answer": "D", "x": "Senior management often underestimates reputational risk — say the impact out loud.", "b": "Reputational risk—so the presenter should clarify potential impacts. Be concise. A strategy that aligns with business objectives and is clearly communicated is more likely to be approved. Periodic formal reporting to the board/senior management should cover program effectiveness, ongoing governance and risk issues, and the evolving threat landscape.", "m": "🪞 Senior management often underestimates reputational risk — say the impact out loud."}, {"id": 23, "n": 6, "k": "Scenario", "t": "Roles", "q": "The board asks the CISO to approve the security strategy and the risk tolerance, and treats cybersecurity as an IT operations issue. What are the board of directors’ information security governance responsibilities?", "choices": ["Writing technical standards and approving individual firewall changes.", "Delegating strategy approval and risk appetite entirely to the CISO or CIO.", "Chairing the incident war room and selecting security vendors.", "Ultimate oversight: the board approves security strategy and risk tolerance, holds senior management accountable for security performance, and treats cybersecurity as a strategic business risk, not just an IT issue."], "answer": "D", "x": "The board does not hand strategy approval and risk appetite to the CISO, and it does not operate the SOC. It oversees, approves, and holds management accountable. Cyber is a business risk, not “just IT.”", "b": "Ultimate oversight: approves security strategy and risk tolerance, holds senior management accountable for security performance, and ensures security aligns with enterprise value and legal obligations. The board must treat cybersecurity as a strategic business risk, not just an IT issue. ISACA also places information security governance with the board and executive management.", "m": "🏛️ The board approves security strategy and risk tolerance, and holds management accountable. Cyber is a business risk, not “just IT.”"}, {"id": 53, "n": 7, "k": "Scenario", "t": "Strategy", "q": "The CIO hands information security strategy development to the architecture and SOC leads and describes it as a purely technical plan. Is information security strategy development an IT function?", "choices": ["Yes, because only IT has the skills to set risk appetite and business priorities.", "No. It is a business governance function, not an IT function.", "It is jointly an audit and procurement function, with no governance role for the business.", "Yes. Hand strategy to architecture or SOC leadership as a purely technical plan."], "answer": "B", "x": "Strategy development is a business governance function — not an IT workstream and not a purely technical plan.", "b": "No. It is a business governance function. Security must know the business, speak the language of risk and value, and deliver results that matter to stakeholders. A successful strategy is aligned with enterprise goals, risk-driven, measurable, regularly reviewed, and embedded across functions.", "m": "💼 Strategy development is a business governance function — not an IT workstream."}, {"id": 36, "n": 8, "k": "Scenario", "t": "Policy", "q": "A draft labeled “information security policy” is a step-by-step operating procedure. It says nothing about consequences of non-compliance, exceptions, or how compliance will be checked. Which of the following BEST describes a policy (ISACA wording)?", "choices": ["A baseline that states the mandatory “what” translated from a policy (e.g., password complexity).", "A recommended practice that is less prescriptive than a procedure and is optional to follow.", "A document that records a high-level principle or course of action that has been decided on, intended to influence and guide present and future decision making so it stays in line with the enterprise’s philosophy, objectives, and strategic plans—and that describes consequences of non-compliance, how exceptions are handled, and how compliance will be checked and measured.", "A detailed, step-by-step description of how to perform a specific operation."], "answer": "C", "x": "Policy = high-level intent that guides decisions, plus consequences, exceptions, and how compliance will be checked. Do not write a policy at procedure or standard level, or treat it as a guideline.", "b": "A document that records a high-level principle or course of action that has been decided on, intended to influence and guide present and future decision making so it stays in line with the enterprise’s philosophy, objectives, and strategic plans. COBIT also: overall intention and direction as formally expressed by management. Scope note: policies also need to describe consequences of non-compliance, how exceptions are handled, and how compliance will be checked and measured. A security policy is a high-level document representing the enterprise’s information security philosophy and commitment.", "m": "📜 Policy = high-level intent that guides decisions, plus consequences, exceptions, and how compliance will be checked."}, {"id": 57, "n": 9, "k": "Scenario", "t": "Strategy", "q": "A first draft of the security strategy is built from a vendor shortlist and last year’s tool budget, with no business goals and no desired state. What are the key inputs to information security strategy development?", "choices": ["SOC alert volume and the number of open tickets only.", "A vendor shortlist and last year’s tool budget only.", "A generic industry control catalog, with no business goals or desired state.", "Business goals and objectives; security strategy objectives (ideally SMART); integration with business processes; current conditions; and the desired state—along with risk assessments, BIA, regulatory obligations, and resource constraints."], "answer": "D", "x": "Strategy inputs: business goals, SMART objectives, process integration, current conditions, and the desired state—not a vendor list or a ticket count.", "b": "Business goals and objectives; security strategy objectives (ideally SMART); integration with business processes; current conditions; and the desired state. Also cited: current vs. desired state, business processes/requirements, risk assessments, BIA, and regulatory obligations. Resources and constraints (budget, staffing, legacy technology) then shape the action plan.", "m": "🧩 Strategy inputs: business goals, SMART objectives, process integration, current conditions, and the desired state."}, {"id": 93, "n": 10, "k": "Scenario", "t": "Governance", "q": "In a risk workshop, “capacity,” “appetite,” “tolerance,” and “residual risk” are used as interchangeable labels, and the security team proposes to set appetite itself. Which statement BEST distinguishes these terms as used in governance?", "choices": ["Capacity, appetite, and tolerance are interchangeable terms for “how much risk we like.”", "Tolerance is the maximum the firm can survive; capacity is a small buffer around appetite—the pairings are reversed.", "Capacity is the maximum risk the organization can absorb without threatening survival. Appetite is the amount and type of risk it is willing to pursue or retain (strategic, set by executives, approved by the board). Tolerance is the acceptable deviation from appetite for a particular risk. Residual/acceptable risk is what remains after a risk response and is documented and agreed at a senior level.", "Appetite is what the security team sets privately; residual risk should always be zero."], "answer": "C", "x": "Capacity = what you can survive. Appetite = what you are willing to take (board-approved). Tolerance = the buffer. Residual = what remains and is accepted. Do not let the security team set appetite, or use “zero residual risk” as the target.", "b": "Capacity · The maximum risk the organization can absorb financially or operationally without threatening survival. · Appetite · The amount and type of risk it is willing to pursue or retain in pursuit of objectives. Strategic and long-term; set by executive management and approved by the board. ISACA: the amount of risk, on a broad level, that an entity is willing to accept in pursuit of its mission. · Tolerance · The acceptable deviation / variation from appetite for a particular risk (the buffer zone). ISACA: the acceptable level of variation management is willing to allow for any particular risk as the enterprise pursues its objectives. · Acceptable / residual · Risk remaining after a risk response that the business deems tolerable. ISACA residual risk: the remaining risk after management has implemented a risk response. Must be documented and agreed at a senior level. · Effective risk strategy is not about eliminating risk—it is about calibrating it. These thresholds are the language of governance; they belong in Domain 1 even though detailed risk analysis is Domain 2.", "m": "🎚️ Capacity = what you can survive. Appetite = what you are willing to take (board-approved). Tolerance = the buffer. Residual = what remains and is accepted."}, {"id": 19, "n": 11, "k": "Scenario", "t": "Culture", "q": "A serious compliance gap is held back from senior management until a more management-friendly narrative is ready. In ethics for information security governance, what must professionals do even when it is politically difficult?", "choices": ["Be truthful and transparent in reporting risks, compliance gaps, or incidents.", "Delay unwelcome risk or incident news until a management-friendly narrative is ready.", "Leave uncomfortable disclosures to internal audit so security keeps stakeholder trust.", "Share only findings that will not affect this quarter’s objectives."], "answer": "A", "x": "Ethics: tell the ugly truth about risk and incidents even when it is politically hard. Soft-pedaling or deferring the truth undercuts governance decisions.", "b": "Be truthful and transparent in reporting risks, compliance gaps, or incidents. Ethical integrity ensures governance decisions are based on accurate and complete information. Other ethics pillars in Module 1: confidentiality and trust, accountability, avoidance of conflict of interest, and adherence to the ISACA Code of Professional Ethics (objectivity, due diligence, lawful/ethical service, ongoing competency).", "m": "📣 Ethics: tell the ugly truth about risk and incidents even when it is politically hard."}, {"id": 90, "n": 12, "k": "Scenario", "t": "Strategy", "q": "Finance treats the feasibility study and the business case as the same document, and the feasibility study is the one that lists long-term run-and-maintain cost. How does a business case differ from a feasibility study?", "choices": ["A feasibility study includes run-and-maintain cost; a business case ignores lifecycle cost.", "They are the same document with two names.", "A feasibility study focuses on direct, up-front costs. A business case emphasizes total cost of ownership (TCO), including long-term operational and maintenance expenses.", "A business case lists only up-front costs; a feasibility study covers TCO—the terms are reversed."], "answer": "C", "x": "Feasibility study = up-front costs. Business case = total cost of ownership, including run and maintain. Do not reverse the pair.", "b": "A feasibility study focuses on direct, up-front costs. A business case emphasizes total cost of ownership (TCO), including long-term operational and maintenance expenses.", "m": "💵 Feasibility study = up-front costs. Business case = total cost of ownership, including run and maintain."}, {"id": 9, "n": 13, "k": "Scenario", "t": "Governance", "q": "After a breach, regulators ask two separate questions: what level of care a competent organization was expected to take, and what investigation and review the organization actually performed to show it met that level. How do due care and due diligence differ (ISACA wording)?", "choices": ["Due care and due diligence are interchangeable terms for signing the security policy.", "Due care is a legal hold on records; due diligence is the retention schedule that replaces it.", "Due care is the level of care expected from a reasonable person of similar competency under similar conditions (the standard of care you owe). Due diligence is the performance of the prudent, responsible, and necessary investigation, review, and/or analysis that shows you met that standard.", "Due care is the investigative homework; due diligence is the standard of care you owe—the terms are reversed."], "answer": "C", "x": "Do not reverse the pair. Due care = the standard you owe. Due diligence = the homework that shows you met it.", "b": "Due care · Due diligence · The level of care expected from a reasonable person of similar competency under similar conditions. · The performance of those actions generally regarded as prudent, responsible and necessary to conduct a thorough and objective investigation, review and/or analysis. · In governance terms: due care is the standard of care you owe; due diligence is the investigative work that shows you met it. Module 1 lists both as practices set by security governance (with policies, standards, and procedures).", "m": "📋 Due care = the standard of care you owe. Due diligence = the homework that shows you met it."}, {"id": 85, "n": 14, "k": "Scenario", "t": "Metrics", "q": "The quarterly board pack is made of raw firewall and IDS logs, on the theory that directors should see what the SOC sees. How do strategic information metrics differ from technical security data, and who consumes each?", "choices": ["There is no difference; any technical counter is a governance metric if it is graphed.", "Strategic metrics should stay with the SOC; executives only need tool uptime.", "Strategic information for board/executive reporting includes progress to plan and budget, risk changes that impact objectives, DR test results, audit results, and regulatory compliance status. Technical security data (vulnerability scans, configuration compliance, IDS results, firewall logs) stays with operational dashboards and is distilled by the CISO’s managers before it is elevated.", "The board should be briefed in raw firewall and IDS logs so it sees the same data as the SOC."], "answer": "C", "x": "The board gets distilled strategic information. Raw technical logs stay with managers, then get refined. Briefing the board in raw logs is the trap.", "b": "Strategic information (for board/executive reporting): progress to plan and budget, risk changes that impact objectives, DR test results, audit results, regulatory compliance status. Technical security data (operational dashboards, maturity, root-cause): vulnerability scan results, server configuration compliance, IDS results, firewall log analysis—usually monitored by the CISO indirectly via managers, after being distilled. Governance must reach the server room, but the board should not be briefed in raw logs.", "m": "📊 The board gets distilled strategic information. 🖥️ Raw technical logs stay with managers, then get refined."}, {"id": 32, "n": 15, "k": "Scenario", "t": "Roles", "q": "To save headcount, one administrator provisions access, approves that access, and reviews it. Why does organizational structure in security governance require segregation of duties (SoD)?", "choices": ["To reduce headcount by letting the same administrator provision, approve, and review access.", "To satisfy a documentation preference that has no fraud or conflict-of-interest purpose.", "To speed changes by having one team both approve and implement firewall rule changes.", "To prevent conflict of interest and fraud by ensuring no one person has complete control over a critical security function—especially access provisioning and approval, change management, and incident response."], "answer": "D", "x": "Segregation of duties: two keys to the vault — the approver is not the implementer. Combining provision, approve, and review in one person is the failure SoD is meant to stop.", "b": "To prevent conflict of interest and fraud by ensuring no one person has complete control over a critical security function. Especially important in access provisioning and approval, change management, and incident response. Example: one team approves firewall rule changes; another implements them.", "m": "🔐🔐 Segregation of duties: two keys to the vault — the approver is not the implementer."}, {"id": 101, "n": 16, "k": "Scenario", "t": "Strategy", "q": "Several security initiatives have already started, and leadership plans to define success afterward based on how far the program gets. What must be in place BEFORE you can measure progress or define success of the security program?", "choices": ["Starting initiatives and “seeing how far we get,” with no defined destination.", "A defined desired state, compared with the current state.", "Only a current-state inventory, with success defined after the fact.", "A list of tools as the target state, with no maturity, risk posture, or performance target."], "answer": "B", "x": "You cannot measure success without a defined desired state compared with the current state. Starting initiatives and “seeing how far we get,” or listing tools as the target, is the trap.", "b": "A defined desired state (target maturity, risk posture, and performance), compared with the current state. The desired state should be aligned with business strategy, risk-appropriate, measurable (KPIs or maturity levels), time-bound, and flexible enough to evolve. It informs the strategy (how), the road map (when/what), the measurement plan, and the control framework.", "m": "🏁 You cannot measure success without a defined desired state compared with the current state."}, {"id": 13, "n": 17, "k": "Scenario", "t": "Governance", "q": "A governance cascade lists “confidentiality of customer data” next to “encryption and access control,” and the team treats both entries as the same thing. In the cascading governance model, what is the BEST difference between a control objective and a control?", "choices": ["They are interchangeable terms for a CMMI maturity level.", "A control objective is a policy; a control is a guideline and is therefore optional.", "A control is the desired result; a control objective is the tool or procedure used to get there—the terms are reversed.", "A control objective is a statement of the desired result or purpose to be achieved (what must be achieved, e.g., confidentiality, integrity, availability). A control is how that objective is achieved (e.g., access control, encryption, incident response)."], "answer": "D", "x": "Control objective = WHAT must be achieved. Control = HOW you achieve it. Do not reverse the pair or treat them as policy-versus-guideline.", "b": "A control objective (ISACA) is a statement of the desired result or purpose to be achieved by implementing control procedures in a particular process—what must be achieved (e.g., confidentiality, integrity, availability). A control is how that objective is achieved (e.g., access control, encryption, incident response). This is the bridge between policy/strategy and implementation/operations.", "m": "🎯 Control objective = WHAT must be achieved. 🧰 Control = HOW you achieve it."}, {"id": 25, "n": 18, "k": "Scenario", "t": "Roles", "q": "A new security steering committee starts approving the security strategy and risk tolerance, saying it now replaces the board. What is the role of a security steering committee?", "choices": ["It is another name for the CISO’s team that develops and executes strategy.", "It is an operational change-advisory board that approves every firewall rule.", "A cross-functional governance advisory group that provides input and oversight across business units, coordinates strategic alignment among IT, business, and risk functions, and helps resolve conflicting priorities and build consensus.", "It replaces the board as the body that approves strategy and risk tolerance."], "answer": "C", "x": "The steering committee is the cross-functional traffic cop for alignment, buy-in, and conflicting priorities—not the board, not the CISO function, and not a CAB.", "b": "A cross-functional governance advisory group that provides input and oversight across business units, coordinates strategic alignment among IT, business, and risk functions, and helps resolve conflicting priorities and build consensus. It is how you get enterprise-wide buy-in and policy harmonization. Distinct from the CISO, who develops and executes strategy, and from the board, which approves strategy and risk tolerance.", "m": "🚦 Steering committee = cross-functional traffic cop: alignment, buy-in, and conflicting priorities."}, {"id": 3, "n": 19, "k": "Scenario", "t": "Governance", "q": "The board spends its quarterly meeting checking ticket queues and firewall change logs, while the CISO is left to decide which business outcomes security should pursue. Which distinction between governance and management does CISM/COBIT expect?", "choices": ["Governance is Plan–Build–Run–Monitor; management is Evaluate–Direct–Monitor.", "Governance and management are the same function, distinguished only by whether work is done in IT or in the business.", "Governance asks “Are we doing the right things?” (Evaluate–Direct–Monitor) and is owned by the board and executive leadership. Management asks “Are we doing things right?” (Plan–Build–Run–Monitor) and is performed by senior managers, including the CISO, under governance guidance.", "Governance is the CISO’s operational control of tools and tickets; management is the board’s annual policy approval."], "answer": "C", "x": "Swap EDM and PBRM, or assign operational management to the board and governance to the CISO, and you have the distinction backwards.", "b": "Governance · Management · Focus · Strategic direction, risk, value delivery · Operational planning and control · Owner · Board / executive leadership · Senior managers, including the CISO, under governance guidance · Activities · Evaluate, Direct, Monitor · Plan, Build, Run, Monitor · Question · “Are we doing the right things?” · “Are we doing things right?”", "m": "🎯 Governance asks “Are we doing the right things?” (Evaluate–Direct–Monitor). 🛠️ Management asks “Are we doing things right?” (Plan–Build–Run–Monitor)."}, {"id": 82, "n": 20, "k": "Scenario", "t": "Metrics", "q": "A patch dashboard labels “percent still unpatched after 7 days” as the KGI and “maintain 100% critical-patch compliance within 7 days” as the KRI. Using patch management, which set correctly exemplifies a KGI, CSF, KPI, and KRI?", "choices": ["KGI: percent still unpatched after 7 days; KRI: 100% compliance in 7 days—the lag goal and the risk warning are reversed.", "KGI: maintain 100% critical-patch compliance across all servers within 7 days of release. CSF: automated patch deployment and verification processes are in place. KPI: percent of critical patches deployed within the 7-day SLA. KRI: percent of unpatched critical vulnerabilities older than 7 days.", "All four are the same metric: number of patches installed, reported to the board as-is.", "CSF: the raw number of patches released by vendors this week; KPI: whether automation exists."], "answer": "B", "x": "Patch story: KGI = 100% in 7 days; CSF = automation in place; KPI = % inside the SLA; KRI = % still late. Do not reverse the lag goal and the risk warning.", "b": "KGI · Maintain 100% critical-patch compliance across all servers within 7 days of release. · CSF · Automated patch deployment and verification processes are in place. · KPI · % of critical patches deployed within the 7-day SLA. · KRI · % of unpatched critical vulnerabilities older than 7 days.", "m": "🩹 Patch story: KGI = 100% in 7 days; CSF = automation in place; KPI = % inside the SLA; KRI = % still late."}];
+    const KEY = 'cismDaily_v1';
+    const PKEY='cismDay'+DAY+'_progress';
+    const $app = document.getElementById('app');
+
+    function todayStr() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+      return parts; // YYYY-MM-DD
+    }
+    function yesterday(t) {
+      const d = new Date(t + 'T12:00:00');
+      d.setDate(d.getDate()-1);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function emptyStore() {
+      return { points:0, streak:0, lastActive:'', completedDays:{} };
+    }
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return emptyStore();
+        const s = JSON.parse(raw);
+        return {
+          points: s.points || 0,
+          streak: s.streak || 0,
+          lastActive: s.lastActive || '',
+          completedDays: s.completedDays && typeof s.completedDays === 'object' ? s.completedDays : {}
+        };
+      } catch (e) { return emptyStore(); }
+    }
+    function saveStore() {
+      try { localStorage.setItem(KEY, JSON.stringify(state.store)); } catch (e) {}
+    }
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    const state = {
+      mode: 'intro',
+      ix: 0,
+      picked: null,
+      answers: [],
+      store: loadStore(),
+      note: '',
+      copied: false
+    };
+
+    function saveProg(){ try{ localStorage.setItem(PKEY, JSON.stringify({mode:state.mode,ix:state.ix,picked:state.picked,answers:state.answers})); }catch(e){} }
+    function loadProg(){ try{ const p=JSON.parse(localStorage.getItem(PKEY)||'null'); if(p&&p.mode){ state.mode=p.mode; state.ix=p.ix||0; state.picked=p.picked||null; state.answers=p.answers||[]; } }catch(e){} }
+    function topicBreakdown(){ const m={}; QUESTIONS.forEach((c,i)=>{ const x=m[c.t]||(m[c.t]={c:0,n:0}); x.n++; if(state.answers[i]===c.answer) x.c++; }); return Object.keys(m).map(t=>{const th=THEME[t]; const p=Math.round(m[t].c/m[t].n*100); return '<div style="margin-top:8px"><div class="row" style="align-items:center"><span style="font-size:13px;font-weight:700">'+th.emoji+' '+esc(t)+'</span><span style="font-size:13px;font-weight:700">'+m[t].c+'/'+m[t].n+'</span></div><div class="bar"><i style="width:'+p+'%;background:'+th.bg+'"></i></div></div>'; }).join(''); }
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const w = rect.width, h = rect.height;
+      const colors = ['#7C3AED','#2563EB','#DB2777','#059669','#D97706','#E11D48','#0D9488','#EA580C','#FBBF24','#F8F4FF'];
+      const parts = [];
+      for (let i = 0; i < 90; i++) parts.push({ x:w/2, y:h*0.22, vx:(Math.random()-0.5)*9, vy:Math.random()*-9-2, c:colors[i%colors.length], s:4+Math.random()*5, life:70+Math.random()*40 });
+      let frame = 0;
+      const tick = () => {
+        ctx.clearRect(0,0,w,h);
+        let alive = false;
+        parts.forEach(p => {
+          p.life -= 1; if (p.life <= 0) return;
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.2;
+          ctx.globalAlpha = Math.max(0, p.life/90);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.s, p.s*0.7);
+        });
+        ctx.globalAlpha = 1;
+        frame += 1;
+        if (alive && frame < 140) requestAnimationFrame(tick);
+        else ctx.clearRect(0,0,w,h);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function resultsCode() {
+      return 'Day ' + DAY + ': ' + state.answers.map((letter, i) => (i+1) + letter).join(' ');
+    }
+    function scoreCount() {
+      return state.answers.reduce((n, letter, i) => n + (letter === QUESTIONS[i].answer ? 1 : 0), 0);
+    }
+    function finishQuiz() {
+      const t = todayStr();
+      const score = scoreCount();
+      const already = !!state.store.completedDays[String(DAY)];
+      const prev = state.store;
+      let streak = prev.streak || 0;
+      let points = prev.points || 0;
+      if (!already) {
+        points += score * 20;
+        if (score === QUESTIONS.length) points += 25;
+        if (prev.lastActive === t) {
+          // same calendar day, keep streak
+        } else if (prev.lastActive && prev.lastActive === yesterday(t)) {
+          streak = (streak || 0) + 1;
+        } else {
+          streak = 1;
+        }
+      }
+      const completedDays = Object.assign({}, prev.completedDays);
+      completedDays[String(DAY)] = { date: t, score: score, code: resultsCode() };
+      state.store = { points: points, streak: streak, lastActive: already ? prev.lastActive : t, completedDays: completedDays };
+      saveStore();
+      state.mode = 'result';
+      if (score === QUESTIONS.length) state.note = 'Perfect score — manager mindset unlocked!';
+      else if (score >= QUESTIONS.length*0.8) state.note = 'Strong work — almost a clean sweep.';
+      else if (score >= QUESTIONS.length*0.6) state.note = 'Solid start. Check the traps and try again tomorrow.';
+      else state.note = 'Good attempt. The hooks below will help these stick.';
+      render();
+      if (score >= QUESTIONS.length*0.8) fireConfetti();
+    }
+
+    function header() {
+      const done = state.mode === 'intro' ? 0 : (state.mode === 'result' ? QUESTIONS.length : state.ix + (state.picked ? 1 : 0));
+      return '<canvas id="confetti"></canvas>' +
+        '<div class="row"><div><div class="kicker">CISM DOMAIN 1 · DAILY</div><div class="title">Day ' + DAY + ' — Today\'s 20</div></div>' +
+        '<div><div class="pts">' + state.store.points + ' pts</div><div class="muted">🔥 ' + state.store.streak + ' day streak</div></div></div>' +
+        '<div class="panel"><div class="row" style="align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:700">' +
+        (state.mode === 'intro' ? '20 exam-style questions' : (state.mode === 'result' ? 'Complete' : 'Question ' + (state.ix+1) + ' of ' + QUESTIONS.length)) +
+        '</span><span style="font-size:13px;font-weight:700">' + done + '/' + QUESTIONS.length + '</span></div>' +
+        '<div class="bar"><i style="width:' + (done/QUESTIONS.length*100) + '%"></i></div></div>' +
+        (state.note ? '<div class="note">' + esc(state.note) + '</div>' : '');
+    }
+
+    function renderIntro() {
+      return header() +
+        '<p class="lead">Twenty Domain 1 questions in exam style — mostly FIRST / BEST / MOST scenarios. Tap an answer to see instantly whether you are right, plus the explanation, the trap, and a memory hook.</p>' +
+        '<div class="stack">' +
+          '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 20 questions</button>' +
+          '<a class="btn" href="../index.html" style="background:#2A1848">← Back to the Arcade</a>' +
+        '</div>';
+    }
+
+    function renderQuestion() {
+      const card = QUESTIONS[state.ix];
+      const th = THEME[card.t];
+      let opts = '';
+      card.choices.forEach((opt, i) => {
+        const letter = String.fromCharCode(65+i);
+        let bg = '#2A1848';
+        let extra = '';
+        if (state.picked !== null) {
+          if (letter === card.answer) { bg = '#059669'; extra = ' pulse'; }
+          else if (letter === state.picked) bg = '#E11D48';
+        }
+        opts += '<button class="btn left' + extra + '" type="button" data-act="pick" data-letter="' + letter + '" style="background:' + bg + '"' +
+          (state.picked !== null ? ' disabled' : '') + '>' +
+          '<span class="letter">' + letter + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      const ok = state.picked === card.answer;
+      let fb = '';
+      if (state.picked !== null) {
+        fb = '<div class="fb">' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Yes — that’s the ISACA-preferred call.' : 'Not this one. The BEST answer is ' + card.answer + '.') + '</div>' +
+          '<div class="expl">' + esc(card.b) + '</div>' +
+          '<div class="hook"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div>' +
+          (card.x ? '<div class="trap"><label>TRAP</label>' + esc(card.x) + '</div>' : '') +
+          '</div>' +
+          '<button class="btn" type="button" data-act="next" style="background:#7C3AED;margin-top:14px">' +
+          (state.ix === QUESTIONS.length-1 ? 'See my score' : 'Next question') + '</button>';
+      }
+      return header() +
+        '<div style="margin-top:16px">' +
+        '<div class="card" style="background:' + th.bg + '"><div class="wrap" style="margin-bottom:12px">' +
+          '<span class="pill" style="background:rgba(0,0,0,.22)">' + th.emoji + ' ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:rgba(255,255,255,.18)">' + esc(card.k) + '</span>' +
+        '</div><div class="q">' + esc(card.q) + '</div></div>' +
+        '<div class="stack" style="margin-top:12px">' + opts + '</div>' +
+        fb +
+        '</div>';
+    }
+
+    function renderResult() {
+      const score = scoreCount();
+      let review = '';
+      QUESTIONS.forEach((card, i) => {
+        const th = THEME[card.t];
+        const letter = state.answers[i];
+        const ok = letter === card.answer;
+        review += '<div class="review"><div class="wrap" style="margin-bottom:8px">' +
+          '<span class="pill" style="background:' + th.bg + '">' + th.emoji + ' Q' + (i+1) + ' · ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:' + (ok ? '#059669' : '#E11D48') + '">' + (ok ? 'Correct · ' + letter : 'You picked ' + letter + ' · BEST is ' + card.answer) + '</span>' +
+          '</div><div style="font-weight:700;margin-bottom:8px;line-height:1.4">' + esc(card.q) + '</div>' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '" style="font-size:14px;margin-bottom:8px">BEST answer: ' + esc(card.choices[card.answer.charCodeAt(0)-65]) + '</div>' +
+          '<div class="hook" style="margin-top:8px;background:rgba(255,255,255,.06)"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div></div>';
+      });
+      const code = resultsCode();
+      return header() +
+        '<div class="result">' +
+          '<div class="kicker">YOUR SCORE</div>' +
+          '<div class="scorebig">' + score + '/' + QUESTIONS.length + '</div>' +
+          '<p class="lead" style="margin-top:10px">' + (score === QUESTIONS.length ? 'Clean sweep. That is the manager mindset.' : 'Review the misses, keep the hooks, and come back tomorrow.') + '</p>' +
+          '<div style="margin-top:18px;font-weight:800">Topic breakdown</div>' + topicBreakdown() + '<div class="muted" style="margin-top:14px;font-weight:700">RESULTS CODE — copy this if you want tomorrow’s set focused on weak spots</div>' +
+          '<div class="codebox" id="results-code">' + esc(code) + '</div>' +
+          '<div class="stack">' +
+            '<button class="btn" type="button" data-act="copy" style="background:#059669">' + (state.copied ? 'Copied!' : 'Copy results code') + '</button>' +
+            '<button class="btn" type="button" data-act="retry" style="background:#2A1848">Try Day 4 again</button>' +
+            '<a class="btn" href="../index.html" style="background:#7C3AED">More practice in the Arcade</a>' +
+          '</div>' +
+          '<div style="margin-top:22px;font-weight:800;font-size:16px">Question review</div>' +
+          review +
+        '</div>';
+    }
+
+    function render() {
+      saveProg();
+      const html = state.mode === 'intro' ? renderIntro() : (state.mode === 'result' ? renderResult() : renderQuestion());
+      $app.innerHTML = html;
+    }
+
+    $app.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      if (act === 'start') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+      } else if (act === 'pick') {
+        if (state.picked !== null) return;
+        const letter = btn.getAttribute('data-letter');
+        state.picked = letter;
+        const card = QUESTIONS[state.ix];
+        const ok = letter === card.answer;
+        state.note = ok ? 'Nice — that’s the call.' : 'Trap sprung — read the hook, then go again.';
+        render();
+        if (ok) fireConfetti();
+      } else if (act === 'next') {
+        state.answers[state.ix] = state.picked;
+        state.note = '';
+        if (state.ix === QUESTIONS.length - 1) finishQuiz();
+        else {
+          state.ix += 1;
+          state.picked = null;
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (act === 'copy') {
+        const code = resultsCode();
+        const done = function () {
+          state.copied = true;
+          render();
+          setTimeout(function () { state.copied = false; render(); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = code; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = code; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      } else if (act === 'retry') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    loadProg();
+    if(state.mode==='result'&&state.answers.length<QUESTIONS.length){state.mode='intro';}
+    render();
+  </script>
+</body>
+</html>
