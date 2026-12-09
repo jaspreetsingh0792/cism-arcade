@@ -9341,6 +9341,114 @@
   {
    "id": "cism-d3-g0027",
    "domain": 3,
+   "topic": "Security architecture and defense in depth",
+   "tags": [
+    "Security architecture and defense in depth"
+   ],
+   "style": "Scenario",
+   "stem": "An organization is adopting a zero trust architecture. During planning, the information security manager learns that several business-critical applications cannot support modern authentication and continuous verification. What should the security manager do FIRST?",
+   "options": [
+    "Exclude the applications from the zero trust program until they can be replaced at the next hardware refresh cycle",
+    "Require the business owners to immediately retrofit the applications to support modern authentication regardless of cost",
+    "Assess the risk these applications pose and define compensating controls, such as network segmentation and access mediation, aligned with business criticality",
+    "Accept the risk on behalf of the business and document it in the security program's annual report"
+   ],
+   "answer": 2,
+   "explanation": "A risk-based assessment that identifies compensating controls lets the program progress while protecting critical legacy assets in line with business needs. Excluding the applications leaves unmanaged exposure and ignores risk, which is the weakest outcome for a program based on never trusting implicitly.",
+   "trap": "Excluding the legacy applications is tempting because it keeps the project on schedule, but it leaves high-value assets outside the control model without any risk decision.",
+   "hook": "Can't verify it? Contain it, don't ignore it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0028",
+   "domain": 3,
+   "topic": "Security architecture and defense in depth",
+   "tags": [
+    "Security architecture and defense in depth"
+   ],
+   "style": "Definition",
+   "stem": "In a zero trust architecture, which component is responsible for evaluating an access request against policy and deciding whether to grant it?",
+   "options": [
+    "Network perimeter firewall",
+    "Policy enforcement point",
+    "Security information and event management system",
+    "Policy decision point"
+   ],
+   "answer": 3,
+   "explanation": "In NIST SP 800-207, the policy decision point (made up of the policy engine and policy administrator) determines whether access is granted. The policy enforcement point only carries out that decision by enabling or terminating the connection, so it is not the component that decides.",
+   "trap": "Candidates choose the policy enforcement point because it is the visible gatekeeper in the data path, but it enforces decisions rather than making them.",
+   "hook": "PDP decides, PEP enforces.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0029",
+   "domain": 3,
+   "topic": "Security architecture and defense in depth",
+   "tags": [
+    "Security architecture and defense in depth"
+   ],
+   "style": "Comparison",
+   "stem": "A financial services firm's security manager is designing layered controls for a customer data platform. The CIO proposes adding a fourth overlapping preventive control at the network layer. Which of the following would BEST support the defense in depth objective instead?",
+   "options": [
+    "Replacing the existing preventive controls with a single, more advanced network security product",
+    "Adding detective and response capabilities, such as monitoring and incident response, to complement existing preventive controls",
+    "Applying the same control type at every layer so that the configuration remains consistent and simple to manage",
+    "Increasing the frequency of penetration testing on the network layer controls only"
+   ],
+   "answer": 1,
+   "explanation": "Defense in depth relies on diverse, complementary controls across preventive, detective and corrective types so that failure of one layer does not lead to compromise. Stacking more of the same preventive control, or consolidating into one product, creates common failure points.",
+   "trap": "Applying the same control at every layer sounds like consistency and simplicity, but it removes the diversity that makes layered defense resilient.",
+   "hook": "Layers should differ, not duplicate.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0030",
+   "domain": 3,
+   "topic": "Security architecture and defense in depth",
+   "tags": [
+    "Security architecture and defense in depth"
+   ],
+   "style": "Judgment",
+   "stem": "After a successful breach, a post-incident review shows that the organization's architecture met all documented design standards, yet the attacker used a compromised administrator account to reach sensitive data. The board asks what should change in the security architecture strategy. Which of the following is the MOST appropriate response by the information security manager?",
+   "options": [
+    "Prioritize identity-centric controls, such as strong authentication, privileged access management and continuous verification, based on the organization's risk assessment",
+    "Rewrite the design standards so they reference a newer version of the architecture framework",
+    "Require all administrators to sign an updated acceptable use policy acknowledging their responsibilities",
+    "Increase the security budget for perimeter technologies since the attacker ultimately gained a foothold from outside"
+   ],
+   "answer": 0,
+   "explanation": "The failure was in trusting a privileged identity, so strengthening identity-centric controls addresses the actual risk and reflects zero trust principles. Updating the framework version is a documentation change that does not close the gap exploited.",
+   "trap": "Updating the framework version feels like a governance-appropriate response, but it changes paperwork rather than reducing the identity-based risk that was exploited.",
+   "hook": "Compliant design can still trust the wrong identity.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0031",
+   "domain": 3,
    "topic": "Identity and access management",
    "tags": [
     "Identity and access management"
@@ -9366,7 +9474,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0028",
+   "id": "cism-d3-g0032",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9393,7 +9501,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0029",
+   "id": "cism-d3-g0033",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9420,7 +9528,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0030",
+   "id": "cism-d3-g0034",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9447,7 +9555,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0031",
+   "id": "cism-d3-g0035",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9474,7 +9582,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0032",
+   "id": "cism-d3-g0036",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9501,7 +9609,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0033",
+   "id": "cism-d3-g0037",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9528,7 +9636,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0034",
+   "id": "cism-d3-g0038",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9555,7 +9663,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0035",
+   "id": "cism-d3-g0039",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9582,7 +9690,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0036",
+   "id": "cism-d3-g0040",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9609,7 +9717,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0037",
+   "id": "cism-d3-g0041",
    "domain": 3,
    "topic": "Identity and access management",
    "tags": [
@@ -9636,7 +9744,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0038",
+   "id": "cism-d3-g0042",
+   "domain": 3,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "After a merger, the security manager discovers that the acquired company's applications use local user databases with inconsistent password rules, while the parent company uses a centralized directory with a formal access policy. Which of the following should the security manager do FIRST?",
+   "options": [
+    "Grant the acquired company's IT team an exception until the next annual policy review",
+    "Assess the acquired company's identity and access controls against the parent company's policy to identify gaps and risk",
+    "Require all acquired company users to reset passwords under the parent company's password rules",
+    "Migrate all acquired applications to the central directory immediately to standardize authentication"
+   ],
+   "answer": 1,
+   "explanation": "A gap and risk assessment against policy establishes the baseline needed to prioritize and justify remediation aligned with business needs. Immediate migration is premature because it may disrupt operations and ignores dependencies and risk priorities.",
+   "trap": "Migrating everything to the central directory is tempting because it looks decisive and technical, but acting before understanding gaps and business impact is not the first step.",
+   "hook": "Assess the gap before you move the users.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0043",
+   "domain": 3,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager is reviewing how a company's service accounts, which are used by applications to access databases, are managed. Interactive logins are not required for these accounts, and many have non-expiring passwords known to several administrators. Which of the following is the MOST significant risk?",
+   "options": [
+    "Inability to enforce password complexity rules on human users",
+    "Service accounts consuming more database licenses than human user accounts",
+    "Slower application performance caused by frequent authentication requests",
+    "Lack of individual accountability and long-lived credentials that can be misused without detection"
+   ],
+   "answer": 3,
+   "explanation": "Shared, non-expiring credentials known to multiple people undermine accountability and enable undetected misuse or compromise. License consumption is an operational concern and does not represent a significant security risk.",
+   "trap": "Candidates pick the performance or license option because it sounds like a plausible operational side effect, but the question asks about the most significant security risk.",
+   "hook": "Known by many, owned by none.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0044",
+   "domain": 3,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST distinguishes authentication from authorization?",
+   "options": [
+    "Authentication verifies the claimed identity of a user, while authorization determines what that verified user is permitted to do",
+    "Authentication is performed by administrators, while authorization is performed by end users",
+    "Authentication applies only to remote users, while authorization applies only to internal users",
+    "Authentication determines the resources a user may access, while authorization verifies the user's identity"
+   ],
+   "answer": 0,
+   "explanation": "Authentication proves who the user is; authorization then grants permissions based on that verified identity and policy. The reversed definition is wrong because it swaps the two functions.",
+   "trap": "The reversed definition is tempting because the two terms are often used together and easily confused in order.",
+   "hook": "Authenticate who, authorize what.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0045",
+   "domain": 3,
+   "topic": "Identity and access management",
+   "tags": [
+    "Identity and access management"
+   ],
+   "style": "Judgment",
+   "stem": "A company wants to allow a small group of system administrators to perform emergency changes in production outside normal change windows. Management wants speed but also strong oversight. Which of the following is the BEST approach?",
+   "options": [
+    "Share one emergency account among all administrators and rotate its password quarterly",
+    "Grant the administrators permanent privileged accounts and trust them to self-report emergency activity",
+    "Provide controlled emergency access through a privileged access process with approval, session monitoring and post-use review",
+    "Disable change management controls for production systems during declared emergencies"
+   ],
+   "answer": 2,
+   "explanation": "Controlled break-glass access with approval, monitoring and review balances business speed with accountability and risk appetite. Permanent privileges with self-reporting lack independent oversight.",
+   "trap": "Permanent accounts are tempting because they maximize speed and seem to build on trust, but they remove independent detection and accountability.",
+   "hook": "Emergency access: fast to get, easy to audit.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0046",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9663,7 +9879,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0039",
+   "id": "cism-d3-g0047",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9690,7 +9906,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0040",
+   "id": "cism-d3-g0048",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9717,7 +9933,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0041",
+   "id": "cism-d3-g0049",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9744,7 +9960,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0042",
+   "id": "cism-d3-g0050",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9771,7 +9987,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0043",
+   "id": "cism-d3-g0051",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9798,7 +10014,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0044",
+   "id": "cism-d3-g0052",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9825,7 +10041,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0045",
+   "id": "cism-d3-g0053",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9852,7 +10068,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0046",
+   "id": "cism-d3-g0054",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9879,7 +10095,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0047",
+   "id": "cism-d3-g0055",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9906,7 +10122,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0048",
+   "id": "cism-d3-g0056",
    "domain": 3,
    "topic": "Security control design",
    "tags": [
@@ -9933,7 +10149,88 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0049",
+   "id": "cism-d3-g0057",
+   "domain": 3,
+   "topic": "Security control design",
+   "tags": [
+    "Security control design"
+   ],
+   "style": "Scenario",
+   "stem": "An information security manager is designing controls for a new customer-facing payment application. Business stakeholders want the application launched quickly. Which of the following should the manager do FIRST when selecting controls?",
+   "options": [
+    "Identify the control requirements based on the risk assessment results and the business impact of the application",
+    "Benchmark the control set against those used by competitors offering similar payment services",
+    "Ask the development team which technical controls they can build within the launch timeline",
+    "Select controls from an industry framework catalog and apply the full baseline to the application"
+   ],
+   "answer": 0,
+   "explanation": "Controls should be selected to address identified risk and business impact, so risk-based requirements must be established first. Applying a full baseline without regard to risk may over- or under-protect and ignores business context.",
+   "trap": "Applying a full framework baseline feels thorough and defensible, but it is not tailored to the actual risk or business need.",
+   "hook": "Risk picks the control, not the catalog.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0058",
+   "domain": 3,
+   "topic": "Security control design",
+   "tags": [
+    "Security control design"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager has implemented a new privileged access review control that requires system owners to certify administrator accounts each quarter. After two quarters, all certifications were completed on time, but internal audit finds that owners approved nearly every account without examining it. What is the MOST significant conclusion?",
+   "options": [
+    "The control is adequate and only the system owners need disciplinary action for the approvals",
+    "The control is operating but is not effective in achieving its objective, so the design and owner accountability should be reassessed",
+    "The control is effective because completion metrics show full compliance with the required review schedule",
+    "The control should be replaced with an automated tool that removes owners from the review process"
+   ],
+   "answer": 1,
+   "explanation": "Timely completion shows activity, not that the objective of removing inappropriate access is met. Rubber-stamping signals a design or accountability weakness to address, rather than assuming the metric proves effectiveness.",
+   "trap": "On-time completion metrics look like proof of success, so candidates confuse operation with effectiveness.",
+   "hook": "Done on time is not the same as done well.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0059",
+   "domain": 3,
+   "topic": "Security control design",
+   "tags": [
+    "Security control design"
+   ],
+   "style": "Process",
+   "stem": "During testing of a newly deployed network segmentation control, the security manager finds that it blocks the intended traffic but also prevents a business-critical batch transfer that was not documented in the requirements. What should the manager do NEXT?",
+   "options": [
+    "Work with the business owner to document the requirement and adjust the control design, then retest before production release",
+    "Roll back the segmentation control and defer the project until all business processes are fully inventoried",
+    "Create a permanent exception for the batch transfer and proceed with deployment on schedule",
+    "Accept the disruption because the control meets the security requirements as originally written"
+   ],
+   "answer": 0,
+   "explanation": "The gap shows incomplete requirements, so the manager should engage the owner, refine the design and retest so the control supports the business and still meets its objective. A blanket exception skips analysis and may weaken the control.",
+   "trap": "A quick exception seems pragmatic and business-friendly, but it bypasses design analysis and risk evaluation.",
+   "hook": "Fix the requirement, then retest the control.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0060",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -9942,12 +10239,12 @@
    "style": "Process",
    "stem": "An information security manager is asked to design a new security awareness program. Which of the following should be done FIRST?",
    "options": [
-    "Conduct a needs assessment to identify audience groups, current behaviors and risk-driven knowledge gaps",
     "Schedule a phishing simulation to establish a baseline click rate",
     "Define a mandatory annual training date for all employees",
+    "Conduct a needs assessment to identify audience groups, current behaviors and risk-driven knowledge gaps",
     "Select a vendor offering a library of computer-based training modules"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A needs assessment ties the program to actual risks, roles and gaps, so content and metrics are relevant. A baseline phishing test is useful input but covers only one risk and does not define the overall program needs.",
    "trap": "Running a phishing simulation first is tempting because it produces fast, visible data, but it addresses a single threat and skips audience and risk analysis.",
    "hook": "Know the audience and the risk before you build the course.",
@@ -9960,7 +10257,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0050",
+   "id": "cism-d3-g0061",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -9987,7 +10284,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0051",
+   "id": "cism-d3-g0062",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -9997,11 +10294,11 @@
    "stem": "A security manager reports that 98% of employees completed mandatory security training, yet phishing-related incidents have not decreased. What is the BEST conclusion?",
    "options": [
     "The training content should be shortened to improve completion",
-    "Completion rate measures participation, not behavior change, so outcome-based metrics should be added",
     "Completion rates should be raised to 100% before further evaluation",
-    "Employees who completed the training should be disciplined for the incidents"
+    "Employees who completed the training should be disciplined for the incidents",
+    "Completion rate measures participation, not behavior change, so outcome-based metrics should be added"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Completion is an activity metric and does not show effectiveness. Outcome metrics such as reporting rates, repeat-clicker trends and incident reduction show whether behavior is changing. Pushing completion to 100% would not address the effectiveness gap.",
    "trap": "Aiming for 100% completion is tempting because compliance is easy to measure, but it still does not demonstrate risk reduction.",
    "hook": "Attendance is not behavior.",
@@ -10014,7 +10311,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0052",
+   "id": "cism-d3-g0063",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10041,7 +10338,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0053",
+   "id": "cism-d3-g0064",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10068,7 +10365,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0054",
+   "id": "cism-d3-g0065",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10078,11 +10375,11 @@
    "stem": "Which of the following is MOST important to the long-term success of a security awareness program?",
    "options": [
     "A large budget for printed materials",
-    "Annual testing of all employees",
     "Visible support and role modeling from senior management",
+    "Annual testing of all employees",
     "The use of the latest gamification platform"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Senior management support signals that security is a business priority and drives resources and accountability. Tools and testing are helpful but cannot compensate for a lack of leadership commitment.",
    "trap": "Gamification platforms are tempting because they promise engagement, but without leadership backing they rarely sustain behavior change.",
    "hook": "Culture follows the tone at the top.",
@@ -10095,7 +10392,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0055",
+   "id": "cism-d3-g0066",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10106,10 +10403,10 @@
    "options": [
     "Give detailed technical training only to the general employee population",
     "Deliver the same course to everyone to ensure consistency",
-    "Let each department independently decide whether to participate",
-    "Tailor content to each role's responsibilities and the threats most relevant to it"
+    "Tailor content to each role's responsibilities and the threats most relevant to it",
+    "Let each department independently decide whether to participate"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Role-based content addresses the different risks and responsibilities of each group, improving relevance and retention. A single generic course is consistent but misses specific risks such as developers' secure coding or executives' targeted fraud.",
    "trap": "A uniform course seems fair and efficient, but its lack of relevance reduces effectiveness for high-risk roles.",
    "hook": "One size fits none.",
@@ -10122,7 +10419,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0056",
+   "id": "cism-d3-g0067",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10149,7 +10446,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0057",
+   "id": "cism-d3-g0068",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10176,7 +10473,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0058",
+   "id": "cism-d3-g0069",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10203,7 +10500,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0059",
+   "id": "cism-d3-g0070",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10214,10 +10511,10 @@
    "options": [
     "Update content only after a regulatory change",
     "Rely on vendor-provided content without review",
-    "Update content regularly based on emerging threats, incident trends and feedback from metrics",
-    "Reuse the same content each year to keep results comparable"
+    "Reuse the same content each year to keep results comparable",
+    "Update content regularly based on emerging threats, incident trends and feedback from metrics"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Continuous updates driven by threat intelligence, incidents and measurement keep the program aligned with current risks. Reusing static content makes comparison easier but allows it to become outdated and ignored.",
    "trap": "Reusing identical content for comparability is tempting, but stale material loses attention and does not address new threats.",
    "hook": "Threats evolve, so training must too.",
@@ -10230,7 +10527,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0060",
+   "id": "cism-d3-g0071",
    "domain": 3,
    "topic": "Security awareness and training program design and measurement",
    "tags": [
@@ -10239,12 +10536,12 @@
    "style": "Scenario",
    "stem": "New employees are given access to systems on their first day, but security training is scheduled within their first quarter. What should the information security manager recommend?",
    "options": [
-    "Require completion of baseline security awareness training and policy acknowledgment before or at the time access is granted",
     "Keep the current schedule because quarterly training meets annual requirements",
+    "Require completion of baseline security awareness training and policy acknowledgment before or at the time access is granted",
     "Grant access and rely on managers to inform new staff of the rules",
     "Delay all access until the employee completes advanced technical training"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Basic awareness and policy acknowledgment should precede or accompany access so that users understand their responsibilities from the start. Requiring advanced training would be disproportionate and hinder the business.",
    "trap": "Keeping the quarterly schedule seems acceptable since it meets the annual cycle, but it leaves new users with access and no guidance during a high-risk period.",
    "hook": "No access without a briefing.",
@@ -10257,7 +10554,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0061",
+   "id": "cism-d3-g0072",
+   "domain": 3,
+   "topic": "Security awareness and training program design and measurement",
+   "tags": [
+    "Security awareness and training program design and measurement"
+   ],
+   "style": "Judgment",
+   "stem": "After a series of social engineering incidents, a manager proposes mandatory annual training for all staff. Management asks how the awareness program's success will be judged. What should the information security manager do FIRST?",
+   "options": [
+    "Set a target of 100% course completion and report progress monthly to the steering committee",
+    "Benchmark the completion-rate targets of peer organizations in the same industry",
+    "Select a vendor whose platform offers the most extensive built-in reporting dashboards",
+    "Define measurable objectives tied to business risk and the organization's risk appetite before selecting metrics"
+   ],
+   "answer": 3,
+   "explanation": "Metrics are only meaningful when they are derived from objectives that reflect business risk and risk appetite, so objectives must be defined first. Vendor dashboards and completion targets measure activity, not whether the program reduces risk.",
+   "trap": "Candidates choose the completion target because it is easy to measure and report, but it measures participation rather than risk reduction.",
+   "hook": "Objectives first, metrics second, tools last.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0073",
+   "domain": 3,
+   "topic": "Security awareness and training program design and measurement",
+   "tags": [
+    "Security awareness and training program design and measurement"
+   ],
+   "style": "Definition",
+   "stem": "A manager reviews results of a security awareness program. Which of the following indicators would provide the BEST evidence that employee behavior is changing in a way that reduces risk?",
+   "options": [
+    "A sustained increase in the rate at which employees report suspicious messages to the security team, alongside a declining rate of successful simulated attacks",
+    "A rising average score on the end-of-course knowledge quiz across all departments",
+    "An increase in the number of employees who attended optional lunch-and-learn sessions",
+    "Positive satisfaction ratings on post-training feedback surveys"
+   ],
+   "answer": 0,
+   "explanation": "Reporting behavior and reduced susceptibility in realistic conditions show applied behavior change, which is the program's purpose. Quiz scores and satisfaction measure knowledge or perception at a point in time and do not prove behavior has changed.",
+   "trap": "Quiz scores look like objective proof of learning, but they show short-term recall rather than real-world behavior.",
+   "hook": "Measure what people do, not what they remember.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0074",
+   "domain": 3,
+   "topic": "Security awareness and training program design and measurement",
+   "tags": [
+    "Security awareness and training program design and measurement"
+   ],
+   "style": "Scenario",
+   "stem": "An organization is merging with a company that has a very different culture and its own awareness materials. Senior management wants a single program within six months. Which of the following is the BEST approach for the information security manager?",
+   "options": [
+    "Roll out the acquirer's existing program unchanged to all merged employees to ensure consistency and speed",
+    "Allow the acquired company to continue its own program until the integration is complete in all other areas",
+    "Assess the risk profile, existing awareness levels and cultural differences of both populations, then build a unified program with tailored delivery",
+    "Replace all existing content with a commercially available off-the-shelf program to avoid internal disagreement"
+   ],
+   "answer": 2,
+   "explanation": "A unified program is effective only if it reflects the actual risks, baselines and cultures of the combined audience, so an assessment should drive the design. Imposing existing content unchanged is fast but risks poor engagement and unaddressed risks specific to the acquired population.",
+   "trap": "Rolling out the acquirer's program unchanged is tempting because it meets the deadline and delivers consistency, but it ignores audience differences.",
+   "hook": "One program, tailored to the audience it serves.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0075",
+   "domain": 3,
+   "topic": "Security awareness and training program design and measurement",
+   "tags": [
+    "Security awareness and training program design and measurement"
+   ],
+   "style": "Scenario",
+   "stem": "Following a phishing simulation, a manager considers publicly naming and disciplining employees who clicked the link. Which of the following is the MOST significant risk of this approach to the awareness program?",
+   "options": [
+    "Employees may stop reporting mistakes and real incidents out of fear, reducing the organization's ability to detect and respond early",
+    "The simulation results will no longer be statistically comparable to prior exercises",
+    "Click rates will increase because employees will become desensitized to simulated phishing",
+    "Training content will need to be redeveloped to reflect the disciplinary process"
+   ],
+   "answer": 0,
+   "explanation": "A punitive culture discourages timely reporting, which undermines detection and response and is a key program outcome. Comparability and content redevelopment are secondary operational concerns and not the central risk to the program's objectives.",
+   "trap": "Statistical comparability seems like a measurement-focused concern, but the greater harm is the loss of a reporting culture.",
+   "hook": "Punish the click and you lose the report.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0076",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10284,7 +10689,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0062",
+   "id": "cism-d3-g0077",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10311,7 +10716,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0063",
+   "id": "cism-d3-g0078",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10320,12 +10725,12 @@
    "style": "Scenario",
    "stem": "A critical vulnerability is discovered in a production system, and the vendor patch has not been tested. The business owner insists on immediate patching to remove exposure. What is the information security manager's BEST course of action?",
    "options": [
-    "Follow the emergency change process, performing expedited risk-based testing and approval with documented rollback",
     "Reject the patch because it has not been fully regression tested",
     "Apply the patch immediately and document the change afterward without approval",
+    "Follow the emergency change process, performing expedited risk-based testing and approval with documented rollback",
     "Delay the patch until the next scheduled quarterly maintenance window"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "An emergency change procedure balances urgency and control by allowing expedited approval and testing with rollback planning. Bypassing approval undermines governance and may introduce outages, while waiting leaves critical exposure.",
    "trap": "Applying immediately feels decisive, but bypassing change control creates unmanaged risk and no accountability.",
    "hook": "Urgent is not uncontrolled: use emergency change.",
@@ -10338,7 +10743,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0064",
+   "id": "cism-d3-g0079",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10365,7 +10770,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0065",
+   "id": "cism-d3-g0080",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10392,7 +10797,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0066",
+   "id": "cism-d3-g0081",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10419,7 +10824,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0067",
+   "id": "cism-d3-g0082",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10428,12 +10833,12 @@
    "style": "Judgment",
    "stem": "A project team requests an exception to skip security testing to meet a market launch date. The information security manager believes the application handles sensitive data. What should be done FIRST?",
    "options": [
+    "Assess and communicate the risk of the exception so the business owner can make an informed risk-acceptance decision",
     "Approve the exception since the launch date is a business priority",
     "Deny the exception and halt the project until all testing is complete",
-    "Escalate directly to the board without evaluating the risk",
-    "Assess and communicate the risk of the exception so the business owner can make an informed risk-acceptance decision"
+    "Escalate directly to the board without evaluating the risk"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "The security manager's role is to provide risk information so that the accountable owner can decide within the risk appetite, possibly with compensating controls or phased testing. Unilaterally halting the project ignores business objectives, though it may be the outcome if risk is unacceptable.",
    "trap": "Denying outright feels protective, but the manager advises and the business owner decides on risk.",
    "hook": "Inform the risk owner; do not own the risk.",
@@ -10446,7 +10851,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0068",
+   "id": "cism-d3-g0083",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10473,7 +10878,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0069",
+   "id": "cism-d3-g0084",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10500,7 +10905,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0070",
+   "id": "cism-d3-g0085",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10509,12 +10914,12 @@
    "style": "Judgment",
    "stem": "A security manager is asked to define metrics showing whether secure development practices are effective. Which metric would BEST support management decision-making?",
    "options": [
-    "Trend in the number and severity of vulnerabilities found per release, and time taken to remediate them",
     "Number of security tools purchased during the year",
     "Total number of lines of code written per developer",
-    "Count of security awareness emails sent to the development team"
+    "Count of security awareness emails sent to the development team",
+    "Trend in the number and severity of vulnerabilities found per release, and time taken to remediate them"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Trends in vulnerability severity and remediation time indicate the outcome and responsiveness of secure development practices. Tool counts and email volumes measure activity, not effectiveness.",
    "trap": "Activity counts like tools purchased are easy to report, but they do not show whether risk is reduced.",
    "hook": "Measure outcomes, not activity.",
@@ -10527,7 +10932,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0071",
+   "id": "cism-d3-g0086",
    "domain": 3,
    "topic": "Security in the system and software development life cycle",
    "tags": [
@@ -10536,12 +10941,12 @@
    "style": "Process",
    "stem": "During a post-implementation review, the information security manager discovers a new system went live without a documented security sign-off. What should be done FIRST?",
    "options": [
+    "Determine the security posture of the system and its associated risk to the business",
     "Immediately take the system offline until sign-off is obtained",
     "Require the project manager to be disciplined for the omission",
-    "Document the finding in the next quarterly report and take no further action",
-    "Determine the security posture of the system and its associated risk to the business"
+    "Document the finding in the next quarterly report and take no further action"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Understanding the actual exposure allows a proportionate response, such as remediation, retrospective review or temporary compensating controls. Taking a live system offline without assessing impact may disrupt the business unnecessarily.",
    "trap": "Shutting the system down appears to enforce policy, but action should follow assessment of risk and impact.",
    "hook": "Assess first, then act proportionately.",
@@ -10554,7 +10959,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0072",
+   "id": "cism-d3-g0087",
+   "domain": 3,
+   "topic": "Security in the system and software development life cycle",
+   "tags": [
+    "Security in the system and software development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "An organization is adopting continuous integration and continuous delivery (CI/CD) to release software several times a week. The information security manager is concerned that the existing change approval board meeting weekly will either slow releases or be bypassed. Which of the following is the BEST approach?",
+   "options": [
+    "Require every release to be approved by the change approval board before deployment, regardless of the size or risk of the change",
+    "Move security approval to after deployment so that release frequency is not affected",
+    "Allow development teams to self-approve all changes and review them in a quarterly audit",
+    "Define risk-based change categories so that low-risk, pre-approved changes pass through automated pipeline controls while high-risk changes still receive formal review"
+   ],
+   "answer": 3,
+   "explanation": "Risk-tiered change categories with automated controls preserve governance while supporting the business need for release speed. Requiring board approval for every release ignores business objectives and is likely to drive teams to bypass the process.",
+   "trap": "Many choose universal board approval because it seems the most controlled, but it is not proportionate to risk and encourages circumvention.",
+   "hook": "Tier the change by risk, automate the routine, review the rare.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0088",
+   "domain": 3,
+   "topic": "Security in the system and software development life cycle",
+   "tags": [
+    "Security in the system and software development life cycle"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY reason for enforcing separation of duties between development, testing, and production environments?",
+   "options": [
+    "To reduce the risk that unauthorized or untested code is introduced into production without independent oversight",
+    "To ensure that development tools are standardized across all projects",
+    "To improve system performance by isolating workloads from one another",
+    "To eliminate the need for code reviews once testing has been completed"
+   ],
+   "answer": 0,
+   "explanation": "Separation ensures no single person can both write and release code to production, providing independent checks on changes. Performance isolation may be a side benefit but is not the control objective.",
+   "trap": "Performance or standardization sounds like a plausible reason for separate environments, but the security purpose is preventing unauthorized or unreviewed changes.",
+   "hook": "Whoever writes the code should not be the one to ship it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0089",
+   "domain": 3,
+   "topic": "Security in the system and software development life cycle",
+   "tags": [
+    "Security in the system and software development life cycle"
+   ],
+   "style": "Judgment",
+   "stem": "During a design review, the information security manager learns that a new application's architecture lacks encryption for sensitive data in transit. The project is 60% complete and the sponsor wants to proceed to avoid delays. What should the information security manager do FIRST?",
+   "options": [
+    "Document the gap and plan to address it after go-live in a later release",
+    "Assess the risk of the gap against the application's data classification and regulatory obligations, and present it to the sponsor for a risk-based decision",
+    "Halt the project until the architecture is redesigned to include encryption",
+    "Instruct the developers to add encryption immediately without changing the schedule"
+   ],
+   "answer": 1,
+   "explanation": "A risk assessment tied to data classification and compliance gives the sponsor the information needed to make a decision aligned with risk appetite. Halting the project unilaterally ignores business context and the manager's advisory role.",
+   "trap": "Halting the project feels like the strongest security stance, but the manager should inform risk-based decisions rather than impose a stop without analysis.",
+   "hook": "Quantify the risk first, then let the owner decide.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0090",
+   "domain": 3,
+   "topic": "Security in the system and software development life cycle",
+   "tags": [
+    "Security in the system and software development life cycle"
+   ],
+   "style": "Scenario",
+   "stem": "A company outsources development of a customer portal to a third party. Which of the following would BEST provide assurance that the delivered code meets the organization's security requirements?",
+   "options": [
+    "A review of the vendor's marketing materials describing its secure development approach",
+    "A vendor attestation that its developers follow industry best practices",
+    "Contractual security requirements supported by the right to perform independent code review and security testing before acceptance",
+    "Penetration testing performed only after the portal has been in production for six months"
+   ],
+   "answer": 2,
+   "explanation": "Contractual requirements with the right to independently verify before acceptance give enforceable, objective assurance. Vendor attestation alone is unverified and relies on the vendor's own claims.",
+   "trap": "A vendor attestation seems adequate because it is formal and signed, but it provides no independent verification of the delivered code.",
+   "hook": "Trust the contract, but verify before you accept.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0091",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10581,7 +11094,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0073",
+   "id": "cism-d3-g0092",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10608,7 +11121,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0074",
+   "id": "cism-d3-g0093",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10619,10 +11132,10 @@
    "options": [
     "The organization controls the hypervisor configuration used to host its tenant",
     "The organization has no remaining security responsibilities",
-    "The organization has less control over and responsibility for the technology stack but must still manage data, user access and configuration settings",
-    "The organization is responsible for patching the operating system and middleware"
+    "The organization is responsible for patching the operating system and middleware",
+    "The organization has less control over and responsibility for the technology stack but must still manage data, user access and configuration settings"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "In SaaS the provider manages most of the stack, but the customer still governs data, identities and tenant settings. Claiming no remaining responsibilities is the strongest distractor and is wrong because misconfigured access and data handling remain customer risks.",
    "trap": "Candidates assume SaaS removes all security duties because the provider runs the application.",
    "hook": "The higher up the stack, the less you run, but you always own your data.",
@@ -10635,7 +11148,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0075",
+   "id": "cism-d3-g0094",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10662,7 +11175,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0076",
+   "id": "cism-d3-g0095",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10673,10 +11186,10 @@
    "options": [
     "A completed vendor-supplied self-assessment questionnaire",
     "The provider's marketing material describing its security features",
-    "A list of the provider's other large customers",
-    "An independent audit report, such as a SOC 2 Type II report or ISO/IEC 27001 certification, with scope covering the relevant services"
+    "An independent audit report, such as a SOC 2 Type II report or ISO/IEC 27001 certification, with scope covering the relevant services",
+    "A list of the provider's other large customers"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Independent attestations over a relevant scope provide objective evidence of control design and, for Type II, operating effectiveness. A self-assessment is weaker because it is not independently validated.",
    "trap": "Self-assessment questionnaires seem thorough, but they rely on the provider's own assertions.",
    "hook": "Trust, but verify independently.",
@@ -10689,7 +11202,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0077",
+   "id": "cism-d3-g0096",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10716,7 +11229,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0078",
+   "id": "cism-d3-g0097",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10743,7 +11256,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0079",
+   "id": "cism-d3-g0098",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10770,7 +11283,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0080",
+   "id": "cism-d3-g0099",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10779,12 +11292,12 @@
    "style": "Process",
    "stem": "A company runs containerized applications on a shared cluster. Which of the following is the MOST effective way to reduce the risk of vulnerable components being deployed to production?",
    "options": [
-    "Scan images for vulnerabilities in the build pipeline and permit deployment only from trusted, approved registries",
     "Scan the containers only after they have run in production for a month",
+    "Scan images for vulnerabilities in the build pipeline and permit deployment only from trusted, approved registries",
     "Rely on the host operating system antivirus to detect image flaws",
     "Allow developers to pull any public image to speed delivery"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Scanning during build and restricting deployments to trusted registries prevents known-vulnerable images from reaching production. Host antivirus does not inspect image components for vulnerabilities in a reliable way.",
    "trap": "Host-based antivirus feels familiar, but it does not address vulnerable image contents before deployment.",
    "hook": "Shift left: scan before you ship.",
@@ -10797,7 +11310,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0081",
+   "id": "cism-d3-g0100",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10806,12 +11319,12 @@
    "style": "Comparison",
    "stem": "An organization is deploying containers that share the host operating system kernel. Compared with virtual machines, which of the following is the MOST significant security implication?",
    "options": [
-    "Containers cannot be restricted by access controls",
     "Weaker isolation between workloads means a kernel vulnerability or container escape could affect other containers on the host",
+    "Containers cannot be restricted by access controls",
     "Containers are immune to image-based vulnerabilities",
     "Containers require a separate guest operating system each, increasing attack surface"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Because containers share the host kernel, isolation is weaker than with VMs, so kernel flaws or escapes have wider impact. The claim of a separate guest OS describes VMs, not containers.",
    "trap": "Candidates confuse containers with VMs and attribute a guest OS to each container.",
    "hook": "Containers share a kernel; VMs share only a hypervisor.",
@@ -10824,7 +11337,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0082",
+   "id": "cism-d3-g0101",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10851,7 +11364,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0083",
+   "id": "cism-d3-g0102",
    "domain": 3,
    "topic": "Cloud security and shared responsibility",
    "tags": [
@@ -10861,11 +11374,11 @@
    "stem": "An organization using a cloud provider wants to be able to leave the provider if the relationship ends. Which of the following is MOST important to address in the contract and exit planning?",
    "options": [
     "The number of support staff the provider employs",
-    "Data return and secure deletion terms, along with portability of data in usable formats",
     "The provider's choice of data center interior design",
-    "A requirement that the organization will never switch providers"
+    "A requirement that the organization will never switch providers",
+    "Data return and secure deletion terms, along with portability of data in usable formats"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Exit planning depends on retrieving data in usable form and confirming that remaining copies are securely deleted. Prohibiting switching increases lock-in risk and does not support exit.",
    "trap": "Locking in a long-term commitment seems like it secures service continuity, but it increases dependency risk.",
    "hook": "Plan your exit before you move in.",
@@ -10878,7 +11391,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0084",
+   "id": "cism-d3-g0103",
+   "domain": 3,
+   "topic": "Cloud security and shared responsibility",
+   "tags": [
+    "Cloud security and shared responsibility"
+   ],
+   "style": "Scenario",
+   "stem": "An organization uses an IaaS provider to host a customer-facing application. A penetration test finds that several virtual machines are running an outdated operating system with known vulnerabilities. Under the shared responsibility model, who is responsible for remediating this issue?",
+   "options": [
+    "The organization, because it manages guest operating systems and applications in an IaaS deployment",
+    "The organization only if the contract includes a patch management service level agreement",
+    "The cloud provider, because it owns the underlying infrastructure that hosts the virtual machines",
+    "The cloud provider and the organization equally, because responsibility cannot be separated in IaaS"
+   ],
+   "answer": 0,
+   "explanation": "In IaaS the customer controls the guest operating system, middleware and applications, so patching them is the customer's duty. Assigning it to the provider confuses ownership of the hypervisor and hardware with control of the guest workload.",
+   "trap": "Candidates choose the provider because the servers are physically in its data center, overlooking that the customer controls the guest operating system.",
+   "hook": "In IaaS, the provider secures the cloud; you secure what you put in it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0104",
+   "domain": 3,
+   "topic": "Cloud security and shared responsibility",
+   "tags": [
+    "Cloud security and shared responsibility"
+   ],
+   "style": "Judgment",
+   "stem": "An organization wants to move a payroll workload to a public cloud platform. The security team proposes extensive technical controls, but the business sponsor is concerned about delays. Which of the following approaches BEST aligns the security approach with business objectives?",
+   "options": [
+    "Defer security requirements until after migration to avoid delaying the business sponsor",
+    "Classify the data and select cloud controls proportionate to its sensitivity and the organization's risk appetite",
+    "Require that all cloud workloads implement the same maximum set of controls regardless of data sensitivity",
+    "Limit the migration to the provider with the most security certifications, regardless of workload needs"
+   ],
+   "answer": 1,
+   "explanation": "Controls proportionate to data classification and risk appetite let the business proceed while protecting what matters. Applying maximum controls everywhere ignores cost and business value and is not risk-based.",
+   "trap": "Applying the strongest controls to everything looks safest, but it ignores risk appetite and business cost.",
+   "hook": "Match the control to the data, not the fear.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0105",
+   "domain": 3,
+   "topic": "Cloud security and shared responsibility",
+   "tags": [
+    "Cloud security and shared responsibility"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following BEST describes the purpose of a cloud access security broker (CASB) in an enterprise security program?",
+   "options": [
+    "To encrypt all data stored within the provider's data centers without involving the customer",
+    "To replace the cloud provider's physical security controls with enterprise-managed controls",
+    "To provide visibility and enforce security policies on the organization's use of cloud services between users and providers",
+    "To guarantee that the cloud provider meets its contractual availability commitments"
+   ],
+   "answer": 2,
+   "explanation": "A CASB sits between users and cloud services to give visibility, policy enforcement, data protection and threat detection over cloud usage. It does not replace provider controls or enforce provider service levels.",
+   "trap": "Availability guarantees sound like a broker's job, but a CASB governs customer usage, not provider performance.",
+   "hook": "CASB: a policy checkpoint between your users and their clouds.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0106",
+   "domain": 3,
+   "topic": "Cloud security and shared responsibility",
+   "tags": [
+    "Cloud security and shared responsibility"
+   ],
+   "style": "Scenario",
+   "stem": "A virtualized environment hosts workloads of differing sensitivity on the same physical hosts. The information security manager is concerned about unauthorized access between workloads. Which of the following is the MOST effective way to address this concern?",
+   "options": [
+    "Increase the frequency of virtual machine backups so that compromised systems can be restored",
+    "Install an antivirus agent on each virtual machine and rely on it to block lateral movement",
+    "Allow administrators to share management credentials to simplify monitoring of all virtual machines",
+    "Enforce segmentation and isolation of workloads based on data classification, with hardened and well-governed hypervisor management access"
+   ],
+   "answer": 3,
+   "explanation": "Isolating workloads by sensitivity and tightly controlling hypervisor administration directly limits cross-workload exposure. Antivirus alone does not prevent lateral movement and does not protect the management plane.",
+   "trap": "Endpoint antivirus feels familiar and is tempting, but it does not provide isolation between workloads.",
+   "hook": "Mixed tenants need walls, and the hypervisor holds the keys.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0107",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -10889,10 +11510,10 @@
    "options": [
     "Define the DLP alert escalation procedures for the security operations team",
     "Enable blocking mode on all channels to achieve immediate protection",
-    "Select a DLP vendor with the broadest set of detection features",
-    "Classify the data and identify where sensitive data resides and how it flows"
+    "Classify the data and identify where sensitive data resides and how it flows",
+    "Select a DLP vendor with the broadest set of detection features"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "DLP policies can only be meaningful if the organization knows what data is sensitive and where it is stored and moves. Vendor selection or blocking without classification leads to false positives, missed data and business disruption.",
    "trap": "Candidates choose vendor selection because DLP is seen as a technology purchase, but tooling should follow data classification and requirements.",
    "hook": "You can't protect what you haven't classified.",
@@ -10905,7 +11526,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0085",
+   "id": "cism-d3-g0108",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -10932,7 +11553,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0086",
+   "id": "cism-d3-g0109",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -10942,11 +11563,11 @@
    "stem": "Which of the following BEST describes the primary purpose of a data classification scheme in relation to encryption and other data protection controls?",
    "options": [
     "It transfers accountability for data protection from data owners to the security team",
-    "It ensures that all data is encrypted using the same algorithm and key length",
     "It enables protection requirements to be applied in proportion to the sensitivity and value of the data",
+    "It ensures that all data is encrypted using the same algorithm and key length",
     "It replaces the need for access control reviews on sensitive repositories"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Classification allows controls such as encryption, DLP and access restrictions to be applied commensurate with risk and business value. Uniform encryption of everything is not what classification is for and is often not cost-effective.",
    "trap": "Uniform encryption sounds strong and simple, but it ignores risk-based, proportionate control selection.",
    "hook": "Classify first, then protect in proportion.",
@@ -10959,7 +11580,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0087",
+   "id": "cism-d3-g0110",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -10986,7 +11607,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0088",
+   "id": "cism-d3-g0111",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11013,7 +11634,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0089",
+   "id": "cism-d3-g0112",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11040,7 +11661,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0090",
+   "id": "cism-d3-g0113",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11050,11 +11671,11 @@
    "stem": "A company allows employees to use personal smartphones to access corporate email and documents. Which of the following controls BEST balances data protection with user privacy and business needs?",
    "options": [
     "Relying on an acceptable use policy signed by employees",
-    "Mobile application management or containerization to separate and protect corporate data on the device",
     "Full device control with the ability to inspect all personal content",
-    "Prohibiting all personal devices from accessing corporate resources"
+    "Prohibiting all personal devices from accessing corporate resources",
+    "Mobile application management or containerization to separate and protect corporate data on the device"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Containerization or application-level management protects corporate data while limiting intrusion into personal data, supporting the business goal of flexibility. A policy alone is not an enforceable technical safeguard, and a blanket ban ignores business needs.",
    "trap": "A signed policy feels like adequate governance, but it provides no technical enforcement of data protection.",
    "hook": "Protect the data, not the whole device.",
@@ -11067,7 +11688,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0091",
+   "id": "cism-d3-g0114",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11094,7 +11715,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0092",
+   "id": "cism-d3-g0115",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11121,7 +11742,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0093",
+   "id": "cism-d3-g0116",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11131,11 +11752,11 @@
    "stem": "Which of the following is the MOST effective way to ensure endpoint protection controls continue to align with the organization's risk appetite over time?",
    "options": [
     "Allow each department to define its own endpoint standards",
-    "Install the same endpoint agent on all devices and consider the matter closed",
     "Regularly measure endpoint compliance against policy and report exceptions to management for risk decisions",
+    "Install the same endpoint agent on all devices and consider the matter closed",
     "Rely on annual user awareness training to maintain secure endpoints"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Ongoing compliance measurement with exception reporting lets management decide whether residual risk remains acceptable. A one-time deployment cannot show that controls remain effective as conditions change.",
    "trap": "Deploying a common agent seems to complete the control, but without monitoring there is no assurance of effectiveness.",
    "hook": "Deploy, measure, report, decide.",
@@ -11148,7 +11769,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0094",
+   "id": "cism-d3-g0117",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11157,12 +11778,12 @@
    "style": "Judgment",
    "stem": "A security manager is evaluating where to apply network segmentation to reduce the impact of a breach. Which of the following approaches is MOST appropriate?",
    "options": [
-    "Isolate systems holding critical or regulated data into separate zones with controlled and monitored traffic between them",
     "Place all servers in a single zone behind one firewall for simpler management",
     "Segment the network by department regardless of data sensitivity",
+    "Isolate systems holding critical or regulated data into separate zones with controlled and monitored traffic between them",
     "Segment only the guest wireless network from the internal network"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Segmentation based on data criticality and regulatory requirements limits lateral movement and contains incidents affecting the most valuable assets. Segmenting by department alone may not align with where the risk actually lies.",
    "trap": "Departmental segmentation seems logical organizationally but is not driven by asset risk.",
    "hook": "Segment by risk, not by org chart.",
@@ -11175,7 +11796,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0095",
+   "id": "cism-d3-g0118",
    "domain": 3,
    "topic": "Network",
    "tags": [
@@ -11184,12 +11805,12 @@
    "style": "Judgment",
    "stem": "Management asks why a proposal to encrypt all data at rest on every system is being challenged by the security manager. Which of the following is the BEST justification?",
    "options": [
+    "Controls should be selected based on risk and data classification, weighing cost and operational impact against the protection benefit",
     "Encryption at rest is not an effective control for any type of data",
     "Regulatory frameworks prohibit encryption of non-sensitive data",
-    "Controls should be selected based on risk and data classification, weighing cost and operational impact against the protection benefit",
     "Encryption always degrades performance beyond acceptable levels"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Information security controls should be proportionate to risk and aligned with business objectives, considering cost and operational effects. The statements that encryption is ineffective or prohibited are factually incorrect.",
    "trap": "Blanket statements about performance or ineffectiveness sound technical but are inaccurate and not risk-based.",
    "hook": "Right-size the control to the risk.",
@@ -11202,7 +11823,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0096",
+   "id": "cism-d3-g0119",
+   "domain": 3,
+   "topic": "Network",
+   "tags": [
+    "Network"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's security team proposes deploying TLS inspection on the perimeter proxy to detect data exfiltration in encrypted web traffic. Legal counsel raises concerns about employee privacy. What should the information security manager do FIRST?",
+   "options": [
+    "Deploy inspection for all traffic immediately, since the organization owns the network and has the right to monitor it",
+    "Review applicable privacy laws and the acceptable use policy with legal and HR to define the scope and notice requirements for inspection",
+    "Exempt all encrypted traffic from inspection permanently to avoid any privacy exposure",
+    "Select the proxy vendor with the highest decryption throughput so performance does not affect users"
+   ],
+   "answer": 1,
+   "explanation": "Inspection of encrypted traffic carries legal and privacy implications, so the legal and policy basis and scope must be established before implementation. Deploying immediately on the basis of ownership ignores jurisdictional privacy and notice requirements that may restrict monitoring.",
+   "trap": "Deploying everywhere because the company owns the network is tempting because ownership seems to grant unlimited monitoring rights, but privacy laws and policies may limit it.",
+   "hook": "Decrypt only after the law and policy say you may.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0120",
+   "domain": 3,
+   "topic": "Network",
+   "tags": [
+    "Network"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the PRIMARY advantage of using a hardware security module (HSM) for managing an organization's encryption keys?",
+   "options": [
+    "It eliminates the need for key rotation and key lifecycle procedures",
+    "It removes the need to define who is authorized to use the keys",
+    "It protects keys within tamper-resistant hardware so they are not exposed in plaintext to application servers or administrators",
+    "It makes the encryption algorithm itself mathematically stronger"
+   ],
+   "answer": 2,
+   "explanation": "An HSM stores and uses keys inside tamper-resistant hardware, reducing the risk of key compromise. It does not remove the need for lifecycle management or access governance, which is why the claim about eliminating rotation is wrong.",
+   "trap": "Eliminating rotation is tempting because strong hardware feels like it makes ongoing key management unnecessary, but lifecycle controls are still required.",
+   "hook": "An HSM guards the keys, not the governance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0121",
+   "domain": 3,
+   "topic": "Network",
+   "tags": [
+    "Network"
+   ],
+   "style": "Scenario",
+   "stem": "A hospital's DLP tool blocks clinicians from emailing patient records to external specialists, delaying care. Clinicians have begun using personal email to work around the block. Which of the following is the BEST course of action for the information security manager?",
+   "options": [
+    "Escalate to HR to discipline clinicians who use personal email",
+    "Disable DLP email blocking until clinical workflows are redesigned",
+    "Increase the sensitivity of DLP rules to catch the personal email use more reliably",
+    "Work with clinical leadership to define an approved secure exchange method and tune DLP policies to permit it for authorized workflows"
+   ],
+   "answer": 3,
+   "explanation": "Controls that obstruct critical business processes drive workarounds, so the best response provides a secure, sanctioned path aligned with business needs. Discipline alone leaves the underlying process gap unresolved and the risk in place.",
+   "trap": "Disciplining users is tempting because it enforces policy directly, but it ignores that the control design caused the workaround.",
+   "hook": "If the secure path is blocked, users build their own.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0122",
+   "domain": 3,
+   "topic": "Network",
+   "tags": [
+    "Network"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following BEST differentiates endpoint detection and response (EDR) from traditional signature-based antivirus?",
+   "options": [
+    "EDR continuously collects endpoint telemetry to detect suspicious behavior and supports investigation and containment, including for previously unknown threats",
+    "EDR is designed only to encrypt data on the endpoint disk",
+    "EDR replaces the need for network-level controls and patch management",
+    "EDR relies solely on a regularly updated list of known malware hashes to block threats"
+   ],
+   "answer": 0,
+   "explanation": "EDR focuses on behavioral visibility and response capabilities beyond matching known signatures. It complements rather than replaces network controls and patching, so the claim that it replaces them is incorrect.",
+   "trap": "The replacement claim is tempting because a powerful endpoint tool seems to cover everything, but defense in depth still requires other controls.",
+   "hook": "Antivirus matches the known; EDR watches the behavior.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0123",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11229,7 +11958,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0097",
+   "id": "cism-d3-g0124",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11238,12 +11967,12 @@
    "style": "Judgment",
    "stem": "A vulnerability scan reports hundreds of high-severity findings across the enterprise, and remediation resources are limited. Which of the following is the MOST effective way to prioritize remediation?",
    "options": [
-    "Rank findings by asset criticality, threat exposure and exploitability in addition to the severity score",
     "Remediate the systems with the most findings first",
+    "Rank findings by asset criticality, threat exposure and exploitability in addition to the severity score",
     "Remediate findings in order of the highest base severity score only",
     "Remediate findings on systems owned by the most senior business executives first"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Prioritization should combine severity with business criticality, exposure and active exploitation so effort reduces the most risk. Relying on base scores alone ignores context, such as an internal low-value system versus an internet-facing critical one.",
    "trap": "Sorting by severity score alone is tempting because it is objective and easy to automate, but it ignores business context.",
    "hook": "Score tells how bad; context tells how urgent.",
@@ -11256,7 +11985,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0098",
+   "id": "cism-d3-g0125",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11265,12 +11994,12 @@
    "style": "Scenario",
    "stem": "During a review, the security manager finds that production servers have drifted from their approved configurations because administrators make urgent changes directly on the servers. Which of the following is the BEST way to address this?",
    "options": [
-    "Rebuild all servers annually from the original installation media",
     "Enforce a change management process with emergency change procedures and periodic configuration compliance monitoring",
+    "Rebuild all servers annually from the original installation media",
     "Ask administrators to document each direct change in a shared log after the fact",
     "Remove all administrator access to production servers"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Controlled change management that includes a defined emergency path, combined with monitoring for drift, addresses the cause while still supporting business needs. Removing all access is impractical and would impair operations.",
    "trap": "Removing all administrator access seems decisive, but it disrupts support and ignores the need for an emergency process.",
    "hook": "Control the change path, don't block it.",
@@ -11283,7 +12012,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0099",
+   "id": "cism-d3-g0126",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11292,12 +12021,12 @@
    "style": "Scenario",
    "stem": "A critical system cannot be patched for six months because the vendor has not certified the patch. Which of the following should the security manager recommend?",
    "options": [
-    "Implement compensating controls and document a time-bound risk acceptance approved by the system owner",
     "Accept the risk informally since the vendor controls the timeline",
     "Decommission the system immediately",
+    "Implement compensating controls and document a time-bound risk acceptance approved by the system owner",
     "Patch the system anyway and accept any resulting support loss"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "When patching is not feasible, compensating controls such as segmentation or monitoring reduce risk, and the residual risk should be formally accepted by the accountable owner for a defined period. Informal acceptance lacks governance and accountability.",
    "trap": "Informal acceptance is tempting because the delay is outside the organization's control, but unmanaged risk lacks ownership and review.",
    "hook": "Can't patch? Compensate, document, and set an expiry.",
@@ -11310,7 +12039,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0100",
+   "id": "cism-d3-g0127",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11337,7 +12066,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0101",
+   "id": "cism-d3-g0128",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11364,7 +12093,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0102",
+   "id": "cism-d3-g0129",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11373,12 +12102,12 @@
    "style": "Judgment",
    "stem": "After a vulnerability scan, the security manager discovers numerous systems that are not in the asset inventory. What should be done FIRST?",
    "options": [
+    "Identify the owners and business purpose of the systems and update the inventory",
     "Exclude the systems from future scans to keep reports consistent",
     "Apply the standard baseline configuration to all of them",
-    "Identify the owners and business purpose of the systems and update the inventory",
     "Remove the systems from the network immediately"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Ownership and purpose must be established before deciding on risk treatment, and the inventory is the foundation for vulnerability and configuration management. Immediate removal could disrupt unknown but legitimate business functions.",
    "trap": "Removing the systems seems like the safest response, but acting without understanding their function can cause outages.",
    "hook": "You can't protect what you haven't identified.",
@@ -11391,7 +12120,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0103",
+   "id": "cism-d3-g0130",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11400,12 +12129,12 @@
    "style": "Process",
    "stem": "The security manager wants to confirm that a critical patch was successfully remediated across an application environment. Which of the following provides the MOST reliable evidence?",
    "options": [
-    "A follow-up vulnerability scan verifying that the weakness is no longer detected",
     "A deployment tool report showing the patch job was sent",
     "A confirmation email from the system administrator",
+    "A follow-up vulnerability scan verifying that the weakness is no longer detected",
     "The change ticket being marked as closed"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Independent verification through rescanning confirms that the vulnerability is actually resolved. A deployment report only shows the patch was dispatched, not that installation succeeded or the issue is fixed.",
    "trap": "The deployment report is tempting because it is automated, but it proves delivery rather than remediation.",
    "hook": "Trust, but rescan.",
@@ -11418,7 +12147,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0104",
+   "id": "cism-d3-g0131",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11427,12 +12156,12 @@
    "style": "Judgment",
    "stem": "A security manager is establishing a vulnerability management program. Which of the following is MOST important to define to ensure consistent remediation across the organization?",
    "options": [
-    "A single maintenance window used for all systems",
     "Risk-based remediation timeframes in policy, approved by management and tied to severity and asset criticality",
+    "A single maintenance window used for all systems",
     "The scanning tool vendor to be used by all departments",
     "The list of administrators who may apply patches"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Defined, management-approved service levels linked to risk give consistent expectations and accountability. Tool selection supports detection but does not determine how quickly or consistently issues are fixed.",
    "trap": "Choosing the scanning tool is tempting because tooling feels like the program's core, but without timelines findings may linger.",
    "hook": "No timelines, no accountability.",
@@ -11445,7 +12174,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0105",
+   "id": "cism-d3-g0132",
    "domain": 3,
    "topic": "Vulnerability and patch management operations and configuration management",
    "tags": [
@@ -11455,11 +12184,11 @@
    "stem": "After a security patch was deployed to production, a business application fails because the update changed a setting that the application depends on. Which control would have BEST prevented this outcome?",
    "options": [
     "Intrusion detection on the application servers",
-    "Longer log retention on the servers",
     "Change management with impact analysis, testing and approval before deployment",
+    "Longer log retention on the servers",
     "More frequent vulnerability scanning"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Change management with impact analysis and testing identifies dependencies before changes reach production. Scanning, intrusion detection and logging detect or record events but do not prevent a faulty change. The original wording 'several weeks after' weakened the causal link between the patch and the failure, so it was removed.",
    "trap": "More frequent scanning is tempting because it relates to vulnerability work, but it does not evaluate change impact.",
    "hook": "Prevent breakage upstream, not by detecting it downstream.",
@@ -11472,7 +12201,115 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0106",
+   "id": "cism-d3-g0133",
+   "domain": 3,
+   "topic": "Vulnerability and patch management operations and configuration management",
+   "tags": [
+    "Vulnerability and patch management operations and configuration management"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's security team wants to begin deploying a vendor patch to internet-facing servers immediately, but the operations manager objects that the change window policy requires change approval. The vulnerability is being actively exploited in the wild. What should the security manager do FIRST?",
+   "options": [
+    "Deploy the patch immediately and document the change afterward to minimize exposure time",
+    "Wait for the next scheduled change window to avoid violating the change management policy",
+    "Apply a compensating network control and defer patching until the quarterly maintenance cycle",
+    "Invoke the emergency change process so the patch can be approved and deployed on an expedited basis with documented risk acceptance"
+   ],
+   "answer": 3,
+   "explanation": "Mature change management includes an emergency path that balances urgency with control and accountability. Bypassing the process and deploying first undermines governance and can cause unmanaged outages.",
+   "trap": "Deploying immediately and documenting later is tempting because active exploitation feels urgent, but it circumvents change control.",
+   "hook": "Urgency uses the emergency lane, not no lane.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0134",
+   "domain": 3,
+   "topic": "Vulnerability and patch management operations and configuration management",
+   "tags": [
+    "Vulnerability and patch management operations and configuration management"
+   ],
+   "style": "Definition",
+   "stem": "Which of the following is the MOST important reason to integrate vulnerability management with the configuration management database (CMDB)?",
+   "options": [
+    "It removes the need to perform authenticated scans on critical systems",
+    "It allows patches to be deployed automatically without testing on listed assets",
+    "It links vulnerabilities to asset criticality and ownership so remediation can be prioritized and assigned",
+    "It reduces the number of vulnerabilities reported by scanners during each cycle"
+   ],
+   "answer": 2,
+   "explanation": "Accurate asset data provides business context, ownership and criticality, enabling risk-based prioritization and accountability. Integration does not reduce actual vulnerabilities or replace scanning or testing.",
+   "trap": "Candidates choose the option about fewer reported vulnerabilities because tidy asset data seems to shrink the findings, but it only improves context.",
+   "hook": "Know the asset, then rank the risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0135",
+   "domain": 3,
+   "topic": "Vulnerability and patch management operations and configuration management",
+   "tags": [
+    "Vulnerability and patch management operations and configuration management"
+   ],
+   "style": "Process",
+   "stem": "A security manager finds that the vulnerability management team closes tickets as soon as a patch deployment job reports success, yet later scans show some systems remain vulnerable. Which of the following is the BEST improvement to the process?",
+   "options": [
+    "Assign closure authority to the system administrators who deploy the patches",
+    "Increase the frequency of patch deployment jobs to run daily",
+    "Replace the vulnerability scanner with a different vendor product",
+    "Require verification through rescanning before a vulnerability is formally closed"
+   ],
+   "answer": 3,
+   "explanation": "Closure should depend on independent verification that the vulnerability is no longer present. More frequent deployments or a new scanner do not address closing items on unverified assumptions, and administrators closing their own tickets lacks independence.",
+   "trap": "Assigning closure to administrators seems efficient because they know the systems, but it removes independent validation.",
+   "hook": "Deployed is not fixed until verified.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0136",
+   "domain": 3,
+   "topic": "Vulnerability and patch management operations and configuration management",
+   "tags": [
+    "Vulnerability and patch management operations and configuration management"
+   ],
+   "style": "Comparison",
+   "stem": "Which of the following approaches to handling configuration exceptions BEST aligns with an organization's risk appetite?",
+   "options": [
+    "Permit permanent exceptions for legacy systems once the system owner signs a statement",
+    "Allow system administrators to approve exceptions for systems they manage to avoid delays",
+    "Require a documented, time-limited exception approved by the business owner with compensating controls and periodic review",
+    "Reject all exceptions to ensure every system strictly matches the baseline"
+   ],
+   "answer": 2,
+   "explanation": "Time-bound, risk-accepted exceptions with compensating controls and review keep deviations visible and within appetite. Rejecting all exceptions ignores business needs, and permanent exceptions leave risk unmanaged.",
+   "trap": "Rejecting all exceptions appears the most secure, but it is impractical and drives unofficial workarounds.",
+   "hook": "Exceptions expire; risk acceptance is owned.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0137",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11481,12 +12318,12 @@
    "style": "Judgment",
    "stem": "An information security manager is asked to design metrics for the board's quarterly security report. Which of the following approaches is MOST likely to make the metrics useful to the board?",
    "options": [
+    "Align each metric to a business objective or risk and show trends against agreed targets",
     "Include detailed technical vulnerability scan output so the board can verify findings",
     "Use the metrics set defined by the leading industry peer so results are comparable",
-    "Report the total number of blocked attacks and detected malware instances each quarter",
-    "Align each metric to a business objective or risk and show trends against agreed targets"
+    "Report the total number of blocked attacks and detected malware instances each quarter"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Board-level metrics must be tied to business objectives and risk so they support decisions. Volume-based technical counts are tempting but do not show whether risk is within appetite.",
    "trap": "Blocked-attack counts feel like proof of effectiveness, but they say nothing about risk posture or business impact.",
    "hook": "If a metric doesn't drive a decision, it's noise.",
@@ -11499,7 +12336,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0107",
+   "id": "cism-d3-g0138",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11526,7 +12363,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0108",
+   "id": "cism-d3-g0139",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11553,7 +12390,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0109",
+   "id": "cism-d3-g0140",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11580,7 +12417,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0110",
+   "id": "cism-d3-g0141",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11607,7 +12444,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0111",
+   "id": "cism-d3-g0142",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11617,11 +12454,11 @@
    "stem": "The information security manager wants to drive continuous improvement of the security program. Which of the following is the MOST effective approach?",
    "options": [
     "Perform a complete program redesign every three years",
+    "Establish a feedback loop that uses metrics, incident lessons learned, and audit results to update the program on a regular cycle",
     "Update controls only when a regulation changes",
-    "Rely on annual penetration test results to identify all needed improvements",
-    "Establish a feedback loop that uses metrics, incident lessons learned, and audit results to update the program on a regular cycle"
+    "Rely on annual penetration test results to identify all needed improvements"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Continuous improvement requires a recurring cycle that incorporates multiple inputs. A single input such as penetration testing gives only a partial view and is the strongest distractor.",
    "trap": "Penetration test results are concrete and actionable, which makes them seem sufficient, but they cover only technical exposure at a point in time.",
    "hook": "Plan, measure, learn, adjust, repeat.",
@@ -11634,7 +12471,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0112",
+   "id": "cism-d3-g0143",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11645,10 +12482,10 @@
    "options": [
     "Raise the threshold so the trend appears more stable",
     "Wait until the threshold is breached and then initiate the incident response plan",
-    "Investigate the cause of the trend and consider preventive action before the threshold is reached",
-    "Take no action because the threshold has not been breached"
+    "Take no action because the threshold has not been breached",
+    "Investigate the cause of the trend and consider preventive action before the threshold is reached"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "KRIs are meant to provide early warning, so a worsening trend warrants proactive investigation. Doing nothing until a breach wastes that early-warning value.",
    "trap": "Taking no action because the threshold hasn't been crossed feels rule-compliant but ignores the purpose of leading indicators.",
    "hook": "Act on the trend, not just the breach.",
@@ -11661,7 +12498,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0113",
+   "id": "cism-d3-g0144",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11671,11 +12508,11 @@
    "stem": "Which of the following is the BEST way to ensure that audit findings are remediated in a timely manner?",
    "options": [
     "Include the findings in the annual security report only",
-    "Assign each finding an accountable owner and due date, and track status to closure with reporting to senior management",
     "Have the security team remediate all findings centrally",
+    "Assign each finding an accountable owner and due date, and track status to closure with reporting to senior management",
     "Let each business unit decide independently whether to remediate"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Accountability, deadlines, and escalation visibility drive closure. Central remediation by the security team removes ownership from those who run the processes and does not scale.",
    "trap": "Centralizing remediation in security seems efficient, but business owners must own the risk and fixes.",
    "hook": "No owner, no date, no fix.",
@@ -11688,7 +12525,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0114",
+   "id": "cism-d3-g0145",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11715,7 +12552,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0115",
+   "id": "cism-d3-g0146",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11742,7 +12579,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0116",
+   "id": "cism-d3-g0147",
    "domain": 3,
    "topic": "Security program metrics",
    "tags": [
@@ -11769,7 +12606,88 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0117",
+   "id": "cism-d3-g0148",
+   "domain": 3,
+   "topic": "Security program metrics",
+   "tags": [
+    "Security program metrics"
+   ],
+   "style": "Scenario",
+   "stem": "An information security manager presents a dashboard to executives showing the number of malware infections blocked each month. Executives say the data does not help them make decisions. What should the information security manager do FIRST to improve the metrics?",
+   "options": [
+    "Replace the monthly report with a real-time dashboard from the security tooling",
+    "Identify which business objectives and decisions the executives need the metrics to support",
+    "Add more technical detail to the dashboard so that each blocked infection category is shown",
+    "Benchmark the metrics against those published by industry peers"
+   ],
+   "answer": 1,
+   "explanation": "Metrics are only valuable if they inform decisions tied to business objectives, so the manager must first understand what the audience needs to decide. Adding more technical detail or real-time feeds increases volume without increasing relevance.",
+   "trap": "Real-time dashboards are tempting because they look more advanced, but they do not fix a mismatch between the metric and the executives' decision needs.",
+   "hook": "Start with the decision, then pick the metric.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0149",
+   "domain": 3,
+   "topic": "Security program metrics",
+   "tags": [
+    "Security program metrics"
+   ],
+   "style": "Judgment",
+   "stem": "An external auditor reports that the organization's incident response procedures were not followed during a recent event, but the incident response team believes the procedures are impractical. Which of the following should the information security manager do FIRST?",
+   "options": [
+    "Determine whether the procedures are still aligned with business needs and the root cause of the deviation",
+    "Require the incident response team to be retrained on the existing procedures immediately",
+    "Disagree with the finding formally because the team has operational experience",
+    "Rewrite the procedures to match what the team actually did during the event"
+   ],
+   "answer": 0,
+   "explanation": "The manager must first understand why the deviation occurred, since it may reveal either a training gap or an outdated procedure, and then act accordingly. Retraining immediately presumes the procedure is sound, which has not been established.",
+   "trap": "Retraining feels like a quick, accountable response, but it assumes the cause is people rather than a flawed or outdated process.",
+   "hook": "Diagnose the gap before prescribing the fix.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0150",
+   "domain": 3,
+   "topic": "Security program metrics",
+   "tags": [
+    "Security program metrics"
+   ],
+   "style": "Judgment",
+   "stem": "A security manager finds that the results of annual control self-assessments consistently rate every control as effective, yet independent penetration tests regularly find significant weaknesses. Which of the following is the BEST action to improve the reliability of assurance?",
+   "options": [
+    "Replace the self-assessments with annual penetration tests only",
+    "Require control owners to complete the self-assessments more frequently",
+    "Introduce independent validation of a sample of self-assessment results to calibrate the assessments",
+    "Lower the scoring thresholds so that more controls are flagged for review"
+   ],
+   "answer": 2,
+   "explanation": "Independent validation of a sample addresses the lack of objectivity in self-reporting while keeping the self-assessment as a scalable source of assurance. Replacing it with penetration tests alone loses broad control coverage, since tests are narrow in scope.",
+   "trap": "Relying only on penetration tests seems logical because they found the issues, but they cover limited scope and do not replace broad control assurance.",
+   "hook": "Trust self-assessments, but verify a sample.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0151",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11796,7 +12714,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0118",
+   "id": "cism-d3-g0152",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11823,7 +12741,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0119",
+   "id": "cism-d3-g0153",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11834,10 +12752,10 @@
    "options": [
     "It transfers accountability for compliance failures to the vendor",
     "It eliminates the need for ongoing vendor risk monitoring",
-    "It gives the organization the contractual ability to obtain assurance about the vendor's controls",
-    "It guarantees the vendor will remediate all identified findings at its own cost"
+    "It guarantees the vendor will remediate all identified findings at its own cost",
+    "It gives the organization the contractual ability to obtain assurance about the vendor's controls"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "A right-to-audit clause provides the means to verify control effectiveness through audit or assessment. Accountability for data and compliance remains with the organization, and the clause does not replace monitoring.",
    "trap": "Transfer of accountability is tempting because contracts shift liability, but the organization retains ultimate accountability.",
    "hook": "You can outsource the work, not the accountability.",
@@ -11850,7 +12768,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0120",
+   "id": "cism-d3-g0154",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11859,12 +12777,12 @@
    "style": "Judgment",
    "stem": "A vendor with access to sensitive data has notified the organization that it intends to use a subcontractor to perform part of the service. What is the MOST important action for the security manager?",
    "options": [
-    "Ensure the contract requires the vendor to flow down equivalent security requirements and obtain approval for subcontractors",
     "Require the subcontractor to sign a separate agreement with the vendor's competitors",
+    "Ensure the contract requires the vendor to flow down equivalent security requirements and obtain approval for subcontractors",
     "Accept the change because the vendor remains contractually responsible for the service",
     "Terminate the contract until the subcontractor completes a penetration test"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Flow-down of security obligations and approval or notification rights keep fourth-party risk within the organization's risk appetite. Simply accepting the change ignores the added exposure, and immediate termination is disproportionate.",
    "trap": "Relying on the vendor's contractual responsibility seems sufficient, but it does not ensure the subcontractor protects the data.",
    "hook": "Controls must follow the data down the chain.",
@@ -11877,7 +12795,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0121",
+   "id": "cism-d3-g0155",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11888,10 +12806,10 @@
    "options": [
     "All vendors are subject to identical audit procedures",
     "Vendor onboarding time is eliminated for low-cost vendors",
-    "Contract negotiations no longer require legal review",
-    "Control and assurance effort is proportionate to the risk each vendor presents"
+    "Control and assurance effort is proportionate to the risk each vendor presents",
+    "Contract negotiations no longer require legal review"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Risk tiering lets the organization focus scarce resources on higher-risk vendors while applying lighter requirements to lower-risk ones. Identical treatment for all would waste resources or leave critical vendors under-assessed.",
    "trap": "Uniform treatment sounds fair and consistent, but it ignores risk-based prioritization.",
    "hook": "Tier the vendor, tier the scrutiny.",
@@ -11904,7 +12822,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0122",
+   "id": "cism-d3-g0156",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11931,7 +12849,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0123",
+   "id": "cism-d3-g0157",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11958,7 +12876,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0124",
+   "id": "cism-d3-g0158",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11985,7 +12903,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0125",
+   "id": "cism-d3-g0159",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -11994,12 +12912,12 @@
    "style": "Definition",
    "stem": "Which of the following should be defined in a vendor contract to ensure the organization can meet its own incident response obligations?",
    "options": [
-    "The vendor's preferred encryption product brands",
     "Timelines and procedures for the vendor to notify the organization of security incidents",
+    "The vendor's preferred encryption product brands",
     "The vendor's internal staff hiring practices",
     "The vendor's marketing commitments"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "The organization often has regulatory and internal deadlines for response and notification, so it needs prompt, defined notice from the vendor. The other items do not support the organization's incident handling.",
    "trap": "Specifying encryption brands feels security-relevant, but it does not address the ability to respond to incidents in time.",
    "hook": "If they don't tell you fast, you can't respond fast.",
@@ -12012,7 +12930,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0126",
+   "id": "cism-d3-g0160",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -12039,7 +12957,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0127",
+   "id": "cism-d3-g0161",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -12066,7 +12984,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0128",
+   "id": "cism-d3-g0162",
    "domain": 3,
    "topic": "Third-party",
    "tags": [
@@ -12093,7 +13011,34 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0129",
+   "id": "cism-d3-g0163",
+   "domain": 3,
+   "topic": "Third-party",
+   "tags": [
+    "Third-party"
+   ],
+   "style": "Scenario",
+   "stem": "A security manager discovers that a long-standing vendor hosting the organization's HR data has not been included in the third-party risk inventory, and no risk tier has been assigned. What should the security manager do FIRST?",
+   "options": [
+    "Add contractual penalties for security failures at the next renewal to transfer the risk to the vendor",
+    "Classify the vendor by the sensitivity of the data it handles and its criticality to the business to determine the required level of due diligence",
+    "Recommend that the contract be terminated until a full on-site assessment can be completed",
+    "Request that the vendor immediately complete a detailed security questionnaire covering all control domains"
+   ],
+   "answer": 1,
+   "explanation": "Risk tiering based on data sensitivity and business criticality establishes how much oversight the vendor warrants and drives every later activity. A detailed questionnaire is premature because the depth of assessment should be proportionate to the tier, which is not yet known.",
+   "trap": "Candidates choose the detailed questionnaire because it feels like immediate, concrete action, but it applies effort before the vendor's risk level is understood.",
+   "hook": "Tier first, then test: oversight follows risk.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0164",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12104,10 +13049,10 @@
    "options": [
     "Deploy a data loss prevention tool configured to inspect all outbound web traffic",
     "Block access to all generative AI services at the web gateway immediately and permanently",
-    "Assess the data exposure and business need to determine the risk, then define acceptable use requirements",
-    "Require the vendor to provide its SOC 2 report before any further analysis is done"
+    "Require the vendor to provide its SOC 2 report before any further analysis is done",
+    "Assess the data exposure and business need to determine the risk, then define acceptable use requirements"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Understanding the actual exposure and business need lets the manager apply proportionate, risk-based controls and policy. A permanent block is a reactive control that ignores business value and may drive shadow use.",
    "trap": "Blocking everything is tempting because it stops the leak quickly, but it is not a risk-based response aligned with business objectives.",
    "hook": "Assess the risk before you pick the control.",
@@ -12120,7 +13065,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0130",
+   "id": "cism-d3-g0165",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12129,12 +13074,12 @@
    "style": "Judgment",
    "stem": "An organization plans to deploy thousands of IoT sensors in its manufacturing plants. Which of the following is MOST important to include in the security program before deployment?",
    "options": [
-    "A device lifecycle management process covering inventory, patching, and decommissioning",
     "Network segmentation reviews performed only after the sensors go live",
     "A requirement that all sensors use the same vendor to simplify support",
+    "A device lifecycle management process covering inventory, patching, and decommissioning",
     "An annual awareness campaign for plant operators on IoT terminology"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "IoT devices often cannot be easily patched and become unmanaged assets, so lifecycle governance from inventory through decommissioning is foundational. Single-vendor standardization does not address security risk and can increase concentration risk.",
    "trap": "Single-vendor standardization seems to simplify management, but it does not itself provide security governance over the devices.",
    "hook": "You cannot secure what you cannot inventory and update.",
@@ -12147,7 +13092,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0131",
+   "id": "cism-d3-g0166",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12156,12 +13101,12 @@
    "style": "Comparison",
    "stem": "Which of the following BEST describes the primary difference between a BYOD program and a corporate-owned, personally enabled (COPE) program from a security governance perspective?",
    "options": [
+    "BYOD gives the organization less control over the device, so policy and technical controls must rely more on user consent and containerization",
     "BYOD always requires full device encryption while COPE does not",
     "COPE devices cannot be remotely wiped but BYOD devices can",
-    "BYOD gives the organization less control over the device, so policy and technical controls must rely more on user consent and containerization",
     "BYOD removes the need for an acceptable use policy because users own the device"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "With BYOD the user owns the device, which limits the organization's authority and visibility, so consent, privacy terms, and data containerization become central. COPE gives the organization ownership and broader control.",
    "trap": "Candidates assume ownership removes policy needs, but BYOD actually requires more explicit agreements, not fewer.",
    "hook": "Less ownership, more consent and containers.",
@@ -12174,7 +13119,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0132",
+   "id": "cism-d3-g0167",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12201,7 +13146,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0133",
+   "id": "cism-d3-g0168",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12211,11 +13156,11 @@
    "stem": "Which of the following is the MOST important element for governing the use of AI systems that support business decisions such as credit approval?",
    "options": [
     "Selecting the most accurate model regardless of explainability",
-    "Defined accountability, with human oversight and ongoing monitoring of model performance and bias",
     "Restricting AI use to the IT department to limit exposure",
+    "Defined accountability, with human oversight and ongoing monitoring of model performance and bias",
     "Relying on the vendor's marketing claims about fairness as assurance"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "AI used in consequential decisions needs clear ownership, oversight, and monitoring for drift, bias, and errors. Maximizing accuracy alone ignores explainability and regulatory and ethical expectations.",
    "trap": "Choosing the most accurate model sounds performance-driven, but it ignores transparency and accountability requirements.",
    "hook": "Accountable humans stay in the loop.",
@@ -12228,7 +13173,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0134",
+   "id": "cism-d3-g0169",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12255,7 +13200,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0135",
+   "id": "cism-d3-g0170",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12265,11 +13210,11 @@
    "stem": "Which of the following attacks is specific to machine learning systems and involves manipulating training data to degrade or bias a model's behavior?",
    "options": [
     "Cross-site scripting",
+    "Data poisoning",
     "Buffer overflow",
-    "Session hijacking",
-    "Data poisoning"
+    "Session hijacking"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Data poisoning corrupts training data so the model learns incorrect or malicious patterns. The other attacks target web applications, sessions, or memory and are not specific to model training.",
    "trap": "Cross-site scripting is a familiar attack name, but it targets web clients rather than model training pipelines.",
    "hook": "Poison the data, poison the model.",
@@ -12282,7 +13227,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0136",
+   "id": "cism-d3-g0171",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12309,7 +13254,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0137",
+   "id": "cism-d3-g0172",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12336,7 +13281,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0138",
+   "id": "cism-d3-g0173",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12346,11 +13291,11 @@
    "stem": "An organization is evaluating a cloud-connected smart building system from a vendor. Which of the following would BEST provide assurance that security risks from the vendor are managed over time?",
    "options": [
     "A one-time penetration test performed before purchase",
-    "Contractual security requirements with the right to audit, incident notification, and update commitments",
     "A lower purchase price compared with competitors",
-    "The vendor's statement that it follows industry best practices"
+    "The vendor's statement that it follows industry best practices",
+    "Contractual security requirements with the right to audit, incident notification, and update commitments"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Contractual obligations create enforceable, ongoing expectations for security, notification, and patching. A one-time test only reflects a single point in time and does not ensure ongoing assurance.",
    "trap": "A pre-purchase penetration test seems rigorous, but it gives only point-in-time assurance.",
    "hook": "Contracts keep vendors honest after the sale.",
@@ -12363,7 +13308,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0139",
+   "id": "cism-d3-g0174",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12372,12 +13317,12 @@
    "style": "Definition",
    "stem": "Which of the following is the PRIMARY purpose of an AI acceptable use policy within an information security program?",
    "options": [
-    "To define permitted uses, data handling limits, and responsibilities so AI adoption stays within risk appetite",
     "To list the technical specifications of approved AI models",
+    "To define permitted uses, data handling limits, and responsibilities so AI adoption stays within risk appetite",
     "To transfer liability for AI outcomes to employees",
     "To replace the need for risk assessments of AI projects"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The policy sets governance boundaries that align AI use with risk appetite and obligations. It complements, not replaces, risk assessment, and it does not simply shift liability to staff.",
    "trap": "Candidates think a policy can substitute for assessments, but it only sets boundaries and expectations.",
    "hook": "Policy sets the guardrails; risk assessment checks the road.",
@@ -12390,7 +13335,7 @@
    "source": "generated"
   },
   {
-   "id": "cism-d3-g0140",
+   "id": "cism-d3-g0175",
    "domain": 3,
    "topic": "Emerging technology security",
    "tags": [
@@ -12399,15 +13344,42 @@
    "style": "Scenario",
    "stem": "After an IoT pilot, the security manager finds that devices ship with default credentials that users rarely change. Which action BEST addresses the root cause?",
    "options": [
-    "Send a reminder email asking users to change passwords",
     "Require unique credentials or enforced credential change at provisioning as a procurement and onboarding standard",
+    "Send a reminder email asking users to change passwords",
     "Add a banner warning at login about unauthorized access",
     "Increase the frequency of vulnerability scans on the IoT network"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Building secure provisioning into procurement and onboarding removes reliance on user behavior and fixes the cause. Reminders and scans detect or request correction but do not prevent the weakness.",
    "trap": "Reminder emails are easy and visible, but they depend on user compliance and do not remove the weakness.",
    "hook": "Fix it at onboarding, not by reminder.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "cism-d3-g0176",
+   "domain": 3,
+   "topic": "Emerging technology security",
+   "tags": [
+    "Emerging technology security"
+   ],
+   "style": "Judgment",
+   "stem": "A company's product team proposes embedding a third-party large language model into a customer-facing application within the next quarter. The information security manager has been asked to support the launch. Which of the following should be done FIRST?",
+   "options": [
+    "Block access to the model provider at the network perimeter until the launch is formally approved by the board",
+    "Draft technical guardrails such as prompt filtering and output moderation to be implemented before launch",
+    "Require the vendor to complete a penetration test of the model's application programming interface before any further discussion",
+    "Perform a risk assessment of the proposed use case, including data exposure, output reliability, and legal obligations, against the organization's risk appetite"
+   ],
+   "answer": 3,
+   "explanation": "A risk assessment tied to the business use case and risk appetite is the first step because it determines which controls, contractual terms and approvals are needed. Penetration testing the API is a valid later control but addresses only a narrow technical slice before the risks are understood.",
+   "trap": "Candidates choose the technical guardrails option because it looks proactive, but controls should be selected only after risk is assessed.",
+   "hook": "Assess the risk before you select the control.",
    "rationales": [
     null,
     null,
@@ -12427,11 +13399,11 @@
    "stem": "An organization is developing its first incident response plan. Which of the following should the information security manager do FIRST?",
    "options": [
     "Recruit external forensic specialists to join the response team",
-    "Select and deploy a security information and event management (SIEM) tool",
     "Obtain management commitment and define the scope and objectives aligned with business goals",
+    "Select and deploy a security information and event management (SIEM) tool",
     "Draft detailed technical playbooks for ransomware and phishing"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Management commitment, scope and objectives establish authority, funding and direction for everything else in the plan. Technical playbooks are valuable but should follow agreed scope and priorities.",
    "trap": "Writing technical playbooks feels productive and tangible, but without defined scope and sponsorship they may not align with business needs.",
    "hook": "Mandate and scope before playbooks and tools.",
@@ -12455,10 +13427,10 @@
    "options": [
     "Vendor contact list",
     "Evidence retention schedule",
-    "Lessons learned procedures",
-    "Defined roles, responsibilities and decision-making authority"
+    "Defined roles, responsibilities and decision-making authority",
+    "Lessons learned procedures"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Clear roles and escalation authority let the team make timely business-impacting decisions such as taking systems offline. A contact list or evidence schedule would not resolve who decides.",
    "trap": "A vendor contact list seems helpful during a crisis, but the problem here is unclear authority, not lack of contacts.",
    "hook": "No named decider, no timely decision.",

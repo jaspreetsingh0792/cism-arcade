@@ -14962,6 +14962,249 @@
    "source": "generated"
   },
   {
+   "id": "secplus-d4-g0130",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Judgment",
+   "stem": "A SOC analyst confirms that a file server is encrypting shares with ransomware. The server is still powered on and connected to the network. Backups are intact on an isolated system. Which action should the analyst take FIRST to limit the spread while preserving volatile evidence?",
+   "options": [
+    "Disconnect the server from the network but leave it powered on",
+    "Reimage the server from the latest known-good backup",
+    "Run a full antivirus scan and quarantine detected files",
+    "Power off the server by holding the power button"
+   ],
+   "answer": 0,
+   "explanation": "Network isolation stops lateral spread and encryption of other shares while keeping RAM contents available for forensic capture. Powering off destroys volatile evidence such as encryption keys and process data in memory.",
+   "trap": "Powering off the server feels like the fastest way to stop encryption, but it destroys volatile evidence.",
+   "hook": "Isolate, don't power off: memory is evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0131",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Process",
+   "stem": "During a forensic investigation, an analyst needs to collect data from a suspect laptop. Which of the following should be collected FIRST according to the order of volatility?",
+   "options": [
+    "Temporary files on the local disk",
+    "Data on the hard drive's file system",
+    "Contents of RAM and running processes",
+    "Archived backup tapes stored offsite"
+   ],
+   "answer": 2,
+   "explanation": "Order of volatility starts with the most short-lived data: CPU registers and cache, then RAM and process state, then disk, then remote logs and archives. Disk files persist after power loss and can wait.",
+   "trap": "Candidates pick temporary files because they sound transient, but they live on disk, which is less volatile than RAM.",
+   "hook": "If power loss kills it, grab it first.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0132",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst creates a forensic image of a 500 GB SSD from a seized workstation. Which step BEST demonstrates that the image is an exact, unaltered copy of the original drive?",
+   "options": [
+    "Compute and compare cryptographic hashes of the source and the image",
+    "Record the image file name and size in the case notes",
+    "Encrypt the image with AES-256 before transfer",
+    "Compress the image with a password before storing it"
+   ],
+   "answer": 0,
+   "explanation": "Matching hash values (such as SHA-256) of the source drive and the image prove bit-for-bit integrity. Encryption protects confidentiality but does not prove the copy matches the original.",
+   "trap": "Encryption seems like the strongest protection for evidence, but it addresses confidentiality, not integrity or authenticity of the copy.",
+   "hook": "Same hash, same bits.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0133",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Scenario",
+   "stem": "Legal counsel notifies the security team that the company is likely to be sued by a former contractor. The team has an automated job that purges email and chat logs after 90 days. Which action is MOST appropriate?",
+   "options": [
+    "Delete the contractor's account data to reduce exposure",
+    "Implement a legal hold that suspends deletion of relevant data",
+    "Continue the purge job because it follows the retention policy",
+    "Export all logs to an unencrypted share for counsel review"
+   ],
+   "answer": 1,
+   "explanation": "A legal hold requires preserving potentially relevant information once litigation is reasonably anticipated, overriding normal retention schedules. Continuing the purge could be spoliation of evidence.",
+   "trap": "Following the standard retention policy seems compliant, but it does not override a duty to preserve once litigation is anticipated.",
+   "hook": "Lawsuit looming? Freeze the deletion.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0134",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Scenario",
+   "stem": "An analyst reviews this authentication log excerpt:\n\n03:12:01 sshd[2211]: Failed password for admin from 203.0.113.45 port 51122 ssh2\n03:12:02 sshd[2213]: Failed password for root from 203.0.113.45 port 51130 ssh2\n03:12:03 sshd[2215]: Failed password for test from 203.0.113.45 port 51136 ssh2\n03:12:04 sshd[2217]: Failed password for oracle from 203.0.113.45 port 51140 ssh2\n\nWhich activity does this BEST indicate?",
+   "options": [
+    "A password spraying attack distributed across many source IPs",
+    "A legitimate administrator mistyping a password",
+    "A successful privilege escalation on the server",
+    "A brute-force or credential-guessing attempt from a single source"
+   ],
+   "answer": 3,
+   "explanation": "Rapid failed SSH logins against multiple common account names from one IP indicate automated credential guessing. Spraying across many source IPs is not shown since all attempts come from 203.0.113.45.",
+   "trap": "Password spraying is tempting because multiple usernames are tried, but the single source IP and rapid pace point to a simple automated guessing attempt.",
+   "hook": "One IP, many names, one second apart: a bot is guessing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0135",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Definition",
+   "stem": "Which phase of the incident response process includes removing malware, disabling compromised accounts, and patching the exploited vulnerability?",
+   "options": [
+    "Lessons learned",
+    "Recovery",
+    "Eradication",
+    "Containment"
+   ],
+   "answer": 2,
+   "explanation": "Eradication removes the root cause and artifacts of the incident from the environment. Containment only limits spread and does not remove the threat itself.",
+   "trap": "Containment is chosen because disabling accounts feels like stopping the attack, but containment limits scope while eradication eliminates the cause.",
+   "hook": "Contain the fire, eradicate the fuel.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0136",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Definition",
+   "stem": "A forensic examiner hands a seized USB drive to another analyst for imaging. Which of the following is MOST important to document to maintain chain of custody?",
+   "options": [
+    "The make and model of the forensic imaging workstation",
+    "The hash algorithm preferred by the lab",
+    "The estimated cost of the investigation",
+    "Who handled the item, when, and the reason for each transfer"
+   ],
+   "answer": 3,
+   "explanation": "Chain of custody is a continuous record of every person who held the evidence, with dates, times, and purpose, so its integrity can be shown in court. Tool details support the process but do not track custody.",
+   "trap": "Tool and hash details feel forensic and important, but they do not document who controlled the evidence.",
+   "hook": "Every hand-off gets a signature.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0137",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Process",
+   "stem": "After a phishing incident that led to a business email compromise, the response team meets two weeks later. They review the timeline, identify that users had no easy way to report suspicious emails, and assign owners to deploy a report-phishing button. Which phase is this?",
+   "options": [
+    "Lessons learned",
+    "Recovery",
+    "Preparation",
+    "Containment"
+   ],
+   "answer": 0,
+   "explanation": "Lessons learned is the post-incident review that identifies what worked and failed and produces improvement actions. Preparation is the ongoing readiness phase, and while the fix feeds it, the activity described is the retrospective itself.",
+   "trap": "Preparation is tempting because the outcome improves readiness, but the described activity is the post-incident review, which is lessons learned.",
+   "hook": "Review the past to harden the future.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d4-g0138",
+   "domain": 4,
+   "topic": "Incident response and digital forensics",
+   "tags": [
+    "Incident response and digital forensics"
+   ],
+   "style": "Scenario",
+   "stem": "An EDR alert shows that a workstation process spawned from a Word document is running the following command:\n\npowershell.exe -nop -w hidden -enc JABjAGwAaQBlAG4AdAAgAD0A...\n\nThe analyst needs to determine what the command does. Which action is BEST?",
+   "options": [
+    "Ignore the alert because PowerShell is a signed Microsoft binary",
+    "Add the string to the allow list as a known administrative script",
+    "Decode the Base64 string in an isolated analysis environment",
+    "Execute the command on a production server to observe its effects"
+   ],
+   "answer": 2,
+   "explanation": "The -enc parameter takes a Base64-encoded command, which is commonly used to obfuscate malicious payloads, and decoding it safely in an isolated environment reveals its intent. Running it on production risks further compromise.",
+   "trap": "Treating PowerShell as trusted because it is signed ignores that attackers abuse legitimate tools for living-off-the-land attacks.",
+   "hook": "Hidden window plus -enc from Word means decode, don't trust.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
    "id": "secplus-d5-g0001",
    "domain": 5,
    "topic": "Governance",
@@ -14972,11 +15215,11 @@
    "stem": "A security analyst is drafting documents for a new remote-access program. The CISO wants one document that states mandatory minimum requirements, specifically that all VPN connections must use TLS 1.2 or higher with AES-256 and must require MFA. Which document type BEST fits this need?",
    "options": [
     "Policy",
-    "Guideline",
     "Standard",
+    "Guideline",
     "Procedure"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "A standard defines specific, mandatory technical requirements that support a policy. A policy is higher level and states management intent without prescribing specific cipher or protocol settings.",
    "trap": "Policy is tempting because it is also mandatory, but policies stay high level and do not specify technical values like TLS versions and ciphers.",
    "hook": "Policy says why, standard says what exactly, procedure says how.",
@@ -14998,12 +15241,12 @@
    "style": "Scenario",
    "stem": "A help desk team keeps resetting user passwords differently, and an audit finding cites inconsistent identity verification. The security manager writes a numbered document: 1) Ask the caller for employee ID, 2) Call back the number on file, 3) Reset through the admin console, 4) Log the ticket number. What type of document was created?",
    "options": [
-    "Procedure",
     "Baseline",
     "Standard",
-    "Policy"
+    "Policy",
+    "Procedure"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "A procedure is a detailed, step-by-step set of instructions for completing a task consistently. A standard would state required values or settings, not ordered operational steps.",
    "trap": "Standard is tempting because the steps are mandatory, but standards define requirements rather than sequential actions.",
    "hook": "Numbered steps means procedure.",
@@ -15054,10 +15297,10 @@
    "options": [
     "Change advisory board",
     "Incident response team",
-    "Internal audit function",
-    "Security steering committee"
+    "Security steering committee",
+    "Internal audit function"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "A steering or governance committee with cross-functional leaders sets direction, approves policies, and aligns security with business priorities. A change advisory board focuses on evaluating and approving individual changes to systems.",
    "trap": "Change advisory board is tempting because it is also a cross-functional approval body, but its scope is change requests, not enterprise security strategy.",
    "hook": "Steering sets direction; CAB approves changes.",
@@ -15080,11 +15323,11 @@
    "stem": "Under a data governance model, a business unit head is accountable for deciding who may access the sales database and how it is classified, while the database administrator performs backups and applies the access settings. Which role does the business unit head hold?",
    "options": [
     "Data custodian",
-    "Data processor",
     "Data owner",
+    "Data processor",
     "Data subject"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The data owner is accountable for classification and access decisions. The custodian carries out technical tasks like backups and applying controls on the owner's behalf.",
    "trap": "Data custodian is tempting because the DBA actually manages the data day to day, but the question describes the DBA, not the head who holds the decision authority.",
    "hook": "Owner decides, custodian does.",
@@ -15107,11 +15350,11 @@
    "stem": "An organization stores customer records for a third-party client and processes them only under that client's documented instructions, never deciding why the data is collected. Under GDPR terminology, what is the organization's role?",
    "options": [
     "Data owner",
-    "Data processor",
     "Data controller",
+    "Data processor",
     "Data subject"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A processor handles personal data on behalf of and under instruction from a controller. The controller determines the purposes and means of processing, which this organization does not.",
    "trap": "Data controller is tempting because the organization holds and manages the records, but control depends on who determines the purpose, not who stores the data.",
    "hook": "Controller chooses why; processor follows orders.",
@@ -15188,11 +15431,11 @@
    "stem": "A new federal regulation requires the company to demonstrate that it classifies and protects sensitive data. The security team must show an external auditor how the policy is enforced in daily operations. Which evidence is MOST useful to demonstrate this?",
    "options": [
     "The policy document alone with executive signatures",
-    "A verbal statement from the CISO that controls are in place",
     "Approved policy plus records such as access reviews, DLP alerts, and training logs",
+    "A verbal statement from the CISO that controls are in place",
     "A list of security tools the company has purchased"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Auditors expect proof that a policy is implemented and operating, shown through artifacts like access reviews, DLP records, and training logs. A signed policy alone shows intent but not enforcement.",
    "trap": "The signed policy alone is tempting because it is the authoritative document, but compliance requires evidence of operation.",
    "hook": "If it is not evidenced, it did not happen.",
@@ -15214,12 +15457,12 @@
    "style": "Definition",
    "stem": "A company wants to adopt a framework that provides a voluntary, risk-based set of outcomes organized around the functions Govern, Identify, Protect, Detect, Respond, and Recover. Which framework matches this structure?",
    "options": [
-    "PCI DSS",
     "NIST Cybersecurity Framework 2.0",
+    "PCI DSS",
     "ISO/IEC 27001 Annex A",
     "CIS Controls Implementation Groups"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "NIST CSF 2.0 added the Govern function to the original five functions, giving six in total. PCI DSS is a prescriptive payment card standard, not a voluntary function-based framework.",
    "trap": "ISO/IEC 27001 is tempting because it is a well-known governance-oriented standard, but it is organized around an ISMS and Annex A controls, not these six functions.",
    "hook": "CSF 2.0 added Govern to make six.",
@@ -15269,11 +15512,11 @@
    "stem": "During a policy exception request, a developer asks to run an unsupported legacy application on a server that cannot meet the patching standard. The compensating controls are network isolation and enhanced monitoring. What should the security team do FIRST?",
    "options": [
     "Modify the patching standard so the legacy server complies",
-    "Document the exception with a risk assessment, compensating controls, an expiration date, and management approval",
     "Grant the exception verbally and note it in the ticket later",
+    "Document the exception with a risk assessment, compensating controls, an expiration date, and management approval",
     "Deny all exceptions because standards cannot be waived"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A formal exception process records the risk, compensating controls, a time limit, and approval from an authorized owner. Verbal approval leaves no audit trail and bypasses governance.",
    "trap": "Denying every exception is tempting as the strictest option, but governance frameworks allow documented, risk-accepted exceptions when business need exists.",
    "hook": "Exceptions are allowed only on paper, with an end date.",
@@ -15295,12 +15538,12 @@
    "style": "Calculation",
    "stem": "A web server hosting an order portal has an asset value of $200,000. A risk analyst estimates that a successful SQL injection attack would destroy 25% of that value, and that such an attack is expected twice per year. What is the ALE?",
    "options": [
-    "$100,000",
     "$400,000",
+    "$100,000",
     "$25,000",
     "$50,000"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "SLE = asset value x exposure factor = $200,000 x 0.25 = $50,000. ALE = SLE x ARO = $50,000 x 2 = $100,000. $50,000 is only the single loss expectancy and ignores the annual rate.",
    "trap": "Candidates stop at $50,000 because it is the first number they calculate, forgetting to multiply by the ARO.",
    "hook": "SLE is one hit; ALE is a year of hits.",
@@ -15377,11 +15620,11 @@
    "stem": "An analyst reviews a vulnerability scan and sees that a legacy file server running an unsupported OS has 14 critical findings. Management says the server cannot be patched or retired for 18 months because a vendor application depends on it. The analyst isolates it on its own VLAN with strict ACLs and obtains a signed exception with a review date. Which risk treatment does this represent?",
    "options": [
     "Risk transference",
-    "Risk avoidance",
     "Risk acceptance with mitigating controls",
+    "Risk avoidance",
     "Risk elimination"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The risk is not removed; management formally accepts the residual risk after reducing exposure with segmentation, and documents it with an expiration for review. Avoidance would require ceasing the activity or decommissioning the system.",
    "trap": "Mitigation is tempting because segmentation is a control, but the signed exception and unpatched vulnerabilities show the remaining risk is formally accepted.",
    "hook": "Signed exception plus a review date equals documented acceptance.",
@@ -15404,11 +15647,11 @@
    "stem": "A company purchases a cyber insurance policy to cover ransom payments, forensic costs, and legal fees after a breach. Which risk response strategy does this represent?",
    "options": [
     "Accept",
-    "Transfer",
     "Mitigate",
-    "Avoid"
+    "Avoid",
+    "Transfer"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Insurance shifts the financial impact of a loss to a third party, which is risk transference. It does not reduce the likelihood of the event, so it is not mitigation.",
    "trap": "Mitigation seems right because insurance is a way to reduce harm, but it only moves the financial burden and leaves likelihood unchanged.",
    "hook": "Insurance moves the bill, not the breach.",
@@ -15458,11 +15701,11 @@
    "stem": "A control that costs $40,000 per year is proposed to protect a database. The current ALE for the main threat is $120,000, and the control is expected to reduce ALE to $50,000. What is the net annual benefit of implementing the control?",
    "options": [
     "$70,000",
-    "$80,000",
     "$30,000",
+    "$80,000",
     "$10,000"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The ALE reduction is $120,000 - $50,000 = $70,000. Subtracting the $40,000 annual cost gives a net benefit of $30,000, so the control is cost-justified.",
    "trap": "The $70,000 figure is tempting because it is the raw ALE reduction, but it ignores the annual cost of the control.",
    "hook": "Benefit is the drop in ALE minus the cost of the control.",
@@ -15485,11 +15728,11 @@
    "stem": "After a remediation project, an analyst must report the risk that remains for a payment application once MFA, WAF rules, and encryption are in place. Which term describes this?",
    "options": [
     "Inherent risk",
-    "Residual risk",
     "Control risk",
+    "Residual risk",
     "Risk appetite"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Residual risk is what remains after controls have been applied. Inherent risk is the level before any controls are considered.",
    "trap": "Inherent risk is tempting because it is the other commonly cited risk value, but it describes risk before controls, not after.",
    "hook": "Residual is what is left after the controls.",
@@ -15675,10 +15918,10 @@
    "options": [
     "$400,000",
     "$250,000",
-    "$310,000",
-    "$160,000"
+    "$160,000",
+    "$310,000"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "The reduction in ALE is $400,000 − $150,000 = $250,000. Subtracting the $90,000 annual cost gives a net benefit of $160,000.",
    "trap": "$250,000 is tempting because it is the raw ALE reduction, but it ignores the yearly cost of the control.",
    "hook": "Risk reduced minus cost spent equals value earned.",
@@ -15701,11 +15944,11 @@
    "stem": "A development team needs to keep a vendor-supplied application running that only supports TLS 1.0 on TCP 443. The security policy requires TLS 1.2 or higher. The CISO approves a time-limited, documented deviation from the policy with compensating controls and a remediation deadline. What is this approval BEST called?",
    "options": [
     "A risk transfer",
-    "A risk avoidance decision",
     "An exception",
+    "A risk avoidance decision",
     "An exemption"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "An exception is a temporary, approved deviation from a policy requirement that the organization is otherwise subject to, usually with compensating controls and an expiry. An exemption removes a system or group from a requirement's scope altogether, which is not the case here.",
    "trap": "Exemption is tempting because both terms describe policy relief, but an exemption is a scope-based removal rather than a time-bound deviation with remediation.",
    "hook": "Exception: you owe it, but may pay late.",
@@ -15727,12 +15970,12 @@
    "style": "Scenario",
    "stem": "A security analyst reviews a risk register and finds the entry: 'Risk: Loss of availability for the public marketing site. Likelihood: Low. Impact: Low. Mitigation cost: $60,000/yr. Decision: Do nothing, review annually, owner = VP Marketing.' Which strategy does this entry reflect?",
    "options": [
-    "Transfer",
     "Acceptance",
+    "Transfer",
     "Mitigation",
     "Avoidance"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Choosing not to add controls because the risk is low and cost of treatment exceeds benefit, while documenting an owner and review, is risk acceptance. Nothing is shifted, removed or reduced.",
    "trap": "Mitigation might seem right because the risk is tracked and reviewed, but tracking alone does not reduce likelihood or impact.",
    "hook": "Know it, own it, watch it.",
@@ -15754,12 +15997,12 @@
    "style": "Judgment",
    "stem": "An organization is negotiating a contract with a managed security service provider. Leadership wants the provider to bear financial penalties if a breach is caused by the provider's failure to follow agreed controls. Which contract element BEST supports this transfer-oriented goal?",
    "options": [
-    "An indemnification clause combined with defined SLAs and liability terms",
     "A statement of work listing the provider's staff names",
     "A right-to-audit clause with no liability language",
+    "An indemnification clause combined with defined SLAs and liability terms",
     "A nondisclosure agreement covering all shared documents"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Indemnification and liability terms allocate financial responsibility to the provider, which is how contracts transfer loss. A right-to-audit clause supports assurance but does not shift loss.",
    "trap": "Right-to-audit seems strong for risk, but it only lets you verify controls rather than move financial liability.",
    "hook": "To transfer loss, put it in the liability clause.",
@@ -15836,11 +16079,11 @@
    "stem": "A company's cyber insurance renewal questionnaire asks whether EDR is deployed on all endpoints. Asset inventory shows 1,200 endpoints, but the EDR console reports 1,020 agents checking in. The CISO is asked to sign the attestation. What is the BEST action?",
    "options": [
     "Ask the insurer to waive the EDR requirement without disclosure",
-    "Remove the 180 endpoints from the inventory so the numbers match",
     "Remediate or document the 180-endpoint gap and answer the questionnaire accurately",
+    "Remove the 180 endpoints from the inventory so the numbers match",
     "Sign the attestation as written, since most endpoints are covered"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Accurate representation is essential because material misstatements can void coverage. Fixing or disclosing the gap protects the transfer benefit; altering inventory hides the problem.",
    "trap": "Signing because most endpoints are covered is tempting, but a misrepresentation can lead to claim denial.",
    "hook": "Insurance runs on honest answers.",
@@ -15971,11 +16214,11 @@
    "stem": "Which statement correctly distinguishes MTBF from MTTR?",
    "options": [
     "MTBF defines the maximum acceptable data loss, while MTTR defines the maximum acceptable downtime",
-    "MTBF measures the average time between failures of a repairable system, while MTTR measures the average time needed to restore it after a failure",
     "MTBF applies only to software, while MTTR applies only to hardware",
-    "MTBF measures the average time to restore a system, while MTTR measures the average time between failures"
+    "MTBF measures the average time to restore a system, while MTTR measures the average time between failures",
+    "MTBF measures the average time between failures of a repairable system, while MTTR measures the average time needed to restore it after a failure"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "MTBF is a reliability metric (uptime between failures), and MTTR is a maintainability metric (time to repair). The swapped definition is a common mix-up, and the RPO/RTO definitions describe different objectives.",
    "trap": "The swapped definition is tempting because both acronyms start with 'mean time' and are easy to reverse.",
    "hook": "MTBF = how long it runs; MTTR = how long it takes to fix.",
@@ -16107,10 +16350,10 @@
    "options": [
     "90%",
     "99.5%",
-    "98%",
-    "95%"
+    "95%",
+    "98%"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "950 / (950 + 50) = 950 / 1000 = 0.95, or 95%. The other values result from miscalculating the denominator or using only MTTR.",
    "trap": "Some candidates compute 1 - (50/500) or misuse the denominator and land on 90%.",
    "hook": "Uptime divided by uptime plus repair.",
@@ -16187,11 +16430,11 @@
    "stem": "A SaaS provider's analyst finds that the customer billing system and the internal wiki are both currently assigned the same recovery tier. Interviews show billing outages cost $40,000 per hour in lost revenue, while wiki outages cause minor inconvenience. What should the analyst do FIRST?",
    "options": [
     "Lower the billing RPO target to match the wiki",
-    "Wait until the next annual penetration test to revisit the tiers",
     "Re-evaluate the tiers using BIA impact data and assign billing a shorter RTO and higher priority",
+    "Wait until the next annual penetration test to revisit the tiers",
     "Move the wiki to the highest tier to match billing"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Recovery tiers should reflect business impact quantified by the BIA, so billing warrants a stricter RTO and higher priority. Raising the wiki's tier wastes recovery resources, and delaying leaves a known mismatch.",
    "trap": "Raising the wiki to match billing feels safe, but it ignores prioritizing resources by impact.",
    "hook": "Spend recovery dollars where downtime costs dollars.",
@@ -16268,11 +16511,11 @@
    "stem": "During vendor selection for a managed SOC, the procurement lead discovers that the CISO's spouse is a minority owner of the highest-scoring bidder. What should happen FIRST?",
    "options": [
     "Require the vendor to sign a stricter NDA",
-    "Disclose the relationship and have the CISO recused from the evaluation and selection decision",
     "Disqualify all other bidders to avoid a protest",
-    "Proceed because the vendor scored highest on objective criteria"
+    "Proceed because the vendor scored highest on objective criteria",
+    "Disclose the relationship and have the CISO recused from the evaluation and selection decision"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "A conflict of interest must be disclosed and the conflicted person removed from the decision to preserve impartiality. Strong scores do not remove the appearance or risk of bias, and an NDA addresses confidentiality, not conflict of interest.",
    "trap": "Proceeding on the objective score is tempting because the numbers look fair, but the conflict still taints the process.",
    "hook": "Conflict found? Disclose and recuse.",
@@ -16295,11 +16538,11 @@
    "stem": "A security analyst reviewing a prospective cloud vendor receives a SOC 2 Type I report. The vendor will process regulated data for three years. Which limitation of this report should the analyst raise?",
    "options": [
     "It cannot be shared with customers under any circumstances",
+    "It only evaluates control design at a single point in time, not operating effectiveness over a period",
     "It validates only physical security of the data center",
-    "It covers only financial reporting controls",
-    "It only evaluates control design at a single point in time, not operating effectiveness over a period"
+    "It covers only financial reporting controls"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "A SOC 2 Type I report assesses the suitability of control design at a specific date, whereas Type II tests operating effectiveness over a period. Type I is not limited to physical controls or financial reporting.",
    "trap": "Candidates assume any SOC 2 report proves controls work over time, but only Type II tests that.",
    "hook": "Type I is a snapshot; Type II is a film.",
@@ -16322,11 +16565,11 @@
    "stem": "A firm is evaluating a new vendor and sends a spreadsheet of several hundred questions about the vendor's policies, encryption, incident response, and subcontractors. Which term describes this document?",
    "options": [
     "Business partnership agreement",
-    "Security questionnaire used for due diligence",
     "Memorandum of understanding",
+    "Security questionnaire used for due diligence",
     "Rules of engagement"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Vendor security questionnaires are a standard due diligence tool for assessing a third party's controls before and during the relationship. An MOU states intent between parties, and rules of engagement define penetration test scope.",
    "trap": "Rules of engagement sounds like a formal assessment document, but it governs pen test boundaries, not vendor evaluation.",
    "hook": "Questionnaire first, contract second.",
@@ -16348,12 +16591,12 @@
    "style": "Scenario",
    "stem": "An organization's build server pulls an open-source library during compilation. Output from a dependency scan shows:\n\n$ npm audit\nlogger-utils  <2.4.1\nSeverity: critical\nRemote code execution - https://github.com/advisories/GHSA-xxxx\nfix available via npm update\n\nThe library is a transitive dependency of a commercial vendor SDK. Which artifact would BEST help the team quickly identify every product affected by components like this?",
    "options": [
+    "A software bill of materials (SBOM)",
     "A business impact analysis",
     "A data flow diagram of the finance network",
-    "A software bill of materials (SBOM)",
     "A service-level agreement"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "An SBOM lists the components and dependencies in software, letting teams map vulnerable libraries to affected products. A BIA prioritizes business functions and does not enumerate software components.",
    "trap": "A data flow diagram seems helpful for tracing exposure, but it does not list software libraries.",
    "hook": "SBOM: the ingredients label for software.",
@@ -16456,12 +16699,12 @@
    "style": "Scenario",
    "stem": "A retailer's vendor risk team found that a payment gateway provider uses a fourth-party hosting company in another country. The retailer has no contract with that hosting company. What risk does this BEST illustrate?",
    "options": [
-    "Fourth-party risk that must be addressed through flow-down requirements in the gateway contract",
     "Shadow IT within the retailer's network",
     "Insider threat from the retailer's employees",
+    "Fourth-party risk that must be addressed through flow-down requirements in the gateway contract",
     "Zero-day exposure in the retailer's firewall"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Subcontractors of a vendor create fourth-party risk, which the retailer manages by requiring the primary vendor to flow down security obligations and disclose subprocessors. Shadow IT refers to unapproved internal technology use, not vendor subcontractors.",
    "trap": "Shadow IT is tempting because the hosting is unmanaged by the retailer, but it was chosen by the vendor, not retailer staff.",
    "hook": "Your vendor's vendor is still your risk.",
@@ -16485,10 +16728,10 @@
    "options": [
     "Select the cheaper vendor and plan to accept the audit refusal",
     "Select by coin flip since the control scores are equal",
-    "Select the vendor that accepts audit rights and has an independent certification, weighing risk alongside cost",
-    "Select neither and build every service in-house"
+    "Select neither and build every service in-house",
+    "Select the vendor that accepts audit rights and has an independent certification, weighing risk alongside cost"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Risk-based selection weighs cost against transparency, certification, and contractual oversight; refusing audit rights removes a key assurance mechanism. Cost alone should not outweigh missing oversight for sensitive services.",
    "trap": "The lower price is tempting when scores are equal, but it hides the loss of verification ability.",
    "hook": "Cheap but unauditable is costly later.",
@@ -16511,11 +16754,11 @@
    "stem": "A vendor's contract is being renewed. The risk team wants a document that details how quickly the vendor must notify the company of a security incident, such as within 24 hours of confirmation. Where should this requirement BEST be specified?",
    "options": [
     "In the vendor's public website privacy banner",
+    "In the contract's security and incident notification terms",
     "In the customer's acceptable use policy for employees",
-    "In an internal wiki page maintained by the vendor's help desk",
-    "In the contract's security and incident notification terms"
+    "In an internal wiki page maintained by the vendor's help desk"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Binding notification timelines must be written into the contract so they are enforceable. Internal vendor documents and the customer's own AUP do not create enforceable obligations on the vendor.",
    "trap": "The customer's AUP seems relevant since it is a policy document, but it governs the customer's users, not the vendor.",
    "hook": "If it isn't in the contract, it isn't enforceable.",
@@ -16592,11 +16835,11 @@
    "stem": "A security consultant is about to receive network diagrams and firewall rule exports from a prospective client before any contract is signed. The client wants to ensure this information is not disclosed to third parties. Which document should be executed FIRST?",
    "options": [
     "Service level agreement (SLA)",
-    "Non-disclosure agreement (NDA)",
     "Statement of work (SOW)",
-    "Master service agreement (MSA)"
+    "Master service agreement (MSA)",
+    "Non-disclosure agreement (NDA)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "An NDA legally restricts disclosure of confidential information and is typically signed before sensitive details are shared. An MSA or SOW governs the commercial and work terms and can be negotiated afterward.",
    "trap": "The MSA is tempting because it is the main contract, but it is not needed to protect information shared during pre-contract discussions.",
    "hook": "Secrets before scope: sign the NDA first.",
@@ -16673,11 +16916,11 @@
    "stem": "Two government agencies agree to share threat intelligence indicators. They want a formal, documented statement of each party's responsibilities and the expected actions, but they do not need financial terms or a strictly enforceable contract. Which document BEST fits?",
    "options": [
     "Work order (WO)",
-    "Master service agreement (MSA)",
     "Memorandum of understanding (MOU)",
+    "Master service agreement (MSA)",
     "Service level agreement (SLA)"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "An MOU records mutual intent and general responsibilities, often between organizations without a commercial relationship, and is typically less binding. An SLA would focus on measurable service levels and remedies, which the agencies do not need.",
    "trap": "The SLA appeals to those who think any documented service exchange requires measurable targets.",
    "hook": "MOU: we agree on the direction, not the dollars.",
@@ -16701,10 +16944,10 @@
    "options": [
     "Service level agreement (SLA)",
     "Non-disclosure agreement (NDA)",
-    "Statement of work (SOW)",
-    "Business partners agreement (BPA)"
+    "Business partners agreement (BPA)",
+    "Statement of work (SOW)"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "A BPA governs the relationship between business partners, including their roles, financial arrangements, and responsibilities. An SOW only describes work for a specific project and does not establish the partnership structure.",
    "trap": "The SOW is tempting because it lists duties, but it covers a project and not the partnership itself.",
    "hook": "BPA: who owns, who owes, who decides.",
@@ -16727,11 +16970,11 @@
    "stem": "A SaaS vendor's quarterly report shows its help desk responded to priority-1 tickets in an average of 6 hours. The contract requires a 1-hour response. The customer wants to use the contract to demand remediation. Which document should the customer review FIRST?",
    "options": [
     "The memorandum of understanding (MOU)",
-    "The service level agreement (SLA)",
     "The non-disclosure agreement (NDA)",
-    "The business partners agreement (BPA)"
+    "The business partners agreement (BPA)",
+    "The service level agreement (SLA)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "The SLA contains the response-time commitments and the remedies or escalation paths for missing them. An MOU is generally non-binding and would not hold the vendor to a 1-hour metric.",
    "trap": "The MOU is tempting because it also documents a relationship, but it rarely carries enforceable performance metrics.",
    "hook": "Missed the metric? Open the SLA.",
@@ -16809,10 +17052,10 @@
    "options": [
     "Statement of work (SOW)",
     "Non-disclosure agreement (NDA)",
-    "Memorandum of understanding (MOU)",
-    "Master service agreement (MSA)"
+    "Master service agreement (MSA)",
+    "Memorandum of understanding (MOU)"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "An MSA sets reusable commercial and legal terms so that later projects need only a new SOW or WO. An SOW would need to be rewritten with these terms for each project, which defeats the goal.",
    "trap": "The SOW is tempting because it is tied to the specific MSSP service, but it is not meant to carry general terms for future work.",
    "hook": "One MSA, many SOWs.",
@@ -16834,12 +17077,12 @@
    "style": "Scenario",
    "stem": "A vendor risk analyst reviewing a cloud provider's contract finds this clause: \"Provider shall restore service within 4 hours of a Severity 1 outage; failure to do so entitles Customer to a 15% fee credit.\" Which element of the agreement does this clause represent?",
    "options": [
+    "A service level objective with a defined remedy, typical of an SLA",
     "A project deliverable schedule, typical of a SOW",
     "A confidentiality restriction, typical of an NDA",
-    "A service level objective with a defined remedy, typical of an SLA",
     "A partnership profit-sharing term, typical of a BPA"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "A restoration time with a financial remedy is a classic SLA term. A SOW lists deliverables and schedules for a project, but does not usually define ongoing service targets and credits.",
    "trap": "The SOW option tempts because it also contains timelines, but those are project milestones rather than ongoing service commitments.",
    "hook": "Time target plus credit equals SLA.",
@@ -16863,10 +17106,10 @@
    "options": [
     "General payment, liability, and dispute terms applicable to all future engagements",
     "Perpetual restrictions on discussing any information learned during the engagement",
-    "Scan scope, testing schedule, deliverables, and acceptance criteria",
-    "Ownership percentages and profit distribution between the two firms"
+    "Ownership percentages and profit distribution between the two firms",
+    "Scan scope, testing schedule, deliverables, and acceptance criteria"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "A SOW describes the specifics of a single project such as scope, schedule, deliverables, and how completion is accepted. General payment and liability terms belong in an MSA, and confidentiality restrictions belong in an NDA.",
    "trap": "The general terms option is tempting because those items appear in contracts, but they belong in the MSA that sits above the SOW.",
    "hook": "SOW answers: what, when, and done how?",
@@ -16890,10 +17133,10 @@
    "options": [
     "Non-disclosure agreement",
     "Service level agreement",
-    "Memorandum of understanding",
-    "Rules of engagement"
+    "Rules of engagement",
+    "Memorandum of understanding"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Rules of engagement define scope, timing, allowed and prohibited techniques, and contacts for a test. An SLA covers service performance targets, not testing boundaries.",
    "trap": "Service level agreement is tempting because it is a vendor contract, but it governs performance metrics rather than testing limits.",
    "hook": "Rules of engagement draw the lines before the first packet is sent.",
@@ -16915,12 +17158,12 @@
    "style": "Judgment",
    "stem": "During an authorized external penetration test, the tester discovers that a server at 203.0.113.50 is exploitable. The server is not listed in the signed scope, but it appears to belong to the same organization. What should the tester do FIRST?",
    "options": [
-    "Stop and notify the designated client contact for scope clarification",
     "Run a passive scan only and add the server to the final report as in scope",
+    "Stop and notify the designated client contact for scope clarification",
     "Exploit the server to demonstrate impact and report it afterward",
     "Ignore the server and omit it from all reporting"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Testing outside the documented scope is unauthorized, so the tester must pause and get written clarification or an amendment. Passive scanning still touches an unauthorized asset and does not resolve the authority question.",
    "trap": "Exploiting to show impact is tempting because it seems helpful, but it exceeds authorization and may involve assets the client does not own.",
    "hook": "Not in scope, not in play: ask first.",
@@ -16943,11 +17186,11 @@
    "stem": "A hosting provider supplies infrastructure for a payment application. The security team wants ongoing assurance that the provider maintains its controls between annual contract reviews. Which approach provides the BEST continuous vendor monitoring?",
    "options": [
     "Performing a vendor risk assessment only after an incident",
-    "Reviewing the provider's current third-party audit reports and security ratings on a recurring schedule",
     "Requiring a one-time questionnaire at onboarding only",
+    "Reviewing the provider's current third-party audit reports and security ratings on a recurring schedule",
     "Relying on the provider's marketing claims about security"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Recurring review of independent audit reports (such as SOC 2) and security ratings gives ongoing evidence of control health. A one-time questionnaire becomes stale and shows only a point-in-time view.",
    "trap": "The onboarding questionnaire is tempting because it is a formal due diligence step, but it is not ongoing monitoring.",
    "hook": "Vendor trust expires; re-verify on a schedule.",
@@ -17024,11 +17267,11 @@
    "stem": "A red team engagement is scheduled with an outside firm. The rules of engagement state testing may occur only from 22:00 to 04:00 and that any critical finding must be reported to the client within 2 hours. At 23:30 the testers find an unauthenticated remote code execution flaw on an in-scope server. What should they do?",
    "options": [
     "Publish the finding to a vulnerability database to speed remediation",
-    "Pivot to out-of-scope networks to determine the full blast radius",
     "Notify the client's designated contact within the 2-hour window while continuing within the agreed scope",
+    "Pivot to out-of-scope networks to determine the full blast radius",
     "Wait until the final report to disclose the finding"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The rules of engagement set the reporting timeline for critical findings, so the testers must follow it and remain within scope. Pivoting beyond scope breaches the agreement.",
    "trap": "Waiting for the final report is tempting because it is the normal deliverable, but it ignores the stated critical-finding notification requirement.",
    "hook": "Critical finding? Call the contact, keep to the contract.",
@@ -17050,12 +17293,12 @@
    "style": "Comparison",
    "stem": "A company wants a vendor agreement that specifies measurable uptime of 99.9 percent and defines credits if the vendor misses it. Which document is MOST appropriate?",
    "options": [
-    "Business partners agreement",
     "Service level agreement",
+    "Business partners agreement",
     "Statement of work",
     "Acceptable use policy"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "An SLA defines measurable service targets and remedies such as credits for missed targets. A statement of work describes tasks and deliverables but is not primarily the performance-metric instrument.",
    "trap": "Statement of work is tempting because it is part of the contract package, but it scopes work rather than setting uptime metrics and penalties.",
    "hook": "SLA: the numbers and the penalties.",
@@ -17078,11 +17321,11 @@
    "stem": "Before granting a new SaaS provider access to employee personal data, the security team wants to evaluate the provider's security posture and identify gaps. Which activity should occur FIRST?",
    "options": [
     "Request that the vendor sign an NDA only",
-    "Conduct a vendor risk assessment as part of due diligence",
     "Sign the contract and assess the vendor after go-live",
+    "Conduct a vendor risk assessment as part of due diligence",
     "Grant temporary access to a test group for evaluation"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Due diligence through a vendor risk assessment should precede onboarding so gaps can be addressed or the vendor rejected. An NDA protects confidentiality but does not evaluate security.",
    "trap": "An NDA is tempting because it is a standard onboarding step, but it does not measure the vendor's controls.",
    "hook": "Assess before you onboard.",
@@ -17132,11 +17375,11 @@
    "stem": "Which statement BEST distinguishes a master service agreement (MSA) from a statement of work (SOW)?",
    "options": [
     "An MSA is a verbal understanding, while an SOW must be notarized",
-    "An MSA applies only to employees, while an SOW applies only to vendors",
     "An MSA sets the general governing terms, while an SOW defines the specific tasks, deliverables and timelines for a project",
+    "An MSA applies only to employees, while an SOW applies only to vendors",
     "An MSA lists technical test targets, while an SOW sets general legal terms"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The MSA establishes the overarching terms so individual projects can be added through SOWs that detail the work. The reversed description is wrong because specific deliverables belong in the SOW.",
    "trap": "The reversed option is tempting because both documents sound similar and candidates mix up general versus specific.",
    "hook": "MSA is the umbrella; SOW is the raindrop.",
@@ -17158,12 +17401,12 @@
    "style": "Process",
    "stem": "A vendor's contract expires and the relationship ends. The vendor still has a VPN account, an API key and a copy of exported configuration files. Which action BEST reduces the remaining risk?",
    "options": [
-    "Execute the offboarding process: revoke accounts and keys, and obtain certified return or destruction of data",
     "Wait for the vendor to contact the company if access is needed",
+    "Execute the offboarding process: revoke accounts and keys, and obtain certified return or destruction of data",
     "Leave the accounts disabled but keep the API key active for convenience",
     "Ask the vendor to promise verbally that it will delete the files"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Offboarding should remove all access and confirm data return or destruction under the contract terms. A verbal promise provides no verifiable assurance.",
    "trap": "The verbal promise is tempting because it seems cooperative, but it creates no evidence or enforceable control.",
    "hook": "Ending a contract means ending access.",
@@ -17194,6 +17437,600 @@
    "explanation": "Written authorization from someone with authority over the systems protects both parties legally and defines what is permitted. A help desk technician typically lacks authority to approve testing.",
    "trap": "Verbal approval is tempting because it is quick, but it lacks documentation and the approver may have no authority.",
    "hook": "No signature, no scan.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0084",
+   "domain": 5,
+   "topic": "Compliance",
+   "tags": [
+    "Compliance"
+   ],
+   "style": "Scenario",
+   "stem": "A healthcare provider's SIEM alert shows the following: 'Jan 14 02:13:44 fileserver01 smbd: user=svc_backup read \\\\fs01\\phi\\patients_2024.csv bytes=48211904 dst=203.0.113.77'. The investigation confirms that unencrypted protected health information (PHI) of 12,000 patients was exfiltrated. Which action is MOST important to meet the organization's compliance obligations?",
+   "options": [
+    "Notify regulators and affected individuals within the timeframes required by the applicable breach notification rules",
+    "Notify only the cyber insurance carrier, because it will handle regulator communication on the organization's behalf",
+    "Wait until the forensic report is complete and legal counsel has approved before telling anyone outside the company",
+    "Rotate the svc_backup credentials and consider the matter closed once the account is secured"
+   ],
+   "answer": 0,
+   "explanation": "Confirmed exposure of PHI triggers statutory breach notification duties with fixed deadlines, so regulators and affected individuals must be notified on time. Rotating credentials is a necessary containment step but does not satisfy legal reporting obligations.",
+   "trap": "Rotating the credentials feels like the complete fix, but containment does not discharge the legal duty to report.",
+   "hook": "Contain the breach, but the clock for notification keeps running.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0085",
+   "domain": 5,
+   "topic": "Compliance",
+   "tags": [
+    "Compliance"
+   ],
+   "style": "Definition",
+   "stem": "A company that processes payment cards fails a scan by its acquiring bank and is found to be storing full track data after authorization. Which contractual consequence is the MOST likely result?",
+   "options": [
+    "Automatic revocation of the company's ISO 27001 certificate by the card brands",
+    "A mandatory public apology issued by the PCI Security Standards Council on the company's behalf",
+    "Fines from the card brands passed through the acquirer, and possible loss of the ability to process card payments",
+    "Criminal prosecution of the company's CISO under PCI DSS, which is a federal statute"
+   ],
+   "answer": 2,
+   "explanation": "PCI DSS is enforced through contracts with the acquirer and card brands, so noncompliance leads to fines, higher fees, and potentially losing the right to process cards. It is not a statute, so criminal prosecution under PCI DSS itself is not the mechanism.",
+   "trap": "People pick criminal prosecution because they assume PCI DSS is law, but it is an industry contractual standard.",
+   "hook": "PCI DSS is enforced by contract, not by courts.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0086",
+   "domain": 5,
+   "topic": "Compliance",
+   "tags": [
+    "Compliance"
+   ],
+   "style": "Scenario",
+   "stem": "A SaaS vendor's customer contract includes a clause requiring notification of any security incident affecting customer data within 72 hours, with service credits and a termination right for violations. The vendor detects an incident on Monday at 09:00 but waits until Friday to notify while it investigates scope. What is the MOST direct impact of this decision?",
+   "options": [
+    "No impact, because notification timelines only apply after the investigation is finished",
+    "Loss of the vendor's professional license, because notification delays always revoke licensure",
+    "Breach of contract, exposing the vendor to service credits, possible customer termination, and reputational harm",
+    "A regulatory sanction automatically imposed by the contract's signing authority"
+   ],
+   "answer": 2,
+   "explanation": "Missing a contractual notification window is a breach of the agreement and triggers the remedies it specifies, such as credits and termination. Regulatory sanctions come from regulators, not from a contract clause.",
+   "trap": "The idea that timelines start after investigation completes is tempting because teams want accurate facts first, but contract clocks usually start at detection or awareness.",
+   "hook": "Late notice is a breach, even if the facts are incomplete.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0087",
+   "domain": 5,
+   "topic": "Compliance",
+   "tags": [
+    "Compliance"
+   ],
+   "style": "Comparison",
+   "stem": "A financial services firm receives a regulator's finding that it failed to retain audit logs for the required period. Which statement BEST distinguishes a fine from a sanction in this context?",
+   "options": [
+    "A fine is imposed only by customers, while sanctions are imposed only by courts",
+    "A fine is a voluntary payment to improve reputation, while a sanction is a mandatory audit",
+    "A fine and a sanction are identical terms, and neither can involve restrictions on business operations",
+    "A fine is a monetary penalty, while sanctions can also include non-monetary restrictions such as operating limits or suspension of activities"
+   ],
+   "answer": 3,
+   "explanation": "Fines are monetary, whereas sanctions are a broader category of penalties that may include restrictions, suspensions, or license consequences. Treating them as identical overlooks the operational limits regulators can impose.",
+   "trap": "Saying they are identical is tempting because both are penalties for noncompliance, but sanctions extend beyond money.",
+   "hook": "Fines hit the wallet; sanctions can hit the business.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0088",
+   "domain": 5,
+   "topic": "Compliance",
+   "tags": [
+    "Compliance"
+   ],
+   "style": "Judgment",
+   "stem": "After a publicly disclosed data breach caused by an unpatched web server, a retailer's compliance officer must prioritize remediation of the damage. Which impact is the HARDEST to quantify and recover from?",
+   "options": [
+    "The cost of the forensic firm hired to investigate the incident",
+    "Reputational damage leading to loss of customer trust and future revenue",
+    "Regulatory fines already assessed and published in a final order",
+    "Replacement cost of the compromised web server hardware"
+   ],
+   "answer": 1,
+   "explanation": "Reputational damage affects long-term customer trust and revenue and is difficult to measure or reverse. Forensic fees, assessed fines, and hardware replacement are discrete, known costs.",
+   "trap": "Regulatory fines seem the worst outcome because they are visible and large, but they are a fixed amount, unlike the open-ended loss of trust.",
+   "hook": "Fines have a number; trust does not.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0089",
+   "domain": 5,
+   "topic": "Compliance monitoring",
+   "tags": [
+    "Compliance monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "A company stores cardholder data and must show its payment processor that required PCI DSS controls are in place. The compliance team completes a Self-Assessment Questionnaire and an executive signs a statement confirming the answers are accurate. Which compliance concept does the signed statement represent?",
+   "options": [
+    "Attestation",
+    "Vulnerability scan",
+    "Right-to-audit clause",
+    "Penetration test"
+   ],
+   "answer": 0,
+   "explanation": "Attestation is a formal, signed declaration by a responsible party that controls are in place and statements are accurate. A right-to-audit clause is a contract term allowing a party to inspect another, not a signed assertion of compliance.",
+   "trap": "Right-to-audit clause is tempting because it appears in compliance and vendor contexts, but it grants inspection rights rather than asserting compliance.",
+   "hook": "Attestation: sign it and own it.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0090",
+   "domain": 5,
+   "topic": "Compliance monitoring",
+   "tags": [
+    "Compliance monitoring"
+   ],
+   "style": "Comparison",
+   "stem": "A security analyst reviews a vendor's SOC 2 Type II report and notes that the auditor tested controls over a six-month period and found them operating effectively. Which type of monitoring does this report BEST represent?",
+   "options": [
+    "Continuous automated monitoring performed by a SIEM",
+    "Self-attestation completed by the vendor's management",
+    "External monitoring performed by an independent third party",
+    "Internal monitoring performed by the vendor's own staff"
+   ],
+   "answer": 2,
+   "explanation": "A SOC 2 report is produced by an independent CPA firm, making it external assurance over a period of time. Self-attestation is wrong because it is prepared by the organization itself without independent testing.",
+   "trap": "Self-attestation is tempting because the vendor supplies the report, but the testing and opinion come from an independent auditor.",
+   "hook": "Independent auditor, independent assurance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0091",
+   "domain": 5,
+   "topic": "Compliance monitoring",
+   "tags": [
+    "Compliance monitoring"
+   ],
+   "style": "Scenario",
+   "stem": "An organization's policy requires all Linux servers to disable SSH root login. An auditor asks for ongoing proof of compliance across 400 servers. A scheduled job runs the following check and sends results to a central dashboard:\n\ngrep -E '^PermitRootLogin' /etc/ssh/sshd_config\n\nWhich approach does this represent?",
+   "options": [
+    "Automated compliance monitoring that provides continuous evidence collection",
+    "Manual compliance monitoring that depends on administrator reviews",
+    "Penetration testing of the SSH service",
+    "Change management approval for configuration drift"
+   ],
+   "answer": 0,
+   "explanation": "A scheduled script that checks a configuration setting and reports centrally is automated compliance monitoring, producing repeatable evidence for auditors. It is not penetration testing because it only reads configuration and does not attempt exploitation.",
+   "trap": "Penetration testing is tempting because it involves SSH security, but nothing here simulates an attack.",
+   "hook": "Script it, schedule it, show the evidence.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0092",
+   "domain": 5,
+   "topic": "Compliance monitoring",
+   "tags": [
+    "Compliance monitoring"
+   ],
+   "style": "Definition",
+   "stem": "After a data breach, regulators investigate whether the company's leadership acted responsibly. The company shows it had a current risk assessment, funded a security program, and reviewed incident reports regularly, yet an unforeseen zero-day was exploited. Which concept BEST describes the leadership's defense?",
+   "options": [
+    "Non-repudiation, meaning the attacker cannot deny the action",
+    "Due care, meaning they took reasonable ongoing actions to protect assets",
+    "Due diligence, meaning they only researched risks before acquiring the system",
+    "Risk transference, meaning liability moved to an insurer"
+   ],
+   "answer": 1,
+   "explanation": "Due care is acting on and maintaining reasonable protective measures, which is what the evidence shows. Due diligence is the investigation and research performed before decisions, and the scenario emphasizes ongoing operation of controls.",
+   "trap": "Due diligence is tempting because the risk assessment looks like research, but the defense centers on continuing protective action.",
+   "hook": "Diligence investigates; care operates.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0093",
+   "domain": 5,
+   "topic": "Compliance monitoring",
+   "tags": [
+    "Compliance monitoring"
+   ],
+   "style": "Judgment",
+   "stem": "Before signing a contract with a cloud provider that will process regulated customer data, which action should the security team take FIRST to perform due diligence?",
+   "options": [
+    "Require the provider's staff to sign the company's acceptable use policy",
+    "Migrate a pilot workload and monitor it for thirty days",
+    "Schedule an unannounced vulnerability scan of the provider's network",
+    "Review the provider's independent audit reports and certifications against the company's requirements"
+   ],
+   "answer": 3,
+   "explanation": "Due diligence before engagement means evaluating the provider's assurance evidence such as SOC 2 reports or ISO 27001 certificates. Scanning the provider's network without permission is unauthorized and typically prohibited by the provider's terms.",
+   "trap": "The unannounced scan is tempting as hands-on verification, but scanning a third party's infrastructure without authorization is improper.",
+   "hook": "Check their proof before you sign.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0094",
+   "domain": 5,
+   "topic": "Privacy",
+   "tags": [
+    "Privacy"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company uses a third-party cloud email marketing platform to send promotions. The retailer decides which customer data is collected, why it is used, and how long it is kept. The platform only stores and sends messages on the retailer's documented instructions. Under GDPR terminology, how should the parties be classified?",
+   "options": [
+    "Both are joint data subjects because customer records pass between them",
+    "The retailer is the data processor and the marketing platform is the data controller",
+    "The retailer is the data controller and the marketing platform is the data processor",
+    "The retailer is the data custodian and the platform is the data steward, which are the GDPR legal roles"
+   ],
+   "answer": 2,
+   "explanation": "The controller determines the purposes and means of processing, while the processor acts only on the controller's documented instructions. Reversing the roles is wrong because the platform does not decide why or how the data is used.",
+   "trap": "Candidates pick the reversed roles because the platform holds and handles the data, but holding data does not make it the decision-maker.",
+   "hook": "Controller commands, processor complies.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0095",
+   "domain": 5,
+   "topic": "Privacy",
+   "tags": [
+    "Privacy"
+   ],
+   "style": "Definition",
+   "stem": "A customer emails a company's privacy mailbox: 'Please delete all personal data you hold about me and stop using it.' The company has no legal obligation to retain the data and no overriding legitimate ground to keep it. Which privacy concept is the customer exercising?",
+   "options": [
+    "The right to be forgotten (right to erasure)",
+    "The right to data portability",
+    "The right to restrict anonymization of records",
+    "The right of access to a subject access report"
+   ],
+   "answer": 0,
+   "explanation": "The right to erasure, commonly called the right to be forgotten, lets a data subject request deletion when no valid retention basis exists. Portability is wrong because it concerns receiving data in a reusable format, not deleting it.",
+   "trap": "Portability is tempting because it also involves a data subject request about their data, but it provides a copy rather than deletion.",
+   "hook": "Forgotten means deleted, not exported.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0096",
+   "domain": 5,
+   "topic": "Privacy",
+   "tags": [
+    "Privacy"
+   ],
+   "style": "Process",
+   "stem": "A European customer submits a verified erasure request. The security analyst finds the customer's data in the production CRM database, a nightly backup set, and a data warehouse used for analytics. No legal hold or retention obligation applies. What should the analyst do FIRST?",
+   "options": [
+    "Move the customer's record to an archive tier so it is no longer visible to staff",
+    "Delete the record from the production CRM only, since backups are outside the scope of privacy requests",
+    "Reply that erasure is impossible because the data is stored in backups",
+    "Locate all systems and processors holding the customer's data, then delete or irreversibly de-identify it according to the documented procedure"
+   ],
+   "answer": 3,
+   "explanation": "Erasure must cover all copies and any processors, so the data must first be located through data mapping or inventory and then removed under a defined process. Deleting only from production is wrong because it leaves personal data elsewhere in the organization.",
+   "trap": "Deleting from production alone feels like completion since it is the visible system, but it ignores copies in other stores.",
+   "hook": "Find every copy before you say it's gone.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0097",
+   "domain": 5,
+   "topic": "Privacy",
+   "tags": [
+    "Privacy"
+   ],
+   "style": "Comparison",
+   "stem": "Which statement BEST distinguishes a data subject from a data owner in a privacy and governance program?",
+   "options": [
+    "The data subject is the third party that processes data, while the data owner is the regulator that oversees it",
+    "The data subject is the individual the personal data describes, while the data owner is the accountable role within the organization for a data set's classification and use",
+    "The data subject is the employee who administers the database, while the data owner is the customer whose data it describes",
+    "The data subject and data owner are the same role, differing only by the sensitivity of the data"
+   ],
+   "answer": 1,
+   "explanation": "A data subject is the identified or identifiable person the data relates to, while a data owner is an internal accountable role that sets classification and access rules. The administrator description is wrong because that describes a custodian, not a subject.",
+   "trap": "Candidates equate the owner with the individual the data belongs to, but in governance 'owner' means organizational accountability, not the person described.",
+   "hook": "Subject is the person in the data; owner is the boss of the data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0098",
+   "domain": 5,
+   "topic": "Privacy",
+   "tags": [
+    "Privacy"
+   ],
+   "style": "Judgment",
+   "stem": "A company's contract with a cloud analytics vendor lacks any terms about how the vendor handles personal data of EU residents. The vendor will process that data on the company's behalf. Which action is MOST appropriate before the vendor receives any data?",
+   "options": [
+    "Rely on the vendor's public marketing statement that it is secure and privacy friendly",
+    "Execute a data processing agreement that defines the processing instructions, security measures, subprocessor rules, and breach notification duties",
+    "Classify the vendor as the data controller so the company is relieved of GDPR obligations",
+    "Wait until a breach occurs, then negotiate liability terms with the vendor"
+   ],
+   "answer": 1,
+   "explanation": "GDPR requires a binding contract, usually a data processing agreement, between a controller and its processor covering instructions, security, subprocessors, and breach notice. Marketing claims are wrong because they are not enforceable and do not meet the contractual requirement.",
+   "trap": "Relying on the vendor's stated security posture seems reasonable for due diligence, but it creates no legal obligations for the processor.",
+   "hook": "No DPA, no data.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0099",
+   "domain": 5,
+   "topic": "Audits and assessments",
+   "tags": [
+    "Audits and assessments"
+   ],
+   "style": "Scenario",
+   "stem": "A retail company hires a third-party firm to test its security. The testers are given no network diagrams or credentials and must start by collecting public information such as DNS records, WHOIS data, job postings, and employee social media profiles. They have not sent any packets to the company's systems. Which type of penetration testing activity is being performed?",
+   "options": [
+    "Active reconnaissance",
+    "Integrated penetration testing",
+    "Defensive penetration testing",
+    "Passive reconnaissance"
+   ],
+   "answer": 3,
+   "explanation": "Gathering publicly available information without interacting directly with the target's systems is passive reconnaissance. Active reconnaissance involves directly probing the target, such as port scans, which has not occurred here.",
+   "trap": "Active reconnaissance is tempting because the testers are hired and working an engagement, but no traffic has been sent to the target.",
+   "hook": "No packets to the target means passive recon.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0100",
+   "domain": 5,
+   "topic": "Audits and assessments",
+   "tags": [
+    "Audits and assessments"
+   ],
+   "style": "Judgment",
+   "stem": "A hospital's board wants assurance about its security program that is free from influence by IT management and that can be shared with regulators and insurers. Which approach BEST meets this requirement?",
+   "options": [
+    "Commission an external independent assessment by a third-party firm",
+    "Ask the CISO to certify that controls are operating effectively",
+    "Have the internal audit team review controls using the IT department's self-assessment",
+    "Run an automated vulnerability scan and publish the summary report"
+   ],
+   "answer": 0,
+   "explanation": "An external independent assessment provides objectivity and credibility to outside parties because the assessor has no stake in the results. An internal audit team is more independent than the CISO but still lacks the external credibility regulators and insurers expect.",
+   "trap": "Internal audit seems right because it is independent of IT, but it is still part of the organization and carries less weight with outside parties.",
+   "hook": "Outside parties trust outside assessors.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0101",
+   "domain": 5,
+   "topic": "Audits and assessments",
+   "tags": [
+    "Audits and assessments"
+   ],
+   "style": "Scenario",
+   "stem": "During a penetration test, the testers' rules of engagement allow them to enter the data center. A tester follows an employee through a badge-controlled door without presenting credentials, then photographs the front of an unlocked server rack. Which type of penetration test does this activity represent?",
+   "options": [
+    "Passive reconnaissance only",
+    "Vulnerability scanning",
+    "Physical penetration testing",
+    "Defensive penetration testing"
+   ],
+   "answer": 2,
+   "explanation": "Tailgating through a badge-controlled door and accessing rack areas tests physical access controls, which is physical penetration testing. Defensive penetration testing focuses on evaluating the detection and response capabilities of the blue team rather than on bypassing physical barriers.",
+   "trap": "Defensive penetration testing is tempting because the test evaluates protective controls, but the term refers to testing the defenders' detection and response.",
+   "hook": "Tailgating through a door is physical testing.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0102",
+   "domain": 5,
+   "topic": "Audits and assessments",
+   "tags": [
+    "Audits and assessments"
+   ],
+   "style": "Comparison",
+   "stem": "A company wants a test in which the red team attacks while the blue team is told in advance that testing is occurring, and both teams share findings in real time so detections and defenses can be tuned during the exercise. Which penetration testing approach does this describe?",
+   "options": [
+    "Physical penetration testing",
+    "Passive reconnaissance",
+    "Offensive penetration testing",
+    "Integrated penetration testing"
+   ],
+   "answer": 3,
+   "explanation": "Integrated penetration testing combines offensive and defensive activity, with attackers and defenders collaborating to improve detection and response. Offensive penetration testing alone focuses on the attackers finding and exploiting weaknesses without that collaborative loop.",
+   "trap": "Offensive penetration testing is tempting because a red team is attacking, but it does not include real-time collaboration with defenders.",
+   "hook": "Integrated means red and blue work together.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0103",
+   "domain": 5,
+   "topic": "Audits and assessments",
+   "tags": [
+    "Audits and assessments"
+   ],
+   "style": "Scenario",
+   "stem": "An auditor reviewing an organization's quarterly access reviews finds that the same security manager both approves privileged access requests and performs the review of those approvals. Which audit finding BEST describes this condition?",
+   "options": [
+    "A failure of the penetration testing scope definition",
+    "A segregation of duties weakness in the access review process",
+    "A gap in passive reconnaissance coverage",
+    "An unauthorized external attestation"
+   ],
+   "answer": 1,
+   "explanation": "When one person both approves access and reviews those approvals, no independent check exists, which is a segregation of duties weakness. The other options relate to testing and attestation activities, not to conflicting responsibilities within a control process.",
+   "trap": "Candidates may pick a penetration-testing-related option because the topic is audits and assessments, but this is a control design issue found in an internal review.",
+   "hook": "Same person approves and reviews: separate the duties.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0104",
+   "domain": 5,
+   "topic": "Security awareness",
+   "tags": [
+    "Security awareness"
+   ],
+   "style": "Judgment",
+   "stem": "A security team runs a quarterly phishing simulation. The report shows 18% of 400 employees clicked the link and 4% submitted credentials on the fake login page. Only 6% used the 'Report Phish' button. Last quarter the click rate was 22% and the report rate was 5%. Which metric trend BEST indicates that the awareness program is improving the organization's real-world detection capability?",
+   "options": [
+    "A rising report rate alongside a falling click rate over successive campaigns",
+    "The percentage of users who submitted credentials on the fake login page",
+    "The total number of employees who completed the annual training module",
+    "A falling click rate only, since it shows fewer users are interacting with lures"
+   ],
+   "answer": 0,
+   "explanation": "Reporting behavior shows users actively detect and escalate threats, and combined with fewer clicks it shows a real behavioral change. Click rate alone can fall because users ignore all email or because the lure was easy, so it is a weaker indicator of detection capability.",
+   "trap": "Candidates pick the falling click rate alone because it is the most familiar phishing metric, but it does not show users are detecting and escalating threats.",
+   "hook": "Clicks measure failure; reports measure vigilance.",
+   "rationales": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "source": "generated"
+  },
+  {
+   "id": "secplus-d5-g0105",
+   "domain": 5,
+   "topic": "Security awareness",
+   "tags": [
+    "Security awareness"
+   ],
+   "style": "Scenario",
+   "stem": "A help desk analyst receives a call from a user who says they entered their password on a page linked from an email claiming to be from payroll. The user has since closed the browser, and no one else has reported anything similar. What should the analyst do FIRST?",
+   "options": [
+    "Wait for additional reports to confirm that a phishing campaign is underway before escalating",
+    "Send an all-staff email warning about the payroll phishing message before notifying the security team",
+    "Report the incident through the incident response process and have the user's credentials reset and sessions revoked",
+    "Instruct the user to delete the phishing email and continue working since the browser was closed"
+   ],
+   "answer": 2,
+   "explanation": "A credential submission to a suspected phishing page is a security incident, so it must be escalated promptly and the account contained by resetting the password and revoking active sessions. Warning all staff is useful but comes after the incident is reported and containment starts, and closing the browser does not undo credential exposure.",
+   "trap": "Sending an all-staff warning feels proactive and helpful, but it skips reporting and containing the compromised account, which is the immediate priority.",
+   "hook": "Creds entered? Report, reset, revoke.",
    "rationales": [
     null,
     null,
