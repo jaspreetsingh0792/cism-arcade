@@ -12,8 +12,8 @@
 // umamiDomains:    only count visits on these hosts, e.g. securitycertprep.com (keeps local testing out)
 
 export const CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://azwjvvshyammvxoumamq.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6d2p2dnNoeWFtbXZ4b3VtYW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk0NDEsImV4cCI6MjExMjE2NTQ0MX0.cbmorXcAgmE0QSIz7x-sbKV5j6l6zgM66zbFd1UNphw',
   umamiSrc: '',
   umamiWebsiteId: '',
   umamiDomains: 'securitycertprep.com'

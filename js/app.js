@@ -84,6 +84,7 @@ const state = {
   authEnabled: false,
   authMode: 'signin',
   examCounts: null,
+  providers: null,
   recovery: false,
   user: null,
   syncing: false,
@@ -218,6 +219,7 @@ function model() {
     publicCount: state.publicQuestions.length,
     authEnabled: state.authEnabled,
     authMode: state.authMode,
+    providers: state.providers,
     recovery: state.recovery,
     user: state.user,
     accountMessage: state.accountMessage,
@@ -869,6 +871,18 @@ function onHash() {
   window.scrollTo(0, 0);
 }
 
+/** Only offer the sign-in methods the Supabase project has switched on. */
+async function loadProviders() {
+  const cfg = configured(CONFIG);
+  try {
+    const res = await fetch(`${cfg.url}/auth/v1/settings`, { headers: { apikey: cfg.key } });
+    if (!res.ok) return;
+    const external = (await res.json()).external || {};
+    state.providers = Object.keys(external).filter((id) => external[id]);
+    render();
+  } catch {}
+}
+
 async function loadCounts() {
   try {
     const res = await fetch('data/exams/counts.json', { cache: 'no-cache' });
@@ -904,6 +918,7 @@ async function boot() {
   try {
     const conn = await connect(CONFIG);
     state.authEnabled = conn.enabled;
+    if (conn.enabled) void loadProviders();
     if (conn.enabled) {
       remote = conn;
       const { data } = await conn.supabase.auth.getSession();
