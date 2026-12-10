@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="factory-repo" content="jaspreetsingh0792/cism-arcade" />
+  <meta name="description" content="Internal monitor for the SecurityCertPrep question factory." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#101418" />
+  <title>Question factory · SecurityCertPrep</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #101418;
+      --bg-2: #171d23;
+      --card: #1c242c;
+      --ink: #e7eef3;
+      --muted: #93a1ab;
+      --faint: #6d7c86;
+      --line: rgba(231, 238, 243, 0.12);
+      --line-strong: rgba(231, 238, 243, 0.22);
+      --blue: #2f62e8;
+      --blue-2: #9eb8ff;
+      --green: #3ddc97;
+      --red: #ff8d8d;
+      --amber: #e8b64e;
+      --violet: #c4b5fd;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font: 15px/1.45 var(--font);
+      background:
+        radial-gradient(900px 420px at 0% -10%, rgba(47, 98, 232, 0.18), transparent 55%),
+        var(--bg);
+    }
+    body.drawer-open { overflow: hidden; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue-2); }
+    :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+    .wrap { width: min(1440px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 48px; }
+    header.top { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .mark { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(160deg, var(--blue), #18327a); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); position: relative; }
+    .mark::after { content: ""; position: absolute; left: 8px; right: 8px; top: 16px; height: 3px; border-radius: 99px; background: #d7e2ff; }
+    h1 { font-size: 20px; line-height: 1.1; margin: 0; letter-spacing: 0.08em; }
+    .sub { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(16, 20, 24, 0.65); border-radius: 999px; padding: 6px 10px; color: var(--muted); font: 12px/1.3 var(--mono); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
+    .fresh-live .dot { background: var(--green); box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.15); }
+    .fresh-stale .dot { background: var(--amber); }
+    .fresh-paused .dot { background: var(--blue-2); }
+    .btn { border: 1px solid var(--line-strong); background: var(--bg-2); border-radius: 8px; padding: 7px 10px; }
+    .btn:hover { border-color: var(--blue-2); }
+    .token-panel { width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+    .token-panel[hidden] { display: none; }
+    .token-panel label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    .token-panel input { background: #0d1115; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; }
+    .token-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fine { margin: 0; color: var(--faint); font-size: 12px; }
+    .mono { font-family: var(--mono); }
+    .msg { margin: 0; min-height: 1.2em; font-size: 13px; }
+    .legend { color: var(--faint); font-size: 12px; margin: 0 0 12px; }
+    .board { display: grid; grid-template-columns: repeat(6, minmax(172px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+    .column { background: rgba(23, 29, 35, 0.88); border: 1px solid var(--line); border-radius: 14px; min-height: 240px; display: flex; flex-direction: column; border-top: 3px solid var(--faint); scroll-snap-align: start; }
+    .column[data-col="opened"] { border-top-color: #8aa0b2; }
+    .column[data-col="checks"] { border-top-color: var(--amber); }
+    .column[data-col="ai"] { border-top-color: var(--violet); }
+    .column[data-col="needs"] { border-top-color: var(--blue-2); }
+    .column[data-col="deployed"] { border-top-color: var(--green); }
+    .column[data-col="closed"] { border-top-color: #5c6770; }
+    .col-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 12px 12px 0; }
+    .col-h h2 { margin: 0; font-size: 14px; }
+    .col-h .count { font: 12px/1 var(--mono); color: var(--muted); }
+    .col-sub { margin: 2px 12px 8px; color: var(--faint); font-size: 12px; }
+    .cards { display: flex; flex-direction: column; gap: 8px; padding: 0 8px 10px; overflow: auto; max-height: calc(100vh - 250px); }
+    .empty { margin: 4px; border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px; color: var(--muted); font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; border-left: 3px solid var(--line-strong); }
+    .card.tone-bad { border-left-color: var(--red); }
+    .card.tone-needs { border-left-color: var(--blue-2); }
+    .card.tone-deployed { border-left-color: var(--green); }
+    .card.tone-ai { border-left-color: var(--violet); }
+    .card.tone-checks { border-left-color: var(--amber); }
+    .card-kicker, .card-actions { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .num, time, .draft { font: 12px/1.2 var(--mono); color: var(--muted); }
+    .draft { color: var(--amber); }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: 0; }
+    .meta, .reason { margin: 0; color: var(--muted); font-size: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; font: 11px/1.35 var(--mono); color: var(--muted); }
+    .chip .lamp { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+    .chip.state-pass { color: var(--green); }
+    .chip.state-pass .lamp { background: var(--green); }
+    .chip.state-fail { color: var(--red); }
+    .chip.state-fail .lamp { background: var(--red); }
+    .chip.state-running { color: var(--blue-2); }
+    .chip.state-running .lamp { background: var(--blue-2); }
+    .chip.state-skipped, .chip.state-cancelled, .chip.state-used { color: var(--amber); }
+    .chip.state-skipped .lamp, .chip.state-cancelled .lamp, .chip.state-used .lamp { background: var(--amber); }
+    .chip .model { color: var(--ink); }
+    .card-actions button, .card-actions a { font-size: 12px; background: none; border: 0; padding: 0; color: var(--blue-2); text-decoration: none; }
+    .panel { margin-top: 22px; }
+    .panel h2 { margin: 0 0 4px; font-size: 18px; }
+    .panel > .fine { margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tile { background: rgba(23, 29, 35, 0.88); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; min-width: 0; }
+    .tile h3 { margin: 0 0 6px; font-size: 14px; }
+    .stat { margin: 0 0 8px; font: 13px/1.4 var(--mono); color: var(--ink); }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .timeline li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; }
+    .timeline .rail { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--blue-2); box-shadow: 0 14px 0 0 var(--line); }
+    .timeline .when { color: var(--faint); font: 11px/1.3 var(--mono); }
+    .paths { color: var(--muted); font: 11px/1.35 var(--mono); word-break: break-all; }
+    .ticker { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+    .ticker li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 13px; }
+    .ticker time { color: var(--faint); font: 12px/1.4 var(--mono); white-space: nowrap; }
+    #scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); }
+    #scrim[hidden], #drawer[hidden] { display: none; }
+    #drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(460px, 100%); background: #141a20; border-left: 1px solid var(--line-strong); box-shadow: var(--shadow); overflow: auto; padding: 18px 16px 32px; z-index: 2; }
+    #scrim { z-index: 1; }
+    .drawer-h { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .drawer-h h2 { margin: 0; font-size: 18px; letter-spacing: 0; }
+    .run { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+    .run header { display: flex; justify-content: space-between; gap: 8px; }
+    .run ul, .steps { margin: 6px 0 0; padding-left: 18px; }
+    .steps li.failure { color: var(--red); }
+    pre.comment, pre.log { white-space: pre-wrap; word-break: break-word; background: #0d1115; border-radius: 8px; padding: 10px; font: 12px/1.45 var(--mono); overflow: auto; }
+    table.verdicts { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.verdicts th, table.verdicts td { border-bottom: 1px solid var(--line); text-align: left; padding: 4px 6px; vertical-align: top; }
+    @media (prefers-reduced-motion: no-preference) {
+      .chip.state-running .lamp { animation: pulse 1.3s ease-in-out infinite; }
+      .fresh-live .dot { animation: pulse 1.8s ease-in-out infinite; }
+    }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .cards { max-height: none; }
+    }
+    @media (max-width: 860px) {
+      .board { grid-template-columns: repeat(6, 88vw); scroll-snap-type: x mandatory; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>FACTORY</h1>
+          <p class="sub">Question software factory · <a href="/">securitycertprep.com</a> · unlisted</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <p class="pill fresh-stale" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Loading pull requests…</span></p>
+        <button class="btn" type="button" id="refresh">Refresh</button>
+        <button class="btn" type="button" id="token-toggle">Faster polling</button>
+        <a class="btn" id="repo-link" href="https://github.com/jaspreetsingh0792/cism-arcade">GitHub</a>
+      </div>
+      <form class="token-panel" id="token-panel" hidden>
+        <label>Fine-grained read-only token
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+        </label>
+        <p class="fine">Saved only in this browser’s localStorage under <span class="mono">securitycertprep.factory.githubToken</span>. Sent only as a Bearer token to api.github.com. A public-read token is enough. Nothing here is committed.</p>
+        <div class="token-actions">
+          <button class="btn" type="button" id="token-save">Save and poll faster</button>
+          <button class="btn" type="button" id="token-clear">Remove token</button>
+        </div>
+        <p class="msg" id="token-msg" role="status"></p>
+      </form>
+    </header>
+    <p class="legend">Each card is a pull request. Green is a pass, red is a fail, blue pulses while a job runs, amber is skipped, cancelled, or escalated.</p>
+    <div class="board" id="board" aria-label="Factory board"></div>
+    <section class="panel" id="insights" aria-labelledby="improve-title"></section>
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity</h2>
+      <p class="fine" id="activity-note"></p>
+      <ul class="ticker" id="ticker"></ul>
+    </section>
+  </div>
+  <div id="scrim" hidden></div>
+  <aside id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title"></aside>
+  <script id="factory-logic">
+'use strict';
+(function (root) {
+  const DEFAULT_MODELS = { first: 'claude-haiku-5-5', escalation: 'claude-sonnet-5-5', source: 'default' };
+  const COLUMNS = [
+    { id: 'opened', title: 'Opened', sub: 'Before the gates start', empty: 'A new batch sits here in the moment after a job opens a pull request, before Question checks and the test job start. The daily batch is not running yet, so this column stays empty until the next one opens.' },
+    { id: 'checks', title: 'Automatic checks', sub: 'Question checks and tests', empty: 'Question checks and the test job show up here while they run. A pass moves the card on. A failure moves it to Needs you.' },
+    { id: 'ai', title: 'AI review', sub: 'Cheap pass, then escalation', empty: 'After the checks pass, the cheap model reviews changed questions and the stronger model takes the doubtful ones. Cards sit here while that job runs, or while it has not started. Nothing is in review right now.' },
+    { id: 'needs', title: 'Needs you', sub: 'Merge, or a failed gate', empty: 'Cards wait here when the checks have passed and a person still has to merge, or when the checks failed or the pull request is labeled ai-review-failed. The workflows do not merge on their own.' },
+    { id: 'deployed', title: 'Merged and deployed', sub: 'On main, then Pages', empty: 'Merged pull requests land here with the GitHub Pages deploy result for the merge commit. Nothing from the question factory has merged yet.' },
+    { id: 'closed', title: 'Closed / rejected', sub: 'Closed without a merge', empty: 'Pull requests closed without a merge land here.' }
+  ];
+  const REASONS = {
+    merged: 'Merged. The Pages chip is the Deploy site run on the merge commit.',
+    closed: 'Closed without merging.',
+    waiting: 'Just opened. Checks have not started on this commit.',
+    running: 'Automatic checks are running.',
+    'ai-running': 'AI review is running. Escalation starts only if the first pass is doubtful.',
+    'ai-waiting': 'Checks passed. Waiting for AI review to start.',
+    ready: 'Waiting for you to merge.',
+    skipped: 'AI review was skipped. Waiting for you to merge.',
+    'no-comment': 'Waiting for you to merge. The AI review job finished without a comment.',
+    'ai-failed': 'Labeled ai-review-failed. A question failed or was borderline.',
+    'checks-failed': 'Question checks failed.',
+    'tests-failed': 'Tests failed.',
+    'ai-job-failed': 'The AI review job failed before it could label the pull request.',
+    cancelled: 'A workflow was cancelled before it finished.'
+  };
+
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function ago(value) {
+    const t = typeof value === 'number' ? value : new Date(value).getTime();
+    if (!Number.isFinite(t)) return '';
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 10) return 'just now';
+    if (s < 60) return Math.floor(s) + 's ago';
+    if (s < 3600) return Math.floor(s / 60) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    return Math.floor(s / 86400) + 'd ago';
+  }
+
+  function normalizePull(pr) {
+    return {
+      number: pr.number,
+      title: pr.title || '',
+      state: pr.state,
+      draft: !!pr.draft,
+      mergedAt: pr.merged_at || null,
+      closedAt: pr.closed_at || null,
+      createdAt: pr.created_at,
+      updatedAt: pr.updated_at,
+      htmlUrl: pr.html_url,
+      user: pr.user && pr.user.login,
+      headSha: pr.head && pr.head.sha,
+      headRef: pr.head && pr.head.ref,
+      baseRef: pr.base && pr.base.ref,
+      mergeSha: pr.merge_commit_sha || null,
+      labels: (pr.labels || []).map((label) => label.name)
+    };
+  }
+
+  function normalizeRun(run) {
+    return {
+      id: run.id,
+      name: run.name,
+      status: run.status,
+      conclusion: run.conclusion,
+      event: run.event,
+      headSha: run.head_sha,
+      branch: run.head_branch,
+      createdAt: run.created_at || run.run_started_at,
+      startedAt: run.run_started_at,
+      updatedAt: run.updated_at,
+      htmlUrl: run.html_url,
+      prNumbers: (run.pull_requests || []).map((item) => item.number),
+      path: run.path
+    };
+  }
+
+  function normalizeCommit(commit) {
+    const message = (commit.commit && commit.commit.message) || '';
+    const author = commit.commit && commit.commit.author;
+    return {
+      sha: commit.sha,
+      date: author && author.date,
+      message: message.split('\n')[0],
+      url: commit.html_url
+    };
+  }
+
+  function latestRun(runs, name, sha) {
+    if (!sha) return null;
+    let best = null;
+    for (const run of runs || []) {
+      if (run.name !== name || run.headSha !== sha) continue;
+      if (!best || String(run.createdAt) > String(best.createdAt)) best = run;
+    }
+    return best;
+  }
+
+  function runState(run) {
+    if (!run) return 'absent';
+    if (run.status && run.status !== 'completed') return 'running';
+    if (run.conclusion === 'success') return 'pass';
+    if (run.conclusion === 'skipped' || run.conclusion === 'neutral') return 'absent';
+    if (run.conclusion === 'cancelled') return 'cancelled';
+    if (!run.conclusion) return 'running';
+    return 'fail';
+  }
+
+  function analyze(pr, runs, review) {
+    const labels = new Set(pr.labels || []);
+    const checks = latestRun(runs, 'Question checks', pr.headSha);
+    const tests = latestRun(runs, 'Tests', pr.headSha);
+    const ai = latestRun(runs, 'AI question review', pr.headSha);
+    const deploy = pr.mergedAt ? latestRun(runs, 'Deploy site', pr.mergeSha) : null;
+    const checksState = runState(checks);
+    const testsState = runState(tests);
+    const aiState = runState(ai);
+    const deployState = runState(deploy);
+    let column = 'opened';
+    let reason = 'waiting';
+    if (pr.mergedAt) {
+      column = 'deployed';
+      reason = 'merged';
+    } else if (pr.state === 'closed') {
+      column = 'closed';
+      reason = 'closed';
+    } else if (checksState === 'fail') {
+      column = 'needs';
+      reason = 'checks-failed';
+    } else if (testsState === 'fail') {
+      column = 'needs';
+      reason = 'tests-failed';
+    } else if (labels.has('ai-review-failed')) {
+      column = 'needs';
+      reason = 'ai-failed';
+    } else if (aiState === 'fail') {
+      column = 'needs';
+      reason = 'ai-job-failed';
+    } else if (checksState === 'cancelled' || testsState === 'cancelled' || aiState === 'cancelled') {
+      column = 'needs';
+      reason = 'cancelled';
+    } else if (checksState === 'absent' && testsState === 'absent' && aiState === 'absent') {
+      column = 'opened';
+      reason = 'waiting';
+    } else if (checksState === 'running' || testsState === 'running') {
+      column = 'checks';
+      reason = 'running';
+    } else if (aiState === 'running') {
+      column = 'ai';
+      reason = 'ai-running';
+    } else if (aiState === 'absent') {
+      column = 'ai';
+      reason = 'ai-waiting';
+    } else if (review && review.skipped) {
+      column = 'needs';
+      reason = 'skipped';
+    } else if (!review && !labels.has('ai-review-passed')) {
+      column = 'needs';
+      reason = 'no-comment';
+    } else {
+      column = 'needs';
+      reason = 'ready';
+    }
+    return { column, reason, checks, tests, ai, deploy, checksState, testsState, aiState, deployState };
+  }
+
+  function reasonText(reason) {
+    return REASONS[reason] || reason;
+  }
+
+  function splitRow(line) {
+    const cells = [];
+    let cur = '';
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '\\' && line[i + 1] === '|') { cur += '|'; i += 1; continue; }
+      if (line[i] === '|') { cells.push(cur.trim()); cur = ''; continue; }
+      cur += line[i];
+    }
+    cells.push(cur.trim());
+    if (cells.length && cells[0] === '') cells.shift();
+    if (cells.length && cells[cells.length - 1] === '') cells.pop();
+    return cells;
+  }
+
+  function parseReview(body) {
+    if (!body || typeof body !== 'string') return null;
+    if (!body.includes('securitycertprep-ai-review') && !/##\s+AI question review/.test(body)) return null;
+    const first = body.match(/First pass:\s*`([^`]+)`(?:\s*\(effort\s*`([^`]+)`\))?/);
+    const escalation = body.match(/Escalation:\s*`([^`]+)`(?:\s*\(effort\s*`([^`]+)`\))?[\s\S]*?used for\s+(\d+)\s+of\s+(\d+)/);
+    const label = body.match(/Label:\s*`([^`]+)`/);
+    const skipped = /Skipped:/i.test(body);
+    const rows = [];
+    for (const line of body.split('\n')) {
+      if (!line.startsWith('|')) continue;
+      if (/^\|\s*-+/.test(line) || /^\|\s*ID\s*\|/i.test(line)) continue;
+      const cells = splitRow(line);
+      if (cells.length < 4) continue;
+      rows.push({
+        id: cells[0],
+        verdict: cells[1],
+        judgedBy: cells[2],
+        firstPass: cells[3],
+        reasons: cells[4] || ''
+      });
+    }
+    return {
+      skipped,
+      firstModel: first ? first[1] : null,
+      firstEffort: first ? first[2] || null : null,
+      escalationModel: escalation ? escalation[1] : null,
+      escalationEffort: escalation ? escalation[2] || null : null,
+      escalatedCount: escalation ? Number(escalation[3]) : 0,
+      reviewedCount: escalation ? Number(escalation[4]) : rows.length,
+      label: label ? label[1] : null,
+      rows,
+      truncated: /\*\*Truncated\.\*\*/.test(body),
+      body
+    };
+  }
+
+  function issueNumber(comment) {
+    const url = (comment && (comment.issue_url || comment.html_url)) || '';
+    const match = String(url).match(/\/issues\/(\d+)/);
+    return match ? Number(match[1]) : null;
+  }
+
+  function pickReviews(comments) {
+    const byPr = new Map();
+    const sorted = [...(comments || [])].sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+    for (const comment of sorted) {
+      const number = issueNumber(comment);
+      if (!number || byPr.has(number)) continue;
+      const parsed = parseReview(comment.body || '');
+      if (parsed) byPr.set(number, parsed);
+    }
+    return byPr;
+  }
+
+  function isBank(path) {
+    if (path === 'data/questions.json') return true;
+    if (!path.startsWith('data/exams/') || !path.endsWith('.json')) return false;
+    return path !== 'data/exams/counts.json';
+  }
+
+  function countQuestionChanges(files) {
+    let added = 0;
+    let removed = 0;
+    let filesTouched = 0;
+    let patchMissing = false;
+    for (const file of files || []) {
+      if (!isBank(file.filename || '')) continue;
+      filesTouched += 1;
+      if (!file.patch) { patchMissing = true; continue; }
+      for (const line of String(file.patch).split('\n')) {
+        if (/^\+\s*"id"\s*:/.test(line)) added += 1;
+        else if (/^-\s*"id"\s*:/.test(line)) removed += 1;
+      }
+    }
+    return { added, removed, filesTouched, patchMissing };
+  }
+
+  function questionLabel(change) {
+    if (change == null) return 'question count pending';
+    if (change.error) return 'question count unavailable';
+    if (change.patchMissing) return change.filesTouched ? 'question diff too large to count' : 'no question files';
+    const bits = [];
+    if (change.added) bits.push(change.added === 1 ? '1 question added' : change.added + ' questions added');
+    if (change.removed) bits.push(change.removed === 1 ? '1 removed' : change.removed + ' removed');
+    if (!bits.length && change.filesTouched) {
+      bits.push(change.filesTouched === 1 ? '1 question file edited' : change.filesTouched + ' question files edited');
+    }
+    if (!bits.length) bits.push('no question files');
+    return bits.join(' · ');
+  }
+
+  function summarizeBaseline(doc) {
+    const entries = doc && Array.isArray(doc.entries) ? doc.entries : [];
+    const ids = new Set();
+    for (const entry of entries) {
+      if (!entry) continue;
+      if (entry.id) ids.add((entry.file || '') + '\n' + entry.id);
+      if (entry.peerId) ids.add((entry.peerFile || '') + '\n' + entry.peerId);
+    }
+    return { entries: entries.length, questions: ids.size };
+  }
+
+  function detailFor(state) {
+    return { pass: 'pass', fail: 'fail', running: 'running', absent: 'not run', cancelled: 'cancelled' }[state] || state;
+  }
+
+  function deployDetail(state) {
+    return { pass: 'deployed', fail: 'deploy failed', running: 'deploying', absent: 'no deploy run', cancelled: 'cancelled' }[state] || state;
+  }
+
+  function aiChipView(aiState, review, models, labels) {
+    const config = models || DEFAULT_MODELS;
+    const firstModel = (review && review.firstModel) || config.first;
+    const escalationModel = (review && review.escalationModel) || config.escalation;
+    if (aiState === 'running') {
+      return {
+        first: { state: 'running', model: firstModel, detail: 'running' },
+        escalation: { state: 'waiting', model: escalationModel, detail: 'after first pass' }
+      };
+    }
+    if (aiState === 'cancelled') {
+      return {
+        first: { state: 'cancelled', model: firstModel, detail: 'cancelled' },
+        escalation: { state: 'idle', model: escalationModel, detail: 'not used' }
+      };
+    }
+    if (aiState === 'absent') {
+      return {
+        first: { state: 'waiting', model: firstModel, detail: 'not started' },
+        escalation: { state: 'waiting', model: escalationModel, detail: 'not started' }
+      };
+    }
+    if (review && review.skipped) {
+      return {
+        first: { state: 'skipped', model: firstModel, detail: 'skipped' },
+        escalation: { state: 'idle', model: escalationModel, detail: 'not used' }
+      };
+    }
+    if (review && review.rows && review.rows.length) {
+      const verdicts = review.rows.map((row) => String(row.firstPass || '').trim().split(/\s+/)[0]).filter(Boolean);
+      const flagged = verdicts.some((verdict) => verdict === 'fail' || verdict === 'borderline');
+      const used = review.escalatedCount > 0;
+      const failed = (labels || []).includes('ai-review-failed');
+      return {
+        first: { state: flagged ? 'fail' : 'pass', model: firstModel, detail: flagged ? 'flagged' : 'pass' },
+        escalation: {
+          state: used ? (failed ? 'fail' : 'used') : 'idle',
+          model: escalationModel,
+          detail: used ? review.escalatedCount + ' of ' + review.reviewedCount : 'not used'
+        }
+      };
+    }
+    if (aiState === 'fail') {
+      return {
+        first: { state: 'fail', model: firstModel, detail: 'job failed' },
+        escalation: { state: 'unknown', model: escalationModel, detail: 'unknown' }
+      };
+    }
+    return {
+      first: { state: 'skipped', model: firstModel, detail: 'no comment' },
+      escalation: { state: 'idle', model: escalationModel, detail: 'not used' }
+    };
+  }
+
+  function buildCard(pr, runs, review, models, change) {
+    const stage = analyze(pr, runs, review);
+    return {
+      pr,
+      stage,
+      questions: questionLabel(change),
+      chips: {
+        checks: { state: stage.checksState, model: '', detail: detailFor(stage.checksState) },
+        tests: { state: stage.testsState, model: '', detail: detailFor(stage.testsState) },
+        ai: aiChipView(stage.aiState, review, models, pr.labels),
+        deploy: stage.column === 'deployed' ? { state: stage.deployState, model: '', detail: deployDetail(stage.deployState) } : null
+      }
+    };
+  }
+
+  function reviewGet(reviews, number) {
+    if (!reviews) return null;
+    if (typeof reviews.get === 'function') return reviews.get(number) || null;
+    return reviews[number] || null;
+  }
+
+  function outcomeSeries(prs, runs, reviews) {
+    const chronological = [...(prs || [])].sort((a, b) => a.number - b.number).slice(-12);
+    return chronological.map((pr) => {
+      const stage = analyze(pr, runs, reviewGet(reviews, pr.number));
+      const review = reviewGet(reviews, pr.number);
+      let ai = 'none';
+      if ((pr.labels || []).includes('ai-review-passed')) ai = 'pass';
+      else if ((pr.labels || []).includes('ai-review-failed')) ai = 'fail';
+      else if (review && review.skipped) ai = 'skip';
+      else if (stage.aiState === 'running') ai = 'running';
+      else if (stage.aiState === 'pass') ai = 'skip';
+      const checks = stage.checksState === 'pass' ? 'pass'
+        : stage.checksState === 'fail' ? 'fail'
+          : stage.checksState === 'running' ? 'running'
+            : 'none';
+      return { number: pr.number, checks, ai };
+    });
+  }
+
+  function rateOf(series, key) {
+    const decided = (series || []).filter((item) => item[key] === 'pass' || item[key] === 'fail');
+    if (!decided.length) return null;
+    const passed = decided.filter((item) => item[key] === 'pass').length;
+    return { passed, total: decided.length, ratio: passed / decided.length };
+  }
+
+  function escalationShare(reviews) {
+    const list = [...(reviews || [])].filter(Boolean);
+    const reviewed = list.filter((review) => !review.skipped && review.reviewedCount > 0);
+    return {
+      reviews: reviewed.length,
+      escalatedReviews: reviewed.filter((review) => review.escalatedCount > 0).length,
+      questions: reviewed.reduce((sum, review) => sum + review.reviewedCount, 0),
+      escalatedQuestions: reviewed.reduce((sum, review) => sum + review.escalatedCount, 0)
+    };
+  }
+
+  function mergeTimeline(byPath) {
+    const map = new Map();
+    for (const [path, commits] of Object.entries(byPath || {})) {
+      if (path === 'quality/question-baseline.json') continue;
+      for (const commit of commits || []) {
+        if (!map.has(commit.sha)) map.set(commit.sha, { sha: commit.sha, date: commit.date, message: commit.message, url: commit.url, paths: [] });
+        map.get(commit.sha).paths.push(path);
+      }
+    }
+    return [...map.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+
+  const MARK = { pass: '#3ddc97', fail: '#ff7b7b', running: '#8eb0ff', skip: '#e8b64e', none: '#3d4a55', idle: '#3d4a55' };
+  const HEIGHT = { pass: 1, fail: 1, running: 0.62, skip: 0.38, none: 0.12 };
+
+  function passChart(series) {
+    const rows = series || [];
+    if (!rows.length) return '';
+    const w = 520;
+    const h = 168;
+    const bottom = 28;
+    const top = 12;
+    const inner = h - bottom - top;
+    const group = (w - 16) / rows.length;
+    const barW = Math.max(4, Math.min(12, group / 4));
+    let body = '';
+    rows.forEach((item, index) => {
+      const cx = 8 + index * group + group / 2;
+      for (const [key, shift] of [['checks', -1], ['ai', 1]]) {
+        const frac = HEIGHT[item[key]] == null ? 0.12 : HEIGHT[item[key]];
+        const bh = Math.max(4, inner * frac);
+        const x = cx + (shift < 0 ? -barW - 1 : 1);
+        const y = top + (inner - bh);
+        body += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + (MARK[item[key]] || MARK.none) + '"><title>#' + item.number + ' ' + key + ' ' + item[key] + '</title></rect>';
+      }
+      body += '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#93a1ab" font-size="11">#' + item.number + '</text>';
+    });
+    const label = rows.map((item) => '#' + item.number + ' checks ' + item.checks + ', AI ' + item.ai).join('; ');
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Question checks and AI review by pull request. ' + esc(label) + '">' + body + '</svg>';
+  }
+
+  function baselineChart(points) {
+    const rows = points || [];
+    if (!rows.length) return '';
+    const w = 520;
+    const h = 168;
+    const left = 36;
+    const right = 12;
+    const top = 16;
+    const bottom = 28;
+    const max = Math.max(...rows.map((point) => point.entries), 1);
+    const innerW = w - left - right;
+    const innerH = h - top - bottom;
+    const xAt = (index) => left + (rows.length === 1 ? innerW / 2 : (innerW * index) / (rows.length - 1));
+    const yAt = (value) => top + innerH - (innerH * value) / max;
+    const coords = rows.map((point, index) => xAt(index).toFixed(1) + ',' + yAt(point.entries).toFixed(1)).join(' ');
+    let dots = '';
+    rows.forEach((point, index) => {
+      dots += '<circle cx="' + xAt(index).toFixed(1) + '" cy="' + yAt(point.entries).toFixed(1) + '" r="4" fill="#9eb8ff"><title>' + point.entries + ' findings, ' + point.questions + ' questions</title></circle>';
+      dots += '<text x="' + xAt(index).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#93a1ab" font-size="11">' + esc(String(point.date || '').slice(5, 10)) + '</text>';
+    });
+    const line = rows.length > 1 ? '<polyline fill="none" stroke="#2f62e8" stroke-width="2" points="' + coords + '" />' : '';
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Legacy baseline findings over commit history, latest ' + rows[rows.length - 1].entries + '."><line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + (top + innerH) + '" stroke="#3d4a55" />' + line + dots + '<text x="4" y="20" fill="#93a1ab" font-size="11">' + max + '</text></svg>';
+  }
+
+  function escalationChart(share) {
+    if (!share || !share.questions) return '';
+    const pct = Math.max(0, Math.min(1, share.escalatedQuestions / share.questions));
+    const width = (320 * pct).toFixed(1);
+    const label = share.escalatedQuestions + ' of ' + share.questions + ' reviewed questions escalated';
+    return '<svg class="chart" viewBox="0 0 320 28" role="img" aria-label="' + esc(label) + '"><rect x="0" y="8" width="320" height="12" rx="6" fill="#24303a" /><rect x="0" y="8" width="' + width + '" height="12" rx="6" fill="#c4b5fd" /></svg>';
+  }
+
+  function activity(runs, prs) {
+    const items = [];
+    for (const run of runs || []) {
+      const pr = run.prNumbers && run.prNumbers[0];
+      const where = pr ? '#' + pr : (run.branch || 'repo');
+      const what = run.status !== 'completed' ? run.status : (run.conclusion || 'done');
+      const via = run.event ? run.event.replace(/_/g, ' ') + ' · ' : '';
+      items.push({ at: run.updatedAt || run.createdAt, text: run.name + ' ' + what + ' · ' + via + where, href: run.htmlUrl });
+    }
+    for (const pr of prs || []) {
+      items.push({ at: pr.createdAt, text: '#' + pr.number + ' opened · ' + pr.title, href: pr.htmlUrl });
+      if (pr.mergedAt) items.push({ at: pr.mergedAt, text: '#' + pr.number + ' merged', href: pr.htmlUrl });
+      else if (pr.state === 'closed' && pr.closedAt) items.push({ at: pr.closedAt, text: '#' + pr.number + ' closed', href: pr.htmlUrl });
+    }
+    items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const seen = new Set();
+    const out = [];
+    for (const item of items) {
+      const key = item.at + '|' + item.text;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item);
+      if (out.length === 12) break;
+    }
+    return out;
+  }
+
+  function freshness(input) {
+    const lastOk = input && input.lastOk;
+    const error = input && input.error;
+    const hidden = input && input.hidden;
+    const intervalMs = (input && input.intervalMs) || 30000;
+    if (error) return 'stale';
+    if (!lastOk) return 'stale';
+    if (hidden && Date.now() - lastOk < 10 * 60 * 1000) return 'paused';
+    if (Date.now() - lastOk > Math.max(intervalMs, 30000) * 2.5) return 'stale';
+    return 'live';
+  }
+
+  function toneFor(stage) {
+    if (['checks-failed', 'tests-failed', 'ai-failed', 'ai-job-failed', 'cancelled'].includes(stage.reason)) return 'bad';
+    return stage.column;
+  }
+
+  root.Factory = {
+    DEFAULT_MODELS, COLUMNS, esc, ago, normalizePull, normalizeRun, normalizeCommit,
+    latestRun, runState, analyze, reasonText, parseReview, pickReviews, issueNumber,
+    countQuestionChanges, questionLabel, summarizeBaseline, buildCard, outcomeSeries,
+    rateOf, escalationShare, mergeTimeline, passChart, baselineChart, escalationChart,
+    activity, freshness, toneFor, aiChipView
+  };
+})(globalThis);
+  </script>
+  <script>
+'use strict';
+(function () {
+  const F = Factory;
+  const slug = document.querySelector('meta[name="factory-repo"]').content.split('/');
+  const OWNER = slug[0];
+  const REPO = slug[1];
+  const TOKEN_KEY = 'securitycertprep.factory.githubToken';
+  const HISTORY_KEY = 'securitycertprep.factory.history';
+  const PUBLIC_MS = 30000;
+  const TOKEN_MS = 10000;
+  const boardEl = document.getElementById('board');
+  const insightsEl = document.getElementById('insights');
+  const tickerEl = document.getElementById('ticker');
+  const drawerEl = document.getElementById('drawer');
+  const scrimEl = document.getElementById('scrim');
+  const state = {
+    prs: [],
+    runs: [],
+    reviews: new Map(),
+    files: new Map(),
+    jobs: new Map(),
+    logs: new Map(),
+    models: F.DEFAULT_MODELS,
+    history: null,
+    historyNote: '',
+    etags: Object.create(null),
+    remaining: null,
+    limit: null,
+    resetAt: null,
+    lastOk: null,
+    error: null,
+    intervalMs: PUBLIC_MS,
+    timer: null,
+    inflight: false,
+    spent: [],
+    token: '',
+    drawer: null,
+    slowStarted: false
+  };
+
+  function readToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (err) { return ''; }
+  }
+  function writeToken(value) {
+    try {
+      if (value) localStorage.setItem(TOKEN_KEY, value);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (err) { /* private mode */ }
+  }
+
+  function rememberRate(res) {
+    const left = res.headers.get('X-RateLimit-Remaining');
+    const reset = res.headers.get('X-RateLimit-Reset');
+    const limit = res.headers.get('X-RateLimit-Limit');
+    if (left != null) state.remaining = Number(left);
+    if (limit != null) state.limit = Number(limit);
+    if (reset != null) state.resetAt = Number(reset) * 1000;
+  }
+
+  function noteSpent() {
+    state.spent.push(Date.now());
+    const hourAgo = Date.now() - 3600000;
+    state.spent = state.spent.filter((stamp) => stamp >= hourAgo);
+  }
+
+  async function github(path) {
+    const url = path.startsWith('https://') ? path : 'https://api.github.com' + path;
+    if (!url.startsWith('https://api.github.com/')) throw new Error('Refusing a non-GitHub URL');
+    const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (state.token) headers.Authorization = 'Bearer ' + state.token;
+    if (state.etags[url]) headers['If-None-Match'] = state.etags[url];
+    const res = await fetch(url, { headers, cache: 'no-store' });
+    rememberRate(res);
+    const etag = res.headers.get('ETag');
+    if (etag) state.etags[url] = etag;
+    if (res.status !== 304) noteSpent();
+    if (res.status === 304 || res.status === 404) {
+      if (res.body && res.body.cancel) await res.body.cancel();
+      return { status: res.status, data: null };
+    }
+    if (res.status === 403 || res.status === 429) {
+      let message = 'GitHub rate limit';
+      try { message = (await res.json()).message || message; } catch (err) { /* ignore */ }
+      const retryAfter = Number(res.headers.get('Retry-After'));
+      const error = new Error(message);
+      error.rateLimited = /rate limit/i.test(message) || res.status === 429;
+      error.status = res.status;
+      if (Number.isFinite(retryAfter) && retryAfter > 0) error.retryAfter = retryAfter * 1000;
+      throw error;
+    }
+    if (!res.ok) {
+      const error = new Error('GitHub ' + res.status);
+      error.status = res.status;
+      throw error;
+    }
+    return { status: res.status, data: await res.json() };
+  }
+
+  function decodeContent(entry) {
+    if (!entry || !entry.content) throw new Error('empty file');
+    const binary = atob(String(entry.content).replace(/\n/g, ''));
+    const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function delayMs() {
+    const now = Date.now();
+    state.spent = state.spent.filter((stamp) => now - stamp < 3600000);
+    if (state.error && state.error.retryAfter) return Math.max(15000, state.error.retryAfter);
+    if (state.remaining != null && state.remaining <= 8 && state.resetAt) {
+      return Math.max(15000, state.resetAt - now + 1500);
+    }
+    const cap = state.token ? 400 : 36;
+    if (state.spent.length >= cap) return Math.max(30000, state.spent[0] + 3600000 - now + 1000);
+    return state.token ? TOKEN_MS : PUBLIC_MS;
+  }
+
+  function fileKey(pr) { return pr.number + ':' + pr.headSha; }
+
+  function cachedFiles(pr) {
+    const key = fileKey(pr);
+    if (state.files.has(key)) return state.files.get(key);
+    try {
+      const raw = sessionStorage.getItem('factory.files.' + key);
+      if (!raw) return undefined;
+      const parsed = JSON.parse(raw);
+      state.files.set(key, parsed);
+      return parsed;
+    } catch (err) { return undefined; }
+  }
+
+  async function refreshBoard() {
+    const [pulls, runs] = await Promise.all([
+      github('/repos/' + OWNER + '/' + REPO + '/pulls?state=all&sort=updated&direction=desc&per_page=30'),
+      github('/repos/' + OWNER + '/' + REPO + '/actions/runs?per_page=50')
+    ]);
+    if (pulls.status === 200) state.prs = (pulls.data || []).map(F.normalizePull);
+    if (runs.status === 200) state.runs = ((runs.data && runs.data.workflow_runs) || []).map(F.normalizeRun);
+    if (pulls.status === 200 || runs.status === 200 || (pulls.status === 304 && runs.status === 304)) state.lastOk = Date.now();
+  }
+
+  async function refreshComments() {
+    const res = await github('/repos/' + OWNER + '/' + REPO + '/issues/comments?sort=updated&direction=desc&per_page=40');
+    if (res.status === 200) state.reviews = F.pickReviews(res.data || []);
+  }
+
+  async function refreshModels() {
+    const heads = state.prs.filter((pr) => pr.state === 'open' && !pr.mergedAt).map((pr) => pr.headSha);
+    const refs = [''].concat(heads.slice(0, 3));
+    for (const ref of refs) {
+      const path = '/repos/' + OWNER + '/' + REPO + '/contents/quality/ai-review.json' + (ref ? '?ref=' + ref : '');
+      const res = await github(path);
+      if (res.status !== 200) continue;
+      try {
+        const json = JSON.parse(decodeContent(res.data));
+        state.models = {
+          first: json.firstPass.model,
+          escalation: json.escalation.model,
+          source: ref ? 'quality/ai-review.json on an open pull request' : 'quality/ai-review.json on the default branch'
+        };
+        return;
+      } catch (err) { /* keep defaults */ }
+    }
+  }
+
+  async function loadFiles() {
+    const open = state.prs.filter((pr) => pr.state === 'open' && !pr.mergedAt);
+    const merged = state.prs.filter((pr) => pr.mergedAt).slice(0, 3);
+    for (const pr of open.concat(merged)) {
+      if (cachedFiles(pr)) continue;
+      if (state.remaining != null && state.remaining < 12) break;
+      const res = await github('/repos/' + OWNER + '/' + REPO + '/pulls/' + pr.number + '/files?per_page=100');
+      const change = res.status === 200 ? F.countQuestionChanges(res.data || []) : { error: true };
+      state.files.set(fileKey(pr), change);
+      try { sessionStorage.setItem('factory.files.' + fileKey(pr), JSON.stringify(change)); } catch (err) { /* ignore */ }
+    }
+  }
+
+  async function commitsFor(path, sha) {
+    let query = '?path=' + encodeURIComponent(path) + '&per_page=15';
+    if (sha) query += '&sha=' + sha;
+    const res = await github('/repos/' + OWNER + '/' + REPO + '/commits' + query);
+    if (res.status !== 200 || !Array.isArray(res.data)) return [];
+    return res.data.map(F.normalizeCommit);
+  }
+
+  async function loadHistory() {
+    try {
+      const cached = sessionStorage.getItem(HISTORY_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Date.now() - parsed.at < 10 * 60 * 1000) {
+          state.history = parsed.history;
+          return;
+        }
+      }
+    } catch (err) { /* ignore */ }
+    if (state.remaining != null && state.remaining < 16) {
+      state.historyNote = 'History waits for rate-limit headroom. Reload later, or save a read token to poll faster.';
+      return;
+    }
+    const heads = state.prs.filter((pr) => pr.state === 'open' && !pr.mergedAt).map((pr) => pr.headSha).slice(0, 3);
+    const candidates = [null].concat(heads);
+    const paths = [
+      'quality/question-baseline.json',
+      'docs/question-quality-rules.md',
+      'quality/ai-review.json',
+      'scripts/check-questions.mjs',
+      '.github/workflows'
+    ];
+    const byPath = {};
+    for (const path of paths) {
+      byPath[path] = [];
+      for (const sha of candidates) {
+        if (state.remaining != null && state.remaining < 10) {
+          state.historyNote = 'Stopped early to keep requests under the unauthenticated limit.';
+          break;
+        }
+        const commits = await commitsFor(path, sha);
+        if (commits.length) { byPath[path] = commits; break; }
+      }
+    }
+    const points = [];
+    const baselineCommits = [...(byPath['quality/question-baseline.json'] || [])].reverse().slice(-8);
+    for (const commit of baselineCommits) {
+      if (state.remaining != null && state.remaining < 8) break;
+      const file = await github('/repos/' + OWNER + '/' + REPO + '/contents/quality/question-baseline.json?ref=' + commit.sha);
+      if (file.status !== 200) continue;
+      try {
+        const stats = F.summarizeBaseline(JSON.parse(decodeContent(file.data)));
+        points.push(Object.assign({ sha: commit.sha, date: commit.date, message: commit.message, url: commit.url }, stats));
+      } catch (err) { /* skip a bad blob */ }
+    }
+    state.history = { points, byPath, timeline: F.mergeTimeline(byPath) };
+    try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify({ at: Date.now(), history: state.history })); } catch (err) { /* ignore */ }
+  }
+
+  function cards() {
+    return state.prs.map((pr) => F.buildCard(pr, state.runs, state.reviews.get(pr.number) || null, state.models, cachedFiles(pr)));
+  }
+
+  function chip(name, info) {
+    if (!info) return '';
+    const model = info.model ? '<span class="model">' + F.esc(info.model) + '</span>' : '';
+    return '<span class="chip state-' + F.esc(info.state) + '"><span class="lamp" aria-hidden="true"></span><span>' + F.esc(name) + '</span>' + model + '<span>' + F.esc(info.detail) + '</span></span>';
+  }
+
+  function renderBoard() {
+    if (!state.lastOk) {
+      boardEl.innerHTML = '<p class="empty">' + F.esc(state.error ? (state.error.message || 'GitHub request failed') : 'Loading pull requests from GitHub…') + '</p>';
+      return;
+    }
+    const scroll = {};
+    boardEl.querySelectorAll('.cards').forEach((el) => { scroll[el.dataset.col] = el.scrollTop; });
+    const all = cards();
+    boardEl.innerHTML = F.COLUMNS.map((column) => {
+      const mine = all.filter((card) => card.stage.column === column.id).sort((a, b) => String(b.pr.updatedAt).localeCompare(String(a.pr.updatedAt)));
+      const body = mine.length ? mine.map(renderCard).join('') : '<p class="empty">' + F.esc(column.empty) + '</p>';
+      return '<section class="column" data-col="' + column.id + '"><div class="col-h"><h2>' + F.esc(column.title) + '</h2><span class="count">' + mine.length + '</span></div><p class="col-sub">' + F.esc(column.sub) + '</p><div class="cards" data-col="' + column.id + '">' + body + '</div></section>';
+    }).join('');
+    boardEl.querySelectorAll('.cards').forEach((el) => { el.scrollTop = scroll[el.dataset.col] || 0; });
+  }
+
+  function renderCard(card) {
+    const pr = card.pr;
+    const tests = card.chips.tests && card.chips.tests.state !== 'absent' ? chip('Tests', card.chips.tests) : '';
+    const deploy = card.chips.deploy ? chip('Pages', card.chips.deploy) : '';
+    return '<article class="card tone-' + F.esc(F.toneFor(card.stage)) + '" data-pr="' + pr.number + '">'
+      + '<div class="card-kicker"><span class="num">#' + pr.number + (pr.draft ? ' <span class="draft">draft</span>' : '') + '</span><time datetime="' + F.esc(pr.createdAt) + '" data-ago="' + F.esc(pr.createdAt) + '">' + F.esc(F.ago(pr.createdAt)) + '</time></div>'
+      + '<h3>' + F.esc(pr.title) + '</h3>'
+      + '<p class="meta">' + F.esc(pr.user || 'unknown') + ' · ' + F.esc(pr.headRef || '') + ' · ' + F.esc(card.questions) + '</p>'
+      + '<div class="chips">' + chip('Question checks', card.chips.checks) + chip('First pass', card.chips.ai.first) + chip('Escalation', card.chips.ai.escalation) + tests + deploy + '</div>'
+      + '<p class="reason">' + F.esc(F.reasonText(card.stage.reason)) + '</p>'
+      + '<div class="card-actions"><button type="button" data-open="' + pr.number + '">Details</button><a href="' + F.esc(pr.htmlUrl) + '" target="_blank" rel="noopener noreferrer">Pull request</a></div>'
+      + '</article>';
+  }
+
+  function rateLine(label, rate) {
+    if (!rate) return label + ': no pass/fail result in this window.';
+    return label + ': ' + rate.passed + ' of ' + rate.total + ' passed (' + Math.round(rate.ratio * 100) + '%).';
+  }
+
+  function renderInsights() {
+    const series = F.outcomeSeries(state.prs, state.runs, state.reviews);
+    const checksRate = F.rateOf(series, 'checks');
+    const aiRate = F.rateOf(series, 'ai');
+    const share = F.escalationShare(state.reviews.values());
+    const history = state.history;
+    const points = history && history.points || [];
+    const timeline = history && history.timeline || [];
+    const latest = points.length ? points[points.length - 1] : null;
+    const baselineBody = !history
+      ? '<p class="empty">' + F.esc(state.historyNote || 'Reading the commit history of quality/question-baseline.json…') + '</p>'
+      : (points.length
+        ? F.baselineChart(points) + '<p class="fine">Latest point: ' + latest.entries + ' baselined findings across ' + latest.questions + ' questions. ' + F.esc(latest.message || '') + '</p>'
+        : '<p class="empty">quality/question-baseline.json is not on the default branch yet. After the quality-gates pull request merges, each commit that changes the file adds a point. Until then the chart also looks at open pull request heads, and it is still empty.</p>');
+    const rulesBody = !history
+      ? '<p class="empty">' + F.esc(state.historyNote || 'Reading commits that touch the rules, the model file, the checker, and the workflows…') + '</p>'
+      : (timeline.length
+        ? '<ol class="timeline">' + timeline.slice(0, 12).map((item) => '<li><span class="rail" aria-hidden="true"></span><div><a href="' + F.esc(item.url) + '">' + F.esc(item.message) + '</a><div class="when"><time datetime="' + F.esc(item.date) + '" data-ago="' + F.esc(item.date) + '">' + F.esc(F.ago(item.date)) + '</time> · ' + F.esc((item.sha || '').slice(0, 7)) + '</div><div class="paths">' + F.esc(item.paths.join(', ')) + '</div></div></li>').join('') + '</ol>'
+        : '<p class="empty">No commits on the default branch touch docs/question-quality-rules.md, quality/ai-review.json, scripts/check-questions.mjs, or .github/workflows yet. They show up when the quality gates merge, and again whenever those rules change.</p>');
+    const shareBody = share.questions
+      ? F.escalationChart(share) + '<p class="stat">' + share.escalatedQuestions + ' of ' + share.questions + ' reviewed questions went to the stronger model, across ' + share.escalatedReviews + ' of ' + share.reviews + ' reviews.</p>'
+      : '<p class="empty">No finished AI review has scored a question yet. The share appears once a comment says how many questions escalated from claude-haiku-5-5 to claude-sonnet-5-5. A skipped review, or a job that exits without a comment, is not counted.</p>';
+    const chart = series.length ? F.passChart(series) : '';
+    insightsEl.innerHTML = '<h2 id="improve-title">How the factory improves itself</h2>'
+      + '<p class="fine">Pass rates use the last ' + series.length + ' pull requests. A hollow mark means that gate did not run. AI review counts only ai-review-passed and ai-review-failed. Model names on the cards come from ' + F.esc(state.models.source === 'default' ? 'the built-in defaults (claude-haiku-5-5, then claude-sonnet-5-5)' : state.models.source) + '.</p>'
+      + '<div class="grid">'
+      + '<section class="tile"><h3>Pass rate over recent pull requests</h3><p class="stat">' + F.esc(rateLine('Question checks', checksRate)) + ' ' + F.esc(rateLine('AI review', aiRate)) + '</p>' + (chart || '<p class="empty">Pull requests will plot here once the daily batch starts opening them.</p>') + '<p class="fine">Left bar in each pair is Question checks. Right bar is the AI review label.</p></section>'
+      + '<section class="tile"><h3>Legacy baseline size</h3>' + baselineBody + '</section>'
+      + '<section class="tile"><h3>Escalated to the stronger model</h3>' + shareBody + '</section>'
+      + '<section class="tile"><h3>Rules timeline</h3><p class="fine">Commits that touch the rubric, the model tiers, the checker, or any workflow.</p>' + rulesBody + '</section>'
+      + '</div>';
+  }
+
+  function renderTicker() {
+    const items = F.activity(state.runs, state.prs);
+    document.getElementById('activity-note').textContent = items.length
+      ? 'Latest workflow runs and pull request events.'
+      : 'Workflow runs show up here once GitHub has recorded any. A new daily batch will be the first line.';
+    tickerEl.innerHTML = items.map((item) => '<li><a href="' + F.esc(item.href) + '">' + F.esc(item.text) + '</a><time datetime="' + F.esc(item.at) + '" data-ago="' + F.esc(item.at) + '">' + F.esc(F.ago(item.at)) + '</time></li>').join('');
+  }
+
+  function renderStatus() {
+    const fresh = F.freshness({ lastOk: state.lastOk, error: state.error, hidden: document.hidden, intervalMs: state.intervalMs });
+    const node = document.getElementById('status');
+    node.className = 'pill fresh-' + fresh;
+    let text = 'Loading pull requests…';
+    const quota = state.remaining == null ? '' : ' · ' + state.remaining + (state.limit ? ' of ' + state.limit : '') + ' GitHub requests left';
+    const every = ' · every ' + Math.round(state.intervalMs / 1000) + 's';
+    const mode = state.token ? ' · read token in this browser' : '';
+    if (!state.lastOk && state.error) {
+      text = 'Stale · ' + (state.error.rateLimited ? 'rate limited' : (state.error.message || 'GitHub request failed'));
+      if (state.resetAt && state.error.rateLimited) text += ', resumes at ' + new Date(state.resetAt).toLocaleTimeString();
+    } else if (state.error && state.error.rateLimited) {
+      text = 'Stale · rate limited, resumes at ' + (state.resetAt ? new Date(state.resetAt).toLocaleTimeString() : 'the reset') + quota;
+    } else if (state.error) {
+      text = 'Stale · ' + (state.error.message || 'GitHub request failed') + ' · last updated ' + F.ago(state.lastOk);
+    } else if (fresh === 'paused') {
+      text = 'Paused while this tab is in the background · last updated ' + F.ago(state.lastOk);
+    } else if (state.lastOk) {
+      text = (fresh === 'live' ? 'Live' : 'Stale') + ' · updated ' + F.ago(state.lastOk) + every + quota + mode;
+    }
+    document.getElementById('status-text').textContent = text;
+  }
+
+  function renderAges() {
+    document.querySelectorAll('[data-ago]').forEach((node) => { node.textContent = F.ago(node.getAttribute('data-ago')); });
+  }
+
+  function relatedRuns(pr) {
+    return state.runs.filter((run) => run.headSha === pr.headSha || (run.prNumbers || []).includes(pr.number) || (pr.mergedAt && run.name === 'Deploy site' && run.headSha === pr.mergeSha));
+  }
+
+  function latestByName(runs) {
+    const map = new Map();
+    for (const run of runs) {
+      const prev = map.get(run.name);
+      if (!prev || String(run.createdAt) > String(prev.createdAt)) map.set(run.name, run);
+    }
+    return [...map.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  }
+
+  function runBlock(run) {
+    const jobs = state.jobs.get(run.id);
+    const failedSteps = [];
+    let steps = '';
+    if (jobs) {
+      steps = jobs.map((job) => {
+        const list = (job.steps || []).map((step) => {
+          if (step.conclusion === 'failure') failedSteps.push(step.name);
+          return '<li class="' + F.esc(step.conclusion || step.status || '') + '">' + F.esc(step.name) + ' · ' + F.esc(step.conclusion || step.status || '') + '</li>';
+        }).join('');
+        return '<p><a href="' + F.esc(job.htmlUrl) + '">' + F.esc(job.name) + '</a></p><ul class="steps">' + list + '</ul>';
+      }).join('');
+    } else if (run.conclusion && run.conclusion !== 'success' && run.status === 'completed') {
+      steps = '<p class="fine">Loading failed steps…</p>';
+    }
+    const log = state.logs.get(run.id);
+    const logHtml = log ? '<pre class="log">' + F.esc(log) + '</pre>' : '';
+    const when = [run.status, run.conclusion].filter(Boolean).join(' · ');
+    return '<article class="run"><header><strong>' + F.esc(run.name) + '</strong><span class="fine">' + F.esc(when) + '</span></header><p class="fine">' + F.esc((run.headSha || '').slice(0, 7)) + ' · ' + F.esc(run.event || '') + ' · ' + F.esc(run.branch || '') + '</p><p><a href="' + F.esc(run.htmlUrl) + '">Workflow run</a></p>' + steps + logHtml + '</article>';
+  }
+
+  function reviewBlock(review) {
+    if (!review) return '<p class="empty">No AI review comment on this pull request. The job posts one only after it reviews questions, or when questions changed and the API key is missing. A pull request that does not touch a question bank finishes quietly, with no label.</p>';
+    if (review.skipped) return '<p>The review was skipped.</p><pre class="comment">' + F.esc(review.body) + '</pre>';
+    const table = review.rows.length
+      ? '<table class="verdicts"><thead><tr><th>ID</th><th>Final</th><th>Judged by</th><th>First pass</th><th>Reasons</th></tr></thead><tbody>'
+        + review.rows.map((row) => '<tr><td>' + F.esc(row.id) + '</td><td>' + F.esc(row.verdict) + '</td><td>' + F.esc(row.judgedBy) + '</td><td>' + F.esc(row.firstPass) + '</td><td>' + F.esc(row.reasons) + '</td></tr>').join('')
+        + '</tbody></table>'
+      : '<p class="fine">The comment did not include a verdict table. The original text is below.</p>';
+    const models = [review.firstModel ? 'First pass ' + review.firstModel + (review.firstEffort ? ' (' + review.firstEffort + ')' : '') : '', review.escalationModel ? 'Escalation ' + review.escalationModel + (review.escalationEffort ? ' (' + review.escalationEffort + ')' : '') + ', ' + review.escalatedCount + ' of ' + review.reviewedCount : ''].filter(Boolean).join('. ');
+    return '<p>' + F.esc(models) + (review.label ? '. Label ' + review.label + '.' : '') + (review.truncated ? ' Truncated.' : '') + '</p>' + table + '<details><summary>Original comment</summary><pre class="comment">' + F.esc(review.body) + '</pre></details>';
+  }
+
+  function renderDrawer() {
+    const number = state.drawer;
+    if (!number) {
+      drawerEl.hidden = true;
+      scrimEl.hidden = true;
+      document.body.classList.remove('drawer-open');
+      return;
+    }
+    const pr = state.prs.find((item) => item.number === number);
+    if (!pr) return;
+    const card = F.buildCard(pr, state.runs, state.reviews.get(number) || null, state.models, cachedFiles(pr));
+    const runs = relatedRuns(pr).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const current = latestByName(runs.filter((run) => run.headSha === pr.headSha || (pr.mergedAt && run.headSha === pr.mergeSha)));
+    const earlierAll = runs.filter((run) => !current.includes(run));
+    const earlierFailed = earlierAll.filter((run) => run.status === 'completed' && run.conclusion && run.conclusion !== 'success');
+    const earlier = earlierFailed.slice(0, 3).concat(earlierAll.filter((run) => !earlierFailed.includes(run))).slice(0, 5);
+    drawerEl.hidden = false;
+    scrimEl.hidden = false;
+    document.body.classList.add('drawer-open');
+    drawerEl.innerHTML = '<div class="drawer-h"><h2 id="drawer-title">#' + pr.number + ' ' + F.esc(pr.title) + '</h2><button class="btn" type="button" id="drawer-close">Close</button></div>'
+      + '<p class="meta">' + F.esc(pr.user || '') + ' · ' + F.esc(pr.headRef || '') + ' → ' + F.esc(pr.baseRef || '') + ' · ' + F.esc((pr.headSha || '').slice(0, 7)) + '</p>'
+      + '<p>' + F.esc(F.reasonText(card.stage.reason)) + '</p>'
+      + '<p class="meta">' + F.esc(card.questions) + '</p>'
+      + '<div class="chips">' + chip('Question checks', card.chips.checks) + chip('First pass', card.chips.ai.first) + chip('Escalation', card.chips.ai.escalation) + '</div>'
+      + '<p><a href="' + F.esc(pr.htmlUrl) + '" target="_blank" rel="noopener noreferrer">Open the pull request</a></p>'
+      + '<h3>This commit</h3>' + (current.map(runBlock).join('') || '<p class="empty">No workflow run for this commit is in the latest 50 runs.</p>')
+      + (earlier.length ? '<h3>Earlier on this pull request</h3>' + earlier.map(runBlock).join('') : '')
+      + '<h3>AI review</h3>' + reviewBlock(state.reviews.get(number) || null)
+      + '<p class="fine">Failed question lines are in the job log. GitHub hides that log from anonymous requests, so the step list above is the public detail. A read token stored in this browser loads FAIL lines when a job failed.</p>';
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  }
+
+  function render() {
+    renderBoard();
+    renderInsights();
+    renderTicker();
+    renderStatus();
+    if (state.drawer) renderDrawer();
+  }
+
+  function closeDrawer() {
+    const number = state.drawer;
+    state.drawer = null;
+    renderDrawer();
+    const card = boardEl.querySelector('[data-pr="' + number + '"] button');
+    if (card) card.focus();
+  }
+
+  async function loadFailure(run) {
+    if (!run || run.status !== 'completed' || run.conclusion === 'success' || state.jobs.has(run.id)) return;
+    if (state.remaining != null && state.remaining < 8) return;
+    const res = await github('/repos/' + OWNER + '/' + REPO + '/actions/runs/' + run.id + '/jobs?per_page=20');
+    if (res.status !== 200) return;
+    const jobs = (res.data.jobs || []).map((job) => ({
+      id: job.id,
+      name: job.name,
+      conclusion: job.conclusion,
+      htmlUrl: job.html_url,
+      steps: (job.steps || []).map((step) => ({ name: step.name, status: step.status, conclusion: step.conclusion }))
+    }));
+    state.jobs.set(run.id, jobs);
+    if (state.token) {
+      const lines = [];
+      for (const job of jobs) {
+        if (job.conclusion === 'success') continue;
+        try {
+          const logRes = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/actions/jobs/' + job.id + '/logs', {
+            headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + state.token, 'X-GitHub-Api-Version': '2022-11-28' },
+            cache: 'no-store'
+          });
+          rememberRate(logRes);
+          if (!logRes.ok) continue;
+          noteSpent();
+          const text = await logRes.text();
+          text.split(/\r?\n/).forEach((line) => {
+            const clean = line.replace(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s?/, '');
+            if (/^FAIL\b|##\[error\]/.test(clean)) lines.push(clean);
+          });
+        } catch (err) { /* log host or network */ }
+      }
+      state.logs.set(run.id, lines.length ? lines.slice(0, 40).join('\n') : 'No FAIL lines in the log. The step names above are the detail GitHub returned.');
+    }
+  }
+
+  async function openDrawer(number) {
+    state.drawer = number;
+    renderDrawer();
+    const close = document.getElementById('drawer-close');
+    if (close) close.focus();
+    const pr = state.prs.find((item) => item.number === number);
+    if (!pr) return;
+    const failed = relatedRuns(pr).filter((run) => run.status === 'completed' && run.conclusion && run.conclusion !== 'success');
+    try {
+      for (const run of failed.slice(0, 3)) await loadFailure(run);
+    } catch (err) {
+      state.error = err;
+    }
+    if (state.drawer === number) renderDrawer();
+    renderStatus();
+  }
+
+  async function slowLane() {
+    try {
+      await refreshModels();
+      render();
+      await loadFiles();
+      render();
+      await loadHistory();
+      render();
+    } catch (err) {
+      if (err && err.rateLimited) state.error = err;
+      else if (!state.historyNote) state.historyNote = (err && err.message) || 'History did not load.';
+      render();
+    }
+  }
+
+  async function tick() {
+    if (state.inflight) return;
+    if (document.hidden) {
+      state.timer = setTimeout(tick, 5000);
+      renderStatus();
+      return;
+    }
+    state.inflight = true;
+    try {
+      await Promise.all([refreshBoard(), refreshComments()]);
+      state.error = null;
+      render();
+      if (!state.slowStarted) {
+        state.slowStarted = true;
+        await slowLane();
+      }
+    } catch (err) {
+      state.error = err;
+      render();
+    } finally {
+      state.inflight = false;
+      state.intervalMs = delayMs();
+      renderStatus();
+      clearTimeout(state.timer);
+      state.timer = setTimeout(tick, state.intervalMs);
+    }
+  }
+
+  boardEl.addEventListener('click', (event) => {
+    if (event.target.closest('a')) return;
+    const opener = event.target.closest('[data-open]') || event.target.closest('[data-pr]');
+    if (!opener) return;
+    const number = Number(opener.getAttribute('data-open') || opener.getAttribute('data-pr'));
+    if (number) openDrawer(number);
+  });
+  scrimEl.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && state.drawer) closeDrawer();
+  });
+  document.getElementById('refresh').addEventListener('click', () => {
+    clearTimeout(state.timer);
+    tick();
+  });
+  document.getElementById('token-toggle').addEventListener('click', () => {
+    const panel = document.getElementById('token-panel');
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) document.getElementById('token-input').focus();
+  });
+  document.getElementById('token-save').addEventListener('click', async () => {
+    const value = document.getElementById('token-input').value.trim();
+    const msg = document.getElementById('token-msg');
+    if (!value) { msg.textContent = 'Paste a token first.'; return; }
+    state.token = value;
+    try {
+      const res = await github('/rate_limit');
+      if (res.status !== 200) throw new Error('GitHub rejected that token');
+      writeToken(value);
+      document.getElementById('token-input').value = '';
+      msg.textContent = 'Saved in this browser. Polling about every 10 seconds.';
+      state.intervalMs = TOKEN_MS;
+      clearTimeout(state.timer);
+      tick();
+    } catch (err) {
+      state.token = readToken();
+      msg.textContent = 'GitHub rejected that token. It was not saved.';
+    }
+  });
+  document.getElementById('token-panel').addEventListener('submit', (event) => {
+    event.preventDefault();
+    document.getElementById('token-save').click();
+  });
+  document.getElementById('token-clear').addEventListener('click', () => {
+    state.token = '';
+    writeToken('');
+    document.getElementById('token-input').value = '';
+    document.getElementById('token-msg').textContent = 'Removed from this browser.';
+    state.intervalMs = PUBLIC_MS;
+  });
+  document.addEventListener('visibilitychange', () => {
+    renderStatus();
+    if (!document.hidden) {
+      clearTimeout(state.timer);
+      tick();
+    }
+  });
+  setInterval(renderAges, 1000);
+  state.token = readToken();
+  state.intervalMs = state.token ? TOKEN_MS : PUBLIC_MS;
+  document.getElementById('repo-link').href = 'https://github.com/' + OWNER + '/' + REPO;
+  tick();
+})();
+  </script>
+</body>
+</html>
