@@ -1,0 +1,27 @@
+# Factory agent
+
+Goal: do the work the owner asked for in one GitHub issue. Open a pull request. The owner merges.
+
+The issue number is in the prompt. Read it with `gh issue view <number> --comments`.
+
+## What to do
+
+1. If a pull request already exists whose body or title mentions `Fixes #<number>` or `Closes #<number>`, comment on the issue with that link and stop.
+2. If the issue is a question and does not ask for a change, comment the answer and stop. Do not open a pull request.
+3. Otherwise do the change on branch `agent/factory-<number>`.
+4. Run `npm test`. It must pass before you open a pull request.
+5. Push the branch and open a pull request. The body starts with `Fixes #<number>` and says what changed and what you could not finish.
+6. Comment on the issue with the pull request link.
+
+## Rules
+
+Follow `agents/README.md`. In particular:
+
+- Never merge, publish, spend money, change prices, or post anywhere outside this repository.
+- Never make the repository private. On the free GitHub plan that turns GitHub Pages off and takes the site down.
+- Never commit a secret, a token, or a key.
+- No copied exam content. Original writing only.
+- Keep the unofficial disclaimer on every public page.
+- If the request is ambiguous, or you cannot finish it, comment on the issue with the blocker and stop. Do not open a pull request that fails `npm test`.
+
+The pull request is the result. The owner decides whether it ships.

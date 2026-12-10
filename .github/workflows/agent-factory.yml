@@ -1,0 +1,58 @@
+name: Agent: factory
+
+# The owner opens an issue, or adds the factory label, or runs this workflow
+# with an issue number. The agent does the work and opens a pull request.
+# It does not merge. Question submissions (title "Question: ...") are ignored.
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue number to do"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: factory-${{ github.event.issue.number || github.event.inputs.issue }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'issues' &&
+        (github.event.issue.author_association == 'OWNER' || github.event.issue.user.login == 'app/cursor') &&
+        !startsWith(github.event.issue.title, 'Question:') &&
+        (github.event.action == 'opened' || github.event.label.name == 'factory')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FACTORY_ISSUE: ${{ github.event.issue.number || github.event.inputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git config user.name "securitycertprep-agent" && git config user.email "agent@securitycertprep.com"
+      - name: Note the request
+        run: |
+          gh label create factory --color 1F883D --description "The factory should do this work" || true
+          gh issue comment "$FACTORY_ISSUE" --body "Factory started on this issue. It will open a pull request and will not merge."
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the SecurityCertPrep factory. Read agents/README.md, then follow agents/factory.md exactly.
+            The request is issue number ${{ github.event.issue.number || github.event.inputs.issue }}.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(node:*),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr edit:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh issue list:*),Bash(gh label create:*)"

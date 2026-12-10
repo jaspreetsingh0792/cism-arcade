@@ -8,6 +8,12 @@ The board reads the public repository [jaspreetsingh0792/cism-arcade](https://gi
 
 Each card is a pull request: a question batch, or any other change. The board shows the 30 most recently updated pull requests. Workflow evidence comes from the latest 50 Actions runs.
 
+## How a request becomes a card
+
+The owner opens an issue (the Factory request template, or any issue whose title does not start with `Question:`). The Agent: factory workflow reads it, does the work, and opens a pull request on `agent/factory-<number>`. That pull request is the card. The workflow does not merge.
+
+An issue that is already open starts when the owner adds the `factory` label from GitHub, or runs Actions → Agent: factory and types the issue number. A label applied by the Actions token itself does not start the workflow. Question submissions are not factory jobs.
+
 ## Stage mapping
 
 The card sits in one column. Merged and closed are decided first. For an open pull request, a failure beats a job that is still running, and an earlier gate beats a later one when both are unfinished (Question checks and AI review start together).

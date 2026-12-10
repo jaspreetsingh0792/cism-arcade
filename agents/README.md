@@ -20,8 +20,9 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 | Question reviewer | [reviewer.md](reviewer.md) | Same run, after the writer | A review table in the pull request description |
 | Community | [community.md](community.md) | Mondays, 06:00 UTC | `marketing/drafts/YYYY-Www.md` in a pull request; the owner posts by hand |
 | Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Mondays, 07:00 UTC | A "Weekly brief" issue listing what needs a decision |
+| Factory | [factory.md](factory.md) | When the owner opens an issue, adds the `factory` label, or runs the workflow with an issue number | A pull request that does the requested work. The owner merges. |
 
-Planned, not scheduled yet: design, engineering, email, analytics, revenue, legal check, support. Their roles are in the plan doc; each gets a brief when its work starts.
+Planned, not scheduled yet: design, email, analytics, revenue, legal check, support. Their roles are in the plan doc; each gets a brief when its work starts.
 
 ## Turning them on
 
