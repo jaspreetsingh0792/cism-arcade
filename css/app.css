@@ -88,6 +88,12 @@ b, strong { font-weight: 650; }
 
 /* Frame */
 .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px var(--clear); }
+.crawl { padding-top: 24px; }
+.crawl p, .guide-foot p { margin: 0 0 12px; }
+.guide-foot { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; color: var(--ink-2); }
+.guide-foot h2 { margin-top: 8px; }
+.guide-foot ul { margin: 0 0 8px; padding-left: 1.2em; }
+.guide-foot li { margin: 4px 0; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; }
 .top-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand { color: var(--ink); text-decoration: none; font-weight: 650; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; }
@@ -634,6 +640,7 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .tabbar-in a:hover { background: var(--surface-2); }
   .tabbar-in a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent-ink); }
   .app { max-width: none; margin: 0 0 0 var(--side-w); width: auto; padding: 0 40px 48px; }
+  .guide-foot { max-width: none; margin: 0 0 0 var(--side-w); padding: 8px 40px 48px; }
   #main, .top, .foot, .app > .toast, .app > .banner { max-width: 1400px; }
   .progress { margin: 0 0 16px; padding: 8px 0; }
 

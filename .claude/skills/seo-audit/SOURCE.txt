@@ -1,0 +1,4 @@
+Source: https://github.com/coreyhaines31/marketingskills
+Path: skills/seo-audit
+License: MIT. The full licence text is in LICENSE in this directory.
+Copyright (c) 2025 Corey Haines

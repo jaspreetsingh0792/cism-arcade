@@ -7,6 +7,8 @@
   <link rel="icon" href="../favicon.ico" />
   <meta name="description" content="CISM Daily Day 1 — five exam-style Domain 1 (Governance) questions with instant feedback." />
   <title>CISM Daily – Day 1</title>
+  <meta property="og:image" content="https://securitycertprep.com/assets/og.png" />
+  <link rel="canonical" href="https://securitycertprep.com/daily/day-1.html" />
   <style>
     :root { --bg:#12081F; --panel:#1C1233; --ink:#F8F4FF; --muted:#C4B5E0; --card:#2A1848; }
     * { box-sizing: border-box; }
@@ -54,6 +56,94 @@
 </head>
 <body>
   <div id="app"></div>
+<!-- daily-static:start -->
+  <style>
+    #daily-static { max-width: 560px; margin: 0 auto; padding: 8px 16px 48px; color: #F8F4FF; font-family: system-ui, sans-serif; }
+    #daily-static a { color: #C4B5E0; }
+    #daily-static h1 { font-size: 1.5rem; line-height: 1.25; margin: 12px 0; }
+    #daily-static .daily-lede, #daily-static .daily-fine { color: #C4B5E0; line-height: 1.45; }
+    #daily-static .q { background: #1C1233; border-radius: 16px; padding: 16px; margin: 16px 0; }
+    #daily-static .q h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 12px; }
+    #daily-static .q ol { margin: 0 0 12px; padding-left: 1.4em; }
+    #daily-static .q li { margin: 4px 0; }
+    #daily-static summary { cursor: pointer; font-weight: 700; }
+  </style>
+  <main id="daily-static">
+    <p class="daily-nav"><a href="../">SecurityCertPrep</a> · <a href="../cism/">CISM guide</a> · <a href="./">Daily quiz</a></p>
+    <h1>CISM daily practice, day 1</h1>
+    <p class="daily-lede">5 original questions, written out so the page can be read without running the quiz. The buttons above are the same questions, one at a time.</p>
+    
+    <article class="q">
+      <h2>1. A newly appointed CISO finds that business units do not follow security policies consistently. What should she do FIRST?</h2>
+      <ol type="A"><li>Immediately impose discipline so non-compliance has consequences.</li><li>Find out why the policies are not being followed.</li><li>Rewrite the policies to be stricter and more detailed.</li><li>Launch generic company-wide awareness training without diagnosing the cause.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Find out why the policies are not being followed.</strong></p>
+        <p>Find out why the policies are not being followed. Module 1 treats culture as foundational: behavior is shaped by norms, awareness, usability, incentives, and fear of reporting. Governance cannot be enforced effectively until you understand whether the gap is cultural, educational, conflicting process, or lack of leadership tone. Then you can target the real cause.</p>
+        <p><strong>Trap:</strong> FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training.</p>
+        <p><strong>Memory hook:</strong> 🔍 FIRST: find out WHY policies aren’t followed, before you punish, rewrite, or launch generic training.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>2. A new CISO inherits a well-funded tool stack, but security work is reactive, poorly aligned with business plans, and roles are unclear. What is the MOST important gap?</h2>
+      <ol type="A"><li>Insufficient control coverage, so the next investment should be more tools.</li><li>A lack of awareness training, which should be launched before strategy and roles are clarified.</li><li>Absence of effective information security governance.</li><li>Outdated standards, which should be rewritten before direction and accountability are fixed.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>C. Absence of effective information security governance.</strong></p>
+        <p>Absence of effective information security governance. Module 1: without governance, security is reactive, misaligned, and inefficient. Governance is the system that directs and controls information security so it supports business objectives, manages risk, and delivers value. Tools and funding do not substitute for strategy, roles, and oversight.</p>
+        <p><strong>Trap:</strong> Tools and funding do not substitute for direction, accountability, and alignment. Buying more controls, rewriting standards, or launching awareness first misses the governance gap.</p>
+        <p><strong>Memory hook:</strong> 🏎️ A well-funded tool stack with no governance is a sports car with no steering wheel.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>3. The enterprise is expanding into a new country. Product teams want to reuse the existing security control set unchanged to move faster. What must the security strategy address FIRST?</h2>
+      <ol type="A"><li>Data sovereignty and the new legal/regulatory obligations in that market.</li><li>Assume the home-country control set is automatically sufficient and launch first.</li><li>Delay legal analysis until after launch so the product is not slowed down.</li><li>Copy a peer company’s control set in the new market without identifying which obligations apply.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. Data sovereignty and the new legal/regulatory obligations in that market.</strong></p>
+        <p>Data sovereignty and the new legal/regulatory obligations that apply in that market (and any new partnerships). Module 1: if the business expands into new markets, security must address data sovereignty and regulatory risks. Identifying applicable regulations based on region and partnerships is the first integration step. Alignment with business goals does not mean ignoring new legal constraints.</p>
+        <p><strong>Trap:</strong> New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set, and not “legal later.”</p>
+        <p><strong>Memory hook:</strong> 🌍 New country FIRST = data sovereignty and local legal obligations — not a copy-paste of the home control set.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>4. A SOC dashboard tracks millions of firewall events and IDS alerts each week. The CISO presents that volume to the board as evidence the program is effective. What is wrong, and what should be presented instead?</h2>
+      <ol type="A"><li>Nothing is wrong: “we generate a lot of telemetry” is assurance.</li><li>The board should receive even more raw logs so nothing is hidden.</li><li>Volume of events is the preferred governance KGI for program effectiveness.</li><li>The board is being given low-value, undistilled technical data — distill it into decision-relevant indicators.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. The board is being given low-value, undistilled technical data — distill it into decision-relevant indicators.</strong></p>
+        <p>The board is being given low-value, undistilled technical data. Volume of events is not a governance metric. Develop processes to distill technical data. Present decision-relevant indicators (e.g., high-priority incidents per quarter, time to detect/contain, risk changes affecting objectives, progress to plan/budget, audit and compliance status).</p>
+        <p><strong>Trap:</strong> Millions of alerts are not assurance. Distill before you brief the board. Equating “we generate a lot of telemetry” with assurance is the trap.</p>
+        <p><strong>Memory hook:</strong> 🧪 Millions of alerts are not assurance. Distill before you brief the board.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>5. IT is migrating applications to the cloud on a 24-month plan. Security is running a separate 24-month zero-trust program. Milestones are not cross-referenced. What is the governance problem?</h2>
+      <ol type="A"><li>There is no problem: the security program should stay “independent” from the IT road map.</li><li>The IT-performance track and the information-security track are not kept in sync.</li><li>The only issue is that both plans are too long; duration, not alignment, is the governance gap.</li><li>Zero-trust should be cancelled so the cloud migration can finish first.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. The IT-performance track and the information-security track are not kept in sync.</strong></p>
+        <p>The IT-performance track and the information-security track are not kept in sync. Module 1: strategies should be approved together so budgets align; road-map milestones should be cross-referenced (e.g., migrate an app only after a required security edge is live). Requirements also feed each other (encryption adds load that IT must size for). The CISM ensures alignment between business goals and security strategy and consistency across IT and security governance layers.</p>
+        <p><strong>Trap:</strong> Two tracks, one clock: the IT-performance road map and the security road map must stay in sync. Declaring security “independent” of the IT road map is the trap.</p>
+        <p><strong>Memory hook:</strong> ⏰ Two tracks, one clock: the IT-performance road map and the security road map must stay in sync.</p>
+      </details>
+    </article>
+    <p class="daily-fine">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions on SecurityCertPrep are original writing, not exam items.</p>
+  </main>
+  <script>
+    document.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest && event.target.closest('[data-act="start"]');
+      if (!button) return;
+      var block = document.getElementById('daily-static');
+      if (block) block.hidden = true;
+    });
+  </script>
+  <!-- daily-static:end -->
+
   <!-- Keep this script and the CISMDaily.onAnswer call so attempts feed the practice dashboard. -->
   <script src="../js/daily-bridge.js"></script>
   <script>

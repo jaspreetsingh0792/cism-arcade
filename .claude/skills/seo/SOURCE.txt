@@ -1,0 +1,7 @@
+Source: https://github.com/AgriciDaniel/claude-seo
+Path: skills/seo/references/schema-types.md and skills/seo/references/quality-gates.md
+License: MIT. The full licence text is in LICENSE in this directory.
+Copyright (c) 2026 agricidaniel
+
+These reference files are the ones seo-schema and seo-programmatic rely on.
+The rest of the seo skill is not vendored.

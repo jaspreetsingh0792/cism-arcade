@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { EXAMS } from '../js/domains.js';
+import { build } from '../scripts/build-pages.mjs';
+
+const SITE = 'https://securitycertprep.com';
+
+function locs(sitemap) {
+  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+}
+
+test('the sitemap has unique URLs and a lastmod on every one', () => {
+  const files = build();
+  const sitemap = files.get('sitemap.xml');
+  const urls = locs(sitemap);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.equal(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g).length, urls.length);
+  assert.doesNotMatch(sitemap, /factory/);
+  for (const url of urls) {
+    const path = url.slice(SITE.length);
+    if (path === '/' || path === '/privacy.html') continue;
+    const key = path.endsWith('/') ? `${path.slice(1)}index.html` : path.slice(1);
+    const html = files.get(key);
+    assert.ok(html, `sitemap entry has a page: ${key}`);
+    assert.doesNotMatch(html, /noindex/, `${key} is indexable`);
+    assert.doesNotMatch(html, /http-equiv="refresh"/, `${key} is not a redirect`);
+  }
+});
+
+test('topic pages link to related topics, breadcrumbs and BreadcrumbList JSON-LD', () => {
+  const files = build();
+  const page = files.get('cism/culture.html');
+  assert.match(page, /<nav class="crumbs" aria-label="Breadcrumb">/);
+  assert.match(page, /"@type":"BreadcrumbList"/);
+  assert.match(page, /<h2>Related topics<\/h2>/);
+  const block = page.split('<h2>Related topics</h2>')[1].split('</ul>')[0];
+  const links = block.match(/<a href="[^"]+\.html">/g);
+  assert.ok(links.length >= 5 && links.length <= 8, `related links: ${links && links.length}`);
+  assert.doesNotMatch(page, /FAQPage|PracticeProblem|eduQuestionType|"@type":"Quiz"/);
+  const hub = files.get('cissp/index.html');
+  assert.match(hub, /"@type":"BreadcrumbList"/);
+  assert.match(hub, /An adaptive exam of 100–150 questions in 3 hours/);
+  assert.doesNotMatch(hub, /answer\. an adaptive/);
+  assert.match(hub, /href="\.\.\/daily\/"/);
+  assert.match(files.get('cism/index.html'), /data-website-id="6ac5912b-a916-4871-b7c6-631ad2aeedac"/);
+});
+
+test('one-question topics are merged or noindexed, and slug collisions keep every question', () => {
+  const files = build();
+  const sitemap = files.get('sitemap.xml');
+  const urls = new Set(locs(sitemap));
+  for (const [name, html] of files) {
+    if (!/^[a-z0-9]+\/(?!index\.html$)[a-z0-9-]+\.html$/.test(name)) continue;
+    const articles = (html.match(/<article class="q"/g) || []).length;
+    const url = `${SITE}/${name}`;
+    if (html.includes('http-equiv="refresh"')) {
+      assert.equal(articles, 0, `${name} redirect has no questions of its own`);
+      assert.ok(!urls.has(url), `${name} redirect is out of the sitemap`);
+      assert.match(html, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/[^"]+\.html" \/>/);
+      continue;
+    }
+    if (/noindex/.test(html)) {
+      assert.ok(articles >= 1, `${name} noindex page still shows its question`);
+      assert.match(html, /noindex, follow/);
+      assert.ok(!urls.has(url), `${name} noindex page is out of the sitemap`);
+      continue;
+    }
+    assert.ok(articles >= 2, `${name} indexable topic page has ${articles} questions`);
+    assert.ok(urls.has(url), `${name} is in the sitemap`);
+  }
+  const legal = files.get('cism/legal.html');
+  assert.equal((legal.match(/<article class="q"/g) || []).length, 33);
+  assert.equal([...sitemap.matchAll(/cism\/legal\.html/g)].length, 1);
+  for (const [name, html] of files) {
+    const description = html.match(/<meta name="description" content="([^"]*)"/);
+    if (!description) continue;
+    assert.doesNotMatch(description[1], /\b1 free [^"]* practice questions\b/, name);
+  }
+});
+
+test('daily pages are static HTML with absolute canonicals', () => {
+  const files = build();
+  const day = files.get('daily/day-1.html');
+  assert.match(day, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/day-1\.html" \/>/);
+  assert.match(day, /id="daily-static"/);
+  assert.match(day, /A newly appointed CISO finds that business units do not follow security policies consistently/);
+  assert.match(day, /Show the answer/);
+  assert.match(day, /Not affiliated with or endorsed by ISACA/);
+  const today = files.get('daily/today.html');
+  assert.match(today, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/day-5\.html" \/>/);
+  assert.equal(today, files.get('daily/index.html'));
+  assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/today\.html/);
+  assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/index\.html/);
+  assert.match(files.get('sitemap.xml'), /\/daily\/day-1\.html/);
+});
+
+test('the homepage links to every exam hub and the daily quiz in the raw HTML', () => {
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(home, /Loading practice/);
+  assert.ok(home.indexOf('class="guide-foot"') > home.indexOf('id="app"'));
+  assert.match(home, /href="daily\/"/);
+  assert.match(home, /property="og:image"/);
+  for (const exam of EXAMS) assert.match(home, new RegExp(`href="${exam.id}/"`), exam.id);
+  assert.match(home, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
+});
+
+test('the factory reads the vendored SEO skills and still cannot merge', () => {
+  const brief = readFileSync(new URL('../agents/factory.md', import.meta.url), 'utf8');
+  const workflow = readFileSync(new URL('../.github/workflows/agent-factory.yml', import.meta.url), 'utf8');
+  assert.match(brief, /\.claude\/skills\/seo-audit\/SKILL\.md/);
+  assert.match(brief, /\.claude\/skills\/seo-schema\/SKILL\.md/);
+  assert.match(brief, /Never merge/);
+  assert.match(workflow, /,Skill,/);
+  assert.doesNotMatch(workflow, /gh pr merge/);
+});

@@ -20,6 +20,11 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-ink); o
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 .crumbs { font-size: 0.875rem; color: var(--muted); margin: 24px 0 8px; }
+.crumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.crumbs li:not(:last-child)::after { content: "/"; margin: 0 0.4rem; }
+.related { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.related li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.related .count { color: var(--muted); margin-left: 8px; font-size: 0.875rem; }
 h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
 h2 { font-size: 1.25rem; margin: 40px 0 12px; }
 .lede { color: var(--ink-2); font-size: 1.125rem; max-width: 65ch; }

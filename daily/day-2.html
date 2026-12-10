@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#12081F" />
   <meta name="description" content="CISM Daily Day 2 — twenty exam-style Domain 1 (Governance) questions with instant feedback." />
   <title>CISM Daily – Day 2</title>
+  <meta property="og:image" content="https://securitycertprep.com/assets/og.png" />
+  <link rel="canonical" href="https://securitycertprep.com/daily/day-2.html" />
   <style>
     :root { --bg:#12081F; --panel:#1C1233; --ink:#F8F4FF; --muted:#C4B5E0; --card:#2A1848; }
     * { box-sizing: border-box; }
@@ -53,6 +55,274 @@
 </head>
 <body>
   <div id="app"></div>
+<!-- daily-static:start -->
+  <style>
+    #daily-static { max-width: 560px; margin: 0 auto; padding: 8px 16px 48px; color: #F8F4FF; font-family: system-ui, sans-serif; }
+    #daily-static a { color: #C4B5E0; }
+    #daily-static h1 { font-size: 1.5rem; line-height: 1.25; margin: 12px 0; }
+    #daily-static .daily-lede, #daily-static .daily-fine { color: #C4B5E0; line-height: 1.45; }
+    #daily-static .q { background: #1C1233; border-radius: 16px; padding: 16px; margin: 16px 0; }
+    #daily-static .q h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 12px; }
+    #daily-static .q ol { margin: 0 0 12px; padding-left: 1.4em; }
+    #daily-static .q li { margin: 4px 0; }
+    #daily-static summary { cursor: pointer; font-weight: 700; }
+  </style>
+  <main id="daily-static">
+    <p class="daily-nav"><a href="../">SecurityCertPrep</a> · <a href="../cism/">CISM guide</a> · <a href="./">Daily quiz</a></p>
+    <h1>CISM daily practice, day 2</h1>
+    <p class="daily-lede">20 original questions, written out so the page can be read without running the quiz. The buttons above are the same questions, one at a time.</p>
+    
+    <article class="q">
+      <h2>1. What must you know before you can build a security road map?</h2>
+      <ol type="A"><li>The current state and the desired state, then the gap between them.</li><li>Only a list of tool projects and a Gantt chart, without a destination or baseline.</li><li>Only the desired state; the current state can be assumed from last year’s audit.</li><li>Only the current state; success can be defined after initiatives start.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. The current state and the desired state, then the gap between them.</strong></p>
+        <p>The current state and the desired state (start and end points), then the gap between them. Current state is assessed with risk assessments, maturity models, and gap analysis (posture, policy maturity, technology, culture). The desired state is the target maturity/risk posture/performance—measurable, time-bound, risk-appropriate, and aligned with business strategy. Without a desired state you cannot measure progress or define success.</p>
+        <p><strong>Trap:</strong> You cannot draw the road map without start and finish: current state, desired state, then the gap. Jumping straight to tools or a Gantt chart is the trap.</p>
+        <p><strong>Memory hook:</strong> 📍➡️🏁 You cannot draw the road map without start and finish: current state, desired state, then the gap.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>2. What makes a security metric useful to governance?</h2>
+      <ol type="A"><li>It is relevant to a decision, actionable, and aligned with business and risk objectives.</li><li>It is collected because the tool can produce it, regardless of ownership or timeliness.</li><li>It is interesting to the SOC even if no executive decision depends on it.</li><li>It equates volume of data, or number of dashboards, with insight.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. It is relevant to a decision, actionable, and aligned with business and risk objectives.</strong></p>
+        <p>It is relevant to decision-making, actionable for course correction, and aligned with business and risk objectives. Good metrics are also quantifiable, timely, and owned. Ask: “What decision does this metric inform?” Avoid gathering too much low-value information. Distill technical data (logs, IDS events) into governance-ready views (e.g., high-priority incidents per quarter, not raw event lists). The best metric helps an executive say yes or no to a risk, a budget, or a change.</p>
+        <p><strong>Trap:</strong> A metric is useful only if it answers: “What decision does this inform?” Volume is not insight.</p>
+        <p><strong>Memory hook:</strong> 🤔 A metric is useful only if it answers: “What decision does this inform?” Volume is not insight.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>3. What are the main reasons to apply security frameworks (COBIT, ISO/IEC 27001, NIST CSF, etc.)?</h2>
+      <ol type="A"><li>To be cost-effective, comprehensive, and to assure assets are protected relative to their value.</li><li>To implement every control in a framework regardless of risk or value.</li><li>To avoid aligning the program with enterprise goals, because the framework is the goal.</li><li>To replace professional judgment with a mandatory, unprioritized checklist.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. To be cost-effective, comprehensive, and to assure assets are protected relative to their value.</strong></p>
+        <p>To develop a cost-effective program that supports enterprise goals; to guide a comprehensive program (control objectives, governance models, metrics); and to provide assurance that assets are protected relative to their value. Frameworks standardize, justify, and measure effort; they also aid regulatory alignment, peer benchmarking, audit readiness, and a common language with stakeholders. They don’t replace judgment—they enhance it.</p>
+        <p><strong>Trap:</strong> Use frameworks to be cost-effective, comprehensive, and to assure protection relative to asset value — not to implement everything or to replace judgment.</p>
+        <p><strong>Memory hook:</strong> 📐 Use frameworks to be cost-effective, comprehensive, and to assure protection relative to asset value — not to implement everything.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>4. The board asks how it should know whether the information security program is actually working. What should the CISO establish?</h2>
+      <ol type="A"><li>A performance-measurement and reporting process with decision-useful metrics, formal reporting, and integrated assurance.</li><li>Only the number of tools deployed, with no KGIs, KPIs, KRIs, or audit integration.</li><li>Only certification status, tool uptime, or unaudited “green” dashboards.</li><li>Only a verbal assurance from the SOC that things “look good.”</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. A performance-measurement and reporting process with decision-useful metrics, formal reporting, and integrated assurance.</strong></p>
+        <p>A performance-measurement and reporting process that uses decision-useful metrics (KGIs/KPIs/KRIs), regular formal reporting, and integrated assurance (audit/compliance). Performance measurement is one of the six governance objectives. Assurance provisions (audits, compliance enforcement, communication, reporting, oversight) show the program is real and responsive—not just documented. Periodic board reporting should cover effectiveness, governance/risk issues, and the evolving threat landscape.</p>
+        <p><strong>Trap:</strong> Prove the program works with decision-useful KGIs/KPIs/KRIs, formal reporting, and assurance — not unaudited green dashboards, certification status alone, or tool uptime.</p>
+        <p><strong>Memory hook:</strong> 📈 Prove the program works with decision-useful KGIs/KPIs/KRIs, formal reporting, and assurance — not unaudited green dashboards.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>5. Why are third-party contracts treated as security governance instruments, not just legal paperwork?</h2>
+      <ol type="A"><li>Contracts are legal documents only; security governance should not get involved in procurement.</li><li>Once the contract is signed, monitoring is unnecessary because the vendor is legally bound.</li><li>A vendor’s marketing claims or a one-time questionnaire are sufficient, even with no contractual right to audit or notify.</li><li>If a requirement is not in the contract, you cannot enforce it — and if you don’t monitor it, it doesn’t matter.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. If a requirement is not in the contract, you cannot enforce it — and if you don’t monitor it, it doesn’t matter.</strong></p>
+        <p>If a requirement is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter. Vendors introduce breach, access-control, regulatory, and supply-chain risk. CISM professionals should work with legal, procurement, and risk so contracts align with the security governance framework. Use a risk-based approach to the depth and frequency of third-party reviews.</p>
+        <p><strong>Trap:</strong> If it is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter. Marketing claims or a one-time questionnaire with no audit/notify rights are not enough.</p>
+        <p><strong>Memory hook:</strong> ✍️ If it is not in the contract, you cannot enforce it. If you don’t monitor it, it doesn’t matter.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>6. Why consider developing a security architecture when building the security road map?</h2>
+      <ol type="A"><li>Only to satisfy an audit checkbox, even if controls are not placed where they add value.</li><li>Because of complexity: architecture links business needs to the right controls and technology.</li><li>Because architecture replaces the need for a road map or a strategy.</li><li>So tools can be put on the road map without a design that shows how they fit the business and existing architecture.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Because of complexity: architecture links business needs to the right controls and technology.</strong></p>
+        <p>Because of complexity: architecture gives a structured way to link business needs with technology and controls, and to understand business drivers, resource relationships, and process flows so the right controls are placed where they add value. Example: “Improve remote access security” may require an architectural design (e.g., VPN + MFA), HR onboarding alignment, and tool procurement—not just a purchase order.</p>
+        <p><strong>Trap:</strong> Build a security architecture because of complexity — so the right controls sit where they add business value. Putting tools on the road map with no design is the trap.</p>
+        <p><strong>Memory hook:</strong> 🧩 Build a security architecture because of complexity — so the right controls sit where they add business value.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>7. How should risk treatment decisions be judged in a governance context?</h2>
+      <ol type="A"><li>Judge treatments against IT architectural taste first, and business tolerance second.</li><li>“Accept” risk with no senior-level documentation.</li><li>Treatments must align with business risk tolerance, not merely IT preferences.</li><li>Implement the control the security team likes most, even if it is off appetite.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>C. Treatments must align with business risk tolerance, not merely IT preferences.</strong></p>
+        <p>Treatments (mitigate, accept, transfer, or avoid) must align with business risk tolerance, not merely IT preferences. Risk management must be integrated with the information security strategy and follow a repeatable, model-driven approach (e.g., ISO 27005, NIST RMF, COBIT). Governance approves and oversees the model and ensures enterprise-critical risks are identified in business context.</p>
+        <p><strong>Trap:</strong> Judge treatments against business risk tolerance, not IT taste. Options stay mitigate, accept, transfer, or avoid—and acceptance must be documented at a senior level.</p>
+        <p><strong>Memory hook:</strong> 🎛️ Judge treatments against business risk tolerance, not IT taste. Options stay mitigate, accept, transfer, or avoid.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>8. A security manager sits on a vendor-selection panel. A close family member works for one shortlisted vendor. What is the ethically correct action?</h2>
+      <ol type="A"><li>Vote only if their technical recommendation is documented.</li><li>Recuse themselves from the selection process.</li><li>Stay on the panel but not vote, which is enough to cure the conflict.</li><li>Disclose the relationship and continue as usual, since disclosure alone is sufficient.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Recuse themselves from the selection process.</strong></p>
+        <p>Recuse themselves from the selection process. Ethical governance requires independence in control assessment, policy enforcement, and vendor selection. Decisions must be free of personal bias, favoritism, or self-interest.</p>
+        <p><strong>Trap:</strong> Family at a shortlisted vendor? Recuse. Staying on the panel “but not voting,” or simply disclosing and continuing, does not cure the conflict.</p>
+        <p><strong>Memory hook:</strong> 🚪 Family at a shortlisted vendor? Recuse. Staying on the panel “but not voting” does not cure the conflict.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>9. What is the governance implication of “you can’t govern what the culture doesn’t support”?</h2>
+      <ol type="A"><li>A new policy or tighter standard will change behavior on its own, so culture work can wait.</li><li>Culture is an HR topic only and should be kept out of the security governance program.</li><li>Once technical controls are enforced, unsupported behavior will automatically correct.</li><li>Culture is the multiplier or limiter of governance — embed security in how people think, behave, and decide.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. Culture is the multiplier or limiter of governance — embed security in how people think, behave, and decide.</strong></p>
+        <p>Information security governance must be embedded in how people think, behave, and make decisions—culture is the multiplier or limiter of governance. A CISM should work with HR, compliance, and executive leadership to shape a security-positive culture (AUP, awareness, and reporting without fear of retaliation).</p>
+        <p><strong>Trap:</strong> A tighter policy will not change unsupported behavior by itself. Culture is the multiplier or limiter of governance.</p>
+        <p><strong>Memory hook:</strong> ✖️ Culture is the multiplier or limiter of governance — a tighter policy won’t change unsupported behavior.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>10. How do governance and compliance relate?</h2>
+      <ol type="A"><li>Compliance checklists are the security strategy; governance is an optional overlay once audits are passed.</li><li>Compliance drives governance: once regulations are mapped, strategy and risk appetite automatically follow.</li><li>Governance and compliance are independent tracks and should not be linked, to preserve audit objectivity.</li><li>Governance drives compliance; compliance demonstrates governance effectiveness. Compliance is the floor, not the ceiling.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. Governance drives compliance; compliance demonstrates governance effectiveness. Compliance is the floor, not the ceiling.</strong></p>
+        <p>Governance drives compliance. Compliance demonstrates governance effectiveness. Together they form the foundation of the security posture. Compliance is the floor, not the ceiling—a well-governed program meets and exceeds regulatory requirements while staying aligned with business objectives.</p>
+        <p><strong>Trap:</strong> Treating compliance checklists as the security strategy inverts the relationship. Governance drives; compliance proves. Compliance is the floor, not the ceiling.</p>
+        <p><strong>Memory hook:</strong> 🏗️ Governance drives; compliance proves. Compliance is the floor, not the ceiling.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>11. What is the FIRST step in integrating regulatory requirements into security governance?</h2>
+      <ol type="A"><li>Write new policies first, then see which laws they happen to satisfy.</li><li>Identify applicable regulations based on business type, region, and partnerships.</li><li>Buy a compliance tool before determining which obligations actually apply.</li><li>Copy another firm’s control set and map it later.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Identify applicable regulations based on business type, region, and partnerships.</strong></p>
+        <p>Identify applicable regulations based on business type, region, and partnerships. Then embed compliance into security policies and control design, monitor via audits/dashboards/metrics, and report to leadership with timely corrective action.</p>
+        <p><strong>Trap:</strong> FIRST step: identify which regulations actually apply — by business type, region, and partnerships. Do not buy a tool or copy another firm’s controls first.</p>
+        <p><strong>Memory hook:</strong> 🗺️ FIRST step: identify which regulations actually apply — by business type, region, and partnerships.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>12. Audit findings show that access is provisioned and approved by the same administrator, who also reviews the access logs. What governance control is missing, and why does it matter?</h2>
+      <ol type="A"><li>Segregation of duties — no one person should provision, approve, and review.</li><li>A tighter awareness policy, which will by itself prevent conflicting duties.</li><li>An insurance policy, which removes the need to separate provision, approval, and review.</li><li>A new monitoring tool, while leaving the same person as approver, implementer, and reviewer.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. Segregation of duties — no one person should provision, approve, and review.</strong></p>
+        <p>Segregation of duties. No one person should have complete control over a critical security function. Module 1 flags this especially for access provisioning and approval, change management, and incident response. The organizational structure must also have sufficient authority, clear reporting lines, and avoid conflicts of interest.</p>
+        <p><strong>Trap:</strong> Same person provisions, approves, and reviews access? Segregation of duties is missing. Adding another monitoring tool while leaving the same person in all three roles does not fix it.</p>
+        <p><strong>Memory hook:</strong> 🚨 Same person provisions, approves, and reviews access? Segregation of duties is missing.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>13. Internal audit finds complete, well-written security policies, but they are outdated relative to the current strategy and applied inconsistently across regions. Why is this a governance problem?</h2>
+      <ol type="A"><li>Only completeness of paperwork matters; currency and consistency are operational issues only.</li><li>Inconsistent application is acceptable if each region wrote its own excellent policy.</li><li>It is not a governance problem: “we have policies” is sufficient evidence of a mature program.</li><li>Policies must be documented, current, in sync with strategy, and applied consistently.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. Policies must be documented, current, in sync with strategy, and applied consistently.</strong></p>
+        <p>Policies must be documented, current, and in sync with strategy, and policy governance must be standardized across the organization. Module 1 (CMMI/gap analysis): inconsistent or outdated policies are a major governance risk. Complete paperwork is not the same as complete and consistent policy governance.</p>
+        <p><strong>Trap:</strong> “We have policies” is not maturity. They must be current, in sync with strategy, and consistently applied. Complete paperwork is not complete policy governance.</p>
+        <p><strong>Memory hook:</strong> 📄 “We have policies” is not maturity. They must be current, in sync with strategy, and consistently applied.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>14. What is the CISM’s responsibility regarding security architecture and enterprise architecture?</h2>
+      <ol type="A"><li>Freeze the security architecture so it never changes when the technology landscape changes.</li><li>Ensure alignment of security architecture to enterprise architecture, and keep it updated.</li><li>Design a standalone security stack that is not mapped to business processes, data, and the enterprise architecture.</li><li>Leave architecture to IT and only review it after a breach.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Ensure alignment of security architecture to enterprise architecture, and keep it updated.</strong></p>
+        <p>Ensure alignment of security architecture to enterprise architecture (and keep it updated as the technology landscape changes). Module 1: architectural frameworks are the bridge between strategy and implementation. Security should be built in from the ground up through structured design—not bolted on. Governance must keep architecture aligned, consistent, and enforceable.</p>
+        <p><strong>Trap:</strong> CISM job: align security architecture to enterprise architecture — built in from the ground up, not bolted on, and kept current. A standalone security stack is the trap.</p>
+        <p><strong>Memory hook:</strong> 🧩 CISM job: align security architecture to enterprise architecture — built in from the ground up, not bolted on.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>15. During strategy development, the CISO writes the information security strategy in isolation and asks the board only to sign it at the end. What is wrong with this approach?</h2>
+      <ol type="A"><li>Strategy is not dictated in isolation — senior management, the steering committee, and the CISO all play a part.</li><li>The board should have written the strategy alone, with no CISO input.</li><li>The only error is not also asking the SOC to sign; the board should not be involved.</li><li>Nothing is wrong: security strategy is a purely technical document owned only by the CISO.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. Strategy is not dictated in isolation — senior management, the steering committee, and the CISO all play a part.</strong></p>
+        <p>Strategy is not dictated in isolation. Senior management initiates and approves business strategy and provides oversight; the steering committee / executive management translate it into risk and governance directives and work with the CISO; the CISO then develops and maintains the security strategy. The model is top-down and feedback-enabled. Every stakeholder plays a role in converting goals into secure outcomes.</p>
+        <p><strong>Trap:</strong> Strategy is not a solo CISO signature exercise — senior management, the steering committee, and the CISO all play a part. It is also not a purely technical document.</p>
+        <p><strong>Memory hook:</strong> 🔄 Strategy is not a solo CISO signature exercise — senior management, the steering committee, and the CISO all play a part.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>16. What is the difference between IT governance and information security governance in Module 1’s two-track model?</h2>
+      <ol type="A"><li>IT governance delivers technology to run the business (value creation); information security governance protects it (value preservation).</li><li>IT governance only preserves value; information security governance only creates value—the pair is reversed.</li><li>Information security is a sub-team of IT operations with no separate risk track.</li><li>The two tracks should be kept out of sync so each can optimize independently.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>A. IT governance delivers technology to run the business (value creation); information security governance protects it (value preservation).</strong></p>
+        <p>IT governance is the broader discipline that delivers technology to run the business (value creation: performance, cost, reliability). Information security governance protects that technology and the data it carries (value preservation: residual risk within appetite). ISACA: IT governance is the responsibility of executives and the board and consists of the leadership, organizational structures and processes that ensure IT sustains and extends enterprise strategies and objectives. The two tracks must stay in sync: a 99.99% uptime target is useless if it lets catastrophic data loss through, and vice versa. Outcomes of both roll into the enterprise balanced scorecard.</p>
+        <p><strong>Trap:</strong> Two tracks: IT governance creates value (run the business); information security governance preserves value (protect it). Keep them in sync. Treating security as just an IT operations sub-team is the trap.</p>
+        <p><strong>Memory hook:</strong> ⚖️ Two tracks: IT governance creates value (run the business); information security governance preserves value (protect it). Keep them in sync.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>17. Before security measures can be applied effectively, what must be done with information assets—and is classification only an operational task?</h2>
+      <ol type="A"><li>Leave classification as an informal IT tagging exercise, because it is only operational.</li><li>Assets must be located and identified, then valued and classified — classification is a governance requirement.</li><li>Apply a uniform high-control baseline to all data so classification can be skipped.</li><li>Protect the tools first and classify assets later, after the first audit.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. Assets must be located and identified, then valued and classified — classification is a governance requirement.</strong></p>
+        <p>Assets must be located and identified, then valued and classified. Classification is a governance requirement, not just an operational one, and must be consistently enforced enterprise-wide. Classification determines sensitivity/criticality so the right level of protection is applied (avoids over- and under-protection). Valuation assigns business value (tangible or intangible) and should inform classification. Data owners are accountable for classification.</p>
+        <p><strong>Trap:</strong> Find it, value it, classify it — then protect it. Classification is a governance requirement, not an informal IT tag, and a uniform high-control baseline is not a substitute.</p>
+        <p><strong>Memory hook:</strong> 🏷️ Find it, value it, classify it — then protect it. Classification is a governance requirement, not an informal IT tag.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>18. To whom should the CISO ideally report, and why?</h2>
+      <ol type="A"><li>To procurement, because most security spend is on vendors.</li><li>To the SOC manager, so reporting stays close to operations.</li><li>To the CIO by default, because security is an IT function.</li><li>To a role that preserves independence — typically the CRO, CEO, board, or audit committee — rather than the CIO.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. To a role that preserves independence — typically the CRO, CEO, board, or audit committee — rather than the CIO.</strong></p>
+        <p>To a role that preserves independence—typically the CRO, CEO, board, or audit committee—rather than the CIO. Reporting into IT operations creates a conflict of interest: the CISO must be able to report security concerns objectively and challenge operational decisions. Module 1’s example: reporting directly to the audit committee improves transparency and avoids undue influence from IT operations.</p>
+        <p><strong>Trap:</strong> Report for independence (CRO, CEO, board, or audit committee) — not to the CIO, where operations can muffle the message.</p>
+        <p><strong>Memory hook:</strong> ⚖️ Report for independence (CRO, CEO, board, or audit committee) — not to the CIO, where operations can muffle the message.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>19. When executing strategy, which practical factors must governance account for so the plan is executable?</h2>
+      <ol type="A"><li>Only tool licenses, because other constraints can be resolved later.</li><li>Only the desired state, ignoring current projects, people, and budget.</li><li>Only industry benchmarks, even if they conflict with current business initiatives.</li><li>Current and desired states, planned projects, personnel and budgets, security objectives, and business-process change.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>D. Current and desired states, planned projects, personnel and budgets, security objectives, and business-process change.</strong></p>
+        <p>Current and desired states; current and planned projects (so security complements, not competes with, business initiatives); personnel and budgets; information security objectives; and business process reengineering impacts on data flows, access, and compliance boundaries. These consolidate into three outputs: the road map, resources, and constraints. Governance is also about accounting for reality.</p>
+        <p><strong>Trap:</strong> Make it executable: current/desired states, planned projects, people and budget, objectives, and business-process change. Governance also accounts for reality.</p>
+        <p><strong>Memory hook:</strong> 🧱 Make it executable: current/desired states, planned projects, people and budget, objectives, and business-process change.</p>
+      </details>
+    </article>
+
+    <article class="q">
+      <h2>20. Finance rejects a security initiative because the proposal lists only software licenses and implementation fees. Operating support, staffing, and maintenance were omitted. What did the proposal miss, in CISM terms?</h2>
+      <ol type="A"><li>Only a higher risk score on the same up-front cost sheet, with no lifecycle cost.</li><li>A proper business case built on total cost of ownership (TCO), not just up-front costs.</li><li>Only a longer list of product features, with no run-and-maintain cost.</li><li>Nothing: a feasibility-style list of licenses is a complete business case.</li></ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>B. A proper business case built on total cost of ownership (TCO), not just up-front costs.</strong></p>
+        <p>A proper business case built on total cost of ownership (TCO), not a feasibility-style list of up-front costs. The business case must support the decision to proceed and then manage the investment across its economic life cycle, including long-term operating cost. It should also be rechecked at stage gates if cost or scope changes.</p>
+        <p><strong>Trap:</strong> A list of licenses is not a business case — include TCO: support, staffing, and maintenance. Resubmitting the same up-front sheet with a higher risk score still misses TCO.</p>
+        <p><strong>Memory hook:</strong> 🧮 A list of licenses is not a business case — include TCO: support, staffing, and maintenance.</p>
+      </details>
+    </article>
+    <p class="daily-fine">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions on SecurityCertPrep are original writing, not exam items.</p>
+  </main>
+  <script>
+    document.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest && event.target.closest('[data-act="start"]');
+      if (!button) return;
+      var block = document.getElementById('daily-static');
+      if (block) block.hidden = true;
+    });
+  </script>
+  <!-- daily-static:end -->
+
   <script>
     const DAY = 2;
     const THEME = {
