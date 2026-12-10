@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#12081F" />
+  <meta name="description" content="CISM Daily Day 5 — twenty exam-style Domain 1 (Governance) questions with instant feedback." />
+  <title>CISM Daily – Day 5</title>
+  <style>
+    :root { --bg:#12081F; --panel:#1C1233; --ink:#F8F4FF; --muted:#C4B5E0; --card:#2A1848; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { min-height:100%; }
+    #app { position:relative; max-width:560px; margin:0 auto; padding:16px 16px 48px; }
+    h1,h2,p { margin:0; }
+    button, a.btn { font-family:inherit; }
+    a.btn { display:block; text-decoration:none; color:#fff; }
+    .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .kicker { font-size:11px; font-weight:800; letter-spacing:1px; color:var(--muted); }
+    .title { font-size:22px; font-weight:800; line-height:1.2; }
+    .pts { font-size:18px; font-weight:800; text-align:right; }
+    .muted { color:var(--muted); font-size:13px; }
+    .panel { background:var(--panel); border-radius:14px; padding:10px 12px; margin-top:12px; }
+    .bar { height:10px; border-radius:999px; background:#2A1848; overflow:hidden; }
+    .bar > i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); transition:width .25s ease; }
+    .note { margin-top:12px; background:#FBBF24; color:#1C0A0A; border-radius:14px; padding:12px; font-weight:800; font-size:16px; }
+    .btn { background:#2A1848; color:#fff; border:none; border-radius:14px; padding:14px 16px; font-size:16px; font-weight:700; width:100%; min-height:48px; cursor:pointer; text-align:center; white-space:normal; line-height:1.35; }
+    .btn.left { text-align:left; font-weight:600; font-size:15px; display:flex; gap:10px; align-items:flex-start; }
+    .btn:disabled { cursor:default; }
+    .letter { flex:0 0 28px; width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,.15); display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; margin-top:1px; }
+    .stack { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+    .wrap { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; display:inline-block; color:#fff; }
+    .card { color:#fff; border-radius:24px; padding:22px; min-height:160px; box-shadow:0 12px 32px rgba(0,0,0,.35); }
+    .q { font-size:20px; font-weight:800; line-height:1.35; }
+    .hook { margin-top:16px; background:rgba(255,255,255,.12); border-radius:16px; padding:14px; font-size:16px; line-height:1.45; font-weight:700; color:#fff; }
+    .hook-lab, .trap label { font-size:11px; font-weight:800; letter-spacing:.6px; opacity:.85; margin-bottom:6px; display:block; }
+    .fb { margin-top:12px; background:var(--panel); border-radius:16px; padding:16px; animation:pop .28s ease; }
+    .ok { color:#34D399; font-weight:800; font-size:18px; }
+    .bad { color:#FB7185; font-weight:800; font-size:18px; }
+    .trap { margin-top:12px; font-size:14px; line-height:1.45; color:#FECACA; }
+    .expl { margin-top:10px; font-size:15px; line-height:1.45; }
+    #confetti { position:absolute; top:0; left:0; width:100%; height:320px; pointer-events:none; z-index:20; }
+    .lead { margin-top:16px; color:var(--muted); font-size:15px; line-height:1.45; }
+    .result { margin-top:24px; background:var(--panel); border-radius:24px; padding:22px; animation:pop .3s ease; }
+    .scorebig { font-size:56px; font-weight:800; line-height:1; background:linear-gradient(90deg,#7C3AED,#DB2777,#D97706); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .codebox { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16px; font-weight:700; letter-spacing:.3px; word-break:break-word; }
+    .review { margin-top:14px; background:#2A1848; border-radius:16px; padding:14px; }
+    .pulse { animation:pulse .45s ease; }
+    @keyframes pop { from { transform:scale(.96); opacity:0; } to { transform:scale(1); opacity:1; } }
+    @keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.015); } 100% { transform:scale(1); } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const DAY = 5;
+    const THEME = {
+      Strategy: { bg:'#7C3AED', emoji:'🚀' },
+      Governance: { bg:'#2563EB', emoji:'🏛️' },
+      Roles: { bg:'#DB2777', emoji:'👥' },
+      Policy: { bg:'#059669', emoji:'📜' },
+      Metrics: { bg:'#D97706', emoji:'📊' },
+      Culture: { bg:'#E11D48', emoji:'🧬' },
+      EA: { bg:'#0D9488', emoji:'🏗️' },
+      Legal: { bg:'#EA580C', emoji:'⚖️' }
+    };
+    const QUESTIONS = [{"id": 77, "n": 1, "k": "ISACA-preferred", "t": "Strategy", "q": "Do COBIT, ISO 27001, and NIST CSF compete, and how should a CISM choose among frameworks?", "choices": ["Stack frameworks with no mapping, even if that creates duplicate controls and audit noise.", "Pick the framework with the most controls, regardless of obligation or risk.", "They complement each other. Choose by regulatory obligations, risk posture, and business needs.", "Force a single framework as a religion and ignore the others."], "answer": "C", "x": "Frameworks complement each other. Choose by obligation, risk posture, and business need — don’t pick a religion or stack them unmapped.", "b": "They complement each other. The CISM’s role is to weave them into a unified, risk-aligned, value-driven strategy. Select frameworks based on regulatory obligations, risk posture, and business needs. Example: a healthcare firm may align HIPAA (regulation) with COBIT (governance/control objectives) and implement encryption/access controls from ISO 27001 or NIST guidance.", "m": "🤝 Frameworks complement each other. Choose by obligation, risk posture, and business need — don’t pick a religion."}, {"id": 33, "n": 2, "k": "Compare", "t": "Roles", "q": "How does a separated (siloed) security model compare with a converged model?", "choices": ["The two models are equivalent as long as each team has its own tools and metrics.", "Separation is the mature model because independent silos improve assurance quality.", "Convergence means moving all security staff into IT operations and dropping business involvement.", "Separation lets functions manage security independently, which fragments assurance and creates inconsistent language, metrics, and late integration. Convergence weaves security into enterprise architecture, strategy, and culture so legal, operational, reputational, and financial risks are treated together. Convergence is the mature governance approach."], "answer": "D", "x": "Silos create blind spots, duplication, and cost. Convergence weaves security into enterprise architecture, strategy, and culture—it is not “security swallowed by IT ops.”", "b": "Separation · Convergence · Functions (IT, audit, compliance, business) manage security independently; fragmented assurance; inconsistent language and metrics; integration only after problems. · Security is woven into enterprise architecture, strategy, and culture; legal, operational, reputational, and financial risks are treated together; predictable operations and resource optimization. · Convergence is the mature governance approach and supports strategic alignment, risk management, and value delivery. Separation increases blind spots, duplicated effort, and cost.", "m": "🕸️ Silos create blind spots. Convergence weaves security into enterprise architecture, strategy, and culture."}, {"id": 79, "n": 3, "k": "Compare", "t": "Strategy", "q": "Besides core security frameworks, which other framework types does Module 1 expect a CISM to integrate?", "choices": ["Only programming standards and typography guides.", "Only vendor feature matrices and annual analyst magic quadrants.", "Only one security model; integration with ERM or architecture is unnecessary.", "Architectural frameworks (TOGAF, Zachman, and SABSA for security-specific design); enterprise risk management (COSO ERM, ISO 31000); and the Balanced Scorecard, to measure and communicate performance in business terms."], "answer": "D", "x": "Also integrate architectural frameworks, ERM (COSO / ISO 31000), and the Balanced Scorecard — one model is not enough.", "b": "- Architectural — TOGAF, Zachman (and SABSA for security-specific design) • Enterprise risk management — COSO ERM, ISO 31000, to embed security in enterprise-level risk and appetite • Balanced scorecard — to measure and communicate performance in business terms True governance is built from integration, not from a single model.", "m": "🔗 Also integrate architectural frameworks, ERM (COSO / ISO 31000), and the Balanced Scorecard — one model is not enough."}, {"id": 84, "n": 4, "k": "Compare", "t": "Metrics", "q": "To which four governance objectives should metrics be tied?", "choices": ["Financial, customer, internal process, and learning and growth only.", "Strategic alignment (do actions support business objectives?), risk management (are risks decreasing?), resource optimization (are resources used effectively?), and assurance (can we prove controls are effective?).", "Plan, build, run, and monitor only.", "Confidentiality, integrity, availability, and non-repudiation only."], "answer": "B", "x": "Tie metrics to four governance questions: Align, Risk, Resources, Assurance. Those are not the same list as CIA, PBRM, or the Balanced Scorecard lenses.", "b": "- Strategic alignment — do actions support business objectives? • Risk management — are risks decreasing? • Resource optimization — are resources used effectively? • Assurance — can we prove controls are effective?", "m": "📎 Tie metrics to four governance questions: Align, Risk, Resources, Assurance."}, {"id": 66, "n": 5, "k": "Compare", "t": "Strategy", "q": "How does Module 1 categorize security resources across the program lifecycle?", "choices": ["Only tools and licenses, because process and people are not “resources.”", "Only proactive policy work; operational and reactive resources are out of scope for governance.", "Proactive (policies, standards, architectures, personnel security, assessments — reduce likelihood and set direction); Operational (procedures, guidelines, roles, structure, training — daily execution); and Reactive (post-incident actions, retraining, IR skills, audit, compliance enforcement — response, correction, assurance).", "Only reactive incident spend, because prevention cannot be planned."], "answer": "C", "x": "Resources across the lifecycle — POR: Proactive (direction), Operational (daily), Reactive (after the event). Governance should invest across all three, not only in tools.", "b": "Proactive · Policies, standards, architectures, personnel security (e.g., vetting), assessments/analysis — reduce likelihood, set direction. · Operational · Procedures, guidelines, roles, organizational structure, training — daily execution. · Reactive · Post-incident personnel actions, education/retraining, IR skills, audit, compliance enforcement — response, correction, assurance. · Governance should invest across prevention, operation, and correction—not only in tools.", "m": "⏱️ Resources across the lifecycle — POR: Proactive (direction), Operational (daily), Reactive (after the event)."}, {"id": 99, "n": 6, "k": "Definition", "t": "Governance", "q": "Per the official outline (exams from 3 Nov 2026), what is in Domain 1 – Information Security Governance (18%)?", "choices": ["Only incident response, forensics, and disaster recovery testing.", "Only technical control implementation and vulnerability management metrics.", "Only security architecture design and engineering details (those sit in Domain 3, not Domain 1’s EA-alignment focus).", "A. Enterprise governance: organizational purpose and culture; legal, regulatory, and contractual requirements; organizational structures, roles, and responsibilities. B. Information security strategy: strategy development; enterprise architecture (added in this outline); information governance frameworks and standards; and strategic planning (budgets, resources, business case)."], "answer": "D", "x": "Domain 1 is 18%: (A) enterprise governance — culture, legal, roles; (B) strategy — including the new enterprise-architecture topic, frameworks, and the business case. Security architecture itself is Domain 3; Domain 1 focuses on aligning it to EA.", "b": "A. Enterprise governance: (1) organizational purpose and culture; (2) legal, regulatory, and contractual requirements; (3) organizational structures, roles, and responsibilities. B. Information security strategy: (1) strategy development; (2) enterprise architecture (added in this outline); (3) information governance frameworks and standards; (4) strategic planning (budgets, resources, business case). Domain 1 is about culture, regulations, and structure, and about analyzing, planning, and developing information security strategies. Security architecture itself is Domain 3; Domain 1 focuses on aligning it to enterprise architecture.", "m": "📘 Domain 1 is 18%: (A) enterprise governance — culture, legal, roles; (B) strategy — including the new enterprise-architecture topic, frameworks, and the business case."}, {"id": 71, "n": 7, "k": "Compare", "t": "EA", "q": "What typical components appear in a security architecture within an enterprise-architecture framework?", "choices": ["Only the policy hierarchy and a RACI chart.", "Business architecture, information architecture, application architecture, technology architecture, and a security services layer (authentication, authorization, logging, audit)—BIATS.", "Only conceptual and physical layers, with no information or application views.", "Only technology architecture and a tool list; business and information architecture are out of scope."], "answer": "B", "x": "Security architecture stack — BIATS: Business, Information, Application, Technology, Security services. A tool list is not a complete architecture.", "b": "- Business architecture — processes, stakeholders, objectives • Information architecture — structure and classification of information (data flows, ownership) • Application architecture — how applications interact securely • Technology architecture — infrastructure and security technologies • Security services layer — authentication, authorization, logging, audit", "m": "🧱 Security architecture stack — BIATS: Business, Information, Application, Technology, Security services."}, {"id": 5, "n": 8, "k": "Compare", "t": "Governance", "q": "Which six primary objectives/outcomes of information security governance should a CISM be able to list?", "choices": ["Policy, standard, procedure, guideline, baseline, and playbook.", "Confidentiality, integrity, availability, authenticity, non-repudiation, and privacy.", "Strategic alignment, risk management, value delivery, resource optimization, performance measurement, and assurance process integration (A-R-V-R-P-A).", "Plan, build, run, monitor, evaluate, and direct."], "answer": "C", "x": "CIA and documentation hierarchy are important, but they are not the six governance outcomes. Remember A-R-V-R-P-A: Align, Risk, Value, Resources, Performance, Assurance.", "b": "- Strategic alignment — security supports enterprise objectives • Risk management — reduce impact to an acceptable level / enforce risk appetite • Value delivery — security investments justified by business value (e.g., ROSI) • Resource optimization — efficient use of people, tools, and infrastructure • Performance measurement — metrics/KPIs to confirm objectives are achieved • Assurance process integration — audit, compliance, legal and security are not siloed", "m": "🧩 Six outcomes = A-R-V-R-P-A: Align, Risk, Value, Resources, Performance, Assurance."}, {"id": 37, "n": 9, "k": "Definition", "t": "Policy", "q": "Which of the following BEST describes security standards (ISACA wording) in the internal policy hierarchy?", "choices": ["Practices, directives, guidelines, principles or baselines that state what needs to be done; they translate issues already mentioned in the security policy into actionable, measurable requirements and establish security baselines.", "Formal documentation of the operational steps that specify how a standard is carried out.", "Recommended, flexible practice that is less prescriptive than a procedure.", "High-level management intent, including consequences and exception handling—the definition of a policy."], "answer": "A", "x": "Security standards translate the policy into the mandatory “what” / baseline. Do not confuse them with the policy itself, a guideline, or a procedure.", "b": "Practices, directives, guidelines, principles or baselines that state what needs to be done; they are a translation of issues already mentioned in the security policy. Module 1: standards convert high-level policy into actionable, measurable requirements across people, process, and technology, and they establish security baselines (e.g., password complexity and MFA in an access-control standard). (Distinct from an external “Standard” published by a body such as ISO.)", "m": "📏 Security standards translate the policy into the mandatory “what” / baseline."}, {"id": 31, "n": 10, "k": "Compare", "t": "Roles", "q": "How do role, responsibility, and skills differ in a governance framework?", "choices": ["A role is a designation assigned based on job function (what someone is permitted to do). Responsibility is the description of the tasks and obligations expected of the role holder. Skills are the training, expertise, and experience the individual brings in order to fulfill those responsibilities.", "Role, responsibility, and skills are interchangeable labels for the job title.", "Responsibilities are optional guidelines; only the role name is used for access and accountability.", "Skills define what someone is permitted to do; the role is only a training plan."], "answer": "A", "x": "Role = the permitted hat. Responsibility = the expected work. Skills = whether they can actually do it. Do not collapse the three into a job title.", "b": "Role · A designation assigned based on job function; defines what someone is permitted to do (often used to control access by function, not identity). · Responsibility · The description of a procedure or function related to the role—tasks and obligations expected of the role holder. · Skills · Training, expertise, and experience the individual brings in order to fulfill those responsibilities. · Governance starts with this clarity. Skill gaps are closed by training or outsourcing depending on timeframe, cost, and strategic importance of the skill.", "m": "🎩 Role = the permitted hat. Responsibility = the expected work. Skills = whether they can actually do it."}, {"id": 86, "n": 11, "k": "Definition", "t": "Metrics", "q": "Which timeline-based incident metrics are used to govern response quality?", "choices": ["Only the raw count of IDS events, with no detection, containment, or recovery times.", "Only mean time between hardware failures, which replaces TTD, TTC, and TTR.", "Time to procure, time to invoice, and time to depreciate, as the only incident metrics that matter.", "Time to detect (TTD) — detection capability; time to contain (TTC) — response effectiveness; and time to recover (TTR) — resilience and impact duration."], "answer": "D", "x": "Incident clock: Time to Detect, Time to Contain, Time to Recover (TTD → TTC → TTR). Event volume or hardware MTBF is not a substitute.", "b": "Time to detect (TTD) — detection capability; time to contain (TTC) — response effectiveness; time to recover (TTR) — resilience and impact duration. These support incident-handling maturity and SLA enforcement. (Related Module 1 examples also include MTTD/MTTR as performance-measurement illustrations.)", "m": "⏱️ Incident clock: Time to Detect, Time to Contain, Time to Recover (TTD → TTC → TTR)."}, {"id": 76, "n": 12, "k": "Compare", "t": "Strategy", "q": "How does the framework hierarchy run from most general to most specific?", "choices": ["Controls → control objectives → governance frameworks → regulations, starting from the most specific.", "Regulations (laws and legal mandates) → governance frameworks (enterprise GRC structures) → control objectives (what must be achieved) → controls (technical/procedural mechanisms).", "Strategy is not an integration point; each layer is chosen independently with no traceability.", "A single control catalog at the top, with regulations as optional add-ons at the bottom."], "answer": "B", "x": "Framework ladder, general to specific: Regulations → Governance frameworks → Control objectives → Controls. The strategy is the integration point; do not invert the ladder.", "b": "Regulations · Laws and legal mandates (e.g., SOX, HIPAA, GLBA, FISMA). · Governance frameworks · Enterprise GRC structures (e.g., COSO, OCEG). · Control objectives · What must be achieved (e.g., COBIT, ISO 20000, CMM, ITIL). · Controls · Technical/procedural mechanisms (e.g., ISO/IEC 27001/27002, NIST SP 800-53). · The strategy is the integration point where business objectives become security objectives. A combination of methods may be required. Traceability should run from business requirements down to control implementation and back.", "m": "🪜 Framework ladder, general to specific: Regulations → Governance frameworks → Control objectives → Controls."}, {"id": 78, "n": 13, "k": "Compare", "t": "Strategy", "q": "At the level CISM expects, how do COBIT, ISO/IEC 27001, and NIST CSF differ?", "choices": ["COBIT is a technical control catalog; ISO 27001 is a board-level risk appetite statement; NIST CSF is a records-retention law.", "All three are interchangeable names for the same ISMS certification.", "COBIT is a process/governance framework for enterprise IT. ISO/IEC 27001 is a certifiable Information Security Management System (ISMS) standard. NIST CSF is a cybersecurity framework used to structure security-specific controls, resilience, and outcomes.", "ISO 27001 governs enterprise IT; COBIT is a certifiable ISMS; NIST CSF is only a privacy law—the pairings are mixed up."], "answer": "C", "x": "COBIT governs enterprise IT. ISO 27001 is a certifiable ISMS. NIST CSF structures cybersecurity outcomes/controls. Do not mix the pairings.", "b": "COBIT · A process/governance framework for enterprise IT (ISACA). Supports Evaluate/Direct/Monitor vs Plan/Build/Run/Monitor; useful for governance structures, control objectives, and management practices. Cited as a governance-framework example in the ISACA glossary. · ISO/IEC 27001 · An Information Security Management System (ISMS) standard, often with Annex A/27002 controls; commonly used for scope, certification, and customer trust. Module 1 example: implementing ISO 27001 to meet regulatory demands and customer trust. · NIST CSF · A cybersecurity framework used to structure security-specific controls, resilience, and compliance practices (alongside CIS Controls, NIST 800-53 at the control layer). · COBIT is about governing and managing enterprise IT; ISO 27001 is an ISMS you can certify; NIST CSF is a widely used cybersecurity control/outcome framework. Use them together when that fits the business.", "m": "🧰 COBIT governs enterprise IT. ISO 27001 is a certifiable ISMS. NIST CSF structures cybersecurity outcomes/controls."}, {"id": 46, "n": 14, "k": "Definition", "t": "Legal", "q": "How does ISACA define compliance?", "choices": ["Adherence alone, without evidence, audit trails, or reporting.", "Adherence to, and the ability to demonstrate adherence to, mandated requirements defined by laws and regulations, as well as voluntary requirements resulting from contractual obligations and internal policies.", "Meeting internal policy only; laws and contracts are outside the ISACA definition.", "A one-time checklist completed at program launch."], "answer": "B", "x": "Compliance (ISACA) = adhere AND be able to demonstrate it (laws, contracts, and internal policies). It is not a one-time checklist, and demonstration matters.", "b": "Adherence to, and the ability to demonstrate adherence to, mandated requirements defined by laws and regulations, as well as voluntary requirements resulting from contractual obligations and internal policies. Demonstration matters: audit trails, reporting, and evidence. Module 1: compliance is not a one-time checklist—it must be monitored, measured, and maintained.", "m": "🧾 Compliance (ISACA) = adhere AND be able to demonstrate it (laws, contracts, and internal policies)."}, {"id": 21, "n": 15, "k": "Compare", "t": "Culture", "q": "How do awareness training and continuous education differ in security governance?", "choices": ["They are the same activity, and only the security team needs either one.", "Awareness is optional HR content; continuous education is a vendor-product certification path only.", "Awareness training gives all employees (especially non-technical users) a foundational understanding of risks, policies, and expected behavior. Continuous education is advanced or role-based skill development for IT/security staff and targeted business roles.", "Awareness is role-based depth for specialists; continuous education is a one-time orientation for all staff—the terms are reversed."], "answer": "C", "x": "Awareness = everyone, foundational. Continuous education = role-based depth for specialists. Do not reverse them or treat training as optional HR filler.", "b": "Awareness training · Continuous education · Foundational understanding of risks, policies, and expected behavior for all employees (especially non-technical users). · Advanced or role-based skill development for IT/security staff and targeted business roles (e.g., HR handling personal data). · Both must be part of the strategy: planned, resourced, and tracked. Training turns policy into behavior. Design it to be simple, relevant, and repeatable so compliance is easier.", "m": "🎓 Awareness = everyone, foundational. Continuous education = role-based depth for specialists."}, {"id": 34, "n": 16, "k": "Compare", "t": "Roles", "q": "When might a centralized security structure be preferred over a decentralized one?", "choices": ["Centralization often improves consistency; decentralization may improve responsiveness. Either structure must still support accountability and governance oversight, and it must be able to evolve with growth, mergers, geography, and regulation.", "Centralization always improves responsiveness, and decentralization always improves consistency—the pairing is reversed.", "Decentralization needs no governance oversight because local teams are closer to the risk.", "Once chosen, the structure should never change, even after mergers or new regulation."], "answer": "A", "x": "Centralized often means consistency. Decentralized often means responsiveness. Oversight is required in both, and the structure must be able to evolve.", "b": "Centralization often improves consistency; decentralization may improve responsiveness. The structure must still support accountability and governance oversight, and it must be able to evolve with growth, mergers, geography, and regulation. Organizations may also embed security officers in business units as liaisons while keeping a central function.", "m": "🎯 Centralized often means consistency. ⚡ Decentralized often means responsiveness. Oversight is required in both."}, {"id": 15, "n": 17, "k": "Definition", "t": "Culture", "q": "How does ISACA define culture, and why does it matter for Domain 1?", "choices": ["A formal ethics code that, once signed, guarantees secure behavior.", "The set of security tools and wallpaper branding used in awareness campaigns.", "A pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Information security is primarily influenced through transparency and accountability in the enterprise culture; technical controls alone are not enough.", "The org chart and reporting lines, which fully determine how people behave."], "answer": "C", "x": "Culture (ISACA) is a pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things—not a poster, an org chart, or a signed code. Tech controls alone are not enough.", "b": "A pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Module 1: information security is primarily influenced through transparency and accountability in the enterprise culture. Technical controls alone are not enough. Observable components include organizational behavior, structures, attitudes and norms, teamwork, and geographic/legal context.", "m": "🧬 Culture (ISACA) = a pattern of behaviors, beliefs, assumptions, attitudes and ways of doing things. Tech controls alone are not enough."}, {"id": 7, "n": 18, "k": "Definition", "t": "Governance", "q": "Which six components make up an effective information security governance framework?", "choices": ["A firewall standard, an endpoint tool, a SIEM, a ticketing system, a playbook, and a training video.", "ISO 27001 certification, a business continuity plan, cyber insurance, a red-team, a SOC, and a risk register.", "The CISO charter, the IT budget, vendor SLAs, access reviews, patch SLAs, and incident severity levels.", "A comprehensive security strategy aligned with business objectives; governing security policies; standards for each policy; an effective organizational structure; defined workflows and structures (e.g., RACI); and institutionalized metrics and monitoring."], "answer": "D", "x": "A framework is not a tool stack. The six blocks are Strategy, Policies, Standards, Structure, Workflows, and Metrics.", "b": "- A comprehensive security strategy aligned with business objectives • Governing security policies • Standards for each policy (baselines; actionable requirements) • An effective organizational structure (authority, resources, clear reporting; avoid conflicts of interest) • Defined workflows and structures (e.g., RACI) • Institutionalized metrics and monitoring", "m": "🧱 Six framework blocks: Strategy, Policies, Standards, Structure, Workflows, Metrics."}, {"id": 38, "n": 19, "k": "Definition", "t": "Policy", "q": "How do security procedures differ from guidelines?", "choices": ["Both are high-level management intent and have the same force as policy.", "Procedures are formal documentation of operational steps that specify how the goals in the security policy and standards are to be achieved (mandatory how). A guideline is a less prescriptive, recommended practice where flexibility is allowed.", "Procedures are optional; only guidelines can be audited for compliance.", "Guidelines are mandatory how; procedures are optional recommendations—the terms are reversed."], "answer": "B", "x": "Procedures = mandatory how. Guidelines = recommended and flexible (less prescriptive than a procedure). Do not call a guideline mandatory or a procedure optional.", "b": "Security procedures (ISACA): formal documentation of operational steps that specify how the goals in the security policy and standards are to be achieved. A procedure generally is a detailed description of the steps necessary to perform specific operations in conformance with applicable standards. A guideline (ISACA) is a description of a particular way of accomplishing something that is less prescriptive than a procedure—recommended practice where flexibility is allowed.", "m": "🧭 Procedures = mandatory how. Guidelines = recommended and flexible (less prescriptive than a procedure)."}, {"id": 6, "n": 20, "k": "Compare", "t": "Governance", "q": "What are the four key elements of value creation in information security governance?", "choices": ["Zero residual risk, maximum control coverage, lowest tool cost, and annual audit clearance.", "Confidentiality, integrity, availability, and non-repudiation.", "Evaluate, direct, monitor, and assure.", "Benefit realization, risk optimization (not elimination), resource optimization, and stakeholder alignment."], "answer": "D", "x": "Value creation is not “eliminate all risk” or “implement every control.” Risk is optimized to an acceptable level, not driven to zero.", "b": "- Benefit realization — investments deliver measurable business value, not just technical outcomes • Risk optimization — risk is not eliminated; it is brought to an acceptable level aligned with risk appetite • Resource optimization — budget, people, and technology go to high-impact areas • Stakeholder alignment — expectations become security priorities", "m": "💎 Value creation: Benefit realized, Risk optimized (not zero), Resources optimized, Stakeholders aligned."}];
+    const KEY = 'cismDaily_v1';
+    const PKEY='cismDay'+DAY+'_progress';
+    const $app = document.getElementById('app');
+
+    function todayStr() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+      return parts; // YYYY-MM-DD
+    }
+    function yesterday(t) {
+      const d = new Date(t + 'T12:00:00');
+      d.setDate(d.getDate()-1);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function emptyStore() {
+      return { points:0, streak:0, lastActive:'', completedDays:{} };
+    }
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return emptyStore();
+        const s = JSON.parse(raw);
+        return {
+          points: s.points || 0,
+          streak: s.streak || 0,
+          lastActive: s.lastActive || '',
+          completedDays: s.completedDays && typeof s.completedDays === 'object' ? s.completedDays : {}
+        };
+      } catch (e) { return emptyStore(); }
+    }
+    function saveStore() {
+      try { localStorage.setItem(KEY, JSON.stringify(state.store)); } catch (e) {}
+    }
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    const state = {
+      mode: 'intro',
+      ix: 0,
+      picked: null,
+      answers: [],
+      store: loadStore(),
+      note: '',
+      copied: false
+    };
+
+    function saveProg(){ try{ localStorage.setItem(PKEY, JSON.stringify({mode:state.mode,ix:state.ix,picked:state.picked,answers:state.answers})); }catch(e){} }
+    function loadProg(){ try{ const p=JSON.parse(localStorage.getItem(PKEY)||'null'); if(p&&p.mode){ state.mode=p.mode; state.ix=p.ix||0; state.picked=p.picked||null; state.answers=p.answers||[]; } }catch(e){} }
+    function topicBreakdown(){ const m={}; QUESTIONS.forEach((c,i)=>{ const x=m[c.t]||(m[c.t]={c:0,n:0}); x.n++; if(state.answers[i]===c.answer) x.c++; }); return Object.keys(m).map(t=>{const th=THEME[t]; const p=Math.round(m[t].c/m[t].n*100); return '<div style="margin-top:8px"><div class="row" style="align-items:center"><span style="font-size:13px;font-weight:700">'+th.emoji+' '+esc(t)+'</span><span style="font-size:13px;font-weight:700">'+m[t].c+'/'+m[t].n+'</span></div><div class="bar"><i style="width:'+p+'%;background:'+th.bg+'"></i></div></div>'; }).join(''); }
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const w = rect.width, h = rect.height;
+      const colors = ['#7C3AED','#2563EB','#DB2777','#059669','#D97706','#E11D48','#0D9488','#EA580C','#FBBF24','#F8F4FF'];
+      const parts = [];
+      for (let i = 0; i < 90; i++) parts.push({ x:w/2, y:h*0.22, vx:(Math.random()-0.5)*9, vy:Math.random()*-9-2, c:colors[i%colors.length], s:4+Math.random()*5, life:70+Math.random()*40 });
+      let frame = 0;
+      const tick = () => {
+        ctx.clearRect(0,0,w,h);
+        let alive = false;
+        parts.forEach(p => {
+          p.life -= 1; if (p.life <= 0) return;
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.2;
+          ctx.globalAlpha = Math.max(0, p.life/90);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.s, p.s*0.7);
+        });
+        ctx.globalAlpha = 1;
+        frame += 1;
+        if (alive && frame < 140) requestAnimationFrame(tick);
+        else ctx.clearRect(0,0,w,h);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function resultsCode() {
+      return 'Day ' + DAY + ': ' + state.answers.map((letter, i) => (i+1) + letter).join(' ');
+    }
+    function scoreCount() {
+      return state.answers.reduce((n, letter, i) => n + (letter === QUESTIONS[i].answer ? 1 : 0), 0);
+    }
+    function finishQuiz() {
+      const t = todayStr();
+      const score = scoreCount();
+      const already = !!state.store.completedDays[String(DAY)];
+      const prev = state.store;
+      let streak = prev.streak || 0;
+      let points = prev.points || 0;
+      if (!already) {
+        points += score * 20;
+        if (score === QUESTIONS.length) points += 25;
+        if (prev.lastActive === t) {
+          // same calendar day, keep streak
+        } else if (prev.lastActive && prev.lastActive === yesterday(t)) {
+          streak = (streak || 0) + 1;
+        } else {
+          streak = 1;
+        }
+      }
+      const completedDays = Object.assign({}, prev.completedDays);
+      completedDays[String(DAY)] = { date: t, score: score, code: resultsCode() };
+      state.store = { points: points, streak: streak, lastActive: already ? prev.lastActive : t, completedDays: completedDays };
+      saveStore();
+      state.mode = 'result';
+      if (score === QUESTIONS.length) state.note = 'Perfect score — manager mindset unlocked!';
+      else if (score >= QUESTIONS.length*0.8) state.note = 'Strong work — almost a clean sweep.';
+      else if (score >= QUESTIONS.length*0.6) state.note = 'Solid start. Check the traps and try again tomorrow.';
+      else state.note = 'Good attempt. The hooks below will help these stick.';
+      render();
+      if (score >= QUESTIONS.length*0.8) fireConfetti();
+    }
+
+    function header() {
+      const done = state.mode === 'intro' ? 0 : (state.mode === 'result' ? QUESTIONS.length : state.ix + (state.picked ? 1 : 0));
+      return '<canvas id="confetti"></canvas>' +
+        '<div class="row"><div><div class="kicker">CISM DOMAIN 1 · DAILY</div><div class="title">Day ' + DAY + ' — Today\'s 20</div></div>' +
+        '<div><div class="pts">' + state.store.points + ' pts</div><div class="muted">🔥 ' + state.store.streak + ' day streak</div></div></div>' +
+        '<div class="panel"><div class="row" style="align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:700">' +
+        (state.mode === 'intro' ? '20 exam-style questions' : (state.mode === 'result' ? 'Complete' : 'Question ' + (state.ix+1) + ' of ' + QUESTIONS.length)) +
+        '</span><span style="font-size:13px;font-weight:700">' + done + '/' + QUESTIONS.length + '</span></div>' +
+        '<div class="bar"><i style="width:' + (done/QUESTIONS.length*100) + '%"></i></div></div>' +
+        (state.note ? '<div class="note">' + esc(state.note) + '</div>' : '');
+    }
+
+    function renderIntro() {
+      return header() +
+        '<p class="lead">Twenty Domain 1 questions in exam style — mostly FIRST / BEST / MOST scenarios. Tap an answer to see instantly whether you are right, plus the explanation, the trap, and a memory hook.</p>' +
+        '<div class="stack">' +
+          '<button class="btn" type="button" data-act="start" style="background:#7C3AED">Start today\'s 20 questions</button>' +
+          '<a class="btn" href="../index.html" style="background:#2A1848">← Back to the Arcade</a>' +
+        '</div>';
+    }
+
+    function renderQuestion() {
+      const card = QUESTIONS[state.ix];
+      const th = THEME[card.t];
+      let opts = '';
+      card.choices.forEach((opt, i) => {
+        const letter = String.fromCharCode(65+i);
+        let bg = '#2A1848';
+        let extra = '';
+        if (state.picked !== null) {
+          if (letter === card.answer) { bg = '#059669'; extra = ' pulse'; }
+          else if (letter === state.picked) bg = '#E11D48';
+        }
+        opts += '<button class="btn left' + extra + '" type="button" data-act="pick" data-letter="' + letter + '" style="background:' + bg + '"' +
+          (state.picked !== null ? ' disabled' : '') + '>' +
+          '<span class="letter">' + letter + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      const ok = state.picked === card.answer;
+      let fb = '';
+      if (state.picked !== null) {
+        fb = '<div class="fb">' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Yes — that’s the ISACA-preferred call.' : 'Not this one. The BEST answer is ' + card.answer + '.') + '</div>' +
+          '<div class="expl">' + esc(card.b) + '</div>' +
+          '<div class="hook"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div>' +
+          (card.x ? '<div class="trap"><label>TRAP</label>' + esc(card.x) + '</div>' : '') +
+          '</div>' +
+          '<button class="btn" type="button" data-act="next" style="background:#7C3AED;margin-top:14px">' +
+          (state.ix === QUESTIONS.length-1 ? 'See my score' : 'Next question') + '</button>';
+      }
+      return header() +
+        '<div style="margin-top:16px">' +
+        '<div class="card" style="background:' + th.bg + '"><div class="wrap" style="margin-bottom:12px">' +
+          '<span class="pill" style="background:rgba(0,0,0,.22)">' + th.emoji + ' ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:rgba(255,255,255,.18)">' + esc(card.k) + '</span>' +
+        '</div><div class="q">' + esc(card.q) + '</div></div>' +
+        '<div class="stack" style="margin-top:12px">' + opts + '</div>' +
+        fb +
+        '</div>';
+    }
+
+    function renderResult() {
+      const score = scoreCount();
+      let review = '';
+      QUESTIONS.forEach((card, i) => {
+        const th = THEME[card.t];
+        const letter = state.answers[i];
+        const ok = letter === card.answer;
+        review += '<div class="review"><div class="wrap" style="margin-bottom:8px">' +
+          '<span class="pill" style="background:' + th.bg + '">' + th.emoji + ' Q' + (i+1) + ' · ' + esc(card.t) + '</span>' +
+          '<span class="pill" style="background:' + (ok ? '#059669' : '#E11D48') + '">' + (ok ? 'Correct · ' + letter : 'You picked ' + letter + ' · BEST is ' + card.answer) + '</span>' +
+          '</div><div style="font-weight:700;margin-bottom:8px;line-height:1.4">' + esc(card.q) + '</div>' +
+          '<div class="' + (ok ? 'ok' : 'bad') + '" style="font-size:14px;margin-bottom:8px">BEST answer: ' + esc(card.choices[card.answer.charCodeAt(0)-65]) + '</div>' +
+          '<div class="hook" style="margin-top:8px;background:rgba(255,255,255,.06)"><span class="hook-lab">MEMORY HOOK</span>' + esc(card.m) + '</div></div>';
+      });
+      const code = resultsCode();
+      return header() +
+        '<div class="result">' +
+          '<div class="kicker">YOUR SCORE</div>' +
+          '<div class="scorebig">' + score + '/' + QUESTIONS.length + '</div>' +
+          '<p class="lead" style="margin-top:10px">' + (score === QUESTIONS.length ? 'Clean sweep. That is the manager mindset.' : 'Review the misses, keep the hooks, and come back tomorrow.') + '</p>' +
+          '<div style="margin-top:18px;font-weight:800">Topic breakdown</div>' + topicBreakdown() + '<div class="muted" style="margin-top:14px;font-weight:700">RESULTS CODE — copy this if you want tomorrow’s set focused on weak spots</div>' +
+          '<div class="codebox" id="results-code">' + esc(code) + '</div>' +
+          '<div class="stack">' +
+            '<button class="btn" type="button" data-act="copy" style="background:#059669">' + (state.copied ? 'Copied!' : 'Copy results code') + '</button>' +
+            '<button class="btn" type="button" data-act="retry" style="background:#2A1848">Try Day 5 again</button>' +
+            '<a class="btn" href="../index.html" style="background:#7C3AED">More practice in the Arcade</a>' +
+          '</div>' +
+          '<div style="margin-top:22px;font-weight:800;font-size:16px">Question review</div>' +
+          review +
+        '</div>';
+    }
+
+    function render() {
+      saveProg();
+      const html = state.mode === 'intro' ? renderIntro() : (state.mode === 'result' ? renderResult() : renderQuestion());
+      $app.innerHTML = html;
+    }
+
+    $app.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      if (act === 'start') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+      } else if (act === 'pick') {
+        if (state.picked !== null) return;
+        const letter = btn.getAttribute('data-letter');
+        state.picked = letter;
+        const card = QUESTIONS[state.ix];
+        const ok = letter === card.answer;
+        state.note = ok ? 'Nice — that’s the call.' : 'Trap sprung — read the hook, then go again.';
+        render();
+        if (ok) fireConfetti();
+      } else if (act === 'next') {
+        state.answers[state.ix] = state.picked;
+        state.note = '';
+        if (state.ix === QUESTIONS.length - 1) finishQuiz();
+        else {
+          state.ix += 1;
+          state.picked = null;
+          render();
+          window.scrollTo(0, 0);
+        }
+      } else if (act === 'copy') {
+        const code = resultsCode();
+        const done = function () {
+          state.copied = true;
+          render();
+          setTimeout(function () { state.copied = false; render(); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = code; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = code; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      } else if (act === 'retry') {
+        state.mode = 'quiz';
+        state.ix = 0;
+        state.picked = null;
+        state.answers = [];
+        state.note = '';
+        state.copied = false;
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+
+    loadProg();
+    if(state.mode==='result'&&state.answers.length<QUESTIONS.length){state.mode='intro';}
+    render();
+  </script>
+</body>
+</html>
