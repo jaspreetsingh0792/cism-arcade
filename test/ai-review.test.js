@@ -4,63 +4,20 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { EXAMS } from '../js/domains.js';
 import {
+  alignVerdicts,
+  applyVerdicts,
+  claudeCodeArgs,
   diffQuestions,
   labelDecision,
   loadReviewConfig,
   needsEscalation,
   parseReviewPayload,
   renderComment,
-  reviewQuestions,
-  selectForReview,
-  textFromResponse
+  selectForReview
 } from '../scripts/ai-review-questions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-function item(id, exam = EXAMS[0]) {
-  return {
-    file: exam.data,
-    id,
-    exam,
-    question: {
-      id,
-      domain: 1,
-      topic: 'Governance',
-      stem: `Stem for ${id} that asks what the manager should do FIRST.`,
-      options: ['Scope the rule before acting.', 'Buy a tool.', 'Email everyone.', 'Delete the data.'],
-      answer: 0,
-      explanation: 'Applicability comes before a purchase or a broadcast.',
-      trap: 'Buying a tool first.',
-      hook: 'Scope, then act.',
-      source: 'original'
-    }
-  };
-}
-
-function responder(choose) {
-  const calls = [];
-  const fetchImpl = async (_url, init) => {
-    const body = JSON.parse(init.body);
-    const user = JSON.parse(body.messages[0].content);
-    calls.push({ model: body.model, effort: body.output_config?.effort, ids: user.questions.map((question) => question.id), pass: user.pass });
-    assert.match(body.system, /single unambiguous correct answer|Single unambiguous/);
-    return {
-      ok: true,
-      async json() {
-        return {
-          stop_reason: 'end_turn',
-          content: [
-            { type: 'thinking', thinking: 'not part of the review' },
-            { type: 'text', text: JSON.stringify({ results: choose(body, user) }) }
-          ]
-        };
-      }
-    };
-  };
-  return { calls, fetchImpl };
-}
 
 test('config comes from the file and environment variables override each tier', () => {
   const file = JSON.parse(readFileSync(path.join(root, 'quality/ai-review.json'), 'utf8'));
@@ -84,60 +41,56 @@ test('config comes from the file and environment variables override each tier', 
 test('model names are not hard-coded in the reviewer or the workflow', () => {
   const script = readFileSync(path.join(root, 'scripts/ai-review-questions.mjs'), 'utf8');
   const workflow = readFileSync(path.join(root, '.github/workflows/ai-review-questions.yml'), 'utf8');
-  assert.doesNotMatch(script, /claude-/);
-  assert.doesNotMatch(workflow, /claude-/);
-  assert.match(workflow, /ANTHROPIC_API_KEY/);
+  assert.doesNotMatch(script, /claude-(haiku|sonnet|opus|fable)/);
+  assert.doesNotMatch(workflow, /claude-(haiku|sonnet|opus|fable)/);
+  assert.doesNotMatch(script, /ANTHROPIC_API_KEY/);
+  assert.doesNotMatch(script, /api\.anthropic\.com/);
+  assert.doesNotMatch(workflow, /ANTHROPIC_API_KEY/);
+  assert.match(workflow, /CLAUDE_CODE_OAUTH_TOKEN/);
+  assert.match(workflow, /anthropics\/claude-code-action@v1/);
+  assert.match(workflow, /cancel-in-progress:\s*true/);
   assert.match(workflow, /AI_REVIEW_MODEL_FIRST/);
 });
 
-test('a confident pass stays on the cheap model', async () => {
+test('Claude Code is limited to read and write, and a confident pass stays on the cheap model', () => {
   const config = loadReviewConfig(root, {});
-  const { calls, fetchImpl } = responder(() => [{ id: 'q1', verdict: 'pass', confidence: 0.95, reasons: ['One clear best answer.'] }]);
-  const results = await reviewQuestions({
-    groups: [{ exam: EXAMS[0], questions: [item('q1')] }],
-    config,
-    rubric: readFileSync(path.join(root, 'docs/question-quality-rules.md'), 'utf8'),
-    fetchImpl,
-    apiKey: 'test-key'
+  const args = claudeCodeArgs(config.firstPass);
+  assert.equal(args[args.indexOf('--model') + 1], config.firstPass.model);
+  assert.equal(args[args.indexOf('--effort') + 1], config.firstPass.effort);
+  assert.ok(args.includes('--restricted'));
+  assert.ok(args.includes('Read,Write'));
+  assert.equal(args.includes('--dangerously-skip-permissions'), false);
+  const results = applyVerdicts({
+    firstRows: alignVerdicts([{ id: 'q1', file: 'data/questions.json' }], [
+      { id: 'q1', verdict: 'pass', confidence: 0.95, reasons: ['One clear best answer.'] }
+    ]),
+    escalationRows: [],
+    config
   });
-  assert.deepEqual(calls.map((call) => call.model), [config.firstPass.model]);
-  assert.equal(calls[0].effort, config.firstPass.effort);
   assert.equal(results[0].judgedBy, config.firstPass.model);
   assert.equal(results[0].escalated, false);
   assert.equal(results[0].verdict, 'pass');
 });
 
-test('fail, borderline, and low confidence escalate, and the stronger verdict wins', async () => {
+test('fail, borderline, and low confidence keep the stronger verdict', () => {
   const config = loadReviewConfig(root, {});
-  const questions = [item('keep'), item('doubt'), item('unsure'), item('edge')];
-  const { calls, fetchImpl } = responder((_body, user) => {
-    if (user.pass === 'first') {
-      return [
-        { id: 'keep', verdict: 'pass', confidence: 0.92, reasons: ['Sound.'] },
-        { id: 'doubt', verdict: 'fail', confidence: 0.8, reasons: ['Two options are defensible.'] },
-        { id: 'unsure', verdict: 'pass', confidence: 0.4, reasons: ['Not sure about the current outline.'] },
-        { id: 'edge', verdict: 'borderline', confidence: 0.55, reasons: ['The trap names the wrong option.'] }
-      ];
-    }
-    return user.questions.map((question) => ({
-      id: question.id,
-      verdict: question.id === 'doubt' ? 'fail' : 'pass',
-      confidence: 0.9,
-      reasons: [question.id === 'doubt' ? 'Still ambiguous.' : 'The key holds.']
-    }));
-  });
-  const results = await reviewQuestions({
-    groups: [{ exam: EXAMS[0], questions }],
-    config,
-    rubric: 'Single unambiguous correct answer.',
-    fetchImpl,
-    apiKey: 'test-key'
-  });
-  assert.deepEqual(calls.map((call) => call.pass), ['first', 'escalation']);
-  assert.equal(calls[0].model, config.firstPass.model);
-  assert.equal(calls[1].model, config.escalation.model);
-  assert.equal(calls[1].effort, config.escalation.effort);
-  assert.deepEqual(calls[1].ids.sort(), ['doubt', 'edge', 'unsure']);
+  const first = alignVerdicts(
+    ['keep', 'doubt', 'unsure', 'edge'].map((id) => ({ id, file: 'data/questions.json' })),
+    [
+      { id: 'keep', verdict: 'pass', confidence: 0.92, reasons: ['Sound.'] },
+      { id: 'doubt', verdict: 'fail', confidence: 0.8, reasons: ['Two options are defensible.'] },
+      { id: 'unsure', verdict: 'pass', confidence: 0.4, reasons: ['Not sure about the current outline.'] },
+      { id: 'edge', verdict: 'borderline', confidence: 0.55, reasons: ['The trap names the wrong option.'] }
+    ]
+  );
+  const flagged = first.filter((row) => needsEscalation(row, config.confidenceEscalateBelow));
+  assert.deepEqual(flagged.map((row) => row.id).sort(), ['doubt', 'edge', 'unsure']);
+  const escalation = alignVerdicts(flagged, [
+    { id: 'doubt', verdict: 'fail', confidence: 0.9, reasons: ['Still ambiguous.'] },
+    { id: 'unsure', verdict: 'pass', confidence: 0.9, reasons: ['The key holds.'] },
+    { id: 'edge', verdict: 'pass', confidence: 0.9, reasons: ['The key holds.'] }
+  ]);
+  const results = applyVerdicts({ firstRows: first, escalationRows: escalation, config });
   const byId = new Map(results.map((row) => [row.id, row]));
   assert.equal(byId.get('keep').judgedBy, config.firstPass.model);
   assert.equal(byId.get('keep').escalated, false);
@@ -147,6 +100,9 @@ test('fail, borderline, and low confidence escalate, and the stronger verdict wi
   assert.equal(byId.get('unsure').verdict, 'pass');
   assert.equal(byId.get('unsure').judgedBy, config.escalation.model);
   assert.equal(byId.get('edge').verdict, 'pass');
+  const missing = alignVerdicts([{ id: 'doubt', file: 'data/questions.json' }], []);
+  const failed = applyVerdicts({ firstRows: first, escalationRows: missing, config });
+  assert.equal(failed.find((row) => row.id === 'doubt').verdict, 'fail');
 });
 
 test('parsing, truncation, and the comment name the model that judged each question', () => {
@@ -156,8 +112,7 @@ test('parsing, truncation, and the comment name the model that judged each quest
   assert.equal(needsEscalation({ verdict: 'borderline', confidence: 0.99 }, 0.75), true);
   const parsed = parseReviewPayload('```json\n{"results":[{"id":"q","verdict":"pass","confidence":0.8,"reasons":["ok"]}]}\n```');
   assert.equal(parsed[0].id, 'q');
-  assert.throws(() => textFromResponse({ stop_reason: 'max_tokens', content: [] }), /max_tokens/);
-  assert.equal(textFromResponse({ content: [{ type: 'thinking', thinking: 'x' }, { type: 'text', text: '{"results":[]}' }] }), '{"results":[]}');
+  assert.throws(() => parseReviewPayload('no json here'), /did not contain JSON/);
   const { selected, omitted } = selectForReview([1, 2, 3], 2);
   assert.deepEqual(selected, [1, 2]);
   assert.deepEqual(omitted, [3]);
@@ -198,10 +153,10 @@ test('the CLI skips cleanly when the API key is missing', () => {
   const result = spawnSync(process.execPath, ['scripts/ai-review-questions.mjs', '--base', 'HEAD'], {
     cwd: root,
     encoding: 'utf8',
-    env: { ...process.env, ANTHROPIC_API_KEY: '', PR_NUMBER: '', GH_TOKEN: '', GITHUB_TOKEN: '' }
+    env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: '', ANTHROPIC_API_KEY: '', PR_NUMBER: '', GH_TOKEN: '', GITHUB_TOKEN: '' }
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /ANTHROPIC_API_KEY is not set/);
+  assert.match(result.stdout, /CLAUDE_CODE_OAUTH_TOKEN is not set/);
   assert.match(result.stdout, /No question files changed/);
   assert.match(result.stdout, /does not merge/);
 });

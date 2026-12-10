@@ -2,6 +2,8 @@
 // Two-step review of questions a pull request adds or edits.
 // A cheap model sees every changed question. Only fail, borderline, and
 // low-confidence items are sent to a stronger model, and that verdict wins.
+// Claude Code writes JSON verdict files. This script turns those files into
+// the pull request comment and labels. It does not call the pay-per-use API.
 // Model names come from quality/ai-review.json unless an environment variable overrides them.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +14,8 @@ import { EXAMS } from '../js/domains.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARKER = '<!-- securitycertprep-ai-review -->';
 const RUBRIC_PATH = 'docs/question-quality-rules.md';
+const WORK = path.join(ROOT, '.ai-review');
+const EFFORTS = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 
 export function isQuestionFile(file) {
   const name = String(file || '').replaceAll('\\', '/');
@@ -66,6 +70,12 @@ function pickNumber(env, name, fallback) {
   return value;
 }
 
+function cleanEffort(value, label) {
+  if (!value) return '';
+  if (!EFFORTS.has(value)) throw new Error(`${label} effort must be one of ${[...EFFORTS].join(', ')}`);
+  return value;
+}
+
 export function loadReviewConfig(root, env = process.env) {
   const file = path.join(root, 'quality', 'ai-review.json');
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -73,24 +83,34 @@ export function loadReviewConfig(root, env = process.env) {
     if (!raw[tier] || blank(raw[tier].model)) throw new Error(`quality/ai-review.json is missing ${tier}.model`);
   }
   return {
-    provider: raw.provider,
-    apiUrl: raw.apiUrl,
-    anthropicVersion: raw.anthropicVersion || '2023-06-01',
-    apiKeyEnv: raw.apiKeyEnv || 'ANTHROPIC_API_KEY',
+    provider: raw.provider || 'claude-code',
+    secretEnv: raw.secretEnv || 'CLAUDE_CODE_OAUTH_TOKEN',
     maxQuestionsPerRun: pickNumber(env, 'AI_REVIEW_MAX_QUESTIONS', raw.maxQuestionsPerRun),
-    batchSize: pickNumber(env, 'AI_REVIEW_BATCH_SIZE', raw.batchSize),
     confidenceEscalateBelow: pickNumber(env, 'AI_REVIEW_CONFIDENCE_BELOW', raw.confidenceEscalateBelow),
     firstPass: {
       model: pick(env, 'AI_REVIEW_MODEL_FIRST', raw.firstPass.model),
-      maxTokens: pickNumber(env, 'AI_REVIEW_MAX_TOKENS_FIRST', raw.firstPass.maxTokens),
-      effort: pick(env, 'AI_REVIEW_EFFORT_FIRST', raw.firstPass.effort || '')
+      effort: cleanEffort(pick(env, 'AI_REVIEW_EFFORT_FIRST', raw.firstPass.effort || ''), 'first pass')
     },
     escalation: {
       model: pick(env, 'AI_REVIEW_MODEL_ESCALATION', raw.escalation.model),
-      maxTokens: pickNumber(env, 'AI_REVIEW_MAX_TOKENS_ESCALATION', raw.escalation.maxTokens),
-      effort: pick(env, 'AI_REVIEW_EFFORT_ESCALATION', raw.escalation.effort || '')
+      effort: cleanEffort(pick(env, 'AI_REVIEW_EFFORT_ESCALATION', raw.escalation.effort || ''), 'escalation')
     }
   };
+}
+
+/** Flags for one Claude Code run. Read and Write only, no shell, no web, no repo edits. */
+export function claudeCodeArgs(tier) {
+  const args = [
+    '--model', tier.model,
+    '--permission-mode', 'dontAsk',
+    '--tools', 'Read,Write',
+    '--allowedTools', 'Read,Write',
+    '--disallowedTools', 'Bash,Edit,WebFetch,WebSearch',
+    '--max-turns', '8',
+    '--restricted'
+  ];
+  if (tier.effort) args.push('--effort', tier.effort);
+  return args;
 }
 
 export function examContext(exam) {
@@ -122,19 +142,25 @@ export function questionPayload(question) {
   };
 }
 
-export function systemPrompt(rubric) {
+export function reviewInstructions(rubric, { pass, outputFile }) {
+  const role = pass === 'escalation'
+    ? 'A faster model already judged these questions and was not confident. You are the deciding reviewer. Your verdict replaces that first pass.'
+    : 'You are the first-pass reviewer. Judge every question.';
   return `${rubric.trim()}
 
-You are reviewing practice questions for SecurityCertPrep. Judge only the questions in the user message. Do not rewrite them, and do not tell anyone to merge the pull request.
+${role}
+Read the questions from the request file named in the workflow prompt. Write ${outputFile} and no other file.
+Do not edit a question bank, do not commit, and do not comment on the pull request.
 
-Return JSON only, with no markdown fence:
+The file must be JSON with this shape and nothing else:
 {"results":[{"id":"the question id","verdict":"pass","confidence":0.9,"reasons":["one short sentence"]}]}
 
 Use verdict "pass" only when every rule above holds.
 Use verdict "fail" when a rule is broken.
 Use verdict "borderline" when another option is defensible, the item is outdated for the named exam version, or you are not sure the keyed answer is the single best one.
 confidence is a number from 0 to 1. Put it below 0.75 when you are guessing.
-Give one to three short reasons. Name the rule. Do not paste long copyrighted text.`;
+Give one to three short reasons. Name the rule. Do not paste long copyrighted text.
+Include one result for every question id in the request.`;
 }
 
 export function parseReviewPayload(text) {
@@ -159,34 +185,13 @@ export function parseReviewPayload(text) {
   }));
 }
 
-export function textFromResponse(body) {
-  if (body?.stop_reason === 'max_tokens') {
-    throw new Error('the model hit max_tokens before it finished the review JSON');
-  }
-  const content = body?.content;
-  if (typeof content === 'string') return content;
-  if (!Array.isArray(content)) throw new Error('model response had no content');
-  const text = content
-    .filter((block) => block && block.type === 'text' && typeof block.text === 'string')
-    .map((block) => block.text)
-    .join('\n');
-  if (!text.trim()) throw new Error('model response had no text block');
-  return text;
-}
-
-function chunk(items, size) {
-  const groups = [];
-  for (let i = 0; i < items.length; i += size) groups.push(items.slice(i, i + size));
-  return groups;
-}
-
-function align(batch, rows) {
+export function alignVerdicts(expected, rows) {
   const byId = new Map(rows.map((row) => [row.id, row]));
-  return batch.map((item) => {
-    const row = byId.get(item.question.id);
+  return expected.map((item) => {
+    const row = byId.get(item.id);
     if (!row) {
       return {
-        id: item.question.id,
+        id: item.id,
         file: item.file,
         verdict: 'borderline',
         confidence: 0,
@@ -194,104 +199,38 @@ function align(batch, rows) {
         missing: true
       };
     }
-    return { ...row, id: item.question.id, file: item.file };
+    return { ...row, id: item.id, file: item.file };
   });
 }
 
-async function callModel({ config, tierName, rubric, exam, pass, questions, prior, fetchImpl, apiKey }) {
-  const tier = config[tierName];
-  const user = {
-    pass,
-    exam: examContext(exam),
-    questions: questions.map((item) => questionPayload(item.question))
-  };
-  if (prior) user.prior = prior;
-  const payload = {
-    model: tier.model,
-    max_tokens: tier.maxTokens,
-    system: systemPrompt(rubric),
-    messages: [{ role: 'user', content: JSON.stringify(user) }]
-  };
-  if (tier.effort) payload.output_config = { effort: tier.effort };
-  const response = await fetchImpl(config.apiUrl, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': config.anthropicVersion
-    },
-    body: JSON.stringify(payload)
-  });
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Anthropic API ${response.status} for ${tier.model}: ${detail.slice(0, 300)}`);
-  }
-  return parseReviewPayload(textFromResponse(await response.json()));
-}
-
-export async function reviewQuestions({ groups, config, rubric, fetchImpl, apiKey }) {
-  const first = [];
-  for (const group of groups) {
-    for (const batch of chunk(group.questions, config.batchSize)) {
-      const rows = await callModel({
-        config, tierName: 'firstPass', rubric, exam: group.exam, pass: 'first', questions: batch, fetchImpl, apiKey
-      });
-      first.push(...align(batch, rows));
-    }
-  }
-  const finals = new Map(first.map((row) => [row.id, {
+/** Combine the two verdict files. The escalation model's row replaces the first pass. */
+export function applyVerdicts({ firstRows, escalationRows, config }) {
+  const finals = new Map(firstRows.map((row) => [row.id, {
     ...row,
     judgedBy: config.firstPass.model,
     escalated: false,
-    firstPass: { model: config.firstPass.model, verdict: row.verdict, confidence: row.confidence, reasons: row.reasons }
-  }]));
-  const flagged = first.filter((row) => needsEscalation(row, config.confidenceEscalateBelow));
-  const byExam = new Map();
-  for (const row of flagged) {
-    const item = groups.flatMap((group) => group.questions).find((candidate) => candidate.question.id === row.id);
-    if (!item) continue;
-    const key = item.exam.id;
-    if (!byExam.has(key)) byExam.set(key, { exam: item.exam, questions: [] });
-    byExam.get(key).questions.push(item);
-  }
-  for (const group of byExam.values()) {
-    for (const batch of chunk(group.questions, config.batchSize)) {
-      const prior = batch.map((item) => {
-        const previous = finals.get(item.question.id);
-        return {
-          id: item.question.id,
-          verdict: previous.verdict,
-          confidence: previous.confidence,
-          reasons: previous.reasons
-        };
-      });
-      const rows = await callModel({
-        config,
-        tierName: 'escalation',
-        rubric,
-        exam: group.exam,
-        pass: 'escalation',
-        questions: batch,
-        prior,
-        fetchImpl,
-        apiKey
-      });
-      for (const row of align(batch, rows)) {
-        const previous = finals.get(row.id);
-        finals.set(row.id, {
-          id: row.id,
-          file: row.file,
-          verdict: row.missing ? 'fail' : row.verdict,
-          confidence: row.confidence,
-          reasons: row.missing
-            ? ['The escalation model did not return a verdict for this question.']
-            : row.reasons,
-          judgedBy: config.escalation.model,
-          escalated: true,
-          firstPass: previous.firstPass
-        });
-      }
+    firstPass: {
+      model: config.firstPass.model,
+      verdict: row.verdict,
+      confidence: row.confidence,
+      reasons: row.reasons
     }
+  }]));
+  for (const row of escalationRows || []) {
+    const previous = finals.get(row.id);
+    if (!previous) continue;
+    finals.set(row.id, {
+      id: row.id,
+      file: previous.file,
+      verdict: row.missing ? 'fail' : row.verdict,
+      confidence: row.confidence,
+      reasons: row.missing
+        ? ['The escalation model did not return a verdict for this question.']
+        : row.reasons,
+      judgedBy: config.escalation.model,
+      escalated: true,
+      firstPass: previous.firstPass
+    });
   }
   return [...finals.values()];
 }
@@ -453,75 +392,181 @@ function groupsFrom(items) {
   return groups;
 }
 
-async function main() {
-  const baseFlag = process.argv.indexOf('--base');
-  const base = baseFlag >= 0 ? process.argv[baseFlag + 1] : (process.env.PR_BASE || 'origin/main');
-  const dry = process.argv.includes('--dry-run');
-  const config = loadReviewConfig(ROOT);
-  const { changed, removed, skippedFiles } = collectChanges(base);
-  const { selected, omitted } = selectForReview(changed, config.maxQuestionsPerRun);
-  const key = process.env[config.apiKeyEnv] || '';
+function setOutput(name, value) {
+  if (!process.env.GITHUB_OUTPUT) return;
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${String(value).replace(/\n/g, '')}\n`);
+}
 
+function writeJson(name, value) {
+  fs.mkdirSync(WORK, { recursive: true });
+  fs.writeFileSync(path.join(WORK, name), `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function readVerdictFile(name) {
+  const file = path.join(WORK, name);
+  if (!fs.existsSync(file)) throw new Error(`Claude did not write ${name}`);
+  return parseReviewPayload(fs.readFileSync(file, 'utf8'));
+}
+
+function requestBody(items, pass, priorById) {
+  return {
+    pass,
+    exams: groupsFrom(items).map((group) => ({
+      exam: examContext(group.exam),
+      questions: group.questions.map((item) => ({
+        ...questionPayload(item.question),
+        file: item.file,
+        ...(priorById ? { prior: priorById.get(item.id) } : {})
+      }))
+    }))
+  };
+}
+
+function skipNotice(config, changed) {
+  return [
+    `AI review skipped: repository secret ${config.secretEnv} is not set.`,
+    'This review uses the Claude subscription via the Claude Code action. Each run counts against that subscription\'s usage limits.',
+    'Add the token from `claude setup-token` as the repository secret CLAUDE_CODE_OAUTH_TOKEN.',
+    changed.length
+      ? `${changed.length} changed questions were not sent to a model.`
+      : 'No question files changed on this pull request.',
+    'No labels were changed. This workflow does not merge.'
+  ].join('\n');
+}
+
+function baseRef() {
+  const flag = process.argv.indexOf('--base');
+  return flag >= 0 ? process.argv[flag + 1] : (process.env.PR_BASE || 'origin/main');
+}
+
+function prepare(config) {
+  const token = process.env[config.secretEnv] || '';
+  const { changed, removed, skippedFiles } = collectChanges(baseRef());
+  const { selected, omitted } = selectForReview(changed, config.maxQuestionsPerRun);
+  const dry = process.argv.includes('--dry-run');
   if (dry) {
     note(`Dry run. First pass ${config.firstPass.model} (${config.firstPass.effort || 'default'} effort), escalation ${config.escalation.model} (${config.escalation.effort || 'default'} effort).`);
     note(`${changed.length} changed questions, ${selected.length} would be reviewed, ${omitted.length} over the cap of ${config.maxQuestionsPerRun}, ${removed.length} removed.`);
     if (selected.length) note(selected.map((item) => `${item.file} ${item.id}`).join('\n'));
-    note(key.trim() ? 'API key is set. No request was sent.' : `API key ${config.apiKeyEnv} is not set. No request was sent.`);
+    note(token.trim() ? 'Subscription token is set. Claude Code was not started.' : `Secret ${config.secretEnv} is not set. Claude Code was not started.`);
+    setOutput('review', 'false');
     return;
   }
-
-  if (!key.trim()) {
-    note([
-      `AI review skipped: repository secret ${config.apiKeyEnv} is not set.`,
-      'Add an Anthropic Messages API key under Settings → Secrets and variables → Actions.',
-      'This is not CLAUDE_CODE_OAUTH_TOKEN. That secret is only for the Claude Code agent workflows.',
-      changed.length
-        ? `${changed.length} changed questions were not sent to a model.`
-        : 'No question files changed on this pull request.',
-      'No labels were changed. This workflow does not merge.'
-    ].join('\n'));
+  if (!token.trim()) {
+    note(skipNotice(config, changed));
     if (changed.length) {
       postComment([
         MARKER,
         '## AI question review',
         '',
-        `Skipped: repository secret \`${config.apiKeyEnv}\` is not set, so ${changed.length} changed questions were not reviewed.`,
-        'Add an Anthropic Messages API key under Settings → Secrets and variables → Actions. This is separate from `CLAUDE_CODE_OAUTH_TOKEN`.',
+        `Skipped: repository secret \`${config.secretEnv}\` is not set, so ${changed.length} changed questions were not reviewed.`,
+        'Add the Claude Code token (`claude setup-token`) as `CLAUDE_CODE_OAUTH_TOKEN`. Runs use the subscription, not a pay-per-use API key.',
         '',
         'No label was applied. This workflow does not merge.'
       ].join('\n'));
     }
+    setOutput('review', 'false');
     return;
   }
-
   if (changed.length === 0) {
     note('No question files changed. AI review skipped.');
+    setOutput('review', 'false');
     return;
   }
-
   const rubric = fs.readFileSync(path.join(ROOT, RUBRIC_PATH), 'utf8');
-  const results = await reviewQuestions({
-    groups: groupsFrom(selected),
-    config,
-    rubric,
-    fetchImpl: globalThis.fetch,
-    apiKey: key.trim()
+  writeJson('plan.json', {
+    config: {
+      firstPass: config.firstPass,
+      escalation: config.escalation,
+      confidenceEscalateBelow: config.confidenceEscalateBelow,
+      maxQuestionsPerRun: config.maxQuestionsPerRun
+    },
+    selected: selected.map(({ id, file }) => ({ id, file })),
+    omitted: omitted.map(({ id, file }) => ({ id, file })),
+    removed: removed.map(({ id, file }) => ({ id, file })),
+    skippedFiles
   });
-  const decision = labelDecision(results, omitted);
-  const comment = renderComment({ results, omitted, removed, config, decision });
-  if (skippedFiles.length) {
-    note(`Skipped files that are not a registered exam: ${skippedFiles.join(', ')}`);
+  writeJson('first-request.json', requestBody(selected, 'first'));
+  fs.writeFileSync(path.join(WORK, 'first-prompt.md'), reviewInstructions(rubric, { pass: 'first', outputFile: '.ai-review/first-pass.json' }));
+  setOutput('review', 'true');
+  setOutput('first_args', claudeCodeArgs(config.firstPass).join(' '));
+  note(`Prepared ${selected.length} questions for ${config.firstPass.model}. ${omitted.length} over the cap.`);
+}
+
+function planEscalation(config) {
+  const plan = JSON.parse(fs.readFileSync(path.join(WORK, 'plan.json'), 'utf8'));
+  const first = alignVerdicts(plan.selected, readVerdictFile('first-pass.json'));
+  writeJson('first-aligned.json', first);
+  const flagged = first.filter((row) => needsEscalation(row, config.confidenceEscalateBelow));
+  if (flagged.length === 0) {
+    setOutput('escalate', 'false');
+    note('First pass was confident on every question. No escalation.');
+    return;
   }
+  const wanted = new Set(flagged.map((row) => row.id));
+  const request = JSON.parse(fs.readFileSync(path.join(WORK, 'first-request.json'), 'utf8'));
+  const items = [];
+  for (const group of request.exams) {
+    const exam = EXAMS.find((candidate) => candidate.id === group.exam.id);
+    for (const question of group.questions) {
+      if (!wanted.has(question.id)) continue;
+      const prior = first.find((row) => row.id === question.id);
+      items.push({
+        id: question.id,
+        file: question.file,
+        exam,
+        question,
+        prior: { verdict: prior.verdict, confidence: prior.confidence, reasons: prior.reasons }
+      });
+    }
+  }
+  const priorById = new Map(items.map((item) => [item.id, item.prior]));
+  writeJson('escalation-request.json', requestBody(items, 'escalation', priorById));
+  const rubric = fs.readFileSync(path.join(ROOT, RUBRIC_PATH), 'utf8');
+  fs.writeFileSync(path.join(WORK, 'escalation-prompt.md'), reviewInstructions(rubric, { pass: 'escalation', outputFile: '.ai-review/escalation-pass.json' }));
+  setOutput('escalate', 'true');
+  setOutput('escalation_args', claudeCodeArgs(config.escalation).join(' '));
+  note(`Escalating ${flagged.length} questions to ${config.escalation.model}.`);
+}
+
+function finalize() {
+  const plan = JSON.parse(fs.readFileSync(path.join(WORK, 'plan.json'), 'utf8'));
+  const config = plan.config;
+  const first = JSON.parse(fs.readFileSync(path.join(WORK, 'first-aligned.json'), 'utf8'));
+  let escalation = [];
+  const escalationFile = path.join(WORK, 'escalation-pass.json');
+  if (fs.existsSync(path.join(WORK, 'escalation-request.json'))) {
+    escalation = alignVerdicts(
+      JSON.parse(fs.readFileSync(path.join(WORK, 'escalation-request.json'), 'utf8')).exams.flatMap((group) => group.questions),
+      readVerdictFile('escalation-pass.json')
+    );
+  } else if (fs.existsSync(escalationFile)) {
+    throw new Error('escalation verdict file exists without a request');
+  }
+  const results = applyVerdicts({ firstRows: first, escalationRows: escalation, config });
+  const decision = labelDecision(results, plan.omitted);
+  const comment = renderComment({ results, omitted: plan.omitted, removed: plan.removed, config, decision });
+  if (plan.skippedFiles?.length) note(`Skipped files that are not a registered exam: ${plan.skippedFiles.join(', ')}`);
   postComment(comment);
   setReviewLabel(decision);
   const failed = results.filter((row) => row.verdict !== 'pass').length;
-  note(`AI review ${decision}: ${results.length} reviewed, ${failed} not passed, ${results.filter((row) => row.escalated).length} escalated, ${omitted.length} truncated.`);
+  note(`AI review ${decision}: ${results.length} reviewed, ${failed} not passed, ${results.filter((row) => row.escalated).length} escalated, ${plan.omitted.length} truncated.`);
+}
+
+function main() {
+  const config = loadReviewConfig(ROOT);
+  const command = process.argv.slice(2).find((arg) => !arg.startsWith('--') && process.argv[process.argv.indexOf(arg) - 1] !== '--base');
+  if (command === 'plan-escalation') planEscalation(config);
+  else if (command === 'finalize') finalize();
+  else prepare(config);
 }
 
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
 if (isMain) {
-  main().catch((error) => {
+  try {
+    main();
+  } catch (error) {
     console.error(error.message || error);
     process.exit(1);
-  });
+  }
 }

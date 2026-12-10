@@ -57,20 +57,22 @@ No published question currently fails schema, answer-key, empty-string, encoding
 
 ## AI review
 
-Workflow: `.github/workflows/ai-review-questions.yml` (AI question review). It runs on pull requests. It reads the changed question files (the diff from the pull request base to the head), `docs/question-quality-rules.md`, and `quality/ai-review.json`. It writes a pull request comment (updated in place on later pushes) and, when a review actually finishes, a label. It does not push, approve, or merge. `contents` is read-only.
+Workflow: `.github/workflows/ai-review-questions.yml` (AI question review). It runs on pull requests. It reads the changed question files (the diff from the pull request base to the head), `docs/question-quality-rules.md`, and `quality/ai-review.json`. Claude Code writes a JSON verdict file. `scripts/ai-review-questions.mjs` reads that file and writes the pull request comment (updated in place on later pushes) and the label. The workflow does not push, approve, or merge. `contents` is read-only.
 
 Only added or edited questions are sent. Removed questions are named in the comment and are not scored. Questions are sorted by file and id.
 
 ### Models
 
-The repo's other agents call Claude through the Claude Code action. This review uses the same provider, Anthropic, through the Messages API, because the call has to be one capped request rather than an agent with write tools. Defaults are in `quality/ai-review.json`, not in the script or the workflow:
+The review uses the same Claude Code subscription as the other agents, through `anthropics/claude-code-action` and the `claude_code_oauth_token` input. It does not call the pay-per-use Messages API. Defaults are in `quality/ai-review.json`, not in the script or the workflow. Each pass is one Claude Code run. The script turns the JSON file into the comment, so the comment stays in the same shape even when the model wording changes.
 
 | Step | Default model | Effort | When |
 | --- | --- | --- | --- |
-| First pass | `claude-haiku-5-5` | `low` | Every changed question, in batches of 8 |
+| First pass | `claude-haiku-5-5` | `low` | Every changed question, up to the cap |
 | Escalation | `claude-sonnet-5-5` | `high` | Only questions the first pass marks `fail` or `borderline`, or passes with confidence below 0.75 |
 
-The escalation verdict replaces the first pass. The comment names the model that judged each question and keeps the first-pass verdict beside it. Haiku 5.5 is the cheap, fast tier (about $0.10 per million input tokens and $0.50 per million output tokens under 100,000 tokens). Sonnet 5.5 is the stronger second opinion (about $2 and $10 per million tokens). Opus 5.5 and Fable 5.2 are not used.
+The escalation verdict replaces the first pass. The comment names the model that judged each question and keeps the first-pass verdict beside it. Haiku is the cheap, fast tier. Sonnet is the stronger second opinion. Opus and Fable are not used. Each run counts against the owner's Claude subscription usage limits, not an API bill.
+
+Claude Code is started with `--permission-mode dontAsk`, `--tools Read,Write`, and `--restricted`. It may read the rubric and the request file and write `.ai-review/first-pass.json` or `.ai-review/escalation-pass.json`. It cannot run a shell, edit a question bank, fetch the web, or push. Those verdict files are gitignored.
 
 To change a tier, edit `quality/ai-review.json` or set a repository Actions variable (Settings → Secrets and variables → Actions → Variables). An empty variable is ignored. The same names work as environment variables locally:
 
@@ -78,23 +80,25 @@ To change a tier, edit `quality/ai-review.json` or set a repository Actions vari
 | --- | --- |
 | `AI_REVIEW_MODEL_FIRST` | `firstPass.model` |
 | `AI_REVIEW_MODEL_ESCALATION` | `escalation.model` |
-| `AI_REVIEW_EFFORT_FIRST`, `AI_REVIEW_EFFORT_ESCALATION` | `effort` for that tier |
-| `AI_REVIEW_MAX_TOKENS_FIRST`, `AI_REVIEW_MAX_TOKENS_ESCALATION` | `maxTokens` |
+| `AI_REVIEW_EFFORT_FIRST`, `AI_REVIEW_EFFORT_ESCALATION` | `effort` for that tier (`low`, `medium`, `high`, `xhigh`, `max`) |
 | `AI_REVIEW_MAX_QUESTIONS` | `maxQuestionsPerRun` (default 25) |
-| `AI_REVIEW_BATCH_SIZE` | `batchSize` |
 | `AI_REVIEW_CONFIDENCE_BELOW` | `confidenceEscalateBelow` |
 
-`effort` is sent as `output_config.effort`. Older model ids that reject that field need the effort value cleared.
+The workflow passes the resolved model and effort into the action as `claude_args` (`--model` and `--effort`). One concurrency group per pull request cancels an older run when a new push starts, so two reviews do not spend subscription usage at the same time.
 
 ### Secret
 
-The key is the repository secret `ANTHROPIC_API_KEY` (an Anthropic Console key for `https://api.anthropic.com/v1/messages`). It is not `CLAUDE_CODE_OAUTH_TOKEN`. That token only authenticates the Claude Code agent workflows and is not sent to the Messages API.
+The secret is `CLAUDE_CODE_OAUTH_TOKEN`, the same token the weekly agents use. Create it with `claude setup-token` on the owner's machine and save it under Settings → Secrets and variables → Actions. The workflow does not read `ANTHROPIC_API_KEY`.
 
-If `ANTHROPIC_API_KEY` is missing or empty, the job prints a skip notice and exits successfully. It does not change labels. On a pull request that does change questions, it also posts a short comment saying the review was skipped. Fork pull requests do not receive Actions secrets, so they take this same skip path. The job runs the script from the pull request, so a pull request can change the reviewer; fork pull requests still cannot see the key.
+If `CLAUDE_CODE_OAUTH_TOKEN` is missing or empty, the job prints a skip notice and exits successfully. It does not change labels. On a pull request that does change questions, it also posts a short comment saying the review was skipped. Fork pull requests do not receive Actions secrets, so they take this same skip path.
+
+### Switching to an API key later
+
+To bill the Messages API instead of the subscription, stop passing `claude_code_oauth_token` and call `https://api.anthropic.com/v1/messages` with a repository secret `ANTHROPIC_API_KEY` (`x-api-key` and `anthropic-version: 2023-06-01`). Keep the same JSON result shape (`results[].id`, `verdict`, `confidence`, `reasons`) and the same `applyVerdicts` step so the comment and labels do not change. Send `model` and `output_config.effort` from `quality/ai-review.json`, and set `max_tokens` high enough for the verdict JSON. That path is not wired up now.
 
 ### Cap, labels, and merge
 
-At most 25 changed questions are reviewed per run. The rest are listed as truncated. `ai-review-passed` is added only when every changed question was reviewed and every final verdict is `pass`. `ai-review-failed` is added when any final verdict is `fail` or `borderline` (a borderline item is not a pass). A truncated run whose reviewed questions all passed gets neither label, and the comment says so. A content failure does not fail the GitHub job; the label and the comment are the result. An API or parse error fails the job so it is visible, and still does not merge.
+At most 25 changed questions are reviewed per run. The rest are listed as truncated. `ai-review-passed` is added only when every changed question was reviewed and every final verdict is `pass`. `ai-review-failed` is added when any final verdict is `fail` or `borderline` (a borderline item is not a pass). A truncated run whose reviewed questions all passed gets neither label, and the comment says so. A content failure does not fail the GitHub job; the label and the comment are the result. A missing verdict file or invalid JSON fails the job so it is visible, and still does not merge.
 
 ## Where a person comes back in
 
@@ -116,4 +120,4 @@ node scripts/check-questions.mjs
 node scripts/ai-review-questions.mjs --dry-run --base origin/main
 ```
 
-`--dry-run` prints which questions would be sent and which models would be used, and it does not call the API. With `ANTHROPIC_API_KEY` unset, the script exits 0 and prints the skip notice. On a pull request that does not change a bank, the Actions log shows that same notice. To see a live review, add the secret and open a pull request that edits a question file.
+`--dry-run` prints which questions would be sent and which models would be used, and it does not start Claude Code. With `CLAUDE_CODE_OAUTH_TOKEN` unset, the script exits 0 and prints the skip notice. On a pull request that does not change a bank, the Actions log shows that same notice and does not start a model run. To see a live review, set the subscription secret and open a pull request that edits a question file.
