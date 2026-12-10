@@ -1,0 +1,14 @@
+{
+  "provider": "claude-code",
+  "secretEnv": "CLAUDE_CODE_OAUTH_TOKEN",
+  "maxQuestionsPerRun": 25,
+  "confidenceEscalateBelow": 0.75,
+  "firstPass": {
+    "model": "claude-haiku-5-5",
+    "effort": "low"
+  },
+  "escalation": {
+    "model": "claude-sonnet-5-5",
+    "effort": "high"
+  }
+}

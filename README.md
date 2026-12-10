@@ -63,6 +63,8 @@ Hand-written questions are marked `"source": "original"`. Most of the bank is wr
 
 The guide pages (`/cism/`, `/cisa/`, `/cissp/` and one page per topic), `sitemap.xml` and `robots.txt` are built from the banks by `node scripts/build-pages.mjs`. The deploy workflow runs it, so the built files are not committed.
 
+Pull requests that touch a bank go through the gates in [docs/quality-pipeline.md](docs/quality-pipeline.md). Deterministic checks run in GitHub Actions, and an AI review comments on the changed questions. The owner merges.
+
 To add an exam, add an entry to `EXAMS` in [`js/domains.js`](js/domains.js) (outline, weights that sum to 1, question count and minutes, the owner's trademark line and score scale) and a bank file under `data/exams/`. `npm test` checks every entry.
 
 ## Accounts (optional)

@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check:questions": "node scripts/check-questions.mjs",
+    "ai-review": "node scripts/ai-review-questions.mjs"
   }
 }
