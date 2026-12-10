@@ -1,0 +1,19 @@
+name: Factory request
+description: Ask the factory to do a piece of work. It opens a pull request and does not merge.
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the change you want. The factory reads this issue, does the work, and opens a pull request. You merge it.
+
+        It will not merge, make the repository private, or post outside the repository. A title that starts with "Question:" is a question submission, not a factory job.
+
+  - type: textarea
+    id: request
+    attributes:
+      label: What should the factory do?
+      description: Say what should change, and what should stay as it is.
+      placeholder: Stop publishing the full question banks. Serve one question at a time.
+    validations:
+      required: true
