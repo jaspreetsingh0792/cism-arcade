@@ -10,7 +10,7 @@ Each card is a pull request: a question batch, or any other change. The board sh
 
 ## How a request becomes a card
 
-The owner opens an issue (the Factory request template, or any issue whose title does not start with `Question:`). The Agent: factory workflow reads it, does the work, and opens a pull request on `agent/factory-<number>`. That pull request is the card. The workflow does not merge.
+The owner opens an issue (the Factory request template, or any issue whose title does not start with `Question:`). An issue opened by `cursor[bot]` for the owner counts too. The Agent: factory workflow reads it, does the work, and opens a pull request on `agent/factory-<number>`. That pull request is the card. The workflow does not merge.
 
 An issue that is already open starts when the owner adds the `factory` label from GitHub, or runs Actions → Agent: factory and types the issue number. A label applied by the Actions token itself does not start the workflow. Question submissions are not factory jobs.
 
