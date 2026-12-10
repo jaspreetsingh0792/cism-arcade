@@ -8,6 +8,7 @@ const readme = readFileSync(new URL('../agents/README.md', import.meta.url), 'ut
 const template = readFileSync(new URL('../.github/ISSUE_TEMPLATE/factory-request.yml', import.meta.url), 'utf8');
 
 test('the factory runs an owner issue and ignores question submissions', () => {
+  assert.match(workflow, /name: "Agent: factory"/);
   assert.match(workflow, /types: \[opened, labeled\]/);
   assert.match(workflow, /author_association == 'OWNER'/);
   assert.match(workflow, /cursor\[bot\]/);

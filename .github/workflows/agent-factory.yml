@@ -1,4 +1,4 @@
-name: Agent: factory
+name: "Agent: factory"
 
 # The owner opens an issue, or adds the factory label, or runs this workflow
 # with an issue number. The agent does the work and opens a pull request.
