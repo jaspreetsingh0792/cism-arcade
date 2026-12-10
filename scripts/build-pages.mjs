@@ -2,6 +2,7 @@
 // Search engines can read these; the app itself (behind #routes) is one page to them.
 //   node scripts/build-pages.mjs          write the files
 //   node scripts/build-pages.mjs --check  fail if a committed file is out of date
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,18 +12,76 @@ import { CONFIG } from '../js/config.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
 const LETTERS = 'ABCD';
+const OG_IMAGE = `${SITE}/assets/og.png`;
+const STOP = new Set(['and', 'of', 'the', 'a', 'an', 'for', 'to', 'in', 'on', 'with']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pct = (w) => `${Math.round(w * 100)}%`;
+const questionWord = (n) => (n === 1 ? 'question' : 'questions');
+const asSentence = (s) => {
+  const t = String(s || '').trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+};
 
 const THEME = `<script>(function(){var t=null;try{t=localStorage.getItem('cism.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})();</script>`;
 const UMAMI = CONFIG.umamiSrc && CONFIG.umamiWebsiteId
   ? `\n  <script defer src="${esc(CONFIG.umamiSrc)}" data-website-id="${esc(CONFIG.umamiWebsiteId)}"${CONFIG.umamiDomains ? ` data-domains="${esc(CONFIG.umamiDomains)}"` : ''}></script>`
   : '';
+const OG = `
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SecurityCertPrep, free security certification practice" />`;
 
-function page({ title, description, url, depth, body, exam }) {
+const lastmodCache = new Map();
+function lastmod(rel) {
+  if (lastmodCache.has(rel)) return lastmodCache.get(rel);
+  let date = '';
+  try {
+    date = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch { /* shallow checkouts and missing files fall through */ }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    try { date = fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10); }
+    catch { date = '2026-12-10'; }
+  }
+  lastmodCache.set(rel, date);
+  return date;
+}
+
+function jsonLdScript(data) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return `\n  <script type="application/ld+json">${json}</script>`;
+}
+
+function breadcrumbLd(parts) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: parts.map((part, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: part.name,
+      item: part.absolute
+    }))
+  };
+}
+
+function crumbs(parts) {
+  const items = parts.map((part) => (
+    part.href
+      ? `<li><a href="${part.href}">${esc(part.name)}</a></li>`
+      : `<li aria-current="page">${esc(part.name)}</li>`
+  )).join('');
+  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
+}
+
+function page({ title, description, url, depth, body, exam, refresh, robots, linkedData }) {
   const up = '../'.repeat(depth);
+  const extras = [
+    refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}" />` : '',
+    robots ? `<meta name="robots" content="${esc(robots)}" />` : ''
+  ].filter(Boolean).join('\n  ');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,12 +91,12 @@ function page({ title, description, url, depth, body, exam }) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${SITE}${url}" />
-  <meta property="og:title" content="${esc(title)}" />
+  ${extras ? `${extras}\n  ` : ''}<meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${SITE}${url}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="website" />${OG}
   <link rel="icon" href="${up}favicon.ico" />
-  <link rel="stylesheet" href="${up}css/pages.css" />${UMAMI}
+  <link rel="stylesheet" href="${up}css/pages.css" />${linkedData || ''}${UMAMI}
 </head>
 <body>
   <div class="wrap">
@@ -48,7 +107,7 @@ function page({ title, description, url, depth, body, exam }) {
 ${body}
     <footer class="fine">
       <p>Unofficial practice. Not affiliated with or endorsed by ${esc(exam.org)}. ${esc(exam.mark)} All questions on SecurityCertPrep are original writing, not exam items.</p>
-      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
+      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>
 </body>
@@ -72,38 +131,353 @@ function questionHtml(q, n) {
     </article>`;
 }
 
+function stemWord(word) {
+  if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+  if (word.length > 4 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
+  return word;
+}
+function toks(value) {
+  return String(value).split('-').filter((word) => word && !STOP.has(word)).map(stemWord);
+}
+function longestPhrase(a, b) {
+  let best = 0;
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j < b.length; j++) {
+      let k = 0;
+      while (i + k < a.length && j + k < b.length && a[i + k] === b[j + k]) k++;
+      if (k > best) best = k;
+    }
+  }
+  return best;
+}
+function contained(thin, sibling) {
+  if (!thin.length || thin.length > sibling.length) return false;
+  for (let j = 0; j <= sibling.length - thin.length; j++) {
+    let ok = true;
+    for (let k = 0; k < thin.length; k++) if (thin[k] !== sibling[j + k]) { ok = false; break; }
+    if (ok) return true;
+  }
+  return false;
+}
+function jaccard(a, b) {
+  const left = new Set(a);
+  const right = new Set(b);
+  let inter = 0;
+  for (const token of left) if (right.has(token)) inter++;
+  const union = left.size + right.size - inter;
+  return union ? inter / union : 0;
+}
+
+// A one-question page merges only into a clearly closer, larger sibling.
+// A single shared word across domains is not enough. Ambiguous ties stay put
+// and are marked noindex instead of being folded into the wrong topic.
+function chooseSibling(thin, pages) {
+  const mine = toks(thin.slug);
+  const candidates = [];
+  for (const page of pages) {
+    if (page.slug === thin.slug || page.items.length < 2) continue;
+    const theirs = toks(page.slug);
+    const phrase = longestPhrase(mine, theirs);
+    const contains = contained(mine, theirs);
+    const overlap = jaccard(mine, theirs);
+    const same = page.primaryDomain === thin.primaryDomain;
+    const good = (contains && (same || mine.length >= 2)) || (same && phrase >= 2) || (same && overlap >= 0.6);
+    if (!good) continue;
+    candidates.push({ page, contains, phrase, overlap, same, extra: theirs.length - phrase });
+  }
+  candidates.sort((a, b) => {
+    if (a.contains !== b.contains) return a.contains ? -1 : 1;
+    if (a.same !== b.same) return a.same ? -1 : 1;
+    if (a.phrase !== b.phrase) return b.phrase - a.phrase;
+    if (Math.abs(a.overlap - b.overlap) > 0.01) return b.overlap - a.overlap;
+    if (a.extra !== b.extra) return a.extra - b.extra;
+    return b.page.items.length - a.page.items.length;
+  });
+  if (!candidates.length) return null;
+  const best = candidates[0];
+  const second = candidates[1];
+  if (second && second.contains === best.contains && second.same === best.same && second.phrase === best.phrase && Math.abs(second.overlap - best.overlap) < 0.08 && Math.abs(second.extra - best.extra) <= 1) {
+    return null;
+  }
+  return best.page;
+}
+
+function domainById(exam, id) {
+  return exam.domains.find((domain) => domain.id === id);
+}
+
+function domainPhrase(exam, group) {
+  const ids = [...group.domainCounts.keys()].sort((a, b) => a - b);
+  if (ids.length <= 1) {
+    const domain = domainById(exam, ids[0] ?? group.primaryDomain);
+    return `Domain ${domain.id}: ${domain.name}`;
+  }
+  return ids.map((id) => {
+    const domain = domainById(exam, id);
+    const n = group.domainCounts.get(id);
+    return `Domain ${domain.id}: ${domain.name} (${n} ${questionWord(n)})`;
+  }).join('; ');
+}
+
+function ledeWhere(exam, group) {
+  const ids = [...group.domainCounts.keys()].sort((a, b) => a - b);
+  if (ids.length <= 1) {
+    const domain = domainById(exam, ids[0] ?? group.primaryDomain);
+    return `Domain ${domain.id}, ${domain.name} (${pct(domain.weight)} of the exam)`;
+  }
+  return domainPhrase(exam, group);
+}
+
+function renderQuestionList(items) {
+  const own = items.filter((q) => !q.mergedFrom);
+  let html = own.map((q, i) => questionHtml(q, i + 1)).join('\n');
+  let n = own.length;
+  const merged = new Map();
+  for (const q of items) {
+    if (!q.mergedFrom) continue;
+    if (!merged.has(q.mergedFrom)) merged.set(q.mergedFrom, []);
+    merged.get(q.mergedFrom).push(q);
+  }
+  for (const [topic, questions] of merged) {
+    const moved = questions.length === 1
+      ? `This question was filed under ${esc(topic)}.`
+      : `These questions were filed under ${esc(topic)}.`;
+    html += `\n      <h2>Also practice: ${esc(topic)}</h2>
+      <p>${moved} The wording is unchanged; this is now their page.</p>`;
+    html += questions.map((q) => questionHtml(q, ++n)).join('\n');
+  }
+  return html;
+}
+
+function pickRelated(group, groups) {
+  const others = groups.filter((page) => page.slug !== group.slug && !page.redirectTo && page.domainCounts.has(group.primaryDomain));
+  const ranked = others
+    .map((page) => ({ page, score: jaccard(toks(group.slug), toks(page.slug)) }))
+    .sort((a, b) => b.score - a.score || Number(a.page.noindex) - Number(b.page.noindex) || b.page.items.length - a.page.items.length || a.page.slug.localeCompare(b.page.slug));
+  return ranked.slice(0, Math.min(8, ranked.length)).map((row) => row.page);
+}
+
+function relatedBlock(related) {
+  if (!related.length) return '';
+  const items = related.map((page) => `<li><a href="${page.slug}.html">${esc(page.topic)}</a> <span class="count">${page.items.length} ${questionWord(page.items.length)}</span></li>`).join('\n        ');
+  return `
+      <h2>Related topics</h2>
+      <ul class="related">
+        ${items}
+      </ul>`;
+}
+
+function groupTopics(questions) {
+  const groups = new Map();
+  for (const q of questions) {
+    const key = slug(q.topic);
+    if (!groups.has(key)) {
+      groups.set(key, {
+        slug: key,
+        topic: q.topic,
+        items: [],
+        domainCounts: new Map(),
+        primaryDomain: q.domain,
+        redirectTo: null,
+        noindex: false
+      });
+    }
+    const group = groups.get(key);
+    group.items.push(q);
+    group.domainCounts.set(q.domain, (group.domainCounts.get(q.domain) || 0) + 1);
+  }
+  for (const group of groups.values()) {
+    let bestCount = -1;
+    for (const [domain, count] of group.domainCounts) {
+      if (count > bestCount) {
+        bestCount = count;
+        group.primaryDomain = domain;
+      }
+    }
+  }
+  const list = [...groups.values()];
+  const thin = list.filter((group) => group.items.length === 1).sort((a, b) => a.slug.localeCompare(b.slug));
+  for (const group of thin) {
+    const target = chooseSibling(group, list);
+    if (!target) {
+      group.noindex = true;
+      continue;
+    }
+    for (const q of group.items) {
+      target.items.push({ ...q, mergedFrom: group.topic });
+      target.domainCounts.set(q.domain, (target.domainCounts.get(q.domain) || 0) + 1);
+    }
+    group.redirectTo = target.slug;
+    group.items = [];
+    group.domainCounts = new Map();
+  }
+  for (const group of list) {
+    if (group.redirectTo || !group.domainCounts.size) continue;
+    let bestCount = -1;
+    for (const [domain, count] of group.domainCounts) {
+      if (count > bestCount) {
+        bestCount = count;
+        group.primaryDomain = domain;
+      }
+    }
+  }
+  return list;
+}
+
+function extractQuestions(html) {
+  const marker = 'const QUESTIONS = ';
+  const start = html.indexOf(marker);
+  if (start < 0) return null;
+  let i = start + marker.length;
+  if (html[i] !== '[') return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let j = i; j < html.length; j++) {
+    const c = html[j];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (c === '\\') escaped = true;
+      else if (c === '"') inString = false;
+      continue;
+    }
+    if (c === '"') { inString = true; continue; }
+    if (c === '[') depth++;
+    else if (c === ']') {
+      depth--;
+      if (depth === 0) return JSON.parse(html.slice(i, j + 1));
+    }
+  }
+  return null;
+}
+
+function dailyQuestionHtml(card, n) {
+  const letters = 'ABCD';
+  const index = letters.indexOf(card.answer);
+  const options = (card.choices || []).map((choice) => `<li>${esc(choice)}</li>`).join('');
+  const answerText = index >= 0 ? card.choices[index] : '';
+  return `
+    <article class="q">
+      <h2>${n}. ${esc(card.q)}</h2>
+      <ol type="A">${options}</ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p><strong>${esc(card.answer)}. ${esc(answerText)}</strong></p>
+        ${card.b ? `<p>${esc(card.b)}</p>` : ''}
+        ${card.x ? `<p><strong>Trap:</strong> ${esc(card.x)}</p>` : ''}
+        ${card.m ? `<p><strong>Memory hook:</strong> ${esc(card.m)}</p>` : ''}
+      </details>
+    </article>`;
+}
+
+function dailyStatic(day, questions) {
+  const articles = questions.map((card, index) => dailyQuestionHtml(card, index + 1)).join('\n');
+  return `<!-- daily-static:start -->
+  <style>
+    #daily-static { max-width: 560px; margin: 0 auto; padding: 8px 16px 48px; color: #F8F4FF; font-family: system-ui, sans-serif; }
+    #daily-static a { color: #C4B5E0; }
+    #daily-static h1 { font-size: 1.5rem; line-height: 1.25; margin: 12px 0; }
+    #daily-static .daily-lede, #daily-static .daily-fine { color: #C4B5E0; line-height: 1.45; }
+    #daily-static .q { background: #1C1233; border-radius: 16px; padding: 16px; margin: 16px 0; }
+    #daily-static .q h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 12px; }
+    #daily-static .q ol { margin: 0 0 12px; padding-left: 1.4em; }
+    #daily-static .q li { margin: 4px 0; }
+    #daily-static summary { cursor: pointer; font-weight: 700; }
+  </style>
+  <main id="daily-static">
+    <p class="daily-nav"><a href="../">SecurityCertPrep</a> · <a href="../cism/">CISM guide</a> · <a href="./">Daily quiz</a></p>
+    <h1>CISM daily practice, day ${day}</h1>
+    <p class="daily-lede">${questions.length} original ${questionWord(questions.length)}, written out so the page can be read without running the quiz. The buttons above are the same questions, one at a time.</p>
+    ${articles}
+    <p class="daily-fine">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions on SecurityCertPrep are original writing, not exam items.</p>
+  </main>
+  <script>
+    document.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest && event.target.closest('[data-act="start"]');
+      if (!button) return;
+      var block = document.getElementById('daily-static');
+      if (block) block.hidden = true;
+    });
+  </script>
+  <!-- daily-static:end -->`;
+}
+
+function enhanceDaily(html, filename) {
+  const day = Number(filename.match(/^day-(\d+)\.html$/)[1]);
+  const questions = extractQuestions(html);
+  if (!questions) throw new Error(`daily/${filename} has no QUESTIONS array`);
+  const canonical = `${SITE}/daily/${filename}`;
+  let next = html.replace(/\n<!-- daily-static:start -->[\s\S]*?<!-- daily-static:end -->\n(?:\n)*/, '\n');
+  if (/<link rel="canonical" href="[^"]*"\s*\/?>/.test(next)) {
+    next = next.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
+  } else {
+    next = next.replace('</title>', `</title>\n  <link rel="canonical" href="${canonical}" />`);
+  }
+  if (!next.includes('property="og:image"')) {
+    next = next.replace('</title>', `</title>\n  <meta property="og:image" content="${OG_IMAGE}" />`);
+  }
+  const block = `${dailyStatic(day, questions)}\n`;
+  if (!next.includes('<div id="app"></div>\n')) throw new Error(`daily/${filename} has no #app`);
+  next = next.replace('<div id="app"></div>\n', `<div id="app"></div>\n${block}\n`);
+  return next;
+}
+
+function dailyRedirect(dayFile) {
+  const target = `${SITE}/daily/${dayFile}`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="refresh" content="0; url=${target}" />
+  <link rel="canonical" href="${target}" />
+  <title>Today’s practice questions | SecurityCertPrep</title>
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <script>location.replace(${JSON.stringify(target)});</script>
+</head>
+<body style="background:#12081F;color:#F8F4FF;font-family:system-ui,sans-serif;padding:24px">
+  <p>Opening <a href="${target}" style="color:#C4B5E0">today’s practice questions</a>.</p>
+  <p>Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark.</p>
+</body>
+</html>
+`;
+}
+
 export function build() {
   const files = new Map();
-  const urls = ['/', '/privacy.html'];
+  const urls = [
+    { url: '/', source: 'index.html' },
+    { url: '/privacy.html', source: 'privacy.html' }
+  ];
   for (const exam of EXAMS) {
     const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));
     const questions = bank.questions || [];
-    const topics = new Map();
-    for (const q of questions) {
-      const key = `${q.domain}|${q.topic}`;
-      if (!topics.has(key)) topics.set(key, { domain: q.domain, topic: q.topic, slug: slug(q.topic), items: [] });
-      topics.get(key).items.push(q);
-    }
-    const domainRows = exam.domains.map((d) => {
-      const mine = [...topics.values()].filter((t) => t.domain === d.id);
+    const groups = groupTopics(questions);
+    const domainRows = exam.domains.map((domain) => {
+      const mine = groups.filter((group) => !group.redirectTo && group.domainCounts.has(domain.id));
       const links = mine.length
-        ? mine.map((t) => `<a href="${t.slug}.html">${esc(t.topic)}</a> (${t.items.length})`).join(' · ')
+        ? mine.map((group) => `<a href="${group.slug}.html">${esc(group.topic)}</a> (${group.domainCounts.get(domain.id)})`).join(' · ')
         : 'Questions for this domain are being written.';
-      return `<li><span class="w">${pct(d.weight)}</span><strong>Domain ${d.id}: ${esc(d.name)}</strong><p class="topics">${links}</p></li>`;
+      return `<li><span class="w">${pct(domain.weight)}</span><strong>Domain ${domain.id}: ${esc(domain.name)}</strong><p class="topics">${links}</p></li>`;
     }).join('\n        ');
     const count = questions.length;
+    const hubCrumbs = [
+      { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+      { name: exam.name, href: null, absolute: `${SITE}/${exam.id}/` }
+    ];
     const indexBody = `
     <main>
-      <p class="crumbs"><a href="../">SecurityCertPrep</a> / ${esc(exam.name)}</p>
+      ${crumbs(hubCrumbs)}
       <h1>Free ${esc(exam.name)} practice questions</h1>
-      <p class="lede">${esc(exam.title)} (${esc(exam.name)}) practice with an explanation, the trap and a memory hook for every answer. ${count ? `${count} original questions so far, free, no sign-up.` : 'Questions are being written now.'}</p>
+      <p class="lede">${esc(exam.title)} (${esc(exam.name)}) practice with an explanation, the trap and a memory hook for every answer. ${count ? `${count} original ${questionWord(count)} so far, free, no sign-up.` : 'Questions are being written now.'}</p>
       <div class="actions">
         <a class="btn" href="../?exam=${exam.id}#/practice">Start practising</a>
         <a class="btn quiet" href="../?exam=${exam.id}#/mock">Timed mock exam</a>
+        <a class="btn quiet" href="../daily/">Daily quiz</a>
       </div>
       <h2>The ${esc(exam.name)} exam at a glance</h2>
       <table class="facts">
-        <tr><th>Format</th><td>${esc(exam.format.charAt(0).toUpperCase() + exam.format.slice(1))}${exam.mockNote ? `. ${esc(exam.mockNote)}` : ''}</td></tr>
+        <tr><th>Format</th><td>${esc(asSentence(exam.format))}${exam.mockNote ? `. ${esc(exam.mockNote)}` : ''}</td></tr>
         <tr><th>Awarded by</th><td>${esc(exam.org)}</td></tr>
         <tr><th>Outline</th><td>${esc(exam.outlineNote)}</td></tr>
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
@@ -115,30 +489,87 @@ export function build() {
     </main>`;
     files.set(`${exam.id}/index.html`, page({
       title: `Free ${exam.name} practice questions with explanations | SecurityCertPrep`,
-      description: `Free, unofficial ${exam.name} practice questions by domain, with the trap and a memory hook for every answer. ${exam.format}.`,
-      url: `/${exam.id}/`, depth: 1, exam, body: indexBody
+      description: `Free, unofficial ${exam.name} practice questions by domain, with the trap and a memory hook for every answer. ${asSentence(exam.format)}.`,
+      url: `/${exam.id}/`, depth: 1, exam, body: indexBody,
+      linkedData: jsonLdScript(breadcrumbLd(hubCrumbs))
     }));
-    urls.push(`/${exam.id}/`);
-    for (const t of topics.values()) {
-      const domain = exam.domains.find((d) => d.id === t.domain);
+    urls.push({ url: `/${exam.id}/`, source: exam.data });
+    for (const group of groups) {
+      if (group.redirectTo) {
+        const target = groups.find((page) => page.slug === group.redirectTo);
+        const targetUrl = `/${exam.id}/${target.slug}.html`;
+        const body = `
+    <main>
+      ${crumbs([
+        { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+        { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
+        { name: group.topic, href: null, absolute: `${SITE}${targetUrl}` }
+      ])}
+      <h1>${esc(group.topic)} is now part of ${esc(target.topic)}</h1>
+      <p class="lede">The ${esc(exam.name)} practice question on ${esc(group.topic)} now sits on the ${esc(target.topic)} page. The wording is unchanged.</p>
+      <p><a href="${target.slug}.html">Continue to ${esc(target.topic)}</a></p>
+    </main>`;
+        files.set(`${exam.id}/${group.slug}.html`, page({
+          title: `${exam.name} ${group.topic} practice questions now with ${target.topic} | SecurityCertPrep`,
+          description: `The ${exam.name} practice question on ${group.topic} is now on the ${target.topic} page.`,
+          url: targetUrl,
+          depth: 1,
+          exam,
+          body,
+          refresh: `${SITE}${targetUrl}`
+        }));
+        continue;
+      }
+      const n = group.items.length;
+      const word = questionWord(n);
+      const topicCrumbs = [
+        { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+        { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
+        { name: group.topic, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
+      ];
+      const related = pickRelated(group, groups);
       const body = `
     <main>
-      <p class="crumbs"><a href="../">SecurityCertPrep</a> / <a href="./">${esc(exam.name)}</a> / ${esc(t.topic)}</p>
-      <h1>${esc(exam.name)} practice questions: ${esc(t.topic)}</h1>
-      <p class="lede">${t.items.length} original question${t.items.length === 1 ? '' : 's'} from Domain ${domain.id}, ${esc(domain.name)} (${pct(domain.weight)} of the exam). Try each one before you open the answer.</p>
+      ${crumbs(topicCrumbs)}
+      <h1>${esc(exam.name)} practice questions: ${esc(group.topic)}</h1>
+      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. Try each one before you open the answer.</p>
       <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise with a score and a dashboard</a></div>
-      ${t.items.map((q, i) => questionHtml(q, i + 1)).join('\n')}
+      ${relatedBlock(related)}
+      ${renderQuestionList(group.items)}
     </main>`;
-      files.set(`${exam.id}/${t.slug}.html`, page({
-        title: `${exam.name} ${t.topic} practice questions (free) | SecurityCertPrep`,
-        description: `${t.items.length} free ${exam.name} practice questions on ${t.topic}, Domain ${domain.id}: ${domain.name}, with explanations and the trap behind each wrong answer.`,
-        url: `/${exam.id}/${t.slug}.html`, depth: 1, exam, body
+      files.set(`${exam.id}/${group.slug}.html`, page({
+        title: `${exam.name} ${group.topic} practice questions (free) | SecurityCertPrep`,
+        description: `${n} free ${exam.name} practice ${word} on ${group.topic}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`,
+        url: `/${exam.id}/${group.slug}.html`,
+        depth: 1,
+        exam,
+        body,
+        robots: group.noindex ? 'noindex, follow' : '',
+        linkedData: jsonLdScript(breadcrumbLd(topicCrumbs))
       }));
-      urls.push(`/${exam.id}/${t.slug}.html`);
+      if (!group.noindex) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
     }
   }
-  for (const f of fs.readdirSync(path.join(ROOT, 'daily'))) if (/^day-\d+\.html$/.test(f)) urls.push(`/daily/${f}`);
-  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+  const dailyDir = path.join(ROOT, 'daily');
+  const dayFiles = fs.readdirSync(dailyDir).filter((name) => /^day-\d+\.html$/.test(name)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  for (const name of dayFiles) {
+    files.set(`daily/${name}`, enhanceDaily(fs.readFileSync(path.join(dailyDir, name), 'utf8'), name));
+    urls.push({ url: `/daily/${name}`, source: `daily/${name}` });
+  }
+  if (dayFiles.length) {
+    const redirect = dailyRedirect(dayFiles[dayFiles.length - 1]);
+    files.set('daily/today.html', redirect);
+    files.set('daily/index.html', redirect);
+  }
+
+  const seen = new Set();
+  const body = urls.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  }).map((entry) => `  <url><loc>${SITE}${entry.url}</loc><lastmod>${lastmod(entry.source)}</lastmod></url>`).join('\n');
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return files;
 }

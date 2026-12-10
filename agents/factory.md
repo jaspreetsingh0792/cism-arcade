@@ -25,3 +25,17 @@ Follow `agents/README.md`. In particular:
 - If the request is ambiguous, or you cannot finish it, comment on the issue with the blocker and stop. Do not open a pull request that fails `npm test`.
 
 The pull request is the result. The owner decides whether it ships.
+
+## Search and content
+
+When the issue is about search, indexing, metadata, structured data, sitemaps, internal links, or page content, read and follow the relevant skill before you edit:
+
+- `.claude/skills/seo-audit/SKILL.md`
+- `.claude/skills/programmatic-seo/SKILL.md`
+- `.claude/skills/schema/SKILL.md`
+- `.claude/skills/site-architecture/SKILL.md`
+- `.claude/skills/free-tools/SKILL.md`
+- `.claude/skills/seo-programmatic/SKILL.md`
+- `.claude/skills/seo-schema/SKILL.md`
+
+Read the reference files those skills name, including `.claude/skills/seo/references/schema-types.md` and `.claude/skills/seo/references/quality-gates.md`. Do not run plugin scripts that are not in this repository. The factory still only opens a pull request. It never merges.
