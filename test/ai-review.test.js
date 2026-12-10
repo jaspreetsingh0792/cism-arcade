@@ -194,7 +194,8 @@ test('diff detects added, edited, and removed questions', () => {
 });
 
 test('the CLI skips cleanly when the API key is missing', () => {
-  const result = spawnSync(process.execPath, ['scripts/ai-review-questions.mjs', '--base', 'origin/main'], {
+  // HEAD, not origin/main: pull request checkouts are shallow and do not have that remote ref.
+  const result = spawnSync(process.execPath, ['scripts/ai-review-questions.mjs', '--base', 'HEAD'], {
     cwd: root,
     encoding: 'utf8',
     env: { ...process.env, ANTHROPIC_API_KEY: '', PR_NUMBER: '', GH_TOKEN: '', GITHUB_TOKEN: '' }
