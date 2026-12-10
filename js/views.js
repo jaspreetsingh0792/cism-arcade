@@ -1,6 +1,7 @@
 import { domainById, DOMAINS, EXAM, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
+import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 
 const NAV = [
@@ -561,6 +562,7 @@ export function viewDashboard(model) {
       <h2>Mock exam history</h2>
       ${mocks ? `<table class="mocks"><thead><tr><th>Mock</th><th class="num">Score</th><th class="num">Pace</th></tr></thead><tbody>${mocks}</tbody></table>` : '<p class="meta">No finished mocks yet. A quick mock is 25 questions and 40 minutes.</p>'}
     </section>
+    ${progressSection(model)}
     </div>`;
 }
 
@@ -670,6 +672,7 @@ export function viewAccount(model) {
           ${emailForm('signin', false)}
         </div>
         <div class="stack">
+          <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>
           <button class="btn ghost danger" type="button" data-act="clear-guest">Erase this browser’s data</button>
         </div>
       </section>`;
@@ -697,6 +700,9 @@ export function viewAccount(model) {
           <p class="auth-or"><span>or</span></p>` : ''}
           ${emailForm(mode, true)}
         </div>
+        <div class="stack">
+          <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>
+        </div>
       </section>`;
   }
   return `
@@ -712,6 +718,7 @@ export function viewAccount(model) {
       </div>` : ''}
       <div class="stack">
         <button class="btn" type="button" data-act="sign-out">Sign out</button>
+        <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>
         <button class="btn ghost danger" type="button" data-act="delete-cloud">Delete my cloud data</button>
       </div>
     </section>`;

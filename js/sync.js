@@ -126,6 +126,7 @@ function unwrap(result, label) {
     const message = result.error.message || `${label} failed`;
     const error = new Error(message);
     error.status = result.error.status || result.status;
+    error.code = result.error.code;
     throw error;
   }
   return result?.data;
@@ -185,6 +186,19 @@ export async function pushSrs(supabase, key, card, userId) {
 export async function deleteBankRemote(supabase, bankId) {
   const result = await supabase.from('banks').delete().eq('id', bankId);
   unwrap(result, 'Deleting bank');
+}
+
+/** True when PostgREST or Postgres says the attempts table (or a later RPC) is not there yet. */
+export function isMissingRelation(error) {
+  const code = String(error?.code || '');
+  const message = String(error?.message || '');
+  return code === '42P01' || code === 'PGRST205' || /does not exist|schema cache|could not find the table|could not find the function/i.test(message);
+}
+
+/** Deletes this user’s rows for one exam. RLS still requires auth.uid() = user_id. */
+export async function deleteAttemptsRemote(supabase, userId, examId) {
+  const result = await supabase.from('attempts').delete().eq('user_id', userId).eq('exam', examId);
+  unwrap(result, 'Deleting answer history');
 }
 
 export async function deleteAllRemote(supabase, userId) {

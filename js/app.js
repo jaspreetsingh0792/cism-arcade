@@ -2,6 +2,8 @@ import { CONFIG } from './config.js';
 import { startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo } from './auth.js';
 import { summarize } from './analytics.js';
+import { focusQuestions, summarizeProgress } from './mastery.js';
+import { isPremium } from './premium.js';
 import { dayKey, esc, uid } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
@@ -34,7 +36,7 @@ import {
   withoutBank,
   withSession
 } from './store.js';
-import { deleteAllRemote, deleteBankRemote, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
+import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
   shell,
   viewAccount,
@@ -108,7 +110,9 @@ function persist() {
 function cloud(task) {
   if (!remote?.supabase || !state.user) return;
   Promise.resolve(task(remote.supabase, state.user.id)).catch((error) => {
-    state.notice = `Saved in this browser. Sync failed: ${error.message}`;
+    state.notice = isMissingRelation(error)
+      ? 'Saved in this browser. Account sync waits until the attempts table exists.'
+      : `Saved in this browser. Sync failed: ${error.message}`;
     const slot = document.getElementById('notice');
     if (slot) {
       slot.hidden = false;
@@ -223,7 +227,15 @@ function model() {
     recovery: state.recovery,
     user: state.user,
     accountMessage: state.accountMessage,
-    migration: delta
+    migration: delta,
+    progress: summarizeProgress({
+      attempts: state.store.attempts,
+      questions: all,
+      domains: DOMAINS,
+      now: new Date(),
+      exam: EXAM.id
+    }),
+    premium: isPremium(EXAM.id)
   };
 }
 
@@ -298,7 +310,7 @@ function begin(mode, extra = {}) {
   }
   const labels = {
     practice: extra.topic ? `Practice · ${extra.topic}` : (extra.label || 'Practice'),
-    drill: extra.topic ? `Drill · ${extra.topic}` : 'Drill',
+    drill: extra.label || (extra.topic ? `Drill · ${extra.topic}` : 'Drill'),
     mock: extra.label || 'Mock',
     review: 'Review missed',
     srs: 'Spaced repetition',
@@ -453,7 +465,9 @@ async function doAdopt(user) {
     state.accountMessage = '';
   } catch (error) {
     state.store = loadStore(localStorage, memoryKey);
-    state.accountMessage = error.message;
+    state.accountMessage = isMissingRelation(error)
+      ? 'Signed in. Answer history stays in this browser until the attempts table exists.'
+      : error.message;
   } finally {
     state.syncing = false;
     render();
@@ -537,6 +551,15 @@ function leaveTo(href) {
 
 function onClick(event) {
   const link = event.target.closest('a[href]');
+  if (link && link.getAttribute('href') === '#analytics-waitlist') {
+    event.preventDefault();
+    const note = document.getElementById('analytics-waitlist');
+    if (note) {
+      note.scrollIntoView({ block: 'nearest' });
+      note.focus();
+    }
+    return;
+  }
   if (link && mockLive() && !state.dialog) {
     const href = link.getAttribute('href') || '';
     if (href.startsWith('#') || href.includes('daily/')) {
@@ -562,6 +585,15 @@ function onClick(event) {
     if (mockLive() || !examById(button.dataset.exam)) return;
     try { localStorage.setItem(EXAM_KEY, button.dataset.exam); } catch {}
     location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/`);
+  } else if (act === 'focus-practice') {
+    if (!isPremium(EXAM.id)) return;
+    const questions = focusQuestions(catalog(true), state.store.attempts.filter(mine), model().progress);
+    if (!questions.length) {
+      state.notice = 'No focus questions yet. Miss one, or answer five in a domain.';
+      render();
+      return;
+    }
+    begin('drill', { questions, limit: questions.length, label: 'Focus areas' });
   } else if (act === 'start') {
     const mode = button.dataset.mode || 'practice';
     begin(mode, {
@@ -675,6 +707,8 @@ function onClick(event) {
       render();
     } else if (dialog.type === 'delete-cloud' && choice === 'yes') {
       wipeCloud();
+    } else if (dialog.type === 'delete-progress' && choice === 'yes') {
+      void deleteProgress();
     } else render();
   } else if (act === 'migrate') {
     migrateGuest();
@@ -702,6 +736,16 @@ function onClick(event) {
       actions: [
         { id: 'no', label: 'Cancel', kind: 'primary' },
         { id: 'yes', label: 'Erase', kind: 'bad' }
+      ]
+    });
+  } else if (act === 'delete-progress') {
+    ask({
+      type: 'delete-progress',
+      title: `Delete ${EXAM.name} answer history?`,
+      body: 'This removes your answers for this exam from this browser. If you are signed in, it also deletes those rows from your account. Other exams, private banks, mock summaries, and spaced repetition stay. Nobody else’s data is affected.',
+      actions: [
+        { id: 'no', label: 'Keep it', kind: 'primary' },
+        { id: 'yes', label: 'Delete my progress data', kind: 'bad' }
       ]
     });
   } else if (act === 'delete-cloud') {
@@ -735,6 +779,32 @@ async function signInWith(provider) {
     state.accountMessage = error.message;
     render();
   }
+}
+
+async function deleteProgress() {
+  const examId = EXAM.id;
+  let cloudNote = '';
+  if (remote?.supabase && state.user) {
+    try {
+      await deleteAttemptsRemote(remote.supabase, state.user.id, examId);
+      cloudNote = ' and your account';
+    } catch (error) {
+      if (!isMissingRelation(error)) {
+        state.accountMessage = error.message;
+        state.notice = 'Account answer history was not deleted. The copy in this browser is unchanged.';
+        render();
+        return;
+      }
+      cloudNote = '. The account table is not there yet, so nothing was removed in the cloud';
+    }
+  }
+  state.store = {
+    ...state.store,
+    attempts: state.store.attempts.filter((row) => examOf(row) !== examId)
+  };
+  persist();
+  state.notice = `Answer history for ${EXAM.name} was deleted from this browser${cloudNote}.`;
+  render();
 }
 
 async function wipeCloud() {
