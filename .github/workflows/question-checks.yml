@@ -1,0 +1,22 @@
+name: Question checks
+
+# Deterministic bank checks. Legacy findings in quality/question-baseline.json
+# are reported and do not fail the run. This workflow does not call a model.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check question banks
+        run: node scripts/check-questions.mjs

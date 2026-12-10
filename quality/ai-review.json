@@ -1,0 +1,19 @@
+{
+  "provider": "anthropic",
+  "apiUrl": "https://api.anthropic.com/v1/messages",
+  "anthropicVersion": "2023-06-01",
+  "apiKeyEnv": "ANTHROPIC_API_KEY",
+  "maxQuestionsPerRun": 25,
+  "batchSize": 8,
+  "confidenceEscalateBelow": 0.75,
+  "firstPass": {
+    "model": "claude-haiku-5-5",
+    "maxTokens": 8000,
+    "effort": "low"
+  },
+  "escalation": {
+    "model": "claude-sonnet-5-5",
+    "maxTokens": 8000,
+    "effort": "high"
+  }
+}
