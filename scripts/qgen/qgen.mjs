@@ -112,11 +112,15 @@ function writeTasks(exam) {
     const topics = planned.domains.find((x) => x.domain === d.id)?.topics || [];
     const per = Math.ceil(want / topics.length);
     let left = want;
+    const dir = path.join(WORK, 'raw', exam.id);
+    const done = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
     topics.forEach((topic, t) => {
-      let k = 0;
+      // Continue after batches already written, so a later round adds new files instead of skipping old names.
+      const prefix = `d${d.id}-t${String(t).padStart(2, '0')}-`;
+      let k = done.filter((f) => f.startsWith(prefix)).length;
       for (let n = Math.min(per, left); n > 0; n -= BATCH, k++) {
         const count = Math.min(BATCH, n);
-        const file = path.join(WORK, 'raw', exam.id, `d${d.id}-t${String(t).padStart(2, '0')}-${k}.json`);
+        const file = path.join(dir, `${prefix}${k}.json`);
         tasks.push({ name: path.relative(WORK, file), file, exam, domain: d, topic, count, k });
       }
       left -= Math.min(per, left);
