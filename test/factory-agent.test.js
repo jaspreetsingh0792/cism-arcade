@@ -9,7 +9,8 @@ const template = readFileSync(new URL('../.github/ISSUE_TEMPLATE/factory-request
 
 test('the factory runs an owner issue and ignores question submissions', () => {
   assert.match(workflow, /name: "Agent: factory"/);
-  assert.match(workflow, /types: \[opened, labeled\]/);
+  assert.match(workflow, /types: \[opened, labeled, reopened\]/);
+  assert.match(workflow, /allowed_bots:/);
   assert.match(workflow, /author_association == 'OWNER'/);
   assert.match(workflow, /cursor\[bot\]/);
   assert.match(workflow, /app\/cursor/);
