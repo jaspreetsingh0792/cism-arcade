@@ -280,10 +280,20 @@ function git(args) {
   return result.stdout;
 }
 
-function bankAtRef(ref, file) {
-  const result = spawnSync('git', ['show', `${ref}:${file}`], { cwd: ROOT, encoding: 'utf8' });
+/** Exam banks are larger than spawnSync's 1MB default, which would otherwise look like a missing file and mark every question new. */
+export function readBankAtRef(ref, file) {
+  const result = spawnSync('git', ['show', `${ref}:${file}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024
+  });
+  if (result.error) throw result.error;
   if (result.status !== 0) return null;
   return JSON.parse(result.stdout);
+}
+
+function bankAtRef(ref, file) {
+  return readBankAtRef(ref, file);
 }
 
 function bankAtHead(file) {
@@ -439,9 +449,23 @@ function baseRef() {
   return flag >= 0 ? process.argv[flag + 1] : (process.env.PR_BASE || 'origin/main');
 }
 
+function actionWillSkip(base) {
+  // claude-code-action refuses to run when this workflow differs from the
+  // default branch, and says to merge first. Failing the job here would
+  // block the only pull request that can put the fix on that branch.
+  const diff = git(['diff', '--name-only', base, 'HEAD', '--', '.github/workflows/ai-review-questions.yml']);
+  return diff.trim().length > 0;
+}
+
 function prepare(config) {
   const token = process.env[config.secretEnv] || '';
-  const { changed, removed, skippedFiles } = collectChanges(baseRef());
+  const base = baseRef();
+  if (actionWillSkip(base)) {
+    note('AI review skipped: this pull request changes .github/workflows/ai-review-questions.yml, so the Claude action will not run until that change is on the default branch.');
+    setOutput('review', 'false');
+    return;
+  }
+  const { changed, removed, skippedFiles } = collectChanges(base);
   const { selected, omitted } = selectForReview(changed, config.maxQuestionsPerRun);
   const dry = process.argv.includes('--dry-run');
   if (dry) {

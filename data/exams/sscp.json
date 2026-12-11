@@ -1327,33 +1327,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d1-g0050",
-   "domain": 1,
-   "topic": "Least privilege",
-   "tags": [
-    "Least privilege"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes need-to-know from least privilege?",
-   "options": [
-    "Need-to-know restricts who can approve transactions, while least privilege restricts who can audit them",
-    "Need-to-know is enforced by rotating employees between roles, while least privilege is enforced by encryption",
-    "Need-to-know limits access to specific information required for a task, while least privilege limits the rights and permissions needed to perform job functions",
-    "Need-to-know applies only to government classified data, while least privilege applies only to commercial systems"
-   ],
-   "answer": 2,
-   "explanation": "Need-to-know is about information access tied to a task, whereas least privilege is about the minimum rights and permissions for a role. The claim that need-to-know applies only to government data is wrong because it is a general principle used in any sector.",
-   "trap": "Many candidates choose the government-only option because need-to-know is most often associated with clearances.",
-   "hook": "Know what you need; hold only what you must.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d1-g0051",
    "domain": 1,
    "topic": "Least privilege",
@@ -2425,33 +2398,6 @@
    "explanation": "Risk above appetite must be put before someone with the authority to accept or treat it, with the facts documented to support the decision. Blocking the application unilaterally exceeds the practitioner's advisory role and preempts a business decision.",
    "trap": "Disabling network access feels protective, but the practitioner advises and does not override business decisions on their own authority.",
    "hook": "Advise and escalate; don't accept or veto.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d1-g0091",
-   "domain": 1,
-   "topic": "Risk-based security governance and the role of policies",
-   "tags": [
-    "Risk-based security governance and the role of policies"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between risk appetite and risk tolerance?",
-   "options": [
-    "Appetite is the broad amount of risk sought or accepted; tolerance is the acceptable variation around specific objectives",
-    "Appetite is the financial loss expected from one event; tolerance is the financial loss expected over an entire year",
-    "Appetite is set by technical staff for each system; tolerance is set by external auditors for the organization as a whole",
-    "Appetite is the risk remaining after controls are applied; tolerance is the risk that exists before any controls are applied"
-   ],
-   "answer": 0,
-   "explanation": "Risk appetite is the high-level amount and type of risk leadership is willing to pursue or retain, while tolerance sets measurable bounds around particular objectives. The before-and-after-controls wording describes residual and inherent risk instead.",
-   "trap": "The residual versus inherent option is tempting because both are familiar pairs of risk terms that are easy to confuse.",
-   "hook": "Appetite is the hunger; tolerance is the limit on each plate.",
    "rationales": [
     null,
     null,
@@ -4405,33 +4351,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d2-g0004",
-   "domain": 2,
-   "topic": "Identity management lifecycle",
-   "tags": [
-    "Identity management lifecycle"
-   ],
-   "style": "Definition",
-   "stem": "Which activity is the PRIMARY purpose of a periodic user access review (recertification)?",
-   "options": [
-    "Confirming that current access remains appropriate for each user's job responsibilities",
-    "Resetting all user passwords on a regular schedule",
-    "Measuring how often users authenticate to each system",
-    "Testing whether the single sign-on service can handle peak load"
-   ],
-   "answer": 0,
-   "explanation": "Access reviews have managers or owners validate that existing entitlements are still needed and authorized, detecting excess access. Password resets and load testing do not validate entitlement appropriateness.",
-   "trap": "Password resets feel like a hygiene control tied to accounts, but they do not validate whether access should exist.",
-   "hook": "Review asks: should they still have this?",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d2-g0005",
    "domain": 2,
    "topic": "Identity management lifecycle",
@@ -5323,33 +5242,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d2-g0038",
-   "domain": 2,
-   "topic": "Single sign-on and federated identity",
-   "tags": [
-    "Single sign-on and federated identity"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement correctly distinguishes SAML from OpenID Connect?",
-   "options": [
-    "SAML is designed only for mobile apps, while OpenID Connect is designed only for web browsers",
-    "SAML is built on OAuth 2.0, while OpenID Connect is built on Kerberos",
-    "SAML typically uses XML-based assertions, while OpenID Connect uses JSON Web Tokens",
-    "SAML issues ID tokens, while OpenID Connect issues assertions in XML"
-   ],
-   "answer": 2,
-   "explanation": "SAML conveys identity in XML assertions, whereas OpenID Connect uses JWT-format ID tokens layered on OAuth 2.0. The other options reverse or invent protocol relationships.",
-   "trap": "The option reversing the token formats is tempting because the names and terms are easy to swap.",
-   "hook": "SAML speaks XML; OIDC speaks JWT.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d2-g0039",
    "domain": 2,
    "topic": "Single sign-on and federated identity",
@@ -5449,33 +5341,6 @@
    "explanation": "The app holds its own delegated tokens, so revoking the grant and tokens is the direct way to contain its access. A password reset does not reliably invalidate OAuth tokens already issued to a third-party application.",
    "trap": "Resetting the password is tempting because it is the usual response to account compromise, but this attacker never needed the password.",
    "hook": "Consent gave the key, so revoke the consent.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d2-g0043",
-   "domain": 2,
-   "topic": "Single sign-on and federated identity",
-   "tags": [
-    "Single sign-on and federated identity"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of Proof Key for Code Exchange (PKCE) in the OAuth 2.0 authorization code flow?",
-   "options": [
-    "Providing the client application with a signed statement of the user's identity",
-    "Preventing an intercepted authorization code from being redeemed by an attacker",
-    "Encrypting the access token so that only the resource server can read its contents",
-    "Verifying the resource owner with a second authentication factor before consent"
-   ],
-   "answer": 1,
-   "explanation": "PKCE binds the authorization request to the token request through a one-time code verifier, so a stolen code is useless without it. A signed statement of identity is the role of the OpenID Connect ID token, not PKCE.",
-   "trap": "The identity statement option attracts candidates who blur OAuth security extensions with OpenID Connect features.",
-   "hook": "A stolen code without the verifier is just noise.",
    "rationales": [
     null,
     null,
@@ -7861,33 +7726,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d2-g0132",
-   "domain": 2,
-   "topic": "Physical access controls and facility security",
-   "tags": [
-    "Physical access controls and facility security"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes piggybacking from tailgating in physical security?",
-   "options": [
-    "Piggybacking targets vehicle entrances, while tailgating targets pedestrian doors",
-    "Piggybacking uses a cloned access badge, while tailgating uses a stolen access badge",
-    "Piggybacking involves the authorized person's consent, while tailgating occurs without it",
-    "Piggybacking happens when leaving a facility, while tailgating happens when entering it"
-   ],
-   "answer": 2,
-   "explanation": "In the common security distinction, piggybacking means an authorized person knowingly lets someone through, while tailgating means the intruder slips in unnoticed. Badge cloning and theft are separate credential attacks.",
-   "trap": "The vehicle versus pedestrian option is tempting because tailgating evokes cars following closely, but the real distinction is consent.",
-   "hook": "Piggyback is permitted; tailgate is taken.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d2-g0133",
    "domain": 2,
    "topic": "Physical access controls and facility security",
@@ -8122,33 +7960,6 @@
    "explanation": "The accountable owner understands the business need for entry and has the authority to approve or revoke it. The badge system administrator implements those decisions but should not decide who has a legitimate need.",
    "trap": "The badge system administrator is tempting because that person holds the access list and can change it, but custody of the system is not ownership of the access decision.",
    "hook": "Owners decide, custodians carry it out.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d2-g0142",
-   "domain": 2,
-   "topic": "Trust relationships",
-   "tags": [
-    "Trust relationships"
-   ],
-   "style": "Definition",
-   "stem": "An organization is adopting a zero trust architecture based on NIST SP 800-207. Which component is responsible for enabling, monitoring and terminating the connection between a subject and an enterprise resource?",
-   "options": [
-    "Policy engine",
-    "Policy decision point",
-    "Policy enforcement point",
-    "Policy administrator"
-   ],
-   "answer": 2,
-   "explanation": "The policy enforcement point sits in the data path and enables, monitors and eventually terminates connections. The policy administrator tells it to open or shut down a session, but it does not itself sit between the subject and the resource.",
-   "trap": "Policy administrator is tempting because it establishes or shuts down the communication path, but it does so by instructing the enforcement point.",
-   "hook": "Engine decides, administrator directs, enforcement point guards the door.",
    "rationales": [
     null,
     null,
@@ -8770,33 +8581,6 @@
    "explanation": "Avoidance means not starting or discontinuing the risky activity, while mitigation continues it with controls that lower likelihood, impact or both. Splitting them as likelihood versus impact is wrong because mitigation can address either one.",
    "trap": "The likelihood-versus-impact split is tempting because it sounds precise, but both are targets of mitigation.",
    "hook": "Avoid means don't do it; mitigate means do it more safely.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d3-g0016",
-   "domain": 3,
-   "topic": "Qualitative and quantitative risk analysis",
-   "tags": [
-    "Qualitative and quantitative risk analysis"
-   ],
-   "style": "Calculation",
-   "stem": "A server hosting customer billing data is valued at $400,000. A flood would destroy 25 percent of its value. Floods of this severity are expected once every five years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$20,000",
-    "$100,000",
-    "$80,000",
-    "$50,000"
-   ],
-   "answer": 0,
-   "explanation": "SLE = $400,000 x 0.25 = $100,000; ARO = 1/5 = 0.2; ALE = $100,000 x 0.2 = $20,000. The $100,000 figure is only the single loss expectancy, not the annualized value.",
-   "trap": "Candidates choose $100,000 because they stop after computing SLE and forget to multiply by the annual rate of occurrence.",
-   "hook": "SLE is one hit; ALE is one hit spread over a year.",
    "rationales": [
     null,
     null,
@@ -9562,33 +9346,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d3-g0045",
-   "domain": 3,
-   "topic": "Vulnerability scanning",
-   "tags": [
-    "Vulnerability scanning"
-   ],
-   "style": "Judgment",
-   "stem": "A vulnerability scan of a production environment returns several hundred findings. The security team has limited remediation capacity. What should the SSCP practitioner do FIRST to prioritize remediation?",
-   "options": [
-    "Accept all findings rated below Critical because they are unlikely to be exploited",
-    "Combine the CVSS severity with asset criticality, exposure and threat intelligence to rank findings by business risk",
-    "Remediate all findings in order of descending CVSS base score regardless of the affected asset",
-    "Remediate the findings on the largest number of hosts first to reduce the total count quickly"
-   ],
-   "answer": 1,
-   "explanation": "Prioritization should reflect risk to the business, so CVSS must be combined with asset value, exposure and exploit likelihood. Ranking only by base score ignores context and can send scarce effort to low-value assets.",
-   "trap": "Sorting purely by CVSS base score is tempting because it is objective and easy to automate, but it ignores business context.",
-   "hook": "CVSS measures severity, not risk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d3-g0046",
    "domain": 3,
    "topic": "Vulnerability scanning",
@@ -9796,33 +9553,6 @@
    "explanation": "Verification scanning provides independent evidence that the vulnerability has been resolved. A deployment report only shows that a patch was pushed, not that it installed correctly or removed the flaw.",
    "trap": "Closing tickets on the deployment report is tempting because it appears to be proof, but patches can fail or be incomplete.",
    "hook": "Patch, then prove it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d3-g0054",
-   "domain": 3,
-   "topic": "Vulnerability scanning",
-   "tags": [
-    "Vulnerability scanning"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between a vulnerability scan and a penetration test?",
-   "options": [
-    "A scan is always performed by external parties, while a penetration test is always performed internally",
-    "A scan automatically identifies known weaknesses, while a penetration test attempts to exploit them to demonstrate real impact",
-    "A scan exploits weaknesses to gain access, while a penetration test only lists them",
-    "A scan checks only for malware, while a penetration test checks only for policy compliance"
-   ],
-   "answer": 1,
-   "explanation": "Scans are largely automated and identify potential weaknesses, whereas penetration tests involve skilled testers actively exploiting them to show impact. The reversed description misstates what each activity does.",
-   "trap": "The reversed option is tempting because the word 'test' suggests the more automated, broader activity to some candidates.",
-   "hook": "Scan finds the door; pen test walks through it.",
    "rationales": [
     null,
     null,
@@ -10336,33 +10066,6 @@
    "explanation": "The key distinction is independence from the organization, which affects how much reliance outside stakeholders place on the results. Internal auditors should not own or operate the controls they audit, since that would destroy their objectivity.",
    "trap": "The option saying internal auditors operate the controls is tempting because they are employees, but auditors must remain separate from control operation.",
    "hook": "Inside improves, outside assures.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d3-g0074",
-   "domain": 3,
-   "topic": "Security assessment and audit types",
-   "tags": [
-    "Security assessment and audit types"
-   ],
-   "style": "Scenario",
-   "stem": "While reviewing a cloud provider's SOC 2 Type 2 report, an analyst finds a section listing complementary user entity controls. What should the analyst do FIRST?",
-   "options": [
-    "Exclude the listed controls from review because the auditor has already tested them",
-    "Determine whether the organization has implemented the listed controls on its side",
-    "Treat the listed controls as exceptions that the auditor found during testing",
-    "Ask the provider to implement the listed controls before the contract is renewed"
-   ],
-   "answer": 1,
-   "explanation": "Complementary user entity controls are those the provider assumes customers will operate, so the control objectives may not be met without them. They are the customer's responsibility, so asking the provider to implement them misplaces ownership.",
-   "trap": "Assuming the auditor already tested these controls is tempting because they appear inside an audited report.",
-   "hook": "The report may have homework for you.",
    "rationales": [
     null,
     null,
@@ -10903,33 +10606,6 @@
    "explanation": "Management needs trended measures compared against agreed thresholds to judge whether risk is moving outside tolerance. A detailed malware breakdown adds technical volume but still does not show the direction of risk.",
    "trap": "The detailed breakdown is tempting because more data looks like better reporting, but it does not answer management's question.",
    "hook": "Counts show activity; trends against thresholds show risk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d3-g0095",
-   "domain": 3,
-   "topic": "Continuous monitoring and security metrics",
-   "tags": [
-    "Continuous monitoring and security metrics"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a key risk indicator (KRI) from a key performance indicator (KPI)?",
-   "options": [
-    "A KRI signals changing risk exposure, while a KPI measures how well a process meets its objectives",
-    "A KRI measures how well a process meets its objectives, while a KPI signals changing risk exposure",
-    "A KRI is reviewed only after a security incident, while a KPI is reviewed continuously during operations",
-    "A KRI is always expressed in monetary terms, while a KPI is always expressed as a technical event count"
-   ],
-   "answer": 0,
-   "explanation": "KRIs give early warning that exposure is approaching or exceeding tolerance, whereas KPIs gauge performance against targets. The reversed definition swaps the two purposes.",
-   "trap": "The reversed definition is tempting because it uses the right phrases attached to the wrong terms.",
-   "hook": "KPI: how are we doing? KRI: what could hurt us?",
    "rationales": [
     null,
     null,
@@ -12208,33 +11884,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d3-g0143",
-   "domain": 3,
-   "topic": "Risk register",
-   "tags": [
-    "Risk register"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes residual risk?",
-   "options": [
-    "The new risk that is introduced by implementing a particular control",
-    "The risk that remains after risk treatment has been applied",
-    "The risk that exists before any controls or treatment are considered",
-    "The level of risk an organization is willing to pursue or retain"
-   ],
-   "answer": 1,
-   "explanation": "Residual risk is what is left once treatment is applied. The level an organization is willing to pursue or retain describes risk appetite, which is the yardstick residual risk is compared against.",
-   "trap": "The willingness-to-retain wording is tempting because leftover risk is often accepted, but it defines appetite.",
-   "hook": "Residual is the residue after treatment.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d3-g0144",
    "domain": 3,
    "topic": "Risk register",
@@ -12550,33 +12199,6 @@
    "explanation": "Protection of human life always takes priority over systems, data and documentation. Finishing restoration puts people at risk for a business objective, which is never acceptable.",
    "trap": "Completing restoration is tempting because of business pressure and the sunk effort already invested, but no asset outweighs human safety.",
    "hook": "People first, always.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d4-g0006",
-   "domain": 4,
-   "topic": "Incident response lifecycle phases and responsibilities",
-   "tags": [
-    "Incident response lifecycle phases and responsibilities"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the primary purpose of the post-incident (lessons learned) phase?",
-   "options": [
-    "To identify what worked and what failed so that processes, controls and the response plan can be improved",
-    "To confirm that the incident can be closed without further documentation",
-    "To assign disciplinary blame to the individuals who caused the incident",
-    "To replace the incident response team with external consultants"
-   ],
-   "answer": 0,
-   "explanation": "The lessons learned review drives continuous improvement of the plan, controls and training. Assigning blame discourages reporting and does not improve the organization's capability.",
-   "trap": "Assigning blame seems like accountability, but a blame-focused review suppresses honest reporting and misses the systemic fixes the phase is meant to produce.",
-   "hook": "Learn, adapt, improve.",
    "rationales": [
     null,
     null,
@@ -14017,33 +13639,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d4-g0060",
-   "domain": 4,
-   "topic": "Order of volatility and forensic acquisition techniques",
-   "tags": [
-    "Order of volatility and forensic acquisition techniques"
-   ],
-   "style": "Process",
-   "stem": "An analyst must collect evidence from a running server suspected of compromise. Which sequence BEST follows the order of volatility?",
-   "options": [
-    "System memory, CPU cache, archived backup tapes, local disk",
-    "CPU cache, system memory, local disk, archived backup tapes",
-    "CPU cache, local disk, system memory, archived backup tapes",
-    "Local disk, system memory, CPU cache, archived backup tapes"
-   ],
-   "answer": 1,
-   "explanation": "Evidence is collected from the shortest-lived to the longest-lived: cache, then memory, then disk, then archival media. Starting with memory ahead of cache reverses the two most volatile sources.",
-   "trap": "Putting system memory first is tempting because memory capture is usually the first practical tool an analyst runs.",
-   "hook": "The faster it fades, the sooner you grab it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d4-g0061",
    "domain": 4,
    "topic": "Order of volatility and forensic acquisition techniques",
@@ -14719,33 +14314,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d4-g0086",
-   "domain": 4,
-   "topic": "Post-incident review and lessons learned",
-   "tags": [
-    "Post-incident review and lessons learned"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of a post-incident lessons learned review?",
-   "options": [
-    "To improve the organization's ability to prevent, detect and respond to future incidents",
-    "To restore affected systems and confirm they are operating at normal service levels",
-    "To determine which employee was responsible so that disciplinary action can be taken",
-    "To collect and preserve forensic evidence in a form that is admissible in court"
-   ],
-   "answer": 0,
-   "explanation": "The review exists to turn experience into improvements to controls, procedures and training. Restoring systems belongs to the recovery phase, which comes before the review.",
-   "trap": "Assigning responsibility is tempting because management often asks who caused the incident, but blame discourages honest reporting.",
-   "hook": "Fix the process, not the blame.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d4-g0087",
    "domain": 4,
    "topic": "Post-incident review and lessons learned",
@@ -15097,33 +14665,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d4-g0100",
-   "domain": 4,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Calculation",
-   "stem": "A BIA shows that order processing has a maximum tolerable downtime (MTD) of 12 hours. After systems are restored, staff need 4 hours to validate data and process the backlog before normal operations resume. What is the LONGEST acceptable recovery time objective (RTO) for the supporting system?",
-   "options": [
-    "8 hours",
-    "12 hours",
-    "16 hours",
-    "4 hours"
-   ],
-   "answer": 0,
-   "explanation": "RTO plus work recovery time (WRT) must not exceed MTD, so 12 minus 4 leaves at most 8 hours. A 12-hour RTO ignores the validation and backlog work and would push the total outage to 16 hours.",
-   "trap": "Answering 12 hours is tempting because candidates treat RTO and MTD as the same limit.",
-   "hook": "RTO + WRT must fit inside MTD.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d4-g0101",
    "domain": 4,
    "topic": "Business impact analysis",
@@ -15196,33 +14737,6 @@
    "explanation": "Management must decide whether to fund a faster recovery strategy or accept the risk, so it needs the gap and the options. Buying a hot site immediately bypasses that decision and may not be the most cost-effective fix.",
    "trap": "Buying a hot site looks decisive and technically sound, but a practitioner advises and does not commit major spending without approval.",
    "hook": "Found a gap? Inform, offer options, let management decide.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d4-g0104",
-   "domain": 4,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Comparison",
-   "stem": "How does the recovery time objective (RTO) differ from the maximum tolerable downtime (MTD)?",
-   "options": [
-    "RTO measures how much data may be lost, while MTD measures how long repairs take",
-    "RTO applies only to disasters, while MTD applies only to minor security incidents",
-    "RTO is the target for restoring a resource, while MTD is the business outage limit",
-    "RTO is the business outage limit, while MTD is the target for restoring a resource"
-   ],
-   "answer": 2,
-   "explanation": "RTO is a restoration target that must fit within MTD, the total disruption the business can tolerate for the process. Reversing the two would allow recovery planning to exceed what the business can survive.",
-   "trap": "The reversed statement is tempting because both are time limits and the wording is nearly identical.",
-   "hook": "RTO is the goal; MTD is the cliff edge.",
    "rationales": [
     null,
     null,
@@ -15331,33 +14845,6 @@
    "explanation": "Consistent criteria, such as financial, legal, safety and reputational impact over time, make processes comparable, and senior management has the authority to settle priorities. Ranking by technical complexity says nothing about how much the business is harmed when a process stops.",
    "trap": "Ranking by system complexity with IT approval looks objective, but recovery priority is a business decision driven by impact.",
    "hook": "Same yardstick for all, and leadership makes the call.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d4-g0109",
-   "domain": 4,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a business impact analysis (BIA) from a risk assessment?",
-   "options": [
-    "A BIA determines the effect of losing a process over time, while a risk assessment evaluates threats, vulnerabilities and likelihood",
-    "A BIA selects the controls that will prevent disruptions, while a risk assessment selects the sites used to recover from them",
-    "A BIA estimates how likely each threat is to occur, while a risk assessment sets the recovery time for each business process",
-    "A BIA tests whether recovery procedures work as written, while a risk assessment tests whether security controls work as designed"
-   ],
-   "answer": 0,
-   "explanation": "A BIA focuses on the consequences of disruption and yields priorities and recovery objectives, whereas a risk assessment examines what could cause harm and how likely it is. The option assigning threat likelihood to the BIA reverses the roles of the two.",
-   "trap": "The reversed statement is tempting because both activities discuss disruption and impact, so candidates blur which one covers likelihood.",
-   "hook": "BIA asks how bad; risk assessment also asks how likely.",
    "rationales": [
     null,
     null,
@@ -17545,33 +17032,6 @@
    "explanation": "Clients that already have the intermediate cached or installed can complete the chain, while others cannot unless the server supplies it. Revocation would produce a revoked-certificate error rather than an unknown-issuer error.",
    "trap": "Revocation is tempting because it also breaks trust, but it is reported differently and does not explain an unknown issuer.",
    "hook": "Send the whole chain, not just the leaf.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d5-g0051",
-   "domain": 5,
-   "topic": "Certificate validation",
-   "tags": [
-    "Certificate validation"
-   ],
-   "style": "Scenario",
-   "stem": "An administrator discovers that the private key of a public-facing web server was copied by an attacker. The certificate does not expire for several months. What should be done FIRST about the certificate?",
-   "options": [
-    "Remove the issuing CA's root certificate from the web server's trust store",
-    "Renew the certificate with the same key pair to obtain a later expiry date",
-    "Request that the issuing CA revoke the certificate, citing key compromise",
-    "Wait for the certificate to expire while monitoring the server for misuse"
-   ],
-   "answer": 2,
-   "explanation": "Revocation tells relying parties to stop trusting the compromised key, after which a certificate with a new key pair should be deployed. Renewing with the same key leaves the attacker holding a valid private key.",
-   "trap": "Renewal feels like replacing the certificate, but reusing the key pair does nothing to remove the compromise.",
-   "hook": "Stolen key: revoke, then rekey.",
    "rationales": [
     null,
     null,
@@ -22036,33 +21496,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d6-g0127",
-   "domain": 6,
-   "topic": "Network monitoring",
-   "tags": [
-    "Network monitoring"
-   ],
-   "style": "Scenario",
-   "stem": "A hospital plans to place an intrusion prevention system (IPS) inline on the network segment that carries patient monitoring alarms to nursing stations. Which design requirement is MOST important?",
-   "options": [
-    "All traffic is blocked if the IPS fails, so nothing passes uninspected",
-    "IPS events are retained long enough to satisfy the annual compliance audit",
-    "Alarm traffic continues to flow if the IPS fails, and staff are alerted",
-    "Every available signature is set to block from the first day of service"
-   ],
-   "answer": 2,
-   "explanation": "Patient safety comes first, so an IPS failure must not interrupt alarms, and the loss of inspection must be visible so it can be handled with compensating controls. Failing closed protects the network but could stop life-critical alerts from reaching nurses.",
-   "trap": "Failing closed is tempting because it is often presented as the more secure default, but it ignores the risk to human life.",
-   "hook": "When lives ride the wire, the traffic must keep moving.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d6-g0128",
    "domain": 6,
    "topic": "Network monitoring",
@@ -22999,33 +22432,6 @@
    "explanation": "Network containment through EDR limits spread and exfiltration while preserving volatile evidence. Reimaging first destroys evidence and the root cause stays unknown.",
    "trap": "Reimaging feels decisive and thorough, but it wipes forensic evidence before scope is understood.",
    "hook": "Contain first, eradicate later.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d7-g0003",
-   "domain": 7,
-   "topic": "Endpoint hardening",
-   "tags": [
-    "Endpoint hardening"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes EDR from traditional signature-based antivirus?",
-   "options": [
-    "EDR scans files only on a schedule and compares them to a hash database",
-    "EDR replaces the need for patching because it blocks all exploitation attempts",
-    "EDR is a network appliance that inspects traffic at the perimeter",
-    "EDR continuously records endpoint activity and supports behavioral detection, investigation and response, rather than relying mainly on known signatures"
-   ],
-   "answer": 3,
-   "explanation": "EDR focuses on telemetry, behavioral analytics and response actions on the endpoint. It does not remove the need for patching and is not a perimeter device.",
-   "trap": "Many believe EDR is just a stronger antivirus that makes patching unnecessary, but it is a detection and response capability, not a substitute for hygiene.",
-   "hook": "AV matches the known; EDR watches the behavior.",
    "rationales": [
     null,
     null,
@@ -24196,33 +23602,6 @@
    "source": "generated"
   },
   {
-   "id": "sscp-d7-g0047",
-   "domain": 7,
-   "topic": "Secure software development lifecycle and DevSecOps",
-   "tags": [
-    "Secure software development lifecycle and DevSecOps"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST checks third-party libraries, while DAST checks only code written in house",
-    "SAST is performed manually by reviewers, while DAST is performed only by tools",
-    "SAST analyzes code without executing it, while DAST probes the running application",
-    "SAST probes the running application, while DAST analyzes code without executing it"
-   ],
-   "answer": 2,
-   "explanation": "SAST inspects source code, bytecode or binaries at rest, whereas DAST tests a running application from the outside. Checking third-party components for known vulnerabilities is mainly the role of software composition analysis.",
-   "trap": "The library-versus-in-house split is tempting because it confuses SAST with software composition analysis.",
-   "hook": "Static reads it, dynamic runs it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "sscp-d7-g0048",
    "domain": 7,
    "topic": "Secure software development lifecycle and DevSecOps",
@@ -24241,33 +23620,6 @@
    "explanation": "Automated pipeline gates give fast, consistent feedback and enforce the organization's risk tolerance at release speed. Manual approval of every release is rigorous but cannot keep pace with several daily deployments.",
    "trap": "Manual security sign-off looks like the safest control, but it creates the bottleneck management wants to avoid.",
    "hook": "Automate the gate, agree the threshold.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d7-g0049",
-   "domain": 7,
-   "topic": "Secure software development lifecycle and DevSecOps",
-   "tags": [
-    "Secure software development lifecycle and DevSecOps"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of a software bill of materials (SBOM)?",
-   "options": [
-    "To certify that the components in a software product are free of known vulnerabilities",
-    "To list the components in a software product so affected dependencies can be identified",
-    "To prove that a software package has not been altered since the vendor released it",
-    "To record the licensing fees and support costs for each application the organization owns"
-   ],
-   "answer": 1,
-   "explanation": "An SBOM is an inventory of components and their relationships, which helps locate exposure when a flaw is disclosed. It does not certify that those components are secure.",
-   "trap": "Many assume an SBOM vouches for safety, but it only tells you what is inside.",
-   "hook": "An SBOM is an ingredient label, not a health certificate.",
    "rationales": [
     null,
     null,
@@ -25213,33 +24565,6 @@
    "explanation": "A hypervisor escape threatens every guest on a host, so it warrants prompt risk assessment and expedited handling through emergency change management. Patching with no approval skips due care and can cause an outage, even though the urgency is real.",
    "trap": "Patching everything at once is tempting because the flaw is critical, but urgency shortens change control rather than removing it.",
    "hook": "Urgent means fast-tracked, not uncontrolled.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "sscp-d7-g0085",
-   "domain": 7,
-   "topic": "Virtualization and container security",
-   "tags": [
-    "Virtualization and container security"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the security difference between containers and virtual machines?",
-   "options": [
-    "Containers run their own guest kernel, while virtual machines share the host's kernel",
-    "Containers share the host kernel, while each virtual machine runs its own guest kernel",
-    "Containers cannot be affected by host flaws, while virtual machines inherit all of them",
-    "Containers are isolated by hardware, while virtual machines rely only on namespaces"
-   ],
-   "answer": 1,
-   "explanation": "Because containers share the host kernel, a kernel vulnerability can break isolation for every container on that host, whereas virtual machines have a stronger boundary enforced by the hypervisor. The reversed statement confuses which technology carries its own kernel.",
-   "trap": "The reversed statement is tempting to candidates who think of a container as a very small virtual machine.",
-   "hook": "Containers share a kernel; VMs bring their own.",
    "rationales": [
     null,
     null,

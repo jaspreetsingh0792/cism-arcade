@@ -13,6 +13,7 @@ import {
   loadReviewConfig,
   needsEscalation,
   parseReviewPayload,
+  readBankAtRef,
   renderComment,
   selectForReview
 } from '../scripts/ai-review-questions.mjs';
@@ -136,6 +137,12 @@ test('parsing, truncation, and the comment name the model that judged each quest
   assert.match(comment, /q2 \| fail \| .* \| fail 0\.40/);
   assert.match(comment, /Truncated/);
   assert.match(comment, /does not merge/);
+});
+
+test('a published bank larger than 1MB can be read from git', () => {
+  const bank = readBankAtRef('HEAD', 'data/exams/cc.json');
+  assert.ok(bank);
+  assert.ok(bank.questions.length > 500);
 });
 
 test('diff detects added, edited, and removed questions', () => {

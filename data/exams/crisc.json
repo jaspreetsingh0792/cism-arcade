@@ -1813,33 +1813,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d1-g0068",
-   "domain": 1,
-   "topic": "Risk appetite",
-   "tags": [
-    "Risk appetite"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST distinguishes risk appetite from risk tolerance?",
-   "options": [
-    "Appetite is the broad amount of risk an enterprise is willing to pursue to meet objectives; tolerance is the acceptable deviation around specific objectives",
-    "Appetite is the maximum loss the enterprise can absorb; tolerance is the expected annual loss",
-    "Appetite is set by operations managers; tolerance is set by the board",
-    "Appetite applies to security risk only; tolerance applies to all enterprise risk"
-   ],
-   "answer": 0,
-   "explanation": "Appetite is a high-level statement of willingness to take risk, while tolerance expresses acceptable variation in specific measures. The maximum-loss definition describes capacity, not appetite.",
-   "trap": "Defining appetite as maximum absorbable loss confuses it with risk capacity.",
-   "hook": "Appetite wants, tolerance bends, capacity breaks.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d1-g0069",
    "domain": 1,
    "topic": "Risk appetite",
@@ -5971,33 +5944,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d1-g0222",
-   "domain": 1,
-   "topic": "Third-party",
-   "tags": [
-    "Third-party"
-   ],
-   "style": "Judgment",
-   "stem": "An organization has several hundred vendors and limited resources for oversight. Which approach BEST supports effective third-party risk management?",
-   "options": [
-    "Prioritize reviews for vendors that have previously reported security incidents",
-    "Rank vendors by annual contract value and focus reviews on the highest spend",
-    "Tier vendors by business criticality and inherent risk, then scale oversight to each tier",
-    "Apply the same annual assessment to every vendor to ensure consistent treatment"
-   ],
-   "answer": 2,
-   "explanation": "Risk-based tiering directs limited resources to the relationships that could most harm business objectives. Contract value is a poor proxy, since an inexpensive vendor may hold sensitive data or support a critical process.",
-   "trap": "Ranking by spend is tempting because the data is readily available and large contracts seem important.",
-   "hook": "Tier by impact, not by invoice.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d1-g0223",
    "domain": 1,
    "topic": "Third-party",
@@ -6880,33 +6826,6 @@
    "explanation": "The appropriate target is the level whose benefits justify its cost given business objectives and risk appetite. A peer average is useful context but does not reflect this insurer's own objectives or exposure.",
    "trap": "Peer matching is tempting because it appears defensible to executives and regulators, but peers may have different strategies and risk profiles.",
    "hook": "The right maturity is enough maturity, not maximum maturity.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d1-g0256",
-   "domain": 1,
-   "topic": "Risk management metrics",
-   "tags": [
-    "Risk management metrics"
-   ],
-   "style": "Comparison",
-   "stem": "In COBIT 2019, which statement BEST describes the difference between capability levels and maturity levels?",
-   "options": [
-    "Capability levels rate the whole enterprise, while maturity levels rate each individual process",
-    "Capability levels measure the skills of staff, while maturity levels measure the age of controls",
-    "Capability levels rate individual processes, while maturity levels rate performance of a focus area",
-    "Capability levels apply to management objectives, while maturity levels apply only to governance ones"
-   ],
-   "answer": 2,
-   "explanation": "COBIT 2019 uses capability levels to rate processes and maturity levels to rate focus areas. A focus area reaches a given maturity level when all the processes it contains achieve the corresponding capability level. Reversing the two scopes is the common error.",
-   "trap": "The reversed option is tempting because both use a similar numeric scale and the terms are often used interchangeably.",
-   "hook": "Capability is for the process; maturity is for the focus area.",
    "rationales": [
     null,
     null,
@@ -7888,33 +7807,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d2-g0033",
-   "domain": 2,
-   "topic": "Threat landscape and threat actor analysis",
-   "tags": [
-    "Threat landscape and threat actor analysis"
-   ],
-   "style": "Comparison",
-   "stem": "A risk practitioner must brief the board on changes in the threat landscape to support next year's investment decisions. Which type of threat intelligence is MOST appropriate?",
-   "options": [
-    "Operational intelligence on the timing and tooling of specific campaigns now under way",
-    "Strategic intelligence on actor motivations, industry trends and potential business impact",
-    "Technical intelligence on malicious IP addresses, domains and recently observed file hashes",
-    "Tactical intelligence on the techniques and procedures that attackers currently favor"
-   ],
-   "answer": 1,
-   "explanation": "Strategic intelligence links threat trends to business direction and investment, which is what a board decides on. Tactical intelligence on techniques is valuable for defenders designing controls but is too detailed for governance decisions.",
-   "trap": "Tactical intelligence is tempting because attacker techniques seem to justify specific control spending.",
-   "hook": "Boards need the why and so what, not the hashes.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d2-g0034",
    "domain": 2,
    "topic": "Threat landscape and threat actor analysis",
@@ -8635,33 +8527,6 @@
    "explanation": "A risk scenario describes a plausible event, including actor, event type, asset and timing, with uncertain impact on objectives. A vulnerability list is only one component and does not describe an event or its business consequence.",
    "trap": "People choose the vulnerability list because weaknesses seem like the core of risk, yet a scenario must describe an event and its impact.",
    "hook": "A scenario tells a story of what could go wrong and why it matters.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d2-g0061",
-   "domain": 2,
-   "topic": "Risk scenario development and analysis",
-   "tags": [
-    "Risk scenario development and analysis"
-   ],
-   "style": "Comparison",
-   "stem": "A risk practitioner is developing scenarios using a top-down approach. How does this differ from a bottom-up approach?",
-   "options": [
-    "It starts from business objectives and derives scenarios that could impair them, rather than starting from a generic list of threat events",
-    "It relies solely on the results of technical vulnerability assessments",
-    "It starts from a catalog of generic threat events and applies each to every asset",
-    "It is limited to scenarios that have already occurred within the enterprise"
-   ],
-   "answer": 0,
-   "explanation": "Top-down development begins with enterprise objectives and identifies the events that could affect them, producing scenarios aligned to business priorities. The bottom-up approach starts from generic scenario lists, which can be comprehensive but may miss business relevance.",
-   "trap": "Applying a catalog of threats to every asset sounds systematic, but that is the bottom-up approach the question contrasts against.",
-   "hook": "Top-down starts with the business; bottom-up starts with the list.",
    "rationales": [
     null,
     null,
@@ -10768,33 +10633,6 @@
    "explanation": "Consistent, predefined impact criteria make ratings comparable, and senior management can settle priorities from an enterprise view. Process owners provide essential input but cannot objectively rank their own processes against others.",
    "trap": "Deferring to process owners sounds right because they own the process, but it leaves inflated and inconsistent ratings unchallenged.",
    "hook": "One yardstick, then leadership signs.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d2-g0140",
-   "domain": 2,
-   "topic": "Business impact analysis and criticality assessment",
-   "tags": [
-    "Business impact analysis and criticality assessment"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the recovery time objective (RTO) from the recovery point objective (RPO)?",
-   "options": [
-    "RTO limits how long restoration may take, while RPO limits how much data loss is tolerable, measured in time",
-    "RTO applies to business processes during testing, while RPO applies to IT systems during an actual disaster",
-    "RTO limits how much data loss is tolerable, while RPO limits how long restoration may take after disruption",
-    "RTO is the longest the business can survive an outage, while RPO is the service level required during recovery"
-   ],
-   "answer": 0,
-   "explanation": "RTO is the target time for restoring a process or system, and RPO is the point in time to which data must be recovered. The longest survivable outage describes maximum tolerable downtime, not RTO.",
-   "trap": "Equating RTO with the longest survivable outage is tempting, but RTO must be set within that limit.",
-   "hook": "RTO: time to return; RPO: data you can lose.",
    "rationales": [
     null,
     null,
@@ -16231,33 +16069,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d3-g0122",
-   "domain": 3,
-   "topic": "Control types and categories",
-   "tags": [
-    "Control types and categories"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following is the BEST example of a detective control?",
-   "options": [
-    "A documented procedure for restoring a failed database",
-    "A firewall rule that blocks inbound traffic from unauthorized sources",
-    "A policy requiring annual security awareness training",
-    "A system that flags duplicate vendor payments for review after they are processed"
-   ],
-   "answer": 3,
-   "explanation": "Flagging duplicates after processing identifies an error that has already occurred so it can be investigated. The firewall rule is preventive and the restoration procedure is corrective.",
-   "trap": "The firewall rule is tempting because firewalls also generate logs, but its primary function is to block traffic before it enters.",
-   "hook": "Detective controls raise the flag after the fact.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d3-g0123",
    "domain": 3,
    "topic": "Control types and categories",
@@ -16816,33 +16627,6 @@
    "explanation": "Self-assessments are valuable but subject to bias, so ratings need evidence and independent validation of a sample. Accepting them on ownership alone ignores the bias inherent in self-reporting.",
    "trap": "Accepting the ratings feels respectful of process ownership, but ownership does not remove the conflict of interest in self-rating.",
    "hook": "Self-assessed, then sample-verified.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d3-g0144",
-   "domain": 3,
-   "topic": "Control testing",
-   "tags": [
-    "Control testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes a control self-assessment (CSA) from an independent audit?",
-   "options": [
-    "Process owners evaluate their own controls, which increases ownership but reduces independence",
-    "CSA applies only to financial controls, while audits cover all controls",
-    "CSA requires no documented criteria, while audits do",
-    "CSA results are reported directly to external regulators"
-   ],
-   "answer": 0,
-   "explanation": "CSA engages the people who run the process, raising awareness and accountability, but their involvement limits objectivity. Audits provide independence from the process being assessed.",
-   "trap": "The financial-scope option is tempting because CSA originated in internal control reviews, but it is not limited to financial controls.",
-   "hook": "CSA buys ownership; audit buys independence.",
    "rationales": [
     null,
     null,
@@ -18895,33 +18679,6 @@
    "explanation": "Residual risk above appetite needs an informed decision by the accountable owner, escalated to the level with authority to approve it. Adding controls may be a valid option, but the practitioner does not direct it before the owner has weighed the options and costs.",
    "trap": "Adding controls is tempting because it appears to solve the problem, but it skips the owner's risk response decision.",
    "hook": "Above appetite? Inform the owner, then escalate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d3-g0221",
-   "domain": 3,
-   "topic": "Residual risk",
-   "tags": [
-    "Residual risk"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes residual risk?",
-   "options": [
-    "The risk that exists before any controls or other responses have been taken into account",
-    "The amount and type of risk an enterprise is willing to pursue in order to meet its objectives",
-    "The risk that remains after the risk response, including implemented controls, has been applied",
-    "The risk that a control will fail to prevent or detect a material error in a business process"
-   ],
-   "answer": 2,
-   "explanation": "Residual risk is what remains once the risk response has taken effect. The description of risk before any controls is inherent risk, which is the most common confusion.",
-   "trap": "The pre-control description is tempting because inherent and residual risk are often discussed together and easily swapped.",
-   "hook": "Inherent is before, residual is what's left.",
    "rationales": [
     null,
     null,
@@ -21091,33 +20848,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d3-g0302",
-   "domain": 3,
-   "topic": "Incident",
-   "tags": [
-    "Incident"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes problem management from incident management?",
-   "options": [
-    "Problem management handles high-severity events, while incident management handles routine low-severity events",
-    "Problem management begins only after a regulatory breach, while incident management begins after any alert",
-    "Problem management is performed by internal audit, while incident management is performed by IT operations",
-    "Problem management addresses underlying causes, while incident management focuses on restoring service quickly"
-   ],
-   "answer": 3,
-   "explanation": "Incident management aims to restore normal service and limit impact, whereas problem management identifies and manages the causes of actual or potential incidents. The distinction is purpose, not severity.",
-   "trap": "The severity-based split is tempting because major incidents often trigger a problem record.",
-   "hook": "Incidents are fires; problems are the faulty wiring.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d3-g0303",
    "domain": 3,
    "topic": "Incident",
@@ -21982,33 +21712,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0015",
-   "domain": 4,
-   "topic": "Information security principles and the CIA triad with related concepts",
-   "tags": [
-    "Information security principles and the CIA triad with related concepts"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes need-to-know from least privilege?",
-   "options": [
-    "Need-to-know applies to system and service accounts; least privilege applies only to the accounts of human users",
-    "Need-to-know is enforced after access through log review; least privilege is enforced before access is granted",
-    "Need-to-know divides a sensitive task between people; least privilege rotates those people through the task",
-    "Need-to-know limits which information a user may access; least privilege limits rights to what the job requires"
-   ],
-   "answer": 3,
-   "explanation": "Need-to-know concerns a justified requirement for specific information, while least privilege restricts permissions and capabilities to the minimum required for the role. The option about dividing and rotating tasks describes segregation of duties and job rotation.",
-   "trap": "The task-splitting option attracts candidates who blur the various access-related principles together.",
-   "hook": "Need-to-know: what you see. Least privilege: what you can do.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0016",
    "domain": 4,
    "topic": "Information security principles and the CIA triad with related concepts",
@@ -22306,33 +22009,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0027",
-   "domain": 4,
-   "topic": "Identity and access management and privileged access controls",
-   "tags": [
-    "Identity and access management and privileged access controls"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST describes the main advantage of role-based access control (RBAC) over assigning permissions to individual users?",
-   "options": [
-    "It guarantees that no segregation of duties conflicts can occur",
-    "It simplifies administration and supports consistent, least-privilege access based on job functions",
-    "It removes the need for periodic access reviews",
-    "It eliminates the need for authentication"
-   ],
-   "answer": 1,
-   "explanation": "RBAC groups permissions by job function, making provisioning consistent and easier to manage and review. It does not remove the need for reviews, and poorly designed roles can still create SoD conflicts.",
-   "trap": "Candidates assume well-structured roles guarantee no SoD conflicts, but conflicts depend on how roles are designed and combined.",
-   "hook": "Assign the role, not the pile of permissions.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0028",
    "domain": 4,
    "topic": "Identity and access management and privileged access controls",
@@ -22513,33 +22189,6 @@
    "explanation": "Ownership and dependency information is needed to assess the risk and choose a response without disrupting business processes. Immediate rotation of all passwords could break critical automated jobs whose dependencies are unknown.",
    "trap": "Rotating every password at once is tempting because it appears decisive, but it can cause a self-inflicted outage.",
    "hook": "Know who owns the robot before changing its key.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0035",
-   "domain": 4,
-   "topic": "Identity and access management and privileged access controls",
-   "tags": [
-    "Identity and access management and privileged access controls"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes attribute-based access control (ABAC) from role-based access control (RBAC)?",
-   "options": [
-    "ABAC evaluates characteristics of the user, resource and context, while RBAC grants permissions through assigned job roles",
-    "ABAC lets each data owner grant access at personal discretion, while RBAC enforces fixed classification labels set centrally",
-    "ABAC verifies the identity of a user with several factors, while RBAC verifies identity with a single role-specific password",
-    "ABAC applies only to privileged administrator accounts, while RBAC applies only to the accounts of ordinary business users"
-   ],
-   "answer": 0,
-   "explanation": "ABAC makes policy decisions from attributes such as department, data sensitivity, location or time, whereas RBAC bases permissions on role membership. Owner discretion versus central labels describes discretionary and mandatory access control instead.",
-   "trap": "The discretionary-versus-label option is tempting because it uses familiar access control language, but it describes DAC and MAC.",
-   "hook": "RBAC asks your job; ABAC asks the whole situation.",
    "rationales": [
     null,
     null,
@@ -22756,33 +22405,6 @@
    "explanation": "Compromise of the root key would invalidate the entire trust hierarchy, so it should be kept offline and hardware-protected, with subordinate CAs handling issuance. Stronger passwords do not remove the exposure of an online root key.",
    "trap": "Stronger passwords look like a quick, proportionate fix, but they leave the root key reachable on a network-connected system.",
    "hook": "Root stays offline; subordinates do the work.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0044",
-   "domain": 4,
-   "topic": "Cryptography",
-   "tags": [
-    "Cryptography"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following is the PRIMARY purpose of a certificate revocation list (CRL) or Online Certificate Status Protocol (OCSP) service?",
-   "options": [
-    "Recovering lost private keys for subscribers",
-    "Generating new key pairs when certificates expire",
-    "Allowing relying parties to determine whether a certificate has been invalidated before its expiration date",
-    "Encrypting the certificate during transmission"
-   ],
-   "answer": 2,
-   "explanation": "CRL and OCSP let relying parties check whether a certificate was revoked, for example after key compromise, before trusting it. They do not recover or generate keys.",
-   "trap": "Candidates confuse revocation checking with key recovery because both relate to certificate lifecycle events.",
-   "hook": "Valid date is not enough; check revocation status.",
    "rationales": [
     null,
     null,
@@ -24331,33 +23953,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0102",
-   "domain": 4,
-   "topic": "Cloud security and shared responsibility model",
-   "tags": [
-    "Cloud security and shared responsibility model"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the purpose of a cloud access security broker (CASB)?",
-   "options": [
-    "To provide physical protection for the provider's data centers",
-    "To replace the need for identity and access management",
-    "To host the organization's virtual machines",
-    "To enforce enterprise security policies such as visibility, data protection and access control between users and cloud services"
-   ],
-   "answer": 3,
-   "explanation": "A CASB sits between users and cloud services to provide visibility and policy enforcement, including discovery of shadow IT. It complements rather than replaces identity and access management.",
-   "trap": "Some think a CASB replaces IAM because both control access, but it extends policy enforcement rather than managing identities.",
-   "hook": "CASB: the policy checkpoint to the cloud.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0103",
    "domain": 4,
    "topic": "Cloud security and shared responsibility model",
@@ -24403,33 +23998,6 @@
    "explanation": "Defaults are designed for general use and may be too permissive for a specific organization's needs, so customers must configure to their requirements. The other outcomes are not direct results of using defaults.",
    "trap": "Candidates assume provider defaults are secure by design, but they are not tailored to the customer's risk appetite.",
    "hook": "Defaults serve everyone, so they fit no one.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0105",
-   "domain": 4,
-   "topic": "Cloud security and shared responsibility model",
-   "tags": [
-    "Cloud security and shared responsibility model"
-   ],
-   "style": "Scenario",
-   "stem": "A risk practitioner reviews a cloud provider's SOC 2 Type 2 report, which has an unqualified opinion and lists several complementary user entity controls. What should the practitioner do FIRST?",
-   "options": [
-    "Ask the provider to take over operation of those controls through a contract amendment",
-    "Determine whether the organization has implemented those controls and assigned owners to them",
-    "Accept the unqualified opinion as evidence that the related risks are adequately mitigated",
-    "Commission an independent audit of the provider to verify the listed controls are effective"
-   ],
-   "answer": 1,
-   "explanation": "Complementary user entity controls are controls the provider assumes the customer operates, so its assurance may not hold without them. An unqualified opinion does not show that the customer has done its part.",
-   "trap": "Accepting the clean opinion is tempting because it sounds like full assurance, but it depends on customer-side controls being in place.",
-   "hook": "A clean provider report still has your homework in it.",
    "rationales": [
     null,
     null,
@@ -25141,33 +24709,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0132",
-   "domain": 4,
-   "topic": "Software development lifecycle and application security",
-   "tags": [
-    "Software development lifecycle and application security"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST is performed after release to production, while DAST is performed only during the coding phase",
-    "SAST tests third-party components for known flaws, while DAST reviews only code written internally",
-    "SAST analyzes code without executing it, while DAST tests the running application from the outside",
-    "SAST relies on manual review by testers, while DAST relies entirely on automated scanning tools"
-   ],
-   "answer": 2,
-   "explanation": "SAST examines source, bytecode or binaries without execution, whereas DAST probes a running application for exploitable behavior. Identifying known flaws in third-party components is mainly the role of software composition analysis, not the defining feature of SAST.",
-   "trap": "The third-party component option is tempting because it confuses SAST with software composition analysis.",
-   "hook": "Static reads the code; dynamic pokes the app.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0133",
    "domain": 4,
    "topic": "Software development lifecycle and application security",
@@ -25303,33 +24844,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0138",
-   "domain": 4,
-   "topic": "Software development lifecycle and application security",
-   "tags": [
-    "Software development lifecycle and application security"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of performing threat modeling during application design?",
-   "options": [
-    "To identify likely attack paths and design flaws so that controls can be prioritized before building",
-    "To establish the organization's risk appetite for the business process the application will support",
-    "To confirm that the completed code contains no vulnerabilities that attackers are able to exploit",
-    "To document user acceptance criteria so that business owners can approve the finished application"
-   ],
-   "answer": 0,
-   "explanation": "Threat modeling analyzes the design to anticipate threats and select proportionate controls while changes are still inexpensive. It cannot confirm that finished code is free of vulnerabilities, which requires testing and even then offers no guarantee.",
-   "trap": "Confirming vulnerability-free code is tempting because it mixes up design analysis with security testing.",
-   "hook": "Think like an attacker before you build.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0139",
    "domain": 4,
    "topic": "Software development lifecycle and application security",
@@ -25429,33 +24943,6 @@
    "explanation": "A post-implementation review evaluates, after a period of live operation, whether the expected benefits, requirements and controls have been achieved. Budget and schedule performance are examined, but on-time delivery of a system that fails the business is not success.",
    "trap": "Budget and schedule confirmation is tempting because these are the most visible and measurable project results.",
    "hook": "After go-live, ask: did it deliver, and do the controls hold?",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0143",
-   "domain": 4,
-   "topic": "Software development lifecycle and application security",
-   "tags": [
-    "Software development lifecycle and application security"
-   ],
-   "style": "Process",
-   "stem": "An organization is migrating financial records from a legacy system to a new application. Which of the following provides the BEST assurance that the data was converted completely and accurately?",
-   "options": [
-    "Reconciliation of record counts, control totals and sampled records, signed off by the data owner",
-    "Encryption of the data in transit between the legacy system and the new application",
-    "Successful execution of the migration scripts with no errors reported in the system job logs",
-    "Retention of a full backup of the legacy database until the new application is stable"
-   ],
-   "answer": 0,
-   "explanation": "Comparing source and target data directly, with business owner sign-off, tests both completeness and accuracy. Error-free job logs show that the scripts ran, not that every record was selected and transformed correctly.",
-   "trap": "A clean job log looks like objective proof of success, yet faulty mapping logic can run without raising any error.",
-   "hook": "No errors is not the same as right data: reconcile and get the owner's sign-off.",
    "rationales": [
     null,
     null,
@@ -25924,33 +25411,6 @@
    "source": "generated"
   },
   {
-   "id": "crisc-d4-g0161",
-   "domain": 4,
-   "topic": "Business continuity",
-   "tags": [
-    "Business continuity"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the recovery point objective (RPO)?",
-   "options": [
-    "The longest period a business activity can be unavailable before the impact becomes unacceptable",
-    "The target duration within which a business process or system must be restored after disruption",
-    "The minimum level of service that must be delivered while normal operations are being restored",
-    "The point in time to which data must be restored, reflecting the tolerable amount of data loss"
-   ],
-   "answer": 3,
-   "explanation": "RPO is measured backward from the disruption and drives backup or replication frequency. The target restoration duration is the recovery time objective, which concerns downtime rather than data loss.",
-   "trap": "The restoration duration option is tempting because RPO and RTO are often mentioned together and confused.",
-   "hook": "RPO looks back at data; RTO looks forward to uptime.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "crisc-d4-g0162",
    "domain": 4,
    "topic": "Business continuity",
@@ -25996,33 +25456,6 @@
    "explanation": "The right strategy balances recovery cost against the losses from downtime, within the recovery requirements and risk appetite. Peer practice is a useful benchmark but does not reflect this organization's impacts or tolerance.",
    "trap": "Peer adoption is tempting because it appears defensible to auditors and management.",
    "hook": "Don't pay more to recover than the outage would cost.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0164",
-   "domain": 4,
-   "topic": "Business continuity",
-   "tags": [
-    "Business continuity"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a business continuity plan (BCP) from a disaster recovery plan (DRP)?",
-   "options": [
-    "A BCP is activated after recovery is complete, while a DRP is activated during the disruption",
-    "A BCP sustains critical business operations, while a DRP restores the supporting IT services",
-    "A BCP is owned by IT management, while a DRP is owned by the individual business units",
-    "A BCP addresses natural disasters only, while a DRP addresses cyber and technology failures"
-   ],
-   "answer": 1,
-   "explanation": "Business continuity covers keeping critical activities running, and disaster recovery is the technology-focused part that restores systems and data. The distinction is scope of what is recovered, not the type of event that caused the disruption.",
-   "trap": "The cause-based distinction is tempting because the word disaster suggests physical catastrophes.",
-   "hook": "BCP keeps the business going; DRP brings IT back.",
    "rationales": [
     null,
     null,
@@ -26374,33 +25807,6 @@
    "explanation": "Sending logs promptly to a repository the administrators cannot alter preserves integrity and enforces segregation of duties. Monthly review of local logs is unreliable because entries may already have been changed or removed.",
    "trap": "Managerial review is tempting because it adds oversight, but it relies on evidence the monitored person controls.",
    "hook": "The watched must not hold the record.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0178",
-   "domain": 4,
-   "topic": "Security operations",
-   "tags": [
-    "Security operations"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the difference between a security event and a security incident?",
-   "options": [
-    "An event is detected by automated tools, while an incident is one that has been reported by a user or a third party",
-    "An event affects a single system, while an incident is any occurrence that affects two or more systems at once",
-    "An event is any observable occurrence, while an incident actually or potentially harms security objectives or violates policy",
-    "An event originates inside the organization, while an incident is caused by an attacker operating from outside it"
-   ],
-   "answer": 2,
-   "explanation": "Events are observable occurrences, most of them benign, whereas incidents compromise or threaten confidentiality, integrity or availability, or breach security policy. Detection method does not determine the classification, since tools and people can surface either one.",
-   "trap": "The automated-versus-reported distinction is tempting because many incidents first come to attention through user reports.",
-   "hook": "Every incident is an event; few events are incidents.",
    "rationales": [
     null,
     null,
@@ -26941,33 +26347,6 @@
    "explanation": "The practitioner should first determine the business impact and treatment options so the risk owner can make an informed decision. Segmentation is a likely compensating control, but choosing it before assessing operational needs and ownership is premature.",
    "trap": "Segmentation is tempting because it is usually the right technical control, but it skips the assessment and the risk owner's decision.",
    "hook": "Assess with the owner before you act on the device.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "crisc-d4-g0199",
-   "domain": 4,
-   "topic": "IT operations",
-   "tags": [
-    "IT operations"
-   ],
-   "style": "Definition",
-   "stem": "In IT service management, which of the following BEST describes the primary purpose of a configuration management database (CMDB) from a risk perspective?",
-   "options": [
-    "Storing the approved backup copies of system settings so that failed components can be restored quickly",
-    "Showing relationships among IT components and services so the impact of events and changes can be assessed",
-    "Maintaining a financial record of IT purchases so depreciation and license costs can be accurately reported",
-    "Collecting security event logs from IT components so that suspicious activity can be correlated and detected"
-   ],
-   "answer": 1,
-   "explanation": "A CMDB records configuration items and their relationships, which supports impact analysis for incidents, changes and risk assessments. A financial record of purchases describes IT asset management, which does not necessarily show service dependencies.",
-   "trap": "The financial record option is tempting because a CMDB is often confused with an IT asset inventory.",
-   "hook": "Asset list says what you own; CMDB says what breaks if it fails.",
    "rationales": [
     null,
     null,

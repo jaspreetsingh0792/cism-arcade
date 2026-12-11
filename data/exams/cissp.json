@@ -868,33 +868,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d1-g0009",
-   "domain": 1,
-   "topic": "Professional ethics",
-   "tags": [
-    "Professional ethics"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the ISC2 Code of Ethics from an organization's code of conduct?",
-   "options": [
-    "The ISC2 code contains detailed operational procedures, while the organizational code is a high-level statement of principles",
-    "The ISC2 code applies only during working hours, while the organizational code applies in all professional activity",
-    "The ISC2 code sets professional principles tied to the certification and enforced through ISC2 disciplinary processes, while the organizational code sets employer rules enforced through employment action",
-    "The two serve the same purpose, so compliance with the organizational code automatically satisfies the ISC2 code"
-   ],
-   "answer": 2,
-   "explanation": "The ISC2 code is a profession-wide ethical framework that follows the certified individual and can lead to certification sanctions. An employer's code is specific to that organization, so satisfying it does not necessarily satisfy the ISC2 code.",
-   "trap": "Assuming employer compliance equals professional compliance is attractive because both are called codes.",
-   "hook": "Two codes, two enforcers.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d1-g0010",
    "domain": 1,
    "topic": "Professional ethics",
@@ -1102,33 +1075,6 @@
    "explanation": "Security exists to support the mission, so understanding business strategy and objectives must precede framework, tooling or budget decisions. Selecting a framework first is tempting but risks building controls that do not serve what the business actually needs to protect.",
    "trap": "Choosing the framework and gap assessment feels like real progress, but it puts a method ahead of understanding business needs.",
    "hook": "Know the business before you build the program.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d1-g0018",
-   "domain": 1,
-   "topic": "Security governance principles",
-   "tags": [
-    "Security governance principles"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the relationship between information security and the organization's business strategy?",
-   "options": [
-    "Security is a compliance activity whose main purpose is to satisfy auditors and regulators",
-    "Security is an independent function whose priorities are set by technical risk regardless of business goals",
-    "Security is an IT cost center whose scope should be minimized to protect profitability",
-    "Security is a business enabler whose controls and investments are chosen to support the organization's mission and objectives"
-   ],
-   "answer": 3,
-   "explanation": "Governance principles hold that security supports and enables the business mission. Treating security as pure compliance is wrong because meeting regulations is only one driver, not the purpose of the program.",
-   "trap": "The compliance-focused option is tempting because audits are visible and measurable, but it narrows security to a checklist rather than business support.",
-   "hook": "Security serves the mission, not itself.",
    "rationales": [
     null,
     null,
@@ -1588,33 +1534,6 @@
    "explanation": "Investigating a third party's security posture before engagement is due diligence. Due care would be the ongoing actions, such as monitoring and enforcing contractual controls, after the relationship begins.",
    "trap": "Due care is tempting because the activity is responsible behavior, but it is the pre-contract investigation that defines due diligence.",
    "hook": "Vet before you commit.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d1-g0036",
-   "domain": 1,
-   "topic": "Organizational roles",
-   "tags": [
-    "Organizational roles"
-   ],
-   "style": "Definition",
-   "stem": "Who is ULTIMATELY accountable for the protection of an organization's information assets?",
-   "options": [
-    "The chief information security officer",
-    "Senior management",
-    "The data custodian",
-    "The information system owner"
-   ],
-   "answer": 1,
-   "explanation": "Senior management holds ultimate accountability and liability, even though it delegates responsibilities. The CISO is responsible for the program but accountability stays with executives.",
-   "trap": "The CISO is tempting because they run security day to day, but delegated responsibility is not the same as ultimate accountability.",
-   "hook": "You can delegate duty, not accountability.",
    "rationales": [
     null,
     null,
@@ -2452,33 +2371,6 @@
    "explanation": "The right to erasure is not absolute and does not apply where processing is needed to comply with a legal obligation, but that exception covers only the data actually required. Refusing everything stretches a narrow exception into a blanket one.",
    "trap": "Refusing the whole request is tempting because a legal retention duty seems to protect the entire customer file.",
    "hook": "Keep what the law demands, delete the rest.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d1-g0068",
-   "domain": 1,
-   "topic": "Privacy requirements and data protection laws",
-   "tags": [
-    "Privacy requirements and data protection laws"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes pseudonymized data from anonymized data under GDPR?",
-   "options": [
-    "Anonymized data remains personal data as long as the original collector still operates",
-    "Pseudonymized data remains personal data because it can be re-linked using additional information",
-    "Pseudonymized data falls outside GDPR because direct identifiers have been replaced with tokens",
-    "Anonymized data can be re-identified with a key that is stored separately under strict controls"
-   ],
-   "answer": 1,
-   "explanation": "Pseudonymization is a safeguard that reduces risk, but the data can still be attributed to a person with additional information, so GDPR still applies. Truly anonymized data cannot reasonably be re-identified and is out of scope.",
-   "trap": "Treating tokenized data as outside GDPR is tempting because the data no longer looks identifying.",
-   "hook": "If a key can bring them back, it's still personal.",
    "rationales": [
     null,
     null,
@@ -3541,33 +3433,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d1-g0108",
-   "domain": 1,
-   "topic": "Business continuity planning",
-   "tags": [
-    "Business continuity planning"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the maximum tolerable downtime (MTD) of a business process?",
-   "options": [
-    "The longest the process can be disrupted before the organization suffers unacceptable harm",
-    "The target time within which supporting systems should be restored after a disruption",
-    "The largest amount of data, measured in time, that the process can afford to lose",
-    "The average time required to repair a failed component that supports the process"
-   ],
-   "answer": 0,
-   "explanation": "MTD is the outer business limit on disruption, beyond which the consequences become unacceptable. The target time for restoring systems is the recovery time objective, which must fit within the MTD.",
-   "trap": "The restoration target is tempting because RTO and MTD are both expressed as durations of outage.",
-   "hook": "MTD is the cliff edge; RTO is where you plan to stop.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d1-g0109",
    "domain": 1,
    "topic": "Business continuity planning",
@@ -3640,33 +3505,6 @@
    "explanation": "Consistent impact criteria make functions comparable, and senior management has the authority and accountability to set organizational priorities. Department heads provide essential input, but each sees only part of the business.",
    "trap": "Accepting the owners' ratings is tempting because process owners are the recognized source of BIA information.",
    "hook": "Owners inform, criteria compare, leadership decides.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d1-g0112",
-   "domain": 1,
-   "topic": "Business continuity planning",
-   "tags": [
-    "Business continuity planning"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes a business continuity plan from a disaster recovery plan?",
-   "options": [
-    "Continuity planning sustains essential business functions, while disaster recovery restores supporting technology and facilities",
-    "Continuity planning is owned by the IT department, while disaster recovery is owned by the executive leadership team",
-    "Continuity planning applies to natural events, while disaster recovery applies to deliberate attacks and human error",
-    "Continuity planning begins once systems are restored, while disaster recovery begins when the disruption first occurs"
-   ],
-   "answer": 0,
-   "explanation": "Business continuity takes an organization-wide view of keeping essential functions operating, and disaster recovery is the more technical effort to restore IT and facilities. The two often run concurrently, so continuity does not wait for restoration to finish.",
-   "trap": "The sequencing option is tempting because people picture recovery happening first and business resumption afterward.",
-   "hook": "BCP keeps the business running; DRP gets the tech back.",
    "rationales": [
     null,
     null,
@@ -3784,33 +3622,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d1-g0117",
-   "domain": 1,
-   "topic": "Business continuity planning",
-   "tags": [
-    "Business continuity planning"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes remote journaling from electronic vaulting?",
-   "options": [
-    "Remote journaling transfers full backup sets offsite in periodic batches, while electronic vaulting sends each transaction log as it is created",
-    "Remote journaling stores backup media in a staffed offsite facility, while electronic vaulting stores that media in a fireproof onsite safe",
-    "Remote journaling sends transaction logs offsite frequently, while electronic vaulting transfers backup data offsite in periodic batches",
-    "Remote journaling keeps a live standby server that takes over automatically, while electronic vaulting keeps a standby server started manually"
-   ],
-   "answer": 2,
-   "explanation": "Remote journaling ships transaction logs continuously or at short intervals, which supports a tighter RPO than periodic bulk transfers by electronic vaulting. The reversed description is wrong because vaulting is the batch method.",
-   "trap": "The reversed definition is tempting because both techniques move data electronically offsite and the names do not make the frequency obvious.",
-   "hook": "Journal the transactions, vault the batches.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d1-g0118",
    "domain": 1,
    "topic": "Business continuity planning",
@@ -3829,33 +3640,6 @@
    "explanation": "The repaired facility is unproven, so low-criticality functions are moved first to validate it while essential work stays stable at the alternate site. Moving the most critical functions first applies the initial recovery order to the return, where it creates unnecessary risk.",
    "trap": "Moving the most critical functions first is tempting because that is the correct priority when initially recovering from a disruption.",
    "hook": "Critical goes out first and comes home last.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d1-g0119",
-   "domain": 1,
-   "topic": "Business continuity planning",
-   "tags": [
-    "Business continuity planning"
-   ],
-   "style": "Judgment",
-   "stem": "Two companies in the same industry propose a reciprocal agreement under which each will host the other's critical processing after a disaster. What should a security manager identify as the GREATEST concern?",
-   "options": [
-    "The two companies will need to use different backup media to keep their data separated",
-    "The agreement removes the need for either company to document its own recovery procedures",
-    "The arrangement will usually cost more to maintain than a dedicated commercial hot site",
-    "The partner may be unable or unwilling to provide enough capacity when it is actually needed"
-   ],
-   "answer": 3,
-   "explanation": "Reciprocal agreements are hard to enforce and test, and spare capacity may not exist or may change as each company's environment evolves. Cost is not the main weakness, since these arrangements are typically far cheaper than a commercial hot site.",
-   "trap": "The cost option is tempting because candidates associate any alternate processing arrangement with high expense, although low cost is the main attraction of reciprocal agreements.",
-   "hook": "A handshake is not guaranteed capacity.",
    "rationales": [
     null,
     null,
@@ -4918,33 +4702,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d2-g0002",
-   "domain": 2,
-   "topic": "Information and asset identification and classification schemes",
-   "tags": [
-    "Information and asset identification and classification schemes"
-   ],
-   "style": "Definition",
-   "stem": "Who is ultimately responsible for determining the classification level of a particular dataset, such as customer financial records?",
-   "options": [
-    "The security administrator who configures access controls",
-    "The data custodian who administers the storage systems",
-    "The system auditor who reviews compliance with policy",
-    "The data owner, typically a business executive or manager accountable for the data"
-   ],
-   "answer": 3,
-   "explanation": "The data owner is accountable for the asset and decides its classification based on business value and impact. The custodian implements protections but does not decide the classification level.",
-   "trap": "The custodian is tempting because they handle the data daily and manage the systems, but they act on the owner's decisions.",
-   "hook": "Owners decide, custodians do.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d2-g0003",
    "domain": 2,
    "topic": "Information and asset identification and classification schemes",
@@ -5125,33 +4882,6 @@
    "explanation": "Aggregation can raise sensitivity above that of the individual parts, so the combined collection should be classified on its own impact. Retaining the original label ignores the aggregation effect.",
    "trap": "Inheriting the source label is tempting because it is simple, but it misses that combined data can be more sensitive than its parts.",
    "hook": "The whole can outrank its parts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d2-g0010",
-   "domain": 2,
-   "topic": "Information and asset identification and classification schemes",
-   "tags": [
-    "Information and asset identification and classification schemes"
-   ],
-   "style": "Calculation",
-   "stem": "A U.S. federal system processes two information types. The first is rated Low for confidentiality, Moderate for integrity and Low for availability; the second is rated Moderate for confidentiality, Low for integrity and Low for availability. Using FIPS 199 and the FIPS 200 high water mark, what is the system's overall impact level?",
-   "options": [
-    "Low, because most of the individual objective ratings are Low",
-    "High, because two separate Moderate ratings compound the overall risk",
-    "Moderate, because the highest value across all security objectives applies",
-    "Low, because availability is Low for both of the information types"
-   ],
-   "answer": 2,
-   "explanation": "The high water mark takes the highest impact value for each security objective across all information types, then the highest of those for the system, giving Moderate. Averaging or going with the majority of Low ratings would under-protect the integrity and confidentiality needs.",
-   "trap": "Choosing Low is tempting because four of the six ratings are Low, but the method does not average or count votes.",
-   "hook": "The highest water line marks the whole wall.",
    "rationales": [
     null,
     null,
@@ -6160,33 +5890,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d2-g0048",
-   "domain": 2,
-   "topic": "Data remanence and secure data destruction",
-   "tags": [
-    "Data remanence and secure data destruction"
-   ],
-   "style": "Scenario",
-   "stem": "A company plans to donate laptops with solid-state drives that held confidential customer data. The drives are fully functional and must remain usable. What is the BEST sanitization approach?",
-   "options": [
-    "Overwrite all user-addressable space several times and verify the result",
-    "Degauss each drive with an approved degausser and verify the result",
-    "Run the drive's built-in purge-level sanitize command and verify the result",
-    "Reformat each drive, reinstall the operating system and verify the result"
-   ],
-   "answer": 2,
-   "explanation": "A device sanitize command, such as block erase or cryptographic erase, is designed to reach areas the host cannot address and leaves the drive reusable. Overwriting can miss over-provisioned and remapped blocks, so residual data may survive.",
-   "trap": "Multiple-pass overwriting is tempting because it was long treated as the standard for magnetic disks, but it does not reliably cover all flash memory.",
-   "hook": "Flash hides blocks, so ask the drive to purge itself.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d2-g0049",
    "domain": 2,
    "topic": "Data remanence and secure data destruction",
@@ -7051,33 +6754,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d2-g0081",
-   "domain": 2,
-   "topic": "Standards selection and control frameworks for data protection",
-   "tags": [
-    "Standards selection and control frameworks for data protection"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between scoping and tailoring when applying a security control baseline?",
-   "options": [
-    "Scoping adjusts control parameter values to fit the organization, while tailoring determines which systems fall within an audit boundary",
-    "Scoping determines which baseline controls apply to the environment, while tailoring adjusts the baseline to fit the organization's needs",
-    "Scoping selects the baseline according to data classification, while tailoring verifies that the selected controls operate effectively",
-    "Scoping adds controls to address newly identified threats, while tailoring removes any controls that exceed the available budget"
-   ],
-   "answer": 1,
-   "explanation": "Scoping eliminates baseline controls that do not apply, and tailoring is the broader customization, including scoping, compensating controls, parameter values and supplementation. Setting parameter values is part of tailoring, not scoping, so the reversed definition is wrong.",
-   "trap": "The reversed definition is tempting because it uses familiar terms such as parameters and boundaries but attaches them to the wrong activity.",
-   "hook": "Scoping asks what applies; tailoring makes it fit.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d2-g0082",
    "domain": 2,
    "topic": "Standards selection and control frameworks for data protection",
@@ -7609,33 +7285,6 @@
    "explanation": "Fail secure (fail closed) defaults to a protective state, denying access when controls cannot function, which fits a policy that prioritizes confidentiality. Fail open preserves availability but exposes the protected data.",
    "trap": "Fail open is tempting because business transactions keep flowing, but it contradicts the stated priority on confidentiality.",
    "hook": "When in doubt, shut the door.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d3-g0005",
-   "domain": 3,
-   "topic": "Secure design principles",
-   "tags": [
-    "Secure design principles"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the core premise of a zero trust architecture as described in NIST SP 800-207?",
-   "options": [
-    "Trust is granted to devices that are owned by the organization regardless of their current posture",
-    "Trust is established once at the network perimeter and then extended to all internal systems",
-    "No implicit trust is granted based on network location; each access request is authenticated and authorized using policy and context",
-    "Users on the corporate network are trusted, while only remote users must authenticate"
-   ],
-   "answer": 2,
-   "explanation": "Zero trust removes implicit trust based on location or ownership and evaluates each request, typically per session, with dynamic policy. Perimeter-based trust is the model zero trust is designed to replace.",
-   "trap": "Trusting corporate-owned devices seems sensible, but zero trust requires ongoing verification of posture and identity regardless of ownership.",
-   "hook": "Never trust, always verify.",
    "rationales": [
     null,
     null,
@@ -9022,33 +8671,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d3-g0057",
-   "domain": 3,
-   "topic": "Cloud and virtualization security",
-   "tags": [
-    "Cloud and virtualization security"
-   ],
-   "style": "Judgment",
-   "stem": "A business unit wants to move regulated personal data to a public cloud service next month. What should the security manager do FIRST?",
-   "options": [
-    "Negotiate a right-to-audit clause and breach notification terms in the provider's contract",
-    "Select an encryption algorithm and key length for protecting the data at rest and in transit",
-    "Identify the data's classification and the legal and regulatory requirements that apply to it",
-    "Configure identity federation and multifactor authentication for the cloud administrators"
-   ],
-   "answer": 2,
-   "explanation": "Classification and legal obligations determine which providers, locations, controls and contract terms are acceptable. Contract clauses are important, but they cannot be properly negotiated until the requirements are known.",
-   "trap": "Negotiating contract terms is tempting because it sounds like managerial due diligence, yet it depends on first knowing what must be protected and why.",
-   "hook": "Know the data before you choose the controls.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d3-g0058",
    "domain": 3,
    "topic": "Cloud and virtualization security",
@@ -9580,33 +9202,6 @@
    "explanation": "With OCSP stapling, the server obtains a time-stamped, CA-signed status response and presents it in the handshake, so clients need not contact the CA. Direct client OCSP queries give status but disclose browsing activity to the responder.",
    "trap": "Per-connection OCSP queries seem the most current option, but they fail the privacy requirement.",
    "hook": "Staple the proof so the client need not phone the CA.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d3-g0078",
-   "domain": 3,
-   "topic": "Public key infrastructure",
-   "tags": [
-    "Public key infrastructure"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between a certificate revocation list (CRL) and the Online Certificate Status Protocol (OCSP)?",
-   "options": [
-    "A CRL is signed by the certificate subject, while OCSP responses are returned without any signature",
-    "A CRL is a periodically published signed list, while OCSP answers status queries for specific certificates",
-    "A CRL lists certificates that have expired, while OCSP lists certificates that have been revoked",
-    "A CRL applies only to CA certificates, while OCSP applies only to end-entity certificates"
-   ],
-   "answer": 1,
-   "explanation": "A CRL is a signed batch of revoked certificate serial numbers that clients download, whereas OCSP is a request and response protocol for individual certificate status. CRLs are about revocation before expiry, not a catalog of expired certificates.",
-   "trap": "The expired-versus-revoked option is tempting because both conditions make a certificate unacceptable, but expiry is checked from the certificate's own validity dates.",
-   "hook": "CRL is the printed blacklist; OCSP is the phone call.",
    "rationales": [
     null,
     null,
@@ -12343,33 +11938,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d4-g0053",
-   "domain": 4,
-   "topic": "Firewalls",
-   "tags": [
-    "Firewalls"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes an intrusion detection system (IDS) fed by a network tap from an intrusion prevention system (IPS)?",
-   "options": [
-    "The IDS protects individual hosts from attacks, while the IPS protects only the network perimeter from them",
-    "The IDS relies only on signatures to find attacks, while the IPS relies only on behavioral anomaly detection",
-    "The IDS inspects encrypted payloads without keys, while the IPS can inspect only unencrypted packet headers",
-    "The IDS analyzes a copy of traffic and alerts, while the IPS sits in the traffic path and can drop packets"
-   ],
-   "answer": 3,
-   "explanation": "The key difference is placement and action: a tap-fed IDS is out of band and detects, while an IPS is inline and can prevent. Both can use signature or anomaly methods, so detection technique does not separate them.",
-   "trap": "The signature-versus-anomaly option is tempting because candidates often confuse detection methods with deployment modes.",
-   "hook": "IDS watches a copy; IPS stands in the doorway.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d4-g0054",
    "domain": 4,
    "topic": "Firewalls",
@@ -12631,33 +12199,6 @@
    "explanation": "Isolating the legacy pumps protects patient safety while reducing risk elsewhere, with the residual risk formally accepted by the accountable owner. Transition mode on every SSID keeps WPA2 exposure across the whole environment when only the pumps need it.",
    "trap": "Transition mode everywhere is tempting because it avoids any disruption, but it extends the weaker protocol to devices that do not need it.",
    "hook": "Isolate the exception; don't weaken the whole network.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d4-g0064",
-   "domain": 4,
-   "topic": "Wireless networking security",
-   "tags": [
-    "Wireless networking security"
-   ],
-   "style": "Definition",
-   "stem": "Which security improvement does Simultaneous Authentication of Equals (SAE) in WPA3-Personal provide over the WPA2-Personal pre-shared key handshake?",
-   "options": [
-    "It gives each user a unique identity that is verified by a central authentication server",
-    "It authenticates the access point to clients by validating a digital certificate",
-    "It removes the need for a shared password by negotiating keys anonymously",
-    "It prevents a captured handshake from being used to test password guesses offline"
-   ],
-   "answer": 3,
-   "explanation": "SAE is a password-authenticated key exchange, so each password guess requires live interaction, and it also provides forward secrecy. Central per-user authentication is a feature of 802.1X in Enterprise mode, not SAE.",
-   "trap": "Per-user identity through a central server is tempting because candidates blend WPA3-Personal improvements with WPA3-Enterprise features.",
-   "hook": "SAE: no offline guessing from a sniffed handshake.",
    "rationales": [
     null,
     null,
@@ -14125,33 +13666,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d4-g0119",
-   "domain": 4,
-   "topic": "Content distribution",
-   "tags": [
-    "Content distribution"
-   ],
-   "style": "Definition",
-   "stem": "Which description BEST defines Secure Access Service Edge (SASE)?",
-   "options": [
-    "A set of cloud-delivered security services such as secure web gateway, CASB and ZTNA that excludes the WAN networking layer",
-    "A software overlay that selects the best path among WAN links using centrally managed, application-aware routing policies",
-    "A centralized data center design that backhauls all branch and remote traffic through one hardened perimeter for inspection",
-    "A cloud-delivered model that converges wide area networking with security services and applies policy based on identity and context"
-   ],
-   "answer": 3,
-   "explanation": "SASE combines networking, typically SD-WAN, with cloud-delivered security functions enforced according to identity and context. The security-only bundle without WAN networking describes Security Service Edge (SSE), which is just one half of SASE.",
-   "trap": "The security-services bundle is tempting because SWG, CASB and ZTNA are the best-known SASE components, but alone they make up SSE.",
-   "hook": "SASE = SD-WAN + SSE.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d4-g0120",
    "domain": 4,
    "topic": "Content distribution",
@@ -15088,33 +14602,6 @@
    "explanation": "Rejection of legitimate, enrolled users is a false rejection (Type I error). A false acceptance would mean impostors are admitted, which has not occurred here.",
    "trap": "Candidates choose FAR because it sounds like the main biometric error, but FAR concerns impostors being admitted, not legitimate users being refused.",
    "hook": "Rejected the right person? That's Type I, FRR.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d5-g0028",
-   "domain": 5,
-   "topic": "Biometric accuracy and characteristics",
-   "tags": [
-    "Biometric accuracy and characteristics"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST defines the crossover error rate (CER) of a biometric system?",
-   "options": [
-    "The point at which the false acceptance rate equals the false rejection rate",
-    "The sum of the false acceptance and false rejection rates at the vendor default threshold",
-    "The point at which the failure to enroll rate equals the false acceptance rate",
-    "The percentage of enrolled users who are rejected on their first attempt"
-   ],
-   "answer": 0,
-   "explanation": "CER (also called equal error rate) is where FAR and FRR are equal, and a lower value indicates a more accurate system. The sum at a default threshold is not CER, and it varies with sensitivity.",
-   "trap": "The first-attempt rejection percentage is tempting because it sounds like an overall accuracy figure, but it is only a measure of FRR under certain conditions.",
-   "hook": "CER: where the two error curves cross.",
    "rationales": [
     null,
     null,
@@ -17527,33 +17014,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d5-g0118",
-   "domain": 5,
-   "topic": "Authorization mechanisms and access control attacks",
-   "tags": [
-    "Authorization mechanisms and access control attacks"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes credential stuffing from password spraying?",
-   "options": [
-    "Stuffing replays known username and password pairs; spraying tries a few common passwords on many accounts",
-    "Stuffing tries many passwords on one account; spraying replays username and password pairs from earlier breaches",
-    "Stuffing replays captured password hashes; spraying cracks those hashes offline with precomputed tables",
-    "Stuffing injects code into login fields; spraying floods the login service until authentication fails"
-   ],
-   "answer": 0,
-   "explanation": "Credential stuffing relies on password reuse across services, while password spraying guesses popular passwords broadly to avoid lockout. The option about many passwords against one account describes traditional brute force, not stuffing.",
-   "trap": "The reversed definition is tempting because both attacks touch many accounts and are easy to blur together.",
-   "hook": "Stuffing reuses pairs; spraying spreads guesses.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d5-g0119",
    "domain": 5,
    "topic": "Authorization mechanisms and access control attacks",
@@ -19543,33 +19003,6 @@
    "explanation": "A KRI is forward-looking and signals changing exposure against a risk threshold, which unprotected privileged accounts do. Counting past account takeovers is a lagging measure that reports harm after it has occurred.",
    "trap": "Confirmed account takeover incidents feel most relevant to compromise risk, but they look backward and give no early warning.",
    "hook": "KPI asks how well we did; KRI warns what may go wrong.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d6-g0066",
-   "domain": 6,
-   "topic": "Security process data collection",
-   "tags": [
-    "Security process data collection"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between a key performance indicator (KPI) and a key risk indicator (KRI) in a security program?",
-   "options": [
-    "A KPI is always expressed as a quantitative value, while a KRI is always expressed as a qualitative rating from risk owners",
-    "A KPI shows how well a process meets its objectives, while a KRI signals changes in exposure that could threaten objectives",
-    "A KPI is reported only to operational staff, while a KRI is reported only to the board and other members of senior leadership",
-    "A KPI predicts the likelihood of future loss events, while a KRI records how efficiently past security tasks were completed"
-   ],
-   "answer": 1,
-   "explanation": "KPIs measure achievement against performance targets, and KRIs give notice that risk is moving toward or past tolerance. The quantitative versus qualitative split is false because both can be expressed numerically and are most useful that way.",
-   "trap": "The audience-based distinction is tempting because KRIs often appear in board reports, but both indicator types can serve several audiences.",
-   "hook": "Performance looks at the goal; risk looks at the threat to it.",
    "rationales": [
     null,
     null,
@@ -22387,33 +21820,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d7-g0054",
-   "domain": 7,
-   "topic": "Security orchestration",
-   "tags": [
-    "Security orchestration"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between a SIEM and a SOAR platform?",
-   "options": [
-    "A SIEM consumes external threat intelligence, while SOAR is limited to data generated inside the organization",
-    "A SIEM aggregates and correlates event data, while SOAR coordinates and automates response workflows across tools",
-    "A SIEM automates containment across security tools, while SOAR provides long-term retention and correlation of logs",
-    "A SIEM supports compliance reporting only, while SOAR replaces the need for log collection and event correlation"
-   ],
-   "answer": 1,
-   "explanation": "SIEM centers on collection, correlation and alerting, whereas SOAR takes alerts and context and drives orchestrated response and case management. SOAR does not replace log collection, and it commonly relies on SIEM output.",
-   "trap": "The reversed description is tempting because many products bundle both capabilities, which blurs which function belongs to which.",
-   "hook": "SIEM sees, SOAR acts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d7-g0055",
    "domain": 7,
    "topic": "Security orchestration",
@@ -24034,33 +23440,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d7-g0115",
-   "domain": 7,
-   "topic": "Backup strategies",
-   "tags": [
-    "Backup strategies"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST describes the difference between a differential backup and an incremental backup?",
-   "options": [
-    "A differential copies only changed blocks within files, while an incremental copies each changed file in its entirety",
-    "A differential captures changes since the last full backup, while an incremental captures changes since the last full or incremental backup",
-    "A differential leaves the archive bit cleared after running, while an incremental leaves the archive bit set",
-    "A differential captures changes since the last full or incremental backup, while an incremental captures changes since the last full backup"
-   ],
-   "answer": 1,
-   "explanation": "Differentials accumulate everything changed since the last full backup, so restores need only the full and the latest differential. Incrementals capture changes since the last full or incremental, so restores need the full plus each subsequent incremental. The archive bit option is reversed, since incrementals traditionally clear the bit and differentials leave it set.",
-   "trap": "The swapped definition is tempting because the two names are easy to confuse under exam pressure.",
-   "hook": "Differential: different from the full. Incremental: since the last step.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d7-g0116",
    "domain": 7,
    "topic": "Backup strategies",
@@ -24322,33 +23701,6 @@
    "explanation": "The crisis communications plan should route media inquiries to an authorized spokesperson so messages are accurate, consistent and reviewed. A brief factual summary still releases unapproved and possibly wrong information.",
    "trap": "Giving a short factual summary seems honest and harmless, but the administrator is not authorized to speak for the organization.",
    "hook": "One voice speaks for the company.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d7-g0126",
-   "domain": 7,
-   "topic": "Disaster recovery planning",
-   "tags": [
-    "Disaster recovery planning"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the difference between a disaster recovery plan and a business continuity plan?",
-   "options": [
-    "Disaster recovery is owned by senior management, while business continuity is owned entirely by the IT department",
-    "Disaster recovery restores IT systems and facilities, while business continuity keeps critical business functions operating",
-    "Disaster recovery covers natural events, while business continuity covers disruptions caused by people or technology",
-    "Disaster recovery keeps critical business functions operating, while business continuity restores IT systems and facilities"
-   ],
-   "answer": 1,
-   "explanation": "Disaster recovery focuses on restoring technology and facilities after a disruption, whereas business continuity addresses sustaining essential business functions during and after it. The distinction is one of scope and focus, not the cause of the event.",
-   "trap": "Splitting the plans by natural versus human-caused events sounds tidy, but both plans address disruptions from any cause.",
-   "hook": "DR fixes the tech; BC keeps the business breathing.",
    "rationales": [
     null,
     null,
@@ -24790,33 +24142,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d8-g0016",
-   "domain": 8,
-   "topic": "Secure software development practices",
-   "tags": [
-    "Secure software development practices"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST is performed only in production, while DAST is performed only in development",
-    "SAST tests a running application, while DAST analyzes source code without execution",
-    "SAST analyzes source or compiled code without executing it, while DAST tests a running application from the outside",
-    "SAST finds only configuration errors, while DAST finds only coding style issues"
-   ],
-   "answer": 2,
-   "explanation": "SAST inspects code without running it, so it can be used early, while DAST probes a running application and finds runtime and configuration issues. The reversed option is wrong because it swaps the fundamental execution model of each approach.",
-   "trap": "The reversed definition is tempting because the words static and dynamic are easily mixed up under exam pressure.",
-   "hook": "Static reads the code; dynamic pokes the running app.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d8-g0017",
    "domain": 8,
    "topic": "Secure software development practices",
@@ -25195,33 +24520,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d8-g0031",
-   "domain": 8,
-   "topic": "Software configuration management",
-   "tags": [
-    "Software configuration management"
-   ],
-   "style": "Scenario",
-   "stem": "A developer discovers that a cloud service access key was committed to a shared source code repository several days ago. What should be done FIRST?",
-   "options": [
-    "Restrict repository access to the developers currently assigned to the project",
-    "Delete the key from the latest version of the file and commit the change",
-    "Revoke the exposed key and issue a replacement through an approved secrets store",
-    "Rewrite the repository history to purge every commit that contains the key"
-   ],
-   "answer": 2,
-   "explanation": "The key must be treated as compromised, so revoking and replacing it is what stops its misuse. Rewriting history is useful cleanup, but it cannot recall copies already cloned, forked or harvested.",
-   "trap": "Purging history feels thorough, but the exposed key remains valid until it is revoked.",
-   "hook": "Leaked secret? Kill it before you clean it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d8-g0032",
    "domain": 8,
    "topic": "Software configuration management",
@@ -25465,33 +24763,6 @@
    "source": "generated"
   },
   {
-   "id": "cissp-d8-g0041",
-   "domain": 8,
-   "topic": "Application security testing in the pipeline",
-   "tags": [
-    "Application security testing in the pipeline"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes software composition analysis from static application security testing?",
-   "options": [
-    "SCA identifies third-party components and their known risks, while SAST looks for flaws in code",
-    "SCA checks custom code for insecure patterns, while SAST checks libraries for license conflicts",
-    "SCA tests the running application from outside, while SAST tests it from inside during execution",
-    "SCA verifies build server configuration, while SAST verifies the integrity of signed artifacts"
-   ],
-   "answer": 0,
-   "explanation": "SCA inventories open-source and third-party dependencies and matches them to known vulnerabilities and license obligations, whereas SAST analyzes code for weaknesses. The reversed pairing swaps their primary purposes.",
-   "trap": "The reversed description is tempting because both tools can run against a code repository and are easily confused.",
-   "hook": "SCA: what you borrowed. SAST: what you wrote.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cissp-d8-g0042",
    "domain": 8,
    "topic": "Application security testing in the pipeline",
@@ -25510,33 +24781,6 @@
    "explanation": "A tuned, risk-based gate stops new serious flaws while managing legacy debt in line with business priorities. Permanent report-only mode avoids disruption but provides no enforcement.",
    "trap": "Blocking on every finding sounds like the most secure choice, but it stalls delivery and encourages teams to bypass the control.",
    "hook": "Stop the new bleeding, then triage the old wounds.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cissp-d8-g0043",
-   "domain": 8,
-   "topic": "Application security testing in the pipeline",
-   "tags": [
-    "Application security testing in the pipeline"
-   ],
-   "style": "Judgment",
-   "stem": "A critical vulnerability is announced in a widely used open-source logging library. What should an application security lead do FIRST?",
-   "options": [
-    "Run authenticated DAST scans against all internet-facing applications to find exploitation",
-    "Determine which applications include the affected versions, using SCA results and SBOMs",
-    "Upgrade the library in every repository and push the new builds straight to production",
-    "Suspend all CI/CD pipelines until the library maintainers publish further guidance"
-   ],
-   "answer": 1,
-   "explanation": "Knowing where the vulnerable component exists, including transitive dependencies, is needed to assess exposure and prioritize remediation. Upgrading everything immediately skips impact analysis and testing and may break production systems.",
-   "trap": "Immediate mass patching looks decisive, but you cannot reliably fix or prioritize what you have not yet located.",
-   "hook": "Inventory before remedy.",
    "rationales": [
     null,
     null,

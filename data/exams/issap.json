@@ -2083,33 +2083,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d1-g0078",
-   "domain": 1,
-   "topic": "Risk treatment options and residual risk acceptance",
-   "tags": [
-    "Risk treatment options and residual risk acceptance"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST defines residual risk?",
-   "options": [
-    "The risk an organization is willing to tolerate in pursuit of its objectives",
-    "The risk that remains after risk treatment and controls have been applied",
-    "The total risk present before any controls are considered",
-    "The risk that has been fully transferred to a third party"
-   ],
-   "answer": 1,
-   "explanation": "Residual risk is what is left after treatment. Inherent risk is the pre-control level, and risk appetite describes the tolerance threshold, which is a different concept.",
-   "trap": "Risk appetite is tempting because residual risk is compared against it, but appetite is a threshold, not the remaining exposure.",
-   "hook": "Residual is what's left after the fix.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d1-g0079",
    "domain": 1,
    "topic": "Risk treatment options and residual risk acceptance",
@@ -2425,33 +2398,6 @@
    "explanation": "Contracts can shift some financial consequences and tasks, but not the organization's accountability to employees and regulators. An annual assurance report supports oversight but does not move risk ownership to the provider.",
    "trap": "Relying on an annual independent assurance report is tempting because it is real due diligence, yet it is evidence for oversight, not a transfer of accountability.",
    "hook": "You can outsource the work, not the accountability.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0091",
-   "domain": 1,
-   "topic": "Risk treatment options and residual risk acceptance",
-   "tags": [
-    "Risk treatment options and residual risk acceptance"
-   ],
-   "style": "Calculation",
-   "stem": "An application has an asset value of 500,000. A particular threat has an exposure factor of 40% and an annualized rate of occurrence of 0.5. A proposed control lowers the exposure factor to 10% without changing the frequency. What is the residual annualized loss expectancy?",
-   "options": [
-    "75,000",
-    "25,000",
-    "100,000",
-    "50,000"
-   ],
-   "answer": 1,
-   "explanation": "With the control, SLE is 500,000 x 0.10 = 50,000 and ALE is 50,000 x 0.5 = 25,000. The figure 75,000 is the reduction in ALE achieved by the control, not the loss that remains.",
-   "trap": "Choosing 75,000 is tempting because it comes from correct arithmetic, but it measures the risk removed rather than the residual risk.",
-   "hook": "Residual is what remains, not what you removed.",
    "rationales": [
     null,
     null,
@@ -3433,33 +3379,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d1-g0128",
-   "domain": 1,
-   "topic": "Third-party and supply chain risk management",
-   "tags": [
-    "Third-party and supply chain risk management"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes how a Vulnerability Exploitability eXchange (VEX) document complements a software bill of materials (SBOM)?",
-   "options": [
-    "The SBOM lists known vulnerabilities, while VEX lists the licenses and origins of each software component",
-    "The SBOM proves the build was not tampered with, while VEX provides the digital signature for each release",
-    "The SBOM covers open-source components, while VEX covers the proprietary components of the same product",
-    "The SBOM lists the components, while VEX states whether a known vulnerability actually affects the product"
-   ],
-   "answer": 3,
-   "explanation": "An SBOM is an inventory of components and their relationships, and VEX conveys the supplier's or another author's status on whether particular vulnerabilities affect a product. An SBOM by itself is neither a vulnerability list nor proof of build integrity.",
-   "trap": "Treating the SBOM as the vulnerability list is tempting because SBOMs are so often used for vulnerability matching.",
-   "hook": "SBOM says what's inside; VEX says whether it hurts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d1-g0129",
    "domain": 1,
    "topic": "Third-party and supply chain risk management",
@@ -3559,60 +3478,6 @@
    "explanation": "A change of ownership is a trigger event that can alter the risk profile, so reassessment is due diligence before deciding on further action. Waiting for the annual review leaves material changes unexamined.",
    "trap": "Waiting for the scheduled review is tempting because the contract and services appear unchanged on the day of the announcement.",
    "hook": "New owner, new look.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0133",
-   "domain": 1,
-   "topic": "Third-party and supply chain risk management",
-   "tags": [
-    "Third-party and supply chain risk management"
-   ],
-   "style": "Definition",
-   "stem": "Which approach BEST reflects how NIST SP 800-161 Rev. 1 expects cybersecurity supply chain risk management (C-SCRM) to be implemented?",
-   "options": [
-    "Assigned to the procurement function as a pre-award screening activity performed before contracts are signed",
-    "Integrated into risk management across the enterprise, mission and business process, and operational levels",
-    "Managed by the IT security team as a set of technical controls applied to systems once they are in production",
-    "Delegated to prime suppliers, who certify the security of their own downstream suppliers and subcontractors"
-   ],
-   "answer": 1,
-   "explanation": "The publication describes a multilevel, enterprise-wide approach that spans the system life cycle and involves many functions. Treating it as a procurement screening step misses risks that arise during development, operation and disposal.",
-   "trap": "The procurement-only option is tempting because supplier risk is most visible at the time of purchase.",
-   "hook": "Supply chain risk is everyone's job, at every level.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0134",
-   "domain": 1,
-   "topic": "Security control frameworks and control selection",
-   "tags": [
-    "Security control frameworks and control selection"
-   ],
-   "style": "Scenario",
-   "stem": "A security architect is selecting controls for a new federal system. It processes information rated moderate for confidentiality, high for integrity and low for availability under FIPS 199. Which NIST SP 800-53B security control baseline should be the starting point?",
-   "options": [
-    "The low baseline, then raised only where availability needs justify it",
-    "The moderate baseline, then supplemented with extra controls for integrity",
-    "A blended baseline that averages the three impact ratings into one level",
-    "The high baseline, then tailored to the system's risk and operating environment"
-   ],
-   "answer": 3,
-   "explanation": "FIPS 200 applies the high-water mark, so one high security objective makes this a high-impact system whose baseline is then tailored. Starting at moderate and adding integrity controls skips the required system categorization rule.",
-   "trap": "The moderate baseline with integrity additions is tempting because it sounds risk-based and economical, but it ignores the high-water mark.",
-   "hook": "The highest water mark sets the starting line.",
    "rationales": [
     null,
     null,
@@ -4594,60 +4459,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d1-g0171",
-   "domain": 1,
-   "topic": "Compliance auditing",
-   "tags": [
-    "Compliance auditing"
-   ],
-   "style": "Scenario",
-   "stem": "A vendor's SOC 2 Type 2 report has an unqualified opinion and lists several complementary user entity controls. What should the architect do FIRST with these controls?",
-   "options": [
-    "Record them as audit exceptions against the vendor in the risk register",
-    "Map them to internal controls and confirm each has an owner and is operating",
-    "Ask the vendor to take over their operation through a contract amendment",
-    "Accept them as covered because the service auditor issued an unqualified opinion"
-   ],
-   "answer": 1,
-   "explanation": "Complementary user entity controls are controls the customer is expected to operate for the vendor's control objectives to be met. The unqualified opinion assumes they are in place and does not test the customer's implementation.",
-   "trap": "Relying on the clean opinion is tempting, but that opinion does not cover the customer's side of the shared responsibility.",
-   "hook": "Their clean report still leaves you homework.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0172",
-   "domain": 1,
-   "topic": "Compliance auditing",
-   "tags": [
-    "Compliance auditing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes testing the design of a control from testing its operating effectiveness?",
-   "options": [
-    "Design testing applies to technical controls; operating testing applies to administrative and physical controls",
-    "Design testing is performed by internal auditors; operating testing is reserved for independent external auditors",
-    "Design testing measures residual risk in financial terms; operating testing measures inherent risk before controls",
-    "Design testing asks whether the control could meet its objective; operating testing asks whether it did so consistently"
-   ],
-   "answer": 3,
-   "explanation": "Design effectiveness concerns whether a properly operated control would satisfy the objective, while operating effectiveness requires evidence that it was performed as intended over time. The distinction does not depend on who tests or on the control type.",
-   "trap": "The internal versus external split is tempting because external reports often feature operating tests, but either kind of auditor can perform both.",
-   "hook": "Could it work, and did it work?",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d1-g0173",
    "domain": 1,
    "topic": "Compliance auditing",
@@ -4774,33 +4585,6 @@
    "explanation": "PCI DSS permits compensating controls when a legitimate documented constraint exists, provided they sufficiently mitigate the risk and are validated. Management risk acceptance alone does not make a PCI DSS requirement met.",
    "trap": "Senior management risk acceptance is tempting because it works for many internal risks, but it cannot override an external compliance obligation.",
    "hook": "Acceptance is not compliance; compensate and validate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0178",
-   "domain": 1,
-   "topic": "Compliance auditing",
-   "tags": [
-    "Compliance auditing"
-   ],
-   "style": "Definition",
-   "stem": "In an ISO/IEC 27001 information security management system, what is the PRIMARY purpose of the Statement of Applicability?",
-   "options": [
-    "To report internal audit findings and nonconformities to top management for review and corrective action",
-    "To list identified risks with their owners, treatment actions, target dates and residual risk ratings",
-    "To record the necessary controls, justify inclusions and Annex A exclusions, and note implementation status",
-    "To define the organizational boundaries, locations and interfaces that the management system will cover"
-   ],
-   "answer": 2,
-   "explanation": "The Statement of Applicability captures the necessary controls, why they are included, whether they are implemented, and why any Annex A controls are excluded. Boundaries and interfaces belong to the ISMS scope statement.",
-   "trap": "The scope definition is tempting because both seem to say what applies, but scope covers the organization while the Statement of Applicability covers controls.",
-   "hook": "Scope says where; SoA says which controls and why.",
    "rationales": [
     null,
     null,
@@ -5107,33 +4891,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d1-g0190",
-   "domain": 1,
-   "topic": "Business continuity",
-   "tags": [
-    "Business continuity"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the recovery point objective (RPO) from the recovery time objective (RTO) when selecting an architecture?",
-   "options": [
-    "RPO sets the total outage the business can survive, while RTO sets the effort needed to validate restored data",
-    "RPO drives how quickly service capability must be restored, while RTO drives how often data is copied or replicated",
-    "RPO drives how often data is copied or replicated, while RTO drives how quickly service capability must be restored",
-    "RPO applies to backups held at the primary site, while RTO applies to systems running at the alternate site"
-   ],
-   "answer": 2,
-   "explanation": "RPO expresses tolerable data loss measured in time, and RTO expresses the target time to restore. The total survivable outage is the maximum tolerable downtime, not the RPO.",
-   "trap": "The reversed definition is tempting because both are expressed in units of time and are easily swapped.",
-   "hook": "Point is data, time is downtime.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d1-g0191",
    "domain": 1,
    "topic": "Business continuity",
@@ -5206,33 +4963,6 @@
    "explanation": "A shared dependency inherits the criticality of what relies on it and must be recovered in time for those applications to function. Rating it on its own revenue would make the dependent objectives unachievable.",
    "trap": "Using its own revenue impact is tempting because it looks like faithful, objective use of BIA data.",
    "hook": "A dependency is as critical as its neediest dependent.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d1-g0194",
-   "domain": 1,
-   "topic": "Business continuity",
-   "tags": [
-    "Business continuity"
-   ],
-   "style": "Process",
-   "stem": "An organization wants evidence that its alternate site can process real workloads, but executives will not accept any planned interruption of production. Which test is MOST appropriate?",
-   "options": [
-    "Parallel test",
-    "Full interruption test",
-    "Structured walkthrough",
-    "Tabletop exercise"
-   ],
-   "answer": 0,
-   "explanation": "A parallel test runs recovery systems with representative processing while production continues, giving operational evidence without interruption. A tabletop exercise validates decisions and roles but does not show that the site can carry the workload.",
-   "trap": "The full interruption test is tempting because it gives the strongest proof, but it violates the stated constraint.",
-   "hook": "Run alongside, don't switch off.",
    "rationales": [
     null,
     null,
@@ -6043,33 +5773,6 @@
    "explanation": "A direct path into control systems can endanger human life, so safety impact must be understood and the architecture segmented before connectivity is allowed. Encryption protects data but does not stop an attacker from reaching the controllers.",
    "trap": "Encrypting the traffic is tempting because it sounds like strong security, but it addresses confidentiality while the main concern is safety and unauthorized access to control functions.",
    "hook": "In the plant, protect people first: zone it before you connect it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d2-g0015",
-   "domain": 2,
-   "topic": "Security architecture frameworks and reference models",
-   "tags": [
-    "Security architecture frameworks and reference models"
-   ],
-   "style": "Definition",
-   "stem": "In SABSA, what is the PRIMARY purpose of a Business Attributes Profile?",
-   "options": [
-    "To list the technical security products in use and map each one to the vendor features the business has licensed",
-    "To express business requirements as measurable attributes that security services can be traced to and tested against",
-    "To classify information assets by sensitivity so that handling and labeling rules can be applied consistently",
-    "To record the roles and access entitlements that each business user needs in order to perform assigned duties"
-   ],
-   "answer": 1,
-   "explanation": "Business attributes translate what the business values into a common, measurable vocabulary that provides traceability between business drivers and security design. Asset classification is useful but covers sensitivity only, not the wider set of business requirements.",
-   "trap": "Asset classification is tempting because both involve assigning descriptive labels to what the business cares about.",
-   "hook": "Attributes turn business wants into measurable security.",
    "rationales": [
     null,
     null,
@@ -8806,33 +8509,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d2-g0117",
-   "domain": 2,
-   "topic": "Secure software development lifecycle and DevSecOps integration",
-   "tags": [
-    "Secure software development lifecycle and DevSecOps integration"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes software composition analysis (SCA) from static application security testing (SAST)?",
-   "options": [
-    "SCA reviews the architecture for design flaws, while SAST verifies that the deployed configuration matches the baseline",
-    "SCA validates the integrity of build artifacts, while SAST confirms that released packages carry a trusted signature",
-    "SCA identifies known risks in third-party components, while SAST looks for weaknesses in code through non-running analysis",
-    "SCA tests the running application from outside, while SAST instruments the application to observe it during execution"
-   ],
-   "answer": 2,
-   "explanation": "SCA inventories dependencies and matches them to known vulnerabilities and license issues, whereas SAST analyzes source, bytecode or binaries without executing them. The option about outside testing and instrumentation describes DAST and IAST instead.",
-   "trap": "The outside-testing versus instrumentation choice sounds technical and familiar, but it describes DAST and IAST.",
-   "hook": "SCA checks what you borrowed; SAST checks what you wrote.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d2-g0118",
    "domain": 2,
    "topic": "Secure software development lifecycle and DevSecOps integration",
@@ -10939,33 +10615,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d2-g0196",
-   "domain": 2,
-   "topic": "Architecture for emerging technologies",
-   "tags": [
-    "Architecture for emerging technologies"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a data poisoning attack from an evasion attack against a machine learning system?",
-   "options": [
-    "Poisoning extracts sensitive training records; evasion copies the model through repeated queries",
-    "Poisoning crafts inputs to fool a deployed model; evasion corrupts training data to shape the model",
-    "Poisoning exhausts inference resources; evasion hides the attacker's queries from monitoring tools",
-    "Poisoning corrupts training data to shape the model; evasion crafts inputs to fool a deployed model"
-   ],
-   "answer": 3,
-   "explanation": "Poisoning acts on the learning process, while evasion manipulates inputs at inference time without changing the model. The reversed pairing uses the right concepts but attaches them to the wrong attacks.",
-   "trap": "The reversed definition is easy to pick when reading quickly because every phrase in it sounds correct.",
-   "hook": "Poison the lesson, evade the exam.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d2-g0197",
    "domain": 2,
    "topic": "Architecture for emerging technologies",
@@ -12370,33 +12019,6 @@
    "source": "generated"
   },
   {
-   "id": "issap-d3-g0029",
-   "domain": 3,
-   "topic": "Firewall",
-   "tags": [
-    "Firewall"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a stateful inspection firewall from a stateless packet filter?",
-   "options": [
-    "A stateful firewall tracks connection state and permits return traffic only when it matches an established session",
-    "A stateful firewall requires every packet to be matched against the full rule set, while a packet filter uses a session table",
-    "A stateful firewall inspects application-layer payloads for malware signatures, while a packet filter cannot",
-    "A stateful firewall only works with TCP, while a packet filter handles all protocols"
-   ],
-   "answer": 0,
-   "explanation": "Stateful firewalls maintain a state table so that return traffic is allowed only as part of a legitimate session, whereas stateless filters evaluate each packet in isolation. Payload inspection for malware is a next-generation or application-layer capability, not what defines statefulness.",
-   "trap": "Candidates choose the payload inspection answer because they conflate stateful with next-generation firewall features.",
-   "hook": "Stateful remembers the conversation; stateless judges each sentence alone.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issap-d3-g0030",
    "domain": 3,
    "topic": "Firewall",
@@ -12955,33 +12577,6 @@
    "explanation": "Enabled but unmanaged IPv6, including tunnels carried over IPv4, can create paths that bypass filtering and detection, so it should be explicitly controlled and monitored. Documenting and deferring accepts a readily treatable exposure without understanding or limiting it.",
    "trap": "Deferring until adoption is tempting because the business is not using IPv6, but the hosts already are capable of using it and so are attackers.",
    "hook": "Unused is not the same as disabled or defended.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d3-g0051",
-   "domain": 3,
-   "topic": "Firewall",
-   "tags": [
-    "Firewall"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a forward proxy from a reverse proxy in a perimeter architecture?",
-   "options": [
-    "A forward proxy acts on behalf of internal clients reaching external services, while a reverse proxy acts in front of servers receiving client requests",
-    "A forward proxy filters traffic only at the network layer, while a reverse proxy filters traffic only at the application layer of each connection",
-    "A forward proxy acts in front of servers receiving client requests, while a reverse proxy acts on behalf of internal clients reaching external services",
-    "A forward proxy inspects only the outbound half of a session, while a reverse proxy inspects only the inbound half of that same session"
-   ],
-   "answer": 0,
-   "explanation": "The distinction is whom the proxy represents: clients for a forward proxy and published servers for a reverse proxy. Swapping those roles is the most common error, and both types can handle traffic in both directions of a session.",
-   "trap": "The direction-of-traffic answer is tempting because the names suggest outbound versus inbound inspection, but each proxy processes both requests and responses.",
-   "hook": "Forward fronts the users; reverse fronts the servers.",
    "rationales": [
     null,
     null,
@@ -18922,33 +18517,6 @@
    "explanation": "Risk-based prioritization considers threat activity, business value and reachability, which severity alone does not capture. CVSS Base scores describe intrinsic severity and are not a measure of risk in a particular environment.",
    "trap": "Sorting by CVSS Base score is tempting because it is objective and automated, but it ignores whether the flaw is being exploited or matters to the business.",
    "hook": "Severity is not risk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d3-g0272",
-   "domain": 3,
-   "topic": "Vulnerability",
-   "tags": [
-    "Vulnerability"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the Exploit Prediction Scoring System (EPSS) from the Common Vulnerability Scoring System (CVSS) Base score?",
-   "options": [
-    "EPSS estimates the likelihood that a vulnerability will be exploited in the near term, while CVSS Base describes its intrinsic severity",
-    "EPSS lists vulnerabilities confirmed as exploited in the wild, while CVSS Base predicts which of them will be exploited next",
-    "EPSS describes the intrinsic severity of a vulnerability, while CVSS Base estimates the likelihood that it will be exploited soon",
-    "EPSS measures the business impact on a specific organization, while CVSS Base measures the likelihood of exploitation in the wild"
-   ],
-   "answer": 0,
-   "explanation": "EPSS produces a probability of exploitation activity over the next 30 days, whereas CVSS Base reflects characteristics of the flaw that do not change by environment. A list of confirmed exploited vulnerabilities describes a catalog such as CISA KEV, not EPSS.",
-   "trap": "Confusing EPSS with a known-exploited catalog is common because both relate to real-world exploitation, but one predicts and the other records.",
-   "hook": "EPSS asks how likely; CVSS asks how bad.",
    "rationales": [
     null,
     null,
@@ -25429,33 +24997,6 @@
    "explanation": "A signed JWT is only encoded, not encrypted, so anyone holding the token can read its claims; data minimization removes that exposure. TLS protects the token in transit but not on the device, in logs or at endpoints that receive it.",
    "trap": "Relying on TLS is tempting because the channel is encrypted, yet the claims are readable wherever the token comes to rest.",
    "hook": "Signed is not secret.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issap-d4-g0193",
-   "domain": 4,
-   "topic": "Session management and token security",
-   "tags": [
-    "Session management and token security"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a forged Kerberos service ticket (silver ticket) from a forged ticket-granting ticket (golden ticket)?",
-   "options": [
-    "A silver ticket uses the KRBTGT key and can obtain access to any service in the domain",
-    "A silver ticket uses a user's password hash to request a genuine ticket-granting ticket",
-    "A silver ticket uses a service account key and can be presented without contacting the KDC",
-    "A silver ticket is a captured genuine ticket that is cracked offline to reveal a password"
-   ],
-   "answer": 2,
-   "explanation": "A silver ticket is forged with a particular service's key and presented directly to that service, so its scope is narrower and the KDC may log nothing. Use of the KRBTGT key to reach services across the domain describes a golden ticket.",
-   "trap": "The KRBTGT option is tempting because candidates remember that both are forged tickets and swap which key produces which.",
-   "hook": "Silver serves one service; gold rules the domain.",
    "rationales": [
     null,
     null,

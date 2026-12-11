@@ -4621,33 +4621,6 @@
    "source": "generated"
   },
   {
-   "id": "cysa-d1-g0172",
-   "domain": 1,
-   "topic": "Common attack methods",
-   "tags": [
-    "Common attack methods"
-   ],
-   "style": "Scenario",
-   "stem": "A domain controller logs many Event ID 4769 requests from one standard user within two minutes, each for a different service account SPN and using ticket encryption type 0x17 (RC4). Which action BEST reduces the risk from this attack?",
-   "options": [
-    "Move services to group managed service accounts and require AES instead of RC4",
-    "Require SMB signing on all servers so that captured service tickets cannot be relayed",
-    "Reset the requesting user's password and shorten the domain account lockout threshold",
-    "Block inbound TCP 88 on domain controllers from all standard user workstation subnets"
-   ],
-   "answer": 0,
-   "explanation": "The pattern indicates Kerberoasting, where service tickets are cracked offline, so long automatically rotated gMSA passwords and AES encryption greatly reduce the chance of success. Lockout thresholds do nothing against offline cracking.",
-   "trap": "Resetting the requester's password and tightening lockout is tempting, but any authenticated domain user can request service tickets and the cracking never touches the domain.",
-   "hook": "Roasted tickets crack offline, so make service passwords uncrackable.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cysa-d1-g0173",
    "domain": 1,
    "topic": "Common attack methods",
@@ -12316,33 +12289,6 @@
    "source": "generated"
   },
   {
-   "id": "cysa-d2-g0117",
-   "domain": 2,
-   "topic": "Prioritization frameworks",
-   "tags": [
-    "Prioritization frameworks"
-   ],
-   "style": "Definition",
-   "stem": "Which CVSS metric group allows an organization to adjust a vulnerability score to reflect its own environment, such as the importance of the affected asset and existing compensating controls?",
-   "options": [
-    "Base metrics",
-    "Threat intelligence metrics",
-    "Environmental metrics",
-    "Temporal metrics"
-   ],
-   "answer": 2,
-   "explanation": "Environmental metrics let organizations modify scores using local factors like security requirements and modified base values. Temporal (threat in v4.0) metrics reflect exploit maturity and remediation status, not local asset context.",
-   "trap": "Candidates choose temporal metrics because they also modify the base score, but they capture time-varying exploit and fix status rather than organizational context.",
-   "hook": "Environmental = your environment.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cysa-d2-g0118",
    "domain": 2,
    "topic": "Prioritization frameworks",
@@ -12712,33 +12658,6 @@
    "explanation": "The attacker's site cannot read or guess a per-session token, so the forged request is rejected. HttpOnly only stops scripts from reading the cookie; the browser still sends it with the forged request.",
    "trap": "HttpOnly is tempting because the attack abuses the session cookie, but the attacker never needs to read it.",
    "hook": "CSRF rides the cookie; a token checks the rider.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cysa-d2-g0132",
-   "domain": 2,
-   "topic": "Common vulnerability classes",
-   "tags": [
-    "Common vulnerability classes"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement correctly distinguishes cross-site scripting (XSS) from cross-site request forgery (CSRF)?",
-   "options": [
-    "XSS runs attacker script in the site's origin; CSRF makes the browser send unwanted authenticated requests",
-    "XSS requires the victim to hold an active session; CSRF works even when the victim has never logged in",
-    "XSS injects commands into the back-end database; CSRF injects script into pages that other users view",
-    "XSS makes the browser send unwanted authenticated requests; CSRF runs attacker script in the site's origin"
-   ],
-   "answer": 0,
-   "explanation": "XSS abuses the user's trust in a site by executing code in its origin, while CSRF abuses the site's trust in the user's browser. CSRF generally depends on existing authentication, whereas XSS can execute without any session.",
-   "trap": "The reversed definition is tempting because both names begin with \"cross-site\" and both can result in actions taken as the victim.",
-   "hook": "XSS runs code; CSRF borrows identity.",
    "rationales": [
     null,
     null,
@@ -19795,33 +19714,6 @@
    "source": "generated"
   },
   {
-   "id": "cysa-d3-g0134",
-   "domain": 3,
-   "topic": "Chain of custody and evidence handling and legal hold",
-   "tags": [
-    "Chain of custody and evidence handling and legal hold"
-   ],
-   "style": "Comparison",
-   "stem": "How does a forensic (bit-stream) image differ from a logical copy of a user's files?",
-   "options": [
-    "The forensic image includes unallocated space and slack space, where deleted data may remain",
-    "The forensic image captures the contents of RAM, while the logical copy captures only the disk",
-    "The forensic image removes the need for hashing, while the logical copy must always be hashed",
-    "The forensic image collects only files changed since the incident, which reduces review time"
-   ],
-   "answer": 0,
-   "explanation": "A bit-stream image duplicates the media sector by sector, including areas the file system no longer references. It does not capture RAM, which requires a separate memory acquisition.",
-   "trap": "The RAM option is tempting because \"image\" is also used for memory dumps, but disk imaging does not collect volatile memory.",
-   "hook": "Bit-for-bit brings back the ghosts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cysa-d3-g0135",
    "domain": 3,
    "topic": "Chain of custody and evidence handling and legal hold",
@@ -24601,33 +24493,6 @@
    "source": "generated"
   },
   {
-   "id": "cysa-d4-g0072",
-   "domain": 4,
-   "topic": "Root cause analysis reports and incident documentation",
-   "tags": [
-    "Root cause analysis reports and incident documentation"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between a root cause and a contributing factor in an incident report?",
-   "options": [
-    "A root cause is the first event in the timeline; a contributing factor is the last",
-    "A root cause is always a technical flaw; a contributing factor is always human error",
-    "A root cause is the fundamental failure that, if corrected, would have prevented the incident; a contributing factor made it more likely or more severe",
-    "A root cause is the attacker's objective; a contributing factor is the malware family used"
-   ],
-   "answer": 2,
-   "explanation": "Root causes are the fundamental failures whose correction would prevent recurrence, while contributing factors worsen likelihood or impact without being sufficient alone. The first event in a timeline is often only the initial vector, not the underlying cause.",
-   "trap": "Equating root cause with the earliest event is tempting because chronology feels like causation, but the first event may be just a symptom.",
-   "hook": "Root cause prevents it; contributing factors worsen it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cysa-d4-g0073",
    "domain": 4,
    "topic": "Root cause analysis reports and incident documentation",
@@ -25807,33 +25672,6 @@
    "explanation": "A material change in exposure invalidates the assumptions behind an acceptance and triggers reassessment, whatever the review schedule. Waiting for the annual review leaves leadership relying on a rating that is no longer true.",
    "trap": "Honoring the approved acceptance until its review date is tempting because it was signed off properly.",
    "hook": "When the facts change, the acceptance expires.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cysa-d4-g0117",
-   "domain": 4,
-   "topic": "Risk management and risk response",
-   "tags": [
-    "Risk management and risk response"
-   ],
-   "style": "Calculation",
-   "stem": "A server has an asset value of $200,000. A specific incident is expected to damage 25% of that value and to occur once every five years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$10,000",
-    "$50,000",
-    "$40,000",
-    "$250,000"
-   ],
-   "answer": 0,
-   "explanation": "SLE is $200,000 x 0.25 = $50,000, and ARO is 1/5 = 0.2, so ALE is $10,000. The $50,000 figure is only the single loss expectancy.",
-   "trap": "$50,000 is tempting because candidates stop after calculating SLE and forget to apply the annual rate of occurrence.",
-   "hook": "ALE = SLE x ARO: one hit, times hits per year.",
    "rationales": [
     null,
     null,

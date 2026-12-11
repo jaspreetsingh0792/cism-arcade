@@ -3568,33 +3568,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d1-g0133",
-   "domain": 1,
-   "topic": "Business continuity and disaster recovery design in cloud",
-   "tags": [
-    "Business continuity and disaster recovery design in cloud"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the relationship between maximum tolerable downtime (MTD) and the recovery time objective (RTO)?",
-   "options": [
-    "RTO is the target for restoring service and must fall within the MTD",
-    "MTD and RTO are equivalent values expressed for different audiences",
-    "MTD is the target for restoring service and must fall within the RTO",
-    "RTO measures tolerable data loss, while MTD measures tolerable outage"
-   ],
-   "answer": 0,
-   "explanation": "MTD is the longest the business can survive the disruption, so the RTO must be shorter to leave room for activities such as validation and resuming operations. Tolerable data loss is measured by RPO, not RTO.",
-   "trap": "The data-loss option attracts candidates who confuse RTO with RPO.",
-   "hook": "MTD is the cliff; RTO stops you before the edge.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d1-g0134",
    "domain": 1,
    "topic": "Business continuity and disaster recovery design in cloud",
@@ -4432,33 +4405,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d1-g0165",
-   "domain": 1,
-   "topic": "Cloud security evaluation frameworks and certifications",
-   "tags": [
-    "Cloud security evaluation frameworks and certifications"
-   ],
-   "style": "Comparison",
-   "stem": "Which description BEST distinguishes a Protection Profile from a Security Target under the Common Criteria?",
-   "options": [
-    "A Protection Profile sets the assurance level achieved; a Security Target records the lab's test results",
-    "A Protection Profile covers the operating environment; a Security Target covers the vendor's development site",
-    "A Protection Profile states needs for a product category; a Security Target states claims for a specific product",
-    "A Protection Profile states claims for a specific product; a Security Target states needs for a product category"
-   ],
-   "answer": 2,
-   "explanation": "A Protection Profile is implementation-independent and expresses security requirements for a class of products, while a Security Target is specific to the Target of Evaluation. The reversed description swaps these roles.",
-   "trap": "The reversed definition catches candidates who remember both terms but not which one is implementation-independent.",
-   "hook": "Profile is the wish list; Target is the product's promise.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d1-g0166",
    "domain": 1,
    "topic": "Cloud security evaluation frameworks and certifications",
@@ -4477,33 +4423,6 @@
    "explanation": "An Evaluation Assurance Level measures the depth and rigor of evaluation against the claims in the Security Target, so the products may have claimed very different functions or environments. A higher EAL does not add security functions.",
    "trap": "Choosing the higher number feels safe because EAL looks like a security strength score.",
    "hook": "EAL measures how hard they looked, not how strong it is.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d1-g0167",
-   "domain": 1,
-   "topic": "Cloud security evaluation frameworks and certifications",
-   "tags": [
-    "Cloud security evaluation frameworks and certifications"
-   ],
-   "style": "Scenario",
-   "stem": "An organization needs a hardware security module that actively detects physical intrusion attempts and zeroizes keys in response, and that requires identity-based operator authentication. What is the MINIMUM FIPS 140-3 security level that meets this need?",
-   "options": [
-    "Security Level 2",
-    "Security Level 3",
-    "Security Level 1",
-    "Security Level 4"
-   ],
-   "answer": 1,
-   "explanation": "Level 3 introduces tamper detection and response along with identity-based authentication. Level 2 calls for tamper evidence and role-based authentication, while Level 4 goes further than the stated minimum.",
-   "trap": "Level 2 is tempting because it addresses physical tampering, but it centers on showing evidence of tampering rather than responding to it.",
-   "hook": "Two shows tampering; three fights back.",
    "rationales": [
     null,
     null,
@@ -6322,33 +6241,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d2-g0065",
-   "domain": 2,
-   "topic": "Data loss prevention",
-   "tags": [
-    "Data loss prevention"
-   ],
-   "style": "Judgment",
-   "stem": "Which metric would BEST demonstrate to senior management that a DLP program is reducing risk over time?",
-   "options": [
-    "The licensing cost per protected user",
-    "The total number of alerts generated per month",
-    "The number of DLP agents installed",
-    "A downward trend in confirmed sensitive data exposure incidents, reported alongside policy coverage and false positive rates"
-   ],
-   "answer": 3,
-   "explanation": "A decline in confirmed exposure incidents, read in the context of coverage and detection accuracy, shows whether risk is actually falling rather than simply going undetected. Raw alert counts can rise or fall for reasons unrelated to risk, and agent counts or licensing cost measure deployment and spend, not outcomes.",
-   "trap": "Alert volume looks like activity proof, but more alerts can indicate poor tuning rather than better protection.",
-   "hook": "Measure outcomes, not noise.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d2-g0066",
    "domain": 2,
    "topic": "Data loss prevention",
@@ -7456,33 +7348,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d2-g0107",
-   "domain": 2,
-   "topic": "Key management",
-   "tags": [
-    "Key management"
-   ],
-   "style": "Definition",
-   "stem": "Under NIST SP 800-57, how may a symmetric data encryption key in the deactivated state generally be used?",
-   "options": [
-    "For no cryptographic purpose, because the key material must be destroyed on entering this state",
-    "Only to process previously protected data, such as decrypting it, and not to protect new data",
-    "Both to protect new data and to decrypt old data until a replacement key has been distributed",
-    "Only to protect new data of low sensitivity, while a newer key handles all decryption requests"
-   ],
-   "answer": 1,
-   "explanation": "A deactivated key is no longer used to apply cryptographic protection but may still be used to process data it already protected. Saying it must be destroyed confuses deactivation with the destroyed state and could leave retained data unreadable.",
-   "trap": "Candidates often assume deactivated means destroyed, since both sound like the end of a key's life.",
-   "hook": "Deactivated keys can open, not lock.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d2-g0108",
    "domain": 2,
    "topic": "Key management",
@@ -7528,33 +7393,6 @@
    "explanation": "Tokenization sends only surrogate values to the provider, while the mapping to real PANs stays under the retailer's control. Dynamic masking hides digits on screen, but the full PAN is still stored in the SaaS environment.",
    "trap": "Dynamic masking is tempting because staff never see the full number, yet the provider still holds it.",
    "hook": "Token goes out, truth stays home.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d2-g0110",
-   "domain": 2,
-   "topic": "Tokenization",
-   "tags": [
-    "Tokenization"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes pseudonymized data from anonymized data under the GDPR?",
-   "options": [
-    "Pseudonymized data remains personal data because it can be re-linked using additional information held separately",
-    "Pseudonymized data falls outside the regulation once the additional information is encrypted and access-restricted",
-    "Anonymized data remains personal data because the organization must retain a means of restoring identities",
-    "Anonymized data and pseudonymized data are treated alike when direct identifiers have been removed from both"
-   ],
-   "answer": 0,
-   "explanation": "The GDPR treats pseudonymized data that can be attributed to a person using additional information as personal data, while truly anonymous information is outside its scope. Protecting the additional information reduces risk but does not by itself make the data anonymous to the controller.",
-   "trap": "Candidates often assume that locking away or encrypting the re-identification key removes the data from the regulation.",
-   "hook": "If you can reverse it, you still own the obligation.",
    "rationales": [
     null,
     null,
@@ -7834,33 +7672,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d2-g0121",
-   "domain": 2,
-   "topic": "Tokenization",
-   "tags": [
-    "Tokenization"
-   ],
-   "style": "Comparison",
-   "stem": "A security adviser is comparing encryption with vault-based tokenization using randomly generated tokens for a sensitive field stored in a cloud application. Which statement BEST describes the difference?",
-   "options": [
-    "A random token is a one-way hash of the original value, while ciphertext is a two-way transformation that preserves the original length",
-    "A random token has no mathematical relationship to the original value, while ciphertext can be reversed by anyone holding the right key",
-    "A random token can be reversed by anyone holding the right key, while ciphertext can be recovered only through a lookup in a secured vault",
-    "A random token removes all obligations to protect the original value, while ciphertext remains sensitive data wherever it is stored"
-   ],
-   "answer": 1,
-   "explanation": "A randomly generated token is only a reference, so recovering the original requires access to the vault mapping, whereas ciphertext is mathematically derived from the plaintext and can be decrypted with the key. Tokenization is not a one-way hash, because authorized detokenization returns the original value.",
-   "trap": "The claim that tokenization removes all protection obligations is tempting because it can reduce compliance scope, but the vault still holds the original data and must be protected.",
-   "hook": "Ciphertext needs a key; a random token needs the vault.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d2-g0122",
    "domain": 2,
    "topic": "Tokenization",
@@ -7926,7 +7737,7 @@
    "options": [
     "Require analysts to sign an updated acceptable use policy that prohibits inferring masked values through repeated queries",
     "Enable encryption at rest for the database, so that salary values are protected from anyone who is not specifically authorized",
-    "Change the masking rule to show a different placeholder format, so analysts cannot tell which values have been hidden from them",
+    "Change the masking rule to show a different masked format, so analysts cannot tell which values have been hidden from them",
     "Give analysts a dataset in which salaries are already masked or aggregated, and remove their direct access to the original column"
    ],
    "answer": 3,
@@ -9427,33 +9238,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d2-g0180",
-   "domain": 2,
-   "topic": "Data security and access controls",
-   "tags": [
-    "Data security and access controls"
-   ],
-   "style": "Scenario",
-   "stem": "An organization wants access to cloud-stored documents to depend on the user's department, the document's classification, device compliance and time of request, all evaluated when access is attempted. Which model BEST meets this need?",
-   "options": [
-    "Discretionary access control",
-    "Attribute-based access control",
-    "Role-based access control",
-    "Mandatory access control"
-   ],
-   "answer": 1,
-   "explanation": "ABAC evaluates subject, object, action and environment attributes against policy at request time. RBAC grants permissions through assigned roles and does not natively account for conditions such as device posture or time.",
-   "trap": "RBAC is tempting because department sounds like a role, but the other conditions are dynamic context that roles do not express well.",
-   "hook": "Roles say who you are; attributes also ask what, where and when.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d2-g0181",
    "domain": 2,
    "topic": "Data security and access controls",
@@ -9688,33 +9472,6 @@
    "explanation": "Fine-grained database controls do not automatically follow data once it is extracted, and a privileged account can export everything. Differences in encryption algorithms matter far less than the loss of authorization restrictions.",
    "trap": "The encryption difference is tempting because it sounds like a data protection gap, but encryption does not limit what an authorized file reader sees.",
    "hook": "Copy the data and you may leave the controls behind.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d2-g0190",
-   "domain": 2,
-   "topic": "Data security and access controls",
-   "tags": [
-    "Data security and access controls"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes role-based access control?",
-   "options": [
-    "Permissions are assigned to roles that reflect job functions, and users acquire them through role membership",
-    "Permissions are determined by comparing security labels on objects with the clearances of subjects",
-    "Permissions are computed at request time from characteristics of the subject, object and environment",
-    "Permissions are granted by each resource owner, who may extend access to other users at will"
-   ],
-   "answer": 0,
-   "explanation": "RBAC places roles between users and permissions, which simplifies provisioning and review. Evaluating subject, object and environment characteristics at request time describes ABAC.",
-   "trap": "The request-time evaluation statement attracts candidates who blur RBAC with ABAC because both can be driven by user information such as job function.",
-   "hook": "User to role, role to permission.",
    "rationales": [
     null,
     null,
@@ -12235,33 +11992,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d3-g0084",
-   "domain": 3,
-   "topic": "Identity and access management in cloud",
-   "tags": [
-    "Identity and access management in cloud"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes SAML 2.0 from OpenID Connect?",
-   "options": [
-    "SAML is designed for native mobile apps, while OpenID Connect is limited to browser-based enterprise portals",
-    "SAML requires shared passwords at each application, while OpenID Connect removes all trust relationships",
-    "SAML exchanges XML assertions, while OpenID Connect uses JSON Web Tokens on top of OAuth 2.0",
-    "SAML handles only authorization, while OpenID Connect handles only the provisioning of accounts"
-   ],
-   "answer": 2,
-   "explanation": "SAML 2.0 is XML-based, whereas OpenID Connect is an identity layer on OAuth 2.0 that conveys identity in JWT ID tokens. Neither is an account provisioning protocol, which is the role of standards such as SCIM.",
-   "trap": "The authorization-versus-provisioning option appeals to candidates who blur SAML, OIDC, OAuth and SCIM together.",
-   "hook": "SAML speaks XML; OIDC speaks JSON.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d3-g0085",
    "domain": 3,
    "topic": "Identity and access management in cloud",
@@ -13801,33 +13531,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d3-g0142",
-   "domain": 3,
-   "topic": "Disaster recovery and business continuity plan implementation",
-   "tags": [
-    "Disaster recovery and business continuity plan implementation"
-   ],
-   "style": "Calculation",
-   "stem": "A business process has a maximum tolerable downtime of 10 hours. After systems are restored, the business needs 3 hours to validate data and clear the backlog before normal operations resume. What is the longest acceptable recovery time objective for the supporting systems?",
-   "options": [
-    "7 hours",
-    "3 hours",
-    "13 hours",
-    "10 hours"
-   ],
-   "answer": 0,
-   "explanation": "Maximum tolerable downtime must cover both system recovery and work recovery time, so 10 minus 3 leaves at most 7 hours for the recovery time objective. A 10-hour objective ignores validation and backlog work and would breach the tolerable downtime.",
-   "trap": "Choosing 10 hours is tempting for those who treat recovery time objective and maximum tolerable downtime as the same thing.",
-   "hook": "RTO plus work recovery must fit inside MTD.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d3-g0143",
    "domain": 3,
    "topic": "Disaster recovery and business continuity plan implementation",
@@ -14368,33 +14071,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d3-g0163",
-   "domain": 3,
-   "topic": "Management plane security and cloud API protection",
-   "tags": [
-    "Management plane security and cloud API protection"
-   ],
-   "style": "Scenario",
-   "stem": "An organization is designing an emergency (break-glass) account for its cloud management plane in case the federated identity provider fails. Which design is BEST?",
-   "options": [
-    "A dormant local account without MFA so that no second device can delay recovery in a crisis",
-    "A federated account in the identity provider that is excluded from conditional access policies",
-    "A separate non-federated account with strong MFA, split custody of credentials and alerts on any use",
-    "A local administrator account whose password is known to all senior engineers for rapid access"
-   ],
-   "answer": 2,
-   "explanation": "Break-glass access must not depend on the failed component and needs compensating controls such as protected credentials and immediate alerting. A federated account, even with relaxed policies, is unusable when the identity provider is down.",
-   "trap": "The exempted federated account is tempting because it bypasses policy blocks, but it still relies on the identity provider.",
-   "hook": "Break glass must not depend on what broke.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d3-g0164",
    "domain": 3,
    "topic": "Management plane security and cloud API protection",
@@ -14683,33 +14359,6 @@
    "explanation": "Waterfall is sequential with limited feedback, so a missed requirement propagates through design and build before being found. It does allow security activities; they are simply tied to phases.",
    "trap": "Saying waterfall forbids security is tempting because it is seen as outdated, but security can be built into each phase.",
    "hook": "Late discovery, long rework.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d4-g0005",
-   "domain": 4,
-   "topic": "Secure software development lifecycle",
-   "tags": [
-    "Secure software development lifecycle"
-   ],
-   "style": "Comparison",
-   "stem": "Which comparison BEST distinguishes static application security testing (SAST) from dynamic application security testing (DAST)?",
-   "options": [
-    "SAST analyzes source or compiled code without running it, while DAST tests a running application from the outside",
-    "SAST tests a running application, while DAST analyzes source code at rest",
-    "SAST is performed only in production, while DAST is performed only during design",
-    "SAST requires user credentials, while DAST never does"
-   ],
-   "answer": 0,
-   "explanation": "SAST is a white-box analysis of code without execution and can run early, while DAST is a black-box test of a running application that finds runtime and configuration issues. The reversed definition is a common confusion.",
-   "trap": "Reversing the two definitions is tempting because 'static' and 'dynamic' are easy to mix up under pressure.",
-   "hook": "Static reads the code; dynamic pokes the app.",
    "rationales": [
     null,
     null,
@@ -15772,33 +15421,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d4-g0045",
-   "domain": 4,
-   "topic": "Application security testing",
-   "tags": [
-    "Application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a penetration test from a vulnerability scan of a cloud application?",
-   "options": [
-    "A penetration test is performed only from outside the network, while a scan is performed only from inside it",
-    "A penetration test attempts to exploit and chain weaknesses to show impact, while a scan mainly identifies potential weaknesses",
-    "A penetration test requires access to source code, while a scan examines only the application as it is running",
-    "A penetration test is automated and run on every build, while a scan is manual and run once a year"
-   ],
-   "answer": 1,
-   "explanation": "Penetration testing is goal-driven and uses human judgment to exploit and combine weaknesses, demonstrating real impact. Source code access is not required, since tests may be black, gray or white box.",
-   "trap": "The source code option tempts candidates who equate penetration testing with white-box testing.",
-   "hook": "Scans point at doors; pen testers walk through them.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d4-g0046",
    "domain": 4,
    "topic": "Application security testing",
@@ -15871,33 +15493,6 @@
    "explanation": "Risk-based triage of exploitability and exposure informs whether to mitigate, accept, or delay, which is the manager's first judgment step. Approving because the flaw is transitive ignores that transitive dependencies run with the same privileges as direct ones.",
    "trap": "Approving the release because the flaw is transitive is tempting since the team did not choose that component directly, but it executes in the product regardless.",
    "hook": "Triage before you act: reachable, exploitable, exposed?",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d4-g0049",
-   "domain": 4,
-   "topic": "Software composition analysis and supply chain security",
-   "tags": [
-    "Software composition analysis and supply chain security"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the primary purpose of a software bill of materials (SBOM)?",
-   "options": [
-    "A list of the developers and reviewers who approved each code change",
-    "A formal, machine-readable inventory of the components and dependencies that make up a software product",
-    "A contract clause that assigns liability to the software supplier for any component defects",
-    "A report of all vulnerabilities found by dynamic testing of a running application"
-   ],
-   "answer": 1,
-   "explanation": "An SBOM is a nested inventory of components, their versions and relationships, enabling vulnerability and license tracking. It is not a vulnerability report; it must be correlated with vulnerability data to be useful for risk decisions.",
-   "trap": "Many choose the vulnerability report because SBOMs are discussed alongside scanning, but an SBOM lists ingredients, not findings.",
-   "hook": "SBOM is the ingredient list, not the lab result.",
    "rationales": [
     null,
     null,
@@ -18121,33 +17716,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d4-g0132",
-   "domain": 4,
-   "topic": "Cloud application deployment and infrastructure as code security",
-   "tags": [
-    "Cloud application deployment and infrastructure as code security"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes configuration drift in an environment managed with infrastructure as code?",
-   "options": [
-    "The approved templates are revised in version control faster than reviewers can examine them",
-    "The provider changes its underlying hardware without informing customers of the cloud service",
-    "The running infrastructure no longer matches the state declared in the approved templates",
-    "The application code and its third-party libraries fall behind the latest available versions"
-   ],
-   "answer": 2,
-   "explanation": "Drift is divergence between actual and declared state, often caused by manual console changes. A backlog of template revisions is a change management problem, since nothing deployed has diverged from the approved state.",
-   "trap": "Outdated libraries sound like drift because something has fallen out of step, but that is dependency or patch management.",
-   "hook": "Drift: reality left the blueprint.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d4-g0133",
    "domain": 4,
    "topic": "Cloud application deployment and infrastructure as code security",
@@ -18544,33 +18112,6 @@
    "explanation": "Immutable deployment routes every change through the controlled image pipeline and removes the opportunity for drift to persist. Refreshing the image more often improves new instances but does nothing to stop changes on running ones.",
    "trap": "Rebuilding the image more often sounds like good hygiene, but the drift happens after deployment.",
    "hook": "Don't fix the server; replace it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d4-g0148",
-   "domain": 4,
-   "topic": "Application security assurance and validation",
-   "tags": [
-    "Application security assurance and validation"
-   ],
-   "style": "Comparison",
-   "stem": "What is the MOST important difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST is performed by human reviewers, while DAST is performed by automated tools",
-    "SAST analyzes code without executing it, while DAST probes the running application",
-    "SAST finds flaws in third-party libraries, while DAST finds flaws in custom code",
-    "SAST is used after release to production, while DAST is used only during coding"
-   ],
-   "answer": 1,
-   "explanation": "SAST inspects source, bytecode or binaries at rest, whereas DAST tests behavior from the outside at runtime. The library versus custom code split is wrong because identifying vulnerable third-party components is chiefly the role of software composition analysis.",
-   "trap": "The library versus custom code option tempts candidates who blur SAST with software composition analysis.",
-   "hook": "Static reads the recipe; dynamic tastes the dish.",
    "rationales": [
     null,
     null,
@@ -19354,33 +18895,6 @@
    "explanation": "Even urgent patches should be tested and deployed through change management, with an expedited or emergency path, so the fix does not cause outages. Deploying untested to all production risks availability, the very thing the business depends on.",
    "trap": "Deploying immediately to everything is tempting because the exploit is public, but skipping testing and change control creates its own outage risk.",
    "hook": "Fast is fine; untested is not.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d5-g0018",
-   "domain": 5,
-   "topic": "Patch management and vulnerability management",
-   "tags": [
-    "Patch management and vulnerability management"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between a vulnerability scan and a penetration test?",
-   "options": [
-    "A vulnerability scan identifies known weaknesses, usually with automated tools, while a penetration test attempts to exploit weaknesses to demonstrate real impact",
-    "A vulnerability scan exploits weaknesses to prove impact, while a penetration test only lists missing patches",
-    "A vulnerability scan is performed only by external parties and a penetration test only by internal staff",
-    "A vulnerability scan is always manual and a penetration test is always automated"
-   ],
-   "answer": 0,
-   "explanation": "Scans enumerate and report known weaknesses; penetration tests go further by actively exploiting them to show what an attacker could achieve. The reversed distractor confuses the depth of the two activities.",
-   "trap": "Candidates pick the reversed definition because 'testing' sounds like the lighter activity and 'scanning' sounds like active probing.",
-   "hook": "Scan finds, pen test proves.",
    "rationales": [
     null,
     null,
@@ -20956,33 +20470,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d5-g0077",
-   "domain": 5,
-   "topic": "Incident response lifecycle and forensics in cloud",
-   "tags": [
-    "Incident response lifecycle and forensics in cloud"
-   ],
-   "style": "Comparison",
-   "stem": "In the incident response lifecycle, which statement BEST distinguishes containment from eradication?",
-   "options": [
-    "Containment confirms that an event is an incident; eradication limits the spread and impact",
-    "Containment removes the cause from the environment; eradication restores services to normal use",
-    "Containment limits the spread and impact; eradication removes the cause from the environment",
-    "Containment preserves evidence for legal action; eradication documents lessons for the future"
-   ],
-   "answer": 2,
-   "explanation": "Containment stops the damage from growing, for example by isolating an instance, while eradication eliminates malware, rogue accounts or exploited weaknesses. Restoring services to normal use is recovery, not eradication.",
-   "trap": "The option pairing cause removal with containment is tempting because isolating a system can feel like the threat is gone.",
-   "hook": "Fence the fire, then put it out.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d5-g0078",
    "domain": 5,
    "topic": "Incident response lifecycle and forensics in cloud",
@@ -21469,33 +20956,6 @@
    "source": "generated"
   },
   {
-   "id": "ccsp-d5-g0096",
-   "domain": 5,
-   "topic": "Business continuity and disaster recovery operations and testing",
-   "tags": [
-    "Business continuity and disaster recovery operations and testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a parallel test from a full interruption test of a disaster recovery plan?",
-   "options": [
-    "A parallel test fails over all production traffic; a full interruption test runs recovery systems that receive no live workload",
-    "A parallel test runs recovery systems while production continues; a full interruption test halts production and relies on recovery",
-    "A parallel test walks through the plan in discussion; a full interruption test restores one selected system from backup",
-    "A parallel test is performed by the cloud provider; a full interruption test is performed solely by the cloud customer"
-   ],
-   "answer": 1,
-   "explanation": "A parallel test validates recovery capability without disrupting production, whereas a full interruption test shifts operations entirely and carries the highest risk. The discussion-based description actually refers to a tabletop or walkthrough exercise.",
-   "trap": "The option mentioning discussion and single-system restore is tempting because both are real testing activities, but neither defines these two test types.",
-   "hook": "Parallel runs beside; full interruption replaces.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccsp-d5-g0097",
    "domain": 5,
    "topic": "Business continuity and disaster recovery operations and testing",
@@ -21892,33 +21352,6 @@
    "explanation": "Strategic intelligence supports long-term, risk-based decisions by senior leadership. Operational intelligence helps defenders prepare for particular campaigns but is too narrow and short-lived for investment planning.",
    "trap": "Operational intelligence sounds business-relevant, yet it concerns specific attacks rather than long-range direction.",
    "hook": "Boards buy direction, not hashes.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d5-g0112",
-   "domain": 5,
-   "topic": "Security operations center",
-   "tags": [
-    "Security operations center"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between STIX and TAXII?",
-   "options": [
-    "STIX is a protocol for exchanging threat information; TAXII is a language for describing it",
-    "STIX is a language for describing threat information; TAXII is a protocol for exchanging it",
-    "STIX is a labeling scheme for limiting disclosure; TAXII is a format for forwarding logs",
-    "STIX is a catalog of adversary techniques; TAXII is a scoring system for vulnerabilities"
-   ],
-   "answer": 1,
-   "explanation": "STIX provides the structured representation of threat intelligence, while TAXII defines how it is transported over HTTPS. Reversing the two is the most common error.",
-   "trap": "The reversed definition is tempting because the two names are almost always mentioned together.",
-   "hook": "STIX is the letter, TAXII is the ride.",
    "rationales": [
     null,
     null,
@@ -25618,33 +25051,6 @@
    "explanation": "When treatment costs more than the expected loss and no legal obligation applies, documented acceptance by the owner is appropriate. Removing the item from the register hides a risk that still exists and should be monitored.",
    "trap": "Dropping the item from the register seems efficient once no control is planned, but accepted risks must stay visible.",
    "hook": "Accept on paper, with a name and a review date.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccsp-d6-g0080",
-   "domain": 6,
-   "topic": "Risk treatment and risk appetite",
-   "tags": [
-    "Risk treatment and risk appetite"
-   ],
-   "style": "Calculation",
-   "stem": "An asset is valued at $400,000, the exposure factor for a given threat is 25%, and the annualized rate of occurrence is 0.5. A proposed control costs $15,000 per year and would lower the rate of occurrence to 0.1. What is the annual net value of the control?",
-   "options": [
-    "$25,000",
-    "$40,000",
-    "$10,000",
-    "$35,000"
-   ],
-   "answer": 0,
-   "explanation": "SLE is $100,000, so ALE falls from $50,000 to $10,000, a $40,000 reduction, and subtracting the $15,000 control cost gives $25,000. The $40,000 figure omits the cost of the control.",
-   "trap": "$40,000 is tempting because it is the ALE reduction, calculated correctly but not net of the control's cost.",
-   "hook": "Value = ALE before minus ALE after minus cost.",
    "rationales": [
     null,
     null,

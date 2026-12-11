@@ -5755,33 +5755,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d1-g0214",
-   "domain": 1,
-   "topic": "IT policies",
-   "tags": [
-    "IT policies"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes a guideline from a standard?",
-   "options": [
-    "A guideline describes detailed task steps, while a standard describes management intent",
-    "A guideline provides recommended, discretionary advice, while a standard contains mandatory requirements",
-    "A guideline applies only externally, while a standard applies only internally",
-    "A guideline is approved by the board, while a standard is approved by IT staff"
-   ],
-   "answer": 1,
-   "explanation": "Guidelines are advisory and allow judgment; standards are mandatory. The step-by-step distinction describes procedures, not guidelines.",
-   "trap": "People mix guidelines with procedures because both offer practical how-to content.",
-   "hook": "Guidelines guide; standards bind.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d1-g0215",
    "domain": 1,
    "topic": "IT policies",
@@ -19282,33 +19255,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d3-g0165",
-   "domain": 3,
-   "topic": "Stage-gate reviews and investment funding decisions",
-   "tags": [
-    "Stage-gate reviews and investment funding decisions"
-   ],
-   "style": "Comparison",
-   "stem": "How does a stage-gate review differ from a post-implementation review in managing an IT-enabled investment?",
-   "options": [
-    "A stage-gate review informs whether to proceed, while a post-implementation review evaluates outcomes and lessons after delivery",
-    "A stage-gate review is owned by the project team, while a post-implementation review is owned solely by internal audit",
-    "A stage-gate review evaluates only technical readiness, while a post-implementation review evaluates only financial performance",
-    "A stage-gate review measures realized benefits, while a post-implementation review authorizes funding for the delivery stages"
-   ],
-   "answer": 0,
-   "explanation": "Stage gates are forward-looking decision points during the investment life cycle, whereas a post-implementation review assesses what was achieved and learned after delivery. Limiting either one to technical or financial matters misstates its scope.",
-   "trap": "The technical-versus-financial split is tempting because it sounds like a clean division, but both reviews consider business value.",
-   "hook": "Gates steer forward; post-reviews look back.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d3-g0166",
    "domain": 3,
    "topic": "Stage-gate reviews and investment funding decisions",
@@ -19822,33 +19768,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d3-g0185",
-   "domain": 3,
-   "topic": "Post-implementation reviews and benefits validation",
-   "tags": [
-    "Post-implementation reviews and benefits validation"
-   ],
-   "style": "Comparison",
-   "stem": "How does a post-implementation review focused on benefits realization PRIMARILY differ from a project closure review?",
-   "options": [
-    "It assesses whether project resources were released and contracts formally closed",
-    "It assesses whether technical defects were resolved before handover to operations",
-    "It assesses whether expected business outcomes are being achieved in operation",
-    "It assesses whether the project was delivered to its approved scope, budget and schedule"
-   ],
-   "answer": 2,
-   "explanation": "A benefits-focused review looks at business value after the solution has been in use long enough to produce results. Scope, budget and schedule performance measure delivery success, which does not guarantee value.",
-   "trap": "Scope, budget and schedule is tempting because many organizations wrongly treat on-time, on-budget delivery as proof of success.",
-   "hook": "Closure checks the build; the review checks the payoff.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d3-g0186",
    "domain": 3,
    "topic": "Post-implementation reviews and benefits validation",
@@ -20029,33 +19948,6 @@
    "explanation": "Valid benefits reporting requires separating the contribution of the investment from other changes affecting the same measure. System response time confirms technical performance but says nothing about what caused the business improvement.",
    "trap": "Checking technical response times is tempting because it is objective and easy to measure, but it does not validate the business benefit.",
    "hook": "Improvement is not the same as attribution.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgeit-d3-g0193",
-   "domain": 3,
-   "topic": "Post-implementation reviews and benefits validation",
-   "tags": [
-    "Post-implementation reviews and benefits validation"
-   ],
-   "style": "Definition",
-   "stem": "Who should be PRIMARILY accountable for ensuring that the business benefits of an IT-enabled investment are realized?",
-   "options": [
-    "The chief information officer of the enterprise",
-    "The business sponsor of the investment",
-    "The internal audit function that reviews results",
-    "The project manager who delivered the solution"
-   ],
-   "answer": 1,
-   "explanation": "The business sponsor owns the business case and has authority over the process and organizational changes that produce value. The project manager is accountable for delivering capability and usually moves on before benefits appear.",
-   "trap": "The chief information officer is tempting because the investment involves IT, but the value is created and owned in the business.",
-   "hook": "IT delivers capability; the business delivers benefits.",
    "rationales": [
     null,
     null,
@@ -22900,60 +22792,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d4-g0039",
-   "domain": 4,
-   "topic": "Qualitative and quantitative risk analysis and assessment",
-   "tags": [
-    "Qualitative and quantitative risk analysis and assessment"
-   ],
-   "style": "Calculation",
-   "stem": "An asset is valued at 400,000. A risk scenario has an exposure factor of 25% and is expected to occur twice per year. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "800,000",
-    "50,000",
-    "200,000",
-    "100,000"
-   ],
-   "answer": 2,
-   "explanation": "SLE = 400,000 x 0.25 = 100,000; ALE = SLE x ARO = 100,000 x 2 = 200,000. The value 100,000 is only the single loss expectancy and omits the frequency.",
-   "trap": "Candidates stop at the single loss expectancy of 100,000 and forget to multiply by annual rate of occurrence.",
-   "hook": "SLE is one hit; ALE is a year of hits.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgeit-d4-g0040",
-   "domain": 4,
-   "topic": "Qualitative and quantitative risk analysis and assessment",
-   "tags": [
-    "Qualitative and quantitative risk analysis and assessment"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes qualitative from quantitative risk analysis?",
-   "options": [
-    "Qualitative analysis is objective and repeatable, while quantitative analysis relies on expert opinion",
-    "Qualitative analysis uses descriptive ratings based on judgment, while quantitative analysis expresses risk in numerical or monetary terms",
-    "Qualitative analysis is used only for operational risk, while quantitative analysis is used only for financial risk",
-    "Qualitative analysis estimates frequency only, while quantitative analysis estimates impact only"
-   ],
-   "answer": 1,
-   "explanation": "The key difference is the form of the output: descriptive scales versus numeric or monetary values. The claim that qualitative is objective is wrong because it relies heavily on subjective judgment.",
-   "trap": "Candidates assume the numerical method is the only one that can be objective, or reverse the roles, because the terms sound similar to quality of evidence.",
-   "hook": "Qualitative labels it, quantitative prices it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d4-g0041",
    "domain": 4,
    "topic": "Qualitative and quantitative risk analysis and assessment",
@@ -23224,33 +23062,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d4-g0051",
-   "domain": 4,
-   "topic": "Qualitative and quantitative risk analysis and assessment",
-   "tags": [
-    "Qualitative and quantitative risk analysis and assessment"
-   ],
-   "style": "Calculation",
-   "stem": "A proposed control costs 60,000 per year to operate. It is expected to reduce the annualized loss expectancy of a risk scenario from 200,000 to 90,000. What is the net annual value of the control?",
-   "options": [
-    "30,000",
-    "110,000",
-    "140,000",
-    "50,000"
-   ],
-   "answer": 3,
-   "explanation": "Net value is the reduction in annualized loss expectancy (200,000 minus 90,000, or 110,000) less the 60,000 annual control cost, giving 50,000. The figure of 110,000 is only the gross risk reduction and ignores what the control costs.",
-   "trap": "Choosing 110,000 is tempting because it is the visible drop in expected loss, but the operating cost has not yet been deducted.",
-   "hook": "Loss avoided minus price paid.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d4-g0052",
    "domain": 4,
    "topic": "Qualitative and quantitative risk analysis and assessment",
@@ -23323,33 +23134,6 @@
    "explanation": "A shared dependency can cause several risks to materialize together, so aggregate exposure may exceed appetite even when each item does not. An assurance report informs control effectiveness but does not measure the enterprise's concentrated exposure.",
    "trap": "Requesting an assurance report is tempting because third-party risk suggests vendor due diligence, but it leaves the aggregation question unanswered.",
    "hook": "Many small risks, one shared thread, one big fall.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgeit-d4-g0055",
-   "domain": 4,
-   "topic": "Qualitative and quantitative risk analysis and assessment",
-   "tags": [
-    "Qualitative and quantitative risk analysis and assessment"
-   ],
-   "style": "Comparison",
-   "stem": "How does a top-down approach to developing risk scenarios differ from a bottom-up approach?",
-   "options": [
-    "Top-down addresses residual risk after controls, while bottom-up addresses inherent risk before controls",
-    "Top-down produces quantitative results, while bottom-up produces only qualitative ratings of each scenario",
-    "Top-down is performed by internal auditors, while bottom-up is performed by the board and executive team",
-    "Top-down starts from business objectives, while bottom-up starts from generic scenarios tailored to the enterprise"
-   ],
-   "answer": 3,
-   "explanation": "In ISACA guidance, top-down derives scenarios from business objectives and what could affect them, while bottom-up adapts a list of generic scenarios to the enterprise's situation; the two are complementary. Neither approach dictates whether the analysis is quantitative or qualitative.",
-   "trap": "The quantitative versus qualitative contrast is tempting because candidates often pair any two-way distinction with analysis method.",
-   "hook": "Top-down asks about goals; bottom-up adapts the list.",
    "rationales": [
     null,
     null,
@@ -25195,33 +24979,6 @@
    "source": "generated"
   },
   {
-   "id": "cgeit-d4-g0124",
-   "domain": 4,
-   "topic": "Business continuity",
-   "tags": [
-    "Business continuity"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a business continuity plan (BCP) from a disaster recovery plan (DRP)?",
-   "options": [
-    "A BCP addresses natural events, while a DRP addresses cyberattacks and other deliberate disruptions",
-    "A BCP sustains critical business activities during disruption, while a DRP restores supporting technology",
-    "A BCP is owned by the IT function, while a DRP is owned by the individual business process owners",
-    "A BCP applies after systems are restored, while a DRP applies from the moment a disruption begins"
-   ],
-   "answer": 1,
-   "explanation": "Business continuity covers keeping critical activities running at an acceptable level, and disaster recovery focuses on restoring IT systems and data in support of that. The distinction is one of scope, not the type of event that triggers the plan.",
-   "trap": "Splitting the plans by event type seems intuitive, but both can be activated by natural or deliberate causes.",
-   "hook": "BCP keeps the business going; DRP brings the tech back.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgeit-d4-g0125",
    "domain": 4,
    "topic": "Business continuity",
@@ -25861,33 +25618,6 @@
    "explanation": "The business process owner owns the risk of inappropriate access and can judge whether access is justified, while IT supplies data and executes changes. Making IT operations accountable separates the decision from those who understand the business need.",
    "trap": "Giving the control to IT operations is tempting because they administer the system and can produce the access lists.",
    "hook": "Whoever owns the risk owns the control.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgeit-d4-g0149",
-   "domain": 4,
-   "topic": "Internal control frameworks and control types",
-   "tags": [
-    "Internal control frameworks and control types"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the design effectiveness of a control from its operating effectiveness?",
-   "options": [
-    "Design concerns whether the control can meet its objective; operation concerns whether it works consistently as intended",
-    "Design concerns whether the control is documented in policy; operation concerns whether staff have been trained to perform it",
-    "Design concerns whether the control is automated; operation concerns whether the control is performed manually by staff",
-    "Design concerns whether the control is cost-justified; operation concerns whether it stays within its approved budget"
-   ],
-   "answer": 0,
-   "explanation": "Design effectiveness asks whether the control, if performed properly, would address the risk, and operating effectiveness asks whether it was actually performed that way over time. Documentation and training support a control but demonstrate neither on their own.",
-   "trap": "The documentation and training distinction is tempting because both are commonly requested as audit evidence.",
-   "hook": "Design: could it work? Operation: did it work?",
    "rationales": [
     null,
     null,

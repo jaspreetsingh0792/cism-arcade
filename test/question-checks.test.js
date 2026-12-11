@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   applyBaseline,
+  baselineDocument,
   checkQuestion,
   checkRepository,
   crossFindings,
@@ -131,6 +132,22 @@ test('the baseline hides a known pair and still fails a new pair', () => {
   const applied = applyBaseline([known, fresh], { entries: [{ ...known }] });
   assert.deepEqual(applied.fresh.map((item) => item.id), ['cism-d1-new']);
   assert.equal(applied.unused.length, 0);
+});
+
+test('refreshing the baseline keeps a reason only while the pair is still present', () => {
+  const known = {
+    check: 'near-duplicate',
+    file: 'data/questions.json',
+    id: 'cism-d1-a',
+    peerFile: 'data/exams/secplus.json',
+    peerId: 'secplus-d3-b',
+    message: 'similar'
+  };
+  const previous = { entries: [{ check: known.check, file: known.file, id: known.id, peerFile: known.peerFile, peerId: known.peerId, reason: 'Different figures.' }] };
+  const doc = baselineDocument([known], previous);
+  assert.equal(doc.entries[0].reason, 'Different figures.');
+  const dropped = baselineDocument([], previous);
+  assert.deepEqual(dropped.entries, []);
 });
 
 test('the checker module stays free of model calls', () => {

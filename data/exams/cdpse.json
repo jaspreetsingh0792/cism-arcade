@@ -5485,33 +5485,6 @@
    "source": "generated"
   },
   {
-   "id": "cdpse-d2-g0004",
-   "domain": 2,
-   "topic": "Data protection impact assessments",
-   "tags": [
-    "Data protection impact assessments"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the primary purpose of a data protection impact assessment?",
-   "options": [
-    "To verify that the organization's network and systems are free from technical vulnerabilities",
-    "To document the organization's financial exposure from a potential data breach",
-    "To identify and evaluate risks to individuals from a processing activity and determine measures to mitigate them",
-    "To obtain formal consent from data subjects before their data is collected"
-   ],
-   "answer": 2,
-   "explanation": "A DPIA focuses on risks to the rights and freedoms of individuals and on measures to address them. A vulnerability assessment looks at technical weaknesses, which is only one input and does not capture the full range of privacy harms.",
-   "trap": "A vulnerability-focused answer is tempting because security controls are part of mitigation, yet the DPIA is centered on harm to individuals, not only system weaknesses.",
-   "hook": "DPIA asks what could happen to people, not just to servers.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cdpse-d2-g0005",
    "domain": 2,
    "topic": "Data protection impact assessments",
@@ -9742,33 +9715,6 @@
    "explanation": "Addressing underlying process, control and governance failures, with ownership and follow-up, reduces the chance of repetition. Faster detection tooling may help but does not remove the cause.",
    "trap": "Buying a monitoring product is tempting because it is a visible and concrete response to show leadership.",
    "hook": "Fix the cause, not just the symptom.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cdpse-d2-g0162",
-   "domain": 2,
-   "topic": "Breach and privacy incident response",
-   "tags": [
-    "Breach and privacy incident response"
-   ],
-   "style": "Process",
-   "stem": "A controller subject to GDPR concludes that a minor personal data breach is unlikely to result in a risk to individuals and therefore will not notify the supervisory authority. What should the privacy professional ensure happens NEXT?",
-   "options": [
-    "Record the facts, effects, remedial action and rationale for not notifying in the internal breach record",
-    "Inform the affected individuals so that they can decide whether the authority should be notified",
-    "Close the ticket in the security queue, since breaches below the notification threshold need no privacy record",
-    "Send the supervisory authority a courtesy summary so that it can confirm the decision not to notify"
-   ],
-   "answer": 0,
-   "explanation": "GDPR Article 33(5) requires the controller to document all personal data breaches, including their effects and remedial action, so the authority can verify compliance; recording the reasoning supports accountability. Closing only a security ticket may not capture the required information or justify the decision.",
-   "trap": "Closing the security ticket is tempting because candidates assume that no notification means no documentation obligation.",
-   "hook": "Not reportable is still recordable.",
    "rationales": [
     null,
     null,
@@ -21982,33 +21928,6 @@
    "source": "generated"
   },
   {
-   "id": "cdpse-d4-g0205",
-   "domain": 4,
-   "topic": "Access control models and least privilege for personal data",
-   "tags": [
-    "Access control models and least privilege for personal data"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the primary difference between role-based access control (RBAC) and attribute-based access control (ABAC)?",
-   "options": [
-    "RBAC grants access based on assigned roles, while ABAC evaluates attributes of the user, resource, action and context at request time",
-    "RBAC requires user consent for each access, while ABAC does not",
-    "RBAC enforces access at the network layer, while ABAC enforces it only at the application layer",
-    "RBAC is used only for structured data, while ABAC is used only for unstructured data"
-   ],
-   "answer": 0,
-   "explanation": "RBAC ties permissions to roles, whereas ABAC makes dynamic decisions from attributes and policies. The data type and enforcement layer are not what distinguishes the models.",
-   "trap": "The data-type option is tempting because candidates associate rigid models with structured data, but both models apply to any resource.",
-   "hook": "RBAC asks who you are; ABAC asks the whole situation.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cdpse-d4-g0206",
    "domain": 4,
    "topic": "Access control models and least privilege for personal data",
@@ -22486,33 +22405,6 @@
    "explanation": "Separate roles require 6 × 5 × 3 = 90, while the hybrid model needs only the 6 functional roles because policies evaluate the other two factors. The figure of 14 wrongly adds the dimensions instead of multiplying them.",
    "trap": "Choosing 30 is tempting for candidates who multiply functions by countries and forget the sensitivity levels.",
    "hook": "Roles multiply; attributes absorb the multipliers.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cdpse-d4-g0224",
-   "domain": 4,
-   "topic": "Access control models and least privilege for personal data",
-   "tags": [
-    "Access control models and least privilege for personal data"
-   ],
-   "style": "Comparison",
-   "stem": "How does dynamic separation of duties differ from static separation of duties in role-based access control?",
-   "options": [
-    "It changes the permissions inside each role according to the user's location and device",
-    "It prevents a user from ever being assigned two roles that have been defined as conflicting",
-    "It lets a user hold conflicting roles but restricts activating them in the same session",
-    "It removes a user's roles automatically after a defined period without any recorded activity"
-   ],
-   "answer": 2,
-   "explanation": "Dynamic separation of duties constrains which roles can be active together, while static separation of duties blocks the conflicting assignment itself. The assignment ban is therefore the static form.",
-   "trap": "The assignment ban is tempting because it is the better-known form of separation of duties.",
-   "hook": "Static limits what you hold; dynamic limits what you use at once.",
    "rationales": [
     null,
     null,
@@ -24025,33 +23917,6 @@
    "explanation": "Refining rules with business context reduces false positives while keeping coverage of the risks that matter. Raising all thresholds indiscriminately can hide real disclosures.",
    "trap": "Raising thresholds is tempting because it cuts alert volume immediately.",
    "hook": "Tune with context, not with a volume knob.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cdpse-d4-g0281",
-   "domain": 4,
-   "topic": "Data loss prevention and monitoring technologies",
-   "tags": [
-    "Data loss prevention and monitoring technologies"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following would BEST demonstrate to senior management that a DLP program is reducing privacy risk?",
-   "options": [
-    "The percentage of company endpoints on which the latest DLP agent version is installed",
-    "The number of detection rules created and updated by the security team during the quarter",
-    "An upward trend in the total number of events detected and blocked by the tool each month",
-    "A downward trend in confirmed unauthorized disclosures of sensitive data, shown with monitoring coverage"
-   ],
-   "answer": 3,
-   "explanation": "Confirmed disclosures measure the risk outcome, and coverage shows whether a decline is real rather than due to reduced visibility. A rising block count may only reflect noisy rules or more activity.",
-   "trap": "Total blocked events looks impressive but measures tool activity rather than risk reduction.",
-   "hook": "Report outcomes, not noise.",
    "rationales": [
     null,
     null,

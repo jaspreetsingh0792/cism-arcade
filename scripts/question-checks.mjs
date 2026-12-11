@@ -618,17 +618,23 @@ export function formatReport({ questions, exams, findings, fresh, unused, baseli
   return lines.join('\n');
 }
 
-export function baselineDocument(findings) {
+export function baselineDocument(findings, previous = null) {
+  const reasons = new Map();
+  for (const entry of previous?.entries || []) {
+    if (typeof entry.reason === 'string' && entry.reason.trim()) reasons.set(findingKey(entry), entry.reason);
+  }
   const entries = findings.map((item) => {
     const entry = { check: item.check, file: item.file, id: item.id };
     if (item.peerFile) entry.peerFile = item.peerFile;
     if (item.peerId) entry.peerId = item.peerId;
+    const reason = reasons.get(findingKey(entry));
+    if (reason) entry.reason = reason;
     return entry;
   });
   entries.sort((a, b) => findingKey(a).localeCompare(findingKey(b)));
   return {
     version: 1,
-    description: 'Known failures in the published banks. The checker ignores a finding only when check, file, id, peerFile, and peerId all match an entry. Do not add an entry by hand to hide a new question. Refresh with: node scripts/check-questions.mjs --update-baseline',
+    description: 'Known failures in the published banks. The checker ignores a finding only when check, file, id, peerFile, and peerId all match an entry. A reason, when present, says why that pair was kept. Do not add an entry by hand to hide a new question. Refresh with: node scripts/check-questions.mjs --update-baseline',
     entries
   };
 }

@@ -4891,33 +4891,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d2-g0062",
-   "domain": 2,
-   "topic": "Software security metrics and key risk indicators",
-   "tags": [
-    "Software security metrics and key risk indicators"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a key risk indicator (KRI) from a key performance indicator (KPI) in a software security program?",
-   "options": [
-    "A KRI is collected only after a security incident occurs, while a KPI is collected only during the development phases",
-    "A KRI is always expressed in monetary terms, while a KPI is always expressed as a count or a percentage of activities",
-    "A KRI signals changing exposure that may exceed risk tolerance, while a KPI measures how well an activity meets its objectives",
-    "A KRI is owned exclusively by the development team, while a KPI is owned exclusively by senior management and auditors"
-   ],
-   "answer": 2,
-   "explanation": "KRIs give warning that risk is moving toward or past tolerance, whereas KPIs track the effectiveness or efficiency of processes against goals. The monetary distinction is wrong because either kind of indicator can be a count, ratio, time or currency value.",
-   "trap": "The monetary option attracts candidates who associate the word risk with quantitative loss calculations.",
-   "hook": "KPI: are we doing well? KRI: are we heading for trouble?",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d2-g0063",
    "domain": 2,
    "topic": "Software security metrics and key risk indicators",
@@ -5125,33 +5098,6 @@
    "explanation": "Training that matches the developer role and is driven by actual defect data addresses the skill gap causing the flaws. Repeating the general course more often only reinforces content that never taught developers how to prevent these flaws.",
    "trap": "More frequent general awareness training is tempting because repetition feels like diligence, but it does not build coding skill.",
    "hook": "Train the role, aim at the real bugs.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d2-g0071",
-   "domain": 2,
-   "topic": "Security training and awareness for development teams",
-   "tags": [
-    "Security training and awareness for development teams"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes security awareness from role-based security training for a development organization?",
-   "options": [
-    "Awareness is intended for non-technical staff only, while role-based training is intended for all technical staff instead",
-    "Awareness is a one-time onboarding activity, while role-based training is the recurring activity that replaces it afterward",
-    "Awareness measures employee competence through testing, while role-based training communicates policy without measuring it",
-    "Awareness focuses attention on security concerns, while role-based training builds the skills needed to perform specific job duties"
-   ],
-   "answer": 3,
-   "explanation": "Awareness aims to get people to recognize and care about security issues, whereas training develops job-specific capability. Awareness is not limited to non-technical staff, since developers, testers and architects need it too.",
-   "trap": "The non-technical versus technical split is tempting because awareness courses are often generic, but awareness applies to everyone.",
-   "hook": "Awareness says notice it; training says here's how to do it.",
    "rationales": [
     null,
     null,
@@ -8941,33 +8887,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d3-g0102",
-   "domain": 3,
-   "topic": "Privacy requirements and data retention",
-   "tags": [
-    "Privacy requirements and data retention"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes pseudonymized data from anonymized data under the GDPR?",
-   "options": [
-    "Pseudonymized data is used only in testing, while anonymized data is used only in production",
-    "Pseudonymized data can be re-linked using separately held information and remains personal data",
-    "Pseudonymized data is always encrypted, while anonymized data is always hashed with a salt",
-    "Pseudonymized data has had identifiers permanently destroyed and falls outside the regulation"
-   ],
-   "answer": 1,
-   "explanation": "The GDPR treats pseudonymized data as personal data because it can be attributed to a person using additional information. Effectively anonymized data, where individuals are no longer reasonably identifiable, falls outside the regulation.",
-   "trap": "Candidates often believe that removing or replacing names takes data out of scope, which confuses pseudonymization with anonymization.",
-   "hook": "If there is a way back, it is still personal.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d3-g0103",
    "domain": 3,
    "topic": "Privacy requirements and data retention",
@@ -9526,33 +9445,6 @@
    "explanation": "The recovery point objective is the point in time to which data must be recovered, so it expresses how much data loss is tolerable. A recovery time objective concerns how quickly the system must be restored, which the owner did not address.",
    "trap": "Recovery time objective is tempting because the statement mentions a duration and a system failure.",
    "hook": "RPO looks back at lost data; RTO looks ahead to restored service.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d3-g0124",
-   "domain": 3,
-   "topic": "Availability",
-   "tags": [
-    "Availability"
-   ],
-   "style": "Calculation",
-   "stem": "A business impact analysis sets a maximum tolerable downtime of 10 hours for a payment process. After systems are restored, staff need 3 hours to validate data and clear the backlog before normal business resumes. What is the longest acceptable recovery time objective for the system?",
-   "options": [
-    "3 hours",
-    "7 hours",
-    "13 hours",
-    "10 hours"
-   ],
-   "answer": 1,
-   "explanation": "System recovery time plus work recovery time must fit within the maximum tolerable downtime, so 10 minus 3 leaves at most 7 hours. A 10-hour objective would leave no room for validation and backlog work.",
-   "trap": "Choosing 10 hours is tempting because candidates equate the recovery time objective with the maximum tolerable downtime.",
-   "hook": "RTO plus work recovery must fit inside MTD.",
    "rationales": [
     null,
     null,
@@ -11452,33 +11344,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d4-g0065",
-   "domain": 4,
-   "topic": "Access control models",
-   "tags": [
-    "Access control models"
-   ],
-   "style": "Definition",
-   "stem": "In an attribute-based access control architecture, which component evaluates the applicable policies and attributes to render a permit or deny decision?",
-   "options": [
-    "Policy information point",
-    "Policy enforcement point",
-    "Policy administration point",
-    "Policy decision point"
-   ],
-   "answer": 3,
-   "explanation": "The policy decision point evaluates policies against attributes and returns the decision. The policy enforcement point intercepts the request and carries out that decision but does not make it.",
-   "trap": "The enforcement point is tempting because it is where access is visibly allowed or blocked.",
-   "hook": "PDP decides, PEP enforces, PIP informs, PAP authors.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d4-g0066",
    "domain": 4,
    "topic": "Access control models",
@@ -12361,33 +12226,6 @@
    "explanation": "Per-function least privilege limits the blast radius if any one function is compromised. Network restrictions help, but a compromised function would still hold every permission in the shared role.",
    "trap": "A private network feels like strong containment, yet it does not reduce what the function's identity is authorized to do.",
    "hook": "One function, one role, only what it needs.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d4-g0099",
-   "domain": 4,
-   "topic": "Secure cloud",
-   "tags": [
-    "Secure cloud"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the security difference between containers and traditional virtual machines?",
-   "options": [
-    "Containers each run their own guest kernel, while virtual machines share the kernel of the host system",
-    "Containers share the host operating system kernel, while each virtual machine runs its own guest kernel",
-    "Containers rely on hardware virtualization for isolation, while virtual machines rely on kernel namespaces",
-    "Containers prevent any access to the host by default, while virtual machines expose the host to guests"
-   ],
-   "answer": 1,
-   "explanation": "Because containers share a kernel, a kernel vulnerability can allow escape that affects the host and neighboring containers. The claim that containers block all host access is false, since privileged settings, host mounts and kernel flaws can all break isolation.",
-   "trap": "The idea that containers are sealed off from the host by default is tempting because the word container suggests a hard boundary.",
-   "hook": "Containers share the kernel; VMs bring their own.",
    "rationales": [
     null,
     null,
@@ -14926,33 +14764,6 @@
    "explanation": "Output encoding suited to the rendering context makes the browser treat review text as data rather than executable code. A denylist is easily bypassed through alternate tags, encodings and handlers.",
    "trap": "The input denylist is tempting because it directly targets the payload seen in testing, but attackers have many other ways to express script.",
    "hook": "Encode on the way out, for the place it lands.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d5-g0044",
-   "domain": 5,
-   "topic": "Cross-site scripting and cross-site request forgery defenses",
-   "tags": [
-    "Cross-site scripting and cross-site request forgery defenses"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes cross-site scripting (XSS) from cross-site request forgery (CSRF)?",
-   "options": [
-    "XSS runs attacker script in a trusted site's context; CSRF abuses the browser's automatic credentials to send unwanted requests",
-    "XSS targets the server's database through crafted input; CSRF targets the network path to intercept session traffic",
-    "XSS abuses the browser's automatic credentials to send unwanted requests; CSRF runs attacker script in a trusted site's context",
-    "XSS requires the victim to be authenticated to the site; CSRF works equally well against users with no session at all"
-   ],
-   "answer": 0,
-   "explanation": "XSS exploits the user's trust in a site by executing script in its origin, while classic CSRF exploits the site's trust in the user's browser. The reversed statement swaps these two mechanisms.",
-   "trap": "The reversed definition is tempting because it uses all the correct phrases but assigns them to the wrong attack.",
-   "hook": "XSS runs code; CSRF borrows your login.",
    "rationales": [
     null,
     null,
@@ -18013,33 +17824,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d6-g0018",
-   "domain": 6,
-   "topic": "Static application security testing",
-   "tags": [
-    "Static application security testing"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes static application security testing (SAST)?",
-   "options": [
-    "Sending crafted requests to a running application to observe how it responds",
-    "Instrumenting a running application to monitor data flow during functional tests",
-    "Analyzing source code, bytecode or binaries for vulnerabilities without executing the application",
-    "Scanning deployed hosts for missing operating system patches"
-   ],
-   "answer": 2,
-   "explanation": "SAST examines code artifacts without running them, so it can be applied early in development. Sending requests to a running application describes dynamic testing (DAST), which requires an executing system.",
-   "trap": "Testing a running application with crafted requests is tempting because it is the most familiar form of security testing, but it is DAST.",
-   "hook": "SAST reads the code; DAST pokes the app.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d6-g0019",
    "domain": 6,
    "topic": "Static application security testing",
@@ -18328,33 +18112,6 @@
    "explanation": "The control failure is unchecked self-approval, so suppression needs justification, separation of duties and traceability, including review of those already silenced. Banning suppression ignores that SAST produces legitimate false positives and would stall releases.",
    "trap": "Removing suppression altogether sounds the most secure, but it is unworkable and encourages teams to bypass the tool.",
    "hook": "No one silences their own alarm unchecked.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d6-g0030",
-   "domain": 6,
-   "topic": "Static application security testing",
-   "tags": [
-    "Static application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "How does static application security testing (SAST) differ PRIMARILY from software composition analysis (SCA)?",
-   "options": [
-    "SAST examines the running application from outside, while SCA examines the source code of the application from inside",
-    "SAST analyzes code for insecure patterns and data flows, while SCA identifies third-party components and their known vulnerabilities",
-    "SAST identifies licensing obligations in open-source packages, while SCA traces tainted input through custom program logic",
-    "SAST requires the application to be deployed to a test environment, while SCA requires instrumentation of the runtime"
-   ],
-   "answer": 1,
-   "explanation": "SAST looks for weaknesses in code without executing it, whereas SCA inventories dependencies and matches them to known vulnerabilities and license terms. The inside-versus-outside description contrasts SAST with dynamic testing, not with SCA.",
-   "trap": "The running-versus-source option is tempting because it recalls the familiar SAST and DAST comparison.",
-   "hook": "SAST reads your code; SCA checks your ingredients.",
    "rationales": [
     null,
     null,
@@ -18769,33 +18526,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d6-g0046",
-   "domain": 6,
-   "topic": "Interactive application security testing",
-   "tags": [
-    "Interactive application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes interactive application security testing (IAST) from runtime application self-protection (RASP)?",
-   "options": [
-    "IAST protects the production application from exploits, while RASP reports coding defects to developers before build",
-    "IAST mainly finds and reports flaws during testing, while RASP mainly detects and blocks attacks during operation",
-    "IAST filters traffic at the network perimeter, while RASP scans the application externally for known flaws",
-    "IAST analyzes source code without executing it, while RASP executes the code in an isolated test sandbox"
-   ],
-   "answer": 1,
-   "explanation": "Both can use instrumentation inside the application, but their primary purposes differ: IAST is for testing and RASP is for runtime defense. Describing IAST as the production protector reverses the two roles.",
-   "trap": "The reversed-roles option attracts candidates who know both use agents but have not tied each to its purpose.",
-   "hook": "IAST informs, RASP intervenes.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d6-g0047",
    "domain": 6,
    "topic": "Interactive application security testing",
@@ -19165,33 +18895,6 @@
    "explanation": "Copied or vendored code is not declared in manifests, so detection must examine the files and build artifacts themselves. Scanning the manifest more often only repeats the same blind spot.",
    "trap": "More frequent scanning is tempting because continuous testing is good practice, but frequency cannot fix a coverage gap.",
    "hook": "If it's not declared, fingerprint it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d6-g0061",
-   "domain": 6,
-   "topic": "Software composition analysis in testing",
-   "tags": [
-    "Software composition analysis in testing"
-   ],
-   "style": "Comparison",
-   "stem": "How does a Vulnerability Exploitability eXchange (VEX) document differ from a software bill of materials (SBOM)?",
-   "options": [
-    "VEX inventories the components a product contains, while an SBOM states whether each vulnerability is exploitable",
-    "VEX proves that a build artifact has not been tampered with, while an SBOM identifies who signed the release",
-    "VEX states whether a product is affected by specific vulnerabilities, while an SBOM inventories the components it contains",
-    "VEX records the license obligations of each component, while an SBOM records the severity score of each flaw"
-   ],
-   "answer": 2,
-   "explanation": "An SBOM is the ingredient list, and VEX adds status such as not affected, affected, fixed or under investigation for particular vulnerabilities. Integrity and signer identity come from digital signatures and attestations, not VEX.",
-   "trap": "The reversed definition is tempting because the two artifacts are usually exchanged together and their roles get swapped.",
-   "hook": "SBOM says what's inside; VEX says whether it hurts.",
    "rationales": [
     null,
     null,
@@ -20371,7 +20074,7 @@
    "style": "Process",
    "stem": "A team plans to run integration security tests that need realistic customer records. What is the BEST way to provide the test data?",
    "options": [
-    "Use a few simple placeholder records, since the content of test data has no bearing on security test results",
+    "Use a few simple made-up records, since the content of test data has no bearing on security test results",
     "Copy production records but restrict test environment access to testers who have signed confidentiality agreements",
     "Use synthetic or properly de-identified data that preserves the formats and relationships the tests require",
     "Copy current production records into the test environment and delete them as soon as the testing cycle ends"
@@ -21109,33 +20812,6 @@
    "explanation": "Masked or synthetic data meets the testing need while removing real sensitive values from a less controlled environment. Encryption at rest is weaker because testers and applications still see the real data once it is decrypted.",
    "trap": "Encrypting the copy is tempting because it sounds like strong protection, but it does nothing against authorized users and processes in test.",
    "hook": "Test needs realism, not real people.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d6-g0133",
-   "domain": 6,
-   "topic": "Test data management and protection of test environments",
-   "tags": [
-    "Test data management and protection of test environments"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes static data masking from dynamic data masking?",
-   "options": [
-    "Static masking permanently alters values in a data copy, while dynamic masking obscures results at query time and leaves stored data unchanged",
-    "Static masking hides fields from selected user roles at runtime, while dynamic masking generates entirely artificial records for testing",
-    "Static masking can be reversed with the original key, while dynamic masking irreversibly destroys the values held in the source database",
-    "Static masking applies only to data at rest in files, while dynamic masking applies only to data in transit between application tiers"
-   ],
-   "answer": 0,
-   "explanation": "Static masking produces a sanitized copy, whereas dynamic masking transforms output on the fly, so the real values remain in the underlying store. The distinction is not about data at rest versus in transit.",
-   "trap": "The at-rest versus in-transit option is tempting because \"static\" and \"dynamic\" sound like references to data states.",
-   "hook": "Static changes the copy; dynamic changes the view.",
    "rationales": [
     null,
     null,
@@ -23980,33 +23656,6 @@
    "source": "generated"
   },
   {
-   "id": "csslp-d7-g0099",
-   "domain": 7,
-   "topic": "Secure decommissioning",
-   "tags": [
-    "Secure decommissioning"
-   ],
-   "style": "Comparison",
-   "stem": "In NIST media sanitization guidance, what distinguishes Purge from Clear?",
-   "options": [
-    "Purge renders the media permanently unusable so that it cannot store data again",
-    "Purge makes data recovery infeasible even with state-of-the-art laboratory techniques",
-    "Purge removes file system pointers so that data is hidden from the operating system",
-    "Purge protects only against simple, non-invasive recovery through standard interfaces"
-   ],
-   "answer": 1,
-   "explanation": "Purge defends against laboratory-level recovery while potentially allowing the media to be reused. Rendering media unusable describes Destroy, and protection against simple non-invasive recovery describes Clear.",
-   "trap": "The unusable-media option is tempting because \"purge\" sounds like total physical elimination.",
-   "hook": "Clear beats the keyboard, Purge beats the lab, Destroy ends the media.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "csslp-d7-g0100",
    "domain": 7,
    "topic": "Secure decommissioning",
@@ -24403,33 +24052,6 @@
    "explanation": "A curated internal repository with scoped namespaces and pinned, verified versions ensures only approved artifacts are retrieved and prevents public packages from overriding internal names. Auto-selecting the newest version increases exposure to malicious or compromised releases.",
    "trap": "Popularity feels like a trust signal, but typosquatted and hijacked packages can quickly gain downloads.",
    "hook": "Pin it, verify it, and proxy it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d8-g0005",
-   "domain": 8,
-   "topic": "Supply chain risk management for software",
-   "tags": [
-    "Supply chain risk management for software"
-   ],
-   "style": "Comparison",
-   "stem": "Which comparison BEST distinguishes software composition analysis (SCA) from static application security testing (SAST)?",
-   "options": [
-    "SCA and SAST are the same technique applied at different stages of deployment",
-    "SCA analyzes running applications for flaws, while SAST inspects third-party component licenses",
-    "SCA detects flaws only in proprietary code, while SAST inspects only open-source libraries",
-    "SCA identifies known vulnerabilities and licenses in third-party components, while SAST analyzes the organization's own source code for flaws"
-   ],
-   "answer": 3,
-   "explanation": "SCA focuses on third-party and open-source components, matching them to known vulnerabilities and license terms, while SAST examines first-party code without executing it. Describing SCA as runtime analysis confuses it with dynamic testing.",
-   "trap": "Candidates swap the scopes because both tools scan code artifacts before release.",
-   "hook": "SCA checks what you borrowed; SAST checks what you wrote.",
    "rationales": [
     null,
     null,
@@ -25537,33 +25159,6 @@
    "explanation": "Obligations are enforceable when they are specific, verifiable, part of the agreement and tied to consequences. A promise to follow \"best practices\" is too vague to test or enforce.",
    "trap": "The best practices clause is tempting because it sounds comprehensive and future-proof, but nobody can objectively prove it was breached.",
    "hook": "If you can't measure it, you can't enforce it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "csslp-d8-g0047",
-   "domain": 8,
-   "topic": "Contractual security requirements and service level agreements",
-   "tags": [
-    "Contractual security requirements and service level agreements"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a service level agreement (SLA) from an operational level agreement (OLA)?",
-   "options": [
-    "An SLA is a nonbinding statement of intent between parties, while an OLA is the legally enforceable contract that follows it",
-    "An SLA covers security obligations of a service, while an OLA covers only the availability and performance obligations of it",
-    "An SLA defines service commitments to a customer, while an OLA defines how internal groups support one another to meet them",
-    "An SLA applies to services bought from cloud providers, while an OLA applies to software that is licensed and run on premises"
-   ],
-   "answer": 2,
-   "explanation": "An SLA sets measurable commitments between provider and customer, and an OLA sets the internal responsibilities that make those commitments achievable. Neither is divided by security versus availability.",
-   "trap": "Splitting them into security versus performance is tempting because many SLAs people have seen focus on uptime.",
-   "hook": "SLA faces the customer; OLA faces the colleagues.",
    "rationales": [
     null,
     null,

@@ -1030,33 +1030,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d1-g0039",
-   "domain": 1,
-   "topic": "Network devices and segmentation",
-   "tags": [
-    "Network devices and segmentation"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the advantage of microsegmentation over traditional VLAN-based segmentation?",
-   "options": [
-    "It removes the need for perimeter firewalls by encrypting all internal network traffic",
-    "It increases the number of broadcast domains without requiring any access policies",
-    "It replaces identity and access management by trusting traffic based on its location",
-    "It enforces policy between individual workloads, including those on the same subnet"
-   ],
-   "answer": 3,
-   "explanation": "Microsegmentation applies granular rules close to each workload, limiting lateral movement even among systems that share a subnet. It does not inherently encrypt traffic or make perimeter controls unnecessary.",
-   "trap": "The claim that it removes the need for perimeter firewalls is tempting because zero trust is often misread as abandoning the perimeter entirely.",
-   "hook": "VLANs divide neighborhoods; microsegmentation locks each door.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d1-g0040",
    "domain": 1,
    "topic": "Network devices and segmentation",
@@ -7132,33 +7105,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d2-g0015",
-   "domain": 2,
-   "topic": "Cybersecurity principles",
-   "tags": [
-    "Cybersecurity principles"
-   ],
-   "style": "Comparison",
-   "stem": "In the zero trust architecture described in NIST SP 800-207, how does a policy enforcement point differ from a policy decision point?",
-   "options": [
-    "The enforcement point allows or terminates connections, while the decision point determines whether access is granted",
-    "The enforcement point authenticates users once at the perimeter, while the decision point authorizes internal traffic",
-    "The enforcement point determines whether access is granted, while the decision point blocks or permits the traffic",
-    "The enforcement point writes the access policy, while the decision point records the resulting user activity"
-   ],
-   "answer": 0,
-   "explanation": "The policy decision point, made up of the policy engine and policy administrator, decides on access, and the policy enforcement point carries out that decision on the connection to the resource. Reversing the two roles confuses judgment with execution.",
-   "trap": "The reversed-roles option uses the right functions and is easy to pick if the two names are only half remembered.",
-   "hook": "The decision point judges; the enforcement point guards the door.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d2-g0016",
    "domain": 2,
    "topic": "Cybersecurity principles",
@@ -9076,33 +9022,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d2-g0087",
-   "domain": 2,
-   "topic": "Security frameworks and standards",
-   "tags": [
-    "Security frameworks and standards"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the relationship between ISO/IEC 27001 and ISO/IEC 27002?",
-   "options": [
-    "ISO/IEC 27001 sets certifiable ISMS requirements, while ISO/IEC 27002 gives guidance on controls",
-    "ISO/IEC 27001 applies to large enterprises, while ISO/IEC 27002 applies to smaller organizations",
-    "ISO/IEC 27001 gives guidance on controls, while ISO/IEC 27002 sets certifiable ISMS requirements",
-    "ISO/IEC 27001 addresses technical controls, while ISO/IEC 27002 addresses management controls"
-   ],
-   "answer": 0,
-   "explanation": "Organizations are certified against ISO/IEC 27001, and ISO/IEC 27002 supports it with implementation guidance for information security controls. The reversed description confuses the requirements standard with the guidance standard.",
-   "trap": "The reversed statement is tempting because both standards list the same controls and their numbers are easy to swap.",
-   "hook": "27001 says what you must do; 27002 helps with how.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d2-g0088",
    "domain": 2,
    "topic": "Security frameworks and standards",
@@ -10156,33 +10075,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d2-g0127",
-   "domain": 2,
-   "topic": "Business impact analysis and business continuity and disaster recovery",
-   "tags": [
-    "Business impact analysis and business continuity and disaster recovery"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a recovery point objective (RPO) from a recovery time objective (RTO)?",
-   "options": [
-    "RPO defines the minimum service level during recovery, while RTO defines the time required to return to the primary site",
-    "RPO defines the target time to restore a process or system, while RTO defines the tolerable data loss measured in time",
-    "RPO defines the tolerable data loss measured in time, while RTO defines the target time to restore a process or system",
-    "RPO defines the longest outage the business can survive, while RTO defines the time needed to verify restored data"
-   ],
-   "answer": 2,
-   "explanation": "RPO looks backward from the disruption to the last acceptable recovery point, which drives backup and replication frequency; RTO looks forward to when service must be restored. The reversed definition swaps these two.",
-   "trap": "The reversed definition is tempting because both terms are time values and are easily swapped under pressure.",
-   "hook": "Point is data lost; Time is downtime.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d2-g0128",
    "domain": 2,
    "topic": "Business impact analysis and business continuity and disaster recovery",
@@ -10471,33 +10363,6 @@
    "explanation": "If the disaster strikes just before an offsite copy completes, the last usable copy reflects data from one 6-hour interval plus the 2-hour transfer earlier. Six hours counts only the backup interval and ignores that an incomplete offsite copy cannot be used.",
    "trap": "Six hours is tempting because candidates equate worst-case data loss with backup frequency alone.",
    "hook": "A backup does not count until it has safely arrived.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d2-g0139",
-   "domain": 2,
-   "topic": "Business impact analysis and business continuity and disaster recovery",
-   "tags": [
-    "Business impact analysis and business continuity and disaster recovery"
-   ],
-   "style": "Definition",
-   "stem": "In business continuity planning, what does the minimum business continuity objective (MBCO) define?",
-   "options": [
-    "The minimum level of products or services that is acceptable to the organization during a disruption",
-    "The maximum period a process can be unavailable before the consequences become unacceptable to the organization",
-    "The point in time to which data must be restored so that processing can resume after a disruption",
-    "The target time within which a disrupted activity must be resumed following the declaration of an incident"
-   ],
-   "answer": 0,
-   "explanation": "The MBCO sets the minimum acceptable level of service or output while operating in a disrupted state. The maximum tolerable period of unavailability is about how long the organization can be without the process, not how much capacity it needs.",
-   "trap": "The maximum-unavailability definition is tempting because it also expresses a limit of business tolerance.",
-   "hook": "RTO says when; MBCO says how much.",
    "rationales": [
     null,
     null,
@@ -10957,33 +10822,6 @@
    "explanation": "Complementary user entity controls are those the service organization assumes its customers will operate for the control objectives or criteria to be met. An unqualified opinion on the provider does not show that the customer is performing its part.",
    "trap": "Relying on the clean opinion is tempting, but the opinion assumes the customer's controls are in place and does not test them.",
    "hook": "A clean vendor report still leaves you homework.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d2-g0157",
-   "domain": 2,
-   "topic": "Third-party and supply chain risk management",
-   "tags": [
-    "Third-party and supply chain risk management"
-   ],
-   "style": "Comparison",
-   "stem": "A software supplier provides both a software bill of materials (SBOM) and a Vulnerability Exploitability eXchange (VEX) document. What does the VEX document add?",
-   "options": [
-    "A cryptographic guarantee that the delivered software was not altered after the supplier's build process",
-    "The supplier's statement on whether the product is actually affected by particular known vulnerabilities",
-    "A complete inventory of the open-source and commercial components that were used to build the product",
-    "An independent auditor's opinion on the operating effectiveness of the supplier's development controls"
-   ],
-   "answer": 1,
-   "explanation": "VEX communicates the status of vulnerabilities in a product, such as not affected, affected, fixed or under investigation, which helps prioritize response. A component inventory is the role of the SBOM.",
-   "trap": "The component inventory option is tempting because SBOM and VEX are usually mentioned together and easily confused.",
-   "hook": "SBOM says what's inside; VEX says whether it hurts.",
    "rationales": [
     null,
     null,
@@ -11848,33 +11686,6 @@
    "explanation": "The activity may be legitimate, so the facts should be checked discreetly and handled through the defined process involving the appropriate functions, such as HR and legal. Disabling all accounts is premature without validation and may disrupt operations, tip off the person or harm an innocent employee.",
    "trap": "Disabling the accounts looks decisive and protective, but it acts on suspicion before the facts are established.",
    "hook": "Anomaly is not guilt: validate, then escalate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d2-g0190",
-   "domain": 2,
-   "topic": "Security awareness",
-   "tags": [
-    "Security awareness"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes security awareness from role-based security training?",
-   "options": [
-    "Awareness focuses attention on security for everyone, while role-based training builds skills for specific duties",
-    "Awareness addresses external attackers, while role-based training addresses threats that originate from insiders",
-    "Awareness is measured by technical examinations, while role-based training is measured by attendance records",
-    "Awareness is required only for new employees, while role-based training is required only for experienced employees"
-   ],
-   "answer": 0,
-   "explanation": "Awareness aims to help all personnel recognize security concerns and respond appropriately, whereas role-based training develops the competencies needed for particular responsibilities. The distinction rests on purpose and audience depth, not on length of service or the origin of threats.",
-   "trap": "The new-versus-experienced split is tempting because awareness is so strongly associated with onboarding.",
-   "hook": "Awareness is for all to notice; training is for roles to perform.",
    "rationales": [
     null,
     null,
@@ -14719,33 +14530,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d3-g0096",
-   "domain": 3,
-   "topic": "Web application attacks",
-   "tags": [
-    "Web application attacks"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes cross-site request forgery (CSRF) from cross-site scripting (XSS)?",
-   "options": [
-    "CSRF runs attacker script in the victim's browser, while XSS forges requests from the server to internal systems",
-    "CSRF requires the attacker to steal the session cookie first, while XSS requires valid administrator credentials",
-    "CSRF abuses a site's trust in the user's browser, while XSS runs attacker script in the context of a trusted site",
-    "CSRF targets the application database through crafted input, while XSS targets the web server's operating system"
-   ],
-   "answer": 2,
-   "explanation": "CSRF causes an authenticated browser to send an unwanted request that the site accepts, whereas XSS executes injected script under the site's origin. CSRF does not require stealing the cookie, because the browser attaches it automatically when cookie settings allow.",
-   "trap": "The option claiming CSRF needs a stolen cookie is tempting because CSRF is closely associated with sessions.",
-   "hook": "CSRF rides your session; XSS runs in your page.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d3-g0097",
    "domain": 3,
    "topic": "Web application attacks",
@@ -15250,33 +15034,6 @@
    "explanation": "The root cause is a process gap in onboarding log sources, so the best fix is a standard with ownership and a deadline that prevents recurrence. Replacing the platform addresses a tool that was not the cause, and manual reviews are unreliable and not scalable.",
    "trap": "Buying a better platform seems like a strong response, but the platform was never given the data, so the real weakness is governance of log onboarding.",
    "hook": "Fix the process gap, not the tool you already own.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d4-g0006",
-   "domain": 4,
-   "topic": "Incident response lifecycle and phases",
-   "tags": [
-    "Incident response lifecycle and phases"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes eradication from recovery in the incident response lifecycle?",
-   "options": [
-    "Eradication restores data from backups, while recovery removes malicious artifacts from systems",
-    "Eradication limits the spread of the incident, while recovery identifies the initial attack vector",
-    "Eradication removes the cause of the incident, such as malware or compromised accounts, while recovery returns systems to normal operation and verifies they are secure",
-    "Eradication occurs before detection, while recovery occurs after lessons learned"
-   ],
-   "answer": 2,
-   "explanation": "Eradication eliminates the threat and its footholds, and recovery brings cleaned systems back into production with monitoring to confirm that the threat is gone. The option that reverses the two definitions is wrong because restoring data is a recovery activity.",
-   "trap": "Reversing the two terms is tempting because restoring from backup also seems to remove the infection, but restoration belongs to recovery.",
-   "hook": "Eradicate the threat, then recover the service.",
    "rationales": [
     null,
     null,
@@ -17383,33 +17140,6 @@
    "explanation": "Evidential reliability depends on demonstrating that records have not been altered and that access to them was controlled. Normalization helps analysis but does not prove integrity, and the original raw records may still be needed.",
    "trap": "Normalization is tempting because consistent data makes investigations easier, but usability is not the same as trustworthiness.",
    "hook": "Evidence you cannot prove untouched is just a story.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d4-g0085",
-   "domain": 4,
-   "topic": "SIEM log collection",
-   "tags": [
-    "SIEM log collection"
-   ],
-   "style": "Calculation",
-   "stem": "A SIEM receives an average of 2,000 events per second, with an average stored event size of 500 bytes. Policy requires 90 days of searchable retention. Ignoring compression, indexing overhead and replication, approximately how much storage is required (using decimal units)?",
-   "options": [
-    "7.8 TB",
-    "86.4 TB",
-    "15.6 TB",
-    "2.6 TB"
-   ],
-   "answer": 0,
-   "explanation": "2,000 events x 500 bytes is 1 MB per second, or 86.4 GB per day, which over 90 days is about 7.8 TB. The figure 86.4 reflects the daily volume in GB, not the total in TB.",
-   "trap": "Choosing 86.4 is tempting because it appears midway through the calculation, but it is the daily volume in gigabytes.",
-   "hook": "Rate x size x seconds x days.",
    "rationales": [
     null,
     null,
@@ -21199,33 +20929,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d4-g0226",
-   "domain": 4,
-   "topic": "Containment",
-   "tags": [
-    "Containment"
-   ],
-   "style": "Judgment",
-   "stem": "Which factor is MOST important when selecting a containment strategy for an active incident?",
-   "options": [
-    "The extent to which the action follows the approach used during the most recent similar incident",
-    "The speed with which the technical team can implement the action using tools already deployed",
-    "The potential business impact of the incident weighed against the impact of the containment action",
-    "The likelihood that the action will reveal the identity and motives of the threat actor"
-   ],
-   "answer": 2,
-   "explanation": "Containment should reduce risk to an acceptable level without causing disproportionate harm to the business. Speed of implementation matters, but a fast action can disrupt critical services more than the incident itself.",
-   "trap": "Speed of implementation is tempting because containment is widely associated with acting quickly.",
-   "hook": "The cure must not cost more than the disease.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d4-g0227",
    "domain": 4,
    "topic": "Containment",
@@ -21676,33 +21379,6 @@
    "explanation": "Network isolation stops the data transfer while keeping the running instance available for collection of volatile and disk evidence. Terminating and redeploying stops the traffic but destroys evidence and may reintroduce the unknown weakness.",
    "trap": "Terminating and replacing the instance is tempting because cloud resources are disposable and redeployment is fast.",
    "hook": "Fence it off before you throw it away.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d4-g0244",
-   "domain": 4,
-   "topic": "Containment",
-   "tags": [
-    "Containment"
-   ],
-   "style": "Calculation",
-   "stem": "A business impact analysis sets a maximum tolerable downtime (MTD) of 24 hours for an order fulfillment process. After systems are restored, data validation and processing of the backlog require 6 hours. What is the LONGEST recovery time objective (RTO) that still meets the MTD?",
-   "options": [
-    "24 hours",
-    "18 hours",
-    "6 hours",
-    "30 hours"
-   ],
-   "answer": 1,
-   "explanation": "MTD must cover both system recovery (RTO) and work recovery time, so the RTO can be at most 24 minus 6, or 18 hours. An RTO of 24 hours would leave no time for validation and backlog processing before the limit is breached.",
-   "trap": "Choosing 24 hours is tempting because candidates often treat RTO and MTD as the same limit.",
-   "hook": "RTO plus work recovery must fit inside MTD.",
    "rationales": [
     null,
     null,
@@ -24736,33 +24412,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d5-g0017",
-   "domain": 5,
-   "topic": "Configuration management and system hardening baselines",
-   "tags": [
-    "Configuration management and system hardening baselines"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following is the PRIMARY purpose of a configuration management database (CMDB) in supporting system hardening?",
-   "options": [
-    "Storing user credentials for privileged accounts used to configure systems",
-    "Providing an accurate inventory of configuration items and their relationships so baselines and changes can be tracked and verified",
-    "Recording security events generated by systems for correlation and alerting",
-    "Replacing vulnerability scanning by identifying missing patches on each system"
-   ],
-   "answer": 1,
-   "explanation": "A CMDB maintains authoritative information on configuration items and relationships, enabling baseline tracking and change impact analysis. Event correlation is the role of a SIEM, not a CMDB.",
-   "trap": "Candidates pick the event recording option because both tools collect data about systems, but a SIEM handles events while a CMDB handles configuration items.",
-   "hook": "CMDB knows what you have; SIEM knows what happened.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d5-g0018",
    "domain": 5,
    "topic": "Configuration management and system hardening baselines",
@@ -25519,33 +25168,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d5-g0046",
-   "domain": 5,
-   "topic": "Endpoint protection and mobile device management",
-   "tags": [
-    "Endpoint protection and mobile device management"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST describes the primary advantage of endpoint detection and response (EDR) over traditional signature-based antivirus?",
-   "options": [
-    "Guaranteed blocking of all malware before execution",
-    "Continuous collection of endpoint telemetry that supports detection of unknown behaviors, investigation and response",
-    "Elimination of the need for patch management on endpoints",
-    "Reduced need for user security awareness training"
-   ],
-   "answer": 1,
-   "explanation": "EDR records endpoint activity and enables behavioral detection, investigation and containment, going beyond matching known signatures. It does not replace patching or guarantee prevention, so the claim of guaranteed blocking is wrong.",
-   "trap": "Guaranteed blocking is tempting because vendors market advanced tools as preventing everything, but no tool offers absolute prevention.",
-   "hook": "AV matches the known; EDR watches the behavior.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d5-g0047",
    "domain": 5,
    "topic": "Endpoint protection and mobile device management",
@@ -25591,33 +25213,6 @@
    "explanation": "Rapid remote lock or wipe limits the window in which data could be accessed, and the choice depends on the sensitivity of the data and whether the device is encrypted. Waiting extends exposure, which is the main risk of a lost device.",
    "trap": "Waiting to see whether the device turns up feels low-impact, but delay increases the chance of unauthorized access.",
    "hook": "Lost device: contain first, replace later.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d5-g0049",
-   "domain": 5,
-   "topic": "Endpoint protection and mobile device management",
-   "tags": [
-    "Endpoint protection and mobile device management"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes mobile device management (MDM) from mobile application management (MAM)?",
-   "options": [
-    "MDM applies only to laptops, while MAM applies only to smartphones",
-    "MDM manages network firewalls, while MAM manages email servers",
-    "MDM controls the device as a whole, while MAM controls and protects corporate applications and their data, often without managing the entire device",
-    "MDM is used only for corporate-owned devices, while MAM is used only for devices that are not connected to the internet"
-   ],
-   "answer": 2,
-   "explanation": "MDM enforces settings and policies at the device level, while MAM focuses on specific apps and their data, which makes it well suited to BYOD where full device control is not acceptable. The distractors invent platform or ownership restrictions that do not exist.",
-   "trap": "The option limiting MDM to corporate devices is tempting because MDM is common there, but MDM can also be applied to personal devices.",
-   "hook": "MDM manages the device; MAM manages the app.",
    "rationales": [
     null,
     null,
@@ -26221,33 +25816,6 @@
    "source": "generated"
   },
   {
-   "id": "ccoa-d5-g0072",
-   "domain": 5,
-   "topic": "Secure cloud configuration and CSPM",
-   "tags": [
-    "Secure cloud configuration and CSPM"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the primary purpose of cloud security posture management (CSPM)?",
-   "options": [
-    "Continuously assessing cloud resource configurations against policies and standards to identify risk",
-    "Protecting running virtual machines and containers by detecting malicious processes at runtime",
-    "Brokering user access to cloud applications and enforcing data protection policies on that traffic",
-    "Filtering inbound web requests to cloud applications to block injection and scripting attacks"
-   ],
-   "answer": 0,
-   "explanation": "CSPM focuses on continuous visibility into misconfigurations and compliance drift in cloud environments. Runtime protection of workloads is the role of a cloud workload protection platform (CWPP).",
-   "trap": "Runtime workload protection is often confused with CSPM because both are cloud security tools and are frequently bundled together.",
-   "hook": "CSPM checks the settings; CWPP guards the workload.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "ccoa-d5-g0073",
    "domain": 5,
    "topic": "Secure cloud configuration and CSPM",
@@ -26401,33 +25969,6 @@
    "explanation": "Automated changes to production can disrupt business services, so their use should be bounded by risk-based criteria, tested, reversible and accepted by system owners. Broad technical coverage does not show that reverting a given setting is safe for the business.",
    "trap": "Full remediation coverage is tempting because it appears to maximize risk reduction, but it ignores the risk of outages caused by the automation itself.",
    "hook": "Automate the fix only after agreeing the guardrails.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d5-g0079",
-   "domain": 5,
-   "topic": "Secure cloud configuration and CSPM",
-   "tags": [
-    "Secure cloud configuration and CSPM"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes cloud security posture management (CSPM) from a cloud workload protection platform (CWPP)?",
-   "options": [
-    "CSPM governs user access to SaaS applications, while CWPP filters inbound web application traffic",
-    "CSPM protects running workloads from malware, while CWPP audits account and service settings",
-    "CSPM assesses cloud resource configurations, while CWPP protects the workloads running on them",
-    "CSPM secures the provider's physical infrastructure, while CWPP secures the customer's data centers"
-   ],
-   "answer": 2,
-   "explanation": "CSPM focuses on misconfigurations and compliance across cloud services and accounts, whereas CWPP secures workloads such as virtual machines, containers and serverless functions, including at runtime. The reversed description swaps these two roles.",
-   "trap": "The reversed pairing is tempting because both tools are often bundled in one platform and their functions get blurred.",
-   "hook": "CSPM checks the settings; CWPP guards what runs.",
    "rationales": [
     null,
     null,
@@ -26752,33 +26293,6 @@
    "explanation": "Priority should reflect business risk, including asset criticality, exposure and evidence of active exploitation, not the severity score alone. A critical rating on an isolated test server generally represents less risk than an actively exploited flaw on a payment system.",
    "trap": "Fixing the critical-rated finding first is tempting because severity labels look like an objective priority order.",
    "hook": "Severity is not risk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "ccoa-d5-g0092",
-   "domain": 5,
-   "topic": "Vulnerability scanning and penetration testing",
-   "tags": [
-    "Vulnerability scanning and penetration testing"
-   ],
-   "style": "Scenario",
-   "stem": "During an authorized external penetration test, a tester finds evidence that a production server has already been compromised by an unknown party. What should the tester do FIRST?",
-   "options": [
-    "Remove the malicious files from the server to prevent the unknown party from causing further harm",
-    "Record the evidence thoroughly and include it as a critical finding in the final test report",
-    "Stop testing the affected system and notify the designated contact as set out in the rules of engagement",
-    "Continue testing the affected system to determine how far the unknown party has been able to reach"
-   ],
-   "answer": 2,
-   "explanation": "Signs of a real compromise require prompt escalation so incident response can take over, and further testing or cleanup could destroy evidence. Documenting it only in the final report delays the response while the attacker may still be active.",
-   "trap": "Recording it for the final report feels disciplined and within the tester's role, but it leaves a live incident unmanaged.",
-   "hook": "Real intruder: stop and call.",
    "rationales": [
     null,
     null,
