@@ -280,10 +280,20 @@ function git(args) {
   return result.stdout;
 }
 
-function bankAtRef(ref, file) {
-  const result = spawnSync('git', ['show', `${ref}:${file}`], { cwd: ROOT, encoding: 'utf8' });
+/** Exam banks are larger than spawnSync's 1MB default, which would otherwise look like a missing file and mark every question new. */
+export function readBankAtRef(ref, file) {
+  const result = spawnSync('git', ['show', `${ref}:${file}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024
+  });
+  if (result.error) throw result.error;
   if (result.status !== 0) return null;
   return JSON.parse(result.stdout);
+}
+
+function bankAtRef(ref, file) {
+  return readBankAtRef(ref, file);
 }
 
 function bankAtHead(file) {
