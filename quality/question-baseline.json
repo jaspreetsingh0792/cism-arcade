@@ -1,133 +1,7 @@
 {
   "version": 1,
-  "description": "Known failures in the published banks. The checker ignores a finding only when check, file, id, peerFile, and peerId all match an entry. Do not add an entry by hand to hide a new question. Refresh with: node scripts/check-questions.mjs --update-baseline",
+  "description": "Known failures in the published banks. The checker ignores a finding only when check, file, id, peerFile, and peerId all match an entry. A reason, when present, says why that pair was kept. Do not add an entry by hand to hide a new question. Refresh with: node scripts/check-questions.mjs --update-baseline",
   "entries": [
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d1-g0026",
-      "peerFile": "data/exams/aaism.json",
-      "peerId": "aaism-d1-g0038"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d1-g0029",
-      "peerFile": "data/exams/aaism.json",
-      "peerId": "aaism-d1-g0040"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d1-g0038",
-      "peerFile": "data/exams/cdpse.json",
-      "peerId": "cdpse-d3-g0038"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0064",
-      "peerFile": "data/exams/cgrc.json",
-      "peerId": "cgrc-d1-g0044"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0067",
-      "peerFile": "data/exams/cgeit.json",
-      "peerId": "cgeit-d1-g0077"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d4-g0039",
-      "peerFile": "data/exams/csslp.json",
-      "peerId": "csslp-d8-g0005"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d5-g0014",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0045"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d6-g0002",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d6-g0035"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cgrc.json",
-      "id": "cgrc-d1-g0034",
-      "peerFile": "data/exams/cissp.json",
-      "peerId": "cissp-d1-g0028"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cgrc.json",
-      "id": "cgrc-d6-g0025",
-      "peerFile": "data/exams/issap.json",
-      "peerId": "issap-d1-g0050"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cgrc.json",
-      "id": "cgrc-d6-g0025",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d1-g0039"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cisa.json",
-      "id": "cisa-d3-g0029",
-      "peerFile": "data/questions.json",
-      "peerId": "d1-090"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d1-g0039",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d6-g0028"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d4-g0032",
-      "peerFile": "data/exams/issep.json",
-      "peerId": "issep-d3-g0026"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/issap.json",
-      "id": "issap-d1-g0050",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d1-g0039"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/issap.json",
-      "id": "issap-d1-g0062",
-      "peerFile": "data/exams/issep.json",
-      "peerId": "issep-d2-g0026"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/issep.json",
-      "id": "issep-d1-g0045",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d1-g0009"
-    },
-    {
-      "check": "exact-duplicate",
-      "file": "data/exams/securityx.json",
-      "id": "securityx-d3-g0005",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d7-g0003"
-    },
     {
       "check": "explanation-copies-answer",
       "file": "data/questions.json",
@@ -145,458 +19,75 @@
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d1-g0028",
-      "peerFile": "data/exams/ccoa.json",
-      "peerId": "ccoa-d2-g0064"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d1-g0028",
-      "peerFile": "data/exams/cgrc.json",
-      "peerId": "cgrc-d1-g0044"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d1-g0028",
-      "peerFile": "data/exams/cisa.json",
-      "peerId": "cisa-d5-g0004"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/aaia.json",
-      "id": "aaia-d2-g0062",
-      "peerFile": "data/exams/aaism.json",
-      "peerId": "aaism-d3-g0086"
-    },
-    {
-      "check": "near-duplicate",
       "file": "data/exams/aaism.json",
-      "id": "aaism-d1-g0110",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d2-g0141"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/aaism.json",
-      "id": "aaism-d2-g0028",
+      "id": "aaism-d2-g0060",
       "peerFile": "data/exams/cgeit.json",
-      "peerId": "cgeit-d4-g0043"
+      "peerId": "cgeit-d4-g0062",
+      "reason": "Same formula, different problem. AAISM reduces a 200,000 ALE by 70 percent at a cost of 60,000 (answer 80,000). CGEIT reduces the ALE to 90,000 at the same cost (answer 50,000)."
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/aaism.json",
-      "id": "aaism-d2-g0037",
-      "peerFile": "data/exams/cdpse.json",
-      "peerId": "cdpse-d2-g0004"
+      "file": "data/exams/ccoa.json",
+      "id": "ccoa-d1-g0143",
+      "peerFile": "data/exams/ccsp.json",
+      "peerId": "ccsp-d1-g0067",
+      "reason": "Different step in the same kind of review. CCOA asks what the analyst does next after the SOC 2 report arrives. CCSP asks what the manager does first before relying on it."
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d1-g0051",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d3-g0038"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d1-g0051",
+      "file": "data/exams/ccoa.json",
+      "id": "ccoa-d2-g0024",
       "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0013"
+      "peerId": "sscp-d3-g0005",
+      "reason": "Same ALE formula with different inputs. CCOA uses an asset of 400,000 (answer 200,000). SSCP uses an asset of 200,000 (answer 100,000)."
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d1-g0051",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d2-g0038"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d2-g0026",
-      "peerFile": "data/exams/cissp.json",
-      "peerId": "cissp-d2-g0011"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d3-g0041",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d2-g0004"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d4-g0002",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d6-g0007"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d4-g0042",
-      "peerFile": "data/exams/ccoa.json",
-      "peerId": "ccoa-d1-g0021"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d5-g0005",
-      "peerFile": "data/exams/ccoa.json",
-      "peerId": "ccoa-d4-g0006"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d5-g0005",
+      "file": "data/exams/ccsp.json",
+      "id": "ccsp-d5-g0149",
       "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d4-g0022"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d5-g0014",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d4-g0025"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cc.json",
-      "id": "cc-d5-g0030",
-      "peerFile": "data/exams/cysa.json",
-      "peerId": "cysa-d3-g0062"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0004",
-      "peerFile": "data/exams/cissp.json",
-      "peerId": "cissp-d3-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0017",
-      "peerFile": "data/exams/cgeit.json",
-      "peerId": "cgeit-d4-g0026"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0017",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0037",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0036"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d2-g0064",
-      "peerFile": "data/exams/cisa.json",
-      "peerId": "cisa-d5-g0004"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d4-g0006",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d4-g0022"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d5-g0014",
-      "peerFile": "data/exams/cisa.json",
-      "peerId": "cisa-d4-g0002"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d5-g0028",
-      "peerFile": "data/exams/issap.json",
-      "peerId": "issap-d3-g0014"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccoa.json",
-      "id": "ccoa-d5-g0034",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d3-g0122"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d4-g0005",
-      "peerFile": "data/exams/issep.json",
-      "peerId": "issep-d4-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d4-g0005",
-      "peerFile": "data/exams/issep.json",
-      "peerId": "issep-d4-g0050"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d4-g0005",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/ccsp.json",
-      "id": "ccsp-d4-g0005",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
+      "peerId": "securityx-d1-g0155",
+      "reason": "Both are series availability, with different inputs. CCSP multiplies two published availability figures. SecurityX derives availability from MTBF and MTTR. The answers are not the same."
     },
     {
       "check": "near-duplicate",
       "file": "data/exams/cgeit.json",
-      "id": "cgeit-d4-g0026",
-      "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cgeit.json",
-      "id": "cgeit-d4-g0027",
-      "peerFile": "data/exams/issap.json",
-      "peerId": "issap-d1-g0038"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cgeit.json",
-      "id": "cgeit-d4-g0027",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d3-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cgeit.json",
-      "id": "cgeit-d4-g0043",
+      "id": "cgeit-d4-g0062",
       "peerFile": "data/exams/crisc.json",
-      "peerId": "crisc-d3-g0007"
+      "peerId": "crisc-d3-g0007",
+      "reason": "CGEIT asks for the net benefit of one control. CRISC adds an insurance option and asks which response is justified. Different decision, different figures."
     },
     {
       "check": "near-duplicate",
       "file": "data/exams/cgeit.json",
-      "id": "cgeit-d4-g0043",
+      "id": "cgeit-d4-g0062",
       "peerFile": "data/questions.json",
-      "peerId": "cism-d2-g0088"
+      "peerId": "cism-d2-g0109",
+      "reason": "Same net-benefit formula, different inputs: 200,000 / 60,000 / 90,000 versus 400,000 / 150,000 / 200,000."
     },
     {
       "check": "near-duplicate",
       "file": "data/exams/cgrc.json",
-      "id": "cgrc-d1-g0044",
-      "peerFile": "data/exams/cisa.json",
-      "peerId": "cisa-d5-g0004"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cgrc.json",
-      "id": "cgrc-d2-g0021",
-      "peerFile": "data/exams/cisa.json",
-      "peerId": "cisa-d5-g0014"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cisa.json",
-      "id": "cisa-d2-g0052",
-      "peerFile": "data/exams/crisc.json",
-      "peerId": "crisc-d2-g0041"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cisa.json",
-      "id": "cisa-d5-g0041",
-      "peerFile": "data/exams/crisc.json",
-      "peerId": "crisc-d4-g0020"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cisa.json",
-      "id": "cisa-d5-g0041",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d3-g0034"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d1-g0014",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d1-g0014"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d2-g0002",
-      "peerFile": "data/exams/issap.json",
-      "peerId": "issap-d2-g0051"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d4-g0034",
-      "peerFile": "data/exams/secplus.json",
-      "peerId": "secplus-d3-g0055"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d4-g0034",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d2-g0016"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d6-g0014",
-      "peerFile": "data/exams/cysa.json",
-      "peerId": "cysa-d2-g0071"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d8-g0014",
-      "peerFile": "data/exams/csslp.json",
-      "peerId": "csslp-d6-g0014"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d8-g0014",
-      "peerFile": "data/exams/issep.json",
-      "peerId": "issep-d4-g0027"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cissp.json",
-      "id": "cissp-d8-g0014",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/crisc.json",
-      "id": "crisc-d2-g0054",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d3-g0019"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/crisc.json",
-      "id": "crisc-d4-g0070",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d3-g0105"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cysa.json",
-      "id": "cysa-d2-g0040",
-      "peerFile": "data/exams/pentest.json",
-      "peerId": "pentest-d3-g0026"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/cysa.json",
-      "id": "cysa-d4-g0052",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d4-g0131"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issap.json",
-      "id": "issap-d1-g0038",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d3-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issap.json",
-      "id": "issap-d2-g0034",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d2-g0023"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issep.json",
-      "id": "issep-d4-g0005",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0005"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issep.json",
-      "id": "issep-d4-g0005",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issep.json",
-      "id": "issep-d4-g0027",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issep.json",
-      "id": "issep-d4-g0050",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issmp.json",
-      "id": "issmp-d1-g0018",
-      "peerFile": "data/questions.json",
-      "peerId": "cism-d3-g0008"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issmp.json",
-      "id": "issmp-d2-g0005",
-      "peerFile": "data/exams/issmp.json",
-      "peerId": "issmp-d2-g0039"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/issmp.json",
-      "id": "issmp-d3-g0038",
+      "id": "cgrc-d6-g0065",
       "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d3-g0013"
+      "peerId": "sscp-d1-g0154",
+      "reason": "Related control-mapping items kept so each bank stands alone. CGRC starts from duplicate remediation tasks. SSCP asks for the general approach, and the keyed answers are not the same sentence."
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/pentest.json",
-      "id": "pentest-d3-g0039",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d4-g0043"
+      "file": "data/exams/cissp.json",
+      "id": "cissp-d1-g0135",
+      "peerFile": "data/questions.json",
+      "peerId": "cism-d3-g0096",
+      "reason": "Same net-value formula, different inputs. CISSP reduces an ALE of 80,000 to 20,000 at a cost of 45,000 (answer 15,000). CISM reduces an ALE of 400,000 to 100,000 at a cost of 120,000 (answer 180,000)."
     },
     {
       "check": "near-duplicate",
-      "file": "data/exams/secplus.json",
-      "id": "secplus-d3-g0055",
-      "peerFile": "data/exams/securityx.json",
-      "peerId": "securityx-d2-g0016"
-    },
-    {
-      "check": "near-duplicate",
-      "file": "data/exams/secplus.json",
-      "id": "secplus-d4-g0100",
+      "file": "data/exams/issmp.json",
+      "id": "issmp-d6-g0074",
       "peerFile": "data/exams/sscp.json",
-      "peerId": "sscp-d2-g0032"
+      "peerId": "sscp-d1-g0154",
+      "reason": "Related, not the same item. ISSMP is about repeated evidence requests and testing a shared control once. SSCP is about closing the gaps that belong to each regulation."
     },
     {
       "check": "short-explanation",

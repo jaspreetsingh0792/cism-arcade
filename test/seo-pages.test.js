@@ -87,12 +87,24 @@ test('daily pages are static HTML with absolute canonicals', () => {
   assert.match(day, /A newly appointed CISO finds that business units do not follow security policies consistently/);
   assert.match(day, /Show the answer/);
   assert.match(day, /Not affiliated with or endorsed by ISACA/);
+  const dayNames = [...files.keys()]
+    .filter((name) => /^daily\/day-\d+\.html$/.test(name))
+    .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  assert.ok(dayNames.includes('daily/day-6.html'));
+  const latest = dayNames.at(-1);
+  const escapePath = (name) => name.replace(/[.]/g, '\\.');
   const today = files.get('daily/today.html');
-  assert.match(today, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/day-5\.html" \/>/);
+  assert.match(today, new RegExp(`<link rel="canonical" href="https://securitycertprep\\.com/${escapePath(latest)}" />`));
   assert.equal(today, files.get('daily/index.html'));
   assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/today\.html/);
   assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/index\.html/);
-  assert.match(files.get('sitemap.xml'), /\/daily\/day-1\.html/);
+  for (const name of dayNames) {
+    assert.match(files.get('sitemap.xml'), new RegExp(`/${escapePath(name)}`));
+    assert.match(
+      files.get(name),
+      new RegExp(`<link rel="canonical" href="https://securitycertprep\\.com/${escapePath(name)}" />`)
+    );
+  }
 });
 
 test('the homepage links to every exam hub and the daily quiz in the raw HTML', () => {

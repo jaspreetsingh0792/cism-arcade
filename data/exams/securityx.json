@@ -2353,33 +2353,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d1-g0088",
-   "domain": 1,
-   "topic": "Third-party and supply chain risk management",
-   "tags": [
-    "Third-party and supply chain risk management"
-   ],
-   "style": "Definition",
-   "stem": "While reviewing a cloud provider's SOC 2 Type II report, an architect finds a section on complementary user entity controls (CUECs). What does this section describe?",
-   "options": [
-    "Controls the provider's subcontractors operate and that the audit excluded from testing",
-    "Optional security features the provider sells to customers who need extra assurance",
-    "Controls the customer must operate for the provider's control objectives to be met",
-    "Compensating controls the provider added after the auditor found testing exceptions"
-   ],
-   "answer": 2,
-   "explanation": "CUECs are responsibilities the service organization assumes its customers will perform, such as removing their own terminated users. Controls operated by subcontractors are addressed as complementary subservice organization controls instead.",
-   "trap": "The subcontractor option is tempting because complementary subservice organization controls have a very similar name.",
-   "hook": "CUECs are your homework in their audit report.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d1-g0089",
    "domain": 1,
    "topic": "Third-party and supply chain risk management",
@@ -2506,33 +2479,6 @@
    "explanation": "PCI DSS prohibits storing sensitive authentication data, including CVV2, after authorization even if encrypted. The PAN also must be rendered unreadable, but the CVV2 retention is the absolute prohibition.",
    "trap": "Candidates focus on the PAN since it is the most recognizable data element, but SAD storage is flatly forbidden while the PAN can be stored if protected.",
    "hook": "CVV never sleeps in storage.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d1-g0094",
-   "domain": 1,
-   "topic": "Regulatory and legal compliance",
-   "tags": [
-    "Regulatory and legal compliance"
-   ],
-   "style": "Definition",
-   "stem": "Which statement correctly distinguishes a data controller from a data processor under GDPR?",
-   "options": [
-    "The controller determines the purposes and means of processing, while the processor processes data on the controller's documented instructions",
-    "The controller is located inside the EU, while the processor is located outside the EU",
-    "The controller is always the cloud provider, while the processor is always the data subject's employer",
-    "The processor determines the purposes of processing, while the controller only stores the data"
-   ],
-   "answer": 0,
-   "explanation": "Controllers decide why and how personal data is processed, and processors act on their documented instructions under an Article 28 contract. Location has no bearing on the roles.",
-   "trap": "People link the roles to geography or to who holds the data, but the distinction is about who decides purposes and means.",
-   "hook": "Controller decides why; processor does as told.",
    "rationales": [
     null,
     null,
@@ -3757,33 +3703,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d1-g0140",
-   "domain": 1,
-   "topic": "Compliance monitoring",
-   "tags": [
-    "Compliance monitoring"
-   ],
-   "style": "Definition",
-   "stem": "In an ISO/IEC 27001 information security management system, which of the following BEST describes the Statement of Applicability?",
-   "options": [
-    "A description of the organizational boundaries, locations, and interfaces that the management system will cover",
-    "A schedule of actions, owners, and due dates for treating each risk that exceeds the organization's acceptance criteria",
-    "A list of necessary controls, why each is included, implementation status, and why any Annex A controls are excluded",
-    "A certification body's formal opinion on whether the implemented controls operated effectively over the audit period"
-   ],
-   "answer": 2,
-   "explanation": "The Statement of Applicability records the necessary controls, justification for inclusion, whether they are implemented, and justification for excluding Annex A controls. The risk treatment plan is closely related but focuses on the actions for treating risks.",
-   "trap": "The risk treatment plan option is tempting because both documents come out of risk treatment and list controls.",
-   "hook": "SoA: which controls, why, why not, and are they in place.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d1-g0141",
    "domain": 1,
    "topic": "Compliance monitoring",
@@ -4882,33 +4801,6 @@
    "explanation": "Map establishes context and identifies risks related to that context. Measure comes afterward and uses quantitative and qualitative methods to analyze, assess and monitor the risks identified.",
    "trap": "Measure is tempting because assessing impacts sounds like measurement, but context must be mapped before anything can be measured.",
    "hook": "Map the terrain before you measure it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d1-g0182",
-   "domain": 1,
-   "topic": "AI risk and governance",
-   "tags": [
-    "AI risk and governance"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement correctly distinguishes a data poisoning attack from an evasion attack against a machine learning model?",
-   "options": [
-    "Poisoning steals a copy of the model through queries; evasion reveals whether a record was in training",
-    "Poisoning overrides instructions in a user prompt; evasion exhausts inference capacity with costly requests",
-    "Poisoning corrupts what the model learns from; evasion crafts inputs to fool an already trained model",
-    "Poisoning crafts inputs to fool an already trained model; evasion corrupts what the model learns from"
-   ],
-   "answer": 2,
-   "explanation": "Poisoning targets the training or fine-tuning stage, while evasion manipulates inputs at inference time without changing the model. This difference determines whether defenses focus on the data pipeline or on input robustness.",
-   "trap": "The reversed definition catches candidates who remember both terms but not which lifecycle stage each one targets.",
-   "hook": "Poison the lessons, evade the exam.",
    "rationales": [
     null,
     null,
@@ -6106,33 +5998,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d2-g0027",
-   "domain": 2,
-   "topic": "Zero Trust architecture",
-   "tags": [
-    "Zero Trust architecture"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes microsegmentation from traditional VLAN-based network segmentation?",
-   "options": [
-    "Microsegmentation replaces authentication by trusting any traffic from internal subnets",
-    "Microsegmentation relies on physical switch ports to separate each device",
-    "Microsegmentation only filters traffic entering from the internet",
-    "Microsegmentation applies granular policy per workload or application, independent of IP subnet or VLAN boundaries"
-   ],
-   "answer": 3,
-   "explanation": "Microsegmentation uses identity, labels, or workload attributes to enforce fine-grained policy regardless of the network topology. VLANs segment at a coarse Layer 2 level and typically permit traffic freely within the VLAN.",
-   "trap": "The physical-port option is tempting because it sounds like fine-grained separation, but microsegmentation is typically software-defined and not tied to ports.",
-   "hook": "VLANs fence the yard; microsegmentation locks every door.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d2-g0028",
    "domain": 2,
    "topic": "Zero Trust architecture",
@@ -6286,33 +6151,6 @@
    "explanation": "Impossible travel combined with an unmanaged device increases risk, and adaptive policy should step up authentication or deny. Valid credentials alone are not sufficient in Zero Trust.",
    "trap": "Allowing the session because credentials are valid is tempting, but Zero Trust treats valid credentials as only one signal.",
    "hook": "Risk rises, access tightens.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d2-g0034",
-   "domain": 2,
-   "topic": "Zero Trust architecture",
-   "tags": [
-    "Zero Trust architecture"
-   ],
-   "style": "Definition",
-   "stem": "In a Zero Trust architecture, what is the primary role of the policy enforcement point (PEP)?",
-   "options": [
-    "To store the enterprise's public key infrastructure root certificates",
-    "To compute the trust score for each requester using threat intelligence feeds",
-    "To enable, monitor, and terminate connections between a subject and an enterprise resource based on decisions it receives",
-    "To define the organization's data classification levels"
-   ],
-   "answer": 2,
-   "explanation": "The PEP is the gatekeeper that opens, watches, and closes sessions according to instructions from the policy decision point. Computing trust scores is the policy engine's function.",
-   "trap": "Trust score computation is tempting because it sounds like a central Zero Trust task, but that belongs to the policy engine within the decision point.",
-   "hook": "The PEP is the bouncer, not the judge.",
    "rationales": [
     null,
     null,
@@ -10498,33 +10336,6 @@
    "explanation": "Trusting the header's algorithm enables `alg: none` or RS256-to-HS256 confusion attacks, so the verifier must decide which algorithm is acceptable. Short lifetimes do not help when an attacker can forge new tokens at will.",
    "trap": "Shortening the lifetime feels like risk reduction, but it only limits replay and not forgery.",
    "hook": "The server picks the algorithm, never the token.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d2-g0190",
-   "domain": 2,
-   "topic": "Secure software and application architecture",
-   "tags": [
-    "Secure software and application architecture"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a software bill of materials (SBOM) from a Vulnerability Exploitability eXchange (VEX) document?",
-   "options": [
-    "An SBOM lists exploitable flaws in source code, while VEX lists flaws found at runtime",
-    "An SBOM proves who built an artifact, while VEX records the build steps that produced it",
-    "An SBOM inventories components, while VEX states whether a product is affected by a vulnerability",
-    "An SBOM scores vulnerability severity, while VEX inventories direct and transitive components"
-   ],
-   "answer": 2,
-   "explanation": "An SBOM says what is inside the software, and VEX adds the supplier's status for a vulnerability, such as not affected or fixed. Describing who built an artifact and how is the role of build provenance attestations, not either of these.",
-   "trap": "The provenance option is tempting because all of these appear together in software supply chain discussions.",
-   "hook": "SBOM: what's in it. VEX: does it matter.",
    "rationales": [
     null,
     null,
@@ -16798,33 +16609,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d3-g0153",
-   "domain": 3,
-   "topic": "Cloud and container security engineering",
-   "tags": [
-    "Cloud and container security engineering"
-   ],
-   "style": "Comparison",
-   "stem": "Which comparison between cloud security posture management (CSPM) and a cloud workload protection platform (CWPP) is MOST accurate?",
-   "options": [
-    "CSPM scans only application source code, while CWPP scans only infrastructure templates",
-    "CSPM assesses cloud resource configurations, while CWPP protects running hosts and containers",
-    "CSPM filters inbound web requests, while CWPP brokers user access to SaaS applications",
-    "CSPM blocks malicious processes in containers, while CWPP audits account-level IAM settings"
-   ],
-   "answer": 1,
-   "explanation": "CSPM focuses on control-plane misconfigurations and compliance drift, whereas CWPP focuses on workload vulnerabilities and runtime threats. The reversed pairing swaps these roles.",
-   "trap": "The reversed description is tempting because both tools are often bundled into one CNAPP and their functions blur.",
-   "hook": "Posture checks the settings; workload protection watches what runs.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d3-g0154",
    "domain": 3,
    "topic": "Cloud and container security engineering",
@@ -17113,33 +16897,6 @@
    "explanation": "Grammar- or structure-aware fuzzing gets inputs past early validation so deeper parsing logic is exercised. Running random input longer will still be rejected at the same checks almost every time.",
    "trap": "Running the campaign longer is tempting because fuzzing is often described as a matter of time and volume.",
    "hook": "Pass the front door before breaking the furniture.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d3-g0165",
-   "domain": 3,
-   "topic": "Application security testing",
-   "tags": [
-    "Application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement correctly distinguishes mutation-based fuzzing from generation-based fuzzing?",
-   "options": [
-    "Mutation alters existing sample inputs, while generation builds inputs from a format model",
-    "Mutation observes the program from an agent, while generation analyzes it without running",
-    "Mutation alters the program's source code, while generation alters only its input files",
-    "Mutation requires a protocol specification, while generation requires captured samples"
-   ],
-   "answer": 0,
-   "explanation": "Mutation-based fuzzers modify seed inputs; generation-based fuzzers construct inputs from a specification or grammar. Altering the program's source is mutation testing, a different technique for judging test suite quality.",
-   "trap": "The source-code option tempts candidates who confuse mutation fuzzing with mutation testing.",
-   "hook": "Mutate samples; generate from rules.",
    "rationales": [
     null,
     null,
@@ -17896,33 +17653,6 @@
    "explanation": "This is server-side request forgery, and an allowlist enforced on the actual resolved address prevents the server from reaching internal targets. A string block is bypassed with alternate IP notations, DNS names, or redirects; requiring IMDSv2 on AWS is a useful added layer.",
    "trap": "Blocking the metadata IP string seems to match the log exactly, but attackers have many ways to express the same destination.",
    "hook": "Check where it lands, not how it's spelled.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d3-g0194",
-   "domain": 3,
-   "topic": "Secure coding and vulnerability remediation",
-   "tags": [
-    "Secure coding and vulnerability remediation"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement correctly distinguishes cross-site scripting (XSS) from cross-site request forgery (CSRF)?",
-   "options": [
-    "XSS runs attacker script in the site's origin; CSRF makes a victim's browser send an unwanted authenticated request",
-    "XSS makes a victim's browser send an unwanted authenticated request; CSRF runs attacker script in the site's origin",
-    "XSS is prevented by anti-forgery tokens; CSRF is prevented by encoding all output in the correct context",
-    "XSS targets the server-side database interpreter; CSRF targets the server's operating system command shell"
-   ],
-   "answer": 0,
-   "explanation": "XSS abuses the user's trust in a site by executing script there, while CSRF abuses the site's trust in the browser's automatically sent credentials. Anti-forgery tokens counter CSRF, not XSS, and XSS can often read those tokens.",
-   "trap": "The reversed definition is easy to pick because both attacks involve a victim's browser and have similar names.",
-   "hook": "XSS executes; CSRF impersonates.",
    "rationales": [
     null,
     null,
@@ -19309,33 +19039,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d3-g0246",
-   "domain": 3,
-   "topic": "Data protection engineering",
-   "tags": [
-    "Data protection engineering"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST distinguishes vault-based tokenization from format-preserving encryption (FPE)?",
-   "options": [
-    "Tokenization is a one-way process, while FPE allows authorized systems to recover the original",
-    "Tokenization keeps the original length and character set, while FPE always expands the value",
-    "Tokenization maps a surrogate to the original in a lookup store, while FPE derives it using a key",
-    "Tokenization protects data only in transit, while FPE protects data only when it is at rest"
-   ],
-   "answer": 2,
-   "explanation": "A vault token has no mathematical relationship to the original and is reversed by lookup, whereas FPE ciphertext is reversed cryptographically with the key. Tokenization is not inherently one-way, since the vault can return the original to authorized callers.",
-   "trap": "Calling tokenization one-way is tempting because it is confused with hashing, but detokenization is a normal vault function.",
-   "hook": "Token: look it up. FPE: key it back.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d3-g0247",
    "domain": 3,
    "topic": "Data protection engineering",
@@ -19732,33 +19435,6 @@
    "explanation": "In a versioned bucket, a delete without a version ID only adds a delete marker, so each version must be permanently deleted by its ID. Suspending versioning stops new versions from accumulating but leaves existing ones intact.",
    "trap": "Suspending versioning is tempting because it sounds like turning the feature off also removes what it stored.",
    "hook": "A delete marker hides; a version ID delete destroys.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d3-g0262",
-   "domain": 3,
-   "topic": "Data protection engineering",
-   "tags": [
-    "Data protection engineering"
-   ],
-   "style": "Definition",
-   "stem": "Which statement correctly distinguishes the Clear and Purge sanitization methods described in NIST SP 800-88?",
-   "options": [
-    "Clear makes recovery infeasible even with laboratory techniques, while Purge protects only against simple non-invasive recovery",
-    "Clear leaves the media available for reuse, while Purge requires that the media be physically destroyed afterward",
-    "Clear protects against simple non-invasive recovery, while Purge makes recovery infeasible even with laboratory techniques",
-    "Clear applies only to magnetic media, while Purge applies only to flash-based media such as solid-state drives"
-   ],
-   "answer": 2,
-   "explanation": "Clear uses logical techniques against simple recovery, whereas Purge defeats state-of-the-art laboratory recovery while still potentially allowing reuse. Physical destruction that prevents reuse is the Destroy method, not Purge.",
-   "trap": "The claim that Purge requires physical destruction is tempting because the word sounds final, but that describes Destroy.",
-   "hook": "Clear stops the tools, Purge stops the lab, Destroy stops reuse.",
    "rationales": [
     null,
     null,
@@ -21469,33 +21145,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d4-g0016",
-   "domain": 4,
-   "topic": "Security monitoring and SIEM engineering",
-   "tags": [
-    "Security monitoring and SIEM engineering"
-   ],
-   "style": "Calculation",
-   "stem": "A new log source will send a sustained average of 2,000 events per second with an average event size of 600 bytes. Using decimal units and ignoring compression and indexing overhead, approximately how much raw data will it add per day?",
-   "options": [
-    "About 10 GB per day",
-    "About 104 GB per day",
-    "About 72 GB per day",
-    "About 830 GB per day"
-   ],
-   "answer": 1,
-   "explanation": "2,000 x 600 bytes is 1.2 MB per second, and multiplied by 86,400 seconds this is about 103.7 GB per day. The 830 figure results from multiplying by eight, which gives the volume in gigabits rather than gigabytes.",
-   "trap": "The 830 GB option catches candidates who apply a bits-to-bytes conversion even though the event size is already given in bytes.",
-   "hook": "EPS x size x 86,400 = daily bytes.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d4-g0017",
    "domain": 4,
    "topic": "Security monitoring and SIEM engineering",
@@ -22054,33 +21703,6 @@
    "explanation": "Rebuilding from a trusted baseline and restoring pre-compromise data avoids reintroducing malware, and monitoring detects reinfection. The most recent backup might already contain the implant.",
    "trap": "Restoring the latest backup minimizes data loss, but it may include the attacker's persistence.",
    "hook": "Restore from clean, watch like a hawk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d4-g0038",
-   "domain": 4,
-   "topic": "Incident response lifecycle and playbooks",
-   "tags": [
-    "Incident response lifecycle and playbooks"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes containment from eradication in the incident response lifecycle?",
-   "options": [
-    "Containment removes malware from affected systems, while eradication restores systems to production",
-    "Containment limits the spread and impact of an incident, while eradication removes the cause such as malware, compromised accounts and exploited vulnerabilities",
-    "Containment occurs after recovery to prevent reinfection, while eradication occurs during detection",
-    "Containment is performed by legal staff, while eradication is performed by the SOC"
-   ],
-   "answer": 1,
-   "explanation": "Containment stops the bleeding; eradication eliminates the root cause. Restoring systems belongs to recovery, so describing it as eradication is incorrect.",
-   "trap": "Candidates mix up eradication and recovery because both involve making systems healthy again.",
-   "hook": "Contain the blast, eradicate the cause, recover the service.",
    "rationales": [
     null,
     null,
@@ -23053,33 +22675,6 @@
    "explanation": "EPSS estimates the probability of exploitation in the next 30 days, and KEV listing confirms active exploitation; combined with internet exposure, the Apache flaw carries more real-world risk. Ranking by CVSS alone ignores likelihood and exposure.",
    "trap": "Candidates pick the print server because 9.8 looks more severe, forgetting CVSS measures severity, not likelihood.",
    "hook": "CVSS says how bad, EPSS says how likely, KEV says it's happening now.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d4-g0075",
-   "domain": 4,
-   "topic": "Vulnerability management",
-   "tags": [
-    "Vulnerability management"
-   ],
-   "style": "Definition",
-   "stem": "Which statement correctly describes the Exploit Prediction Scoring System (EPSS)?",
-   "options": [
-    "It produces a probability that a vulnerability will be exploited in the wild within a near-term window, typically 30 days",
-    "It assigns a unique identifier to each publicly disclosed vulnerability for cross-tool reference",
-    "It lists vulnerabilities confirmed as exploited and sets mandatory remediation deadlines for federal agencies",
-    "It measures the intrinsic technical severity of a vulnerability using attack vector and impact metrics"
-   ],
-   "answer": 0,
-   "explanation": "EPSS is a data-driven model that outputs an exploitation probability between 0 and 1. The severity description matches CVSS, not EPSS.",
-   "trap": "Many choose the CVSS description because both are numeric scores attached to CVEs.",
-   "hook": "EPSS = Exploitation Probability, not severity.",
    "rationales": [
     null,
     null,
@@ -25303,33 +24898,6 @@
    "source": "generated"
   },
   {
-   "id": "securityx-d4-g0158",
-   "domain": 4,
-   "topic": "Log analysis and artifact interpretation",
-   "tags": [
-    "Log analysis and artifact interpretation"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between NetFlow or IPFIX records and a full packet capture during an investigation?",
-   "options": [
-    "Flow records retain payloads for a short time, while captures keep only header summaries",
-    "Flow records decrypt TLS sessions at the exporter, while captures store only ciphertext",
-    "Flow records summarize who talked to whom and how much, while captures retain payloads",
-    "Flow records come only from endpoints, while captures come only from network devices"
-   ],
-   "answer": 2,
-   "explanation": "Flow data holds metadata such as addresses, ports, protocol, timestamps and byte counts, which makes long retention practical, whereas packet captures can include full content. Flow exporters do not decrypt TLS.",
-   "trap": "The idea that flow records briefly keep payloads is tempting because both sources describe the same traffic, but standard flow records are metadata summaries.",
-   "hook": "Flow is the phone bill; PCAP is the recording.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "securityx-d4-g0159",
    "domain": 4,
    "topic": "Log analysis and artifact interpretation",
@@ -26077,33 +25645,6 @@
    "explanation": "Coverage should measure validated detection capability, which requires both the data source on in-scope assets and evidence that the rule fires when the behavior is executed. Adding a second tagged rule does not help if both depend on events that never reach the SIEM.",
    "trap": "Requiring two rules looks like defense in depth, but it still counts configuration rather than proving detection works.",
    "hook": "A rule enabled is not a detection proven.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "securityx-d4-g0187",
-   "domain": 4,
-   "topic": "Security metrics",
-   "tags": [
-    "Security metrics"
-   ],
-   "style": "Calculation",
-   "stem": "Policy requires critical vulnerabilities to be remediated within 15 days. This quarter, 50 critical findings reached their 15-day deadline: 36 were fixed on time, 8 were fixed late, and 6 are still open. What SLA compliance rate should be reported?",
-   "options": [
-    "82%, because on-time fixes are divided by all findings that were fixed",
-    "88%, because all fixed findings are divided by all findings that came due",
-    "84%, because only the late fixes are counted as SLA failures",
-    "72%, because on-time fixes are divided by all findings that came due"
-   ],
-   "answer": 3,
-   "explanation": "SLA compliance measures the share of findings due in the period that were fixed within the deadline, which is 36 of 50, or 72%. Dividing by only the fixed items (36 of 44) hides the six overdue findings that are still exposing the organization.",
-   "trap": "82% is tempting because many ticket reports calculate performance from closed tickets only.",
-   "hook": "Everything that came due belongs in the denominator.",
    "rationales": [
     null,
     null,

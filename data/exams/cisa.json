@@ -7105,33 +7105,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d2-g0072",
-   "domain": 2,
-   "topic": "Enterprise risk management and IT risk management process",
-   "tags": [
-    "Enterprise risk management and IT risk management process"
-   ],
-   "style": "Calculation",
-   "stem": "A risk analyst estimates that a particular threat has a single loss expectancy of $200,000 and is expected to occur once every four years. What is the annualized loss expectancy?",
-   "options": [
-    "$200,000",
-    "$800,000",
-    "$50,000",
-    "$25,000"
-   ],
-   "answer": 2,
-   "explanation": "ALE equals SLE multiplied by annualized rate of occurrence; one occurrence in four years gives an ARO of 0.25, so 200,000 x 0.25 = $50,000. Using the SLE alone ignores frequency.",
-   "trap": "Candidates pick $800,000 by multiplying by four instead of dividing, mistaking the number of years for the annual rate.",
-   "hook": "ALE = SLE x ARO, and ARO is per year.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d2-g0073",
    "domain": 2,
    "topic": "Enterprise risk management and IT risk management process",
@@ -7312,33 +7285,6 @@
    "explanation": "Insurance shares part of the financial impact but does not remove accountability, operational disruption, reputational harm or policy exclusions, so the remaining risk must stay owned and monitored. The timing of the closure is a procedural point, whereas the real problem is that the entry should not have been closed at all.",
    "trap": "The early closure before the committee meeting is tempting because it looks like a governance breach, but approval would not make closing a live risk appropriate.",
    "hook": "You can share the bill, not the accountability.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d2-g0080",
-   "domain": 2,
-   "topic": "Enterprise risk management and IT risk management process",
-   "tags": [
-    "Enterprise risk management and IT risk management process"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes risk appetite from risk tolerance?",
-   "options": [
-    "Appetite is set by IT management for each system; tolerance is set by the board as a single limit that applies across the whole enterprise",
-    "Appetite is the broad amount of risk the enterprise will pursue for its objectives; tolerance is the acceptable variation around specific objectives",
-    "Appetite is the maximum loss the enterprise can absorb and survive; tolerance is the amount of risk it will pursue to meet its strategic objectives",
-    "Appetite is the risk that exists before controls are applied; tolerance is the risk that remains after the controls have been put into operation"
-   ],
-   "answer": 1,
-   "explanation": "Appetite is a high-level, strategy-linked statement, while tolerance translates it into acceptable deviation for particular objectives or measures. The maximum loss an enterprise can survive describes risk capacity, not appetite.",
-   "trap": "The option defining appetite as the maximum survivable loss is tempting because it confuses appetite with capacity.",
-   "hook": "Appetite is the menu; tolerance is the margin on each dish.",
    "rationales": [
     null,
     null,
@@ -9805,33 +9751,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d2-g0172",
-   "domain": 2,
-   "topic": "Business continuity governance",
-   "tags": [
-    "Business continuity governance"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between a business continuity plan (BCP) and an IT disaster recovery plan (DRP)?",
-   "options": [
-    "A BCP is owned by external auditors, while a DRP is owned by the organization's board of directors",
-    "A BCP addresses continuing critical business operations, while a DRP addresses restoring IT services",
-    "A BCP applies only to natural disasters, while a DRP applies only to cybersecurity incidents",
-    "A BCP defines backup schedules, while a DRP defines the organization's overall risk appetite"
-   ],
-   "answer": 1,
-   "explanation": "The BCP covers keeping critical business processes running, including people, facilities and suppliers, and the DRP supports it by restoring technology. The other statements misassign ownership, scope or content.",
-   "trap": "The disaster-type split can seem plausible to those who associate continuity with physical events and recovery with cyber events.",
-   "hook": "BCP keeps the business going; DRP brings IT back.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d2-g0173",
    "domain": 2,
    "topic": "Business continuity governance",
@@ -10957,33 +10876,6 @@
    "explanation": "Unreviewed estimates are prone to optimism bias and can lead to approving projects that do not deliver value. Methodology and vendor capacity are separate concerns unrelated to estimate review.",
    "trap": "Candidates choose a delivery risk because projects commonly fail there, but the stem concerns the quality of the decision input.",
    "hook": "Unchallenged benefits are wishful thinking.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d3-g0038",
-   "domain": 3,
-   "topic": "Business case",
-   "tags": [
-    "Business case"
-   ],
-   "style": "Comparison",
-   "stem": "How does a business case differ from a feasibility study?",
-   "options": [
-    "A business case is prepared after implementation, while a feasibility study is prepared before",
-    "A business case defines technical design, while a feasibility study defines budget approval",
-    "A business case focuses only on technology, while a feasibility study focuses only on finance",
-    "A business case justifies the investment by comparing expected benefits, costs and risks, while a feasibility study assesses whether the solution can be achieved"
-   ],
-   "answer": 3,
-   "explanation": "The business case supports the decision to invest by weighing value against cost and risk, while feasibility examines achievability. The other options misstate timing and scope of each document.",
-   "trap": "Candidates swap the roles because both documents appear early and are often combined in practice.",
-   "hook": "Feasibility: can we? Business case: should we?",
    "rationales": [
     null,
     null,
@@ -19012,33 +18904,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d4-g0219",
-   "domain": 4,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Calculation",
-   "stem": "A BIA sets the maximum tolerable downtime (MTD) for an order fulfillment process at 24 hours. After systems are restored, the business needs 6 hours to validate data and clear essential backlog before the process is operational again. What is the LONGEST recovery time objective (RTO) that IT should be given for the supporting system?",
-   "options": [
-    "18 hours, because system recovery and business resumption work must both fit within the MTD",
-    "6 hours, because the RTO should match the time the business needs to resume work",
-    "30 hours, because validation and backlog work is added after the MTD has been reached",
-    "24 hours, because the RTO for a supporting system is equal to the MTD of the process"
-   ],
-   "answer": 0,
-   "explanation": "The system RTO plus the work recovery time must not exceed the MTD, so 24 minus 6 leaves at most 18 hours. Setting the RTO at 24 hours ignores the validation and backlog work and would push the actual outage to 30 hours.",
-   "trap": "Choosing 24 hours is tempting because candidates treat RTO and MTD as the same limit.",
-   "hook": "Restored is not resumed: RTO plus work recovery fits inside MTD.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d4-g0220",
    "domain": 4,
    "topic": "Business impact analysis",
@@ -20146,33 +20011,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d5-g0004",
-   "domain": 5,
-   "topic": "Information security policies",
-   "tags": [
-    "Information security policies"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following is the MOST important factor in ensuring an information security policy is effective across the organization?",
-   "options": [
-    "Approval and visible support from senior management",
-    "Use of detailed technical language to remove ambiguity",
-    "Alignment with the controls of the largest competitor",
-    "Annual distribution by email to all employees"
-   ],
-   "answer": 0,
-   "explanation": "Management approval and endorsement give the policy authority and enforceability and signal that it reflects business direction. Broad distribution alone does not create accountability.",
-   "trap": "Annual distribution is tempting because awareness matters, but communication without management backing lacks authority.",
-   "hook": "A policy without sponsorship is just a document.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d5-g0005",
    "domain": 5,
    "topic": "Information security policies",
@@ -20677,33 +20515,6 @@
    "explanation": "A management-approved classification policy provides the governance foundation that determines which controls, tools and training are needed. Deploying DLP first is premature because there are no defined classification levels for it to enforce.",
    "trap": "Deploying DLP is tempting because it looks like a decisive technical fix, but without classification criteria it has nothing meaningful to enforce.",
    "hook": "Policy defines the levels; tools only enforce them.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d5-g0024",
-   "domain": 5,
-   "topic": "Data classification",
-   "tags": [
-    "Data classification"
-   ],
-   "style": "Definition",
-   "stem": "Who is ordinarily responsible for determining the classification level of a business data set?",
-   "options": [
-    "The IS security administrator",
-    "The database administrator",
-    "The data owner",
-    "The data custodian"
-   ],
-   "answer": 2,
-   "explanation": "The data owner is accountable for the data and decides its classification based on business value and risk. Custodians implement and maintain controls according to that decision but do not set the classification.",
-   "trap": "The data custodian is tempting because they physically manage and protect the data daily, yet they act on the owner's decisions.",
-   "hook": "Owners decide; custodians do.",
    "rationales": [
     null,
     null,
@@ -21955,33 +21766,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d5-g0071",
-   "domain": 5,
-   "topic": "Logical access controls and access provisioning",
-   "tags": [
-    "Logical access controls and access provisioning"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following is the PRIMARY advantage of role-based access control over assigning permissions directly to individual users?",
-   "options": [
-    "Elimination of the need for periodic access reviews",
-    "Stronger encryption of data at rest",
-    "Automatic detection of unauthorized access attempts",
-    "Simplified, more consistent administration aligned to job functions"
-   ],
-   "answer": 3,
-   "explanation": "RBAC groups permissions by job function, making provisioning consistent and easier to administer. It does not remove the need for access reviews, which remain necessary.",
-   "trap": "Some believe RBAC removes review needs because roles are predefined, but roles still drift and need recertification.",
-   "hook": "Roles map jobs, not people.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d5-g0072",
    "domain": 5,
    "topic": "Logical access controls and access provisioning",
@@ -22216,33 +22000,6 @@
    "explanation": "Shared privileged accounts destroy individual accountability, so unauthorized or erroneous actions cannot be attributed. Password complexity matters, but even a strong shared password does not identify who acted.",
    "trap": "Password complexity is tempting because it is an easily tested control, yet it does not address attribution.",
    "hook": "Shared login, shared blame, no proof.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d5-g0081",
-   "domain": 5,
-   "topic": "Logical access controls and access provisioning",
-   "tags": [
-    "Logical access controls and access provisioning"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes role-based access control (RBAC) from attribute-based access control (ABAC)?",
-   "options": [
-    "RBAC grants access by assigned job role, while ABAC evaluates user, resource and context attributes against policy",
-    "RBAC applies only to operating systems, while ABAC applies only to applications and cloud services",
-    "RBAC evaluates conditions such as time and location, while ABAC relies only on predefined job titles",
-    "RBAC lets data owners share access at their discretion, while ABAC enforces fixed classification labels"
-   ],
-   "answer": 0,
-   "explanation": "RBAC derives permissions from role membership, whereas ABAC makes policy decisions using attributes of the subject, object, action and environment. Owner discretion and fixed labels describe discretionary and mandatory access control respectively.",
-   "trap": "The option citing owner discretion and classification labels is tempting because it uses familiar access control terms that actually describe DAC and MAC.",
-   "hook": "RBAC asks who you are in the job; ABAC asks about the whole situation.",
    "rationales": [
     null,
     null,
@@ -22954,33 +22711,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d5-g0108",
-   "domain": 5,
-   "topic": "Cryptography",
-   "tags": [
-    "Cryptography"
-   ],
-   "style": "Comparison",
-   "stem": "Management is concerned that an attacker who records encrypted web traffic today could decrypt it if the server's long-term private key is stolen later. Which of the following BEST addresses this concern?",
-   "options": [
-    "Using ephemeral Diffie-Hellman key exchange for each session",
-    "Encrypting each session key with the server's long-term public key",
-    "Renewing the server certificate more often using the same key pair",
-    "Increasing the length of the server's long-term RSA key pair"
-   ],
-   "answer": 0,
-   "explanation": "Ephemeral key exchange provides forward secrecy: session keys cannot be derived from the long-term private key if it is later compromised. A longer RSA key makes the key harder to break but does nothing once the key is stolen.",
-   "trap": "A longer RSA key is tempting because key length is commonly equated with stronger protection against any threat.",
-   "hook": "Temporary keys keep yesterday's traffic secret.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d5-g0109",
    "domain": 5,
    "topic": "Cryptography",
@@ -23539,33 +23269,6 @@
    "explanation": "Network access control prevents unauthorized or noncompliant devices from gaining access at the point of connection. An intrusion detection system only reports suspicious activity after the device is already on the network.",
    "trap": "The IDS option is tempting because it gives visibility of rogue devices, but it detects rather than prevents the connection.",
    "hook": "Check the device at the door, not after it is inside.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d5-g0130",
-   "domain": 5,
-   "topic": "Network security controls",
-   "tags": [
-    "Network security controls"
-   ],
-   "style": "Definition",
-   "stem": "In a zero trust architecture as described by NIST SP 800-207, which logical component is responsible for enabling, monitoring and terminating connections between a subject and an enterprise resource?",
-   "options": [
-    "Policy administrator",
-    "Policy enforcement point",
-    "Policy engine",
-    "Policy information point"
-   ],
-   "answer": 1,
-   "explanation": "The policy enforcement point sits in the access path and enables, monitors and terminates connections. The policy engine makes the decision to grant or deny access but does not itself handle the connection.",
-   "trap": "The policy engine is tempting because it is seen as the core of zero trust, but it decides rather than enforces.",
-   "hook": "The engine decides, the administrator instructs, the enforcement point holds the gate.",
    "rationales": [
     null,
     null,
@@ -24331,33 +24034,6 @@
    "source": "generated"
   },
   {
-   "id": "cisa-d5-g0159",
-   "domain": 5,
-   "topic": "Vulnerability management",
-   "tags": [
-    "Vulnerability management"
-   ],
-   "style": "Scenario",
-   "stem": "During an authorized penetration test, the testers discover evidence that a production server has already been compromised by an unknown party. What should the testers do FIRST?",
-   "options": [
-    "Trace the intruder's activity across other systems to determine the full extent of the compromise",
-    "Remove the malicious files and close the access path the intruder used before continuing the engagement",
-    "Complete the planned tests on the server and record the compromise prominently in the final report",
-    "Suspend testing of the affected system and notify the designated contact so incident response can be invoked"
-   ],
-   "answer": 3,
-   "explanation": "Immediate escalation lets the organization's incident response team contain the threat while preserving evidence. Tracing or removing artifacts exceeds the testers' mandate and may destroy evidence.",
-   "trap": "Tracing the intruder feels helpful and uses the testers' skills, but it is an incident investigation they were not authorized to perform.",
-   "hook": "Found a real intruder? Stop and escalate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cisa-d5-g0160",
    "domain": 5,
    "topic": "Vulnerability management",
@@ -24835,33 +24511,6 @@
    "explanation": "Once an incident is confirmed, containment limits further damage and data loss, and doing it according to the plan protects evidence. Rebuilding first would destroy evidence and might leave the entry point open.",
    "trap": "Rebuilding the server is tempting because it appears to restore business operations quickly, but it destroys evidence before the incident is contained and understood.",
    "hook": "Stop the bleeding, but don't wipe the fingerprints.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d5-g0178",
-   "domain": 5,
-   "topic": "Security incident management",
-   "tags": [
-    "Security incident management"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following is the PRIMARY purpose of maintaining a chain of custody for digital evidence?",
-   "options": [
-    "To prove that the evidence was encrypted whenever it was stored or moved",
-    "To ensure that the evidence is retained for the period set by the records policy",
-    "To establish which individual was responsible for committing the security incident",
-    "To demonstrate who handled the evidence, when and why, from collection to presentation"
-   ],
-   "answer": 3,
-   "explanation": "Chain of custody documents continuous accountability for evidence so that its integrity and authenticity can be defended. It does not by itself identify the perpetrator, which is a matter for the analysis of the evidence.",
-   "trap": "Identifying the culprit is tempting because evidence is gathered for that goal, but chain of custody concerns handling accountability rather than attribution.",
-   "hook": "Who had it, when, and why.",
    "rationales": [
     null,
     null,
@@ -25429,33 +25078,6 @@
    "explanation": "Full completion alongside rising incidents shows that attendance is not producing the intended behavior, so the program's relevance and effectiveness measures must be assessed before choosing a fix. Repeating the same course more often assumes the content already works.",
    "trap": "Increasing training frequency is tempting because it looks like a direct response, but more of an ineffective course changes little.",
    "hook": "Completion is not competence.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cisa-d5-g0200",
-   "domain": 5,
-   "topic": "Security awareness",
-   "tags": [
-    "Security awareness"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following is the BEST indicator that a security awareness program is changing employee behavior?",
-   "options": [
-    "A high percentage of employees completing the mandatory training modules before the assigned annual deadline",
-    "Consistently high scores on the knowledge quizzes given to employees immediately after each training session",
-    "A signed acknowledgment of the acceptable use policy on file for every employee and long-term contractor",
-    "A sustained rise in prompt reporting of suspicious messages, along with fewer successful social engineering attempts"
-   ],
-   "answer": 3,
-   "explanation": "Reporting and successful-attack trends measure what people actually do on the job. Quiz scores taken right after training show short-term recall, not lasting behavior.",
-   "trap": "High quiz scores are tempting because they appear to measure learning objectively.",
-   "hook": "Watch what they do, not what they recall.",
    "rationales": [
     null,
     null,

@@ -2137,33 +2137,6 @@
    "source": "generated"
   },
   {
-   "id": "aaism-d1-g0080",
-   "domain": 1,
-   "topic": "AI policies",
-   "tags": [
-    "AI policies"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the purpose of an AI acceptable use policy?",
-   "options": [
-    "Establishing the contractual terms for purchasing AI services from third-party vendors",
-    "Defining permitted and prohibited uses of AI tools by personnel, including data handling expectations, in line with organizational risk appetite",
-    "Documenting the statistical validation procedures for each machine learning model in production",
-    "Specifying the technical architecture and hardening settings for AI model hosting platforms"
-   ],
-   "answer": 1,
-   "explanation": "An acceptable use policy sets behavioral expectations for users of AI, tied to risk appetite and data classification. Technical hardening belongs in standards and procedures, not the policy.",
-   "trap": "Candidates choose the technical hardening option because it sounds security-focused, but that content belongs in standards rather than a user-facing policy.",
-   "hook": "Policy tells people what they may do; standards tell systems how.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaism-d1-g0081",
    "domain": 1,
    "topic": "AI policies",
@@ -6349,33 +6322,6 @@
    "source": "generated"
   },
   {
-   "id": "aaism-d1-g0236",
-   "domain": 1,
-   "topic": "AI program metrics",
-   "tags": [
-    "AI program metrics"
-   ],
-   "style": "Comparison",
-   "stem": "Which characteristic BEST distinguishes a key risk indicator (KRI) from a key performance indicator (KPI) in an AI security program?",
-   "options": [
-    "A KRI measures the cost of AI security controls, while a KPI measures the number of AI incidents",
-    "A KRI is a lagging measure of past incidents, while a KPI is always a leading measure of future threats",
-    "A KRI signals increasing exposure to AI risk that may breach tolerance, while a KPI measures how well a process or control is achieving its objective",
-    "A KRI is reported only to technical teams, while a KPI is reported only to the board"
-   ],
-   "answer": 2,
-   "explanation": "KRIs are forward-looking signals of risk exposure relative to tolerance; KPIs gauge performance against objectives. The lagging/leading distinction is not a defining or fixed split between them.",
-   "trap": "Many assume KRIs are lagging and KPIs leading because incidents sound backward-looking, but KRIs are designed to be predictive.",
-   "hook": "KPI shows how well; KRI shows how close to the edge.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaism-d1-g0237",
    "domain": 1,
    "topic": "AI program metrics",
@@ -9499,33 +9445,6 @@
    "explanation": "Expected annual loss is $200,000 today, $40,000 with Control A and $50,000 with Control B, so both meet appetite, but B nets $110,000 against $70,000 for A. Control A's lower residual loss does not justify its much higher cost once appetite is already satisfied.",
    "trap": "Control A attracts candidates who choose the lowest residual risk instead of the most cost-effective option within appetite.",
    "hook": "Within appetite first, then best net value.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaism-d2-g0043",
-   "domain": 2,
-   "topic": "AI risk assessment methodologies",
-   "tags": [
-    "AI risk assessment methodologies"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes an AI system impact assessment from a conventional organizational risk assessment of the same system?",
-   "options": [
-    "It focuses on financial consequences for the organization, and its results replace the need for qualitative risk ratings",
-    "It focuses on technical vulnerabilities in the model and pipeline, and its results are used mainly to plan penetration tests",
-    "It focuses on potential consequences for individuals, groups and society, and its results inform organizational risk decisions",
-    "It focuses on confirming that implemented controls operate effectively, and its results are used mainly to support audits"
-   ],
-   "answer": 2,
-   "explanation": "An AI system impact assessment, as addressed in ISO/IEC 42001 and ISO/IEC 42005, examines effects on people and society, which then feed into the organization's risk assessment. Technical vulnerability analysis is a useful input but does not capture those wider consequences.",
-   "trap": "The technical vulnerability option is tempting because security professionals often equate AI assessment with testing the model.",
-   "hook": "Risk asks what hurts us; impact asks whom we might hurt.",
    "rationales": [
     null,
     null,
@@ -23035,33 +22954,6 @@
    "source": "generated"
   },
   {
-   "id": "aaism-d3-g0234",
-   "domain": 3,
-   "topic": "Model validation",
-   "tags": [
-    "Model validation"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes concept drift in a deployed machine learning model?",
-   "options": [
-    "The statistical distribution of input data changes while the input-to-outcome relationship stays the same",
-    "The model is deliberately manipulated by adversarial inputs at inference time",
-    "The training data contains labels that were incorrectly assigned by annotators",
-    "The relationship between input features and the target outcome changes over time, reducing model accuracy"
-   ],
-   "answer": 3,
-   "explanation": "Concept drift is a change in the underlying relationship between inputs and the target. The distractor describing input distribution change alone is data (covariate) drift, which may or may not harm performance.",
-   "trap": "Data drift is tempting because the two terms are often used interchangeably.",
-   "hook": "Concept drift changes the rules; data drift changes the players.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaism-d3-g0235",
    "domain": 3,
    "topic": "Model validation",
@@ -23539,33 +23431,6 @@
    "explanation": "Correlated features can reproduce disparities, so fairness must be verified from outcomes, which may require controlled and lawful use of the sensitive attribute for testing. Removing all correlated features can cripple the model and still does not demonstrate fair results.",
    "trap": "Believing that an unseen attribute cannot cause discrimination is tempting because it seems logically self-evident.",
    "hook": "Hidden attribute, visible proxies.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaism-d3-g0253",
-   "domain": 3,
-   "topic": "Model validation",
-   "tags": [
-    "Model validation"
-   ],
-   "style": "Judgment",
-   "stem": "Which is MOST important to include when reporting AI model monitoring results to senior management?",
-   "options": [
-    "A comparison of the model's architecture with newer algorithms that have become available",
-    "The volume of predictions served, infrastructure uptime and average response time per month",
-    "A complete list of drift statistics for every input feature with the test method for each",
-    "Performance against risk tolerance, the resulting business impact and decisions required"
-   ],
-   "answer": 3,
-   "explanation": "Senior management needs to know whether risk remains within appetite, what it means for the business and what they must decide. Detailed drift statistics support analysts but do not enable governance decisions.",
-   "trap": "The full set of feature statistics is tempting because it appears thorough and transparent.",
-   "hook": "Report tolerance, impact, decision.",
    "rationales": [
     null,
     null,
@@ -26131,33 +25996,6 @@
    "explanation": "The root cause is unclear accountability, so ownership and escalation must be established before tooling or tuning changes. A single dashboard improves visibility but both teams could still assume the other will act.",
    "trap": "Consolidating dashboards looks like it solves coordination, but shared visibility is not the same as assigned responsibility.",
    "hook": "An alert without an owner is just decoration.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaism-d3-g0349",
-   "domain": 3,
-   "topic": "Logging",
-   "tags": [
-    "Logging"
-   ],
-   "style": "Process",
-   "stem": "Under the EU AI Act, a deployer of a high-risk AI system identifies that a serious incident has occurred while using the system. Which action is expected of the deployer?",
-   "options": [
-    "Complete a full root cause analysis internally, and notify the provider only if the system is found to be at fault",
-    "Immediately inform the provider, and then the importer or distributor and relevant market surveillance authorities",
-    "Record the incident in internal logs and include it in the next scheduled conformity assessment of the system",
-    "Wait for the provider to detect the incident through its post-market monitoring before taking any reporting step"
-   ],
-   "answer": 1,
-   "explanation": "Article 26 requires deployers that identify a serious incident to immediately inform the provider first, and then the importer or distributor and the relevant market surveillance authorities. Delaying until root cause analysis is complete conflicts with the immediacy requirement.",
-   "trap": "Finishing the investigation first seems prudent and accurate, but notification cannot wait for certainty about fault.",
-   "hook": "Deployer spots it, deployer says it, provider first.",
    "rationales": [
     null,
     null,

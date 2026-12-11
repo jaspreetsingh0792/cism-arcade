@@ -1003,33 +1003,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d1-g0038",
-   "domain": 1,
-   "topic": "Security engineering principles and secure design principles",
-   "tags": [
-    "Security engineering principles and secure design principles"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes least privilege from need-to-know?",
-   "options": [
-    "Least privilege is satisfied by holding a suitable clearance, while need-to-know is satisfied by holding a suitable job title or grade",
-    "Least privilege divides a sensitive task among several people, while need-to-know rotates those people through the task over time",
-    "Least privilege limits the rights a subject can exercise, while need-to-know limits which information the subject's duties justify accessing",
-    "Least privilege applies only to administrator and service accounts, while need-to-know applies only to ordinary users of business applications"
-   ],
-   "answer": 2,
-   "explanation": "Least privilege restricts permissions and capabilities to what a task requires, while need-to-know restricts access to specific information even when a subject is otherwise cleared. Dividing a task among people describes separation of duties, not least privilege.",
-   "trap": "The administrator-versus-user split is tempting because least privilege is so often discussed in the context of privileged accounts.",
-   "hook": "Privilege is what you can do; need-to-know is what you should see.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d1-g0039",
    "domain": 1,
    "topic": "Security engineering principles and secure design principles",
@@ -1561,33 +1534,6 @@
    "explanation": "Clark-Wilson enforcement rules separate certification from execution, so one person cannot approve a procedure and then exploit it. Logging is also required by the model, but it only detects misuse and does not replace separation of duty.",
    "trap": "Allowing it with append-only logging is tempting because it appears to be a sound compensating control while meeting the business goal.",
    "hook": "Who certifies it does not run it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d1-g0059",
-   "domain": 1,
-   "topic": "Information security models",
-   "tags": [
-    "Information security models"
-   ],
-   "style": "Comparison",
-   "stem": "How does the Biba low-water-mark policy for subjects differ from Biba strict integrity when a subject reads a lower-integrity object?",
-   "options": [
-    "It permits the read and then raises the object's integrity level to match",
-    "It permits the read and then lowers the subject's integrity level to match",
-    "It permits the read only after a trusted procedure has validated the object",
-    "It denies the read and then lowers the subject's integrity level as a penalty"
-   ],
-   "answer": 1,
-   "explanation": "The low-water-mark policy allows the read but demotes the subject, so it can no longer write to objects above its new level. Validating low-integrity input through a trusted procedure is a Clark-Wilson concept, not a low-water-mark rule.",
-   "trap": "Validation by a trusted procedure is tempting because candidates blend Clark-Wilson input handling into Biba.",
-   "hook": "Drink dirty water, drop to its level.",
    "rationales": [
     null,
     null,
@@ -2245,33 +2191,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d1-g0084",
-   "domain": 1,
-   "topic": "Legal",
-   "tags": [
-    "Legal"
-   ],
-   "style": "Comparison",
-   "stem": "What is the key difference between a data controller and a data processor under the EU General Data Protection Regulation (GDPR)?",
-   "options": [
-    "The controller stores the data, while the processor only transmits it",
-    "The controller determines the purposes and means of processing personal data, while the processor processes data on the controller's behalf",
-    "The controller is always a public authority, while the processor is always a private company",
-    "The controller is liable for breaches, while the processor has no direct obligations under the regulation"
-   ],
-   "answer": 1,
-   "explanation": "The roles are defined by who decides why and how personal data is processed. Processors have direct obligations under GDPR, such as security of processing and breach notification to the controller, so the claim that they have none is wrong.",
-   "trap": "The liability option is tempting because controllers bear primary accountability, but processors also have direct statutory duties.",
-   "hook": "Controller decides why; processor does as told, but still answers to the law.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d1-g0085",
    "domain": 1,
    "topic": "Legal",
@@ -2884,33 +2803,6 @@
    "explanation": "Due diligence is the ongoing research and assessment that informs decisions, while due care is acting as a prudent person would on that knowledge. Reversing the two is the most common error, and both continue throughout the life cycle.",
    "trap": "The reversed definition is tempting because the two terms sound interchangeable.",
    "hook": "Diligence discovers, care does.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d1-g0108",
-   "domain": 1,
-   "topic": "Professional ethics and the ISC2 Code of Ethics in engineering decisions",
-   "tags": [
-    "Professional ethics and the ISC2 Code of Ethics in engineering decisions"
-   ],
-   "style": "Process",
-   "stem": "A member of the public, with no business or professional relationship to an ISC2 certificate holder, wants to file an ethics complaint. Under which canons does this person have standing to complain?",
-   "options": [
-    "Only the canon on advancing and protecting the information security profession",
-    "All four canons, since the Code is intended to protect the public as a whole",
-    "The canons on serving principals competently and on advancing the profession",
-    "The canons on protecting society and on acting honorably, honestly and legally"
-   ],
-   "answer": 3,
-   "explanation": "Any member of the public may complain under the first two canons. The third canon is reserved for principals and the fourth for other professionals, so the public does not have standing under all four.",
-   "trap": "Choosing all four canons is tempting because the Code is public-facing, but standing is limited by canon.",
-   "hook": "Public: one and two. Principals: three. Peers: four.",
    "rationales": [
     null,
     null,
@@ -4972,33 +4864,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d1-g0185",
-   "domain": 1,
-   "topic": "Identity",
-   "tags": [
-    "Identity"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between role-based and attribute-based access control?",
-   "options": [
-    "RBAC lets resource owners assign permissions, while ABAC prevents owners from changing any centrally assigned labels",
-    "RBAC compares clearances with classification labels, while ABAC compares user identities with access control list entries",
-    "RBAC evaluates environmental conditions at each request, while ABAC relies on permissions assigned in advance to groups",
-    "RBAC grants permissions through assigned roles, while ABAC evaluates policy against subject, object and environment attributes"
-   ],
-   "answer": 3,
-   "explanation": "RBAC associates permissions with roles that users are assigned to, whereas ABAC computes decisions from attributes and policy rules. The clearance and label comparison describes mandatory access control, not RBAC.",
-   "trap": "The owner-versus-label wording sounds authoritative but actually contrasts discretionary and mandatory access control.",
-   "hook": "RBAC asks your job; ABAC asks the whole situation.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d1-g0186",
    "domain": 1,
    "topic": "Identity",
@@ -6043,33 +5908,6 @@
    "explanation": "Risk-based gating with tuned rules keeps an enforceable control while remaining workable, and legacy issues stay visible and owned. Report-only mode removes enforcement, so even critical new flaws could ship.",
    "trap": "Report-only mode is tempting because it immediately ends the bypassing, but it does so by abandoning the control.",
    "hook": "Gate on risk, not on noise.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d1-g0225",
-   "domain": 1,
-   "topic": "Secure development methodologies and integration of security into Agile and DevSecOps",
-   "tags": [
-    "Secure development methodologies and integration of security into Agile and DevSecOps"
-   ],
-   "style": "Comparison",
-   "stem": "What is the MOST significant difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST runs against the production environment, while DAST runs only on a developer's local workstation",
-    "SAST analyzes code without executing it, while DAST probes a running application from the outside",
-    "SAST identifies vulnerable third-party libraries, while DAST identifies flaws in internally written code",
-    "SAST is performed manually by code reviewers, while DAST is performed entirely by automated tools"
-   ],
-   "answer": 1,
-   "explanation": "SAST inspects source, bytecode or binaries at rest and can run early, whereas DAST exercises the running application to find runtime and configuration weaknesses. Identifying vulnerable third-party components is mainly the role of software composition analysis.",
-   "trap": "The third-party library option is tempting because candidates blur SAST with software composition analysis.",
-   "hook": "SAST reads it; DAST runs it.",
    "rationales": [
     null,
     null,
@@ -7420,33 +7258,6 @@
    "explanation": "Forged telemetry that appears to come from a legitimate device is spoofing of identity (and also tampering with data integrity); spoofing is the best fit for the forged source. Repudiation concerns denying actions due to missing audit evidence, not forging data.",
    "trap": "Elevation of privilege is tempting because patient safety impact feels severe, but no privilege boundary is crossed by forging data.",
    "hook": "Fake sender equals Spoofing.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d2-g0036",
-   "domain": 2,
-   "topic": "Threat modeling techniques",
-   "tags": [
-    "Threat modeling techniques"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the PASTA threat modeling methodology?",
-   "options": [
-    "A scoring model that rates threats on damage, reproducibility, exploitability, affected users and discoverability",
-    "A categorization scheme that classifies threats into six types applied to data flow diagram elements",
-    "A graphical technique that places an attacker goal at the root and decomposes it into sub-goals",
-    "A seven-stage, risk-centric process that aligns business objectives and technical scope with attacker-focused analysis"
-   ],
-   "answer": 3,
-   "explanation": "PASTA (Process for Attack Simulation and Threat Analysis) is a seven-stage, risk-centric, attacker-focused methodology tying business objectives to technical threats. The six-category scheme describes STRIDE, not PASTA.",
-   "trap": "The STRIDE description is tempting because STRIDE is the most widely recognized threat modeling term.",
-   "hook": "PASTA: seven stages, risk and attacker centric.",
    "rationales": [
     null,
     null,
@@ -9238,33 +9049,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d2-g0103",
-   "domain": 2,
-   "topic": "Control selection",
-   "tags": [
-    "Control selection"
-   ],
-   "style": "Calculation",
-   "stem": "An engineer is starting control selection for a new federal system. Confidentiality impact is rated low, integrity moderate and availability high under FIPS 199. Which NIST SP 800-53B security control baseline is the correct starting point?",
-   "options": [
-    "The high baseline, because the highest impact value determines the system impact level",
-    "The moderate baseline, because it reflects the average of the three impact values",
-    "The low baseline, because confidentiality drives the selection of the initial controls",
-    "The moderate baseline, because integrity is usually the deciding security objective"
-   ],
-   "answer": 0,
-   "explanation": "FIPS 200 applies the high water mark, so one high security objective makes the system high impact, and tailoring can adjust the controls afterward. Averaging the values is not a recognized method and would under-protect availability.",
-   "trap": "Choosing moderate as an average feels balanced, but impact levels are never averaged.",
-   "hook": "One high makes it all high.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d2-g0104",
    "domain": 2,
    "topic": "Control selection",
@@ -10048,33 +9832,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d2-g0133",
-   "domain": 2,
-   "topic": "Supply chain risk management and third-party risk",
-   "tags": [
-    "Supply chain risk management and third-party risk"
-   ],
-   "style": "Comparison",
-   "stem": "How does a Vulnerability Exploitability eXchange (VEX) document complement a software bill of materials (SBOM)?",
-   "options": [
-    "It lists each component in a product along with its supplier and version details",
-    "It states whether a product is actually affected by a known vulnerability in it",
-    "It certifies that a product was developed using a secure development lifecycle",
-    "It assigns a severity score to each vulnerability based on its characteristics"
-   ],
-   "answer": 1,
-   "explanation": "VEX communicates the status of a product with respect to a vulnerability, such as not affected, affected, fixed or under investigation. Listing components, suppliers and versions is the job of the SBOM itself.",
-   "trap": "Severity scoring is tempting because it also concerns vulnerabilities, but that is the role of CVSS, which does not say whether a particular product is affected.",
-   "hook": "SBOM says what's inside; VEX says whether it matters.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d2-g0134",
    "domain": 2,
    "topic": "Supply chain risk management and third-party risk",
@@ -10174,33 +9931,6 @@
    "explanation": "Availability requirements must come from business impact over time, which yields recovery targets and priorities that the design can be traced to. Estimating threat likelihood supports risk assessment but does not show how long or how much loss the business can tolerate.",
    "trap": "Jumping to a clustered architecture is tempting because it sounds like it satisfies \"maximum availability,\" but it picks a solution before the requirement is known.",
    "hook": "Impact first, architecture second.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d2-g0138",
-   "domain": 2,
-   "topic": "Business impact analysis and continuity requirements as inputs to security engineering",
-   "tags": [
-    "Business impact analysis and continuity requirements as inputs to security engineering"
-   ],
-   "style": "Calculation",
-   "stem": "A BIA sets a maximum tolerable downtime (MTD) of 12 hours for a payment process. After systems are restored, staff need 5 hours to validate data and clear the backlog before normal processing resumes. What is the longest recovery time objective (RTO) the design can use?",
-   "options": [
-    "5 hours",
-    "17 hours",
-    "7 hours",
-    "12 hours"
-   ],
-   "answer": 2,
-   "explanation": "The RTO plus the work recovery time must not exceed the MTD, so 12 minus 5 leaves 7 hours. Using 12 hours ignores the validation and backlog work that still keeps the business process unavailable.",
-   "trap": "Choosing 12 hours is tempting because candidates treat RTO and MTD as the same limit.",
-   "hook": "RTO + WRT must fit inside MTD.",
    "rationales": [
     null,
     null,
@@ -11101,33 +10831,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d2-g0172",
-   "domain": 2,
-   "topic": "Risk monitoring",
-   "tags": [
-    "Risk monitoring"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a key risk indicator (KRI) from a key performance indicator (KPI)?",
-   "options": [
-    "A KRI is expressed only in qualitative terms, while a KPI is expressed only in quantitative terms",
-    "A KRI is reported only after an incident occurs, while a KPI is reported continuously to management",
-    "A KRI measures how well controls meet service targets, while a KPI predicts future threat activity",
-    "A KRI signals changing exposure toward tolerance limits, while a KPI measures progress toward objectives"
-   ],
-   "answer": 3,
-   "explanation": "KRIs give early warning that risk is moving toward or past tolerance, whereas KPIs show how well activities achieve intended results. KRIs are not limited to post-incident reporting or to qualitative values.",
-   "trap": "The option that swaps the two ideas is tempting because both metrics often draw on the same operational data.",
-   "hook": "KPI asks how we are doing; KRI asks what could go wrong.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d2-g0173",
    "domain": 2,
    "topic": "Risk monitoring",
@@ -11281,33 +10984,6 @@
    "explanation": "Transparent tracking records why the milestone slipped, manages exposure in the meantime and keeps the accountable authority in the decision. Silently changing the date hides the continuing risk.",
    "trap": "Editing the due date is tempting because the delay is the vendor's fault and seems purely administrative.",
    "hook": "Slipped dates are explained, not erased.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d2-g0179",
-   "domain": 2,
-   "topic": "Risk monitoring",
-   "tags": [
-    "Risk monitoring"
-   ],
-   "style": "Process",
-   "stem": "An organization is establishing an information security continuous monitoring program using NIST SP 800-137. What should be done FIRST?",
-   "options": [
-    "Respond to the open findings from the most recent assessment to reduce the existing backlog",
-    "Deploy automated sensors across all systems to begin collecting security-related data",
-    "Design dashboards that show executives the metrics available from current security tools",
-    "Define a monitoring strategy based on risk tolerance and visibility into assets and threats"
-   ],
-   "answer": 3,
-   "explanation": "SP 800-137 begins with defining the strategy, which determines what must be measured, how often and for whom. Deploying sensors first risks collecting data that does not support any risk decision.",
-   "trap": "Deploying automation first is tempting because continuous monitoring is often equated with tooling.",
-   "hook": "Strategy before sensors.",
    "rationales": [
     null,
     null,
@@ -11632,33 +11308,6 @@
    "explanation": "The engineer advises with accurate risk information and options, and the authorizing official weighs mission need against risk. Withholding the package takes a business decision away from the accountable official.",
    "trap": "Refusing to forward the package seems principled, but the engineer has no authority to veto an authorization decision.",
    "hook": "Advise honestly; the authorizing official decides.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d2-g0192",
-   "domain": 2,
-   "topic": "Security authorization decisions",
-   "tags": [
-    "Security authorization decisions"
-   ],
-   "style": "Comparison",
-   "stem": "How does a common control authorization differ from an authorization to operate (ATO) for an information system?",
-   "options": [
-    "It covers controls that organizational systems can inherit, rather than the operation of one system",
-    "It lets an organization reuse another organization's authorization for a shared cloud service",
-    "It permits a system to run for a limited trial period before a full authorization is granted",
-    "It removes the need for inheriting systems to address the risk arising from the provided controls"
-   ],
-   "answer": 0,
-   "explanation": "A common control authorization accepts the risk of controls made available for inheritance by organizational systems. Reusing another organization's authorization package for a system or service describes an authorization to use.",
-   "trap": "The reuse option is tempting because both common controls and authorization to use involve relying on work someone else has done.",
-   "hook": "Common control authorization: approve once, inherit many times.",
    "rationales": [
     null,
     null,
@@ -12982,33 +12631,6 @@
    "explanation": "Unpatchable devices need compensating controls, and isolation in a dedicated segment with default-deny and least-privilege flows limits exposure while preserving patient care. Antivirus cannot be installed on these devices, and sharing a VLAN with workstations leaves lateral movement unchecked.",
    "trap": "Candidates choose the IDS-only option because detection sounds sufficient, but detection without segmentation does not prevent compromise or lateral movement.",
    "hook": "Can't patch it? Wall it in and deny by default.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d3-g0042",
-   "domain": 3,
-   "topic": "Secure network architecture and segmentation",
-   "tags": [
-    "Secure network architecture and segmentation"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the purpose of a demilitarized zone (DMZ) in a network architecture?",
-   "options": [
-    "A separate network segment that hosts publicly accessible services so that external users are not given direct access to the internal network",
-    "A network segment that holds the most sensitive internal databases and is unreachable from any other segment",
-    "A logical grouping of users by department to simplify IP address management",
-    "An encrypted tunnel that connects remote offices to the headquarters network"
-   ],
-   "answer": 0,
-   "explanation": "A DMZ is a buffer segment between untrusted and internal networks that hosts externally facing services, limiting exposure if those services are compromised. Placing sensitive databases there would be the opposite of its purpose.",
-   "trap": "The isolated sensitive-data option is tempting because DMZ implies protection, but a DMZ hosts exposed systems rather than the crown jewels.",
-   "hook": "DMZ: the lobby, not the vault.",
    "rationales": [
     null,
     null,
@@ -15907,33 +15529,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d3-g0150",
-   "domain": 3,
-   "topic": "Identity and access management architecture",
-   "tags": [
-    "Identity and access management architecture"
-   ],
-   "style": "Comparison",
-   "stem": "How does a policy decision point (PDP) differ from a policy enforcement point (PEP) in a zero trust access architecture?",
-   "options": [
-    "The PDP stores user identities and credentials, while the PEP issues and renews those credentials on request",
-    "The PDP decides whether access is granted, while the PEP enables, monitors and terminates the connection",
-    "The PDP enforces decisions on network traffic, while the PEP evaluates policy and calculates the trust score",
-    "The PDP authenticates users once at the perimeter, while the PEP trusts them for all later internal requests"
-   ],
-   "answer": 1,
-   "explanation": "In NIST SP 800-207, the PDP makes and communicates access decisions and the PEP carries them out on the connection between subject and resource. The reversed description swaps decision and enforcement duties.",
-   "trap": "The swapped roles are tempting because the two acronyms look alike and are easy to transpose under pressure.",
-   "hook": "PDP judges, PEP guards the gate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d3-g0151",
    "domain": 3,
    "topic": "Identity and access management architecture",
@@ -17716,33 +17311,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d3-g0217",
-   "domain": 3,
-   "topic": "Secure acquisition",
-   "tags": [
-    "Secure acquisition"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a software bill of materials (SBOM) from a Vulnerability Exploitability eXchange (VEX) document?",
-   "options": [
-    "An SBOM lists the vulnerabilities in a product, while VEX supplies the patches that remediate each of them",
-    "An SBOM lists the components in a product, while VEX states whether known vulnerabilities actually affect it",
-    "An SBOM certifies that components are authentic, while VEX certifies that the build process was not altered",
-    "An SBOM covers only open-source components, while VEX covers only commercially licensed components"
-   ],
-   "answer": 1,
-   "explanation": "An SBOM is an inventory of components and their relationships, and VEX conveys a supplier's or other party's assertion of a product's status regarding specific vulnerabilities. Neither delivers patches or proves authenticity by itself.",
-   "trap": "Treating the SBOM as a vulnerability list is tempting because SBOMs are so often used in vulnerability scanning.",
-   "hook": "SBOM says what is inside; VEX says whether it matters.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d3-g0218",
    "domain": 3,
    "topic": "Secure acquisition",
@@ -17923,33 +17491,6 @@
    "explanation": "The application does not enforce authorization on the object being requested, which is an insecure direct object reference and falls under broken access control. Cryptographic failures concern protection of data in transit or at rest, not missing authorization checks.",
    "trap": "Cryptographic failures is tempting because customer data is exposed, but the cause is missing authorization, not weak encryption.",
    "hook": "Authenticated is not the same as authorized.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d4-g0005",
-   "domain": 4,
-   "topic": "Secure coding practices and common vulnerabilities",
-   "tags": [
-    "Secure coding practices and common vulnerabilities"
-   ],
-   "style": "Comparison",
-   "stem": "Which comparison between static application security testing (SAST) and dynamic application security testing (DAST) is MOST accurate?",
-   "options": [
-    "SAST tests the running application with simulated attacks, while DAST analyzes source code without execution",
-    "SAST analyzes source code or binaries without executing the application, while DAST tests the running application from the outside",
-    "SAST requires a production environment, while DAST can only be run on developer workstations",
-    "SAST and DAST both require access to source code, but DAST adds runtime logging"
-   ],
-   "answer": 1,
-   "explanation": "SAST is a white-box technique examined early in development, while DAST is a black-box technique that probes a running application. The reversed option confuses which technique needs execution.",
-   "trap": "The reversed definition is tempting because the terms static and dynamic are easy to swap under pressure.",
-   "hook": "Static reads the code; dynamic pokes the running app.",
    "rationales": [
     null,
     null,
@@ -18904,33 +18445,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d4-g0041",
-   "domain": 4,
-   "topic": "Security control implementation and integration in system builds and CI/CD pipelines",
-   "tags": [
-    "Security control implementation and integration in system builds and CI/CD pipelines"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between static application security testing (SAST) and dynamic application security testing (DAST) in a pipeline?",
-   "options": [
-    "SAST analyzes source or compiled code without executing it, while DAST tests a running application from the outside",
-    "SAST is performed only by external auditors, while DAST is performed only by developers",
-    "SAST tests a running application, while DAST analyzes source code without executing it",
-    "SAST detects only configuration errors, while DAST detects only cryptographic weaknesses"
-   ],
-   "answer": 0,
-   "explanation": "SAST examines code without running it and can run early in the build, while DAST probes a running application and finds runtime and configuration issues. The reversed definition is wrong because it swaps the execution requirement of each technique.",
-   "trap": "The reversed definition is tempting because candidates confuse 'static' with 'running' and mix up the two terms.",
-   "hook": "Static reads the code; dynamic pokes the running app.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d4-g0042",
    "domain": 4,
    "topic": "Security control implementation and integration in system builds and CI/CD pipelines",
@@ -19849,33 +19363,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d4-g0076",
-   "domain": 4,
-   "topic": "Static analysis",
-   "tags": [
-    "Static analysis"
-   ],
-   "style": "Comparison",
-   "stem": "Which characteristic BEST distinguishes dynamic application security testing (DAST) from static application security testing (SAST)?",
-   "options": [
-    "DAST analyzes source code without executing the program",
-    "DAST identifies vulnerable open-source libraries by matching them to known vulnerability databases",
-    "DAST can only be performed before any code is compiled",
-    "DAST tests a running application from the outside and needs no access to source code"
-   ],
-   "answer": 3,
-   "explanation": "DAST exercises a running application, typically as a black-box tester, observing runtime behavior. Analyzing source without execution describes SAST, not DAST.",
-   "trap": "Candidates pick source-code analysis because both tools find vulnerabilities, confusing what each one examines.",
-   "hook": "SAST reads it; DAST pokes it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d4-g0077",
    "domain": 4,
    "topic": "Static analysis",
@@ -20218,33 +19705,6 @@
    "explanation": "Interactive testing instruments the running application, combining runtime evidence with code-level location. Dynamic testing also needs a running application but normally observes it from outside and cannot reliably point to the responsible line.",
    "trap": "Dynamic testing is tempting because the application is running, but it is typically a black-box view.",
    "hook": "IAST sits inside and watches the code run.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d4-g0090",
-   "domain": 4,
-   "topic": "Static analysis",
-   "tags": [
-    "Static analysis"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of a Vulnerability Exploitability eXchange (VEX) document supplied by a software producer?",
-   "options": [
-    "To assign a numeric severity score to each newly disclosed software vulnerability",
-    "To list every component and dependency that was used to build a particular product",
-    "To certify that a product has passed static and dynamic testing without findings",
-    "To state whether a product is actually affected by particular known vulnerabilities"
-   ],
-   "answer": 3,
-   "explanation": "VEX communicates the status of a product with respect to a vulnerability, such as not affected, affected, fixed or under investigation. A listing of components and dependencies is the role of a software bill of materials, which VEX complements.",
-   "trap": "The component listing is tempting because VEX is so often discussed alongside the SBOM.",
-   "hook": "SBOM says what's inside; VEX says whether it hurts.",
    "rationales": [
     null,
     null,
@@ -21325,33 +20785,6 @@
    "explanation": "An untraceable function may be unauthorized, unnecessary, or evidence of a missing requirement, so its origin and justification must be established before acting. Immediate removal bypasses impact analysis and configuration control and could break a needed capability.",
    "trap": "Immediate removal is tempting because reducing attack surface sounds like decisive due care.",
    "hook": "No parent requirement? Find out why before you act.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d4-g0131",
-   "domain": 4,
-   "topic": "Verification versus validation and requirements traceability",
-   "tags": [
-    "Verification versus validation and requirements traceability"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY value of bidirectional requirements traceability in a systems security engineering effort?",
-   "options": [
-    "It records the chronological history of every change made to the system baseline",
-    "It assigns accountability for each residual risk to a specific system developer",
-    "It shows that each need is addressed and each implemented element is justified",
-    "It shows that each implemented control is operating without any exploitable weakness"
-   ],
-   "answer": 2,
-   "explanation": "Forward tracing reveals needs that were not implemented or verified, and backward tracing reveals design elements with no justification. Traceability demonstrates coverage, not that controls are free of weaknesses.",
-   "trap": "The option about controls having no weaknesses is tempting because a fully populated matrix can look like proof of security.",
-   "hook": "Trace forward for gaps, backward for extras.",
    "rationales": [
     null,
     null,
@@ -23116,33 +22549,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d4-g0197",
-   "domain": 4,
-   "topic": "Certification",
-   "tags": [
-    "Certification"
-   ],
-   "style": "Comparison",
-   "stem": "How does a security assessment report differ from a plan of action and milestones in an authorization package?",
-   "options": [
-    "The report is prepared by the system owner, while the plan is prepared and owned by the independent assessor",
-    "The report records how controls are intended to work, while the plan tracks the results of testing those controls",
-    "The report records control assessment findings, while the plan tracks how and when deficiencies will be addressed",
-    "The report states the decision to accept residual risk, while the plan states the conditions for revoking it"
-   ],
-   "answer": 2,
-   "explanation": "The assessment report documents what assessors found, and the plan of action and milestones sets out remediation tasks, resources and dates. Intended control implementation is described in the security plan, not in the assessment report.",
-   "trap": "The option about intended control operation is tempting because it blends the security plan's purpose with the assessment report's.",
-   "hook": "SAR says what's wrong; POA&M says what's next.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d4-g0198",
    "domain": 4,
    "topic": "Certification",
@@ -24250,33 +23656,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d5-g0039",
-   "domain": 5,
-   "topic": "Incident response lifecycle and engineering support for incident handling",
-   "tags": [
-    "Incident response lifecycle and engineering support for incident handling"
-   ],
-   "style": "Definition",
-   "stem": "What is the main purpose of a post-incident lessons-learned review?",
-   "options": [
-    "Satisfy auditors by producing a closure report with no follow-up actions",
-    "Identify process, control and engineering improvements to reduce the likelihood and impact of future incidents",
-    "Determine which vendors should be billed for the response effort",
-    "Assign individual blame to the staff member who missed the initial alert"
-   ],
-   "answer": 1,
-   "explanation": "The review is a blameless, improvement-focused activity that feeds updates to controls, plans and training. Assigning blame discourages reporting and undermines future response.",
-   "trap": "Assigning blame is tempting because accountability feels necessary, but it harms a reporting culture.",
-   "hook": "Learn from the incident, not at someone's expense.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d5-g0040",
    "domain": 5,
    "topic": "Incident response lifecycle and engineering support for incident handling",
@@ -24295,33 +23674,6 @@
    "explanation": "Chain of custody with matching hash values demonstrates the evidence was not altered. Editing content, even for relevance, compromises integrity.",
    "trap": "Storing on the team share is tempting for accessibility but breaks controlled custody and access tracking.",
    "hook": "Hash it, log it, hand it over.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d5-g0041",
-   "domain": 5,
-   "topic": "Incident response lifecycle and engineering support for incident handling",
-   "tags": [
-    "Incident response lifecycle and engineering support for incident handling"
-   ],
-   "style": "Comparison",
-   "stem": "How does a recovery time objective (RTO) differ from a recovery point objective (RPO) in planning incident recovery?",
-   "options": [
-    "RTO applies only to hardware and RPO applies only to software",
-    "RTO is the maximum acceptable data loss, while RPO is the time to restore a service",
-    "RTO measures time to detect an incident and RPO measures time to contain it",
-    "RTO is the maximum acceptable time to restore a service, while RPO is the maximum acceptable amount of data loss measured in time"
-   ],
-   "answer": 3,
-   "explanation": "RTO concerns downtime tolerance and RPO concerns the age of data that can be lost, which drives backup frequency. Reversing the two is a common error.",
-   "trap": "Swapping the definitions is tempting because both are time-based and easy to confuse.",
-   "hook": "RTO is the clock to restore; RPO is how far back the data goes.",
    "rationales": [
     null,
     null,
@@ -25222,33 +24574,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d5-g0075",
-   "domain": 5,
-   "topic": "Change management processes and security impact analysis",
-   "tags": [
-    "Change management processes and security impact analysis"
-   ],
-   "style": "Judgment",
-   "stem": "An actively exploited vulnerability affects a critical internet-facing system, and the next change control board meeting is a week away. What is the BEST course of action?",
-   "options": [
-    "Follow the emergency change procedure, with expedited approval and a documented impact review",
-    "Apply the patch immediately and omit change records, since the threat overrides the process",
-    "Hold the patch until the board meets so that the full review and approval steps are preserved",
-    "Ask the system administrator to decide alone whether and when the patch should be installed"
-   ],
-   "answer": 0,
-   "explanation": "A mature change process includes an emergency path that allows rapid action while keeping authorization, impact review and documentation. Patching without records addresses the threat but loses accountability and baseline accuracy.",
-   "trap": "Immediate undocumented patching feels decisive, but urgency shortens the process rather than removing it.",
-   "hook": "Emergency means faster governance, not no governance.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d5-g0076",
    "domain": 5,
    "topic": "Change management processes and security impact analysis",
@@ -25672,33 +24997,6 @@
    "explanation": "Corrective actions with accountable owners, deadlines and verification close the loop between findings and plan improvement. Repeating the scenario may build familiarity but does not ensure that the underlying deficiencies are fixed.",
    "trap": "Rerunning the same scenario is tempting because it appears to measure improvement.",
    "hook": "No owner, no date, no fix.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d5-g0092",
-   "domain": 5,
-   "topic": "Disaster recovery and business continuity plan testing and maintenance",
-   "tags": [
-    "Disaster recovery and business continuity plan testing and maintenance"
-   ],
-   "style": "Judgment",
-   "stem": "An organization has just written a new disaster recovery plan that has never been exercised. Management proposes a full-interruption test next month to prove it works. What should the security engineer advise FIRST?",
-   "options": [
-    "Proceed with the full-interruption test after obtaining written risk acceptance from management",
-    "Begin with a structured walkthrough and progress to more demanding tests as gaps are fixed",
-    "Proceed with the full-interruption test during a weekend to limit the effect on customers",
-    "Postpone all testing until the plan has been in place through one complete annual cycle"
-   ],
-   "answer": 1,
-   "explanation": "Testing should mature progressively, with low-risk walkthroughs finding basic errors before any test that can disrupt operations. Written risk acceptance records accountability but does not reduce the chance that an unproven plan causes a real outage.",
-   "trap": "Obtaining written risk acceptance is tempting because it respects management authority, but advice on a safer approach should come before accepting avoidable risk.",
-   "hook": "Walk before you pull the plug.",
    "rationales": [
     null,
     null,
@@ -26491,33 +25789,6 @@
    "source": "generated"
   },
   {
-   "id": "issep-d5-g0122",
-   "domain": 5,
-   "topic": "Media sanitization and data remanence",
-   "tags": [
-    "Media sanitization and data remanence"
-   ],
-   "style": "Scenario",
-   "stem": "During an equipment refresh, a technician proposes running all retired drives, both magnetic hard disks and solid-state drives, through the organization's degausser before disposal. What is the BEST advice?",
-   "options": [
-    "Proceed with the plan, provided that each drive is confirmed to be unreadable by a host computer afterward",
-    "Overwrite the solid-state drives once after degaussing so that any residual magnetic traces are removed",
-    "Use a different technique for the solid-state drives, because degaussing does not erase data held in flash memory",
-    "Proceed with the plan, but degauss each solid-state drive twice to compensate for its higher storage density"
-   ],
-   "answer": 2,
-   "explanation": "Flash memory stores data as electrical charge, so a magnetic field does not reliably sanitize it. A drive that no longer responds to a host may have damaged electronics while its memory chips still hold recoverable data.",
-   "trap": "Checking that the host cannot read the drive looks like verification, but an unresponsive drive is not proof that the flash chips were erased.",
-   "hook": "Magnets don't move flash.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issep-d5-g0123",
    "domain": 5,
    "topic": "Media sanitization and data remanence",
@@ -26806,33 +26077,6 @@
    "explanation": "Media leaving organizational control with confidential data warrants purging, and device-supported erase commands can reach areas that normal writes cannot while keeping the drive usable. Multiple overwrites may miss over-provisioned and remapped blocks on solid-state media.",
    "trap": "Multi-pass overwriting is tempting because it was long treated as the thorough option for magnetic disks.",
    "hook": "On flash, overwriting misses the hidden rooms.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issep-d5-g0134",
-   "domain": 5,
-   "topic": "System decommissioning and secure disposal",
-   "tags": [
-    "System decommissioning and secure disposal"
-   ],
-   "style": "Comparison",
-   "stem": "In NIST media sanitization guidance, what PRIMARILY distinguishes the Purge method from the Clear method?",
-   "options": [
-    "Purge physically damages the media so that it can never be used to store data again",
-    "Purge is performed by an external provider that issues a certificate of sanitization",
-    "Purge makes recovery infeasible even with state-of-the-art laboratory techniques",
-    "Purge removes data only from user-addressable space by using standard write commands"
-   ],
-   "answer": 2,
-   "explanation": "Purge protects against laboratory-level recovery, while Clear protects against simple, non-invasive recovery techniques. Physical destruction of the media describes Destroy, since Purge can often leave media reusable.",
-   "trap": "Equating Purge with physical destruction is tempting because the word sounds final and absolute.",
-   "hook": "Clear stops the user; Purge stops the lab; Destroy ends the media.",
    "rationales": [
     null,
     null,

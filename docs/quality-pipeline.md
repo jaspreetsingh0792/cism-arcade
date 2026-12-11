@@ -55,6 +55,8 @@ On the banks at the time this gate was added (7,087 questions, 21 exams), 132 di
 
 No published question currently fails schema, answer-key, empty-string, encoding, duplicate-option, boilerplate, or duplicate-id checks. Those checks are still on, and a new failure is not baselined.
 
+The baseline above was taken on the 7,087-question banks. Main then grew every exam to about 1,000 questions while that pull request was still open, and the merge kept the new banks with the old baseline. The check failed on identical stems and close paraphrases the snapshot had never listed. Those copies were deleted (one question kept per cluster, the CISM bank preferred). Nine pairs remain on purpose. Each is a different problem that only trips the containment rule, and each entry has a `reason`: different figures, a different decision, or a different step. A `reason` is kept when the baseline is refreshed. The thresholds are unchanged, so a new pair still fails. Three questions used the word "placeholder" for a real masking, parameter, or test-data choice; the wording was changed so the placeholder check still catches unfinished text.
+
 ## AI review
 
 Workflow: `.github/workflows/ai-review-questions.yml` (AI question review). It runs on pull requests. It reads the changed question files (the diff from the pull request base to the head), `docs/question-quality-rules.md`, and `quality/ai-review.json`. Claude Code writes a JSON verdict file. `scripts/ai-review-questions.mjs` reads that file and writes the pull request comment (updated in place on later pushes) and the label. The workflow does not push, approve, or merge. `contents` is read-only.

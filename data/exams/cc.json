@@ -1813,33 +1813,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d1-g0068",
-   "domain": 1,
-   "topic": "Privacy and data protection principles",
-   "tags": [
-    "Privacy and data protection principles"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the data minimization principle?",
-   "options": [
-    "Collect and retain only the personal data that is adequate and necessary for a specified purpose",
-    "Encrypt all personal data so that its volume on disk is reduced",
-    "Allow individuals to reduce the amount of data an organization sends them",
-    "Store personal data only in the country where the individual lives"
-   ],
-   "answer": 0,
-   "explanation": "Data minimization limits collection and retention of personal data to what is necessary for the stated purpose. Encryption protects confidentiality but does not limit how much data is collected.",
-   "trap": "Encryption is tempting because it is a common data protection control, but it does not reduce what is collected or kept.",
-   "hook": "If you don't need it, don't collect it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d1-g0069",
    "domain": 1,
    "topic": "Privacy and data protection principles",
@@ -2434,33 +2407,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d1-g0091",
-   "domain": 1,
-   "topic": "Risk management process",
-   "tags": [
-    "Risk management process"
-   ],
-   "style": "Calculation",
-   "stem": "A server is valued at $200,000. A flood would destroy 40% of its value, and floods are expected once every four years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$8,000",
-    "$20,000",
-    "$50,000",
-    "$80,000"
-   ],
-   "answer": 1,
-   "explanation": "SLE is $200,000 x 0.40 = $80,000, and ARO is 0.25, so ALE is $80,000 x 0.25 = $20,000. Using $80,000 alone ignores how often the event is expected to occur.",
-   "trap": "Candidates stop at the single loss expectancy of $80,000 and forget to multiply by the annual rate of occurrence.",
-   "hook": "ALE = SLE x ARO: one hit's cost times hits per year.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d1-g0092",
    "domain": 1,
    "topic": "Risk management process",
@@ -2857,33 +2803,6 @@
    "explanation": "Expected annual loss averages out severity, so a loss that threatens survival exceeds risk tolerance and deserves higher priority. Ranking them equally relies on the number alone and ignores that the organization can absorb one outcome but not the other.",
    "trap": "Ranking them equally is tempting because matching figures look objective and conclusive.",
    "hook": "Same average, very different worst day.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d1-g0107",
-   "domain": 1,
-   "topic": "Risk management process",
-   "tags": [
-    "Risk management process"
-   ],
-   "style": "Calculation",
-   "stem": "A risk currently has an annualized loss expectancy of $40,000. A proposed control would lower it to $10,000 and costs $12,000 per year to operate. What is the annual net value of the control?",
-   "options": [
-    "$2,000",
-    "$28,000",
-    "$30,000",
-    "$18,000"
-   ],
-   "answer": 3,
-   "explanation": "Net value is the ALE before the control minus the ALE after it minus the annual control cost: $40,000 - $10,000 - $12,000 = $18,000. The $30,000 figure is only the risk reduction and leaves out what the control costs.",
-   "trap": "$30,000 is tempting because it is the reduction in expected loss, which is easy to mistake for the final benefit.",
-   "hook": "Before, minus after, minus cost.",
    "rationales": [
     null,
     null,
@@ -7429,33 +7348,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d2-g0036",
-   "domain": 2,
-   "topic": "Privacy regulations such as GDPR",
-   "tags": [
-    "Privacy regulations such as GDPR"
-   ],
-   "style": "Definition",
-   "stem": "Under GDPR, which role determines the purposes and means of processing personal data?",
-   "options": [
-    "Data processor",
-    "Data controller",
-    "Supervisory authority",
-    "Data protection officer"
-   ],
-   "answer": 1,
-   "explanation": "The controller decides why and how personal data is processed. A processor only acts on the controller's documented instructions, which is the most commonly confused role.",
-   "trap": "People pick data processor because it sounds like the party doing the processing work.",
-   "hook": "Controller decides; processor obeys.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d2-g0037",
    "domain": 2,
    "topic": "Privacy regulations such as GDPR",
@@ -7780,33 +7672,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d2-g0049",
-   "domain": 2,
-   "topic": "Privacy regulations such as GDPR",
-   "tags": [
-    "Privacy regulations such as GDPR"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes pseudonymized data from anonymized data under GDPR?",
-   "options": [
-    "Anonymized data can be readily re-linked to individuals by whoever holds the separately stored key",
-    "Pseudonymized data falls outside GDPR because direct identifiers have been replaced with tokens",
-    "Anonymized data remains personal data because it was originally collected from real individuals",
-    "Pseudonymized data remains personal data because it can be re-linked using additional information"
-   ],
-   "answer": 3,
-   "explanation": "Pseudonymized data can be attributed to a person with additional information, so GDPR still applies, although pseudonymization is a valuable safeguard. Replacing identifiers with tokens does not make data anonymous while re-identification remains reasonably possible.",
-   "trap": "Many candidates believe tokenized or key-coded data is out of scope because names are no longer visible.",
-   "hook": "If a key can bring the name back, GDPR stays.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d2-g0050",
    "domain": 2,
    "topic": "Privacy regulations such as GDPR",
@@ -7825,33 +7690,6 @@
    "explanation": "Outsourcing can reduce scope, but the merchant must still exercise due diligence, agree who handles which requirements and monitor the provider's compliance status. A contract cannot transfer away the merchant's accountability.",
    "trap": "Transferring all accountability by contract is tempting because outsourcing feels like handing over the risk entirely.",
    "hook": "Outsource the work, not the accountability.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d2-g0051",
-   "domain": 2,
-   "topic": "Privacy regulations such as GDPR",
-   "tags": [
-    "Privacy regulations such as GDPR"
-   ],
-   "style": "Scenario",
-   "stem": "A legacy payment system cannot meet a specific PCI DSS requirement because of a documented technical constraint. What is the BEST course of action?",
-   "options": [
-    "Implement a documented compensating control that meets the requirement's intent and have it validated",
-    "Purchase cyber insurance to cover potential losses and leave the system configuration unchanged",
-    "Mark the requirement as not applicable until the legacy system is eventually replaced",
-    "Record an internal risk acceptance signed by senior management and treat the requirement as met"
-   ],
-   "answer": 0,
-   "explanation": "PCI DSS permits compensating controls for legitimate constraints if they address the risk, meet the intent and rigor of the original requirement, are documented and are validated by the assessor. Management risk acceptance alone does not satisfy a PCI DSS requirement.",
-   "trap": "Senior management risk acceptance is tempting because it is valid in internal risk management, but it cannot waive a contractual PCI DSS requirement.",
-   "hook": "Can't meet it? Compensate, don't just accept.",
    "rationales": [
     null,
     null,
@@ -8185,33 +8023,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d2-g0064",
-   "domain": 2,
-   "topic": "Security frameworks and standards such as NIST and ISO 27001",
-   "tags": [
-    "Security frameworks and standards such as NIST and ISO 27001"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the relationship between ISO/IEC 27001 and ISO/IEC 27002?",
-   "options": [
-    "27001 gives guidance on implementing security controls, while 27002 sets certifiable ISMS requirements",
-    "27001 sets certifiable ISMS requirements, while 27002 gives guidance on implementing security controls",
-    "27001 addresses information security, while 27002 sets certifiable requirements for privacy management",
-    "27001 applies to private companies, while 27002 sets equivalent requirements for government bodies"
-   ],
-   "answer": 1,
-   "explanation": "ISO/IEC 27001 states the requirements an ISMS is certified against, and ISO/IEC 27002 supports it with implementation guidance for controls. Reversing the two is wrong because organizations cannot be certified to 27002.",
-   "trap": "The reversed description is tempting because both standards share similar numbering and the same control set.",
-   "hook": "27001 says what you must do; 27002 helps with how.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d2-g0065",
    "domain": 2,
    "topic": "Security frameworks and standards such as NIST and ISO 27001",
@@ -8419,33 +8230,6 @@
    "explanation": "Linking awareness to risk reduction and due care speaks to management priorities. The competitor argument is weaker because it does not tie the program to the organization's own risk or obligations.",
    "trap": "Citing competitors seems persuasive, but management responds more strongly to risk and legal duty than to imitation.",
    "hook": "Sell awareness in risk and due care.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d2-g0073",
-   "domain": 2,
-   "topic": "Security awareness",
-   "tags": [
-    "Security awareness"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following is the BEST indicator that a security awareness program is changing employee behavior?",
-   "options": [
-    "The number of employees who attended the annual session",
-    "An increase in the number of suspicious emails reported by employees over time",
-    "The length of the training video",
-    "The number of posters displayed in the office"
-   ],
-   "answer": 1,
-   "explanation": "Increased reporting shows people are recognizing threats and acting on them, which is behavior change. Attendance only measures participation, not effectiveness.",
-   "trap": "Attendance is tempting because it is easy to measure and often tracked for compliance, but it does not prove behavior changed.",
-   "hook": "Measure behavior, not butts in seats.",
    "rationales": [
     null,
     null,
@@ -8824,33 +8608,6 @@
    "explanation": "The analyst should record what was observed and escalate so that the appropriate parties, such as management and HR, can decide on action consistently. Disabling the account is a disciplinary or containment step that the analyst should not take unilaterally when there is no immediate threat.",
    "trap": "Disabling the account feels decisive and protective, but it exceeds the analyst's authority and bypasses due process.",
    "hook": "Record it, report it, don't referee it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d2-g0088",
-   "domain": 2,
-   "topic": "Acceptable use policy and employee behavior expectations",
-   "tags": [
-    "Acceptable use policy and employee behavior expectations"
-   ],
-   "style": "Judgment",
-   "stem": "Which factor is MOST important for an acceptable use policy to be effective across the organization?",
-   "options": [
-    "Highly detailed technical language that closes every possible loophole",
-    "Automated blocking tools that make any policy violation impossible",
-    "Visible senior management support with consistent enforcement at all levels",
-    "Severe penalties that apply to every violation regardless of its context"
-   ],
-   "answer": 2,
-   "explanation": "Leadership endorsement and even-handed enforcement show that the rules are real and apply to everyone. Automated tools help but cannot cover all behavior, so they cannot make violations impossible.",
-   "trap": "Technical blocking is tempting because it appears to remove human error, but many acceptable use rules concern conduct that tools cannot fully control.",
-   "hook": "Tone at the top, same rules for all.",
    "rationales": [
     null,
     null,
@@ -10795,33 +10552,6 @@
    "explanation": "An emergency change process exists to act quickly while keeping authorization, accountability and records. Skipping the records may feel decisive, but it leaves an unauthorized and untracked change.",
    "trap": "Patching immediately without records is tempting because the threat is urgent, yet urgency speeds up the process rather than removing it.",
    "hook": "Emergency means faster approval, not no approval.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d2-g0161",
-   "domain": 2,
-   "topic": "Change management and configuration management",
-   "tags": [
-    "Change management and configuration management"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes a configuration baseline?",
-   "options": [
-    "An approved, documented set of settings for a system that serves as the reference for future changes",
-    "A current list of all hardware and software assets owned by the organization, with their assigned owners",
-    "A record of every change request submitted for a system, including those that were rejected",
-    "A recommended set of settings published by a vendor that applies to all customers without adjustment"
-   ],
-   "answer": 0,
-   "explanation": "A baseline is the formally approved known state against which later changes and deviations are measured. An asset inventory shows what exists, not how each item should be configured.",
-   "trap": "The asset list is tempting because inventory and baseline are both core configuration management records.",
-   "hook": "Baseline: the approved 'known good' you measure against.",
    "rationales": [
     null,
     null,
@@ -16366,33 +16096,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d3-g0194",
-   "domain": 3,
-   "topic": "Separation of duties and least privilege in access provisioning",
-   "tags": [
-    "Separation of duties and least privilege in access provisioning"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes least privilege from separation of duties?",
-   "options": [
-    "Least privilege applies only to administrators; separation of duties applies only to ordinary business users",
-    "Least privilege splits a sensitive process among people; separation of duties limits access to what a task needs",
-    "Least privilege requires two people to act together; separation of duties requires staff to rotate between jobs",
-    "Least privilege limits access to what a task needs; separation of duties splits a sensitive process among people"
-   ],
-   "answer": 3,
-   "explanation": "Least privilege concerns how much access a subject has, while separation of duties prevents one person from controlling an entire sensitive process. The reversed statement swaps the two definitions.",
-   "trap": "The reversed definitions are tempting because both concepts restrict access and use familiar wording.",
-   "hook": "Least privilege trims access; separation splits power.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d3-g0195",
    "domain": 3,
    "topic": "Separation of duties and least privilege in access provisioning",
@@ -16573,33 +16276,6 @@
    "explanation": "Traditional switches make forwarding decisions using MAC addresses, which are Layer 2 (Data Link) addresses. Network layer is wrong because that is where routers use IP addresses to forward packets.",
    "trap": "Network layer is tempting because candidates associate any 'forwarding' with routing and IP, forgetting that switches work with MAC addresses.",
    "hook": "MAC means Layer 2, IP means Layer 3.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d4-g0002",
-   "domain": 4,
-   "topic": "OSI and TCP/IP models and layer functions",
-   "tags": [
-    "OSI and TCP/IP models and layer functions"
-   ],
-   "style": "Definition",
-   "stem": "Which OSI layer is responsible for establishing, managing and terminating sessions between applications, such as controlling dialogue and synchronization?",
-   "options": [
-    "Session layer",
-    "Transport layer",
-    "Application layer",
-    "Presentation layer"
-   ],
-   "answer": 0,
-   "explanation": "The Session layer (Layer 5) manages the setup, maintenance and teardown of dialogues between applications. Transport is wrong because it handles end-to-end delivery, segmentation and reliability rather than application dialogue control.",
-   "trap": "Transport layer is tempting because TCP also sets up and tears down connections, which sounds like session management.",
-   "hook": "Layer 5 holds the conversation; Layer 4 delivers the pieces.",
    "rationales": [
     null,
     null,
@@ -18148,33 +17824,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d4-g0060",
-   "domain": 4,
-   "topic": "Network devices",
-   "tags": [
-    "Network devices"
-   ],
-   "style": "Definition",
-   "stem": "Which firewall rule design principle BEST supports the principle of least privilege at a network perimeter?",
-   "options": [
-    "Permit outbound traffic only and ignore inbound traffic filtering",
-    "Allow traffic from all trusted vendors and block all other users",
-    "Deny all traffic by default and explicitly permit only required services",
-    "Permit all traffic by default and explicitly block known malicious sources"
-   ],
-   "answer": 2,
-   "explanation": "Default deny with explicit allow rules limits access to only what the business requires. Default allow depends on knowing every threat in advance, which is not realistic.",
-   "trap": "Blocking known bad sources sounds proactive, but it is a blocklist approach that misses unknown threats.",
-   "hook": "If it is not allowed, it is denied.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d4-g0061",
    "domain": 4,
    "topic": "Network devices",
@@ -19030,33 +18679,6 @@
    "explanation": "A VLAN logically separates devices into distinct broadcast domains on shared switching hardware. The encrypted tunnel describes a VPN, which protects data in transit rather than dividing a LAN.",
    "trap": "The encrypted tunnel option attracts candidates who confuse VLAN with VPN because both are virtual and the acronyms look alike.",
    "hook": "VLAN divides the switch; VPN tunnels the internet.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d4-g0093",
-   "domain": 4,
-   "topic": "Network segmentation",
-   "tags": [
-    "Network segmentation"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY advantage of microsegmentation over traditional VLAN-based segmentation?",
-   "options": [
-    "It encrypts all traffic between departments, so that captured packets cannot be read by an unauthorized party",
-    "It removes the need for identity and access controls because each workload is already isolated from the others",
-    "It concentrates filtering at the network perimeter, so that internal traffic no longer needs to be inspected",
-    "It enforces access policy around individual workloads, including traffic between systems on the same network segment"
-   ],
-   "answer": 3,
-   "explanation": "Microsegmentation applies granular, workload-level rules that control east-west traffic even within one subnet or VLAN. It complements identity and access controls and does not replace them.",
-   "trap": "Replacing identity controls sounds like a natural result of strong isolation, but permitted connections still require authentication and authorization.",
-   "hook": "VLANs fence neighborhoods; microsegmentation locks every door.",
    "rationales": [
     null,
     null,
@@ -21469,33 +21091,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d4-g0183",
-   "domain": 4,
-   "topic": "Cloud service models and the shared responsibility model",
-   "tags": [
-    "Cloud service models and the shared responsibility model"
-   ],
-   "style": "Scenario",
-   "stem": "A development team wants to deploy its own application code without managing servers, operating systems or runtime updates. Which service model BEST meets this need?",
-   "options": [
-    "Infrastructure as a Service (IaaS)",
-    "On-premises private virtualization",
-    "Software as a Service (SaaS)",
-    "Platform as a Service (PaaS)"
-   ],
-   "answer": 3,
-   "explanation": "PaaS provides a managed operating system and runtime so the customer can focus on its code and data. SaaS removes even more management, but it delivers a finished application rather than a place to run the team's own code.",
-   "trap": "SaaS is tempting because it involves the least management, but it does not host custom-built applications.",
-   "hook": "PaaS: bring your code, leave the plumbing.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d4-g0184",
    "domain": 4,
    "topic": "Cloud service models and the shared responsibility model",
@@ -22225,33 +21820,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d4-g0211",
-   "domain": 4,
-   "topic": "Cloud deployment models",
-   "tags": [
-    "Cloud deployment models"
-   ],
-   "style": "Comparison",
-   "stem": "In the NIST zero trust architecture, how does a policy enforcement point differ from a policy decision point?",
-   "options": [
-    "The enforcement point writes the access policy, while the decision point records the connection for later audit",
-    "The enforcement point guards the network perimeter, while the decision point guards the internal servers",
-    "The enforcement point authenticates users only, while the decision point authenticates devices only",
-    "The enforcement point allows or blocks the connection, while the decision point determines whether access should be granted"
-   ],
-   "answer": 3,
-   "explanation": "NIST SP 800-207 separates deciding on access (the policy decision point) from carrying out that decision on the connection (the policy enforcement point). The perimeter-versus-internal split reflects traditional network defense, not these logical roles.",
-   "trap": "The perimeter and internal server option attracts candidates who picture every access control component as a firewall at a particular location.",
-   "hook": "The decision point is the judge; the enforcement point is the gatekeeper.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d4-g0212",
    "domain": 4,
    "topic": "Cloud deployment models",
@@ -22657,33 +22225,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d5-g0013",
-   "domain": 5,
-   "topic": "Incident response lifecycle phases",
-   "tags": [
-    "Incident response lifecycle phases"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a security event from a security incident?",
-   "options": [
-    "An event is always malicious in nature, while an incident is an accidental occurrence affecting systems or data",
-    "An event is any observable occurrence, while an incident actually or potentially jeopardizes systems or data",
-    "An event requires activation of the response team, while an incident only needs to be recorded in the system logs",
-    "An event is detected by automated security tools, while an incident is one that has been reported by a person"
-   ],
-   "answer": 1,
-   "explanation": "Events are any observable occurrences, most of them routine, and an incident is one that actually or potentially jeopardizes confidentiality, integrity or availability. The distinction depends on impact or threat, not on whether a tool or a person noticed it.",
-   "trap": "The tool-versus-person option is tempting because alerts feel like events and help desk reports feel like incidents, but the source of detection does not determine the classification.",
-   "hook": "Every incident is an event, but not every event is an incident.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d5-g0014",
    "domain": 5,
    "topic": "Incident response lifecycle phases",
@@ -22810,33 +22351,6 @@
    "explanation": "Human safety always takes priority over technical response activities. Containing the server is a valid step, but it comes after life safety is assured.",
    "trap": "Isolating the server is tempting because containment is the classic early IR step, but it ignores that protecting people comes first.",
    "hook": "People first, packets second.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d5-g0019",
-   "domain": 5,
-   "topic": "Incident response team roles and communication plans",
-   "tags": [
-    "Incident response team roles and communication plans"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY purpose of an incident response communication plan?",
-   "options": [
-    "To ensure the right information reaches the right stakeholders at the right time during an incident",
-    "To define the backup schedule for critical business data",
-    "To provide technical steps for eradicating malware from affected systems",
-    "To document the legal liability of the organization after a breach"
-   ],
-   "answer": 0,
-   "explanation": "A communication plan defines who communicates what, to whom, and when, including internal and external parties. Technical eradication steps belong in playbooks or procedures, not the communication plan.",
-   "trap": "Candidates choose the technical eradication option because incident response feels technical, but communication plans address information flow.",
-   "hook": "Right message, right person, right time.",
    "rationales": [
     null,
     null,
@@ -23377,33 +22891,6 @@
    "explanation": "Unqualified handling can contaminate evidence and breach procedure, so the finding should be preserved and escalated through the defined reporting path. Searching on one's own risks altering evidence and compromising the investigation.",
    "trap": "Confirming the findings first feels diligent, but untrained handling can destroy or taint evidence.",
    "hook": "Don't touch it, report it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d5-g0040",
-   "domain": 5,
-   "topic": "Digital forensics and evidence handling",
-   "tags": [
-    "Digital forensics and evidence handling"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following lists evidence types in order from MOST volatile to LEAST volatile?",
-   "options": [
-    "Disk, RAM, CPU registers and cache, network logs, archival media",
-    "Archival media, disk, RAM, network connections, CPU registers",
-    "RAM, disk, CPU registers, archival media, temporary files",
-    "CPU registers and cache, RAM, swap or temporary files, disk, archival media"
-   ],
-   "answer": 3,
-   "explanation": "The order of volatility starts with CPU registers and cache, then RAM, then temporary files and swap, then disk, and finally archival media. Collecting in this order captures the data that disappears fastest first.",
-   "trap": "Many place disk before RAM because disk is the usual focus of forensics, but RAM is far more volatile.",
-   "hook": "Collect what vanishes fastest first.",
    "rationales": [
     null,
     null,
@@ -24250,33 +23737,6 @@
    "source": "generated"
   },
   {
-   "id": "cc-d5-g0072",
-   "domain": 5,
-   "topic": "Business continuity planning and testing",
-   "tags": [
-    "Business continuity planning and testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a business continuity plan from a disaster recovery plan?",
-   "options": [
-    "A business continuity plan addresses only natural disasters, while a disaster recovery plan addresses human-caused events",
-    "A business continuity plan covers only technology failures, while a disaster recovery plan covers all business functions",
-    "A business continuity plan is executed after recovery is complete, while a disaster recovery plan is executed before",
-    "A business continuity plan sustains critical business operations during disruption, while a disaster recovery plan focuses on restoring IT systems and infrastructure"
-   ],
-   "answer": 3,
-   "explanation": "BCP is the broader effort to keep essential business functions running, and DRP is a subset focused on restoring technology. The reversed option is wrong because DRP is narrower than BCP, not broader.",
-   "trap": "The reversed scope option is tempting because disaster recovery sounds like the larger, more dramatic effort.",
-   "hook": "BCP keeps the business running; DRP gets the IT back.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cc-d5-g0073",
    "domain": 5,
    "topic": "Business continuity planning and testing",
@@ -24619,33 +24079,6 @@
    "explanation": "Test results and follow-up actions show whether the provider can actually recover, and reviewing them is part of the company's due diligence. A larger penalty may compensate for some loss but does not show that service can be restored.",
    "trap": "A bigger contractual penalty feels like strong protection, but money after an outage does not keep orders flowing.",
    "hook": "Don't trust the plan; check the test.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d5-g0086",
-   "domain": 5,
-   "topic": "Disaster recovery strategies and site types",
-   "tags": [
-    "Disaster recovery strategies and site types"
-   ],
-   "style": "Scenario",
-   "stem": "A fire alarm sounds in the primary data center while an administrator is halfway through starting a manual replication of critical data to the recovery site. What should the administrator do FIRST?",
-   "options": [
-    "Call the incident response manager to request instructions",
-    "Finish the replication so the recovery site has current data",
-    "Leave the area and follow the evacuation procedure",
-    "Shut down the servers in order to prevent data corruption"
-   ],
-   "answer": 2,
-   "explanation": "Human life and safety always come before data and systems, so evacuation is first. Finishing the replication protects the data but puts a person at risk.",
-   "trap": "Finishing the replication is tempting because it seems to limit data loss, but no data is worth a person's safety.",
-   "hook": "People first, packets later.",
    "rationales": [
     null,
     null,
@@ -25483,33 +24916,6 @@
    "explanation": "Consistent time, typically provided through NTP, lets events from different systems be placed in the correct order. Central collection puts the logs in one place but does not correct inaccurate timestamps set by the sources.",
    "trap": "Central log collection is tempting because it helps investigations, yet it can gather wrongly timed events just as faithfully.",
    "hook": "No common clock, no reliable timeline.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cc-d5-g0118",
-   "domain": 5,
-   "topic": "Log management",
-   "tags": [
-    "Log management"
-   ],
-   "style": "Scenario",
-   "stem": "A company is concerned that an attacker who gains administrator access to a server could erase evidence of the activity. Which control BEST addresses this concern?",
-   "options": [
-    "Require administrators to review that server's logs every day",
-    "Send logs in near real time to a separate, restricted log server",
-    "Increase the maximum size of the log files kept on the server",
-    "Encrypt the log files where they are stored on the same server"
-   ],
-   "answer": 1,
-   "explanation": "Copying events promptly to a separately administered system preserves them even if the source server is compromised. Local encryption protects confidentiality, but an administrator-level attacker can still delete the files.",
-   "trap": "Encrypting local logs sounds strong, but encryption does not stop deletion.",
-   "hook": "Get the evidence off the box.",
    "rationales": [
     null,
     null,

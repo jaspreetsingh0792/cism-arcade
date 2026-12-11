@@ -9049,33 +9049,6 @@
    "source": "generated"
   },
   {
-   "id": "secplus-d2-g0176",
-   "domain": 2,
-   "topic": "Network attacks",
-   "tags": [
-    "Network attacks"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes credential stuffing from password spraying?",
-   "options": [
-    "Stuffing cracks stolen password hashes offline; spraying submits those same hashes directly to network services",
-    "Stuffing tries many passwords against one account; spraying replays captured session tokens against many services",
-    "Stuffing replays leaked username and password pairs; spraying tries a few common passwords across many accounts",
-    "Stuffing tries a few common passwords across many accounts; spraying replays username and password pairs from breaches"
-   ],
-   "answer": 2,
-   "explanation": "Credential stuffing exploits password reuse with known pairs, while spraying guesses a small set of passwords broadly to stay under lockout thresholds. The option with the two behaviors swapped describes each attack with the other's method.",
-   "trap": "The reversed definition is tempting because both attacks touch many accounts and often look alike in failed-login logs.",
-   "hook": "Stuffing has pairs; spraying has guesses.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "secplus-d2-g0177",
    "domain": 2,
    "topic": "Network attacks",
@@ -12685,33 +12658,6 @@
    "explanation": "Rule 2 lets any screened-subnet host reach any internal service, which negates the purpose of the screened subnet. Restricting it to the required source, destination, and port applies least privilege. Deleting rule 1 would break the public service rather than reduce exposure.",
    "trap": "Deleting rule 1 reduces exposure but breaks the business function, so it is not a viable fix.",
    "hook": "A DMZ with any-any outbound is just a hallway.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "secplus-d3-g0071",
-   "domain": 3,
-   "topic": "Network segmentation and zero trust design",
-   "tags": [
-    "Network segmentation and zero trust design"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes microsegmentation from traditional VLAN-based segmentation?",
-   "options": [
-    "Microsegmentation requires physical isolation of every host, while VLANs use logical separation",
-    "Microsegmentation only filters traffic entering the network from the internet, while VLANs filter internal traffic",
-    "Microsegmentation replaces encryption, while VLANs require it",
-    "Microsegmentation applies policy at the individual workload level, regardless of subnet, while VLANs group hosts at Layer 2 broadcast-domain boundaries"
-   ],
-   "answer": 3,
-   "explanation": "Microsegmentation enforces fine-grained policy per workload or application, often in software, even between hosts on the same subnet. VLANs separate broadcast domains but traffic within a VLAN is typically unrestricted.",
-   "trap": "Physical isolation sounds like stronger segmentation, but that describes an air gap, not microsegmentation.",
-   "hook": "VLANs fence neighborhoods; microsegmentation locks each door.",
    "rationales": [
     null,
     null,
@@ -19417,33 +19363,6 @@
    "source": "generated"
   },
   {
-   "id": "secplus-d4-g0130",
-   "domain": 4,
-   "topic": "Vulnerability management",
-   "tags": [
-    "Vulnerability management"
-   ],
-   "style": "Comparison",
-   "stem": "How does the Exploit Prediction Scoring System (EPSS) differ from a CVSS base score?",
-   "options": [
-    "EPSS estimates the likelihood of exploitation in the near term, while CVSS base rates technical severity",
-    "EPSS rates the business impact on a specific organization, while CVSS base estimates the likelihood of attack",
-    "EPSS lists flaws confirmed as exploited in the wild, while CVSS base lists every publicly disclosed flaw",
-    "EPSS classifies the type of coding weakness involved, while CVSS base assigns the flaw a unique identifier"
-   ],
-   "answer": 0,
-   "explanation": "EPSS gives a probability that a CVE will be exploited in the next 30 days, while the CVSS base score describes intrinsic severity. A list of confirmed exploited flaws is the CISA KEV catalog, not EPSS.",
-   "trap": "Confusing EPSS with the KEV catalog is easy because both are used to prioritize based on exploitation.",
-   "hook": "CVSS: how bad. EPSS: how likely.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "secplus-d4-g0131",
    "domain": 4,
    "topic": "Vulnerability management",
@@ -20164,33 +20083,6 @@
    "explanation": "WORM storage prevents modification, and separately held hashes allow integrity to be verified. Encryption protects confidentiality, but key holders could still alter and re-encrypt the data.",
    "trap": "AES-256 sounds like the strongest protection, but it does not by itself prove the data is unchanged.",
    "hook": "Write once, hash, and keep the hash elsewhere.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "secplus-d4-g0158",
-   "domain": 4,
-   "topic": "Security monitoring and alerting",
-   "tags": [
-    "Security monitoring and alerting"
-   ],
-   "style": "Calculation",
-   "stem": "A SIEM ingests an average of 2,000 events per second, with an average event size of 500 bytes. Ignoring compression and indexing overhead, approximately how much storage is needed to keep 90 days of events searchable? (Use 1 TB = 10^12 bytes.)",
-   "options": [
-    "15.6 TB",
-    "0.9 TB",
-    "7.8 TB",
-    "2.6 TB"
-   ],
-   "answer": 2,
-   "explanation": "2,000 × 500 bytes is 1 MB per second, or 86.4 GB per day, which is about 7.8 TB over 90 days. A result of 2.6 TB covers only 30 days.",
-   "trap": "2.6 TB is tempting for anyone who calculates a 30-day month and forgets the 90-day requirement.",
-   "hook": "EPS × size × 86,400 × days.",
    "rationales": [
     null,
     null,
@@ -25303,33 +25195,6 @@
    "source": "generated"
   },
   {
-   "id": "secplus-d5-g0078",
-   "domain": 5,
-   "topic": "Agreement types",
-   "tags": [
-    "Agreement types"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the relationship between a master service agreement (MSA) and a work order (WO)?",
-   "options": [
-    "The MSA sets general terms reused across projects, while each WO defines the specifics of an individual engagement",
-    "The MSA is a non-binding statement of intent, while each WO is a legally binding contract",
-    "The MSA is signed only after all work orders are completed, to close out the relationship",
-    "The MSA lists technical uptime metrics, while each WO defines the penalties for breach"
-   ],
-   "answer": 0,
-   "explanation": "An MSA establishes baseline terms such as payment, liability, and confidentiality so future work can be added quickly through WOs or SOWs. The other options misstate the purpose and timing of these documents.",
-   "trap": "Many choose the uptime and penalties option because they confuse the MSA with an SLA.",
-   "hook": "MSA is the frame; WO is the picture.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "secplus-d5-g0079",
    "domain": 5,
    "topic": "Agreement types",
@@ -25861,33 +25726,6 @@
    "explanation": "Security rating services observe publicly visible indicators about a vendor without needing access to its network. Internal scanning would require authorization and access to the vendor's environment.",
    "trap": "Penetration testing is tempting because findings include exposed services, but no authorized active exploitation is occurring here.",
    "hook": "Outside-in signals, no permission slip needed.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "secplus-d5-g0099",
-   "domain": 5,
-   "topic": "Vendor monitoring and rules of engagement for third parties",
-   "tags": [
-    "Vendor monitoring and rules of engagement for third parties"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a master service agreement (MSA) from a statement of work (SOW)?",
-   "options": [
-    "An MSA is a verbal understanding, while an SOW must be notarized",
-    "An MSA applies only to employees, while an SOW applies only to vendors",
-    "An MSA sets the general governing terms, while an SOW defines the specific tasks, deliverables and timelines for a project",
-    "An MSA lists technical test targets, while an SOW sets general legal terms"
-   ],
-   "answer": 2,
-   "explanation": "The MSA establishes the overarching terms so individual projects can be added through SOWs that detail the work. The reversed description is wrong because specific deliverables belong in the SOW.",
-   "trap": "The reversed option is tempting because both documents sound similar and candidates mix up general versus specific.",
-   "hook": "MSA is the umbrella; SOW is the raindrop.",
    "rationales": [
     null,
     null,

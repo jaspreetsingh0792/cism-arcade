@@ -1489,33 +1489,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d1-g0056",
-   "domain": 1,
-   "topic": "Policies",
-   "tags": [
-    "Policies"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following is the MOST important factor in ensuring that an information security policy is effective across the organization?",
-   "options": [
-    "Visible approval and ongoing support from senior management",
-    "Distribution of the policy only to the IT and security departments",
-    "Annual review by an external auditor before it takes effect",
-    "Use of detailed technical language to eliminate ambiguity"
-   ],
-   "answer": 0,
-   "explanation": "Senior management endorsement gives a policy authority and drives compliance and resourcing. Technical detail does not help broad understanding and belongs in standards and procedures.",
-   "trap": "The technical language option is tempting because precision seems rigorous, but policies must be understandable by the whole organization.",
-   "hook": "A policy is only as strong as the signature on it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d1-g0057",
    "domain": 1,
    "topic": "Policies",
@@ -2137,114 +2110,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d1-g0080",
-   "domain": 1,
-   "topic": "Risk management lifecycle",
-   "tags": [
-    "Risk management lifecycle"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes residual risk?",
-   "options": [
-    "The risk that remains after the chosen risk responses have been applied",
-    "The new risk that is created by the implementation of a risk response",
-    "The amount of risk an organization is willing to pursue to meet objectives",
-    "The risk that exists before any controls or other responses are considered"
-   ],
-   "answer": 0,
-   "explanation": "Residual risk is what is left after responses such as mitigating controls take effect. Risk created by a response is secondary risk, and risk before controls is inherent risk.",
-   "trap": "Secondary risk is easily confused with residual risk because both appear only after a response is chosen.",
-   "hook": "Residual is the residue left after treatment.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d1-g0081",
-   "domain": 1,
-   "topic": "Risk management lifecycle",
-   "tags": [
-    "Risk management lifecycle"
-   ],
-   "style": "Scenario",
-   "stem": "An organization buys a cyber insurance policy to cover costs from a potential data breach. Which statement BEST describes the effect of this decision?",
-   "options": [
-    "Part of the financial impact is transferred, while accountability stays with the organization",
-    "The likelihood of a breach is reduced because the insurer now shares ownership of controls",
-    "The risk is avoided because losses from a breach will be paid by the insurance provider",
-    "Accountability for protecting the data moves to the insurer for the length of the policy"
-   ],
-   "answer": 0,
-   "explanation": "Insurance shifts some financial consequences to a third party but does not remove the organization's accountability to customers and regulators. It is not avoidance, because the activity that creates the risk continues.",
-   "trap": "Calling it avoidance is tempting when insurance seems to make the loss someone else's problem.",
-   "hook": "You can transfer the bill, not the blame.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d1-g0082",
-   "domain": 1,
-   "topic": "Risk management lifecycle",
-   "tags": [
-    "Risk management lifecycle"
-   ],
-   "style": "Calculation",
-   "stem": "A company values a server and its data at $200,000. A specific threat is expected to destroy 25% of that value per occurrence and to occur once every five years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$50,000",
-    "$40,000",
-    "$10,000",
-    "$250,000"
-   ],
-   "answer": 2,
-   "explanation": "Single loss expectancy is $200,000 × 0.25 = $50,000, and the annualized rate of occurrence is 0.2, giving an ALE of $10,000. $50,000 is only the loss from one event, not the yearly expectation.",
-   "trap": "$50,000 is tempting because candidates stop after calculating the single loss expectancy.",
-   "hook": "ALE = SLE × ARO: one hit, times hits per year.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d1-g0083",
-   "domain": 1,
-   "topic": "Risk management lifecycle",
-   "tags": [
-    "Risk management lifecycle"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between a qualitative and a quantitative risk assessment?",
-   "options": [
-    "Qualitative is performed by external assessors, while quantitative is performed by internal staff",
-    "Qualitative uses descriptive ratings, while quantitative uses numeric values such as monetary loss",
-    "Qualitative measures inherent risk only, while quantitative measures only the residual risk",
-    "Qualitative evaluates threats only, while quantitative evaluates both threats and vulnerabilities"
-   ],
-   "answer": 1,
-   "explanation": "The distinction lies in how likelihood and impact are expressed: relative categories versus measurable figures. Both approaches can consider threats, vulnerabilities, inherent risk and residual risk.",
-   "trap": "The inherent-versus-residual option sounds technical, but either method can measure both.",
-   "hook": "Qualitative has labels; quantitative has numbers.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d1-g0084",
    "domain": 1,
    "topic": "Risk management lifecycle",
@@ -2479,60 +2344,6 @@
    "explanation": "Qualitative analysis gives timely, defensible prioritization when reliable numeric data is lacking. Borrowed loss figures would create false precision that does not reflect this business.",
    "trap": "The quantitative option tempts candidates because dollar figures seem more objective, even when the inputs are unsuitable.",
    "hook": "Thin data, short time: rank before you price.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d1-g0093",
-   "domain": 1,
-   "topic": "Qualitative and quantitative risk analysis methods",
-   "tags": [
-    "Qualitative and quantitative risk analysis methods"
-   ],
-   "style": "Calculation",
-   "stem": "A data center asset is valued at $800,000. A flood would be expected to destroy 25% of its value, and such a flood is expected once every two years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$400,000",
-    "$200,000",
-    "$100,000",
-    "$50,000"
-   ],
-   "answer": 2,
-   "explanation": "Single loss expectancy is $800,000 × 0.25 = $200,000, and multiplying by an annualized rate of occurrence of 0.5 gives $100,000. $200,000 is only the loss from one event, not the annualized figure.",
-   "trap": "$200,000 is tempting because candidates stop at single loss expectancy and forget the occurrence rate.",
-   "hook": "Value × exposure = one hit; × yearly rate = ALE.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d1-g0094",
-   "domain": 1,
-   "topic": "Qualitative and quantitative risk analysis methods",
-   "tags": [
-    "Qualitative and quantitative risk analysis methods"
-   ],
-   "style": "Calculation",
-   "stem": "A risk currently has an annualized loss expectancy of $300,000. A proposed control would reduce it to $50,000 and would cost $100,000 per year to own and operate. What is the annual value of this control to the organization?",
-   "options": [
-    "$200,000",
-    "$150,000",
-    "$250,000",
-    "$50,000"
-   ],
-   "answer": 1,
-   "explanation": "Control value is ALE before ($300,000) minus ALE after ($50,000) minus the annual control cost ($100,000), which equals $150,000. $250,000 is the risk reduction alone and ignores what the control costs.",
-   "trap": "$250,000 is tempting because it is the visible reduction in expected loss, but the cost of the safeguard must still be subtracted.",
-   "hook": "Before minus after minus cost.",
    "rationales": [
     null,
     null,
@@ -5827,33 +5638,6 @@
    "explanation": "Responsibility must be verified against the contract and responsibility matrix before anything is scoped out; in a typical IaaS model the customer patches the guest operating system. Risk acceptance is premature because the gap is a scoping misunderstanding that should be corrected, not accepted.",
    "trap": "Accepting the exclusion is tempting because people assume that whoever owns the infrastructure also maintains everything running on it.",
    "hook": "In IaaS, the guest OS is usually your guest to feed.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d2-g0057",
-   "domain": 2,
-   "topic": "Shared responsibility model in cloud and hybrid environments",
-   "tags": [
-    "Shared responsibility model in cloud and hybrid environments"
-   ],
-   "style": "Judgment",
-   "stem": "Which responsibility MOST clearly remains with the cloud customer whether the service is IaaS, PaaS or SaaS?",
-   "options": [
-    "Patching of the operating systems that support the application delivered to the organization's users",
-    "Accountability for the organization's data, including its classification and who is granted access to it",
-    "Maintenance of the physical security controls that protect the data centers hosting the service",
-    "Configuration of the network controls on the physical infrastructure that carries tenant traffic"
-   ],
-   "answer": 1,
-   "explanation": "The customer remains accountable for its data and for deciding who may access it under every service model. Operating system patching shifts to the provider in PaaS and SaaS, so it does not stay with the customer across all three.",
-   "trap": "Operating system patching is tempting because it is a familiar customer duty in IaaS, but it does not carry over to PaaS or SaaS.",
-   "hook": "You can outsource the servers, never the ownership of your data.",
    "rationales": [
     null,
     null,
@@ -10102,33 +9886,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d3-g0115",
-   "domain": 3,
-   "topic": "Control objectives and control families",
-   "tags": [
-    "Control objectives and control families"
-   ],
-   "style": "Judgment",
-   "stem": "A legacy medical application cannot support multifactor authentication, which policy requires. Replacement is planned in 18 months. What is the BEST course of action?",
-   "options": [
-    "Implement compensating controls that meet the objective, document the residual risk, and obtain approval from the accountable authority",
-    "Have the system administrator accept the risk informally and revisit it when the replacement is deployed",
-    "Disconnect the application immediately until the vendor can deliver multifactor authentication support",
-    "Grant a permanent policy exception for the application because the technical limitation cannot be corrected"
-   ],
-   "answer": 0,
-   "explanation": "Compensating controls address the control objective while formal, time-bound risk acceptance keeps accountability with the proper authority. A permanent exception ignores the planned replacement and the need for periodic review.",
-   "trap": "A permanent exception is tempting because the limitation is real, but it removes any pressure or checkpoint to remediate.",
-   "hook": "Can't meet the control? Still meet the objective, and get it signed.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d3-g0116",
    "domain": 3,
    "topic": "Control objectives and control families",
@@ -10660,33 +10417,6 @@
    "explanation": "A compensating control must offer equivalent or comparable protection for the risk in question, with the rationale and any residual risk documented and approved. Lower cost may support the business case but does not show that the risk is addressed.",
    "trap": "Cost savings are tempting because they sound like good business judgment, yet a cheaper control that misses the risk compensates for nothing.",
    "hook": "Compensate for the risk, not the budget.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d3-g0136",
-   "domain": 3,
-   "topic": "Risk-based justification for control selection",
-   "tags": [
-    "Risk-based justification for control selection"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes scoping from supplementation when tailoring a control baseline?",
-   "options": [
-    "Scoping adds controls for specific threats; supplementation removes those that do not apply",
-    "Scoping determines which controls apply; supplementation adds controls to address remaining risk",
-    "Scoping assigns values to control parameters; supplementation names who provides each control",
-    "Scoping sets the system impact level; supplementation verifies that controls operate as intended"
-   ],
-   "answer": 1,
-   "explanation": "Scoping considerations refine the applicability of baseline controls, while supplementation adds controls or enhancements when the baseline does not adequately manage risk. Parameter assignment and common control designation are separate tailoring actions.",
-   "trap": "The reversed definition is tempting because both terms describe adjusting a baseline and are easy to swap under pressure.",
-   "hook": "Scope trims to fit; supplement fills the gap.",
    "rationales": [
     null,
     null,
@@ -11597,7 +11327,7 @@
    "stem": "A control in the selected NIST SP 800-53 baseline requires accounts to be disabled after an organization-defined period of inactivity. What is the BEST way to document its implementation in the SSP?",
    "options": [
     "State the specific period the organization has assigned and describe how the system enforces it",
-    "Repeat the control text with its placeholder so the statement stays aligned with the published catalog",
+    "Repeat the control text and leave the organization-defined value blank so the statement stays aligned with the published catalog",
     "State that accounts are disabled within a period consistent with current industry good practice",
     "Record the period each administrator currently applies and let the assessor judge whether it is adequate"
    ],
@@ -12478,33 +12208,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d4-g0063",
-   "domain": 4,
-   "topic": "Administrative control implementation",
-   "tags": [
-    "Administrative control implementation"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes role-based security training from general security awareness?",
-   "options": [
-    "Role-based training builds the skills needed for specific security duties, while awareness helps all users recognize and respond to common risks",
-    "Role-based training is delivered once when a person is hired, while awareness is repeated for all users throughout their employment",
-    "Role-based training is intended for technical staff only, while awareness is intended for managers, executives and other business users",
-    "Role-based training explains why security matters to the organization, while awareness teaches the detailed steps for performing security tasks"
-   ],
-   "answer": 0,
-   "explanation": "Training is tailored to the responsibilities a person holds, whereas awareness sets a baseline of attention and behavior for everyone. It is not limited to technical staff, because executives, data owners, HR and procurement can also have specific security duties.",
-   "trap": "The technical-staff-only option is tempting because administrators and developers are the most familiar examples of role-based training.",
-   "hook": "Awareness is for everyone; training fits the job.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d4-g0064",
    "domain": 4,
    "topic": "Administrative control implementation",
@@ -12964,33 +12667,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d4-g0081",
-   "domain": 4,
-   "topic": "Configuration management and secure baselines",
-   "tags": [
-    "Configuration management and secure baselines"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes a baseline configuration?",
-   "options": [
-    "A current snapshot of whatever settings exist on a system at the moment an automated scan is run",
-    "A list of all hardware and software components owned by the organization and their assigned custodians",
-    "A vendor's factory default settings that are preserved so a system can be restored under warranty",
-    "A formally reviewed and agreed set of specifications for a system, changed only through change control"
-   ],
-   "answer": 3,
-   "explanation": "A baseline is a documented, formally approved specification that serves as the basis for future builds and changes. A scan snapshot shows actual state, which may include unauthorized changes and has not been approved.",
-   "trap": "The scan snapshot is tempting because people confuse what is currently running with what has been authorized.",
-   "hook": "Baseline means approved, not merely observed.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d4-g0082",
    "domain": 4,
    "topic": "Configuration management and secure baselines",
@@ -13414,33 +13090,6 @@
    "explanation": "Where separation of duties is impractical, compensating controls reduce the risk and must be documented and accepted by the appropriate authority. Halting releases disrupts the mission without weighing risk or alternatives.",
    "trap": "Removing access at once looks like strong security, but it ignores business needs and available compensating measures.",
    "hook": "Can't split the duty? Watch it, document it, get it approved.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d4-g0098",
-   "domain": 4,
-   "topic": "Identity and access management and least privilege implementation",
-   "tags": [
-    "Identity and access management and least privilege implementation"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between role-based access control (RBAC) and attribute-based access control (ABAC)?",
-   "options": [
-    "RBAC lets data owners share objects at their discretion, while ABAC enforces fixed classification labels set centrally",
-    "RBAC is used only to control physical entry to facilities, while ABAC is used only to control logical access to data",
-    "RBAC evaluates real-time conditions such as location and time, while ABAC relies on static membership in job functions",
-    "RBAC grants permissions through assigned roles, while ABAC evaluates subject, object and environmental attributes against policy"
-   ],
-   "answer": 3,
-   "explanation": "RBAC ties permissions to roles, whereas ABAC makes decisions from attributes and policy rules, allowing finer, context-aware control. Owner discretion and central labels describe DAC and MAC instead.",
-   "trap": "The option reversing the two is tempting for candidates who remember that context matters but not which model uses it.",
-   "hook": "RBAC asks who you are on the org chart; ABAC asks about the whole situation.",
    "rationales": [
     null,
     null,
@@ -20524,33 +20173,6 @@
    "source": "generated"
   },
   {
-   "id": "cgrc-d6-g0031",
-   "domain": 6,
-   "topic": "Risk acceptance and residual risk determination",
-   "tags": [
-    "Risk acceptance and residual risk determination"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST defines residual risk?",
-   "options": [
-    "The risk that has been transferred to a third party through contract or insurance",
-    "The risk that was not identified during the initial assessment",
-    "The total risk to an asset before any controls are implemented",
-    "The risk that remains after security controls and other risk treatments have been applied"
-   ],
-   "answer": 3,
-   "explanation": "Residual risk is what remains after treatment, whereas inherent risk is the level before controls. Transferred risk is only one treatment and does not define residual risk.",
-   "trap": "Candidates choose the pre-control definition because they confuse residual risk with inherent risk.",
-   "hook": "Inherent is before controls; residual is what's left.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "cgrc-d6-g0032",
    "domain": 6,
    "topic": "Risk acceptance and residual risk determination",
@@ -26779,60 +26401,6 @@
    "explanation": "Disposal is irreversible, so retention obligations and legal holds must be cleared before any data is destroyed, even when the normal retention period has expired for most records. Choosing a sanitization technique is necessary but comes after confirming the data may be destroyed at all.",
    "trap": "Selecting the sanitization technique is tempting because it is the most visibly security-focused task, but it assumes destruction is already permitted.",
    "hook": "Check the hold before you wipe the gold.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d7-g0123",
-   "domain": 7,
-   "topic": "System decommissioning and secure data disposal",
-   "tags": [
-    "System decommissioning and secure data disposal"
-   ],
-   "style": "Scenario",
-   "stem": "An organization is donating laptops with solid-state drives that held confidential data. The drives must remain usable. Which approach is BEST?",
-   "options": [
-    "Degauss each drive with an approved degausser and then reinstall a clean operating system",
-    "Delete all user profiles and files, then empty the recycle bin before releasing each laptop",
-    "Apply a purge technique supported by the drive, such as a sanitize command, and verify the result",
-    "Perform a quick format of each drive and then reinstall a clean operating system image"
-   ],
-   "answer": 2,
-   "explanation": "A purge technique such as a device sanitize command or cryptographic erase addresses areas of flash memory that normal writes may not reach, while keeping the drive reusable. Degaussing relies on magnetism and does not sanitize flash storage.",
-   "trap": "Degaussing sounds like a strong, professional method, but it does nothing reliable to data held in flash memory.",
-   "hook": "Magnets don't move flash.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "cgrc-d7-g0124",
-   "domain": 7,
-   "topic": "System decommissioning and secure data disposal",
-   "tags": [
-    "System decommissioning and secure data disposal"
-   ],
-   "style": "Comparison",
-   "stem": "In NIST media sanitization guidance, what MOST clearly distinguishes Purge from Clear?",
-   "options": [
-    "Purge makes data recovery infeasible even with state-of-the-art laboratory techniques",
-    "Purge is applied only to classified data, while Clear is applied to all unclassified data",
-    "Purge removes file references only, while Clear overwrites every user-addressable location",
-    "Purge renders the media permanently unusable, while Clear allows the media to be reused"
-   ],
-   "answer": 0,
-   "explanation": "Purge protects against laboratory-level recovery, whereas Clear protects against simpler, non-invasive recovery through the standard interface. Rendering media unusable is the characteristic of Destroy, not Purge.",
-   "trap": "Many candidates equate Purge with physical destruction because the word sounds final.",
-   "hook": "Clear stops tools, Purge stops labs, Destroy ends the media.",
    "rationales": [
     null,
     null,

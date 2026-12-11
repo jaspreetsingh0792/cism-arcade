@@ -220,33 +220,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d1-g0009",
-   "domain": 1,
-   "topic": "Organizational governance and security governance frameworks",
-   "tags": [
-    "Organizational governance and security governance frameworks"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST demonstrates due care by senior management?",
-   "options": [
-    "Approving and funding a security program and ensuring it is implemented and maintained according to identified risks",
-    "Researching potential threats to the industry before purchasing any product",
-    "Documenting that a security policy exists on the intranet",
-    "Delegating all security decisions to the IT department without follow-up"
-   ],
-   "answer": 0,
-   "explanation": "Due care is acting responsibly, as a prudent person would, by implementing and maintaining protections. Researching threats alone is due diligence, and delegation with no oversight fails the standard.",
-   "trap": "Researching threats feels like responsible behavior, but that is due diligence (investigation), not due care (action).",
-   "hook": "Diligence investigates; care acts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d1-g0010",
    "domain": 1,
    "topic": "Organizational governance and security governance frameworks",
@@ -616,33 +589,6 @@
    "explanation": "A cross-functional committee with business representation ensures priorities are understood and decisions are owned by the business. A purely technical committee lacks the business perspective needed for alignment.",
    "trap": "An IT and security-only committee seems efficient and competent, but it cannot represent business priorities or own risk decisions.",
    "hook": "Alignment needs the business at the table.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d1-g0024",
-   "domain": 1,
-   "topic": "Aligning security strategy with business goals and mission",
-   "tags": [
-    "Aligning security strategy with business goals and mission"
-   ],
-   "style": "Judgment",
-   "stem": "Which of the following is the BEST indicator that a security program is aligned with business objectives?",
-   "options": [
-    "Security metrics are tied to business outcomes and reviewed regularly with business leaders",
-    "The organization has passed its most recent external audit",
-    "The security budget is within the industry average",
-    "The number of security controls implemented has increased year over year"
-   ],
-   "answer": 0,
-   "explanation": "Metrics linked to business outcomes and discussed with leaders show that security is measured by its contribution to the mission. Counting controls or passing an audit shows activity or compliance, not alignment.",
-   "trap": "Passing an audit is tempting as evidence of success, but compliance can be achieved without supporting business goals.",
-   "hook": "Measure what the business values.",
    "rationales": [
     null,
     null,
@@ -2542,33 +2488,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d1-g0095",
-   "domain": 1,
-   "topic": "Security program metrics",
-   "tags": [
-    "Security program metrics"
-   ],
-   "style": "Calculation",
-   "stem": "An organization's policy requires critical vulnerabilities to be remediated within 15 days. During the quarter, 80 critical vulnerabilities reached their deadline: 60 were fixed within 15 days, 12 were fixed late and 8 remain open. What is the SLA compliance rate for these vulnerabilities?",
-   "options": [
-    "75 percent",
-    "83 percent",
-    "90 percent",
-    "85 percent"
-   ],
-   "answer": 0,
-   "explanation": "Compliance is the number fixed on time divided by all items that reached the deadline: 60 / 80 = 75 percent. The 90 percent figure counts late fixes as compliant, and 83 percent (60 / 72) wrongly drops the open items.",
-   "trap": "90 percent is tempting because 72 of the 80 vulnerabilities were eventually fixed.",
-   "hook": "Late is not on time, and open still counts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d1-g0096",
    "domain": 1,
    "topic": "Security program metrics",
@@ -4432,33 +4351,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d1-g0165",
-   "domain": 1,
-   "topic": "Third-party",
-   "tags": [
-    "Third-party"
-   ],
-   "style": "Comparison",
-   "stem": "A business unit wants assurance that a cloud provider's security controls operated effectively over the past year. Which report BEST meets this need?",
-   "options": [
-    "A SOC 2 Type 1 report covering the relevant services and trust services criteria",
-    "A SOC 1 Type 2 report addressing controls relevant to customers' financial reporting",
-    "A SOC 2 Type 2 report covering the relevant services and trust services criteria",
-    "A SOC 3 report providing a general-use summary of the provider's control environment"
-   ],
-   "answer": 2,
-   "explanation": "A SOC 2 Type 2 report tests both design and operating effectiveness over a period and includes detailed results. A Type 1 report addresses design only as of a point in time.",
-   "trap": "SOC 1 Type 2 is tempting because it also covers a period, but its focus is internal control over financial reporting.",
-   "hook": "Type 2 means tested over time.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d1-g0166",
    "domain": 1,
    "topic": "Third-party",
@@ -4558,33 +4450,6 @@
    "explanation": "An SBOM lists the components in each product, so affected software can be identified rapidly. Annual attestations describe supplier processes but not which libraries are present.",
    "trap": "Supplier attestation is tempting because it sounds like supply chain assurance, but it gives no component inventory.",
    "hook": "You cannot patch what you cannot list.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d1-g0170",
-   "domain": 1,
-   "topic": "Third-party",
-   "tags": [
-    "Third-party"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between a service level agreement (SLA) and an operational level agreement (OLA)?",
-   "options": [
-    "An SLA defines commitments to a customer, while an OLA defines internal support commitments that help meet them",
-    "An SLA is a nonbinding statement of intent, while an OLA is the legally enforceable contract with a supplier",
-    "An SLA covers security obligations only, while an OLA covers availability and performance obligations only",
-    "An SLA applies between internal teams, while an OLA applies between the organization and external vendors"
-   ],
-   "answer": 0,
-   "explanation": "SLAs set agreed service targets with the customer, and OLAs define what internal groups must do to support them. Reversing the internal and external roles is the common error.",
-   "trap": "The reversed internal and external option is tempting for candidates who remember the two scopes but not which is which.",
-   "hook": "OLAs hold up SLAs from inside.",
    "rationales": [
     null,
     null,
@@ -5017,33 +4882,6 @@
    "explanation": "From a security standpoint, the exit interview reinforces surviving duties such as confidentiality and verifies asset return. Feedback gathering is a common HR goal but is not the security purpose.",
    "trap": "Candid feedback is what many exit interviews focus on in practice, which makes it look like the primary aim.",
    "hook": "Exit means remind and recover.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d1-g0187",
-   "domain": 1,
-   "topic": "Human resources security",
-   "tags": [
-    "Human resources security"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes mandatory vacation from job rotation as personnel security controls?",
-   "options": [
-    "Mandatory vacation prevents one person from completing a sensitive task alone, while job rotation requires two people to act together on each task",
-    "Mandatory vacation uses a temporary absence to expose concealed activity, while job rotation moves duties among people and also builds cross-skills",
-    "Mandatory vacation is a preventive control for collusion, while job rotation is solely a recovery control used when key staff are unavailable",
-    "Mandatory vacation limits each person's access to what a task requires, while job rotation divides one process into parts held by different people"
-   ],
-   "answer": 1,
-   "explanation": "Both can detect fraud, but vacation does so through a forced absence during which others perform the work, and rotation reassigns duties and reduces single-person dependency. Requiring two people to act together describes dual control, not either of these.",
-   "trap": "The option describing two-person requirements is tempting because candidates blur all anti-fraud personnel controls together.",
-   "hook": "Vacation reveals; rotation reveals and trains.",
    "rationales": [
     null,
     null,
@@ -5773,33 +5611,6 @@
    "explanation": "Masked or synthetic data removes the exposure; if real data must be used, it needs controls equal to production. A separate subnet is insufficient because it does not address access, handling or legal obligations for the PII.",
    "trap": "Network separation seems like a strong control but ignores that test environments typically have weaker access and monitoring.",
    "hook": "Test with fake data, or protect real data like production.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d2-g0005",
-   "domain": 2,
-   "topic": "Systems development life cycle",
-   "tags": [
-    "Systems development life cycle"
-   ],
-   "style": "Comparison",
-   "stem": "Which comparison of static application security testing (SAST) and dynamic application security testing (DAST) is MOST accurate?",
-   "options": [
-    "SAST tests the running application, while DAST analyzes source code at rest",
-    "SAST is used only in production, while DAST is used only during design",
-    "SAST analyzes source or compiled code without running it, while DAST tests the running application from the outside",
-    "SAST finds only configuration errors, while DAST finds only coding errors"
-   ],
-   "answer": 2,
-   "explanation": "SAST inspects code without executing it and can run early; DAST probes a running application and finds runtime and configuration issues. The reversed option is wrong because it swaps the fundamental approaches.",
-   "trap": "The reversed definition is tempting because the words static and dynamic are easily mixed up under time pressure.",
-   "hook": "Static reads the code; dynamic pokes the running app.",
    "rationales": [
     null,
     null,
@@ -7024,33 +6835,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d2-g0051",
-   "domain": 2,
-   "topic": "Secure coding practices and application security testing",
-   "tags": [
-    "Secure coding practices and application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "What is the key difference between static application security testing (SAST) and dynamic application security testing (DAST)?",
-   "options": [
-    "SAST requires a human tester to manually exploit flaws, while DAST is always fully automated",
-    "SAST finds only configuration errors, while DAST finds only coding errors",
-    "SAST analyzes source code or binaries without executing the application, while DAST tests the running application from the outside",
-    "SAST tests the running application in production, while DAST analyzes source code during development"
-   ],
-   "answer": 2,
-   "explanation": "SAST is a white-box technique performed on code without execution, so it can run early in the lifecycle. DAST is a black-box technique that probes a running application and can find runtime and environment issues SAST misses.",
-   "trap": "Reversing the two definitions is tempting because 'dynamic' sounds like it applies to code that is being actively written.",
-   "hook": "SAST reads the code; DAST pokes the running app.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d2-g0052",
    "domain": 2,
    "topic": "Secure coding practices and application security testing",
@@ -7294,33 +7078,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d2-g0061",
-   "domain": 2,
-   "topic": "Secure coding practices and application security testing",
-   "tags": [
-    "Secure coding practices and application security testing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between software composition analysis (SCA) and static application security testing (SAST)?",
-   "options": [
-    "SCA reviews in-house code for logic errors, while SAST inventories third-party components and checks their license obligations",
-    "SCA examines the running application for exploitable behavior, while SAST analyzes code for insecure patterns without running it",
-    "SCA instruments the application to observe data flows during testing, while SAST sends crafted requests to its exposed interfaces",
-    "SCA identifies third-party components and their known risks, while SAST analyzes code for insecure patterns without running it"
-   ],
-   "answer": 3,
-   "explanation": "SCA inventories dependencies and matches them to known vulnerabilities and license issues, whereas SAST inspects source, bytecode or binaries for coding weaknesses. Examining a running application describes dynamic testing, not SCA.",
-   "trap": "The runtime description of SCA is tempting because the SAST half of that statement is correct.",
-   "hook": "SCA checks what you borrowed; SAST checks what you wrote.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d2-g0062",
    "domain": 2,
    "topic": "Secure coding practices and application security testing",
@@ -7420,33 +7177,6 @@
    "explanation": "Escrow with clear release triggers and verified, buildable deposits preserves the ability to maintain the application if the developer fails. SLA penalties are of little value against a supplier that no longer exists.",
    "trap": "The SLA with penalties is tempting because it appears to hold the supplier accountable for continued support.",
    "hook": "Penalties can't patch code; escrow can hand it over.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d2-g0066",
-   "domain": 2,
-   "topic": "Software acquisition",
-   "tags": [
-    "Software acquisition"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY value of requiring a software supplier to provide a software bill of materials (SBOM)?",
-   "options": [
-    "It proves that the supplier followed a secure development lifecycle when building the product",
-    "It identifies included components so the organization can assess exposure when vulnerabilities emerge",
-    "It certifies that all included components have been tested and are free of known vulnerabilities",
-    "It transfers liability for defects in third-party and open-source components to the software supplier"
-   ],
-   "answer": 1,
-   "explanation": "An SBOM is an inventory of components and their relationships, which supports vulnerability, license and supply chain risk management. It does not certify that any component is secure.",
-   "trap": "Treating the SBOM as a clean bill of health is tempting because receiving one feels like a security approval.",
-   "hook": "An SBOM is an ingredient list, not a safety seal.",
    "rationales": [
     null,
     null,
@@ -7618,33 +7348,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d2-g0073",
-   "domain": 2,
-   "topic": "Software acquisition",
-   "tags": [
-    "Software acquisition"
-   ],
-   "style": "Comparison",
-   "stem": "A software supplier provides both a software bill of materials (SBOM) and a Vulnerability Exploitability eXchange (VEX) document. What does the VEX document add?",
-   "options": [
-    "An independent certification that the product has been tested and found free of exploitable flaws",
-    "The supplier's statement on whether specific known vulnerabilities actually affect the product",
-    "A contractual commitment that sets the deadlines for patching each vulnerability by its severity",
-    "A complete inventory of the third-party and open-source components that are built into the product"
-   ],
-   "answer": 1,
-   "explanation": "VEX communicates the status of a product with respect to particular vulnerabilities, such as not affected, affected, fixed or under investigation, which helps the customer prioritize. The component inventory is the role of the SBOM, not of VEX.",
-   "trap": "The component inventory is tempting because SBOM and VEX are usually mentioned together and their roles get blurred.",
-   "hook": "SBOM says what is inside; VEX says whether it hurts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d2-g0074",
    "domain": 2,
    "topic": "Software acquisition",
@@ -7744,33 +7447,6 @@
    "explanation": "Sponsorship, defined accountability and risk tolerance determine which controls, tools and thresholds are appropriate. Buying and integrating tools first leaves no agreed basis for acting on their findings.",
    "trap": "Tool procurement is tempting because DevSecOps is often equated with pipeline automation.",
    "hook": "Ownership before tooling.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d2-g0078",
-   "domain": 2,
-   "topic": "DevSecOps and agile development security integration",
-   "tags": [
-    "DevSecOps and agile development security integration"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes static application security testing (SAST) from dynamic application security testing (DAST)?",
-   "options": [
-    "SAST is performed by human testers after release, while DAST is performed by compilers during each build",
-    "SAST analyzes code without executing it, while DAST probes a running application from the outside",
-    "SAST probes a running application from the outside, while DAST analyzes code without executing it",
-    "SAST identifies known flaws in third-party libraries, while DAST verifies the licenses of those libraries"
-   ],
-   "answer": 1,
-   "explanation": "SAST inspects source, bytecode or binaries at rest and can run early, whereas DAST needs a running target and observes its behavior. Library flaw and license checking is the role of software composition analysis.",
-   "trap": "The library-focused option is tempting because SAST and software composition analysis often run at the same pipeline stage and are easily confused.",
-   "hook": "Static reads it, dynamic pokes it.",
    "rationales": [
     null,
     null,
@@ -9400,60 +9076,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d2-g0139",
-   "domain": 2,
-   "topic": "System decommissioning",
-   "tags": [
-    "System decommissioning"
-   ],
-   "style": "Comparison",
-   "stem": "In media sanitization as described by NIST SP 800-88, what BEST distinguishes Purge from Clear?",
-   "options": [
-    "Purge removes data only from user-addressable locations using standard write commands",
-    "Purge applies only to magnetic media, while Clear applies to solid-state media",
-    "Purge physically damages the media so that it can never be used to store data again",
-    "Purge makes recovery infeasible even with state-of-the-art laboratory techniques"
-   ],
-   "answer": 3,
-   "explanation": "Purge protects against laboratory-level recovery, whereas Clear protects against simpler, non-invasive recovery techniques. Physically rendering media unable to store data describes Destroy, not Purge.",
-   "trap": "Physical damage is tempting because the word \"purge\" sounds like total destruction.",
-   "hook": "Clear stops tools, Purge stops labs, Destroy stops reuse.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d2-g0140",
-   "domain": 2,
-   "topic": "System decommissioning",
-   "tags": [
-    "System decommissioning"
-   ],
-   "style": "Judgment",
-   "stem": "A security manager is asked to approve cryptographic erase as the sole sanitization method for a storage array. Which condition is MOST important to confirm?",
-   "options": [
-    "The encryption keys are escrowed with a third party so that data can be recovered later",
-    "The array has been overwritten at least once before the encryption keys are removed",
-    "Sensitive data was never stored unencrypted and every copy of the keys can be sanitized",
-    "The array uses the longest available key length and a recently released firmware version"
-   ],
-   "answer": 2,
-   "explanation": "Cryptographic erase works only if all target data was encrypted and no usable copy of the keys survives. A long key offers no protection if plaintext remains on the media or a key copy still exists.",
-   "trap": "Key length and current firmware are tempting because they sound like measures of strong encryption.",
-   "hook": "Crypto erase fails if plaintext or a spare key survives.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d2-g0141",
    "domain": 2,
    "topic": "System decommissioning",
@@ -10183,33 +9805,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d3-g0018",
-   "domain": 3,
-   "topic": "Risk management frameworks and methodologies",
-   "tags": [
-    "Risk management frameworks and methodologies"
-   ],
-   "style": "Calculation",
-   "stem": "A risk currently has an annualized loss expectancy (ALE) of $120,000. A proposed safeguard would reduce the ALE to $30,000 and costs $50,000 per year to operate. What is the annual value of the safeguard to the organization?",
-   "options": [
-    "$70,000",
-    "$40,000",
-    "$20,000",
-    "$90,000"
-   ],
-   "answer": 1,
-   "explanation": "Safeguard value is the ALE before minus the ALE after minus the annual safeguard cost: $120,000 - $30,000 - $50,000 = $40,000. The $90,000 figure is only the reduction in expected loss and omits the cost of the safeguard.",
-   "trap": "$90,000 is tempting because it is the risk reduction, which is easy to mistake for net value.",
-   "hook": "Before minus after minus cost.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d3-g0019",
    "domain": 3,
    "topic": "Risk management frameworks and methodologies",
@@ -10390,33 +9985,6 @@
    "explanation": "Classification groups assets by sensitivity or criticality so appropriate protections apply; valuation estimates worth, often in monetary or impact terms. The reversed definition is the most tempting wrong answer.",
    "trap": "Swapping the definitions is tempting because both terms sound like labeling an asset with a level of importance.",
    "hook": "Classification labels it; valuation prices it.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0026",
-   "domain": 3,
-   "topic": "Asset identification",
-   "tags": [
-    "Asset identification"
-   ],
-   "style": "Calculation",
-   "stem": "An asset has a value of 400,000 USD. A threat is expected to destroy 25 percent of its value each time it occurs, and occurs about twice per year. What is the annualized loss expectancy?",
-   "options": [
-    "50,000 USD",
-    "100,000 USD",
-    "200,000 USD",
-    "800,000 USD"
-   ],
-   "answer": 2,
-   "explanation": "Single loss expectancy is 400,000 x 0.25 = 100,000 USD; multiplied by an annualized rate of occurrence of 2 gives 200,000 USD. The 100,000 figure is only the single loss expectancy.",
-   "trap": "Stopping at 100,000 USD is tempting because it is the first number calculated and people forget to multiply by frequency.",
-   "hook": "ALE equals SLE times ARO.",
    "rationales": [
     null,
     null,
@@ -10633,33 +10201,6 @@
    "explanation": "The income approach captures the advantage the process is expected to generate, which is what the business would lose if it were compromised. Historical development cost may be far higher or lower than the current economic value.",
    "trap": "The cost approach is tempting because development expenses are documented and easy to defend, but money spent is not the same as value delivered.",
    "hook": "Value what it earns, not what it cost.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0035",
-   "domain": 3,
-   "topic": "Asset identification",
-   "tags": [
-    "Asset identification"
-   ],
-   "style": "Definition",
-   "stem": "An information system is categorized under FIPS 199 with low impact for confidentiality, high impact for integrity, and moderate impact for availability. Under the FIPS 200 high-water mark concept, what is the system's overall impact level?",
-   "options": [
-    "Low, because confidentiality is the primary objective used to set a system's overall level",
-    "High, because the greatest impact value among the three security objectives determines the level",
-    "Moderate, because it represents the middle value across the three assessed security objectives",
-    "High for integrity only, with separate overall baselines applied to each remaining objective"
-   ],
-   "answer": 1,
-   "explanation": "FIPS 200 sets the overall system impact level to the highest value assigned to confidentiality, integrity or availability, so this is a high-impact system. Averaging to moderate would under-protect the integrity requirement.",
-   "trap": "Moderate is tempting because candidates instinctively average the three ratings.",
-   "hook": "The highest mark sets the waterline.",
    "rationales": [
     null,
     null,
@@ -11263,60 +10804,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d3-g0058",
-   "domain": 3,
-   "topic": "Qualitative and quantitative risk analysis",
-   "tags": [
-    "Qualitative and quantitative risk analysis"
-   ],
-   "style": "Calculation",
-   "stem": "An asset is valued at $400,000. A flood would destroy 25 percent of its value, and floods of this severity are expected once every five years. What is the annualized loss expectancy (ALE)?",
-   "options": [
-    "$80,000",
-    "$100,000",
-    "$500,000",
-    "$20,000"
-   ],
-   "answer": 3,
-   "explanation": "SLE is $400,000 x 0.25 = $100,000 and ARO is 0.2, so ALE is $20,000. The $100,000 figure is only the single loss expectancy and ignores frequency.",
-   "trap": "Candidates choose the single loss expectancy because they stop after the first calculation and forget to multiply by the annual rate of occurrence.",
-   "hook": "ALE = SLE x ARO; a once-in-five-years event is 0.2.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0059",
-   "domain": 3,
-   "topic": "Qualitative and quantitative risk analysis",
-   "tags": [
-    "Qualitative and quantitative risk analysis"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes quantitative from qualitative risk analysis?",
-   "options": [
-    "Quantitative analysis is used only for technical threats, while qualitative analysis is used only for business threats",
-    "Quantitative analysis is faster and cheaper to perform, while qualitative analysis requires detailed asset valuation",
-    "Quantitative analysis expresses risk in numeric, typically monetary terms, while qualitative analysis uses relative ratings based on judgment",
-    "Quantitative analysis relies on expert opinion, while qualitative analysis relies on historical statistics"
-   ],
-   "answer": 2,
-   "explanation": "Quantitative methods assign numeric values such as SLE and ALE, whereas qualitative methods rank risks using scales such as high, medium and low. The reversed statements about data sources and effort are common misconceptions.",
-   "trap": "The option reversing the data sources is tempting because both methods involve judgment and candidates confuse which one is number-driven.",
-   "hook": "Quant counts dollars; qual ranks opinions.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d3-g0060",
    "domain": 3,
    "topic": "Qualitative and quantitative risk analysis",
@@ -11524,33 +11011,6 @@
    "explanation": "A consistent methodology with shared criteria makes results comparable and supports enterprise-level prioritization. Combining separately derived rankings mixes incompatible scales.",
    "trap": "Merging each unit's own rankings seems practical, but the rankings are not on the same basis.",
    "hook": "Same ruler, or no comparison.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0068",
-   "domain": 3,
-   "topic": "Qualitative and quantitative risk analysis",
-   "tags": [
-    "Qualitative and quantitative risk analysis"
-   ],
-   "style": "Comparison",
-   "stem": "Which is the PRIMARY advantage of a qualitative risk assessment over a quantitative one?",
-   "options": [
-    "It directly provides cost-benefit justification for each safeguard",
-    "It can be performed without precise financial data and is easily understood by stakeholders",
-    "It yields a precise annualized loss figure for budgeting",
-    "It produces objective results that are independent of the assessor's judgment"
-   ],
-   "answer": 1,
-   "explanation": "Qualitative methods are simpler and do not need detailed numeric data, making them accessible to business stakeholders. They remain subjective and do not give direct cost-benefit figures.",
-   "trap": "Objectivity is tempting since candidates associate structured matrices with rigor, but qualitative scoring rests on judgment.",
-   "hook": "Qualitative: easy to grasp, hard to price.",
    "rationales": [
     null,
     null,
@@ -12748,33 +12208,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d3-g0113",
-   "domain": 3,
-   "topic": "Security control selection",
-   "tags": [
-    "Security control selection"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes scoping from compensating when tailoring a security control baseline?",
-   "options": [
-    "Scoping assigns a control to a shared provider, while compensating assigns it to the individual system owner",
-    "Scoping substitutes an alternative control, while compensating determines whether the original control applies",
-    "Scoping sets values for control parameters, while compensating adds controls above the selected baseline",
-    "Scoping determines whether a control applies, while compensating substitutes an alternative for one that does"
-   ],
-   "answer": 3,
-   "explanation": "Scoping considerations remove or limit controls that do not apply to the system's environment, whereas compensating controls provide comparable protection in place of a baseline control. Setting parameter values and adding controls are separate tailoring actions.",
-   "trap": "The option about parameter values and added controls is tempting because both are real tailoring activities, but they are not scoping or compensating.",
-   "hook": "Scope asks 'does it apply'; compensate asks 'what instead'.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d3-g0114",
    "domain": 3,
    "topic": "Security control selection",
@@ -13144,33 +12577,6 @@
    "explanation": "Without an accountable owner who has authority over the risk, no treatment action can be reliably driven or accepted. Escalating to the board may become necessary, but it skips the basic step of establishing who is accountable.",
    "trap": "Board escalation is tempting because overdue actions feel serious, but there is not yet an accountable party to hold to account.",
    "hook": "No owner, no action.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0128",
-   "domain": 3,
-   "topic": "Risk registers",
-   "tags": [
-    "Risk registers"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a key risk indicator (KRI) from a key performance indicator (KPI)?",
-   "options": [
-    "A KRI is reviewed only after an incident, while a KPI is reviewed on a continuous basis",
-    "A KRI is always expressed in monetary terms, while a KPI is always expressed as a percentage",
-    "A KRI signals changing risk exposure, while a KPI measures how well objectives are being achieved",
-    "A KRI measures the effectiveness of security staff, while a KPI measures the likelihood of threats"
-   ],
-   "answer": 2,
-   "explanation": "KRIs give early warning that exposure is moving toward or past tolerance, whereas KPIs track performance against goals. The claim about monetary units versus percentages is false because either metric can use many units.",
-   "trap": "The after-incident option tempts those who associate risk with incidents, but KRIs are meant to be forward-looking.",
-   "hook": "KRI warns, KPI scores.",
    "rationales": [
     null,
     null,
@@ -13639,33 +13045,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d3-g0146",
-   "domain": 3,
-   "topic": "Third-party and supply chain risk assessment",
-   "tags": [
-    "Third-party and supply chain risk assessment"
-   ],
-   "style": "Judgment",
-   "stem": "A critical vendor provides a SOC 2 Type 2 report with an unqualified opinion. What is MOST important for the security manager to verify before relying on it?",
-   "options": [
-    "The report was issued by one of the largest accounting firms and carries a signed opinion letter",
-    "The vendor also holds an industry certification that covers its corporate headquarters location",
-    "The scope, review period, exceptions and complementary user entity controls match the service being used",
-    "The report includes all five trust services criteria, regardless of the services being purchased"
-   ],
-   "answer": 2,
-   "explanation": "An unqualified opinion only covers what was examined, and complementary user entity controls are obligations the customer must meet. Requiring all five criteria is unnecessary because only Security is mandatory and relevance depends on the service.",
-   "trap": "Requiring all five trust services criteria sounds rigorous but does not show that the purchased service was in scope.",
-   "hook": "A clean opinion on the wrong scope proves nothing.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d3-g0147",
    "domain": 3,
    "topic": "Third-party and supply chain risk assessment",
@@ -13711,33 +13090,6 @@
    "explanation": "Prior approval and flow-down clauses give the organization visibility and control over fourth parties before data reaches them. An annual questionnaire is only detective and may not ask about or reveal new subcontractors in time.",
    "trap": "The annual questionnaire is tempting because it is a familiar monitoring tool, but it does not stop a subcontract from happening.",
    "hook": "No new hands on the data without a yes.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0149",
-   "domain": 3,
-   "topic": "Third-party and supply chain risk assessment",
-   "tags": [
-    "Third-party and supply chain risk assessment"
-   ],
-   "style": "Definition",
-   "stem": "What is the PRIMARY value of obtaining a software bill of materials (SBOM) from a software supplier?",
-   "options": [
-    "It guarantees that the delivered binaries have not been altered since they left the supplier's build system",
-    "It identifies the components and dependencies in the software so exposure to vulnerabilities can be determined",
-    "It proves the supplier followed a secure development life cycle throughout the creation of the product",
-    "It certifies that the software components have been tested and are free of known exploitable vulnerabilities"
-   ],
-   "answer": 1,
-   "explanation": "An SBOM is an inventory of components that lets the customer quickly check whether a newly disclosed flaw affects them. It does not certify security; integrity of delivery relies on mechanisms such as code signing and provenance attestation.",
-   "trap": "People treat an SBOM as a security attestation when it is only an ingredient list.",
-   "hook": "An SBOM lists ingredients; it does not taste the food.",
    "rationales": [
     null,
     null,
@@ -14908,33 +14260,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d3-g0193",
-   "domain": 3,
-   "topic": "Security control frameworks and baselines",
-   "tags": [
-    "Security control frameworks and baselines"
-   ],
-   "style": "Calculation",
-   "stem": "Under FIPS 199 and FIPS 200, a federal system is rated low for confidentiality, moderate for integrity and low for availability. Which NIST SP 800-53B security baseline is the correct starting point?",
-   "options": [
-    "The high baseline, because any mix of ratings requires moving one level above the highest",
-    "The low baseline, because two of the three security objectives were rated at the low level",
-    "The low baseline for confidentiality and availability, with a separate high one for integrity",
-    "The moderate baseline, because the highest impact value among the three objectives governs"
-   ],
-   "answer": 3,
-   "explanation": "FIPS 200 applies the high water mark, so the single moderate rating makes this a moderate-impact system. Choosing low based on the majority of ratings would leave the integrity requirement under-protected.",
-   "trap": "Picking low because most objectives are low treats categorization as a vote or an average.",
-   "hook": "The highest rating sets the water line.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d3-g0194",
    "domain": 3,
    "topic": "Security control frameworks and baselines",
@@ -14953,33 +14278,6 @@
    "explanation": "Compensating controls with documented justification and formal acceptance meet the control's intent while keeping accountability with the risk owner. Marking it not applicable is wrong because the risk still exists even though the platform cannot implement the control.",
    "trap": "Calling the control not applicable is tempting because the system cannot do it, but technical inability does not remove the need.",
    "hook": "Can't comply? Compensate, document, approve.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d3-g0195",
-   "domain": 3,
-   "topic": "Security control frameworks and baselines",
-   "tags": [
-    "Security control frameworks and baselines"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes the Statement of Applicability in an ISO/IEC 27001 information security management system?",
-   "options": [
-    "It records the necessary controls, why they are included, their implementation status and why Annex A controls are excluded",
-    "It lists each identified risk with its owner, the chosen treatment option, target dates and the expected level of residual risk",
-    "It defines the organizational boundaries, locations and business processes that the certification of the management system will cover",
-    "It states senior management's security objectives and commitment to meeting applicable requirements and improving continually"
-   ],
-   "answer": 0,
-   "explanation": "The Statement of Applicability links risk treatment to controls and justifies both inclusions and Annex A exclusions. The risk treatment plan describes how risks will be handled but does not serve as that control-by-control justification.",
-   "trap": "The risk treatment plan description is tempting because the two documents are closely linked and often maintained together.",
-   "hook": "SoA: what's in, what's out, and why.",
    "rationales": [
     null,
     null,
@@ -15628,33 +14926,6 @@
    "explanation": "Human life and safety take precedence over every other objective, including evidence and revenue. Forensic preservation matters but cannot override the risk of patient harm.",
    "trap": "Evidence preservation seems like the professional, by-the-book answer, but it ranks below human safety.",
    "hook": "Life first, then evidence, then everything else.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d4-g0020",
-   "domain": 4,
-   "topic": "Incident detection",
-   "tags": [
-    "Incident detection"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a security event from a security incident?",
-   "options": [
-    "An event always involves an external attacker, while an incident can be caused only by an insider",
-    "An event is any observable occurrence in a system or network, while an incident is an event that violates or threatens security policy and requires response",
-    "An event is a confirmed breach of confidentiality, while an incident is any unexplained system log entry",
-    "An event requires management notification, while an incident is handled solely by the help desk"
-   ],
-   "answer": 1,
-   "explanation": "Events are observable occurrences, most of them benign, while incidents are those that actually or potentially compromise security or violate policy. Treating events as confirmed breaches reverses the relationship.",
-   "trap": "Candidates swap the terms because a confirmed breach sounds like the more basic, serious category of event.",
-   "hook": "Every incident is an event; few events are incidents.",
    "rationales": [
     null,
     null,
@@ -16519,33 +15790,6 @@
    "explanation": "Validation determines whether the result is a false positive, a failed patch or a detection issue before further action is taken. Escalating as a breach is premature without evidence.",
    "trap": "Rebuilding the server feels decisive, but it is disproportionate before the finding is validated.",
    "hook": "Validate before you escalate.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d4-g0053",
-   "domain": 4,
-   "topic": "Vulnerability management and patch management",
-   "tags": [
-    "Vulnerability management and patch management"
-   ],
-   "style": "Comparison",
-   "stem": "What is the main difference between an authenticated (credentialed) vulnerability scan and an unauthenticated scan?",
-   "options": [
-    "Authenticated scans only test the network perimeter from the internet",
-    "Unauthenticated scans exploit vulnerabilities to confirm them",
-    "Authenticated scans log in to the target and typically find more local vulnerabilities with fewer false positives",
-    "Unauthenticated scans provide deeper visibility into installed software and configuration"
-   ],
-   "answer": 2,
-   "explanation": "Credentialed access lets the scanner inspect patch levels and configurations directly, improving accuracy. Unauthenticated scans see only what an outside party sees and do not inherently exploit anything.",
-   "trap": "Some assume unauthenticated scans go deeper because they simulate attackers, but they have less visibility.",
-   "hook": "Credentials give the scanner inside vision.",
    "rationales": [
     null,
     null,
@@ -17500,33 +16744,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d4-g0089",
-   "domain": 4,
-   "topic": "Identity and access management and privileged access",
-   "tags": [
-    "Identity and access management and privileged access"
-   ],
-   "style": "Definition",
-   "stem": "An organization wants access decisions to consider a user's department, device compliance, location and data classification at the time of each request. Which access control model BEST meets this need?",
-   "options": [
-    "Attribute-based access control",
-    "Discretionary access control",
-    "Role-based access control",
-    "Mandatory access control"
-   ],
-   "answer": 0,
-   "explanation": "Attribute-based access control evaluates user, resource and environmental attributes against policy at request time. Role-based access control assigns permissions through job roles and does not natively weigh conditions such as device state or location.",
-   "trap": "Role-based access control is tempting because it is the most familiar enterprise model and can reflect department.",
-   "hook": "Roles ask who you are; attributes ask who, what, where and when.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d4-g0090",
    "domain": 4,
    "topic": "Identity and access management and privileged access",
@@ -18094,33 +17311,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d4-g0111",
-   "domain": 4,
-   "topic": "Endpoint",
-   "tags": [
-    "Endpoint"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a cloud workload protection platform (CWPP) from cloud security posture management (CSPM)?",
-   "options": [
-    "A CWPP protects running workloads such as VMs and containers, while CSPM assesses cloud resource configurations for risk",
-    "A CWPP is operated only by the cloud provider, while CSPM is operated only by the cloud customer's auditors",
-    "A CWPP governs user access to SaaS applications, while CSPM encrypts data held in cloud storage services",
-    "A CWPP assesses cloud resource configurations for risk, while CSPM protects running workloads such as VMs and containers"
-   ],
-   "answer": 0,
-   "explanation": "CWPP focuses on the workload itself, including vulnerabilities and runtime behavior, while CSPM focuses on misconfiguration and compliance of the cloud environment. The reversed description swaps these roles.",
-   "trap": "The reversed definition is tempting because both tools report vulnerabilities and risks in cloud dashboards.",
-   "hook": "CWPP guards the workload; CSPM checks the settings.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d4-g0112",
    "domain": 4,
    "topic": "Endpoint",
@@ -18580,60 +17770,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d4-g0129",
-   "domain": 4,
-   "topic": "Logging",
-   "tags": [
-    "Logging"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY difference between a SIEM and a SOAR platform?",
-   "options": [
-    "A SIEM automates containment across tools, while SOAR provides long-term log storage and search",
-    "A SIEM centralizes and analyzes event data, while SOAR orchestrates and automates response workflows",
-    "A SIEM relies on behavioral analytics, while SOAR relies on signature and correlation rule matching",
-    "A SIEM monitors only network devices, while SOAR monitors endpoints, identities and cloud services"
-   ],
-   "answer": 1,
-   "explanation": "SIEM focuses on collection, correlation and alerting, whereas SOAR coordinates tools and executes playbooks. Products increasingly overlap, but their primary purposes remain distinct and SOAR is not a log retention platform.",
-   "trap": "Reversing the two roles is easy because many vendors bundle both capabilities in one product.",
-   "hook": "SIEM sees; SOAR acts.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d4-g0130",
-   "domain": 4,
-   "topic": "Logging",
-   "tags": [
-    "Logging"
-   ],
-   "style": "Calculation",
-   "stem": "A SIEM collects 2,000 events per second with an average stored size of 500 bytes per event. Ignoring compression and indexing overhead, approximately how much storage is needed to retain 90 days of events (using decimal units)?",
-   "options": [
-    "15.6 TB",
-    "0.32 TB",
-    "7.8 TB",
-    "86.4 TB"
-   ],
-   "answer": 2,
-   "explanation": "2,000 x 500 bytes is 1 MB per second, or 86.4 GB per day, which totals about 7.8 TB over 90 days. The figure 86.4 is the daily volume in GB, not the 90-day total in TB.",
-   "trap": "The 86.4 figure is tempting because it appears midway through the correct calculation with a different unit.",
-   "hook": "Rate x size x seconds x days.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d4-g0131",
    "domain": 4,
    "topic": "Logging",
@@ -18922,33 +18058,6 @@
    "explanation": "Recovering encryption keys preserves access to business data, while exclusive possession of signing keys supports non-repudiation. Escrowing signing keys, even with two approvers, lets someone other than the owner potentially produce signatures.",
    "trap": "Escrowing both key types under dual approval looks well controlled, but it still undermines the claim that only the signer could have signed.",
    "hook": "Escrow the lock, never the signature.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d4-g0142",
-   "domain": 4,
-   "topic": "Cryptography and key management operations",
-   "tags": [
-    "Cryptography and key management operations"
-   ],
-   "style": "Judgment",
-   "stem": "An organization is ending a cloud storage contract and plans to rely on cryptographic erase because it cannot physically destroy the provider's media. What is MOST important to confirm?",
-   "options": [
-    "The provider uses a widely accepted encryption algorithm with the longest key length that it supports",
-    "The storage volumes will be deleted through the management console and removed from the monthly invoice",
-    "The data was encrypted before it was stored, and every copy of the relevant keys can be reliably destroyed",
-    "The provider will overwrite the organization's logical volumes several times before reallocating them"
-   ],
-   "answer": 2,
-   "explanation": "Cryptographic erase works only if no plaintext was left on the media and no usable copy of the keys survives, including backups and escrowed copies. A strong algorithm with a long key is of little help if a key copy remains recoverable.",
-   "trap": "Algorithm strength seems like the decisive factor, but failures of cryptographic erase usually come from leftover keys or data that was never encrypted.",
-   "hook": "Shredding the key only works if you shred every copy.",
    "rationales": [
     null,
     null,
@@ -19417,33 +18526,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d4-g0160",
-   "domain": 4,
-   "topic": "Threat intelligence and threat hunting",
-   "tags": [
-    "Threat intelligence and threat hunting"
-   ],
-   "style": "Comparison",
-   "stem": "How does proactive threat hunting PRIMARILY differ from security alert monitoring?",
-   "options": [
-    "Hunting relies on automated signatures to find known malware, while monitoring relies on analyst intuition to discover previously unseen attack behavior",
-    "Hunting assumes a compromise may already have evaded controls and actively searches for it, while monitoring responds to alerts from defined detections",
-    "Hunting attempts to exploit weaknesses to prove they can be abused, while monitoring scans systems to list weaknesses that have not yet been patched",
-    "Hunting begins only after an incident has been formally declared, while monitoring operates continuously to determine whether one should be declared"
-   ],
-   "answer": 1,
-   "explanation": "Hunting is analyst-driven and starts from an assumption of possible compromise rather than waiting for an alert. Exploiting weaknesses describes penetration testing, not hunting.",
-   "trap": "The exploitation description is tempting because both penetration testing and hunting are thought of as proactive offensive-minded work.",
-   "hook": "Monitoring waits for the bell; hunting goes looking.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d4-g0161",
    "domain": 4,
    "topic": "Threat intelligence and threat hunting",
@@ -19624,33 +18706,6 @@
    "explanation": "Boards need outcome measures linked to risk tolerance and business impact, not activity volume. A more detailed alert breakdown still describes workload and does not show whether risk has changed.",
    "trap": "The detailed breakdown is tempting because more data looks like more transparency.",
    "hook": "Busy is not the same as safer.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d4-g0168",
-   "domain": 4,
-   "topic": "Security operations metrics and continuous monitoring",
-   "tags": [
-    "Security operations metrics and continuous monitoring"
-   ],
-   "style": "Definition",
-   "stem": "According to NIST SP 800-137, which statement BEST describes information security continuous monitoring?",
-   "options": [
-    "Collecting and analyzing every security event in real time so that incidents are detected the moment they occur",
-    "Maintaining ongoing awareness of security, vulnerabilities and threats to support risk management decisions",
-    "Automating the remediation of configuration drift so that systems always remain in their approved baseline state",
-    "Performing a comprehensive control assessment at fixed intervals to renew the system's authorization to operate"
-   ],
-   "answer": 1,
-   "explanation": "SP 800-137 defines ISCM as ongoing awareness to support organizational risk decisions, with monitoring frequencies set according to need. It does not require every item to be monitored in real time.",
-   "trap": "Real-time collection of every event is tempting because \"continuous\" sounds like \"instantaneous\".",
-   "hook": "Continuous means often enough to decide.",
    "rationales": [
     null,
     null,
@@ -20119,33 +19174,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d5-g0006",
-   "domain": 5,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Definition",
-   "stem": "Which of the following BEST describes the primary purpose of a business impact analysis?",
-   "options": [
-    "To identify critical business functions and quantify the impact of their disruption over time to drive recovery priorities",
-    "To determine the likelihood of specific threats exploiting system vulnerabilities",
-    "To document step-by-step technical procedures for restoring servers",
-    "To verify that the disaster recovery site meets regulatory requirements"
-   ],
-   "answer": 0,
-   "explanation": "A BIA identifies critical processes, dependencies and the impact of outages so recovery strategies and priorities can be set. Assessing threat likelihood is the role of risk assessment, which is a separate activity.",
-   "trap": "Threat likelihood is tempting because BIA is often grouped with risk assessment, but BIA focuses on impact rather than probability.",
-   "hook": "BIA asks what hurts and how fast, not what might happen.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d5-g0007",
    "domain": 5,
    "topic": "Business impact analysis",
@@ -20299,33 +19327,6 @@
    "explanation": "A BIA must capture when impact is greatest, because a disruption can occur at the worst time and recovery must be able to cope with it. Averaging the impact hides the severe peak-period loss and understates the requirement.",
    "trap": "Averaging the impact seems balanced and cost-conscious, but it produces a target that fails exactly when the business needs it most.",
    "hook": "Plan for the worst day, not the average day.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d5-g0013",
-   "domain": 5,
-   "topic": "Business impact analysis",
-   "tags": [
-    "Business impact analysis"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes a business impact analysis from a risk assessment in contingency planning?",
-   "options": [
-    "A BIA evaluates only financial losses from disruption, while a risk assessment evaluates only operational and legal losses",
-    "A BIA estimates the likelihood of specific threats, while a risk assessment sets the recovery time for each business process",
-    "A BIA examines the effects of disruption over time, while a risk assessment examines the threats that could cause it and their likelihood",
-    "A BIA selects the recovery site and vendors, while a risk assessment tests whether those selections work during a disruption"
-   ],
-   "answer": 2,
-   "explanation": "The BIA identifies critical activities, how impact grows over time and the resulting recovery priorities, while the risk assessment analyzes what could cause disruption and how likely it is. The idea that a BIA covers only financial loss is wrong because it also considers safety, legal, operational and reputational impacts.",
-   "trap": "The financial-versus-operational split is tempting because BIAs are often presented in monetary terms, although their scope is much broader.",
-   "hook": "BIA asks 'how bad over time'; risk assessment asks 'what could cause it and how likely'.",
    "rationales": [
     null,
     null,
@@ -20758,33 +19759,6 @@
    "explanation": "A 30-minute RPO requires near-continuous replication, and a 4-hour RTO requires a warm or better site. Nightly or weekly backups would lose far more than 30 minutes of data.",
    "trap": "Nightly offsite tape is a common default, but it implies up to 24 hours of data loss, far beyond the RPO.",
    "hook": "RPO sets how often you copy; RTO sets how fast you restore.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d5-g0030",
-   "domain": 5,
-   "topic": "Disaster recovery planning and recovery strategies",
-   "tags": [
-    "Disaster recovery planning and recovery strategies"
-   ],
-   "style": "Comparison",
-   "stem": "What is the PRIMARY purpose of a disaster recovery plan compared with a business continuity plan?",
-   "options": [
-    "To restore IT systems and infrastructure after a disruption",
-    "To define the organization's crisis communication with the media",
-    "To maintain all business functions during any disruption",
-    "To identify and rank threats to organizational assets"
-   ],
-   "answer": 0,
-   "explanation": "A DRP focuses on restoring technology and infrastructure, while a BCP addresses sustaining overall business operations. Crisis communication is a separate component, and threat ranking belongs to risk assessment.",
-   "trap": "Candidates choose the business functions option because DR sounds like continuity, but that describes the broader BCP.",
-   "hook": "DR restores the tech; BC keeps the business running.",
    "rationales": [
     null,
     null,
@@ -24115,33 +23089,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d6-g0034",
-   "domain": 6,
-   "topic": "Intellectual property and licensing",
-   "tags": [
-    "Intellectual property and licensing"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST describes the difference between copyright and patent protection?",
-   "options": [
-    "Copyright requires secrecy, while a patent requires public use",
-    "Copyright protects inventions, while a patent protects written works",
-    "Copyright protects brand names, while a patent protects slogans",
-    "Copyright protects the expression of an idea, while a patent protects a novel, useful invention or process"
-   ],
-   "answer": 3,
-   "explanation": "Copyright covers original expression fixed in a tangible form, such as software code or documents, while patents protect inventions and processes. The reversed statement confuses the two, and neither relates to brand names.",
-   "trap": "The reversed definition is tempting because both terms are often used loosely for anything creative or technical.",
-   "hook": "Copyright guards the expression; patents guard the invention.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d6-g0035",
    "domain": 6,
    "topic": "Intellectual property and licensing",
@@ -24376,33 +23323,6 @@
    "explanation": "Transfers to countries lacking adequacy require an appropriate safeguard, such as standard contractual clauses, or a specific derogation, so this must be determined with legal and privacy stakeholders before any data is moved. A security certification demonstrates controls but does not by itself provide a lawful transfer mechanism, and encrypted personal data generally remains within GDPR scope.",
    "trap": "Approving on the basis of a provider's security certification is tempting because it looks like due diligence, but certification is not a GDPR transfer mechanism.",
    "hook": "Lawful route first, then the technology.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d6-g0044",
-   "domain": 6,
-   "topic": "Cross-border data transfer and data sovereignty",
-   "tags": [
-    "Cross-border data transfer and data sovereignty"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes data sovereignty?",
-   "options": [
-    "Data is owned exclusively by the organization that first created it, regardless of location",
-    "Data is subject to the laws and governance of the country in which it is collected or stored",
-    "Data must always be encrypted when it crosses a national border",
-    "Data may be freely processed anywhere once the data subject has been notified"
-   ],
-   "answer": 1,
-   "explanation": "Data sovereignty concerns which nation's laws apply to data based on its location or origin. Encryption requirements are a control and do not define sovereignty.",
-   "trap": "Equating sovereignty with encryption is tempting because protecting data in transit sounds like control, but sovereignty is about legal jurisdiction.",
-   "hook": "Where the data sits, that law rules.",
    "rationales": [
     null,
     null,
@@ -25681,33 +24601,6 @@
    "source": "generated"
   },
   {
-   "id": "issmp-d6-g0092",
-   "domain": 6,
-   "topic": "Breach notification and regulatory reporting duties",
-   "tags": [
-    "Breach notification and regulatory reporting duties"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes the GDPR threshold for notifying the supervisory authority from the threshold for communicating a breach to data subjects?",
-   "options": [
-    "The authority is notified unless risk is unlikely; data subjects are told when high risk is likely",
-    "The authority is notified when harm is proven; data subjects are told when the authority has fined",
-    "The authority is notified of every breach; data subjects are told only if they submit an access request",
-    "The authority is notified when high risk is likely; data subjects are told of every confirmed breach"
-   ],
-   "answer": 0,
-   "explanation": "Article 33 requires notifying the authority unless the breach is unlikely to result in a risk, while Article 34 sets a higher bar of likely high risk for informing individuals. Reversing these thresholds would cause required regulatory notices to be missed.",
-   "trap": "The reversed version is tempting because candidates assume the regulator is involved only in the most serious cases.",
-   "hook": "Regulator at risk, people at high risk.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "issmp-d6-g0093",
    "domain": 6,
    "topic": "Breach notification and regulatory reporting duties",
@@ -26644,33 +25537,6 @@
    "explanation": "Outsourcing can reduce PCI DSS scope but does not remove accountability; the entity must manage its service providers, monitor their compliance status and know who is responsible for which requirements. Filing an Attestation of Compliance is useful evidence but is only one part of that oversight.",
    "trap": "Collecting the provider's Attestation of Compliance is tempting because it feels like complete proof, but it does not cover the retailer's own responsibilities.",
    "hook": "You can outsource the work, not the accountability.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "issmp-d6-g0128",
-   "domain": 6,
-   "topic": "Industry standards and compliance frameworks such as PCI DSS",
-   "tags": [
-    "Industry standards and compliance frameworks such as PCI DSS"
-   ],
-   "style": "Definition",
-   "stem": "In an ISO/IEC 27001 information security management system, what is the PRIMARY purpose of the Statement of Applicability?",
-   "options": [
-    "To state senior management's security objectives and its commitment to continually improving the management system",
-    "To define the organizational boundaries, locations, interfaces and dependencies that the management system will cover",
-    "To record the necessary controls, why they are included, their implementation status and why any Annex A controls are excluded",
-    "To list each identified risk with its owner, likelihood, impact and the date by which treatment must be completed"
-   ],
-   "answer": 2,
-   "explanation": "The Statement of Applicability links risk treatment to controls by recording which are necessary, the justification, implementation status and reasons for excluding Annex A controls. The boundary description is the ISMS scope, which is a separate documented item.",
-   "trap": "The scope definition is tempting because both documents seem to describe what applies to the organization.",
-   "hook": "SoA: which controls, why, and why not.",
    "rationales": [
     null,
     null,

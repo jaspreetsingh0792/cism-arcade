@@ -28,7 +28,7 @@ const { findings, questions, exams } = checkRepository(ROOT);
 let baseline = noBaseline ? { entries: [] } : loadBaseline(ROOT);
 
 if (update) {
-  baseline = baselineDocument(findings);
+  baseline = baselineDocument(findings, baseline);
   const file = path.join(ROOT, BASELINE_PATH);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(baseline, null, 2)}\n`);

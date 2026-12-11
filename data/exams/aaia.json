@@ -1624,60 +1624,6 @@
    "source": "generated"
   },
   {
-   "id": "aaia-d1-g0061",
-   "domain": 1,
-   "topic": "AI policies",
-   "tags": [
-    "AI policies"
-   ],
-   "style": "Judgment",
-   "stem": "What is the MOST important factor in ensuring that an AI acceptable use policy is effective across the organization?",
-   "options": [
-    "Senior management endorsement combined with communication and training that make expectations clear to all users",
-    "Distribution of the policy only to the IT and data science departments",
-    "Inclusion of detailed technical specifications for each approved AI tool",
-    "Annual review by external legal counsel only"
-   ],
-   "answer": 0,
-   "explanation": "Effectiveness depends on visible leadership commitment and user awareness across the entire organization. Limiting distribution to technical teams leaves most AI users unaware of their obligations.",
-   "trap": "Restricting the policy to IT and data science seems logical because they build AI, yet most misuse occurs among general business users.",
-   "hook": "A policy nobody knows is a policy nobody follows.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaia-d1-g0062",
-   "domain": 1,
-   "topic": "AI policies",
-   "tags": [
-    "AI policies"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes an AI standard from an AI policy?",
-   "options": [
-    "A standard is approved by users, while a policy is approved by IT staff",
-    "A standard specifies mandatory, measurable requirements that support the policy, while the policy states high-level management intent",
-    "A standard is optional guidance, while a policy is mandatory",
-    "A standard describes step-by-step tasks, while a policy defines technical configurations"
-   ],
-   "answer": 1,
-   "explanation": "Policies express high-level management intent; standards translate it into mandatory, specific requirements. Step-by-step tasks describe procedures, and optional advice describes guidelines.",
-   "trap": "Many confuse standards with procedures because both are more detailed than policy, but procedures give steps while standards give required criteria.",
-   "hook": "Policy intends, standard specifies, procedure instructs.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaia-d1-g0063",
    "domain": 1,
    "topic": "AI policies",
@@ -2596,33 +2542,6 @@
    "source": "generated"
   },
   {
-   "id": "aaia-d1-g0097",
-   "domain": 1,
-   "topic": "AI risk identification and assessment methodologies",
-   "tags": [
-    "AI risk identification and assessment methodologies"
-   ],
-   "style": "Comparison",
-   "stem": "Which of the following BEST distinguishes an AI system impact assessment from an organizational AI risk assessment?",
-   "options": [
-    "The impact assessment focuses on consequences for individuals, groups and society, while the risk assessment centers on effects on organizational objectives",
-    "The impact assessment is performed only after an incident has occurred, while the risk assessment is performed only before the system is deployed",
-    "The impact assessment measures the technical accuracy of the model, while the risk assessment measures the security of its supporting infrastructure",
-    "The impact assessment applies only to AI bought from vendors, while the risk assessment applies only to AI developed by internal teams"
-   ],
-   "answer": 0,
-   "explanation": "An AI system impact assessment, as addressed in ISO/IEC 42001 and ISO/IEC 42005, examines how a system may affect people and society, and its results feed the broader risk assessment. It is not a post-incident exercise and should be considered across the life cycle.",
-   "trap": "The before-and-after-incident split is tempting because 'impact' sounds like measuring damage that has already happened.",
-   "hook": "Impact looks outward at people; risk looks at objectives.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaia-d1-g0098",
    "domain": 1,
    "topic": "AI risk identification and assessment methodologies",
@@ -2668,33 +2587,6 @@
    "explanation": "The organization remains accountable for its decisions, and AI risk depends on its data, customers, intended use and complementary controls. An assurance report is useful evidence, but its scope does not replace a context-specific risk assessment.",
    "trap": "Relying on the independent report is tempting because it looks like objective assurance already obtained.",
    "hook": "You can outsource the model, not the accountability.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaia-d1-g0100",
-   "domain": 1,
-   "topic": "AI risk identification and assessment methodologies",
-   "tags": [
-    "AI risk identification and assessment methodologies"
-   ],
-   "style": "Scenario",
-   "stem": "A company that operates in the European Union plans to use an AI system to filter job applications and rank candidates. During risk classification under the EU AI Act, how should this use case generally be treated?",
-   "options": [
-    "As a prohibited practice, because it automates judgments about individual people",
-    "As a limited-risk use, requiring only that applicants be told AI is involved",
-    "As a high-risk use, because it is applied to recruitment and selection of people",
-    "As a minimal-risk use, provided a recruiter makes the final hiring decision"
-   ],
-   "answer": 2,
-   "explanation": "The EU AI Act lists AI used for recruitment or selection, including filtering applications and evaluating candidates, among Annex III high-risk uses. A human making the final decision does not by itself make a system that ranks and profiles candidates minimal risk.",
-   "trap": "The human-in-the-loop option is tempting because people assume final human sign-off removes the high-risk classification.",
-   "hook": "AI that sifts CVs is high-risk.",
    "rationales": [
     null,
     null,
@@ -6394,33 +6286,6 @@
    "explanation": "ISO/IEC 42001 certifies an AI management system within a defined scope, so the auditor must first determine whether that scope covers what is being relied upon. Bias testing may well be needed, but its extent depends on what existing assurance does and does not cover.",
    "trap": "Accepting the certificate is tempting because certification feels like product approval, yet it does not attest that a specific model is accurate or fair.",
    "hook": "Read the scope before you trust the seal.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaia-d1-g0238",
-   "domain": 1,
-   "topic": "Third-party and vendor AI risk",
-   "tags": [
-    "Third-party and vendor AI risk"
-   ],
-   "style": "Judgment",
-   "stem": "Several critical business processes now depend on a single foundation model provider. Which action BEST addresses the resulting concentration risk?",
-   "options": [
-    "Maintain a tested exit and contingency plan that is proportionate to the criticality of each dependent process",
-    "Negotiate higher service credits so the organization is compensated whenever the provider's service is down",
-    "Require every business unit to adopt a second provider and split all AI workloads equally between the two",
-    "Obtain the provider's annual assurance report and confirm that no availability exceptions were noted"
-   ],
-   "answer": 0,
-   "explanation": "A tested, criticality-based exit and contingency plan preserves business continuity if the provider fails, changes terms or retires a model. Service credits offset some cost but do not keep critical processes running.",
-   "trap": "Service credits look like strong contractual protection, but money returned does not restore a halted process.",
-   "hook": "If you cannot leave, you are not managing the risk.",
    "rationales": [
     null,
     null,
@@ -11884,33 +11749,6 @@
    "source": "generated"
   },
   {
-   "id": "aaia-d2-g0111",
-   "domain": 2,
-   "topic": "Training data sourcing",
-   "tags": [
-    "Training data sourcing"
-   ],
-   "style": "Definition",
-   "stem": "Under the data governance requirements of the EU AI Act for high-risk AI systems, which statement BEST describes the expectation for training, validation and testing datasets?",
-   "options": [
-    "They should be certified as entirely free of bias and errors by an independent body before any model training is allowed to begin",
-    "They should consist only of synthetic or anonymized records so that no personal data is processed at any stage of system development",
-    "They should be relevant, sufficiently representative and, to the best extent possible, complete and free of errors for the intended purpose",
-    "They should be published in full in a public register so that affected persons can inspect the records used to develop the system"
-   ],
-   "answer": 2,
-   "explanation": "Article 10 sets a purpose-based quality standard and requires data governance practices, including examination for possible biases and measures to address them. It does not demand certified bias-free data, which is not realistically attainable.",
-   "trap": "The certified bias-free option is tempting because it sounds like the strictest and therefore most regulatory standard.",
-   "hook": "Fit for purpose and representative, not magically perfect.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
    "id": "aaia-d2-g0112",
    "domain": 2,
    "topic": "Training data sourcing",
@@ -12226,33 +12064,6 @@
    "explanation": "Combinations of quasi-identifiers can single out individuals, so removal of direct identifiers alone does not achieve anonymization. Access controls protect confidentiality but do not change whether the data remains personal data.",
    "trap": "Candidates equate removing names with anonymization, overlooking linkage attacks using quasi-identifiers.",
    "hook": "No name does not mean no identity.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaia-d2-g0124",
-   "domain": 2,
-   "topic": "Privacy-preserving techniques and personal data handling in AI",
-   "tags": [
-    "Privacy-preserving techniques and personal data handling in AI"
-   ],
-   "style": "Definition",
-   "stem": "Which statement BEST describes differential privacy as applied to AI model training or analytics?",
-   "options": [
-    "It adds calibrated randomness so that the presence or absence of any single individual's data has a limited, quantifiable effect on the output",
-    "It encrypts the training data so that only authorized users can decrypt and view individual records",
-    "It replaces direct identifiers with tokens that can be reversed using a separate lookup table",
-    "It removes all records belonging to individuals who have withdrawn consent from the training set"
-   ],
-   "answer": 0,
-   "explanation": "Differential privacy provides a mathematical bound, governed by a privacy budget, on how much any one individual influences results. Tokenization with a lookup table is pseudonymization, which is reversible and offers no such guarantee.",
-   "trap": "Pseudonymization is tempting because it is also described as a privacy technique that protects identities, but it lacks the formal bound on individual influence.",
-   "hook": "Noise that hides any one person in the crowd.",
    "rationales": [
     null,
     null,
@@ -12631,33 +12442,6 @@
    "explanation": "Privacy loss composes across queries, and repeated answers can be combined to average out noise, so cumulative loss must be accounted for and capped. Independent noise on each response is exactly what allows averaging when queries are unlimited.",
    "trap": "Aggregate-only results feel safe, but many overlapping aggregates can still reveal information about individuals.",
    "hook": "Every query spends privacy; someone must watch the balance.",
-   "rationales": [
-    null,
-    null,
-    null,
-    null
-   ],
-   "source": "generated"
-  },
-  {
-   "id": "aaia-d2-g0139",
-   "domain": 2,
-   "topic": "Privacy-preserving techniques and personal data handling in AI",
-   "tags": [
-    "Privacy-preserving techniques and personal data handling in AI"
-   ],
-   "style": "Comparison",
-   "stem": "Which statement BEST distinguishes homomorphic encryption from secure multiparty computation in AI processing?",
-   "options": [
-    "The first adds statistical noise to outputs; the second removes identifiers from the inputs",
-    "The first protects data only in storage; the second protects data only while it is in transit",
-    "The first trains models on local devices; the second averages those models on a central server",
-    "The first computes on encrypted data; the second jointly computes without sharing private inputs"
-   ],
-   "answer": 3,
-   "explanation": "Homomorphic encryption allows operations on ciphertext, while secure multiparty computation lets several parties compute a result without revealing their inputs to one another. The local training and averaging description is federated learning, a different technique.",
-   "trap": "The federated learning description is tempting because it also involves multiple parties keeping data private.",
-   "hook": "One computes while locked; the other computes without telling.",
    "rationales": [
     null,
     null,
