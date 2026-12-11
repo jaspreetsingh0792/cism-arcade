@@ -92,7 +92,7 @@ The workflow passes the resolved model and effort into the action as `claude_arg
 
 The secret is `CLAUDE_CODE_OAUTH_TOKEN`, the same token the weekly agents use. Create it with `claude setup-token` on the owner's machine and save it under Settings → Secrets and variables → Actions. The workflow does not read `ANTHROPIC_API_KEY`.
 
-If `CLAUDE_CODE_OAUTH_TOKEN` is missing or empty, the job prints a skip notice and exits successfully. It does not change labels. On a pull request that does change questions, it also posts a short comment saying the review was skipped. Fork pull requests do not receive Actions secrets, so they take this same skip path.
+If `CLAUDE_CODE_OAUTH_TOKEN` is missing or empty, the job prints a skip notice and exits successfully. It does not change labels. On a pull request that does change questions, it also posts a short comment saying the review was skipped. Fork pull requests do not receive Actions secrets, so they take this same skip path. The job also skips, and still exits successfully, when the pull request edits `.github/workflows/ai-review-questions.yml`. The Claude action will not run until that workflow file matches the default branch, which is this repository's way of keeping a changed workflow from reviewing itself. The workflow grants `id-token: write` so the action can mint its GitHub token.
 
 ### Switching to an API key later
 
