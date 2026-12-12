@@ -31,6 +31,8 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node scripts/build-pages.mjs
+      # New ?v= URLs each deploy, so Cloudflare/browser caches never mix old and new files.
+      - run: node scripts/stamp-assets.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
