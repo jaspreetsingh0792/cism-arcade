@@ -44,7 +44,6 @@ import {
   viewDaily,
   viewDashboard,
   viewDrill,
-  viewHome,
   viewMock,
   viewPractice,
   viewReview,
@@ -239,6 +238,23 @@ function model() {
   };
 }
 
+/** Landing sections fade up once as they scroll into view. */
+function armReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => seen.observe(el));
+}
+
 function render() {
   const root = document.getElementById('app');
   if (!root) return;
@@ -249,8 +265,9 @@ function render() {
   const data = model();
   const route = state.route;
   let body;
+  let landing = '';
   if (route === 'session' && state.session) body = viewSession(state.session, Date.now());
-  else if (route === 'practice') body = viewPractice(data);
+  else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
   else if (route === 'mock') body = viewMock(data);
   else if (route === 'drill') body = viewDrill({ ...data, topics: data.topicsForDrill });
   else if (route === 'review') body = viewReview(data);
@@ -259,8 +276,10 @@ function render() {
   else if (route === 'dashboard') body = viewDashboard(data);
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
-  else if (route === 'exams' || CHOOSE) body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
-  else body = viewHome(data);
+  else {
+    body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
+    landing = CHOOSE ? 'first' : 'again';
+  }
   root.innerHTML = shell({
     route,
     body,
@@ -269,8 +288,10 @@ function render() {
     syncing: state.syncing,
     notice: state.notice,
     migration: data.migration && !state.hideMigration,
-    dialog: state.dialog
+    dialog: state.dialog,
+    landing
   });
+  if (landing) armReveal();
   trackView(EXAM.id, route);
   armTimer();
 }
@@ -581,10 +602,30 @@ function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button) return;
   const act = button.dataset.act;
-  if (act === 'pick-exam') {
+  if (act === 'scroll') {
+    const target = document.getElementById(button.dataset.to);
+    if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  } else if (act === 'demo-pick') {
+    const demo = button.closest('.demo');
+    if (!demo || demo.classList.contains('answered')) return;
+    const answer = Number(demo.dataset.answer);
+    const picked = Number(button.dataset.i);
+    demo.classList.add('answered');
+    demo.querySelectorAll('.demo-opt').forEach((opt) => {
+      const i = Number(opt.dataset.i);
+      opt.disabled = true;
+      if (i === answer) opt.classList.add('is-right');
+      else if (i === picked) opt.classList.add('is-wrong');
+    });
+    const why = demo.querySelector('.demo-why');
+    why.querySelector('.demo-verdict').textContent = picked === answer
+      ? 'Correct. Assess first, then choose controls.'
+      : `Not quite. The best answer is ${'ABCD'[answer]}: assess the gap first.`;
+    why.hidden = false;
+  } else if (act === 'pick-exam') {
     if (mockLive() || !examById(button.dataset.exam)) return;
     try { localStorage.setItem(EXAM_KEY, button.dataset.exam); } catch {}
-    location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/`);
+    location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/practice`);
   } else if (act === 'focus-practice') {
     if (!isPremium(EXAM.id)) return;
     const questions = focusQuestions(catalog(true), state.store.attempts.filter(mine), model().progress);
@@ -825,7 +866,7 @@ function onChange(event) {
   if (target.id === 'exam-select') {
     if (mockLive() || !examById(target.value)) return;
     try { localStorage.setItem(EXAM_KEY, target.value); } catch {}
-    location.assign(`${location.pathname}?exam=${encodeURIComponent(target.value)}#/`);
+    location.assign(`${location.pathname}?exam=${encodeURIComponent(target.value)}#/practice`);
     return;
   }
   if (target.id === 'include-private') {
@@ -932,11 +973,11 @@ function onHash() {
       state.session = state.savedSession;
       state.savedSession = null;
     } else {
-      location.hash = '#/';
+      location.hash = '#/practice';
       return;
     }
   }
-  state.route = route === 'session' && !state.session ? 'home' : route;
+  state.route = route === 'session' && !state.session ? 'practice' : route;
   render();
   window.scrollTo(0, 0);
 }
@@ -1010,9 +1051,9 @@ async function boot() {
     if (state.savedSession) {
       state.session = state.savedSession;
       state.savedSession = null;
-    } else state.route = 'home';
+    } else state.route = 'practice';
   }
-  state.route = state.session ? 'session' : (route === 'session' ? 'home' : route);
+  state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
   render();
 }
 

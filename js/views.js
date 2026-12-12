@@ -1,4 +1,4 @@
-import { domainById, DOMAINS, EXAM, EXAMS, SEC_PER_QUESTION } from './domains.js';
+import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
 import { progressSection } from './progress-panel.js';
@@ -96,30 +96,33 @@ function quietLink(href, title, meta = '') {
   return `<a class="row-link" href="${href}"><span>${title}</span>${meta ? `<span class="meta">${meta}</span>` : ''}</a>`;
 }
 
-export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog }) {
-  const current = route === 'session' ? 'practice' : route;
+export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
+  const current = route === 'session' || route === 'exam' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label]) => {
-    const href = id === 'home' ? '#/' : `#/${id}`;
+    const href = `#/${id}`;
     const on = current === id ? ' aria-current="page"' : '';
     return `<a href="${href}"${on}>${icon(id)}<span>${label}</span></a>`;
   }).join('');
   return `
     <nav class="tabbar" aria-label="Main">
-      <a class="brand side-brand" href="#/">SecurityCertPrep</a>
+      <a class="brand side-brand" href="#/home">SecurityCertPrep</a>
       <div class="tabbar-in">${nav}</div>
     </nav>
-    <div class="app app--${esc(route)}">
+    <div class="app app--${esc(route)}${landing ? ' app--landing' : ''}">
       <header class="top">
-        <a class="brand top-brand" href="#/"><span>Security<wbr>CertPrep</span></a>
-        <div class="top-right">${examPicker(route === 'session')}${themeSwitch()}<a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a></div>
+        <a class="brand top-brand" href="#/home"><span>Security<wbr>CertPrep</span></a>
+        <div class="top-right">${landing === 'first' ? '' : examPicker(route === 'session')}${themeSwitch()}<a class="who" href="#/account">${esc(who)}${syncing ? ' · syncing' : ''}</a></div>
       </header>
       ${notice ? `<p class="toast" id="notice">${esc(notice)}</p>` : '<p class="toast" id="notice" hidden></p>'}
       ${migration ? `<div class="banner"><p>This browser has guest progress that is not in your account yet.</p><button class="btn small primary" type="button" data-act="migrate">Save it to my account</button><button class="btn small ghost" type="button" data-act="dismiss-migrate">Not now</button></div>` : ''}
       <main id="main">${body}</main>
       <footer class="foot">
-        <p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${EXAM.org}. ${EXAM.mark} Readiness figures are study estimates, not a prediction of ${EXAM.scale}.</p>
-        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
+        ${landing
+          ? `<p class="fineprint">Unofficial practice with original questions. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA. CISM, CISA, CISSP, Security+ and the other certification names are trademarks of their respective owners. Readiness figures are study estimates, not a prediction of any exam score.</p>
+        <p class="fineprint">Exam guides: <a href="cism/">CISM</a> · <a href="cisa/">CISA</a> · <a href="cissp/">CISSP</a> · <a href="secplus/">Security+</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`
+          : `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${EXAM.org}. ${EXAM.mark} Readiness figures are study estimates, not a prediction of ${EXAM.scale}.</p>
+        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`}
       </footer>
     </div>
     ${dialog ? dialogHtml(dialog) : ''}`;
@@ -137,29 +140,151 @@ function dialogHtml(dialog) {
   </div></div>`;
 }
 
-/** Every certification, grouped by the body that awards it. */
-export function viewChooseExam(current, first, counts) {
-  const groups = ORGS.map((org) => `
-    <section class="section">
-      <h2>${org}</h2>
-      <div class="exam-grid">${EXAMS.filter((exam) => exam.org === org).map((exam) => `
-        <button class="exam-card" type="button" data-act="pick-exam" data-exam="${exam.id}" ${!first && exam.id === current ? 'aria-current="true"' : ''} ${counts && !counts[exam.id] ? 'disabled' : ''}>
-          <b>${esc(exam.name)}${counts ? `<small>${counts[exam.id] ? `${counts[exam.id]} questions` : 'Coming soon'}</small>` : ''}</b>
-          <span>${esc(exam.org === 'CompTIA' ? exam.outlineNote.replace(/,.*$/, '') : exam.title)}</span>
-        </button>`).join('')}
-      </div>
-    </section>`).join('');
-  return `
-    <section class="home-head">
-      <div>
-        <h1>${first ? 'Free practice for security certifications.' : 'Choose a certification.'}</h1>
-        <p class="lede">${EXAMS.length} exams from ISACA, ISC2 and CompTIA. Original questions, an explanation and the common trap on every answer, timed mocks and a stats dashboard. No sign-up needed.</p>
-      </div>
-    </section>
-    ${groups}`;
+/* Landing-page artwork: original line icons and a sample question (not from any exam). */
+const FEATURE_ICONS = {
+  trap: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="M12 8v5"/><circle cx="12" cy="16.2" r=".6"/>',
+  mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+  stats: '<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',
+  srs: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/>'
+};
+
+function featureIcon(id) {
+  return `<svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true">${FEATURE_ICONS[id]}</svg>`;
 }
 
-export function viewHome(model) {
+const SAMPLE = {
+  q: 'A new privacy regulation changes how customer data must be stored. What should the information security manager do FIRST?',
+  options: [
+    'Encrypt every customer database immediately',
+    'Assess the gap between current controls and the regulation',
+    'Ask the board to approve a new security budget',
+    'Rewrite the information security policy'
+  ],
+  answer: 1,
+  trap: 'Encrypting sounds decisive, which is why people pick it. But you cannot choose controls before you know the gap. FIRST questions reward assessment before action.'
+};
+
+function heroArt() {
+  return `<div class="hero-art" aria-hidden="true">
+    <svg class="hero-grid" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="currentColor" stroke-width="1"/></pattern>
+        <radialGradient id="fade" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="m"><rect width="600" height="520" fill="url(#fade)"/></mask>
+      </defs>
+      <rect width="600" height="520" fill="url(#g)" mask="url(#m)"/>
+      <path class="hero-shield" d="M300 70 190 112v86c0 70 47 124 110 140 63-16 110-70 110-140v-86z"/>
+    </svg>
+    <div class="mock-q">
+      <div class="mock-q-head"><span class="pill">Domain 3 · Program</span><span class="mock-timer">01:24</span></div>
+      <p class="mock-q-text">Which control BEST reduces the risk of a former employee keeping access?</p>
+      <ol class="mock-opts">
+        <li>Quarterly access reviews</li>
+        <li class="is-wrong">Stronger password rules</li>
+        <li class="is-right">Leaver process tied to HR records</li>
+        <li>Security awareness training</li>
+      </ol>
+      <div class="mock-trap"><span class="trap-label">The trap</span><span>Passwords don't remove access. Offboarding does.</span></div>
+    </div>
+    <div class="float-chip chip-ready">
+      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring"/></svg>
+      <span><b>72</b><small>Readiness</small></span>
+    </div>
+    <div class="float-chip chip-streak"><span class="flame"></span><span><b>12 days</b><small>Study streak</small></span></div>
+  </div>`;
+}
+
+/** The landing page: what the site is, a sample question, and every certification grouped by awarding body. */
+export function viewChooseExam(current, first, counts) {
+  const total = counts ? Object.values(counts).reduce((sum, n) => sum + (n || 0), 0) : 0;
+  const totalLabel = total ? `${(Math.floor(total / 1000) * 1000).toLocaleString('en')}+` : 'Thousands of';
+  const groups = ORGS.map((org) => {
+    const exams = EXAMS.filter((exam) => exam.org === org);
+    return `
+    <section class="org-group reveal" data-org="${org.toLowerCase()}">
+      <div class="org-head"><h3>${org}</h3><span class="meta">${exams.length} certifications</span></div>
+      <div class="exam-grid">${exams.map((exam) => `
+        <button class="exam-card" type="button" data-act="pick-exam" data-exam="${exam.id}" ${!first && exam.id === current ? 'aria-current="true"' : ''} ${counts && !counts[exam.id] ? 'disabled' : ''}>
+          <b>${esc(exam.name)}${counts ? `<small>${counts[exam.id] ? `${counts[exam.id].toLocaleString('en')} questions` : 'Coming soon'}</small>` : ''}</b>
+          <span>${esc(exam.org === 'CompTIA' ? exam.outlineNote.replace(/,.*$/, '') : exam.title)}</span>
+          <i class="go" aria-hidden="true">Start →</i>
+        </button>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+  const resume = !first && examById(current);
+  const options = SAMPLE.options.map((text, i) => `<li><button type="button" class="demo-opt" data-act="demo-pick" data-i="${i}"><span class="demo-letter">${letter(i)}</span><span>${esc(text)}</span></button></li>`).join('');
+  const features = [
+    ['trap', 'Every answer explains the trap', 'Not just the right letter. You see why the tempting wrong answer is wrong, the way the exam writers set it up.'],
+    ['mock', 'Timed mocks at exam pace', 'Full-length mock exams with the real question count and time limit, so exam day feels familiar.'],
+    ['stats', 'Readiness by domain', 'Accuracy, pace and coverage for each domain, weighted like the exam, so you study what moves the score.'],
+    ['srs', 'Spaced repetition for misses', 'Questions you get wrong come back at the right moment until they stick.']
+  ].map(([id, title, body]) => `<article class="feature reveal">${featureIcon(id)}<h3>${title}</h3><p>${body}</p></article>`).join('');
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Free · No sign-up · ${EXAMS.length} certifications</p>
+        <h1>Pass your security exam by learning <em>the trap</em>, not just the answer.</h1>
+        <p class="lede">${totalLabel} original practice questions for ISACA, ISC2 and CompTIA exams. Every answer explains the reasoning and the mistake the exam is waiting for. Timed mocks and a readiness dashboard included.</p>
+        <div class="hero-actions">
+          ${resume
+            ? `<a class="btn primary" href="#/practice">Continue ${esc(resume.name)} practice</a><button class="btn ghost" type="button" data-act="scroll" data-to="certs">Switch certification</button>`
+            : `<button class="btn primary" type="button" data-act="scroll" data-to="certs">Choose your exam</button><button class="btn ghost" type="button" data-act="scroll" data-to="try">Try a sample question</button>`}
+        </div>
+        <ul class="hero-proof">
+          <li>No account needed</li>
+          <li>Progress saved in your browser</li>
+          <li>Original questions, never exam dumps</li>
+        </ul>
+      </div>
+      ${heroArt()}
+    </section>
+
+    <section class="stat-band reveal" aria-label="At a glance">
+      <div><b>${EXAMS.length}</b><span>certifications</span></div>
+      <div><b>${totalLabel.replace(' of', '')}</b><span>practice questions</span></div>
+      <div><b>3</b><span>awarding bodies covered</span></div>
+      <div><b>$0</b><span>to start, no card</span></div>
+    </section>
+
+    <section class="land-section">
+      <div class="land-head reveal"><p class="eyebrow">Why it works</p><h2>Built around how these exams actually trick you</h2></div>
+      <div class="features">${features}</div>
+    </section>
+
+    <section class="land-section try" id="try">
+      <div class="try-copy reveal">
+        <p class="eyebrow">Try one now</p>
+        <h2>A manager-level question, the way the exam asks it</h2>
+        <p class="lede">Pick an answer. You'll see the reasoning and the trap straight away, the same as every question on the site.</p>
+      </div>
+      <div class="demo reveal" data-answer="${SAMPLE.answer}">
+        <p class="demo-q">${esc(SAMPLE.q)}</p>
+        <ol class="demo-opts">${options}</ol>
+        <div class="demo-why" hidden>
+          <p class="demo-verdict"></p>
+          <p><b>The trap:</b> ${esc(SAMPLE.trap)}</p>
+          <button class="btn small primary" type="button" data-act="scroll" data-to="certs">Practise 1,000 more like this</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="land-section" id="certs">
+      <div class="land-head reveal"><p class="eyebrow">Certifications</p><h2>${first ? 'Choose your exam to start' : 'Choose a certification'}</h2><p class="lede">Pick one. You can switch any time from the menu at the top.</p></div>
+      ${groups}
+    </section>
+
+    <section class="land-section steps reveal">
+      <ol>
+        <li><b>Pick your exam</b><span>Questions follow the current published outline and domain weights.</span></li>
+        <li><b>Practise in short sets</b><span>Ten minutes a day, with an explanation after every answer.</span></li>
+        <li><b>Mock when you're ready</b><span>Your readiness estimate tells you when to sit a full timed mock.</span></li>
+      </ol>
+    </section>`;
+}
+
+/** Practice: the chosen exam's start page (actions, readiness, domains, topics). */
+export function viewPractice(model) {
   const stats = model.stats;
   const last = stats.mocks[0];
   const kpis = [
@@ -193,14 +318,17 @@ export function viewHome(model) {
       <button class="btn small" type="button" data-act="start" data-mode="drill" data-domain="${domain.id}" ${available ? '' : 'disabled'}>Drill ${esc(domain.short)}</button>
     </article>`;
   }).join('');
-  const topics = model.publicTopics.map((topic) => {
-    const pct = topic.total ? Math.round((topic.seen / topic.total) * 100) : 0;
-    return `<button class="topic-row" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}" data-domain="${topic.domain}" style="${dstyle(domainById(topic.domain))}">
-      <span class="topic-name">${esc(topic.topic)}</span>
-      <span class="meta">${topic.seen}/${topic.total} seen</span>
-      <span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
-    </button>`;
-  }).join('');
+  const topicRows = model.topics.map((topic) => `
+    <div class="list-row">
+      <div class="list-main">
+        <strong>${esc(topic.topic)}</strong>
+        <span class="meta">${topic.n} · ${esc(domainById(topic.domain)?.short || 'Untagged')}</span>
+      </div>
+      <div class="row">
+        <button class="btn small" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}">Drill 10</button>
+        <button class="btn small ghost" type="button" data-act="start" data-mode="practice" data-topic="${esc(topic.topic)}">All</button>
+      </div>
+    </div>`).join('');
   const builtIn = new Map();
   for (const topic of model.publicTopics) builtIn.set(topic.domain, (builtIn.get(topic.domain) || 0) + topic.total);
   const missing = DOMAINS.filter((domain) => !builtIn.get(domain.id)).map((domain) => domain.id);
@@ -210,14 +338,15 @@ export function viewHome(model) {
   return `
     <section class="home-head">
       <div>
-        <h1>Sit the question. Keep the reason.</h1>
-        <p class="lede">${esc(EXAM.title)} practice: original questions, instant explanations, and a record of every attempt. ${bankLine}</p>
+        <h1>${esc(EXAM.name)} practice</h1>
+        <p class="lede">${esc(EXAM.title)}: original questions, instant explanations, and a record of every attempt. ${bankLine}</p>
+        <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks <span class="meta">(${model.questionCount} questions available)</span></label>
       </div>
       <div class="home-actions">
         <button class="btn primary" type="button" data-act="start" data-mode="practice">Start practice</button>
         <a class="btn" href="#/mock">Mock exam</a>
-        <a class="btn ghost" href="#/exams">All certifications</a>
         <a class="btn" href="${EXAM.id === 'cism' ? 'daily/today.html' : '#/daily'}">Today’s 5</a>
+        <a class="btn ghost" href="#/home">Switch certification</a>
       </div>
     </section>
     ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
@@ -232,53 +361,19 @@ export function viewHome(model) {
       <section class="panel">
         <h2>Keep going</h2>
         <div class="menu">
+          ${quietLink('#/mock', 'Timed mock exam', `${pace()} a question`)}
           ${quietLink('#/review', 'Review missed', String(model.missed))}
           ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
           ${quietLink('#/daily', 'Daily set in the app', 'five from your banks')}
+          ${quietLink('#/drill', 'Filter a drill by domain')}
           ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
         </div>
         ${model.daily ? `<p class="meta">Published daily quiz: ${model.daily.streak} day streak · ${model.daily.points} pts · ${model.daily.completed} days logged here.</p>` : ''}
       </section>
-      ${topics ? `<section class="panel">
-        <div class="head-row"><h2>Built-in topics</h2><span class="meta">10-question drill</span></div>
-        <div class="topic-list">${topics}</div>
-      </section>` : ''}
-    </div>`;
-}
-
-export function viewPractice(model) {
-  const topics = model.topics.map((topic) => `
-    <div class="list-row">
-      <div class="list-main">
-        <strong>${esc(topic.topic)}</strong>
-        <span class="meta">${topic.n} · ${esc(domainById(topic.domain)?.short || 'Untagged')}</span>
-      </div>
-      <div class="row">
-        <button class="btn small" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}">Drill 10</button>
-        <button class="btn small ghost" type="button" data-act="start" data-mode="practice" data-topic="${esc(topic.topic)}">All</button>
-      </div>
-    </div>`).join('');
-  return `
-    <div class="split-2">
-    <section>
-      <h1>Practice</h1>
-      <p class="lede">${model.questionCount} questions available${model.includePrivate ? ', including private banks' : ', public bank only'}.</p>
-      <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks</label>
-      <div class="stack">
-        <button class="btn primary" type="button" data-act="start" data-mode="practice">Practice all <span class="btn-meta">untimed, instant feedback</span></button>
-      </div>
-      <div class="menu">
-        ${quietLink('#/mock', 'Timed mock exam', `${pace()} a question`)}
-        ${quietLink('#/review', 'Review missed', String(model.missed))}
-        ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
-        ${quietLink('#/daily', 'Daily set of 5')}
-        ${quietLink('#/drill', 'Filter a drill by domain')}
-      </div>
-    </section>
-    <section class="panel">
-      <h2>By topic</h2>
-      <div class="list">${topics || '<p class="meta">No topics yet.</p>'}</div>
-    </section>
+      <section class="panel">
+        <div class="head-row"><h2>By topic</h2><span class="meta">10-question drill or the whole topic</span></div>
+        <div class="list">${topicRows || '<p class="meta">No topics yet.</p>'}</div>
+      </section>
     </div>`;
 }
 
