@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      GROWTH_DATA: ${{ runner.temp }}/growth-data.json
+      GROWTH_DATA: /tmp/growth-data.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,7 +38,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             You are the SecurityCertPrep growth analyst. Read agents/README.md, then follow agents/growth.md exactly.
-            The traffic data is in the file at ${{ runner.temp }}/growth-data.json.
+            The traffic data is in the file at /tmp/growth-data.json.
           claude_args: |
             --permission-mode default
             --allowedTools "Read,Glob,Grep,WebFetch,Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(node:*)"
