@@ -1,7 +1,7 @@
 name: Site checks
 
 # Every pull request: build the site the way deploy does, then check
-# SEO/accessibility/performance with Lighthouse and look for broken links.
+# SEO, accessibility, best practices (95+) and performance (90+) with Lighthouse and look for broken links.
 on:
   pull_request:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
           node-version: 22
       - run: node scripts/build-pages.mjs
       - run: node scripts/stamp-assets.mjs ci
-      - name: Lighthouse (home, an exam guide, a topic page, daily quiz)
+      - name: Lighthouse (home, an exam guide, a topic page, a daily quiz)
         uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./lighthouserc.json
