@@ -31,6 +31,8 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node scripts/build-pages.mjs
+      # List pages changed since the last deploy (before ?v= stamps touch every page).
+      - run: node scripts/indexnow.mjs prepare
       # New ?v= URLs each deploy, so Cloudflare/browser caches never mix old and new files.
       - run: node scripts/stamp-assets.mjs
       - uses: actions/configure-pages@v5
@@ -39,3 +41,5 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing and other IndexNow engines which pages changed (key file is live now).
+      - run: node scripts/indexnow.mjs submit
