@@ -934,3 +934,7 @@ html[data-theme="light"] .org-group[data-org="comptia"] { --org: #c2410c; }
   .reveal, html.js .reveal:not(.in) { opacity: 1; transform: none; transition: none; }
   .feature:hover, .app--landing .exam-card:hover:not(:disabled) { transform: none; }
 }
+
+/* Before the app's first paint: hide the crawler text and keep the guide footer below the fold, so nothing shifts. */
+html.js #app { min-height: 100vh; }
+html.js #app > .crawl { display: none; }

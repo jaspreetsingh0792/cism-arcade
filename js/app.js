@@ -99,6 +99,8 @@ const state = {
 let memoryKey = GUEST_KEY;
 let remote = null;
 let timer = 0;
+/** Routes that are part of the app (need the bank); anything else shows the landing. */
+const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 let adoptPromise = null;
@@ -957,6 +959,7 @@ function onKey(event) {
 }
 
 function onHash() {
+  if (!state.ready) void ensureLoaded();
   const route = currentRoute();
   if (mockLive() && route !== 'session' && !state.allowLeave) {
     const href = location.hash || '#/';
@@ -1004,8 +1007,9 @@ async function loadProviders() {
 async function loadCounts() {
   try {
     const res = await fetch('data/exams/counts.json', { cache: 'no-cache' });
-    if (res.ok) { state.examCounts = await res.json(); render(); }
+    if (res.ok) state.examCounts = await res.json();
   } catch {}
+  render();
 }
 
 async function boot() {
@@ -1022,6 +1026,24 @@ async function boot() {
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', onHash);
   void loadCounts();
+  // The landing needs neither the question bank nor sign-in: load them on the
+  // visitor's first interaction (or after 10 s), and at once if they head into
+  // the app (onHash). Keeps the landing's main thread free while it first shows.
+  if (CHOOSE || !APP_ROUTES.has(state.route)) {
+    const go = () => void ensureLoaded();
+    for (const type of ['pointerdown', 'keydown', 'touchstart']) addEventListener(type, go, { once: true, passive: true });
+    setTimeout(go, 10000);
+  } else void ensureLoaded();
+}
+
+/** Question bank, live session and sign-in; runs once, then draws the current route. */
+let loading = null;
+function ensureLoaded() {
+  if (!loading) loading = loadRest();
+  return loading;
+}
+
+async function loadRest() {
   try {
     const response = await fetch(new URL(`../${EXAM.data}`, import.meta.url));
     if (!response.ok) throw new Error(`The question bank returned ${response.status}.`);
