@@ -1,0 +1,44 @@
+name: "Agent: growth analyst"
+
+# Mondays 06:30 UTC, before the chief of staff's brief. Reads last week's
+# Umami + Search Console numbers and opens a report plus up to three proposals.
+# Secrets (optional; the report says what's missing): UMAMI_API_KEY, GSC_SERVICE_ACCOUNT.
+on:
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GROWTH_DATA: ${{ runner.temp }}/growth-data.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect traffic data (keys stay in this step)
+        env:
+          UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: node scripts/growth-data.mjs "$GROWTH_DATA"
+      - run: |
+          gh label create growth --color 0E8A16 --description "Growth proposal from the analyst" || true
+          gh label create growth-report --color 5319E7 --description "Weekly growth report" || true
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the SecurityCertPrep growth analyst. Read agents/README.md, then follow agents/growth.md exactly.
+            The traffic data is in the file at ${{ runner.temp }}/growth-data.json.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,WebFetch,Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(node:*)"

@@ -99,6 +99,8 @@ const state = {
 let memoryKey = GUEST_KEY;
 let remote = null;
 let timer = 0;
+/** Last landing HTML, so a re-render with no change doesn't restart its animations. */
+let lastLanding = '';
 let adoptPromise = null;
 
 function persist() {
@@ -280,7 +282,9 @@ function render() {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
     landing = CHOOSE ? 'first' : 'again';
   }
-  root.innerHTML = shell({
+  // Until the bank and sign-in have loaded, only the landing page (which needs neither) is drawn.
+  if (!state.ready && (!landing || route === 'session')) return;
+  const html = shell({
     route,
     body,
     user: state.user,
@@ -291,6 +295,9 @@ function render() {
     dialog: state.dialog,
     landing
   });
+  if (landing && html === lastLanding) return;
+  lastLanding = landing ? html : '';
+  root.innerHTML = html;
   if (landing) armReveal();
   trackView(EXAM.id, route);
   armTimer();
@@ -1002,11 +1009,19 @@ async function loadCounts() {
 }
 
 async function boot() {
-  void loadCounts();
   pickExam();
   startAnalytics(CONFIG);
   state.store = loadStore(localStorage, GUEST_KEY);
   state.savedSession = loadLive();
+  // Same sign-in label from the first paint, so the landing isn't redrawn when auth loads.
+  state.authEnabled = Boolean(configured(CONFIG));
+  state.route = currentRoute();
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('hashchange', onHash);
+  void loadCounts();
   try {
     const response = await fetch(new URL(`../${EXAM.data}`, import.meta.url));
     if (!response.ok) throw new Error(`The question bank returned ${response.status}.`);
@@ -1015,11 +1030,6 @@ async function boot() {
   } catch (error) {
     state.loadError = error.message || 'The question bank could not be loaded.';
   }
-  document.addEventListener('click', onClick);
-  document.addEventListener('change', onChange);
-  document.addEventListener('submit', onSubmit);
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('hashchange', onHash);
   window.addEventListener('storage', (event) => {
     if (event.key === memoryKey) {
       state.store = loadStore(localStorage, memoryKey);
@@ -1054,6 +1064,7 @@ async function boot() {
     } else state.route = 'practice';
   }
   state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
+  state.ready = true;
   render();
 }
 
