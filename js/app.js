@@ -66,7 +66,6 @@ function pickExam() {
   const exam = setExam(examById(fromUrl) ? fromUrl : saved);
   if (!CHOOSE) { try { localStorage.setItem(EXAM_KEY, exam.id); } catch {} }
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
-  document.title = CHOOSE ? 'SecurityCertPrep · free practice questions for ISACA, ISC2 and CompTIA security exams' : `${exam.name} practice questions · SecurityCertPrep`;
 }
 
 const mine = (record) => examOf(record) === EXAM.id;
@@ -99,6 +98,8 @@ const state = {
 let memoryKey = GUEST_KEY;
 let remote = null;
 let timer = 0;
+/** Same as index.html's <title>, so the landing keeps it after JS runs. */
+const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | SecurityCertPrep';
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
@@ -297,6 +298,7 @@ function render() {
     dialog: state.dialog,
     landing
   });
+  document.title = landing ? LANDING_TITLE : `${EXAM.name} practice questions · SecurityCertPrep`;
   if (landing && html === lastLanding) return;
   lastLanding = landing ? html : '';
   root.innerHTML = html;

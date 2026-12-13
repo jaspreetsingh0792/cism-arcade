@@ -65,13 +65,14 @@ async function submit() {
   const changed = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : [];
   if (!changed.length) { console.log('IndexNow: nothing changed'); return; }
   for (let i = 0; i < changed.length; i += 10000) {
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: HOST, key: name.slice(0, -4), keyLocation: `${SITE}/${name}`, urlList: changed.slice(i, i + 10000) })
-    });
-    // 200/202 = accepted. Never fail the deploy over this.
-    console.log(`IndexNow: HTTP ${res.status} for ${Math.min(10000, changed.length - i)} URLs`);
+    const body = JSON.stringify({ host: HOST, key: name.slice(0, -4), keyLocation: `${SITE}/${name}`, urlList: changed.slice(i, i + 10000) });
+    // 403 right after a deploy usually means Pages isn't serving the key file yet: wait and retry.
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const res = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body });
+      console.log(`IndexNow: HTTP ${res.status} for ${Math.min(10000, changed.length - i)} URLs (attempt ${attempt})`);
+      if (res.status !== 403 || attempt === 4) break;
+      await new Promise((resolve) => setTimeout(resolve, 60000));
+    }
   }
 }
 
