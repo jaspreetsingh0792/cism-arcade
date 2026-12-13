@@ -1,0 +1,31 @@
+name: Site checks
+
+# Every pull request: build the site the way deploy does, then check
+# SEO/accessibility/performance with Lighthouse and look for broken links.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-pages.mjs
+      - run: node scripts/stamp-assets.mjs ci
+      - name: Lighthouse (home, an exam guide, a topic page, daily quiz)
+        uses: treosh/lighthouse-ci-action@v13
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+      - name: Broken internal links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }} --exclude-path node_modules --exclude-path .qgen './**/*.html'
+          fail: true
