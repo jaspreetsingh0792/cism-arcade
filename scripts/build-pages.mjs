@@ -443,6 +443,81 @@ function dailyRedirect(dayFile) {
 `;
 }
 
+const PATH_IDS = ['secplus', 'cysa', 'pentest', 'securityx'];
+const COMPTIA_PAGES = {
+  secplus: { url: 'https://www.comptia.org/en-us/certifications/security/', who: 'Anyone starting in security, and the usual first CompTIA security exam. It covers the broad ground the other three build on.', experience: null },
+  cysa: { url: 'https://www.comptia.org/en-us/certifications/cybersecurity-analyst/', who: 'Defenders who watch, triage and respond: SOC and security analysts, threat and vulnerability analysts.', experience: null },
+  pentest: { url: 'https://www.comptia.org/en-us/certifications/pentest/', who: 'People who test systems by attacking them: penetration testers and red-team members.', experience: 'Recommended experience: 3–4 years in a penetration tester job role, with Network+ and Security+ or equivalent knowledge' },
+  securityx: { url: 'https://www.comptia.org/en-us/certifications/securityx/', who: 'Experienced practitioners and architects who design and decide, not only operate.', experience: 'Recommended experience: minimum of 10 years of general hands-on IT experience, including 5 years of hands-on security' }
+};
+const SOURCE_MONTH = 'December 2026';
+
+function sampleQuestion(exam) {
+  const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));
+  return (bank.questions || []).find((q) => q.trap && q.stem.length < 320 && q.options.every((o) => o.length < 140)) || null;
+}
+
+function comptiaPathPage() {
+  const exams = PATH_IDS.map((id) => EXAMS.find((e) => e.id === id));
+  const url = '/compare/comptia-security-path.html';
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'Security+ vs CySA+ vs PenTest+ vs SecurityX', href: null, absolute: `${SITE}${url}` }
+  ];
+  const head = exams.map((e) => `<th scope="col">${esc(e.name)}</th>`).join('');
+  const row = (label, fn) => `<tr><th scope="row">${label}</th>${exams.map((e) => `<td>${fn(e)}</td>`).join('')}</tr>`;
+  const domainCell = (e) => `<ul>${e.domains.map((d) => `<li>${esc(d.name)} (${pct(d.weight)})</li>`).join('')}</ul>`;
+  const table = `
+      <table class="facts">
+        <thead><tr><th scope="col">&nbsp;</th>${head}</tr></thead>
+        <tbody>
+        ${row('Exam code', (e) => esc(e.title.match(/\(([^)]+)\)/)[1]))}
+        ${row('Format', (e) => esc(asSentence(e.format)))}
+        ${row('Domains and weights', domainCell)}
+        </tbody>
+      </table>
+      <p>Format and domain weights come from the exam outlines used for the practice banks on this site. The real exams also include performance-based questions; check the official page before you book.</p>`;
+  const who = exams.map((e) => `
+      <h3>${esc(e.name)}</h3>
+      <p>${esc(COMPTIA_PAGES[e.id].who)} <a href="${COMPTIA_PAGES[e.id].url}" rel="noopener">Official ${esc(e.name)} page on comptia.org</a>.</p>`).join('');
+  const experience = exams.filter((e) => COMPTIA_PAGES[e.id].experience).map((e) =>
+    `<li><strong>${esc(e.name)}:</strong> “${esc(COMPTIA_PAGES[e.id].experience)}” (<a href="${COMPTIA_PAGES[e.id].url}" rel="noopener">comptia.org</a>, as of ${SOURCE_MONTH})</li>`).join('');
+  const samples = exams.map((e) => {
+    const q = sampleQuestion(e);
+    return q ? `
+      <h3>${esc(e.name)} sample question</h3>${questionHtml(q, 1)}
+      <p><a class="btn quiet" href="../?exam=${e.id}#/practice">Practise ${esc(e.name)} free</a> <a href="../${e.id}/">${esc(e.name)} guide</a></p>` : '';
+  }).join('');
+  const body = `
+    <main>
+      ${crumbs(trail)}
+      <h1>Security+ vs CySA+ vs PenTest+ vs SecurityX: which CompTIA security exam first?</h1>
+      <p class="lede">The CompTIA security path starts with Security+, branches into CySA+ (defence) or PenTest+ (offence), and tops out at SecurityX. Here is who each exam is for, how the formats and domains differ, and a real practice question from each.</p>
+      <h2>The path in order</h2>
+      <ol>
+        <li><strong>Security+</strong>: the broad foundation.</li>
+        <li><strong>CySA+</strong> or <strong>PenTest+</strong>: pick the defensive or the offensive branch. Many people take both over time.</li>
+        <li><strong>SecurityX</strong>: the advanced, architect-level exam.</li>
+      </ol>
+      <p>This is a suggested order, not a rule. We have not seen a CompTIA page that makes any of these exams a prerequisite for another.</p>
+      <h2>Who each exam is for</h2>${who}
+      <h2>Side by side</h2>${table}
+      <h2>Recommended experience</h2>
+      <p>Only figures stated on CompTIA’s own pages are repeated here. The Security+ and CySA+ pages did not state a recommended experience line when checked, so none is given. We do not quote prices or renewal terms: they change, so read them on comptia.org.</p>
+      ${experience ? `<ul>${experience}</ul>` : ''}
+      <h2>One sample question from each exam</h2>
+      <p>Original questions from our banks. Try each one before you open the answer.</p>${samples}
+      <h2>Start practising</h2>
+      <p>${exams.map((e) => `<a href="../${e.id}/">${esc(e.name)} practice questions</a>`).join(' · ')}</p>
+    </main>`;
+  return page({
+    title: 'Security+ vs CySA+ vs PenTest+ vs SecurityX: which first? | SecurityCertPrep',
+    description: 'Compare CompTIA Security+, CySA+, PenTest+ and SecurityX: the path in order, who each is for, exam format and domain weights, and a free sample question from each.',
+    url, depth: 1, exam: exams[0], body,
+    linkedData: jsonLdScript(breadcrumbLd(trail))
+  });
+}
+
 export function build() {
   const files = new Map();
   const urls = [
@@ -482,7 +557,8 @@ export function build() {
         <tr><th>Outline</th><td>${esc(exam.outlineNote)}</td></tr>
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
       </table>
-      <h2>Domains and their share of the exam</h2>
+      ${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
+      ` : ''}<h2>Domains and their share of the exam</h2>
       <ul class="domains">
         ${domainRows}
       </ul>
@@ -550,6 +626,9 @@ export function build() {
       if (!group.noindex) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
     }
   }
+
+  files.set('compare/comptia-security-path.html', comptiaPathPage());
+  urls.push({ url: '/compare/comptia-security-path.html', source: 'scripts/build-pages.mjs' });
 
   const dailyDir = path.join(ROOT, 'daily');
   const dayFiles = fs.readdirSync(dailyDir).filter((name) => /^day-\d+\.html$/.test(name)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
