@@ -409,9 +409,8 @@ test('guide pages cover every exam, keep the disclaimer, and fill the sitemap', 
       assert.ok(canonical, `${exam.id} ${topic} canonical`);
       const key = canonical[1].endsWith('/') ? `${canonical[1]}index.html` : canonical[1];
       const dest = files.get(key);
-      const stem = bank.questions.find((item) => slug(item.topic) === slug(topic)).stem
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      assert.ok(dest && dest.includes('Show the answer') && dest.includes(stem), `${exam.id} ${topic} answers live on ${key}`);
+      assert.ok(dest && dest.includes('Show the answer'), `${exam.id} ${topic} sample answers live on ${key}`);
+      assert.ok((dest.match(/<article class="q"/g) || []).length <= 3, `${key} shows a sample, not the whole bank`);
     }
   }
   assert.match(files.get('sitemap.xml'), /<loc>https:\/\/securitycertprep\.com\/cissp\/<\/loc>/);

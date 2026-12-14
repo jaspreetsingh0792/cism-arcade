@@ -210,7 +210,7 @@ export function summarize({ attempts = [], sessions = [], questions = [], now = 
         ...row,
         stem: question?.stem || null,
         trap: question?.trap || null,
-        answerText: question ? question.options[question.answer] : null
+        answerText: question?.options ? question.options[question.answer] : null
       };
     });
 

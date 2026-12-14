@@ -249,6 +249,32 @@ function renderQuestionList(items) {
   return html;
 }
 
+export function indexEntry(q) {
+  return { id: q.id, domain: q.domain, topic: q.topic, tags: q.tags || [] };
+}
+
+// Topic pages show a sample, not the whole bank (issue #7): the rest is served one question at a time in the app.
+export const SAMPLE_PER_TOPIC = 3;
+
+function samplePick(items) {
+  return items.filter((q) => !q.mergedFrom).concat(items.filter((q) => q.mergedFrom)).slice(0, SAMPLE_PER_TOPIC);
+}
+
+function sampleLine(n) {
+  return n > SAMPLE_PER_TOPIC
+    ? `Here are ${SAMPLE_PER_TOPIC} to try before you open the answer; the other ${n - SAMPLE_PER_TOPIC} are in the free practice app.`
+    : 'Try each one before you open the answer.';
+}
+
+function moreBlock(exam, n) {
+  if (n <= SAMPLE_PER_TOPIC) return '';
+  const rest = n - SAMPLE_PER_TOPIC;
+  return `
+      <h2>${rest} more ${questionWord(rest)} on this topic</h2>
+      <p>Practise them in the app, free and without sign-up, with your score, a dashboard by domain and spaced repetition for the ones you miss.</p>
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise ${rest} more ${esc(exam.name)} ${questionWord(rest)}</a></div>`;
+}
+
 function pickRelated(group, groups) {
   const others = groups.filter((page) => page.slug !== group.slug && !page.redirectTo && page.domainCounts.has(group.primaryDomain));
   const ranked = others
@@ -626,6 +652,8 @@ export function build() {
         : 'Questions for this domain are being written.';
       return `<li><span class="w">${pct(domain.weight)}</span><strong>Domain ${domain.id}: ${esc(domain.name)}</strong><p class="topics">${links}</p></li>`;
     }).join('\n        ');
+    // What the app needs to plan sessions and stats, without any question text (issue #7).
+    files.set(`data/index/${exam.id}.json`, JSON.stringify({ exam: exam.id, questions: questions.map(indexEntry) }));
     const count = questions.length;
     const hubCrumbs = [
       { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
@@ -701,10 +729,11 @@ export function build() {
     <main>
       ${crumbs(topicCrumbs)}
       <h1>${esc(exam.name)} practice questions: ${esc(group.topic)}</h1>
-      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. Try each one before you open the answer.</p>
+      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n)}</p>
       <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise with a score and a dashboard</a></div>
       ${relatedBlock(related)}
-      ${renderQuestionList(group.items)}
+      ${renderQuestionList(samplePick(group.items))}
+      ${moreBlock(exam, n)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
         title: `${exam.name} ${group.topic} practice questions (free) | SecurityCertPrep`,
@@ -720,6 +749,7 @@ export function build() {
     }
   }
 
+  files.set('data/index/counts.json', JSON.stringify(Object.fromEntries(EXAMS.map((exam) => [exam.id, (JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || []).length]))));
   files.set('compare/comptia-security-path.html', comptiaPathPage());
   urls.push({ url: '/compare/comptia-security-path.html', source: 'scripts/build-pages.mjs' });
   files.set('compare/cism-vs-cisa-vs-cissp.html', comparePage());

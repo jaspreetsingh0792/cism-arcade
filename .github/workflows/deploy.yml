@@ -31,10 +31,18 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node scripts/build-pages.mjs
+      # Copy the banks into Supabase; the app fetches one question at a time (issue #7).
+      # Fails without the secret, so a site that can't serve questions is never deployed.
+      - run: node scripts/sync-questions.mjs
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       # List pages changed since the last deploy (before ?v= stamps touch every page).
       - run: node scripts/indexnow.mjs prepare
       # New ?v= URLs each deploy, so Cloudflare/browser caches never mix old and new files.
       - run: node scripts/stamp-assets.mjs
+      # The full banks are never published; the app has data/index/ (ids and topics only).
+      - name: Leave the question banks out of the site
+        run: rm -f data/questions.json data/exams/*.json && rmdir data/exams
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
