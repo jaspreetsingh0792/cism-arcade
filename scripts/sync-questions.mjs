@@ -24,6 +24,7 @@ async function call(url, key, init) {
 async function main() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set.');
+  if (key === CONFIG.supabaseAnonKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY holds the public anon key. Use the service_role key (Supabase → Project Settings → API keys → Legacy API Keys).');
   const table = `${CONFIG.supabaseUrl}/rest/v1/questions`;
   const stamp = new Date().toISOString();
   for (const exam of EXAMS) {
