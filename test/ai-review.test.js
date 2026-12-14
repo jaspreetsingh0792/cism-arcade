@@ -142,7 +142,10 @@ test('parsing, truncation, and the comment name the model that judged each quest
   assert.match(comment, /does not merge/);
 });
 
-test('a published bank larger than 1MB can be read from git', () => {
+// Banks are tracked only in the private banks repo (issue #7); the AI review runs there.
+const bankTracked = spawnSync('git', ['ls-files', '--error-unmatch', 'data/exams/cc.json'], { cwd: root }).status === 0;
+
+test('a published bank larger than 1MB can be read from git', { skip: !bankTracked && 'banks are tracked in cism-arcade-banks' }, () => {
   const bank = readBankAtRef('HEAD', 'data/exams/cc.json');
   assert.ok(bank);
   assert.ok(bank.questions.length > 500);
