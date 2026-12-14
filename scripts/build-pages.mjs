@@ -76,7 +76,7 @@ function crumbs(parts) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
 }
 
-function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer }) {
+function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer, head = '', scripts = '' }) {
   const up = '../'.repeat(depth);
   const extras = [
     refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}" />` : '',
@@ -96,7 +96,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
   <meta property="og:url" content="${SITE}${url}" />
   <meta property="og:type" content="website" />${OG}
   <link rel="icon" href="${up}favicon.ico" />
-  <link rel="stylesheet" href="${up}css/pages.css" />${linkedData || ''}${UMAMI}
+  <link rel="stylesheet" href="${up}css/pages.css" />${head}${linkedData || ''}${UMAMI}
 </head>
 <body>
   <div class="wrap">
@@ -109,7 +109,7 @@ ${body}
       <p>Unofficial practice. Not affiliated with or endorsed by ${esc(disclaimer || `${exam.org}. ${exam.mark}`)} All questions on SecurityCertPrep are original writing, not exam items.</p>
       <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
-  </div>
+  </div>${scripts}
 </body>
 </html>
 `;
@@ -377,75 +377,92 @@ function extractQuestions(html) {
   return null;
 }
 
-function dailyQuestionHtml(card, n) {
-  const letters = 'ABCD';
-  const index = letters.indexOf(card.answer);
-  const options = (card.choices || []).map((choice) => `<li>${esc(choice)}</li>`).join('');
-  const answerText = index >= 0 ? card.choices[index] : '';
-  return `
-    <article class="q">
-      <h2>${n}. ${esc(card.q)}</h2>
-      <ol type="A">${options}</ol>
-      <details>
-        <summary>Show the answer</summary>
-        <p><strong>${esc(card.answer)}. ${esc(answerText)}</strong></p>
-        ${card.b ? `<p>${esc(card.b)}</p>` : ''}
-        ${card.x ? `<p><strong>Trap:</strong> ${esc(card.x)}</p>` : ''}
-        ${card.m ? `<p><strong>Memory hook:</strong> ${esc(card.m)}</p>` : ''}
-      </details>
-    </article>`;
+
+
+
+// Daily pages: each daily/day-N.html is the source of that day's QUESTIONS; the build
+// replaces its old one-off markup with the site's daily quiz (css/daily.css, js/daily-quiz.js).
+let cismBankById = null;
+function bankIdFor(card) {
+  if (!cismBankById) {
+    const cism = EXAMS.find((exam) => exam.id === 'cism');
+    cismBankById = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, cism.data), 'utf8')).questions.map((q) => [q.id, q]));
+  }
+  const id = `d1-${String(card.id).padStart(3, '0')}`;
+  const norm = (text) => String(text).toLowerCase().replace(/[^a-z]/g, '');
+  const match = cismBankById.get(id);
+  return match && norm(match.stem) === norm(card.q) ? id : null;
 }
 
-function dailyStatic(day, questions) {
-  const articles = questions.map((card, index) => dailyQuestionHtml(card, index + 1)).join('\n');
-  return `<!-- daily-static:start -->
-  <style>
-    #daily-static { max-width: 560px; margin: 0 auto; padding: 8px 16px 48px; color: #F8F4FF; font-family: system-ui, sans-serif; }
-    #daily-static a { color: #C4B5E0; }
-    #daily-static h1 { font-size: 1.5rem; line-height: 1.25; margin: 12px 0; }
-    #daily-static .daily-lede, #daily-static .daily-fine { color: #C4B5E0; line-height: 1.45; }
-    #daily-static .q { background: #1C1233; border-radius: 16px; padding: 16px; margin: 16px 0; }
-    #daily-static .q h2 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 12px; }
-    #daily-static .q ol { margin: 0 0 12px; padding-left: 1.4em; }
-    #daily-static .q li { margin: 4px 0; }
-    #daily-static summary { cursor: pointer; font-weight: 700; }
-  </style>
-  <main id="daily-static">
-    <p class="daily-nav"><a href="../">SecurityCertPrep</a> · <a href="../cism/">CISM guide</a> · <a href="./">Daily quiz</a></p>
-    <h1>CISM daily practice, day ${day}</h1>
-    <p class="daily-lede">${questions.length} original ${questionWord(questions.length)}, written out so the page can be read without running the quiz. The buttons above are the same questions, one at a time.</p>
-    ${articles}
-    <p class="daily-fine">Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions on SecurityCertPrep are original writing, not exam items.</p>
-  </main>
-  <script>
-    document.addEventListener('click', function (event) {
-      var button = event.target && event.target.closest && event.target.closest('[data-act="start"]');
-      if (!button) return;
-      var block = document.getElementById('daily-static');
-      if (block) block.hidden = true;
-    });
-  </script>
-  <!-- daily-static:end -->`;
-}
-
-function enhanceDaily(html, filename) {
+export function dailyPage(filename, html, dayNumbers) {
   const day = Number(filename.match(/^day-(\d+)\.html$/)[1]);
-  const questions = extractQuestions(html);
-  if (!questions) throw new Error(`daily/${filename} has no QUESTIONS array`);
-  const canonical = `${SITE}/daily/${filename}`;
-  let next = html.replace(/\n<!-- daily-static:start -->[\s\S]*?<!-- daily-static:end -->\n(?:\n)*/, '\n');
-  if (/<link rel="canonical" href="[^"]*"\s*\/?>/.test(next)) {
-    next = next.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
-  } else {
-    next = next.replace('</title>', `</title>\n  <link rel="canonical" href="${canonical}" />`);
-  }
-  if (!next.includes('property="og:image"')) {
-    next = next.replace('</title>', `</title>\n  <meta property="og:image" content="${OG_IMAGE}" />`);
-  }
-  const block = `${dailyStatic(day, questions)}\n`;
-  if (!next.includes('<div id="app"></div>\n')) throw new Error(`daily/${filename} has no #app`);
-  next = next.replace('<div id="app"></div>\n', `<div id="app"></div>\n${block}\n`);
-  return next;
+  // A source file has `const QUESTIONS = [...]`; a page this build already wrote has #daily-data.
+  const built = html.match(/<script type="application\/json" id="daily-data">([\s\S]*?)<\/script>/);
+  const cards = built ? JSON.parse(built[1]).questions.map(({ bankId, ...card }) => card) : extractQuestions(html);
+  if (!cards) throw new Error(`daily/${filename} has no QUESTIONS array`);
+  const exam = EXAMS.find((e) => e.id === 'cism');
+  const topics = [...cards.reduce((m, c) => m.set(c.t, (m.get(c.t) || 0) + 1), new Map())];
+  const minutes = Math.max(5, Math.round(cards.length * 0.75));
+  const prev = dayNumbers.includes(day - 1) ? day - 1 : null;
+  const next = dayNumbers.includes(day + 1) ? day + 1 : null;
+  const latest = Math.max(...dayNumbers);
+  const data = {
+    day,
+    latest,
+    prev,
+    next,
+    questions: cards.map((c) => ({ ...c, bankId: bankIdFor(c) }))
+  };
+  const preview = cards.map((c) => `
+          <li><p>${esc(c.q)}</p><ol type="A">${c.choices.map((o) => `<li>${esc(o)}</li>`).join('')}</ol></li>`).join('');
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'CISM', href: '../cism/', absolute: `${SITE}/cism/` },
+    { name: `Daily quiz, day ${day}`, href: null, absolute: `${SITE}/daily/${filename}` }
+  ];
+  const body = `
+    <main class="daily" id="daily">
+      ${crumbs(trail)}
+      <section class="d-hero" id="d-hero">
+        <p class="d-kicker"><span class="d-dot" aria-hidden="true"></span>CISM daily${day === latest ? ' · today' : ''} · Domain 1, governance</p>
+        <h1>Day ${day}: ${cards.length} manager-level questions</h1>
+        <p class="lede">FIRST, BEST and MOST scenarios, the way the exam asks them. Pick an answer and see straight away why it's right, the trap behind the wrong one, and a hook to remember it. About ${minutes} minutes.</p>
+        <ul class="d-stats" id="d-stats" aria-label="Your daily progress">
+          <li><strong data-stat="streak">0</strong><span>day streak</span></li>
+          <li><strong data-stat="points">0</strong><span>points</span></li>
+          <li><strong data-stat="done">0</strong><span>days done</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn d-start" type="button" data-act="start">Start day ${day}</button>
+          ${prev ? `<a class="btn quiet" href="day-${prev}.html">← Day ${prev}</a>` : ''}
+          ${next ? `<a class="btn quiet" href="day-${next}.html">Day ${next} →</a>` : ''}
+        </div>
+        <ul class="d-topics" aria-label="Topics today">${topics.map(([t, n]) => `<li data-topic="${esc(t)}">${esc(t)} <span>${n}</span></li>`).join('')}</ul>
+        <noscript><p class="d-note">The quiz needs JavaScript. The questions are listed below.</p></noscript>
+      </section>
+      <section class="d-stage" id="d-stage" hidden aria-live="polite"></section>
+      <section class="d-more" id="d-more">
+        <details class="d-preview">
+          <summary>Preview all ${cards.length} questions</summary>
+          <ol class="d-preview-list">${preview}
+          </ol>
+        </details>
+        <h2>Every daily set</h2>
+        <ol class="d-days" id="d-days">${dayNumbers.map((n) => `<li><a href="day-${n}.html"${n === day ? ' aria-current="page"' : ''} data-day="${n}">Day ${n}</a></li>`).join('')}</ol>
+        <p>Want more than ${cards.length}? <a href="../?exam=cism#/practice">Practise all ${exam.name} domains in the app</a>, free with a dashboard and spaced repetition.</p>
+      </section>
+    </main>`;
+  return page({
+    title: `CISM daily quiz, day ${day}: ${cards.length} practice questions | SecurityCertPrep`,
+    description: `Day ${day} of the free CISM daily quiz: ${cards.length} manager-level governance questions with instant feedback, the trap behind each wrong answer and a memory hook.`,
+    url: `/daily/${filename}`,
+    depth: 1,
+    exam,
+    body,
+    head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
+    linkedData: jsonLdScript(breadcrumbLd(trail)),
+    scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../js/daily-bridge.js"></script>\n  <script type="module" src="../js/daily-quiz.js"></script>`
+  });
 }
 
 function dailyRedirect(dayFile) {
@@ -461,8 +478,8 @@ function dailyRedirect(dayFile) {
   <meta property="og:image" content="${OG_IMAGE}" />
   <script>location.replace(${JSON.stringify(target)});</script>
 </head>
-<body style="background:#12081F;color:#F8F4FF;font-family:system-ui,sans-serif;padding:24px">
-  <p>Opening <a href="${target}" style="color:#C4B5E0">today’s practice questions</a>.</p>
+<body style="background:#0f1316;color:#e9eef1;font-family:system-ui,sans-serif;padding:24px">
+  <p>Opening <a href="${target}" style="color:#8db1ff">today’s practice questions</a>.</p>
   <p>Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark.</p>
 </body>
 </html>
@@ -757,8 +774,9 @@ export function build() {
 
   const dailyDir = path.join(ROOT, 'daily');
   const dayFiles = fs.readdirSync(dailyDir).filter((name) => /^day-\d+\.html$/.test(name)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  const dayNumbers = dayFiles.map((name) => Number(name.match(/\d+/)[0]));
   for (const name of dayFiles) {
-    files.set(`daily/${name}`, enhanceDaily(fs.readFileSync(path.join(dailyDir, name), 'utf8'), name));
+    files.set(`daily/${name}`, dailyPage(name, fs.readFileSync(path.join(dailyDir, name), 'utf8'), dayNumbers));
     urls.push({ url: `/daily/${name}`, source: `daily/${name}` });
   }
   if (dayFiles.length) {
