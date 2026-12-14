@@ -76,7 +76,7 @@ function crumbs(parts) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
 }
 
-function page({ title, description, url, depth, body, exam, refresh, robots, linkedData }) {
+function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer }) {
   const up = '../'.repeat(depth);
   const extras = [
     refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}" />` : '',
@@ -106,7 +106,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
     </header>
 ${body}
     <footer class="fine">
-      <p>Unofficial practice. Not affiliated with or endorsed by ${esc(exam.org)}. ${esc(exam.mark)} All questions on SecurityCertPrep are original writing, not exam items.</p>
+      <p>Unofficial practice. Not affiliated with or endorsed by ${esc(disclaimer || `${exam.org}. ${exam.mark}`)} All questions on SecurityCertPrep are original writing, not exam items.</p>
       <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>
@@ -443,6 +443,97 @@ function dailyRedirect(dayFile) {
 `;
 }
 
+// Experience and CPE figures below were read from the official pages on the date in AS_OF.
+// Exam fees are left out: neither official page we could read states one.
+const AS_OF = 'December 2026';
+const COMPARE_SAMPLES = [
+  { examId: 'cism', id: 'd1-003' },
+  { examId: 'cisa', id: 'cisa-d1-003' },
+  { examId: 'cissp', id: 'cissp-d1-002' }
+];
+
+function comparePage() {
+  const [cism, cisa, cissp] = ['cism', 'cisa', 'cissp'].map((id) => EXAMS.find((e) => e.id === id));
+  const all = [cism, cisa, cissp];
+  const url = '/compare/cism-vs-cisa-vs-cissp.html';
+  const crumbList = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'CISM vs CISA vs CISSP', href: null, absolute: `${SITE}${url}` }
+  ];
+  const cells = (fn) => all.map((e) => `<td>${fn(e)}</td>`).join('');
+  const domainCell = (e) => `<ul>${e.domains.map((d) => `<li>${esc(d.name)} (${pct(d.weight)})</li>`).join('')}</ul>`;
+  const source = (href, label) => `<a href="${href}" rel="noopener">${label}</a>`;
+  const samples = COMPARE_SAMPLES.map((s, i) => {
+    const exam = all.find((e) => e.id === s.examId);
+    const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions;
+    const q = bank.find((x) => x.id === s.id);
+    if (!q) throw new Error(`compare sample ${s.id} not found in ${exam.data}`);
+    return `
+${questionHtml(q, i + 1)}`;
+  }).join('\n');
+  const body = `
+    <main>
+      ${crumbs(crumbList)}
+      <h1>CISM vs CISA vs CISSP: which security certification should you take?</h1>
+      <p class="lede">CISM is for people who manage a security program, CISA is for people who audit systems and controls, and CISSP is for hands-on practitioners and architects who work across the whole field. This guide compares them side by side and helps you choose.</p>
+      <div class="actions">
+        <a class="btn" href="../?exam=cism#/practice">Practise CISM</a>
+        <a class="btn quiet" href="../?exam=cisa#/practice">Practise CISA</a>
+        <a class="btn quiet" href="../?exam=cissp#/practice">Practise CISSP</a>
+      </div>
+      <h2>Who each certification is for</h2>
+      <ul>
+        <li><strong>CISM (manager).</strong> You decide how security fits the business: governance, risk appetite, the security program and incident response. Typical roles are security manager, head of security and CISO.</li>
+        <li><strong>CISA (auditor).</strong> You check that systems and controls work and report on them independently. Typical roles are IT auditor, internal auditor and compliance or assurance lead.</li>
+        <li><strong>CISSP (practitioner and architect).</strong> You design, build and run security across many technical areas, from networks and identity to software and operations. Typical roles are security engineer, architect, analyst and consultant.</li>
+      </ul>
+      <h2>Side-by-side comparison</h2>
+      <table class="facts compare">
+        <tr><th></th>${all.map((e) => `<th scope="col">${e.name}</th>`).join('')}</tr>
+        <tr><th scope="row">Full name</th>${cells((e) => esc(e.title))}</tr>
+        <tr><th scope="row">Awarded by</th>${cells((e) => esc(e.org))}</tr>
+        <tr><th scope="row">Exam format</th>${cells((e) => esc(asSentence(e.format)))}</tr>
+        <tr><th scope="row">Domains and weights</th>${cells(domainCell)}</tr>
+        <tr><th scope="row">Outline</th>${cells((e) => esc(e.outlineNote))}</tr>
+        <tr><th scope="row">Experience</th>
+          <td>At least 5 years of professional information security management work experience. ${source('https://www.isaca.org/credentialing/cism/get-cism-certified', 'ISACA')}</td>
+          <td>At least 5 years of professional information systems auditing, control or security work experience, gained within the 10 years before you apply. ${source('https://www.isaca.org/credentialing/cisa/get-cisa-certified', 'ISACA')}</td>
+          <td>At least 5 years of cumulative, full-time experience in two or more of the eight domains. A degree or an approved credential can cover up to one year. Without the experience you can pass the exam and become an Associate of ISC2, then have six years to gain it. ${source('https://www.isc2.org/certifications/cissp/cissp-experience-requirements', 'ISC2')}</td></tr>
+        <tr><th scope="row">Keeping it current (CPE)</th>
+          <td>120 CPE hours per three-year period, at least 20 per year. ${source('https://www.isaca.org/credentialing/cism/get-cism-certified', 'ISACA')}</td>
+          <td>120 CPE hours per three-year period, at least 20 per year. ${source('https://www.isaca.org/credentialing/cisa/get-cisa-certified', 'ISACA')}</td>
+          <td>Not confirmed here. Check ${source('https://www.isc2.org/certifications/cissp', 'ISC2')}.</td></tr>
+      </table>
+      <p class="fine">Experience and CPE figures are as of ${AS_OF}, from the linked official pages. Exam fees are left out because we could not confirm them on the official pages. Check the awarding body before you pay or apply, since requirements change.</p>
+      <h2>Which should you take first?</h2>
+      <ul>
+        <li><strong>You want to lead a security program or become a CISO:</strong> start with CISM. It speaks to governance, risk and program management.</li>
+        <li><strong>You work in audit, assurance or compliance:</strong> start with CISA. It is built around how audits are planned, evidenced and reported.</li>
+        <li><strong>You build or run technical security, or want the broadest base:</strong> start with CISSP. Its eight domains cover the widest range of topics.</li>
+        <li><strong>You are moving from technical work into management:</strong> CISSP first for breadth, then CISM once you manage people or programs.</li>
+        <li><strong>You are moving from audit into security leadership:</strong> CISA first, then CISM, since the governance and risk thinking carries over.</li>
+        <li><strong>Not sure:</strong> pick the one that matches the job you want in two years, not the one you have today. Check that you meet the experience requirement above.</li>
+      </ul>
+      <p>We make no claims here about pass rates or salaries. Neither is something we can source.</p>
+      <h2>Try one question from each exam</h2>
+      <p>All three are original questions from our free banks. Pick an answer in your head, then open it and read the trap.</p>
+${samples}
+      <h2>Start practising</h2>
+      <div class="actions">
+        <a class="btn" href="../cism/">CISM practice</a>
+        <a class="btn" href="../cisa/">CISA practice</a>
+        <a class="btn" href="../cissp/">CISSP practice</a>
+      </div>
+    </main>`;
+  return page({
+    title: 'CISM vs CISA vs CISSP: Which Should You Take? | SecurityCertPrep',
+    description: 'CISM vs CISA vs CISSP compared: who each is for, exam format, domains and weights, experience and CPE, and which to take first. Free practice for each.',
+    url, depth: 1, exam: cism, body,
+    disclaimer: 'ISACA or ISC2. CISM® and CISA® are ISACA trademarks; CISSP® is a registered mark of ISC2, Inc.',
+    linkedData: jsonLdScript(breadcrumbLd(crumbList))
+  });
+}
+
 export function build() {
   const files = new Map();
   const urls = [
@@ -482,6 +573,7 @@ export function build() {
         <tr><th>Outline</th><td>${esc(exam.outlineNote)}</td></tr>
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
       </table>
+      <p><a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP: which exam fits you?</a></p>
       <h2>Domains and their share of the exam</h2>
       <ul class="domains">
         ${domainRows}
@@ -550,6 +642,9 @@ export function build() {
       if (!group.noindex) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
     }
   }
+
+  files.set('compare/cism-vs-cisa-vs-cissp.html', comparePage());
+  urls.push({ url: '/compare/cism-vs-cisa-vs-cissp.html', source: 'scripts/build-pages.mjs' });
 
   const dailyDir = path.join(ROOT, 'daily');
   const dayFiles = fs.readdirSync(dailyDir).filter((name) => /^day-\d+\.html$/.test(name)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));

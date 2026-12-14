@@ -47,4 +47,9 @@ h2 { font-size: 1.25rem; margin: 40px 0 12px; }
 .q .right { color: var(--good); font-weight: 700; }
 .q .trap { color: var(--warn); }
 .fine { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+.compare { table-layout: fixed; font-size: 0.9375rem; }
+.compare th, .compare td { padding: 10px 8px 10px 0; }
+.compare th[scope="row"] { width: 18%; }
+.compare ul { margin: 0; padding-left: 1.1em; }
+@media (max-width: 640px) { .compare { display: block; overflow-x: auto; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
