@@ -1,0 +1,21 @@
+name: Question banks
+description: Copies the private question banks (cism-arcade-banks) into data/, at the paths js/domains.js expects.
+inputs:
+  token:
+    description: Read-only token for jaspreetsingh0792/cism-arcade-banks (the BANKS_REPO_TOKEN secret)
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: jaspreetsingh0792/cism-arcade-banks
+        token: ${{ inputs.token }}
+        path: .banks
+        persist-credentials: false
+    - shell: bash
+      run: |
+        mkdir -p data/exams
+        cp .banks/data/questions.json data/
+        cp .banks/data/exams/*.json data/exams/
+        rm -rf .banks

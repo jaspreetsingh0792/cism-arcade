@@ -42,6 +42,14 @@ python3 -m http.server 8080
 
 Then visit `http://127.0.0.1:8080/`. A module script will not load from a `file://` URL.
 
+The question banks (`data/questions.json`, `data/exams/*.json`) are in the private repo `cism-arcade-banks`, so the full banks can't be cloned from here. To run the site or the tests locally, copy them in:
+
+```bash
+gh repo clone jaspreetsingh0792/cism-arcade-banks .banks && cp .banks/data/questions.json data/ && cp .banks/data/exams/*.json data/exams/ && rm -rf .banks
+```
+
+On the live site the app gets one question at a time from Supabase (`get_question`); the deploy copies the banks there.
+
 Published daily quizzes stay at the old addresses:
 
 - [`daily/today.html`](daily/today.html) redirects to the latest `daily/day-N.html`

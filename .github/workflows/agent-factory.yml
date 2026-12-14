@@ -39,6 +39,9 @@ jobs:
       FACTORY_ISSUE: ${{ github.event.issue.number || github.event.inputs.issue }}
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/banks
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
