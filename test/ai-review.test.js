@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -41,11 +41,14 @@ test('config comes from the file and environment variables override each tier', 
 
 test('model names are not hard-coded in the reviewer or the workflow', () => {
   const script = readFileSync(path.join(root, 'scripts/ai-review-questions.mjs'), 'utf8');
-  const workflow = readFileSync(path.join(root, '.github/workflows/ai-review-questions.yml'), 'utf8');
+  // The workflow lives in the private banks repo (issue #7); there this test checks it too.
+  const file = path.join(root, '.github/workflows/ai-review-questions.yml');
+  const workflow = existsSync(file) ? readFileSync(file, 'utf8') : '';
   assert.doesNotMatch(script, /claude-(haiku|sonnet|opus|fable)/);
-  assert.doesNotMatch(workflow, /claude-(haiku|sonnet|opus|fable)/);
   assert.doesNotMatch(script, /ANTHROPIC_API_KEY/);
   assert.doesNotMatch(script, /api\.anthropic\.com/);
+  if (!workflow) return;
+  assert.doesNotMatch(workflow, /claude-(haiku|sonnet|opus|fable)/);
   assert.doesNotMatch(workflow, /ANTHROPIC_API_KEY/);
   assert.match(workflow, /CLAUDE_CODE_OAUTH_TOKEN/);
   assert.match(workflow, /anthropics\/claude-code-action@v1/);

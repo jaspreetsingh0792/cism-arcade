@@ -18,6 +18,7 @@ The issue number is in the prompt. Read it with `gh issue view <number> --commen
 Follow `agents/README.md`. In particular:
 
 - Never merge, publish, spend money, change prices, or post anywhere outside this repository.
+- The question banks live in the private repo `cism-arcade-banks`. They are copied into `data/` for tests but are not tracked here, so don't edit `data/questions.json` or `data/exams/*.json` in this repository. If the issue needs question changes, say so on the issue.
 - Never make the repository private. On the free GitHub plan that turns GitHub Pages off and takes the site down.
 - Never commit a secret, a token, or a key.
 - No copied exam content. Original writing only.

@@ -31,3 +31,8 @@ test-results/
 /securityx/
 /supabase/.temp/
 /data/index/
+
+# Question banks: private repo jaspreetsingh0792/cism-arcade-banks (issue #7)
+/data/questions.json
+/data/exams/
+/.banks/
