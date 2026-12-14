@@ -141,3 +141,21 @@ test('the CompTIA path comparison page is built, linked and in the sitemap', () 
     assert.match(files.get(`${id}/index.html`), /compare\/comptia-security-path\.html/, `${id} hub links to it`);
   }
 });
+
+test('the CISM vs CISA vs CISSP guide is built, sourced, disclaimed and in the sitemap', () => {
+  const files = build();
+  const html = files.get('compare/cism-vs-cisa-vs-cissp.html');
+  assert.ok(html);
+  assert.equal((html.match(/<h1>/g) || []).length, 1);
+  assert.match(html, /<title>CISM vs CISA vs CISSP/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /Not affiliated with or endorsed by ISACA or ISC2/);
+  assert.equal((html.match(/<article class="q"/g) || []).length, 3);
+  assert.match(html, /isaca\.org\/credentialing\/cism/);
+  assert.match(html, /isc2\.org\/certifications\/cissp/);
+  assert.doesNotMatch(html, /\$\d/);
+  assert.match(files.get('sitemap.xml'), /\/compare\/cism-vs-cisa-vs-cissp\.html/);
+  for (const id of ['cism', 'cisa', 'cissp']) {
+    assert.match(files.get(id + '/index.html'), /href="\.\.\/compare\/cism-vs-cisa-vs-cissp\.html"/);
+  }
+});
