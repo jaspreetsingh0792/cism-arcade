@@ -127,6 +127,21 @@ test('the factory reads the vendored SEO skills and still cannot merge', () => {
   assert.doesNotMatch(workflow, /gh pr merge/);
 });
 
+test('the CompTIA path comparison page is built, linked and in the sitemap', () => {
+  const files = build();
+  const page = files.get('compare/comptia-security-path.html');
+  assert.ok(page, 'comparison page exists');
+  assert.equal([...page.matchAll(/<h1[ >]/g)].length, 1);
+  assert.match(page, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/compare\/comptia-security-path\.html"/);
+  assert.match(page, /BreadcrumbList/);
+  assert.match(page, /not affiliated with or endorsed by CompTIA/i);
+  assert.doesNotMatch(page, /CASP\+/);
+  assert.ok(locs(files.get('sitemap.xml')).includes(`${SITE}/compare/comptia-security-path.html`));
+  for (const id of ['secplus', 'cysa', 'pentest', 'securityx']) {
+    assert.match(files.get(`${id}/index.html`), /compare\/comptia-security-path\.html/, `${id} hub links to it`);
+  }
+});
+
 test('the CISM vs CISA vs CISSP guide is built, sourced, disclaimed and in the sitemap', () => {
   const files = build();
   const html = files.get('compare/cism-vs-cisa-vs-cissp.html');
