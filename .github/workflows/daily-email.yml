@@ -1,0 +1,36 @@
+name: Daily email
+
+# Emails the newest CISM daily set to confirmed subscribers at 07:00 Amsterdam time.
+# Two UTC times cover summer and winter time; the script sends at 07:00 or later
+# Amsterdam time, and each subscriber gets each day only once.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send now, whatever the time"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/daily-email.mjs ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

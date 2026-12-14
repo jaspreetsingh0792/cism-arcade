@@ -350,7 +350,7 @@ function groupTopics(questions) {
   return list;
 }
 
-function extractQuestions(html) {
+export function extractQuestions(html) {
   const marker = 'const QUESTIONS = ';
   const start = html.indexOf(marker);
   if (start < 0) return null;
@@ -394,11 +394,58 @@ function bankIdFor(card) {
   return match && norm(match.stem) === norm(card.q) ? id : null;
 }
 
+// A source file has `const QUESTIONS = [...]`; a page this build already wrote has #daily-data.
+export function dailyCards(html) {
+  const built = html.match(/<script type="application\/json" id="daily-data">([\s\S]*?)<\/script>/);
+  return built ? JSON.parse(built[1]).questions.map(({ bankId, ...card }) => card) : extractQuestions(html);
+}
+
+export function subscribeForm(source) {
+  return `
+        <form class="d-sub" data-sub="${source}" novalidate>
+          <label for="d-sub-${source}"><strong>Get one question every morning.</strong> Free, at 07:00 Amsterdam time, with a link to that day’s 20.</label>
+          <div class="d-sub-row">
+            <input id="d-sub-${source}" type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+            <input class="d-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn" type="submit">Subscribe</button>
+          </div>
+          <p class="d-sub-msg" role="status"></p>
+          <p class="d-sub-fine">We’ll email you a link to confirm. Unsubscribe from any email. <a href="../privacy.html">Privacy</a></p>
+        </form>`;
+}
+
+function emailPage(kind) {
+  const exam = EXAMS.find((e) => e.id === 'cism');
+  const copy = kind === 'confirm'
+    ? { h: 'Confirm your daily CISM question', p: 'One tap and you’ll get one manager-level question every morning at 07:00 Amsterdam time.', btn: 'Confirm my subscription', act: 'confirm' }
+    : { h: 'Unsubscribe from the daily question', p: 'You’ll stop getting the daily CISM question by email. You can sign up again any time.', btn: 'Unsubscribe', act: 'unsubscribe' };
+  const body = `
+    <main class="daily d-mail">
+      <section class="d-hero">
+        <p class="d-kicker">CISM daily by email</p>
+        <h1>${copy.h}</h1>
+        <p class="lede">${copy.p}</p>
+        <div class="actions"><button class="btn d-start" type="button" data-mail="${copy.act}">${copy.btn}</button></div>
+        <p class="d-sub-msg" role="status"></p>
+        <p><a href="today.html">Open today’s daily quiz</a></p>
+      </section>
+    </main>`;
+  return page({
+    title: `${copy.h} | SecurityCertPrep`,
+    description: copy.p,
+    url: `/daily/${kind}.html`,
+    depth: 1,
+    exam,
+    body,
+    robots: 'noindex, nofollow',
+    head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
+    scripts: `\n  <script type="module" src="../js/daily-subscribe.js"></script>`
+  });
+}
+
 export function dailyPage(filename, html, dayNumbers) {
   const day = Number(filename.match(/^day-(\d+)\.html$/)[1]);
-  // A source file has `const QUESTIONS = [...]`; a page this build already wrote has #daily-data.
-  const built = html.match(/<script type="application\/json" id="daily-data">([\s\S]*?)<\/script>/);
-  const cards = built ? JSON.parse(built[1]).questions.map(({ bankId, ...card }) => card) : extractQuestions(html);
+  const cards = dailyCards(html);
   if (!cards) throw new Error(`daily/${filename} has no QUESTIONS array`);
   const exam = EXAMS.find((e) => e.id === 'cism');
   const topics = [...cards.reduce((m, c) => m.set(c.t, (m.get(c.t) || 0) + 1), new Map())];
@@ -437,6 +484,7 @@ export function dailyPage(filename, html, dayNumbers) {
           ${prev ? `<a class="btn quiet" href="day-${prev}.html">← Day ${prev}</a>` : ''}
           ${next ? `<a class="btn quiet" href="day-${next}.html">Day ${next} →</a>` : ''}
         </div>
+        ${subscribeForm('hero')}
         <ul class="d-topics" aria-label="Topics today">${topics.map(([t, n]) => `<li data-topic="${esc(t)}">${esc(t)} <span>${n}</span></li>`).join('')}</ul>
         <noscript><p class="d-note">The quiz needs JavaScript. The questions are listed below.</p></noscript>
       </section>
@@ -461,7 +509,7 @@ export function dailyPage(filename, html, dayNumbers) {
     body,
     head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
     linkedData: jsonLdScript(breadcrumbLd(trail)),
-    scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../js/daily-bridge.js"></script>\n  <script type="module" src="../js/daily-quiz.js"></script>`
+    scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../js/daily-bridge.js"></script>\n  <script type="module" src="../js/daily-quiz.js"></script>\n  <script type="module" src="../js/daily-subscribe.js"></script>`
   });
 }
 
@@ -783,6 +831,8 @@ export function build() {
     const redirect = dailyRedirect(dayFiles[dayFiles.length - 1]);
     files.set('daily/today.html', redirect);
     files.set('daily/index.html', redirect);
+    files.set('daily/confirm.html', emailPage('confirm'));
+    files.set('daily/unsubscribe.html', emailPage('unsubscribe'));
   }
 
   const seen = new Set();
