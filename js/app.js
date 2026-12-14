@@ -13,6 +13,7 @@ import {
   closeMock,
   continueSession,
   createSession,
+  currentQuestion,
   nextMock,
   remainingMs,
   selectOption
@@ -46,6 +47,7 @@ import {
   viewDrill,
   viewMock,
   viewPractice,
+  viewQuestionLoading,
   viewReview,
   viewSession,
   viewSrs,
@@ -73,6 +75,7 @@ const mine = (record) => examOf(record) === EXAM.id;
 const state = {
   route: 'home',
   publicQuestions: [],
+  questionError: '',
   loadError: '',
   store: emptyStore(),
   session: null,
@@ -271,7 +274,13 @@ function render() {
   const route = state.route;
   let body;
   let landing = '';
-  if (route === 'session' && state.session) body = viewSession(state.session, Date.now());
+  if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
+    body = viewQuestionLoading(state.questionError);
+    if (!state.questionError) void fillCurrent();
+  } else if (route === 'session' && state.session) {
+    body = viewSession(state.session, Date.now());
+    void fillCurrent();
+  }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
   else if (route === 'mock') body = viewMock(data);
   else if (route === 'drill') body = viewDrill({ ...data, topics: data.topicsForDrill });
@@ -307,6 +316,74 @@ function render() {
   armTimer();
 }
 
+/** Public questions arrive one at a time from Supabase get_question(); the browser never has the whole bank. */
+const bodies = new Map();
+function needsBody(question) {
+  return Boolean(question) && question.bank === EXAM.publicBank && question.stem == null;
+}
+
+const LOCAL_DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
+let localBank = null;
+async function requestQuestion(id) {
+  if (LOCAL_DEV) {
+    // Local development reads the bank checked out from the private repo into data/.
+    localBank ||= fetch(new URL(`../${EXAM.data}`, import.meta.url)).then((res) => res.json());
+    const found = ((await localBank).questions || []).find((question) => String(question.id) === String(id));
+    if (!found) throw new Error('This question is no longer in the bank.');
+    return found;
+  }
+  const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/get_question`, {
+    method: 'POST',
+    headers: { apikey: CONFIG.supabaseAnonKey, authorization: `Bearer ${CONFIG.supabaseAnonKey}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_exam: EXAM.id, p_id: String(id) })
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(/rate_limited/.test(text)
+      ? 'You have opened a lot of questions in a short time. Wait a minute, then try again.'
+      : `The question didn’t load (HTTP ${res.status}). Check your connection and try again.`);
+  }
+  const body = await res.json();
+  if (!body) throw new Error('This question is no longer in the bank.');
+  return body;
+}
+
+function fetchQuestion(id) {
+  const key = String(id);
+  if (!bodies.has(key)) {
+    const pending = requestQuestion(id);
+    bodies.set(key, pending);
+    pending.catch(() => bodies.delete(key));
+  }
+  return bodies.get(key);
+}
+
+/** Loads the current question if needed, and the next one in the background. */
+async function fillCurrent() {
+  const session = state.session;
+  if (!session || session.phase === 'summary') return;
+  const next = session.questions[session.index + 1];
+  const question = currentQuestion(session);
+  if (!needsBody(question)) {
+    if (needsBody(next)) fetchQuestion(next.id).catch(() => {});
+    return;
+  }
+  try {
+    const body = await fetchQuestion(question.id);
+    const live = state.session;
+    if (!live || live.id !== session.id) return;
+    const at = live.questions.findIndex((row) => row.id === question.id && row.bank === question.bank);
+    if (at < 0 || !needsBody(live.questions[at])) return;
+    state.session = { ...live, questions: live.questions.map((row, i) => (i === at ? { ...body, bank: row.bank } : row)), qStarted: at === live.index ? Date.now() : live.qStarted };
+    // Keep it for this visit, so the dashboard can show the trap for repeated misses.
+    state.publicQuestions = state.publicQuestions.map((row) => (row.id === question.id ? { ...body, bank: row.bank } : row));
+    saveLive();
+  } catch (error) {
+    state.questionError = error.message;
+  }
+  render();
+}
+
 function readInclude() {
   const box = document.getElementById('include-private');
   if (box) state.includePrivate = box.checked;
@@ -316,6 +393,7 @@ function openSession(session) {
   state.session = session;
   state.savedSession = null;
   state.notice = '';
+  state.questionError = '';
   state.route = 'session';
   saveLive();
   if (currentRoute() !== 'session') location.hash = '#/session';
@@ -673,6 +751,9 @@ function onClick(event) {
       questions: bank.questions.map((question) => ({ ...question, bank: bank.id })),
       label: bank.name
     });
+  } else if (act === 'retry-question') {
+    state.questionError = '';
+    render();
   } else if (act === 'pick') {
     if (!state.session || state.session.phase !== 'ask') return;
     state.session = selectOption(state.session, button.dataset.i);
@@ -1008,7 +1089,7 @@ async function loadProviders() {
 
 async function loadCounts() {
   try {
-    const res = await fetch('data/exams/counts.json', { cache: 'no-cache' });
+    const res = await fetch('data/index/counts.json', { cache: 'no-cache' });
     if (res.ok) state.examCounts = await res.json();
   } catch {}
   render();
@@ -1047,8 +1128,9 @@ function ensureLoaded() {
 
 async function loadRest() {
   try {
-    const response = await fetch(new URL(`../${EXAM.data}`, import.meta.url));
-    if (!response.ok) throw new Error(`The question bank returned ${response.status}.`);
+    // Only ids, domains and topics; question text is fetched one at a time (issue #7).
+    const response = await fetch(new URL(`../data/index/${EXAM.id}.json`, import.meta.url));
+    if (!response.ok) throw new Error(`The question list returned ${response.status}.`);
     const data = await response.json();
     state.publicQuestions = (data.questions || []).map((question) => ({ ...question, bank: EXAM.publicBank }));
   } catch (error) {

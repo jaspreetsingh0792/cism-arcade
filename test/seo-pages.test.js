@@ -70,7 +70,8 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
     assert.ok(urls.has(url), `${name} is in the sitemap`);
   }
   const legal = files.get('cism/legal.html');
-  assert.equal((legal.match(/<article class="q"/g) || []).length, 33);
+  assert.equal((legal.match(/<article class="q"/g) || []).length, 3, 'topic pages show 3 sample questions');
+  assert.match(legal, /30 more questions on this topic/);
   assert.equal([...sitemap.matchAll(/cism\/legal\.html/g)].length, 1);
   for (const [name, html] of files) {
     const description = html.match(/<meta name="description" content="([^"]*)"/);

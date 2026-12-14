@@ -940,3 +940,6 @@ html[data-theme="light"] .org-group[data-org="comptia"] { --org: #c2410c; }
 /* Before the app's first paint: hide the crawler text and keep the guide footer below the fold, so nothing shifts. */
 html.js #app { min-height: 100vh; }
 html.js #app > .crawl { display: none; }
+
+/* Question loading / error while a session fetches the next question (issue #7) */
+.app-state { min-height: 40vh; display: grid; place-content: center; gap: 1rem; text-align: center; }

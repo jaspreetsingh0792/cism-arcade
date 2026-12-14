@@ -519,6 +519,14 @@ export function viewSession(session, now) {
     </div>`;
 }
 
+export function viewQuestionLoading(error) {
+  return error
+    ? `<div class="app-state" role="alert"><p>${esc(error)}</p>
+        <div class="actions"><button class="btn primary" type="button" data-act="retry-question">Try again</button>
+        <a class="btn ghost" href="#/practice">Back to practice</a></div></div>`
+    : '<div class="app-state" aria-busy="true"><p class="meta">Loading the question…</p></div>';
+}
+
 function viewSummary(session) {
   const score = sessionScore(session);
   const used = session.finishedAt && session.startedAt ? session.finishedAt - session.startedAt : 0;
@@ -529,6 +537,10 @@ function viewSummary(session) {
     const correct = Boolean(attempt?.correct);
     const skipped = Boolean(attempt?.skipped);
     const status = skipped ? 'Unanswered' : (correct ? '✓ Correct' : '✗ Not this one');
+    if (question.stem == null) {
+      return `<details class="miss"><summary><span>Q${index + 1} · ${esc(question.topic || 'Question')}</span><span class="bad">${status}</span></summary>
+      <p class="meta">You didn’t reach this question, so it wasn’t loaded.</p></details>`;
+    }
     return `<details class="miss" ${correct ? '' : 'open'}>
       <summary><span>Q${index + 1} · ${esc(question.topic || 'Question')}</span><span class="${correct ? 'good' : 'bad'}">${status}</span></summary>
       <p class="miss-stem">${esc(question.stem)}</p>
