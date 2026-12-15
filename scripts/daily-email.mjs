@@ -12,7 +12,7 @@ import { dailyCards } from './build-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
-const SENDER = { name: 'SecurityCertPrep', email: 'daily@securitycertprep.com' };
+const SENDER = { name: 'SecurityCertPrep', email: 'hello@securitycertprep.com' };
 const DAILY_CAP = 280; // Brevo's free plan sends 300 emails a day; leave room for confirmations.
 const LETTERS = ['A', 'B', 'C', 'D'];
 

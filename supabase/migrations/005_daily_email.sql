@@ -59,7 +59,7 @@ begin
     url := 'https://api.brevo.com/v3/smtp/email',
     headers := jsonb_build_object('api-key', key, 'content-type', 'application/json', 'accept', 'application/json'),
     body := jsonb_build_object(
-      'sender', jsonb_build_object('name', 'SecurityCertPrep', 'email', 'daily@securitycertprep.com'),
+      'sender', jsonb_build_object('name', 'SecurityCertPrep', 'email', 'hello@securitycertprep.com'),
       'to', jsonb_build_array(jsonb_build_object('email', p_email)),
       'subject', 'Confirm your daily CISM question',
       'htmlContent', html,
