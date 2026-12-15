@@ -87,3 +87,24 @@ test('a correct guess is flagged for review without changing the score', () => {
   assert.match(html,/Correct guess/);
   assert.match(html,/1\/1/);
 });
+
+test('fresh practice fills coverage gaps before adding more familiar domains', () => {
+  const pool = [1,2,3,4].flatMap(domain => questions.map(q => ({...q,domain,id:domain+'-'+q.id})));
+  const prior = pool.filter(q => q.domain !== 4 && Number(q.id.split('-')[1]) < 5)
+    .map(q => ({bank:q.bank,questionId:q.id,domain:q.domain,correct:true}));
+  const plan = studyPlan(pool,{attempts:prior,srs:{}},'today');
+  assert.deepEqual(plan.questions.slice(0,5).map(q => q.domain),[4,4,4,4,4]);
+  assert.equal(new Set(plan.questions.map(q=>q.id)).size,10);
+  assert.equal(new Set(studyPlan(pool,{attempts:[],srs:{}},'today').questions.slice(0,4).map(q=>q.domain)).size,4);
+});
+
+test('after baseline coverage the weakest domain gets the first new question', () => {
+  const pool = [1,2].flatMap(domain => questions.map(q => ({...q,domain,id:domain+'-'+q.id})));
+  const prior = pool.filter(q=>Number(q.id.split('-')[1])<5).map(q=>({
+    bank:q.bank, questionId:q.id, domain:q.domain, correct:q.domain===1, at:'2026-01-01'
+  }));
+  const repeats = prior.map(a=>({...a,correct:true,at:'2026-01-02'}));
+  const plan = studyPlan(pool,{attempts:[...prior,...repeats],srs:{}},'today');
+  assert.equal(plan.questions[0].domain,2);
+  assert.equal(plan.review,0);
+});
