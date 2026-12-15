@@ -50,7 +50,7 @@
       store.attempts.push({
         id: uid(),
         questionId: questionId,
-        bank: 'public',
+        bank: payload.bank || 'public',
         choice: payload.choice,
         choiceText: payload.choiceText || null,
         correct: Boolean(payload.correct),
@@ -63,9 +63,9 @@
         changed: Boolean(payload.changed),
         skipped: false,
         sessionId: null,
-        exam: 'cism'
+        exam: payload.exam || 'cism'
       });
-      var key = 'public:' + questionId;
+      var key = (payload.bank || 'public') + ':' + questionId;
       var card = store.srs[key] || { ease: 2.5, interval: 0, due: Date.now(), reps: 0, lapses: 0 };
       if (payload.correct) {
         card.interval = card.reps ? Math.max(1, card.interval * 2 || 1) : 1;

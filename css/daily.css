@@ -139,6 +139,10 @@ kbd { font: 600 .75rem var(--font); padding: 1px 6px; border-radius: 5px; border
 .d-days { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
 .d-days a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
 .d-days a:hover { border-color: var(--accent); }
+.d-exams { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.d-exams a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
+.d-exams a:hover { border-color: var(--accent); }
+.d-exams span { font-size: 0.8125rem; color: var(--ink-2); }
 .d-days a[aria-current="page"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
 .d-days a.done::after { content: "✓"; color: var(--ok); }
 

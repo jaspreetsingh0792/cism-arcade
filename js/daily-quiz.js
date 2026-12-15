@@ -1,10 +1,19 @@
-// CISM daily quiz on /daily/day-N.html. Data comes from #daily-data (built by scripts/build-pages.mjs).
-// Keeps the old daily store (points, streak, completed days) so existing streaks carry on.
+// Daily quiz. Data comes from #daily-data (built by scripts/build-pages.mjs).
+// /daily/day-N.html (the first CISM sets) has its questions inline and keeps the old store, so
+// existing streaks carry on. /daily/<exam>/ has the exam's id order instead: today's ids come from
+// js/daily-pick.js and each question loads with get_question(), so the bank stays private.
+import { CONFIG } from './config.js';
+import { dailyPick, dayNumber } from './daily-pick.js';
+
 const data = JSON.parse(document.getElementById('daily-data').textContent);
-const QS = data.questions;
-const DAY = data.day;
-const KEY = 'cismDaily_v1';
-const PKEY = `cismDay${DAY}_progress`;
+const LIVE = Array.isArray(data.order);
+const EXAM = data.exam || 'cism';
+const EXAM_NAME = data.examName || 'CISM';
+const UP = LIVE ? '../../' : '../';
+let QS = LIVE ? [] : data.questions;
+const DAY = LIVE ? dayNumber() : data.day;
+const KEY = LIVE ? `daily.${EXAM}.v1` : 'cismDaily_v1';
+const PKEY = LIVE ? `daily.${EXAM}.progress` : `cismDay${DAY}_progress`;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,10 +46,12 @@ function save(key, value) {
 }
 
 const state = { mode: 'intro', ix: 0, picked: null, answers: [], shownAt: 0, store: loadStore() };
-try {
-  const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
-  if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
-} catch { /* ignore */ }
+function resume() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
+    if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length && (!LIVE || p.day === DAY)) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
+  } catch { /* ignore */ }
+}
 
 const score = () => state.answers.reduce((n, letter, i) => n + (letter === QS[i].answer ? 1 : 0), 0);
 function runLength() {
@@ -63,6 +74,7 @@ function paintHero() {
   }
   const start = $('[data-act="start"]', hero);
   const done = s.completedDays[String(DAY)];
+  if (LIVE) start.textContent = `Start today’s ${QS.length}`;
   if (state.mode === 'paused') start.textContent = `Resume at question ${state.ix + 1}`;
   else if (done) start.textContent = `Play again (best so far ${done.score}/${QS.length})`;
 }
@@ -102,12 +114,12 @@ function renderQuestion() {
   const last = state.ix === QS.length - 1;
   const feedback = locked ? `
       <div class="d-feedback ${ok ? 'is-ok' : 'is-no'}">
-        <p class="d-verdict">${ok ? '<span aria-hidden="true">✓</span> That’s the manager’s call.' : `<span aria-hidden="true">✗</span> Not this one. The best answer is ${q.answer}.`}</p>
+        <p class="d-verdict">${ok ? `<span aria-hidden="true">✓</span> ${EXAM === 'cism' ? 'That’s the manager’s call.' : 'Right.'}` : `<span aria-hidden="true">✗</span> Not this one. The best answer is ${q.answer}.`}</p>
         ${q.b ? `<p class="d-why">${esc(q.b)}</p>` : ''}
         ${q.x ? `<div class="d-box d-trap"><span>The trap</span>${esc(q.x)}</div>` : ''}
         ${q.m ? `<div class="d-box d-hook"><span>Memory hook</span>${esc(q.m)}</div>` : ''}
         <button class="btn d-next" type="button" data-act="next">${last ? 'See my score' : 'Next question'} <kbd>Enter</kbd></button>
-        <p class="d-report"><a href="../?exam=cism#/feedback?report=daily-day-${DAY}-q${state.ix + 1}">Report this question</a></p>
+        <p class="d-report"><a href="${UP}?exam=${EXAM}#/feedback?report=${encodeURIComponent(LIVE ? q.bankId : `daily-day-${DAY}-q${state.ix + 1}`)}">Report this question</a></p>
       </div>` : '<p class="d-hint">Pick the best answer. Keys <kbd>A</kbd>–<kbd>D</kbd> work too.</p>';
   stage.innerHTML = `
     ${progressBar()}
@@ -140,7 +152,7 @@ function pick(letter) {
   const q = QS[state.ix];
   state.picked = letter;
   state.answers[state.ix] = letter;
-  save(PKEY, { mode: 'ask', answers: state.answers });
+  save(PKEY, { mode: 'ask', answers: state.answers, day: DAY });
   const correct = letter === q.answer;
   if (q.bankId && window.CISMDaily) {
     window.CISMDaily.onAnswer({
@@ -150,7 +162,9 @@ function pick(letter) {
       correct,
       timeMs: Date.now() - state.shownAt,
       topic: q.t,
-      domain: 1
+      domain: q.domain || 1,
+      exam: EXAM,
+      bank: data.bank || 'public'
     });
   }
   renderQuestion();
@@ -177,7 +191,7 @@ function start() {
   stage.hidden = false;
   renderQuestion();
   stage.scrollIntoView({ block: 'start' });
-  window.umami?.track?.('daily-start', { day: DAY });
+  window.umami?.track?.('daily-start', { day: DAY, exam: EXAM });
 }
 
 /* ---------- results ---------- */
@@ -204,12 +218,12 @@ function finish() {
   try { localStorage.removeItem(PKEY); } catch { /* ignore */ }
   state.mode = 'result';
   renderResult(s, earned, already);
-  window.umami?.track?.('daily-finish', { day: DAY, score: s });
+  window.umami?.track?.('daily-finish', { day: DAY, exam: EXAM, score: s });
 }
 
 function verdict(s) {
   const r = s / QS.length;
-  if (r === 1) return ['Perfect score.', 'Every call was the manager’s call. Come back tomorrow to keep the streak.'];
+  if (r === 1) return ['Perfect score.', 'Every call was the right one. Come back tomorrow to keep the streak.'];
   if (r >= 0.8) return ['Strong work.', 'Almost a clean sweep. Read the traps on the few you missed.'];
   if (r >= 0.6) return ['Solid start.', 'The traps below are where the points went. They come back on exam day.'];
   return ['Good effort.', 'These are hard on purpose. Read the hooks below, then try again tomorrow.'];
@@ -248,7 +262,7 @@ function renderResult(s, earned, replay) {
         <div class="d-ring-in"><strong data-count="${s}">0</strong><span>of ${QS.length}</span></div>
       </div>
       <div class="d-result-text">
-        <p class="d-kicker">Day ${DAY} done</p>
+        <p class="d-kicker">${LIVE ? `Today’s ${esc(EXAM_NAME)} set done` : `Day ${DAY} done`}</p>
         <h2>${title}</h2>
         <p>${line}</p>
         <ul class="d-stats small">
@@ -258,7 +272,7 @@ function renderResult(s, earned, replay) {
         </ul>
         <div class="actions">
           <button class="btn" type="button" data-act="share">Share my score</button>
-          <a class="btn quiet" href="../?exam=cism#/practice">Practise more CISM</a>
+          <a class="btn quiet" href="${UP}?exam=${EXAM}#/practice">Practise more ${esc(EXAM_NAME)}</a>
         </div>
         <p class="d-share-note" hidden></p>
       </div>
@@ -269,9 +283,9 @@ function renderResult(s, earned, replay) {
     <h2 class="d-h">Review</h2>
     <div class="d-review">${review}</div>
     <div class="actions d-end">
-      ${data.next ? `<a class="btn" href="day-${data.next}.html">Day ${data.next} →</a>` : '<span class="d-tomorrow">Day ' + (DAY + 1) + ' arrives tomorrow.</span>'}
-      ${data.prev ? `<a class="btn quiet" href="day-${data.prev}.html">← Day ${data.prev}</a>` : ''}
-      <button class="btn quiet" type="button" data-act="again">Play day ${DAY} again</button>
+      ${LIVE ? '<span class="d-tomorrow">A new set arrives tomorrow.</span>' : (data.next ? `<a class="btn" href="day-${data.next}.html">Day ${data.next} →</a>` : `<a class="btn" href="cism/">Today’s CISM questions →</a>`)}
+      ${!LIVE && data.prev ? `<a class="btn quiet" href="day-${data.prev}.html">← Day ${data.prev}</a>` : ''}
+      <button class="btn quiet" type="button" data-act="again">${LIVE ? 'Play today’s set again' : `Play day ${DAY} again`}</button>
     </div>`;
   // Offer the daily email here too (same form as the hero; daily-subscribe.js handles it).
   const form = document.querySelector('form[data-sub]');
@@ -329,7 +343,9 @@ function confetti() {
 async function share() {
   const s = score();
   const grid = QS.map((q, i) => (state.answers[i] === q.answer ? '🟩' : '🟥')).join('');
-  const text = `CISM daily, day ${DAY}: ${s}/${QS.length}\n${grid}\n${location.origin}/daily/day-${DAY}.html`;
+  const text = LIVE
+    ? `${EXAM_NAME} daily, ${new Date().toISOString().slice(0, 10)}: ${s}/${QS.length}\n${grid}\n${location.origin}/daily/${EXAM}/`
+    : `CISM daily, day ${DAY}: ${s}/${QS.length}\n${grid}\n${location.origin}/daily/day-${DAY}.html`;
   const note = $('.d-share-note', stage);
   try {
     if (navigator.share) await navigator.share({ text });
@@ -356,11 +372,47 @@ document.addEventListener('keydown', (event) => {
   else if (event.key === 'Enter' && state.picked != null && !event.target.closest?.('button,a')) { event.preventDefault(); next(); }
 });
 
-paintHero();
+/* ---------- today's questions (/daily/<exam>/) ---------- */
+async function getQuestion(id) {
+  const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/get_question`, {
+    method: 'POST',
+    headers: { apikey: CONFIG.supabaseAnonKey, authorization: `Bearer ${CONFIG.supabaseAnonKey}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_exam: EXAM, p_id: id })
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(/rate_limited/.test(text) ? 'rate_limited' : `HTTP ${res.status}`);
+  const q = JSON.parse(text);
+  if (!q || !q.stem || !Array.isArray(q.options) || !Number.isInteger(q.answer)) return null;
+  return { q: q.stem, choices: q.options, answer: LETTERS[q.answer], t: q.topic || EXAM_NAME, b: q.explanation, x: q.trap, m: q.hook, bankId: q.id, domain: Number(q.domain) || null };
+}
+
+async function loadToday() {
+  const button = $('[data-act="start"]', hero);
+  const label = $('[data-today]', hero);
+  if (label) label.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' }).format(new Date());
+  try {
+    QS = (await Promise.all(dailyPick(data.order, DAY).map(getQuestion))).filter(Boolean);
+    if (!QS.length) throw new Error('empty');
+  } catch (error) {
+    const note = $('[data-load-error]', hero);
+    note.textContent = error.message === 'rate_limited'
+      ? 'Too many questions from this connection today. Try again later.'
+      : 'Today’s questions didn’t load. Check your connection and reload the page.';
+    note.hidden = false;
+    button.textContent = 'Not loaded';
+    return;
+  }
+  button.disabled = false;
+  resume();
+  paintHero();
+}
+
+if (LIVE) loadToday();
+else { resume(); paintHero(); }
 
 // From the daily email: ?pick=B answers question 1 straight away.
 const fromEmail = new URLSearchParams(location.search).get('pick');
-if (fromEmail && LETTERS.includes(fromEmail.toUpperCase())) {
+if (!LIVE && fromEmail && LETTERS.includes(fromEmail.toUpperCase())) {
   state.mode = 'intro';
   start();
   pick(fromEmail.toUpperCase());

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../js/config.js';
 import { EXAMS } from '../js/domains.js';
+import { amsterdamDate, dailyOrder, dailyPick, dayNumber, DAILY_COUNT } from '../js/daily-pick.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
@@ -19,26 +20,13 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 const esc = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const FIRST_DAY = Date.UTC(2026, 11, 16); // day 1 of the daily email
+export { amsterdamDate, dayNumber };
 
-// Days since the first send, counted in Amsterdam time. Everyone gets the same question that day.
-export function dayNumber(now = new Date()) {
-  const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(now);
-  return Math.floor((Date.parse(`${ymd}T00:00:00Z`) - FIRST_DAY) / 86400000) + 1;
-}
-
-export function amsterdamDate(now = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(now);
-}
-
-// One question per exam per day. Steps through the bank in a fixed shuffled order (a prime
-// stride), so a subscriber does not see a repeat until the whole bank has been used.
+// One question per exam per day: question 1 of that day's quiz on /daily/<exam>/ (js/daily-pick.js),
+// so a subscriber does not see a repeat until the whole bank has been used.
 export function questionFor(bank, day) {
-  const list = [...bank.questions].filter((q) => q.stem && q.options?.length >= 2 && Number.isInteger(q.answer)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const n = list.length;
-  let stride = 7919;
-  while (n % stride === 0) stride += 2;
-  return list[(((day - 1) * stride) % n + n) % n];
+  const [id] = dailyPick(dailyOrder(bank.questions || []), day);
+  return (bank.questions || []).find((q) => String(q.id) === id);
 }
 
 export function loadBanks(examIds, root = ROOT) {
@@ -108,7 +96,7 @@ export function emailFor(items, token, day) {
   const unsubscribe = `${SITE}/daily/unsubscribe.html?t=${token}`;
   const utm = `utm_source=email&utm_medium=daily&utm_campaign=day-${day}`;
   const answer = (exam, q, i) => `${SITE}/daily/answer.html?exam=${exam.id}&id=${encodeURIComponent(q.id)}&pick=${LETTERS[i]}&${utm}`;
-  const practice = (exam) => `${SITE}/?exam=${exam.id}&${utm}#/practice`;
+  const quiz = (exam) => `${SITE}/daily/${exam.id}/?${utm}`;
   const options = (exam, q) => q.options.map((text, i) => `
           <tr><td style="padding:0 0 10px">
             <a href="${answer(exam, q, i)}" style="display:block;border:1px solid #d5dbe0;border-radius:12px;background:#ffffff;text-decoration:none">
@@ -130,7 +118,8 @@ export function emailFor(items, token, day) {
     : `${label(`${esc(exam.name)} &middot; ${esc(q.topic || '')}`)}
         <p style="margin:0 0 16px;font-size:18px;line-height:1.4;font-weight:700;color:#14191e">${esc(q.stem)}</p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options(exam, q)}
-        </table>`).join(rule);
+        </table>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.5"><a href="${quiz(exam)}" style="color:#2457d6;font-weight:600">Today’s ${DAILY_COUNT} ${esc(exam.name)} questions &rarr;</a></p>`).join(rule);
   const names = items.map(({ exam }) => exam.name);
   const first = items[0];
   const marks = [...new Set(items.map(({ exam }) => exam.mark))].join(' ');
@@ -144,11 +133,11 @@ export function emailFor(items, token, day) {
         ${sections}
         ${single ? '' : hint}
         ${rule}
-        ${button(practice(first.exam), `Practise more ${esc(first.exam.name)} &rarr;`)}`,
+        ${button(quiz(first.exam), `Today’s ${DAILY_COUNT} ${esc(first.exam.name)} questions &rarr;`)}`,
     footer: `You get this because you turned on the daily question email on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. Change exams on your <a href="${SITE}/?exam=${first.exam.id}#/account" style="color:#5a646d">Account page</a> or <a href="${unsubscribe}" style="color:#5a646d">unsubscribe</a>.<br />
     Unofficial practice. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA. ${esc(marks)} All questions are original writing, not exam items.`
   });
-  const text = `Daily questions, day ${day}\n\n${items.map(({ exam, q }) => `${exam.name}: ${q.stem}\n\n${q.options.map((c, i) => `${LETTERS[i]}. ${c}\n${answer(exam, q, i)}`).join('\n\n')}`).join('\n\n---\n\n')}\n\nChange exams: ${SITE}/?exam=${first.exam.id}#/account\nUnsubscribe: ${unsubscribe}`;
+  const text = `Daily questions, day ${day}\n\n${items.map(({ exam, q }) => `${exam.name}: ${q.stem}\n\n${q.options.map((c, i) => `${LETTERS[i]}. ${c}\n${answer(exam, q, i)}`).join('\n\n')}\n\nToday’s ${DAILY_COUNT} ${exam.name} questions: ${quiz(exam)}`).join('\n\n---\n\n')}\n\nChange exams: ${SITE}/?exam=${first.exam.id}#/account\nUnsubscribe: ${unsubscribe}`;
   const stem = first.q.stem.length > 70 ? `${first.q.stem.slice(0, 67)}…` : first.q.stem;
   return { subject: `${names.join(' + ')} daily: ${stem}`, html, text, unsubscribe };
 }

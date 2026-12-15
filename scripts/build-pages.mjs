@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXAMS } from '../js/domains.js';
 import { CONFIG } from '../js/config.js';
+import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
@@ -403,7 +404,7 @@ export function dailyCards(html) {
 export function subscribeForm(source) {
   return `
         <form class="d-sub" data-sub="${source}" novalidate>
-          <label for="d-sub-${source}"><strong>Get one question every morning.</strong> Free, at 07:00 Amsterdam time, with a link to that day’s 20.</label>
+          <label for="d-sub-${source}"><strong>Get one question every morning.</strong> Free, at 07:00 Amsterdam time, with a link to that day’s 10.</label>
           <div class="d-sub-row">
             <input id="d-sub-${source}" type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
             <input class="d-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -521,6 +522,7 @@ export function dailyPage(filename, html, dayNumbers) {
         </details>
         <h2>Every daily set</h2>
         <ol class="d-days" id="d-days">${dayNumbers.map((n) => `<li><a href="day-${n}.html"${n === day ? ' aria-current="page"' : ''} data-day="${n}">Day ${n}</a></li>`).join('')}</ol>
+        <p>New every day: <a href="cism/">today’s 10 CISM questions from every domain</a>. <a href="./">Daily quizzes for other exams</a>.</p>
         <p>Want more than ${cards.length}? <a href="../?exam=cism#/practice">Practise all ${exam.name} domains in the app</a>, free with a dashboard and spaced repetition.</p>
       </section>
     </main>`;
@@ -534,6 +536,103 @@ export function dailyPage(filename, html, dayNumbers) {
     head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
     linkedData: jsonLdScript(breadcrumbLd(trail)),
     scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../js/daily-bridge.js"></script>\n  <script type="module" src="../js/daily-quiz.js"></script>\n  <script type="module" src="../js/daily-subscribe.js"></script>`
+  });
+}
+
+// daily/<exam>/: today's DAILY_COUNT questions for one exam. The page has the exam's id order
+// (ids only, like data/index/) and one sample already shown on the compare pages; js/daily-quiz.js
+// works out today's ids (js/daily-pick.js) and loads each question with get_question(), so the bank
+// stays private. Question 1 is the one in that morning's daily email.
+export function dailyExamPage(exam, questions) {
+  const order = dailyOrder(questions);
+  const sample = sampleQuestion(exam);
+  const url = `/daily/${exam.id}/`;
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../../', absolute: `${SITE}/` },
+    { name: 'Daily quiz', href: '../', absolute: `${SITE}/daily/` },
+    { name: exam.name, href: null, absolute: `${SITE}${url}` }
+  ];
+  const data = { exam: exam.id, examName: exam.name, bank: exam.publicBank, order };
+  const sampleHtml = sample ? `
+        <details class="d-preview">
+          <summary>Try a sample ${esc(exam.name)} question</summary>
+          <div class="d-preview-list"><p>${esc(sample.stem)}</p><ol type="A">${sample.options.map((o) => `<li>${esc(o)}</li>`).join('')}</ol>
+          <p><strong>Answer: ${LETTERS[sample.answer]}.</strong> ${esc(sample.explanation || '')}</p></div>
+        </details>` : '';
+  const body = `
+    <main class="daily" id="daily">
+      ${crumbs(trail)}
+      <section class="d-hero" id="d-hero">
+        <p class="d-kicker"><span class="d-dot" aria-hidden="true"></span>${esc(exam.name)} daily · <span data-today>today</span></p>
+        <h1>Today’s ${DAILY_COUNT} ${esc(exam.name)} questions</h1>
+        <p class="lede">A new set every day at midnight Amsterdam time, from every ${esc(exam.name)} domain. Pick an answer and see straight away why it’s right, the trap in the wrong ones and a hook to remember it. About ${Math.round(DAILY_COUNT * 0.75)} minutes.</p>
+        <ul class="d-stats" id="d-stats" aria-label="Your daily progress">
+          <li><strong data-stat="streak">0</strong><span>day streak</span></li>
+          <li><strong data-stat="points">0</strong><span>points</span></li>
+          <li><strong data-stat="done">0</strong><span>days done</span></li>
+        </ul>
+        <div class="actions">
+          <button class="btn d-start" type="button" data-act="start" disabled>Loading today’s questions…</button>
+          <a class="btn quiet" href="../../?exam=${exam.id}#/account">Get one by email</a>
+        </div>
+        <p class="d-note" data-load-error hidden></p>
+        <noscript><p class="d-note">The quiz needs JavaScript. You can also <a href="../../?exam=${exam.id}#/practice">practise ${esc(exam.name)} in the app</a>.</p></noscript>
+      </section>
+      <section class="d-stage" id="d-stage" hidden aria-live="polite"></section>
+      <section class="d-more" id="d-more">${sampleHtml}
+        <h2>${esc(exam.title)}</h2>
+        <p>The exam: ${esc(exam.format)}. Today’s set comes from ${order.length.toLocaleString('en-US')} original practice questions across ${exam.domains.length} domains:</p>
+        <ul>${exam.domains.map((d) => `<li>Domain ${d.id}: ${esc(d.name)} (${pct(d.weight)})</li>`).join('')}</ul>
+        <p>Want more than ${DAILY_COUNT}? <a href="../../?exam=${exam.id}#/practice">Practise all ${esc(exam.name)} domains in the app</a>, free with a dashboard and spaced repetition. <a href="../../${exam.id}/">${esc(exam.name)} topics and study guide</a>.</p>
+        <p><a href="../">Daily quizzes for other exams</a></p>
+      </section>
+    </main>`;
+  return page({
+    title: `${exam.name} daily quiz: ${DAILY_COUNT} free practice questions a day | SecurityCertPrep`,
+    description: `Free ${exam.name} daily quiz: ${DAILY_COUNT} new exam-style questions every day with instant feedback, the trap behind each wrong answer and a memory hook. Original questions, not exam dumps.`,
+    url,
+    depth: 2,
+    exam,
+    body,
+    head: `\n  <link rel="stylesheet" href="../../css/daily.css" />`,
+    linkedData: jsonLdScript(breadcrumbLd(trail)),
+    scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../../js/daily-bridge.js"></script>\n  <script type="module" src="../../js/daily-quiz.js"></script>`
+  });
+}
+
+// daily/: one link per exam's daily quiz.
+export function dailyHub(lastDay) {
+  const cism = EXAMS.find((e) => e.id === 'cism');
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'Daily quiz', href: null, absolute: `${SITE}/daily/` }
+  ];
+  const orgs = [...new Set(EXAMS.map((e) => e.org))];
+  const groups = orgs.map((org) => `
+        <h2>${esc(org)}</h2>
+        <ul class="d-exams">${EXAMS.filter((e) => e.org === org).map((e) => `<li><a href="${e.id}/"><strong>${esc(e.name)}</strong><span>${esc(e.title)}</span></a></li>`).join('')}</ul>`).join('');
+  const body = `
+    <main class="daily" id="daily">
+      ${crumbs(trail)}
+      <section class="d-hero">
+        <p class="d-kicker"><span class="d-dot" aria-hidden="true"></span>Daily quiz</p>
+        <h1>${DAILY_COUNT} free questions a day, for ${EXAMS.length} security exams</h1>
+        <p class="lede">Pick your exam. Each day brings a new set with instant feedback, the trap in the wrong answers and a memory hook. Want one in your inbox each morning? Turn on the daily email on your Account page.</p>
+      </section>
+      <section class="d-more">${groups}
+        ${lastDay ? `<p>The first ${lastDay} CISM sets stay up: <a href="day-1.html">CISM day 1</a> to <a href="day-${lastDay}.html">day ${lastDay}</a>.</p>` : ''}
+      </section>
+    </main>`;
+  return page({
+    title: 'Daily practice quiz for CISM, CISA, CISSP, Security+ and more | SecurityCertPrep',
+    description: `A free daily quiz for ${EXAMS.length} security certifications: ${DAILY_COUNT} new original practice questions every day with instant feedback.`,
+    url: '/daily/',
+    depth: 1,
+    exam: cism,
+    disclaimer: 'ISACA, ISC2 or CompTIA. Exam names are trademarks of their owners.',
+    body,
+    head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
+    linkedData: jsonLdScript(breadcrumbLd(trail))
   });
 }
 
@@ -852,9 +951,13 @@ export function build() {
     urls.push({ url: `/daily/${name}`, source: `daily/${name}` });
   }
   if (dayFiles.length) {
-    const redirect = dailyRedirect(dayFiles[dayFiles.length - 1]);
-    files.set('daily/today.html', redirect);
-    files.set('daily/index.html', redirect);
+    files.set('daily/today.html', dailyRedirect('cism/'));
+    files.set('daily/index.html', dailyHub(dayNumbers[dayNumbers.length - 1]));
+    urls.push({ url: '/daily/', source: 'scripts/build-pages.mjs' });
+    for (const exam of EXAMS) {
+      files.set(`daily/${exam.id}/index.html`, dailyExamPage(exam, JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || []));
+      urls.push({ url: `/daily/${exam.id}/`, source: 'scripts/build-pages.mjs' });
+    }
     files.set('daily/confirm.html', emailPage('confirm'));
     files.set('daily/unsubscribe.html', emailPage('unsubscribe'));
     files.set('daily/answer.html', answerPage());

@@ -99,13 +99,10 @@ test('daily pages are static HTML with absolute canonicals', () => {
     .filter((name) => /^daily\/day-\d+\.html$/.test(name))
     .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
   assert.ok(dayNames.includes('daily/day-6.html'));
-  const latest = dayNames.at(-1);
   const escapePath = (name) => name.replace(/[.]/g, '\\.');
-  const today = files.get('daily/today.html');
-  assert.match(today, new RegExp(`<link rel="canonical" href="https://securitycertprep\\.com/${escapePath(latest)}" />`));
-  assert.equal(today, files.get('daily/index.html'));
+  assert.match(files.get('daily/today.html'), /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/cism\/" \/>/);
+  assert.match(files.get('daily/day-1.html'), /href="cism\/">today’s 10 CISM questions/, 'old sets point to the daily');
   assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/today\.html/);
-  assert.doesNotMatch(files.get('sitemap.xml'), /\/daily\/index\.html/);
   for (const name of dayNames) {
     assert.match(files.get('sitemap.xml'), new RegExp(`/${escapePath(name)}`));
     assert.match(
@@ -113,6 +110,27 @@ test('daily pages are static HTML with absolute canonicals', () => {
       new RegExp(`<link rel="canonical" href="https://securitycertprep\\.com/${escapePath(name)}" />`)
     );
   }
+});
+
+test('every exam has a daily quiz page that loads today\'s questions without publishing the bank', () => {
+  const files = build();
+  const hub = files.get('daily/index.html');
+  assert.match(hub, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/" \/>/);
+  for (const exam of EXAMS) {
+    assert.match(hub, new RegExp(`href="${exam.id}/"`), exam.id);
+    const html = files.get(`daily/${exam.id}/index.html`);
+    assert.ok(html, exam.id);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://securitycertprep\\.com/daily/${exam.id}/" />`));
+    assert.match(files.get('sitemap.xml'), new RegExp(`/daily/${exam.id}/<`));
+    const data = JSON.parse(html.match(/id="daily-data">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data.exam, exam.id);
+    assert.equal(data.bank, exam.publicBank);
+    assert.ok(data.order.length > 100 && data.order.every((id) => typeof id === 'string'));
+    assert.equal(data.questions, undefined, 'only ids, no question text');
+    assert.equal((html.match(/<ol type="A">/g) || []).length <= 1, true, 'at most the one sample');
+    assert.match(html, /src="\.\.\/\.\.\/js\/daily-quiz\.js"/);
+  }
+  assert.match(files.get('daily/day-1.html'), /Not affiliated with or endorsed by ISACA/);
 });
 
 test('the homepage links to every exam hub and the daily quiz in the raw HTML', () => {
