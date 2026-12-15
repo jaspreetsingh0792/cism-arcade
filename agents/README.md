@@ -4,7 +4,7 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 
 ## Rules every agent follows
 
-1. **Nothing reaches users without the owner.** Agents never merge, publish, post in communities, email users, spend money or change prices. They open a pull request or an issue labelled `decision`.
+1. **Nothing reaches users without the owner.** Agents never merge, publish, post in communities, email users, spend money or change prices. They open a pull request or an issue labelled `decision`. The one thing that posts is the `social.yml` workflow (a plain script, not an agent): it posts a brand post to the SecurityCertPrep Bluesky and X accounts only after the owner adds the `approved` label to that post's issue.
 2. **Original content only.** No questions or text from ISACA or ISC2 materials (QAE, Review Manual, Official Practice Tests, CBK), commercial courses, exam dumps, or Telegram/WhatsApp groups that repost them. An item that looks like a near-copy is dropped.
 3. **No secrets.** Agents never see the Supabase `service_role` key, payment keys or user emails. They work only with the repo and public web pages.
 4. **Facts are sourced.** Market and competitor numbers carry a link to the page they came from. A number that can't be found is written as unknown, never estimated without saying so.
@@ -19,6 +19,8 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 | Question writer (CISSP, CISA, CISM) | [question-writer.md](question-writer.md) | Tuesdays, 05:00 UTC | One pull request per exam with 10 new questions |
 | Question reviewer | [reviewer.md](reviewer.md) | Same run, after the writer | A review table in the pull request description |
 | Community | [community.md](community.md) | Mondays, 06:00 UTC | `marketing/drafts/YYYY-Www.md` in a pull request; the owner posts by hand |
+| Thread scout | [scout.md](scout.md) | Daily, 05:30 UTC | A `Thread drafts YYYY-MM-DD` issue (label `marketing-queue`) with up to 5 reply drafts; the owner posts by hand |
+| Social posts (script, not an agent) | `scripts/social-post.mjs` | Daily, 06:45 UTC | A `social-post` issue with today's question post; posted to Bluesky and X when the owner adds `approved` |
 | Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Mondays, 07:00 UTC | A "Weekly brief" issue listing what needs a decision |
 | Factory | [factory.md](factory.md) | When the owner opens an issue, adds the `factory` label, or runs the workflow with an issue number | A pull request that does the requested work. The owner merges. |
 

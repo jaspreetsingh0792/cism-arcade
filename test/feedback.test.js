@@ -85,3 +85,28 @@ test('daily and answer pages link to a report for their question', async () => {
   assert.match(answerView(cisa, q, 'C', 'https://x/daily/answer.html?exam=cisa&id=cisa-d1-001'), /href="\.\.\/\?exam=cisa#\/feedback\?report=cisa-d1-001">Report this question/);
   assert.match(read('js/daily-quiz.js'), /#\/feedback\?report=\$\{encodeURIComponent\(LIVE \? q\.bankId : `daily-day-\$\{DAY\}-q\$\{state\.ix \+ 1\}`\)\}/);
 });
+
+test('brand posts fit X and Bluesky, carry a link facet, and only post after owner approval', async () => {
+  const { postText, fits, textFromIssue, blueskyFacets, oauthHeader, publish, MARKER } = await import('../scripts/social-post.mjs');
+  const exam = EXAMS.find((e) => e.id === 'cissp');
+  const long = { stem: 'Which of the following '.repeat(30) + 'is BEST?', options: ['One', 'Two', 'Three', 'Four'], answer: 1 };
+  const short = { stem: 'Which control is detective?', options: ['Firewall', 'Log review', 'Fence', 'Policy'], answer: 1 };
+  for (const q of [long, short]) {
+    const text = postText(exam, q);
+    assert.ok(fits(text), text);
+    assert.match(text, /https:\/\/securitycertprep\.com\/daily\/cissp\/$/);
+  }
+  assert.match(postText(exam, short), /B\) Log review/, 'options when they fit');
+  assert.equal(textFromIssue(`Hello é https://x.y/z\n\n${MARKER}\n\nnotes`), 'Hello é https://x.y/z');
+  const [facet] = blueskyFacets('é https://x.y/z');
+  assert.deepEqual(facet.index, { byteStart: 3, byteEnd: 16 });
+  assert.match(oauthHeader('POST', 'https://api.x.com/2/tweets', { X_API_KEY: 'k', X_API_SECRET: 's', X_ACCESS_TOKEN: 't', X_ACCESS_SECRET: 'a' }, 'n', '1'), /^OAuth oauth_consumer_key="k", oauth_nonce="n", oauth_signature="[^"]+", oauth_signature_method="HMAC-SHA1"/);
+  assert.equal(await publish('hi https://securitycertprep.com', {}), '- Bluesky: skipped (secrets not set)\n- X: skipped (secrets not set)');
+  const wf = read('.github/workflows/social.yml');
+  assert.match(wf, /github\.event\.label\.name == 'approved'/);
+  assert.match(wf, /github\.event\.sender\.login == github\.repository_owner/);
+  assert.match(wf, /ISSUE_BODY: \$\{\{ github\.event\.issue\.body \}\}/, 'issue text reaches the shell as an env var, not inline');
+  assert.doesNotMatch(wf.replace(/ISSUE_BODY: .*/, ''), /\$\{\{ github\.event\.issue\.body/);
+  const scout = read('.github/workflows/agent-scout.yml');
+  assert.doesNotMatch(scout, /gh issue comment|gh pr merge|git push/);
+});
