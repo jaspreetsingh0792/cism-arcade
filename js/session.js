@@ -9,6 +9,7 @@ export function createSession({ mode, questions, label, allottedMs = null, now =
     index: 0,
     phase: questions.length ? 'ask' : 'summary',
     selected: null,
+    confidence: null,
     selections: [],
     qStarted: now,
     startedAt: now,
@@ -35,7 +36,7 @@ export function selectOption(session, choice) {
   const selections = session.selections.includes(choiceIndex)
     ? session.selections
     : session.selections.concat(choiceIndex);
-  return { ...session, selected: choiceIndex, selections };
+  return { ...session, selected: choiceIndex, selections, confidence: choiceIndex === session.selected ? session.confidence : null };
 }
 
 function attemptFrom(session, question, { choice, skipped, timeMs, now }) {
@@ -50,6 +51,7 @@ function attemptFrom(session, question, { choice, skipped, timeMs, now }) {
     timeMs,
     at: new Date(now).toISOString(),
     mode: session.mode,
+    ...(session.confidence && !skipped ? { confidence: session.confidence } : {}),
     domain: question.domain,
     topic: question.topic,
     tags: question.tags || [],
@@ -79,13 +81,14 @@ function commitCurrent(session, now, { forceSkip = false } = {}) {
 function advance(session, now) {
   const nextIndex = session.index + 1;
   if (nextIndex >= session.questions.length) {
-    return { ...session, phase: 'summary', finishedAt: now, selected: null, selections: [] };
+    return { ...session, phase: 'summary', finishedAt: now, selected: null, confidence: null, selections: [] };
   }
   return {
     ...session,
     index: nextIndex,
     phase: 'ask',
     selected: null,
+    confidence: null,
     selections: [],
     qStarted: now
   };
@@ -140,6 +143,7 @@ export function closeMock(session, now = Date.now()) {
       phase: 'summary',
       finishedAt: now,
       selected: null,
+      confidence: null,
       selections: []
     }
   };

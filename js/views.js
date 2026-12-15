@@ -355,6 +355,10 @@ export function viewPractice(model) {
     </section>
     ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
     ${model.questionCount ? '' : `<div class="banner"><p>No ${EXAM.name} questions to practise yet. Import a bank of original questions you have the rights to use.</p><a class="btn small primary" href="#/banks">Import a bank</a></div>`}
+    ${model.plan?.questions.length ? `<div class="banner">
+      <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. Confident mistakes come first, followed by other misses, guesses and due reviews.</p>
+      <button class="btn primary" type="button" data-act="study-plan">Start my plan</button>
+    </div>` : ''}
     <section class="kpis" aria-label="Key metrics">${kpis}</section>
     <section class="section">
       <div class="head-row"><h2>Exam domains</h2><span class="meta">Share of the ${EXAM.name} exam · ${esc(EXAM.outlineNote)}</span></div>
@@ -391,6 +395,12 @@ export function viewMock(model) {
       <div class="stack">
         <button class="btn primary" type="button" data-act="start-mock" data-preset="quick">Quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
         <button class="btn" type="button" data-act="start-mock" data-preset="full">Full mock <span class="btn-meta">${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</span></button>
+      </div>
+      <h2>Unseen questions</h2>
+      <p class="meta">${model.unseen} questions have no recorded attempts. These mocks exclude previous answers and skips. The domain mix may vary as you use the pool.</p>
+      <div class="stack">
+        <button class="btn" type="button" data-act="start-mock" data-preset="unseen" ${model.unseen >= 25 ? '' : 'disabled'}>Unseen quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
+        <button class="btn" type="button" data-act="start-mock" data-preset="unseen-full" ${model.unseen >= EXAM.questions ? '' : 'disabled'}>Unseen full mock <span class="btn-meta">${EXAM.questions} questions · ${clock(EXAM.questions * SEC_PER_QUESTION * 1000)}</span></button>
       </div>
       ${full < EXAM.questions ? `<p class="meta">The full set is shorter than ${EXAM.questions} because your banks have ${model.questionCount} questions. The clock still uses ${pace()} each.</p>` : ''}
     </section>`;
@@ -515,6 +525,14 @@ export function viewSession(session, now, report = null) {
     <div class="q-side">
     ${session.selections.length > 1 && !locked ? '<p class="meta">Answer changed. The first choice and the one you submit are both recorded.</p>' : ''}
     ${!locked && session.mode !== 'mock' ? '<p class="meta q-hint">Pick the best answer, then check it.</p>' : ''}
+    ${!locked && session.selected != null && !['mock','srs'].includes(session.mode) ? `
+      <label class="confidence-picker">How confident are you?
+        <select name="confidence">
+          ${[['','Skip rating'],['guess','Guessing'],['unsure','Somewhat sure'],['sure','Very confident']].map(([value,label]) =>
+            `<option value="${value}" ${session.confidence === value ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        <span class="meta">Optional · Saved in this browser. Guesses return sooner for review.</span>
+      </label>` : ''}
     ${locked ? `<section class="feedback" aria-live="polite">
       <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
       <p class="explain">${esc(question.explanation)}</p>

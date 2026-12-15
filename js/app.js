@@ -7,7 +7,7 @@ import { isPremium } from './premium.js';
 import { dayKey, esc, uid } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
-import { buildQueue, mistakeNotebook, mockAllottedMs, srsQueue } from './queue.js';
+import { buildQueue, mistakeNotebook, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
   closeMock,
@@ -211,10 +211,11 @@ function model() {
   const drillTopics = topicSummary(drillPool);
   if (state.drillTopic) drillPool = drillPool.filter((question) => question.topic === state.drillTopic);
   const delta = migrationDelta();
-  const notebook = mistakeNotebook(active, state.store.attempts.filter(mine));
+  const attempts = state.store.attempts.filter(mine);
+  const notebook = mistakeNotebook(active, attempts);
   return {
     stats: summarize({
-      attempts: state.store.attempts.filter(mine),
+      attempts,
       sessions: state.store.sessions.filter(mine),
       questions: all,
       now: new Date()
@@ -226,6 +227,8 @@ function model() {
     includePrivate: state.includePrivate,
     missed: notebook.length,
     notebook,
+    plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(active, { ...state.store, attempts }, dayKey(new Date())) : null,
+    unseen: state.route === 'mock' ? unseenPool(active, attempts).length : 0,
     due: srsQueue(all, state.store, Date.now(), 0).length,
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
@@ -838,9 +841,18 @@ function onClick(event) {
       domain: button.dataset.domain || '',
       limit: mode === 'drill' ? 10 : (mode === 'srs' ? 10 : undefined)
     });
+  } else if (act === 'study-plan') {
+    const { questions } = model().plan;
+    if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
   } else if (act === 'start-mock') {
     readInclude();
     const pool = catalog(state.includePrivate);
+    if (button.dataset.preset === 'unseen' || button.dataset.preset === 'unseen-full') {
+      const questions = unseenPool(pool, state.store.attempts.filter(mine));
+      const limit = button.dataset.preset === 'unseen' ? 25 : EXAM_QUESTIONS;
+      if (questions.length >= limit) begin('mock', { questions, limit, label: 'Unseen mock' });
+      return;
+    }
     const full = button.dataset.preset === 'full';
     const count = Math.min(full ? EXAM_QUESTIONS : 25, pool.length);
     begin('mock', { limit: count, label: full ? 'Full mock' : 'Quick mock' });
@@ -1076,6 +1088,11 @@ async function wipeCloud() {
 
 function onChange(event) {
   const target = event.target;
+  if (target.name === 'confidence' && state.session?.phase === 'ask') {
+    state.session.confidence = target.value || null;
+    saveLive();
+    return;
+  }
   if (target.id === 'exam-select') {
     if (mockLive() || !examById(target.value)) return;
     try { localStorage.setItem(EXAM_KEY, target.value); } catch {}

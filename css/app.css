@@ -953,3 +953,4 @@ html.js #app > .crawl { display: none; }
 .report-title { margin: 0; font-weight: 600; }
 .report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .report-done { margin-top: 14px; }
+.confidence-picker { display: grid; gap: 6px; margin-block: 12px; }

@@ -86,7 +86,7 @@ export function scheduleAttempt(store, attempt, grade, now = Date.now()) {
   let resolved = grade;
   if (!resolved) {
     if (attempt.mode === 'srs') return store;
-    resolved = attempt.correct ? 'good' : 'again';
+    resolved = attempt.correct && attempt.confidence !== 'guess' ? 'good' : 'again';
   }
   const key = cardKey(attempt.bank, attempt.questionId);
   return withSrs(store, key, reviewCard(store.srs[key], resolved, now));
@@ -116,8 +116,11 @@ export function mergeStores(remote, local) {
     const current = srs[key];
     if (!current || String(card.updatedAt || '') >= String(current.updatedAt || '')) srs[key] = card;
   }
+  // Confidence stays on this device when the cloud returns the same attempt.
+  const ratings = new Map(localStore.attempts.filter(a => a.confidence).map(a => [a.id, a.confidence]));
   return normalizeStore({
-    attempts: unionById(remoteStore.attempts, localStore.attempts),
+    attempts: unionById(remoteStore.attempts, localStore.attempts).map(a =>
+      ratings.has(a.id) ? { ...a, confidence: ratings.get(a.id) } : a),
     sessions: unionById(remoteStore.sessions, localStore.sessions),
     banks: unionById(remoteStore.banks, localStore.banks),
     srs,
