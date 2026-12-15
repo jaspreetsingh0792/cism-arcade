@@ -45,3 +45,13 @@ test('Feedback is in the menu and the footers', () => {
   assert.match(read('scripts/build-pages.mjs'), /href="\$\{up\}#\/feedback">Feedback</);
   assert.match(read('privacy.html'), /<h2>Feedback<\/h2>/);
 });
+
+test('new feedback is emailed to hello@ and the alert stays private', () => {
+  const sql = read('supabase/migrations/009_feedback_alert.sql');
+  assert.match(sql, /perform notify_feedback\(saved\)/);
+  assert.match(sql, /'to', jsonb_build_array\(jsonb_build_object\('email', 'hello@securitycertprep\.com'\)\)/);
+  assert.match(sql, /revoke all on function public\.notify_feedback\(public\.feedback\) from public, anon, authenticated/);
+  assert.match(sql, /exception when others then/, 'a failed email must not lose the feedback');
+  assert.match(sql, /if hits > 5 then/, 'the rate limit from 008 is kept');
+  assert.match(read('privacy.html'), /emailed to our own inbox through Brevo/);
+});
