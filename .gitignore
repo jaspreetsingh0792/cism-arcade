@@ -38,3 +38,4 @@ test-results/
 /.banks/
 /daily/confirm.html
 /daily/unsubscribe.html
+/daily/*/

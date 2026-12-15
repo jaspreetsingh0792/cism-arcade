@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { amsterdamHour, dayNumber, emailFor, loadBanks, questionFor } from '../scripts/daily-email.mjs';
 import { EXAMS } from '../js/domains.js';
+import { dailyOrder, dailyPick } from '../js/daily-pick.js';
 import { build } from '../scripts/build-pages.mjs';
 
 const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -23,6 +24,7 @@ test('the daily email has one question per chosen exam, with an answer link per 
   assert.match(mail.text, /Unsubscribe: https:\/\/securitycertprep\.com\/daily\/unsubscribe\.html\?t=/);
   assert.match(mail.html, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
   assert.doesNotMatch(mail.html, /Jaspreet/);
+  assert.match(mail.html, /daily\/cisa\/\?utm_source=email/, "links to that exam's daily quiz");
   const one = emailFor([items[1]], 't', 5);
   assert.match(one.subject, /^CISA daily: /);
   assert.match(one.html, /CISA daily&nbsp;&middot;&nbsp;Day 5/);
@@ -31,8 +33,10 @@ test('the daily email has one question per chosen exam, with an answer link per 
 test('each exam gets the same question for everyone on a day, and no repeat until the bank is used up', () => {
   const bank = fakeBank('cisa', 30);
   assert.equal(questionFor(bank, 3).id, questionFor(bank, 3).id);
-  const seen = new Set(Array.from({ length: 30 }, (_, i) => questionFor(bank, i + 1).id));
-  assert.equal(seen.size, 30);
+  const order = dailyOrder(bank.questions);
+  const seen = new Set([1, 2, 3].flatMap((day) => dailyPick(order, day)));
+  assert.equal(seen.size, 30, '10 a day, no repeat until the bank is used up');
+  for (const day of [1, 2, 9]) assert.equal(questionFor(bank, day).id, dailyPick(order, day)[0], "the email's question is question 1 of that day's quiz");
   assert.equal(dayNumber(new Date('2026-12-16T08:00:00Z')), 1);
   assert.equal(dayNumber(new Date('2026-12-16T23:30:00Z')), 2, 'counts days in Amsterdam time');
   assert.deepEqual([...loadBanks(['nope']).keys()], []);
