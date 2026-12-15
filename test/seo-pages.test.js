@@ -52,6 +52,7 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
   const urls = new Set(locs(sitemap));
   for (const [name, html] of files) {
     if (!/^[a-z0-9]+\/(?!index\.html$)[a-z0-9-]+\.html$/.test(name)) continue;
+    if (name.startsWith('daily/')) continue;
     const articles = (html.match(/<article class="q"/g) || []).length;
     const url = `${SITE}/${name}`;
     if (html.includes('http-equiv="refresh"')) {
@@ -84,9 +85,15 @@ test('daily pages are static HTML with absolute canonicals', () => {
   const files = build();
   const day = files.get('daily/day-1.html');
   assert.match(day, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/day-1\.html" \/>/);
-  assert.match(day, /id="daily-static"/);
-  assert.match(day, /A newly appointed CISO finds that business units do not follow security policies consistently/);
-  assert.match(day, /Show the answer/);
+  assert.match(day, /<h1>Day 1: 5 manager-level questions<\/h1>/);
+  assert.match(day, /A newly appointed CISO finds that business units do not follow security policies consistently/, 'questions readable without JS');
+  assert.match(day, /<script type="application\/json" id="daily-data">/);
+  assert.match(day, /src="\.\.\/js\/daily-quiz\.js"/);
+  assert.match(day, /href="\.\.\/css\/daily\.css"/);
+  assert.doesNotMatch(day, /Back to the Arcade|#12081F/, 'old arcade page is gone');
+  const data = JSON.parse(day.match(/id="daily-data">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.day, 1);
+  assert.ok(data.questions.every((q) => q.bankId === null || /^d1-\d{3}$/.test(q.bankId)));
   assert.match(day, /Not affiliated with or endorsed by ISACA/);
   const dayNames = [...files.keys()]
     .filter((name) => /^daily\/day-\d+\.html$/.test(name))
@@ -159,4 +166,13 @@ test('the CISM vs CISA vs CISSP guide is built, sourced, disclaimed and in the s
   for (const id of ['cism', 'cisa', 'cissp']) {
     assert.match(files.get(id + '/index.html'), /href="\.\.\/compare\/cism-vs-cisa-vs-cissp\.html"/);
   }
+});
+
+test('building a daily page twice gives the same page (the build writes over its source)', async () => {
+  const { dailyPage } = await import('../scripts/build-pages.mjs');
+  const fs = await import('node:fs');
+  const source = fs.readFileSync(new URL('../daily/day-9.html', import.meta.url), 'utf8');
+  const days = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const once = dailyPage('day-9.html', source, days);
+  assert.equal(dailyPage('day-9.html', once, days), once);
 });
