@@ -89,3 +89,26 @@ export function countDue(questions, store, now = Date.now()) {
 export function countMissed(questions, attempts) {
   return missedQueue(questions, attempts).length;
 }
+
+export function unseenPool(questions, attempts) {
+  const seen = new Set(attempts.map(a => `${a.bank}:${a.questionId}`));
+  return questions.filter(q => !seen.has(`${q.bank}:${q.id}`));
+}
+
+export function studyPlan(questions, store, seed, now = Date.now()) {
+  const latest = latestAttemptMap(store.attempts);
+  const groups = [[], [], [], [], []];
+  for (const q of seededShuffle(questions, seed)) {
+    const key = `${q.bank}:${q.id}`;
+    const a = latest.get(key);
+    if (!a) groups[4].push(q);
+    else if (!a.correct) groups[a.confidence === 'sure' ? 0 : 1].push(q);
+    else if (a.confidence === 'guess') groups[2].push(q);
+    else if (store.srs[key]?.due <= now) groups[3].push(q);
+  }
+  const fresh = groups.pop();
+  const review = groups.flat();
+  // Reserve room for new material when both pools have enough questions.
+  const n = Math.min(review.length, Math.max(5, 10 - fresh.length));
+  return { questions: review.slice(0, n).concat(fresh.slice(0, 10 - n)), review: n };
+}
