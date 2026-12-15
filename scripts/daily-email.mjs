@@ -29,43 +29,83 @@ export function amsterdamHour(now = new Date()) {
   return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hour12: false }).format(now));
 }
 
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+// The shared look of SecurityCertPrep emails: logo, white card with a blue hero, small footer.
+// supabase/migrations/005_daily_email.sql builds the confirmation email with the same markup.
+export function layout({ title, preheader, badge, heading, sub = '', body, footer }) {
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="color-scheme" content="light only" /><title>${esc(title)}</title></head>
+<body style="margin:0;padding:0;background:#eef1f4;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f4"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
+  <tr><td align="center" style="padding:0 0 20px">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="padding-right:10px"><img src="${SITE}/assets/logo-120.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px" /></td>
+      <td style="font-family:${FONT};font-size:19px;font-weight:800;letter-spacing:-0.01em;color:#14191e">SecurityCertPrep</td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="background:#ffffff;border-radius:20px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td style="padding:12px 12px 0">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1a3fa8;background-image:linear-gradient(135deg,#14191e 0%,#1d3a8f 55%,#2457d6 100%);border-radius:14px">
+          <tr><td align="center" style="padding:36px 28px 34px;font-family:${FONT}">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:rgba(95,212,151,0.16);border:1px solid rgba(95,212,151,0.5);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:#7fe0ad;letter-spacing:0.02em">${badge}</td>
+            </tr></table>
+            <h1 style="margin:18px 0 0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-0.01em;color:#ffffff">${heading}</h1>${sub ? `
+            <p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:#c7d6ff">${sub}</p>` : ''}
+          </td></tr>
+        </table>
+      </td></tr>
+      <tr><td style="padding:30px 36px 34px;font-family:${FONT};color:#333c44">${body}
+      </td></tr>
+    </table>
+  </td></tr>
+  <tr><td align="center" style="padding:24px 24px 0;font-family:${FONT};font-size:12px;line-height:1.6;color:#7a848c">${footer}</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+
+export function button(href, label) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+          <td align="center" style="background:#2457d6;border-radius:12px"><a href="${href}" style="display:inline-block;padding:15px 34px;font-family:${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:12px">${label}</a></td>
+        </tr></table>`;
+}
+
 export function emailFor({ day, cards }, token) {
   const q = cards[0];
   const link = (extra = '') => `${SITE}/daily/day-${day}.html?utm_source=email&utm_medium=daily&utm_campaign=day-${day}${extra}`;
   const unsubscribe = `${SITE}/daily/unsubscribe.html?t=${token}`;
   const topics = [...new Set(cards.map((c) => c.t))].join(', ');
   const options = q.choices.map((text, i) => `
-        <tr><td style="padding:0 0 10px">
-          <a href="${link(`&pick=${LETTERS[i]}`)}" style="display:block;padding:14px 16px;border:1px solid #d5dbe0;border-radius:12px;color:#14191e;text-decoration:none;font-size:16px;line-height:1.45;background:#ffffff">
-            <strong style="display:inline-block;width:26px;color:#2457d6">${LETTERS[i]}</strong>${esc(text)}
-          </a>
-        </td></tr>`).join('');
-  const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>CISM daily, day ${day}</title></head>
-<body style="margin:0;padding:0;background:#f3f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#14191e">
-  <div style="display:none;max-height:0;overflow:hidden">${esc(q.q)}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f7"><tr><td align="center" style="padding:24px 12px">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-      <tr><td style="padding:0 4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2457d6">CISM daily · Day ${day}</td></tr>
-      <tr><td style="background:#ffffff;border:1px solid #e3e7ea;border-top:4px solid #2457d6;border-radius:16px;padding:24px">
-        <p style="margin:0 0 6px;font-size:13px;color:#5a646d">${esc(q.t)}${q.k ? ` · ${esc(q.k)}` : ''}</p>
-        <h1 style="margin:0 0 18px;font-size:20px;line-height:1.4">${esc(q.q)}</h1>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${options}
+          <tr><td style="padding:0 0 10px">
+            <a href="${link(`&pick=${LETTERS[i]}`)}" style="display:block;border:1px solid #d5dbe0;border-radius:12px;background:#ffffff;text-decoration:none">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="44" valign="top" style="padding:13px 0 13px 14px"><div style="width:30px;height:30px;border-radius:999px;background:#e8eefc;color:#2457d6;font-family:${FONT};font-size:14px;font-weight:800;line-height:30px;text-align:center">${LETTERS[i]}</div></td>
+                <td valign="middle" style="padding:13px 16px 13px 4px;font-family:${FONT};font-size:15px;line-height:1.45;color:#14191e">${esc(text)}</td>
+              </tr></table>
+            </a>
+          </td></tr>`).join('');
+  const html = layout({
+    title: `CISM daily, day ${day}`,
+    preheader: q.q,
+    badge: `CISM daily&nbsp;&middot;&nbsp;Day ${day}`,
+    heading: esc(q.q),
+    sub: `${esc(q.t)}${q.k ? ` &middot; ${esc(q.k)}` : ''}`,
+    body: `
+        <p style="margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2457d6">Tap your answer</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options}
         </table>
-        <p style="margin:6px 0 0;font-size:14px;color:#5a646d">Tap an answer to see if you’re right, the trap and a memory hook.</p>
-      </td></tr>
-      <tr><td style="padding:20px 4px 0;font-size:15px;line-height:1.5">
-        Then ${cards.length - 1} more on ${esc(topics)}.<br />
-        <a href="${link()}" style="display:inline-block;margin-top:12px;background:#2457d6;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px">Start all ${cards.length}</a>
-      </td></tr>
-      <tr><td style="padding:28px 4px 0;font-size:12px;line-height:1.6;color:#5a646d">
-        You get this because you subscribed to the daily CISM question on securitycertprep.com.
-        <a href="${unsubscribe}" style="color:#5a646d">Unsubscribe</a>.<br />
-        Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions are original writing, not exam items.
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#5a646d">You’ll see if you’re right, the trap in the wrong options and a memory hook.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 24px;border-top:1px solid #e3e7eb"><tr><td style="font-size:0;line-height:0">&nbsp;</td></tr></table>
+        <p style="margin:0 0 18px;font-size:16px;line-height:1.55;text-align:center">Then <strong style="color:#14191e">${cards.length - 1} more</strong> on ${esc(topics)}.</p>
+        ${button(link(), `Start all ${cards.length} &rarr;`)}`,
+    footer: `You get this because you subscribed to the daily CISM question on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. <a href="${unsubscribe}" style="color:#5a646d">Unsubscribe</a>.<br />
+    Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions are original writing, not exam items.`
+  });
   const text = `CISM daily, day ${day}\n\n${q.q}\n\n${q.choices.map((c, i) => `${LETTERS[i]}. ${c}\n${link(`&pick=${LETTERS[i]}`)}`).join('\n\n')}\n\nAll ${cards.length}: ${link()}\n\nUnsubscribe: ${unsubscribe}`;
   return { subject: `CISM day ${day}: ${q.q.length > 70 ? `${q.q.slice(0, 67)}…` : q.q}`, html, text, unsubscribe };
 }
