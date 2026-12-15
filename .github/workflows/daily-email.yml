@@ -1,6 +1,6 @@
 name: Daily email
 
-# Emails the newest CISM daily set to confirmed subscribers at 07:00 Amsterdam time.
+# Emails each confirmed subscriber one question per exam they picked, at 07:00 Amsterdam time.
 # Two UTC times cover summer and winter time; the script sends at 07:00 or later
 # Amsterdam time, and each subscriber gets each day only once.
 on:
@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/banks
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

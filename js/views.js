@@ -767,16 +767,21 @@ function emailForm(mode, enabled) {
     </form>`;
 }
 
-// The daily email is off unless the user turns it on here. null means the switch could not be loaded.
-function dailyEmailPanel(status) {
-  if (status !== 'on' && status !== 'off' && status !== 'busy') return '';
-  const on = status === 'on';
+// The daily email is off unless the user turns it on here, one exam at a time.
+// exams: the exams the user gets (array), 'busy' while saving, null when the switch could not load.
+function dailyEmailPanel(exams, exam) {
+  if (!exam || (exams !== 'busy' && !Array.isArray(exams))) return '';
+  const busy = exams === 'busy';
+  const list = Array.isArray(exams) ? exams : [];
+  const on = list.includes(exam.id);
+  const others = EXAMS.filter((e) => e.id !== exam.id && list.includes(e.id)).map((e) => e.name);
+  const also = others.length ? ` You also get ${others.join(', ')}.` : '';
   return `<div class="panel daily-email">
-        <h2>Daily CISM question by email</h2>
+        <h2>Daily ${esc(exam.name)} question by email</h2>
         <p>${on
-          ? 'On. One question arrives every morning at 07:00 Amsterdam time. Turn it off here, or use the unsubscribe link in any email.'
-          : 'Off. Turn it on to get one CISM question every morning at 07:00 Amsterdam time, sent to the email you sign in with. You can turn it off any time.'}</p>
-        <button class="btn${on ? '' : ' primary'}" type="button" data-act="daily-email" data-on="${on ? '0' : '1'}"${status === 'busy' ? ' disabled' : ''}>${status === 'busy' ? 'Saving…' : on ? 'Turn off daily email' : 'Turn on daily email'}</button>
+          ? `On. One ${esc(exam.name)} question arrives every morning at 07:00 Amsterdam time.${esc(also)} Turn it off here, or use the unsubscribe link in any email.`
+          : `Off. Turn it on to get one ${esc(exam.name)} question every morning at 07:00 Amsterdam time, sent to the email you sign in with.${esc(also)} Pick another exam at the top to add it too.`}</p>
+        <button class="btn${on ? '' : ' primary'}" type="button" data-act="daily-email" data-on="${on ? '0' : '1'}"${busy ? ' disabled' : ''}>${busy ? 'Saving…' : on ? `Turn off daily ${esc(exam.name)} email` : `Turn on daily ${esc(exam.name)} email`}</button>
       </div>`;
 }
 
@@ -836,7 +841,7 @@ export function viewAccount(model) {
         <label class="check"><input id="clear-guest" type="checkbox" checked/> Remove the browser-only copy after saving</label>
         <button class="btn primary" type="button" data-act="migrate">Save guest data to this account</button>
       </div>` : ''}
-      ${dailyEmailPanel(model.dailyEmail)}
+      ${dailyEmailPanel(model.dailyEmail, model.exam)}
       <div class="stack">
         <button class="btn" type="button" data-act="sign-out">Sign out</button>
         <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>
