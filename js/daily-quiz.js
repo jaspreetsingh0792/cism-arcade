@@ -262,6 +262,7 @@ function renderResult(s, earned, replay) {
         <p class="d-share-note" hidden></p>
       </div>
     </section>
+    <div class="d-sub-slot"></div>
     <h2 class="d-h">By topic</h2>
     <ul class="d-tbars">${bars}</ul>
     <h2 class="d-h">Review</h2>
@@ -271,6 +272,9 @@ function renderResult(s, earned, replay) {
       ${data.prev ? `<a class="btn quiet" href="day-${data.prev}.html">← Day ${data.prev}</a>` : ''}
       <button class="btn quiet" type="button" data-act="again">Play day ${DAY} again</button>
     </div>`;
+  // Offer the daily email here too (same form as the hero; daily-subscribe.js handles it).
+  const form = document.querySelector('form[data-sub]');
+  if (form) $('.d-sub-slot', stage).appendChild(form);
   stage.scrollIntoView({ block: 'start' });
   animateResult(s, C, pct);
   if (pct >= 80 && !reduced) confetti();
@@ -352,3 +356,12 @@ document.addEventListener('keydown', (event) => {
 });
 
 paintHero();
+
+// From the daily email: ?pick=B answers question 1 straight away.
+const fromEmail = new URLSearchParams(location.search).get('pick');
+if (fromEmail && LETTERS.includes(fromEmail.toUpperCase())) {
+  state.mode = 'intro';
+  start();
+  pick(fromEmail.toUpperCase());
+  history.replaceState(null, '', location.pathname);
+}

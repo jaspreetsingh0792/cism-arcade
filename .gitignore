@@ -36,3 +36,5 @@ test-results/
 /data/questions.json
 /data/exams/
 /.banks/
+/daily/confirm.html
+/daily/unsubscribe.html
