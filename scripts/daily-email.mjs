@@ -145,10 +145,10 @@ export function emailFor(items, token, day) {
         ${single ? '' : hint}
         ${rule}
         ${button(practice(first.exam), `Practise more ${esc(first.exam.name)} &rarr;`)}`,
-    footer: `You get this because you turned on the daily question email on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. Change exams on your <a href="${SITE}/#/account" style="color:#5a646d">Account page</a> or <a href="${unsubscribe}" style="color:#5a646d">unsubscribe</a>.<br />
+    footer: `You get this because you turned on the daily question email on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. Change exams on your <a href="${SITE}/?exam=${first.exam.id}#/account" style="color:#5a646d">Account page</a> or <a href="${unsubscribe}" style="color:#5a646d">unsubscribe</a>.<br />
     Unofficial practice. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA. ${esc(marks)} All questions are original writing, not exam items.`
   });
-  const text = `Daily questions, day ${day}\n\n${items.map(({ exam, q }) => `${exam.name}: ${q.stem}\n\n${q.options.map((c, i) => `${LETTERS[i]}. ${c}\n${answer(exam, q, i)}`).join('\n\n')}`).join('\n\n---\n\n')}\n\nChange exams: ${SITE}/#/account\nUnsubscribe: ${unsubscribe}`;
+  const text = `Daily questions, day ${day}\n\n${items.map(({ exam, q }) => `${exam.name}: ${q.stem}\n\n${q.options.map((c, i) => `${LETTERS[i]}. ${c}\n${answer(exam, q, i)}`).join('\n\n')}`).join('\n\n---\n\n')}\n\nChange exams: ${SITE}/?exam=${first.exam.id}#/account\nUnsubscribe: ${unsubscribe}`;
   const stem = first.q.stem.length > 70 ? `${first.q.stem.slice(0, 67)}…` : first.q.stem;
   return { subject: `${names.join(' + ')} daily: ${stem}`, html, text, unsubscribe };
 }

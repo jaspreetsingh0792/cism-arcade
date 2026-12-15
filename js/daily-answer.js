@@ -39,7 +39,7 @@ export function answerView(exam, q, pick, here) {
     ${feedback}
     <div class="actions">
       <a class="btn d-start" href="../?exam=${encodeURIComponent(exam.id)}#/practice">Practise more ${esc(exam.name)}</a>
-      <a class="btn quiet" href="../#/account">Daily email settings</a>
+      <a class="btn quiet" href="../?exam=${encodeURIComponent(exam.id)}#/account">Daily email settings</a>
     </div>`;
 }
 

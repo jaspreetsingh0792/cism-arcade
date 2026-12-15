@@ -18,6 +18,7 @@ test('the daily email has one question per chosen exam, with an answer link per 
     for (const letter of ['A', 'B', 'C', 'D']) assert.match(mail.html, new RegExp(`answer\\.html\\?exam=${exam.id}&amp;id=${q.id}&amp;pick=${letter}|answer\\.html\\?exam=${exam.id}&id=${q.id}&pick=${letter}`));
   }
   assert.match(mail.subject, /^CISM \+ CISA daily: /);
+  assert.match(mail.html, /\?exam=cism#\/account/, "account link keeps the exam");
   assert.match(mail.html, /unsubscribe\.html\?t=11111111-2222-3333-4444-555555555555/);
   assert.match(mail.text, /Unsubscribe: https:\/\/securitycertprep\.com\/daily\/unsubscribe\.html\?t=/);
   assert.match(mail.html, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
@@ -90,6 +91,7 @@ test('the answer page shows the verdict, the trap and the hook for the pick from
   assert.match(wrong, /The best answer is C/);
   assert.match(wrong, /Trap text/);
   assert.match(wrong, /Practise more CISA/);
+  assert.match(wrong, /href="\.\.\/\?exam=cisa#\/account">Daily email settings/, "settings opens on the same exam");
   assert.match(answerView(examOf('cisa'), q, 'C', 'https://x/daily/answer.html?exam=cisa&id=x'), /✓<\/span> Right\./);
   const open = answerView(examOf('cisa'), q, '', 'https://x/daily/answer.html?exam=cisa&id=x');
   assert.match(open, /href="\/daily\/answer\.html\?exam=cisa&amp;id=x&amp;pick=A"/);
