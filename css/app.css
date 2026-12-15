@@ -945,3 +945,11 @@ html.js #app > .crawl { display: none; }
 
 /* Question loading / error while a session fetches the next question (issue #7) */
 .app-state { min-height: 40vh; display: grid; place-content: center; gap: 1rem; text-align: center; }
+
+/* Report this question (under each session question). */
+.report-link { margin-top: 14px; padding: 6px 0; background: none; border: 0; color: var(--muted); font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.report-link:hover { color: var(--ink); }
+.report-form { margin-top: 16px; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); max-width: 520px; }
+.report-title { margin: 0; font-weight: 600; }
+.report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.report-done { margin-top: 14px; }

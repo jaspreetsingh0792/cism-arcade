@@ -40,7 +40,8 @@ export function answerView(exam, q, pick, here) {
     <div class="actions">
       <a class="btn d-start" href="../?exam=${encodeURIComponent(exam.id)}#/practice">Practise more ${esc(exam.name)}</a>
       <a class="btn quiet" href="../?exam=${encodeURIComponent(exam.id)}#/account">Daily email settings</a>
-    </div>`;
+    </div>
+    <p class="d-report"><a href="../?exam=${encodeURIComponent(exam.id)}#/feedback?report=${encodeURIComponent(q.id)}">Report this question</a></p>`;
 }
 
 async function load() {

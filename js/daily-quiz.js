@@ -107,6 +107,7 @@ function renderQuestion() {
         ${q.x ? `<div class="d-box d-trap"><span>The trap</span>${esc(q.x)}</div>` : ''}
         ${q.m ? `<div class="d-box d-hook"><span>Memory hook</span>${esc(q.m)}</div>` : ''}
         <button class="btn d-next" type="button" data-act="next">${last ? 'See my score' : 'Next question'} <kbd>Enter</kbd></button>
+        <p class="d-report"><a href="../?exam=cism#/feedback?report=daily-day-${DAY}-q${state.ix + 1}">Report this question</a></p>
       </div>` : '<p class="d-hint">Pick the best answer. Keys <kbd>A</kbd>–<kbd>D</kbd> work too.</p>';
   stage.innerHTML = `
     ${progressBar()}
