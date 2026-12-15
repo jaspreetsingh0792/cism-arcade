@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { startAnalytics, trackEvent, trackView } from './umami.js';
-import { connect, configured, redirectTo } from './auth.js';
+import { connect, configured, redirectTo, authReturn, authReturnMessage } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { isPremium } from './premium.js';
@@ -104,6 +104,8 @@ let timer = 0;
 /** Same as index.html's <title>, so the landing keeps it after JS runs. */
 const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | SecurityCertPrep';
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
+// Set when an emailed confirmation, sign-in or reset link brought the visitor here.
+const AUTH_BACK = authReturn(location.href);
 const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
@@ -1102,6 +1104,8 @@ async function boot() {
   state.savedSession = loadLive();
   // Same sign-in label from the first paint, so the landing isn't redrawn when auth loads.
   state.authEnabled = Boolean(configured(CONFIG));
+  // An emailed link lands on the account page, keeping its ?code= for the auth library.
+  if (AUTH_BACK) history.replaceState(null, '', `${location.pathname}${location.search}#/account`);
   state.route = currentRoute();
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
@@ -1112,7 +1116,7 @@ async function boot() {
   // The landing needs neither the question bank nor sign-in: load them on the
   // visitor's first interaction (or after 10 s), and at once if they head into
   // the app (onHash). Keeps the landing's main thread free while it first shows.
-  if (CHOOSE || !APP_ROUTES.has(state.route)) {
+  if (!AUTH_BACK && (CHOOSE || !APP_ROUTES.has(state.route))) {
     const go = () => void ensureLoaded();
     for (const type of ['pointerdown', 'keydown', 'touchstart']) addEventListener(type, go, { once: true, passive: true });
     setTimeout(go, 10000);
@@ -1148,6 +1152,13 @@ async function loadRest() {
     if (conn.enabled) void loadProviders();
     if (conn.enabled) {
       remote = conn;
+      // Token-hash links work in any browser; ?code= links only in the one that asked.
+      let failure = '';
+      if (AUTH_BACK?.tokenHash) {
+        const { error } = await conn.supabase.auth.verifyOtp({ token_hash: AUTH_BACK.tokenHash, type: AUTH_BACK.type });
+        if (error) failure = error.message;
+        else if (AUTH_BACK.type === 'recovery') state.recovery = true;
+      }
       const { data } = await conn.supabase.auth.getSession();
       conn.supabase.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
@@ -1157,6 +1168,14 @@ async function loadRest() {
         void adopt(session);
       });
       if (data.session) await adopt(data.session);
+      if (AUTH_BACK) {
+        history.replaceState(null, '', new URL('#/account', AUTH_BACK.clean).toString());
+        if (data.session) state.accountMessage = state.recovery ? '' : 'You are signed in.';
+        else {
+          state.authMode = 'signin';
+          state.accountMessage = authReturnMessage(AUTH_BACK, failure);
+        }
+      }
     }
   } catch (error) {
     state.authEnabled = Boolean(configured(CONFIG));

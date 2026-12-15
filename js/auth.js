@@ -20,6 +20,38 @@ export function redirectTo() {
   return url.toString();
 }
 
+const AUTH_PARAMS = ['code', 'token_hash', 'type', 'error', 'error_code', 'error_description'];
+
+/**
+ * What an emailed confirmation, sign-in or reset link put in the address, or null.
+ * `clean` is the same address without those parameters.
+ */
+export function authReturn(href) {
+  const url = new URL(href);
+  const query = url.searchParams;
+  const hash = url.hash.startsWith('#error') ? new URLSearchParams(url.hash.slice(1)) : null;
+  const back = {
+    code: query.get('code') || '',
+    tokenHash: query.get('token_hash') || '',
+    type: query.get('type') || 'email',
+    errorCode: query.get('error_code') || hash?.get('error_code') || '',
+    error: query.get('error_description') || hash?.get('error_description') || ''
+  };
+  if (!back.code && !back.tokenHash && !back.error) return null;
+  for (const key of AUTH_PARAMS) query.delete(key);
+  if (hash) url.hash = '';
+  return { ...back, clean: url.toString() };
+}
+
+/** Shown on the account page when an emailed link came back without signing the visitor in. */
+export function authReturnMessage(back, failure = '') {
+  const text = `${back.errorCode} ${failure || back.error}`.toLowerCase();
+  const reason = /expired|invalid|already/.test(text)
+    ? 'That link has expired or was already used.'
+    : 'That link opened in a different browser or app from the one you signed up in, so it could not sign you in here.';
+  return `${reason} If you were confirming a new account, sign in below with your email and password. Otherwise ask for a new link below.`;
+}
+
 export async function connect(config) {
   const cfg = configured(config);
   if (!cfg) return { enabled: false, supabase: null };
