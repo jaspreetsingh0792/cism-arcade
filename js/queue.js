@@ -103,7 +103,7 @@ export function studyPlan(questions, store, seed, now = Date.now()) {
     const a = latest.get(key);
     if (!a) groups[4].push(q);
     else if (!a.correct) groups[a.confidence === 'sure' ? 0 : 1].push(q);
-    else if (a.confidence === 'guess') groups[2].push(q);
+    else if (a.confidence === 'guess' && !(store.srs[key]?.due > now)) groups[2].push(q);
     else if (store.srs[key]?.due <= now) groups[3].push(q);
   }
   const fresh = groups.pop();
