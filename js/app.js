@@ -46,6 +46,7 @@ import {
   viewDashboard,
   viewDrill,
   viewFeedback,
+  REPORT_REASONS,
   viewMock,
   viewPractice,
   viewQuestionLoading,
@@ -85,6 +86,8 @@ const state = {
   accountMessage: '',
   /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
   feedback: {},
+  /** Inline report on a session question: { id, reason, detail, busy, error, sent }. */
+  report: null,
   dailyEmail: null,
   importErrors: [],
   dialog: null,
@@ -242,6 +245,7 @@ function model() {
     accountMessage: state.accountMessage,
     dailyEmail: state.dailyEmail,
     feedback: state.feedback,
+    reportRef: reportRef(),
     exam: EXAM,
     migration: delta,
     progress: summarizeProgress({
@@ -287,7 +291,7 @@ function render() {
     body = viewQuestionLoading(state.questionError);
     if (!state.questionError) void fillCurrent();
   } else if (route === 'session' && state.session) {
-    body = viewSession(state.session, Date.now());
+    body = viewSession(state.session, Date.now(), state.report);
     void fillCurrent();
   }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
@@ -619,7 +623,31 @@ async function setDailyEmail(on) {
 }
 
 // The Feedback page (supabase/migrations/008_feedback.sql). Guests can send it too.
+/** #/feedback?report=<question id> opens the Feedback page about one question (daily and answer pages link here). */
+function reportRef() {
+  const query = (location.hash.split('?')[1] || '');
+  return (new URLSearchParams(query).get('report') || '').slice(0, 80);
+}
+
+/** Sends one message through send_feedback; returns '' or an error to show. */
+async function postFeedback({ kind, message, email, page }) {
+  await ensureLoaded();
+  if (!remote?.supabase) return 'Could not send it. Try again in a minute, or email hello@securitycertprep.com.';
+  const { data, error } = await remote.supabase.rpc('send_feedback', {
+    p_kind: kind,
+    p_message: message,
+    p_email: email || null,
+    p_exam: EXAM.id,
+    p_page: page
+  });
+  if (!error && data === 'sent') return '';
+  if (data === 'invalid') return 'Check your message and email address, then send it again.';
+  if (/rate_limited/.test(error?.message || '')) return 'That’s a lot of messages in one hour. Try again later, or email hello@securitycertprep.com.';
+  return 'Could not send it. Try again in a minute, or email hello@securitycertprep.com.';
+}
+
 async function sendFeedback(fields) {
+  const about = reportRef();
   const draft = {
     kind: String(fields.get('kind') || 'other'),
     message: String(fields.get('message') || '').trim(),
@@ -627,22 +655,33 @@ async function sendFeedback(fields) {
   };
   state.feedback = { ...draft, busy: true };
   render();
-  await ensureLoaded();
-  let error = 'Could not send your feedback. Try again in a minute, or email hello@securitycertprep.com.';
-  if (remote?.supabase) {
-    const { data, error: failed } = await remote.supabase.rpc('send_feedback', {
-      p_kind: draft.kind,
-      p_message: draft.message,
-      p_email: draft.email || null,
-      p_exam: EXAM.id,
-      p_page: location.pathname
-    });
-    if (!failed && data === 'sent') error = '';
-    else if (data === 'invalid') error = 'Check your message and email address, then send it again.';
-    else if (/rate_limited/.test(failed?.message || '')) error = 'That’s a lot of messages in one hour. Try again later, or email hello@securitycertprep.com.';
-  }
+  const error = await postFeedback({
+    ...draft,
+    message: about ? `${draft.message}\n\nQuestion ${about} (${EXAM.name})` : draft.message,
+    page: about ? `question ${about}` : location.pathname
+  });
   state.feedback = error ? { ...draft, error } : { sent: true, replyTo: draft.email };
   if (!error) trackEvent('feedback-sent', { exam: EXAM.id, kind: draft.kind });
+  render();
+}
+
+// The Report link under each session question (same feedback table, kind 'question').
+async function sendReport(fields) {
+  const question = state.session && currentQuestion(state.session);
+  if (!question || !state.report || state.report.id !== question.id) return;
+  const reason = String(fields.get('reason') || '');
+  const detail = String(fields.get('detail') || '').trim();
+  state.report = { ...state.report, reason, detail, busy: true, error: '' };
+  render();
+  const error = await postFeedback({
+    kind: 'question',
+    message: `${REPORT_REASONS[reason] || 'Something else'}${detail ? `: ${detail}` : ''}\n\nQuestion ${question.id} (${EXAM.name}): ${String(question.stem || '').slice(0, 300)}`,
+    email: state.user?.email || '',
+    page: `question ${question.id}`
+  });
+  if (state.report?.id !== question.id) return;
+  state.report = error ? { ...state.report, busy: false, error } : { id: question.id, sent: true };
+  if (!error) trackEvent('question-reported', { exam: EXAM.id, reason });
   render();
 }
 
@@ -955,6 +994,15 @@ function onClick(event) {
     });
   } else if (act === 'daily-email') {
     setDailyEmail(button.dataset.on === '1');
+  } else if (act === 'report-open') {
+    const question = state.session && currentQuestion(state.session);
+    if (!question) return;
+    state.report = { id: question.id };
+    render();
+    document.querySelector('.report-form select')?.focus({ preventScroll: true });
+  } else if (act === 'report-cancel') {
+    state.report = null;
+    render();
   } else if (act === 'feedback-again') {
     state.feedback = {};
     render();
@@ -1048,6 +1096,7 @@ async function onSubmit(event) {
   if (!form) return;
   event.preventDefault();
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
+  if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;
   const fields = new FormData(form);
   const email = String(fields.get('email') || '').trim();
@@ -1176,6 +1225,10 @@ async function boot() {
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
   document.addEventListener('submit', onSubmit);
+  // Keep a half-typed report when the session redraws (picking an option, sync).
+  document.addEventListener('input', (event) => {
+    if (state.report && event.target.matches?.('.report-form textarea')) state.report.detail = event.target.value;
+  });
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', onHash);
   void loadCounts();

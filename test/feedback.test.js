@@ -55,3 +55,33 @@ test('new feedback is emailed to hello@ and the alert stays private', () => {
   assert.match(sql, /if hits > 5 then/, 'the rate limit from 008 is kept');
   assert.match(read('privacy.html'), /emailed to our own inbox through Brevo/);
 });
+
+test('each session question has a report link that opens a form in place', async () => {
+  const { viewSession } = await import('../js/views.js');
+  const question = { id: 'cism-x-1', domain: 'governance', stem: 'Which is first?', options: ['A1', 'B1', 'C1', 'D1'], answer: 1, explanation: 'Because.' };
+  const session = { mode: 'practice', label: 'Practice', phase: 'ask', index: 0, questions: [question], selected: null, selections: [] };
+  const closed = viewSession(session, Date.now());
+  assert.match(closed, /data-act="report-open">Report this question</);
+  assert.doesNotMatch(closed, /data-act="report"/);
+  const open = viewSession(session, Date.now(), { id: 'cism-x-1', detail: 'Should be <C>' });
+  assert.match(open, /<form class="report-form stack" data-act="report">/);
+  assert.match(open, /value="answer" selected>The marked answer is wrong/);
+  assert.match(open, /Should be &lt;C&gt;<\/textarea>/, 'keeps the typed detail across redraws');
+  assert.match(open, /data-act="report-cancel"/);
+  assert.match(viewSession(session, Date.now(), { id: 'cism-x-1', sent: true }), /Thanks\. We’ll check this question\./);
+  assert.match(viewSession(session, Date.now(), { id: 'another-question' }), /data-act="report-open"/, 'a report for another question does not carry over');
+});
+
+test('the feedback page knows which question a report link is about', async () => {
+  const { viewFeedback } = await import('../js/views.js');
+  const html = viewFeedback({ exam: cisa, feedback: {}, reportRef: 'cisa-d1-001' });
+  assert.match(html, /About question cisa-d1-001 \(CISA\)/);
+  assert.match(html, /value="question" selected/);
+});
+
+test('daily and answer pages link to a report for their question', async () => {
+  const { answerView } = await import('../js/daily-answer.js');
+  const q = { id: 'cisa-d1-001', stem: 'Which risk?', topic: 'Audit risk', options: ['A1', 'B1', 'C1', 'D1'], answer: 2, explanation: 'Because.' };
+  assert.match(answerView(cisa, q, 'C', 'https://x/daily/answer.html?exam=cisa&id=cisa-d1-001'), /href="\.\.\/\?exam=cisa#\/feedback\?report=cisa-d1-001">Report this question/);
+  assert.match(read('js/daily-quiz.js'), /#\/feedback\?report=daily-day-\$\{DAY\}-q\$\{state\.ix \+ 1\}/);
+});

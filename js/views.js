@@ -449,7 +449,7 @@ export function viewDaily(model) {
     </section>`;
 }
 
-export function viewSession(session, now) {
+export function viewSession(session, now, report = null) {
   if (session.phase === 'summary') return viewSummary(session);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
@@ -517,8 +517,39 @@ export function viewSession(session, now) {
       ${rationales ? `<details class="why"><summary>Why each option</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
     <div class="actions">${actions}</div>
+    ${reportPanel(report, question)}
     </div>
     </div>`;
+}
+
+export const REPORT_REASONS = {
+  answer: 'The marked answer is wrong',
+  unclear: 'The question or options are unclear',
+  typo: 'A typo or formatting problem',
+  other: 'Something else'
+};
+
+/** "Report this question" under a session question; the form opens in place, so the session is not left. */
+function reportPanel(report, question) {
+  if (!report || report.id !== question.id) {
+    return '<button class="report-link" type="button" data-act="report-open">Report this question</button>';
+  }
+  if (report.sent) return '<p class="meta report-done" role="status">Thanks. We’ll check this question.</p>';
+  const busy = report.busy ? 'disabled' : '';
+  return `<form class="report-form stack" data-act="report">
+      <p class="report-title">Report this question</p>
+      ${report.error ? `<p class="toast">${esc(report.error)}</p>` : ''}
+      <label class="field">What’s wrong?
+        <select name="reason" ${busy}>${Object.entries(REPORT_REASONS).map(([id, label]) => `<option value="${id}"${id === (report.reason || 'answer') ? ' selected' : ''}>${label}</option>`).join('')}</select>
+      </label>
+      <label class="field">Details (optional)
+        <textarea name="detail" rows="3" maxlength="2000" placeholder="What should it say?" ${busy}>${esc(report.detail || '')}</textarea>
+      </label>
+      <div class="report-actions">
+        <button class="btn small primary" type="submit" ${busy}>${report.busy ? 'Sending…' : 'Send report'}</button>
+        <button class="btn small ghost" type="button" data-act="report-cancel" ${busy}>Cancel</button>
+      </div>
+    </form>`;
 }
 
 export function viewQuestionLoading(error) {
@@ -874,11 +905,12 @@ export function viewFeedback(model) {
     </section>`;
   }
   const busy = state.busy ? 'disabled' : '';
-  const kind = state.kind || 'idea';
+  const kind = state.kind || (model.reportRef ? 'question' : 'idea');
   return `
     <section class="auth">
       <h1>Tell us what to fix or add.</h1>
       <p class="lede">Ideas, bugs, a question you think is wrong: we read every message.</p>
+      ${model.reportRef ? `<p class="meta">About question ${esc(model.reportRef)} (${esc(model.exam.name)}). Tell us what’s wrong with it.</p>` : ''}
       ${state.error ? `<p class="toast">${esc(state.error)}</p>` : ''}
       <form class="stack auth-box feedback-form" data-act="feedback">
         <label class="field">What is it about?
