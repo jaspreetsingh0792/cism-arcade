@@ -110,3 +110,11 @@ test('only signed-in users can use the daily email switch, and only for their ow
   assert.match(sql, /if not exists \(select 1 from questions where exam = p_exam\)/);
   assert.doesNotMatch(sql, /p_email/, 'the switch never takes an address from the browser');
 });
+
+test('the confirmation email points to the day’s 10 questions (010)', () => {
+  const sql = read('supabase/migrations/010_confirm_email_10.sql');
+  assert.match(sql, /create or replace function public\.send_confirmation\(p_email text, p_token uuid\)/);
+  assert.match(sql, /with a link to that day''s 10 questions\./);
+  assert.doesNotMatch(sql.split('\n').filter((l) => !l.startsWith('--')).join('\n'), /set of 20/);
+  assert.match(sql, /revoke all on function public\.send_confirmation\(text, uuid\) from public, anon, authenticated;/);
+});
