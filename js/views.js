@@ -9,7 +9,8 @@ const NAV = [
   ['practice', 'Practice'],
   ['dashboard', 'Stats'],
   ['banks', 'Banks'],
-  ['account', 'Account']
+  ['account', 'Account'],
+  ['feedback', 'Feedback']
 ];
 
 function letter(index) {
@@ -37,7 +38,8 @@ const ICONS = {
   practice: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   dashboard: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   banks: '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
-  account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+  account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  feedback: '<path d="M4 5h16v11H9l-5 4z"/>'
 };
 
 function icon(id) {
@@ -120,9 +122,9 @@ export function shell({ route, body, user, authEnabled, syncing, notice, migrati
       <footer class="foot">
         ${landing
           ? `<p class="fineprint">Unofficial practice with original questions. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA. CISM, CISA, CISSP, Security+ and the other certification names are trademarks of their respective owners. Readiness figures are study estimates, not a prediction of any exam score.</p>
-        <p class="fineprint">Exam guides: <a href="cism/">CISM</a> · <a href="cisa/">CISA</a> · <a href="cissp/">CISSP</a> · <a href="secplus/">Security+</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`
+        <p class="fineprint">Exam guides: <a href="cism/">CISM</a> · <a href="cisa/">CISA</a> · <a href="cissp/">CISSP</a> · <a href="secplus/">Security+</a> · <a href="#/feedback">Feedback</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`
           : `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${EXAM.org}. ${EXAM.mark} Readiness figures are study estimates, not a prediction of ${EXAM.scale}.</p>
-        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`}
+        <p class="fineprint"><a href="${EXAM.id}/">${EXAM.name} exam guide and free questions</a> · <a href="#/feedback">Feedback</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>`}
       </footer>
     </div>
     ${dialog ? dialogHtml(dialog) : ''}`;
@@ -847,5 +849,49 @@ export function viewAccount(model) {
         <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>
         <button class="btn ghost danger" type="button" data-act="delete-cloud">Delete my cloud data</button>
       </div>
+    </section>`;
+}
+
+const FEEDBACK_KINDS = [
+  ['idea', 'An idea or a wish'],
+  ['problem', 'Something is broken'],
+  ['question', 'A question looks wrong'],
+  ['other', 'Something else']
+];
+
+/** The Feedback page: anyone can send a message; it goes to the feedback table (migration 008). */
+export function viewFeedback(model) {
+  const state = model.feedback || {};
+  if (state.sent) {
+    return `
+    <section class="auth">
+      <h1>Thanks, we got it.</h1>
+      <p class="lede">We read every message.${state.replyTo ? ` If we need to know more, we’ll write to ${esc(state.replyTo)}.` : ''}</p>
+      <div class="actions">
+        <a class="btn primary" href="#/practice">Back to practice</a>
+        <button class="btn ghost" type="button" data-act="feedback-again">Send more feedback</button>
+      </div>
+    </section>`;
+  }
+  const busy = state.busy ? 'disabled' : '';
+  const kind = state.kind || 'idea';
+  return `
+    <section class="auth">
+      <h1>Tell us what to fix or add.</h1>
+      <p class="lede">Ideas, bugs, a question you think is wrong: we read every message.</p>
+      ${state.error ? `<p class="toast">${esc(state.error)}</p>` : ''}
+      <form class="stack auth-box feedback-form" data-act="feedback">
+        <label class="field">What is it about?
+          <select name="kind" ${busy}>${FEEDBACK_KINDS.map(([id, label]) => `<option value="${id}"${id === kind ? ' selected' : ''}>${label}</option>`).join('')}</select>
+        </label>
+        <label class="field">Your message
+          <textarea name="message" rows="6" required minlength="3" maxlength="4000" placeholder="If it’s about a question, paste part of it so we can find it." ${busy}>${esc(state.message || '')}</textarea>
+        </label>
+        <label class="field">Your email (optional, only if you want a reply)
+          <input type="email" name="email" autocomplete="email" maxlength="254" value="${esc(state.email ?? model.user?.email ?? '')}" ${busy}/>
+        </label>
+        <p class="fineprint">Along with your message we save the exam you had open (${esc(model.exam.name)})${model.user ? ' and your account' : ''}. Nothing else.</p>
+        <button class="btn primary" type="submit" ${busy}>${state.busy ? 'Sending…' : 'Send feedback'}</button>
+      </form>
     </section>`;
 }
