@@ -7,7 +7,7 @@ import { isPremium } from './premium.js';
 import { dayKey, esc, uid } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
-import { buildQueue, countMissed, mockAllottedMs, srsQueue } from './queue.js';
+import { buildQueue, mistakeNotebook, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
   closeMock,
@@ -211,6 +211,7 @@ function model() {
   const drillTopics = topicSummary(drillPool);
   if (state.drillTopic) drillPool = drillPool.filter((question) => question.topic === state.drillTopic);
   const delta = migrationDelta();
+  const notebook = mistakeNotebook(active, state.store.attempts.filter(mine));
   return {
     stats: summarize({
       attempts: state.store.attempts.filter(mine),
@@ -223,7 +224,8 @@ function model() {
     topics: topicSummary(active),
     questionCount: active.length,
     includePrivate: state.includePrivate,
-    missed: countMissed(all, state.store.attempts),
+    missed: notebook.length,
+    notebook,
     due: srsQueue(all, state.store, Date.now(), 0).length,
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
@@ -816,6 +818,10 @@ function onClick(event) {
     if (mockLive() || !examById(button.dataset.exam)) return;
     try { localStorage.setItem(EXAM_KEY, button.dataset.exam); } catch {}
     location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/practice`);
+  } else if (act === 'retry-mistake') {
+    const questions = catalog(state.includePrivate).filter(q =>
+      q.bank === button.dataset.bank && String(q.id) === button.dataset.question);
+    begin('review', { questions });
   } else if (act === 'focus-practice') {
     if (!isPremium(EXAM.id)) return;
     const questions = focusQuestions(catalog(true), state.store.attempts.filter(mine), model().progress);

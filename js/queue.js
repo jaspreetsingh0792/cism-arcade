@@ -49,13 +49,25 @@ export function srsQueue(questions, store, now = Date.now(), newLimit = 10, rng 
   return due.map((row) => row.question).concat(shuffle(fresh, rng).slice(0, newLimit));
 }
 
-export function missedQueue(questions, attempts) {
+export function mistakeNotebook(questions, attempts) {
+  const counts = new Map();
+  for (const a of attempts) {
+    if (a.correct || a.skipped) continue;
+    const key = `${a.bank}:${a.questionId}`;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
   const latest = latestAttemptMap(attempts);
   return questions
     .map((question) => ({ question, attempt: latest.get(`${question.bank}:${question.id}`) }))
     .filter((row) => row.attempt && !row.attempt.correct)
-    .sort((a, b) => String(b.attempt.at).localeCompare(String(a.attempt.at)))
-    .map((row) => row.question);
+    .map(({ question, attempt }) => ({
+      question, attempt, count: counts.get(`${question.bank}:${question.id}`) || 0
+    }))
+    .sort((a, b) => b.count - a.count || String(b.attempt.at).localeCompare(String(a.attempt.at)));
+}
+
+export function missedQueue(questions, attempts) {
+  return mistakeNotebook(questions, attempts).map(row => row.question);
 }
 
 export function buildQueue({ mode, questions, topic, domain, store, limit, now = Date.now(), seed, rng = Math.random }) {
