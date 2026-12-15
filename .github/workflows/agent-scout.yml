@@ -30,6 +30,8 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The scout reads only public pages and sees no secrets, so its full log can be public.
+          show_full_output: true
           prompt: |
             You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Draft only; never post, comment or sign in anywhere outside this repository.
           claude_args: |
