@@ -1,0 +1,69 @@
+name: Social posts
+
+# Each morning: open an issue with today's brand post (scripts/social-post.mjs draft).
+# The owner edits it if they like and adds the "approved" label; only then is it posted to Bluesky and X.
+on:
+  schedule:
+    - cron: "45 6 * * *"
+  workflow_dispatch:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  draft:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/banks
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          gh label create social-post --color 1d76db --description "Brand post waiting for approval" --force
+          gh label create approved --color 0e8a16 --description "Owner approved: post it" --force
+          # Yesterday's post that was never approved is skipped.
+          for n in $(gh issue list --label social-post --state open --json number,labels -q '.[] | select([.labels[].name] | index("approved") | not) | .number'); do
+            gh issue close "$n" --comment "Not approved; skipped."
+          done
+          node scripts/social-post.mjs draft > post.json
+          jq -r .body post.json > body.md
+          gh issue create --title "$(jq -r .title post.json)" --body-file body.md --label social-post
+
+  publish:
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.label.name == 'approved' &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'social-post') &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          printf '%s' "$ISSUE_BODY" > post.txt
+          node scripts/social-post.mjs publish post.txt > result.md
+          gh issue comment "$ISSUE" --body-file result.md
+          if grep -q "https://" result.md; then gh issue close "$ISSUE"; fi
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}

@@ -1,0 +1,37 @@
+name: "Agent: thread scout"
+
+# Daily: find fresh threads where people ask for exam help and draft replies into one issue.
+# The owner posts the replies by hand. The agent never posts anywhere.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/banks
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-pages.mjs > /dev/null
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Draft only; never post, comment or sign in anywhere outside this repository.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Write,Glob,Grep,WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(node:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(gh label create:*)"
