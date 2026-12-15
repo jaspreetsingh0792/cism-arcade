@@ -92,10 +92,9 @@ test('mastery names strong, on track, and focus, and leaves a thin domain unlabe
   assert.equal(progress.weakest.short, 'Risk');
   assert.equal(progress.readiness.domainsUsed, 3);
   assert.equal(progress.readiness.domainsTotal, 4);
-  assert.equal(typeof progress.readiness.score, 'number');
-  assert.ok(progress.readiness.score > 0 && progress.readiness.score < 100);
+  assert.equal(progress.readiness.score, null);
   assert.match(progress.readiness.caveat, /not a prediction/i);
-  assert.match(progress.readiness.caveat, /left out/);
+  assert.match(progress.readiness.caveat, /every domain/);
   assert.equal(progress.missedTopics[0].topic, 'Risk assessment');
   assert.ok(progress.missedTopics[0].misses > progress.missedTopics[1].misses);
   assert.equal(progress.trend.filter((point) => point.accuracy != null).length >= 3, true);

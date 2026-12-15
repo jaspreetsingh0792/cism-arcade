@@ -12,7 +12,7 @@ If the table is not in the project yet, practice still saves in the browser. Syn
 
 ## Labels
 
-A domain needs **5 answers** before it is labelled. Newer answers weigh more: each older answer counts as 0.85 of the next newer one.
+A domain needs **5 different questions answered** before it is labelled. For labels, newer first attempts weigh more: each older answer counts as 0.85 of the next newer one.
 
 | Recent weighted accuracy | Label |
 |---|---|
@@ -20,7 +20,7 @@ A domain needs **5 answers** before it is labelled. Newer answers weigh more: ea
 | 65% up to 80% | On track |
 | Below 65% | Focus area |
 
-Readiness is those labelled domains, weighted by the exam outline, renormalised over the domains that have a label. It is a study estimate. It is not a forecast of the real exam score, and domains under 5 answers are left out. The screen says that.
+Readiness stays hidden until every domain qualifies. Each domain combines accuracy on its most recent 30 first attempts (75%) with coverage (25%). Domain estimates are weighted by the exam outline. This is a study estimate only.
 
 **Practice my focus areas** starts a drill of missed questions in Focus area domains, then other missed questions, then more questions from those domains (up to 10). With no labelled focus domain, it uses the weakest domain that has any answers.
 

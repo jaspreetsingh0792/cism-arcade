@@ -64,7 +64,13 @@ test('readiness is withheld under 5 attempts and labelled from coverage', () => 
   const stats = summarize({ attempts, questions, now: new Date(2026, 11, 6, 12) });
   assert.equal(stats.byDomain[0].estimate, 88);
   assert.equal(stats.byDomain[0].confidence, 'low');
-  assert.equal(stats.readiness.overall, 88);
+  assert.equal(stats.readiness.overall, null);
+  const repeated = attempts.map(a => ({ ...a, questionId: 'q0' }));
+  assert.equal(summarize({ attempts: repeated, questions }).byDomain[0].estimate, null);
+  const all = [1,2,3,4].flatMap(domain => attempts.map(a => ({ ...a, domain, questionId: domain + a.questionId })));
+  assert.equal(summarize({ attempts: all }).readiness.overall, 100);
+  all[0].skipped = true;
+  assert.equal(summarize({ attempts: all }).readiness.overall, null);
   assert.match(stats.readiness.label, /estimate/i);
 });
 
@@ -416,4 +422,15 @@ test('guide pages cover every exam, keep the disclaimer, and fill the sitemap', 
   assert.match(files.get('sitemap.xml'), /<loc>https:\/\/securitycertprep\.com\/cissp\/<\/loc>/);
   assert.match(files.get('robots.txt'), /Sitemap: https:\/\/securitycertprep\.com\/sitemap\.xml/);
   assert.equal(slug('IT governance & audit'), 'it-governance-and-audit');
+});
+
+test('retries do not override first attempts and daily streaks stay exam-specific', async () => {
+  const { firstAnswers } = await import('../js/analytics.js');
+  const { readDailyStreak } = await import('../js/store.js');
+  const first = { bank: 'one', questionId: 'q', at: '2026-01-02', correct: false };
+  assert.deepEqual(firstAnswers([{ ...first, at: '2026-01-03', correct: true }, first,
+    { ...first, at: '2026-01-01', skipped: true }]), [first]);
+  const storage = { getItem: key => key === 'daily.cisa.v1' ? '{"streak":4}' : null };
+  assert.equal(readDailyStreak(storage, 'cisa').streak, 4);
+  assert.equal(readDailyStreak(storage, 'cism'), null);
 });

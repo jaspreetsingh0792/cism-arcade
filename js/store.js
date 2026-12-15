@@ -187,9 +187,9 @@ export function payloadToDelta(payload) {
   };
 }
 
-export function readDailyStreak(storage) {
+export function readDailyStreak(storage, exam) {
   try {
-    const raw = storage.getItem(DAILY_KEY);
+    const raw = storage.getItem(exam ? `daily.${exam}.v1` : DAILY_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
     return {

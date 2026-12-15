@@ -1,9 +1,9 @@
-import { latestAttemptMap } from './analytics.js';
+import { firstAnswers, latestAttemptMap, MIN_ANSWERS, readinessFor } from './analytics.js';
 import { examOf } from './domains.js';
 import { addDays, dayKey } from './format.js';
 
 /** Answers in a domain before a Strong / On track / Focus area label is fair. */
-export const MIN_ANSWERS = 5;
+export { MIN_ANSWERS };
 /** Each older answer weighs this fraction of the next newer one. */
 export const RECENCY_DECAY = 0.85;
 export const STRONG_AT = 0.8;
@@ -56,9 +56,8 @@ function groupBy(attempts, keyFn) {
 }
 
 function readinessCaveat(used, total) {
-  const base = 'Study estimate from your answers on this exam, with recent answers counting more. It is not a prediction of the real exam score.';
-  if (!used) return `${base} It stays blank until a domain has at least ${MIN_ANSWERS} answers.`;
-  if (used < total) return `${base} ${used} of ${total} domains have enough answers to include; the others are left out.`;
+  const base = 'Study estimate from first attempts on this exam, using recent first attempts and coverage. It is not a prediction of the real exam score.';
+  if (used < total) return `${base} ${used} of ${total} domains ready. Answer ${MIN_ANSWERS} different questions in every domain to unlock the estimate.`;
   return `${base} All ${total} domains have enough answers to include.`;
 }
 
@@ -89,10 +88,11 @@ export function summarizeProgress({ attempts = [], questions = [], domains = [],
   const correct = rows.filter((row) => row.correct).length;
   const byDomain = groupBy(rows, (row) => Number(row.domain));
   const domainStats = domains.map((domain) => {
-    const list = byDomain.get(domain.id) || [];
+    const list = firstAnswers(byDomain.get(domain.id) || []);
     const accuracy = weightedAccuracy(list);
     const label = labelFor(accuracy, list.length);
     return {
+      estimate: readinessFor(list, questions.filter(q => q.domain === domain.id).length, domain.weight).estimate,
       id: domain.id,
       name: domain.name,
       short: domain.short,
@@ -107,8 +107,8 @@ export function summarizeProgress({ attempts = [], questions = [], domains = [],
   });
   const labeled = domainStats.filter((domain) => domain.label && domain.accuracy != null);
   const weightSum = labeled.reduce((sum, domain) => sum + (domain.weight || 0), 0);
-  const readinessScore = weightSum
-    ? Math.round(labeled.reduce((sum, domain) => sum + domain.accuracy * domain.weight, 0) / weightSum * 100)
+  const readinessScore = weightSum && labeled.length === domains.length
+    ? Math.round(labeled.reduce((sum, domain) => sum + domain.estimate * domain.weight, 0) / weightSum)
     : null;
   const practiced = domainStats.filter((domain) => domain.n > 0 && domain.accuracy != null);
   const weakest = practiced.slice().sort((a, b) => a.accuracy - b.accuracy || b.n - a.n || a.id - b.id)[0] || null;

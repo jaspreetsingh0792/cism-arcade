@@ -1,3 +1,5 @@
+import { seededShuffle } from './format.js';
+
 // Which questions are "today's" for an exam. Shared by the daily email (scripts/daily-email.mjs)
 // and the daily quiz pages (js/daily-exam.js), so the email's question is question 1 of that
 // day's quiz. Works in the browser and in Node.
@@ -19,25 +21,35 @@ export function askable(q) {
   return Boolean(q && q.stem && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer));
 }
 
-/** The order the daily goes through a bank: askable question ids, sorted. */
+// Reserve one slot per domain each day. Smaller domains may have to cycle
+// before larger ones do. Fill spare slots with unseen questions first.
 export function dailyOrder(questions) {
-  return questions.filter(askable).map((q) => String(q.id)).sort((a, b) => a.localeCompare(b));
+  const items = questions.filter(askable).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const shuffled = seededShuffle(items, 'daily');
+  if (items.length <= DAILY_COUNT) return shuffled.map(q => q.id);
+  const pools = new Map();
+  for (const q of shuffled) {
+    if (!pools.has(q.domain)) pools.set(q.domain, []);
+    pools.get(q.domain).push(q.id);
+  }
+  const groups = [...pools.values()];
+  if (groups.length >= DAILY_COUNT) throw new Error('Daily schedule needs room for all domains and extra questions');
+  const days = [];
+  let remaining = items.length;
+  while (remaining > days.length * (DAILY_COUNT - groups.length)) {
+    const i = days.length;
+    days.push(groups.map(ids => ids[i % ids.length]));
+    remaining -= groups.filter(ids => i < ids.length).length;
+  }
+  const extras = seededShuffle(groups.flatMap(ids => ids.slice(days.length)), 'extras');
+  return days.flatMap((ids, i) => {
+    while (ids.length < DAILY_COUNT) ids.push(extras.pop() ?? shuffled.find(q => !ids.includes(q.id)).id);
+    return seededShuffle(ids, String(i));
+  });
 }
 
-const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-
-/**
- * Today's ids from a dailyOrder list. Steps through the list `count` a day with a stride near
- * n × 0.618 that shares no factor with n: every id comes once before any repeats (a 1,000-question
- * bank lasts 100 days), and each day's set is spread over the whole bank, so over every domain.
- */
 export function dailyPick(order, day, count = DAILY_COUNT) {
-  const n = order.length;
-  if (!n) return [];
-  let stride = Math.max(1, Math.round(n * 0.618));
-  while (gcd(stride, n) !== 1) stride += 1;
-  return Array.from({ length: Math.min(count, n) }, (_, k) => {
-    const position = (day - 1) * count + k;
-    return order[(((position * stride) % n) + n) % n];
-  });
+  if (!order.length) return [];
+  const start = ((day - 1) * DAILY_COUNT % order.length + order.length) % order.length;
+  return Array.from({ length: Math.min(count, order.length) }, (_, i) => order[(start + i) % order.length]);
 }

@@ -186,9 +186,9 @@ export const EXAMS = [
   isaca('ccoa', 'CCOA', 'Certified Cybersecurity Operations Analyst', 'Current outline', 115, 184, [
     ['Technology Essentials', 'Technology', 0.25],
     ['Cybersecurity Principles and Risks', 'Principles', 0.20],
-    ['Adversarial Tactics, Techniques, and Procedures', 'Adversary TTPs', 0.11],
+    ['Adversarial Tactics, Techniques, and Procedures', 'Adversary TTPs', 0.10],
     ['Incident Detection and Response', 'Detection & response', 0.34],
-    ['Securing Assets', 'Assets', 0.10]
+    ['Securing Assets', 'Assets', 0.11]
   ], [[/technolog/, 1], [/principle|risk/, 2], [/advers|tactic/, 3], [/incident|detect/, 4], [/asset/, 5]],
   { format: '115 multiple-choice and 25 performance-based questions', mockNote: 'Mocks here are multiple-choice only, timed at 1.6 minutes a question.' }),
   isaca('aaism', 'AAISM', 'Advanced in AI Security Management', 'A new outline starts 18 May 2027', 90, 150, [
@@ -201,12 +201,13 @@ export const EXAMS = [
     ['AI Operations', 'Operations', 0.46],
     ['AI Auditing Tools and Techniques', 'Audit tools', 0.21]
   ], [[/govern|risk/, 1], [/operation/, 2], [/audit|tool/, 3]]),
+  // ISC2 rounds three weights to tenths (99.9% total). Normalise for mock allocation.
   isc2('cc', 'CC', 'Certified in Cybersecurity', 'Outline effective 1 Sep 2026', 100, 120, 'an adaptive exam of 100–125 questions in 2 hours', [
-    ['Security Principles', 'Principles', 0.24],
-    ['Security Governance', 'Governance', 0.173],
-    ['Identity and Access Management Concepts', 'IAM', 0.20],
-    ['Networking and Cloud Security Concepts', 'Network & cloud', 0.214],
-    ['Security Operations and Incident Response', 'Operations', 0.173]
+    ['Security Principles', 'Principles', 0.24 / 0.999],
+    ['Security Governance', 'Governance', 0.173 / 0.999],
+    ['Identity and Access Management Concepts', 'IAM', 0.20 / 0.999],
+    ['Networking and Cloud Security Concepts', 'Network & cloud', 0.213 / 0.999],
+    ['Security Operations and Incident Response', 'Operations', 0.173 / 0.999]
   ], [[/identity|access/, 3], [/network|cloud/, 4], [/operation|incident/, 5], [/govern/, 2], [/principle/, 1]]),
   isc2('sscp', 'SSCP', 'Systems Security Certified Practitioner', 'Outline effective 1 Oct 2025', 100, 120, 'an adaptive exam of 100–125 questions in 2 hours', [
     ['Security Concepts and Practices', 'Concepts', 0.16],

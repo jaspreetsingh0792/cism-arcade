@@ -3,7 +3,7 @@
 // existing streaks carry on. /daily/<exam>/ has the exam's id order instead: today's ids come from
 // js/daily-pick.js and each question loads with get_question(), so the bank stays private.
 import { CONFIG } from './config.js';
-import { dailyPick, dayNumber } from './daily-pick.js';
+import { DAILY_COUNT, dailyPick, dayNumber } from './daily-pick.js';
 
 const data = JSON.parse(document.getElementById('daily-data').textContent);
 const LIVE = Array.isArray(data.order);
@@ -29,8 +29,8 @@ function today() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 function dayBefore(iso) {
-  const d = new Date(`${iso}T12:00:00`);
-  d.setDate(d.getDate() - 1);
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
 function loadStore() {
@@ -46,10 +46,13 @@ function save(key, value) {
 }
 
 const state = { mode: 'intro', ix: 0, picked: null, answers: [], shownAt: 0, store: loadStore() };
+function setIds() {
+  return JSON.stringify(QS.map(q => q.bankId));
+}
 function resume() {
   try {
     const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
-    if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length && (!LIVE || p.day === DAY)) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
+    if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length && (!LIVE || (p.day === DAY && p.ids === setIds()))) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
   } catch { /* ignore */ }
 }
 
@@ -152,7 +155,7 @@ function pick(letter) {
   const q = QS[state.ix];
   state.picked = letter;
   state.answers[state.ix] = letter;
-  save(PKEY, { mode: 'ask', answers: state.answers, day: DAY });
+  save(PKEY, { mode: 'ask', answers: state.answers, day: DAY, ids: setIds() });
   const correct = letter === q.answer;
   if (q.bankId && window.CISMDaily) {
     window.CISMDaily.onAnswer({
@@ -392,7 +395,7 @@ async function loadToday() {
   if (label) label.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' }).format(new Date());
   try {
     QS = (await Promise.all(dailyPick(data.order, DAY).map(getQuestion))).filter(Boolean);
-    if (!QS.length) throw new Error('empty');
+    if (QS.length !== DAILY_COUNT) throw new Error('empty');
   } catch (error) {
     const note = $('[data-load-error]', hero);
     note.textContent = error.message === 'rate_limited'
