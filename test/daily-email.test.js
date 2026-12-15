@@ -48,3 +48,24 @@ test('subscribers are private: browsers only get the three functions', () => {
   assert.match(sql, /grant select, update on public\.subscribers to service_role/);
   assert.doesNotMatch(sql, /return 'active';/, 'subscribe never reveals whether an address is on the list');
 });
+
+test('the account page shows the daily email switch, off unless the user turns it on', async () => {
+  const { viewAccount } = await import('../js/views.js');
+  const base = { authEnabled: true, user: { email: 'a@example.com' }, accountMessage: '' };
+  assert.doesNotMatch(viewAccount({ ...base, dailyEmail: null }), /data-act="daily-email"/, 'hidden when the switch could not load');
+  const off = viewAccount({ ...base, dailyEmail: 'off' });
+  assert.match(off, /data-act="daily-email" data-on="1"[^>]*>Turn on daily email</);
+  assert.match(off, /Off\./);
+  const on = viewAccount({ ...base, dailyEmail: 'on' });
+  assert.match(on, /data-act="daily-email" data-on="0"[^>]*>Turn off daily email</);
+  assert.match(on, /unsubscribe link/);
+  assert.doesNotMatch(viewAccount({ ...base, user: null, dailyEmail: 'off' }), /daily-email/, 'not shown when signed out');
+});
+
+test('only signed-in users can use the daily email switch, and only for their own verified address', () => {
+  const sql = read('supabase/migrations/006_account_daily_email.sql');
+  assert.match(sql, /revoke all on function public\.set_my_daily_email\(boolean\) from public, anon/);
+  assert.match(sql, /grant execute on function public\.set_my_daily_email\(boolean\) to authenticated/);
+  assert.match(sql, /where id = auth\.uid\(\) and email is not null and email_confirmed_at is not null/);
+  assert.doesNotMatch(sql, /p_email/, 'the switch never takes an address from the browser');
+});

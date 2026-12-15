@@ -82,6 +82,7 @@ const state = {
   savedSession: null,
   notice: '',
   accountMessage: '',
+  dailyEmail: null,
   importErrors: [],
   dialog: null,
   authEnabled: false,
@@ -234,6 +235,7 @@ function model() {
     recovery: state.recovery,
     user: state.user,
     accountMessage: state.accountMessage,
+    dailyEmail: state.dailyEmail,
     migration: delta,
     progress: summarizeProgress({
       attempts: state.store.attempts,
@@ -544,6 +546,7 @@ async function adopt(session) {
     if (!state.user) return;
     state.user = null;
     state.hideMigration = false;
+    state.dailyEmail = null;
     memoryKey = GUEST_KEY;
     state.store = loadStore(localStorage, memoryKey);
     render();
@@ -562,6 +565,7 @@ async function adopt(session) {
 
 async function doAdopt(user) {
   state.user = user;
+  loadDailyEmail();
   memoryKey = userKey(user.id);
   const local = loadStore(localStorage, memoryKey);
   state.syncing = true;
@@ -582,6 +586,28 @@ async function doAdopt(user) {
     state.syncing = false;
     render();
   }
+}
+
+// The daily email switch on the Account page (supabase/migrations/006_account_daily_email.sql).
+// If the functions are not there yet the panel stays hidden.
+async function loadDailyEmail() {
+  if (!remote?.supabase || !state.user) return;
+  const { data, error } = await remote.supabase.rpc('my_daily_email');
+  state.dailyEmail = error ? null : data;
+  render();
+}
+
+async function setDailyEmail(on) {
+  if (!remote?.supabase || !state.user) return;
+  const before = state.dailyEmail;
+  state.dailyEmail = 'busy';
+  render();
+  const { data, error } = await remote.supabase.rpc('set_my_daily_email', { p_on: on });
+  state.dailyEmail = error ? before : data;
+  state.accountMessage = error
+    ? 'Could not change the daily email. Try again in a minute.'
+    : on ? 'Daily email is on. The first question arrives at 07:00 Amsterdam time.' : 'Daily email is off. You will not get it any more.';
+  render();
 }
 
 function download(filename, value) {
@@ -891,6 +917,8 @@ function onClick(event) {
         { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
       ]
     });
+  } else if (act === 'daily-email') {
+    setDailyEmail(button.dataset.on === '1');
   } else if (act === 'sign-out') {
     remote?.supabase.auth.signOut();
   } else if (act === 'oauth') {
