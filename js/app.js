@@ -238,6 +238,7 @@ function model() {
     user: state.user,
     accountMessage: state.accountMessage,
     dailyEmail: state.dailyEmail,
+    exam: EXAM,
     migration: delta,
     progress: summarizeProgress({
       attempts: state.store.attempts,
@@ -595,7 +596,7 @@ async function doAdopt(user) {
 async function loadDailyEmail() {
   if (!remote?.supabase || !state.user) return;
   const { data, error } = await remote.supabase.rpc('my_daily_email');
-  state.dailyEmail = error ? null : data;
+  state.dailyEmail = error || !Array.isArray(data) ? null : data;
   render();
 }
 
@@ -604,11 +605,11 @@ async function setDailyEmail(on) {
   const before = state.dailyEmail;
   state.dailyEmail = 'busy';
   render();
-  const { data, error } = await remote.supabase.rpc('set_my_daily_email', { p_on: on });
-  state.dailyEmail = error ? before : data;
+  const { data, error } = await remote.supabase.rpc('set_my_daily_email', { p_exam: EXAM.id, p_on: on });
+  state.dailyEmail = error || !Array.isArray(data) ? before : data;
   state.accountMessage = error
     ? 'Could not change the daily email. Try again in a minute.'
-    : on ? 'Daily email is on. The first question arrives at 07:00 Amsterdam time.' : 'Daily email is off. You will not get it any more.';
+    : on ? `Daily ${EXAM.name} email is on. The first question arrives at 07:00 Amsterdam time.` : `Daily ${EXAM.name} email is off.`;
   render();
 }
 

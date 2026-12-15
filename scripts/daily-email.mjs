@@ -1,5 +1,6 @@
-// Sends the newest CISM daily set by email to confirmed subscribers (supabase/migrations/005_daily_email.sql).
-// Runs from .github/workflows/daily-email.yml at 07:00 Amsterdam time.
+// Sends the daily question email to confirmed subscribers (supabase/migrations/005, 006 and 007).
+// Each subscriber picks exams; the email has one question from each exam's bank, the same for
+// everyone that day. Answers open daily/answer.html. Runs from .github/workflows/daily-email.yml at 07:00 Amsterdam time.
 //   node scripts/daily-email.mjs             send, if it is 07:00 or later in Amsterdam
 //   node scripts/daily-email.mjs --force     send now, whatever the time
 //   node scripts/daily-email.mjs --preview out.html   write the email to a file, send nothing
@@ -8,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../js/config.js';
-import { dailyCards } from './build-pages.mjs';
+import { EXAMS } from '../js/domains.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
@@ -18,11 +19,37 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 const esc = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function latestDay(dir = path.join(ROOT, 'daily')) {
-  const days = fs.readdirSync(dir).map((name) => name.match(/^day-(\d+)\.html$/)).filter(Boolean).map((m) => Number(m[1]));
-  const day = Math.max(...days);
-  const cards = dailyCards(fs.readFileSync(path.join(dir, `day-${day}.html`), 'utf8'));
-  return { day, cards };
+const FIRST_DAY = Date.UTC(2026, 11, 16); // day 1 of the daily email
+
+// Days since the first send, counted in Amsterdam time. Everyone gets the same question that day.
+export function dayNumber(now = new Date()) {
+  const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(now);
+  return Math.floor((Date.parse(`${ymd}T00:00:00Z`) - FIRST_DAY) / 86400000) + 1;
+}
+
+export function amsterdamDate(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(now);
+}
+
+// One question per exam per day. Steps through the bank in a fixed shuffled order (a prime
+// stride), so a subscriber does not see a repeat until the whole bank has been used.
+export function questionFor(bank, day) {
+  const list = [...bank.questions].filter((q) => q.stem && q.options?.length >= 2 && Number.isInteger(q.answer)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const n = list.length;
+  let stride = 7919;
+  while (n % stride === 0) stride += 2;
+  return list[(((day - 1) * stride) % n + n) % n];
+}
+
+export function loadBanks(examIds, root = ROOT) {
+  const banks = new Map();
+  for (const id of examIds) {
+    const exam = EXAMS.find((e) => e.id === id);
+    if (!exam) continue;
+    const file = path.join(root, exam.data);
+    if (fs.existsSync(file)) banks.set(id, { exam, bank: JSON.parse(fs.readFileSync(file, 'utf8')) });
+  }
+  return banks;
 }
 
 export function amsterdamHour(now = new Date()) {
@@ -75,39 +102,55 @@ export function button(href, label) {
         </tr></table>`;
 }
 
-export function emailFor({ day, cards }, token) {
-  const q = cards[0];
-  const link = (extra = '') => `${SITE}/daily/day-${day}.html?utm_source=email&utm_medium=daily&utm_campaign=day-${day}${extra}`;
+// items: [{ exam, q }] in the subscriber's order. One exam puts its question in the hero;
+// several get a section each.
+export function emailFor(items, token, day) {
   const unsubscribe = `${SITE}/daily/unsubscribe.html?t=${token}`;
-  const topics = [...new Set(cards.map((c) => c.t))].join(', ');
-  const options = q.choices.map((text, i) => `
+  const utm = `utm_source=email&utm_medium=daily&utm_campaign=day-${day}`;
+  const answer = (exam, q, i) => `${SITE}/daily/answer.html?exam=${exam.id}&id=${encodeURIComponent(q.id)}&pick=${LETTERS[i]}&${utm}`;
+  const practice = (exam) => `${SITE}/?exam=${exam.id}&${utm}#/practice`;
+  const options = (exam, q) => q.options.map((text, i) => `
           <tr><td style="padding:0 0 10px">
-            <a href="${link(`&pick=${LETTERS[i]}`)}" style="display:block;border:1px solid #d5dbe0;border-radius:12px;background:#ffffff;text-decoration:none">
+            <a href="${answer(exam, q, i)}" style="display:block;border:1px solid #d5dbe0;border-radius:12px;background:#ffffff;text-decoration:none">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
                 <td width="44" valign="top" style="padding:13px 0 13px 14px"><div style="width:30px;height:30px;border-radius:999px;background:#e8eefc;color:#2457d6;font-family:${FONT};font-size:14px;font-weight:800;line-height:30px;text-align:center">${LETTERS[i]}</div></td>
                 <td valign="middle" style="padding:13px 16px 13px 4px;font-family:${FONT};font-size:15px;line-height:1.45;color:#14191e">${esc(text)}</td>
               </tr></table>
             </a>
           </td></tr>`).join('');
-  const html = layout({
-    title: `CISM daily, day ${day}`,
-    preheader: q.q,
-    badge: `CISM daily&nbsp;&middot;&nbsp;Day ${day}`,
-    heading: esc(q.q),
-    sub: `${esc(q.t)}${q.k ? ` &middot; ${esc(q.k)}` : ''}`,
-    body: `
-        <p style="margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2457d6">Tap your answer</p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options}
+  const label = (text) => `<p style="margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2457d6">${text}</p>`;
+  const rule = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 24px;border-top:1px solid #e3e7eb"><tr><td style="font-size:0;line-height:0">&nbsp;</td></tr></table>';
+  const hint = '<p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#5a646d">You’ll see if you’re right, the trap in the wrong options and a memory hook.</p>';
+  const single = items.length === 1;
+  const sections = items.map(({ exam, q }) => single
+    ? `${label('Tap your answer')}
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options(exam, q)}
         </table>
-        <p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#5a646d">You’ll see if you’re right, the trap in the wrong options and a memory hook.</p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 24px;border-top:1px solid #e3e7eb"><tr><td style="font-size:0;line-height:0">&nbsp;</td></tr></table>
-        <p style="margin:0 0 18px;font-size:16px;line-height:1.55;text-align:center">Then <strong style="color:#14191e">${cards.length - 1} more</strong> on ${esc(topics)}.</p>
-        ${button(link(), `Start all ${cards.length} &rarr;`)}`,
-    footer: `You get this because you subscribed to the daily CISM question on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. <a href="${unsubscribe}" style="color:#5a646d">Unsubscribe</a>.<br />
-    Unofficial practice. Not affiliated with or endorsed by ISACA. CISM® is an ISACA trademark. All questions are original writing, not exam items.`
+        ${hint}`
+    : `${label(`${esc(exam.name)} &middot; ${esc(q.topic || '')}`)}
+        <p style="margin:0 0 16px;font-size:18px;line-height:1.4;font-weight:700;color:#14191e">${esc(q.stem)}</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${options(exam, q)}
+        </table>`).join(rule);
+  const names = items.map(({ exam }) => exam.name);
+  const first = items[0];
+  const marks = [...new Set(items.map(({ exam }) => exam.mark))].join(' ');
+  const html = layout({
+    title: `Daily question, day ${day}`,
+    preheader: single ? first.q.stem : `Today: ${names.join(', ')}`,
+    badge: single ? `${esc(first.exam.name)} daily&nbsp;&middot;&nbsp;Day ${day}` : `Daily questions&nbsp;&middot;&nbsp;Day ${day}`,
+    heading: single ? esc(first.q.stem) : `Your ${items.length} questions for today`,
+    sub: single ? esc(first.q.topic || '') : esc(names.join(' · ')),
+    body: `
+        ${sections}
+        ${single ? '' : hint}
+        ${rule}
+        ${button(practice(first.exam), `Practise more ${esc(first.exam.name)} &rarr;`)}`,
+    footer: `You get this because you turned on the daily question email on <a href="${SITE}" style="color:#5a646d">securitycertprep.com</a>. Change exams on your <a href="${SITE}/#/account" style="color:#5a646d">Account page</a> or <a href="${unsubscribe}" style="color:#5a646d">unsubscribe</a>.<br />
+    Unofficial practice. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA. ${esc(marks)} All questions are original writing, not exam items.`
   });
-  const text = `CISM daily, day ${day}\n\n${q.q}\n\n${q.choices.map((c, i) => `${LETTERS[i]}. ${c}\n${link(`&pick=${LETTERS[i]}`)}`).join('\n\n')}\n\nAll ${cards.length}: ${link()}\n\nUnsubscribe: ${unsubscribe}`;
-  return { subject: `CISM day ${day}: ${q.q.length > 70 ? `${q.q.slice(0, 67)}…` : q.q}`, html, text, unsubscribe };
+  const text = `Daily questions, day ${day}\n\n${items.map(({ exam, q }) => `${exam.name}: ${q.stem}\n\n${q.options.map((c, i) => `${LETTERS[i]}. ${c}\n${answer(exam, q, i)}`).join('\n\n')}`).join('\n\n---\n\n')}\n\nChange exams: ${SITE}/#/account\nUnsubscribe: ${unsubscribe}`;
+  const stem = first.q.stem.length > 70 ? `${first.q.stem.slice(0, 67)}…` : first.q.stem;
+  return { subject: `${names.join(' + ')} daily: ${stem}`, html, text, unsubscribe };
 }
 
 async function supabase(pathAndQuery, init = {}) {
@@ -138,12 +181,16 @@ async function send(to, mail) {
 }
 
 async function main(argv) {
-  const latest = latestDay();
+  const day = dayNumber();
+  const today = amsterdamDate();
   const previewAt = argv.indexOf('--preview');
   if (previewAt >= 0) {
     const out = argv[previewAt + 1] || 'daily-email-preview.html';
-    fs.writeFileSync(out, emailFor(latest, '00000000-0000-0000-0000-000000000000').html);
-    console.log(`Preview of day ${latest.day} written to ${out}`);
+    const ids = (argv[previewAt + 2] || 'cism').split(',');
+    const banks = loadBanks(ids);
+    const items = ids.filter((id) => banks.has(id)).map((id) => ({ exam: banks.get(id).exam, q: questionFor(banks.get(id).bank, day) }));
+    fs.writeFileSync(out, emailFor(items, '00000000-0000-0000-0000-000000000000', day).html);
+    console.log(`Preview of day ${day} (${ids.join(', ')}) written to ${out}`);
     return;
   }
   if (!argv.includes('--force') && amsterdamHour() < 7) {
@@ -151,14 +198,18 @@ async function main(argv) {
     return;
   }
   for (const name of ['SUPABASE_SERVICE_ROLE_KEY', 'BREVO_API_KEY']) if (!process.env[name]) throw new Error(`${name} is not set.`);
-  const due = await supabase(`subscribers?status=eq.active&last_sent_day=lt.${latest.day}&select=id,email,token&order=confirmed_at.asc&limit=${DAILY_CAP}`);
-  console.log(`Day ${latest.day}: ${due.length} subscriber(s) due.`);
+  const due = await supabase(`subscribers?status=eq.active&or=(last_sent_on.is.null,last_sent_on.lt.${today})&select=id,email,token,exams&order=confirmed_at.asc&limit=${DAILY_CAP}`);
+  const banks = loadBanks(new Set(due.flatMap((row) => row.exams || [])));
+  const picks = new Map([...banks].map(([id, { exam, bank }]) => [id, { exam, q: questionFor(bank, day) }]));
+  console.log(`Day ${day}: ${due.length} subscriber(s) due.`);
   let sent = 0;
   let failed = 0;
   for (const row of due) {
+    const items = (row.exams || []).map((id) => picks.get(id)).filter(Boolean);
+    if (!items.length) continue;
     try {
-      await send(row.email, emailFor(latest, row.token));
-      await supabase(`subscribers?id=eq.${row.id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ last_sent_day: latest.day }) });
+      await send(row.email, emailFor(items, row.token, day));
+      await supabase(`subscribers?id=eq.${row.id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ last_sent_on: today }) });
       sent += 1;
     } catch (error) {
       failed += 1;

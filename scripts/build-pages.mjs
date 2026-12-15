@@ -418,7 +418,7 @@ function emailPage(kind) {
   const exam = EXAMS.find((e) => e.id === 'cism');
   const copy = kind === 'confirm'
     ? { h: 'Confirm your daily CISM question', p: 'One tap and you’ll get one manager-level question every morning at 07:00 Amsterdam time.', btn: 'Confirm my subscription', act: 'confirm' }
-    : { h: 'Unsubscribe from the daily question', p: 'You’ll stop getting the daily CISM question by email. You can sign up again any time.', btn: 'Unsubscribe', act: 'unsubscribe' };
+    : { h: 'Unsubscribe from the daily question', p: 'You’ll stop getting the daily question email for every exam. You can turn it on again from your Account page.', btn: 'Unsubscribe', act: 'unsubscribe' };
   const body = `
     <main class="daily d-mail">
       <section class="d-hero">
@@ -440,6 +440,30 @@ function emailPage(kind) {
     robots: 'noindex, nofollow',
     head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
     scripts: `\n  <script type="module" src="../js/daily-subscribe.js"></script>`
+  });
+}
+
+// daily/answer.html: answer buttons in the daily email land here (js/daily-answer.js).
+function answerPage() {
+  const body = `
+    <main class="daily d-mail">
+      <section class="d-hero">
+        <p class="d-kicker">Daily question</p>
+        <h1>Your answer</h1>
+      </section>
+      <section class="d-stage" id="d-answer" aria-live="polite"><p class="lede">Loading the question…</p></section>
+    </main>`;
+  return page({
+    title: 'Daily question | SecurityCertPrep',
+    description: 'The answer, the trap and a memory hook for today’s practice question.',
+    url: '/daily/answer.html',
+    depth: 1,
+    exam: EXAMS.find((e) => e.id === 'cism'),
+    disclaimer: 'ISACA, ISC2 or CompTIA. CISM®, CISA® and other names are trademarks of their owners.',
+    body,
+    robots: 'noindex, nofollow',
+    head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
+    scripts: `\n  <script type="module" src="../js/daily-answer.js"></script>`
   });
 }
 
@@ -833,6 +857,7 @@ export function build() {
     files.set('daily/index.html', redirect);
     files.set('daily/confirm.html', emailPage('confirm'));
     files.set('daily/unsubscribe.html', emailPage('unsubscribe'));
+    files.set('daily/answer.html', answerPage());
   }
 
   const seen = new Set();

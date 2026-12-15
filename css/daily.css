@@ -175,3 +175,4 @@ kbd { font: 600 .75rem var(--font); padding: 1px 6px; border-radius: 5px; border
 .d-sub-fine { margin: 6px 0 0; font-size: .8125rem; color: var(--muted); }
 .d-sub-slot .d-sub { margin-top: 24px; }
 .d-mail .d-sub-msg { font-size: 1.0625rem; }
+a.d-opt { color: inherit; text-decoration: none; }

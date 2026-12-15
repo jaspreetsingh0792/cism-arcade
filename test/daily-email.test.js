@@ -1,20 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { amsterdamHour, emailFor, latestDay } from '../scripts/daily-email.mjs';
+import { amsterdamHour, dayNumber, emailFor, loadBanks, questionFor } from '../scripts/daily-email.mjs';
+import { EXAMS } from '../js/domains.js';
 import { build } from '../scripts/build-pages.mjs';
 
 const read = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
-test('the daily email shows question 1 with an answer link per option and a personal unsubscribe link', () => {
-  const latest = latestDay();
-  const mail = emailFor(latest, '11111111-2222-3333-4444-555555555555');
-  for (const letter of ['A', 'B', 'C', 'D']) assert.match(mail.html, new RegExp(`day-${latest.day}\\.html\\?[^"]*pick=${letter}`));
-  assert.ok(mail.html.includes(latest.cards[0].q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')));
+const fakeBank = (exam, n = 30) => ({ questions: Array.from({ length: n }, (_, i) => ({ id: `${exam}-${String(i).padStart(3, '0')}`, topic: 'Topic', stem: `Question ${i} for ${exam}?`, options: ['One', 'Two', 'Three', 'Four'], answer: i % 4 })) });
+const examOf = (id) => EXAMS.find((e) => e.id === id);
+
+test('the daily email has one question per chosen exam, with an answer link per option and a personal unsubscribe link', () => {
+  const items = ['cism', 'cisa'].map((id) => ({ exam: examOf(id), q: questionFor(fakeBank(id), 5) }));
+  const mail = emailFor(items, '11111111-2222-3333-4444-555555555555', 5);
+  for (const { exam, q } of items) {
+    assert.ok(mail.html.includes(q.stem));
+    for (const letter of ['A', 'B', 'C', 'D']) assert.match(mail.html, new RegExp(`answer\\.html\\?exam=${exam.id}&amp;id=${q.id}&amp;pick=${letter}|answer\\.html\\?exam=${exam.id}&id=${q.id}&pick=${letter}`));
+  }
+  assert.match(mail.subject, /^CISM \+ CISA daily: /);
   assert.match(mail.html, /unsubscribe\.html\?t=11111111-2222-3333-4444-555555555555/);
   assert.match(mail.text, /Unsubscribe: https:\/\/securitycertprep\.com\/daily\/unsubscribe\.html\?t=/);
-  assert.match(mail.html, /Not affiliated with or endorsed by ISACA/);
-  assert.ok(mail.subject.length <= 90);
+  assert.match(mail.html, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
+  assert.doesNotMatch(mail.html, /Jaspreet/);
+  const one = emailFor([items[1]], 't', 5);
+  assert.match(one.subject, /^CISA daily: /);
+  assert.match(one.html, /CISA daily&nbsp;&middot;&nbsp;Day 5/);
+});
+
+test('each exam gets the same question for everyone on a day, and no repeat until the bank is used up', () => {
+  const bank = fakeBank('cisa', 30);
+  assert.equal(questionFor(bank, 3).id, questionFor(bank, 3).id);
+  const seen = new Set(Array.from({ length: 30 }, (_, i) => questionFor(bank, i + 1).id));
+  assert.equal(seen.size, 30);
+  assert.equal(dayNumber(new Date('2026-12-16T08:00:00Z')), 1);
+  assert.equal(dayNumber(new Date('2026-12-16T23:30:00Z')), 2, 'counts days in Amsterdam time');
+  assert.deepEqual([...loadBanks(['nope']).keys()], []);
 });
 
 test('the email waits for 07:00 Amsterdam time in summer and winter', () => {
@@ -25,6 +45,7 @@ test('the email waits for 07:00 Amsterdam time in summer and winter', () => {
   assert.match(workflow, /cron: "0 5 \* \* \*"/);
   assert.match(workflow, /cron: "0 6 \* \* \*"/);
   assert.match(workflow, /BREVO_API_KEY: \$\{\{ secrets\.BREVO_API_KEY \}\}/);
+  assert.match(workflow, /uses: \.\/\.github\/actions\/banks/);
 });
 
 test('daily pages offer the sign-up; confirm and unsubscribe pages are built but not indexed', () => {
@@ -49,23 +70,37 @@ test('subscribers are private: browsers only get the three functions', () => {
   assert.doesNotMatch(sql, /return 'active';/, 'subscribe never reveals whether an address is on the list');
 });
 
-test('the account page shows the daily email switch, off unless the user turns it on', async () => {
+test('the account page shows a daily email switch for the selected exam, off unless the user turns it on', async () => {
   const { viewAccount } = await import('../js/views.js');
-  const base = { authEnabled: true, user: { email: 'a@example.com' }, accountMessage: '' };
+  const base = { authEnabled: true, user: { email: 'a@example.com' }, accountMessage: '', exam: examOf('cisa') };
   assert.doesNotMatch(viewAccount({ ...base, dailyEmail: null }), /data-act="daily-email"/, 'hidden when the switch could not load');
-  const off = viewAccount({ ...base, dailyEmail: 'off' });
-  assert.match(off, /data-act="daily-email" data-on="1"[^>]*>Turn on daily email</);
-  assert.match(off, /Off\./);
-  const on = viewAccount({ ...base, dailyEmail: 'on' });
-  assert.match(on, /data-act="daily-email" data-on="0"[^>]*>Turn off daily email</);
-  assert.match(on, /unsubscribe link/);
-  assert.doesNotMatch(viewAccount({ ...base, user: null, dailyEmail: 'off' }), /daily-email/, 'not shown when signed out');
+  const off = viewAccount({ ...base, dailyEmail: [] });
+  assert.match(off, /Daily CISA question by email/);
+  assert.match(off, /data-act="daily-email" data-on="1"[^>]*>Turn on daily CISA email</);
+  const on = viewAccount({ ...base, dailyEmail: ['cism', 'cisa'] });
+  assert.match(on, /data-act="daily-email" data-on="0"[^>]*>Turn off daily CISA email</);
+  assert.match(on, /You also get CISM\./);
+  assert.doesNotMatch(viewAccount({ ...base, user: null, dailyEmail: [] }), /daily-email/, 'not shown when signed out');
+});
+
+test('the answer page shows the verdict, the trap and the hook for the pick from the email', async () => {
+  const { answerView } = await import('../js/daily-answer.js');
+  const q = { stem: 'Which risk?', topic: 'Audit risk', options: ['A1', 'B1', 'C1', 'D1'], answer: 2, explanation: 'Because.', trap: 'Trap text', hook: 'Hook text' };
+  const wrong = answerView(examOf('cisa'), q, 'B', 'https://securitycertprep.com/daily/answer.html?exam=cisa&id=x&pick=B');
+  assert.match(wrong, /The best answer is C/);
+  assert.match(wrong, /Trap text/);
+  assert.match(wrong, /Practise more CISA/);
+  assert.match(answerView(examOf('cisa'), q, 'C', 'https://x/daily/answer.html?exam=cisa&id=x'), /✓<\/span> Right\./);
+  const open = answerView(examOf('cisa'), q, '', 'https://x/daily/answer.html?exam=cisa&id=x');
+  assert.match(open, /href="\/daily\/answer\.html\?exam=cisa&amp;id=x&amp;pick=A"/);
+  assert.doesNotMatch(open, /Trap text/, 'no spoilers before a pick');
 });
 
 test('only signed-in users can use the daily email switch, and only for their own verified address', () => {
-  const sql = read('supabase/migrations/006_account_daily_email.sql');
-  assert.match(sql, /revoke all on function public\.set_my_daily_email\(boolean\) from public, anon/);
-  assert.match(sql, /grant execute on function public\.set_my_daily_email\(boolean\) to authenticated/);
+  const sql = read('supabase/migrations/007_daily_email_exams.sql');
+  assert.match(sql, /revoke all on function public\.set_my_daily_email\(text, boolean\) from public, anon/);
+  assert.match(sql, /grant execute on function public\.set_my_daily_email\(text, boolean\) to authenticated/);
   assert.match(sql, /where id = auth\.uid\(\) and email is not null and email_confirmed_at is not null/);
+  assert.match(sql, /if not exists \(select 1 from questions where exam = p_exam\)/);
   assert.doesNotMatch(sql, /p_email/, 'the switch never takes an address from the browser');
 });
