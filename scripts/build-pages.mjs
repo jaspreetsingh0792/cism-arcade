@@ -107,7 +107,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
 ${body}
     <footer class="fine">
       <p>Unofficial practice. Not affiliated with or endorsed by ${esc(disclaimer || `${exam.org}. ${exam.mark}`)} All questions on SecurityCertPrep are original writing, not exam items.</p>
-      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
+      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}#/feedback">Feedback</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>${scripts}
 </body>

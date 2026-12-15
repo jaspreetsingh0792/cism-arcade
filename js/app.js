@@ -45,6 +45,7 @@ import {
   viewDaily,
   viewDashboard,
   viewDrill,
+  viewFeedback,
   viewMock,
   viewPractice,
   viewQuestionLoading,
@@ -82,6 +83,8 @@ const state = {
   savedSession: null,
   notice: '',
   accountMessage: '',
+  /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
+  feedback: {},
   dailyEmail: null,
   importErrors: [],
   dialog: null,
@@ -107,7 +110,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account']);
+const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 let adoptPromise = null;
@@ -238,6 +241,7 @@ function model() {
     user: state.user,
     accountMessage: state.accountMessage,
     dailyEmail: state.dailyEmail,
+    feedback: state.feedback,
     exam: EXAM,
     migration: delta,
     progress: summarizeProgress({
@@ -295,6 +299,7 @@ function render() {
   else if (route === 'dashboard') body = viewDashboard(data);
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
+  else if (route === 'feedback') body = viewFeedback(data);
   else {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
     landing = CHOOSE ? 'first' : 'again';
@@ -613,6 +618,34 @@ async function setDailyEmail(on) {
   render();
 }
 
+// The Feedback page (supabase/migrations/008_feedback.sql). Guests can send it too.
+async function sendFeedback(fields) {
+  const draft = {
+    kind: String(fields.get('kind') || 'other'),
+    message: String(fields.get('message') || '').trim(),
+    email: String(fields.get('email') || '').trim()
+  };
+  state.feedback = { ...draft, busy: true };
+  render();
+  await ensureLoaded();
+  let error = 'Could not send your feedback. Try again in a minute, or email hello@securitycertprep.com.';
+  if (remote?.supabase) {
+    const { data, error: failed } = await remote.supabase.rpc('send_feedback', {
+      p_kind: draft.kind,
+      p_message: draft.message,
+      p_email: draft.email || null,
+      p_exam: EXAM.id,
+      p_page: location.pathname
+    });
+    if (!failed && data === 'sent') error = '';
+    else if (data === 'invalid') error = 'Check your message and email address, then send it again.';
+    else if (/rate_limited/.test(failed?.message || '')) error = 'That’s a lot of messages in one hour. Try again later, or email hello@securitycertprep.com.';
+  }
+  state.feedback = error ? { ...draft, error } : { sent: true, replyTo: draft.email };
+  if (!error) trackEvent('feedback-sent', { exam: EXAM.id, kind: draft.kind });
+  render();
+}
+
 function download(filename, value) {
   const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -922,6 +955,9 @@ function onClick(event) {
     });
   } else if (act === 'daily-email') {
     setDailyEmail(button.dataset.on === '1');
+  } else if (act === 'feedback-again') {
+    state.feedback = {};
+    render();
   } else if (act === 'sign-out') {
     remote?.supabase.auth.signOut();
   } else if (act === 'oauth') {
@@ -1011,6 +1047,7 @@ async function onSubmit(event) {
   const form = event.target.closest('form[data-act]');
   if (!form) return;
   event.preventDefault();
+  if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (!remote?.supabase) return;
   const fields = new FormData(form);
   const email = String(fields.get('email') || '').trim();
