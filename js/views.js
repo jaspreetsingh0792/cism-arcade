@@ -467,6 +467,19 @@ export function viewDaily(model) {
     </section>`;
 }
 
+function confidenceNote(attempt) {
+  if (!attempt || attempt.skipped) return '';
+  if (attempt.correct && attempt.confidence === 'guess') return 'Correct guess';
+  if (!attempt.correct && attempt.confidence === 'sure') return 'Confident miss';
+  return '';
+}
+
+function choiceReason(question, attempt) {
+  if (!attempt || attempt.correct || attempt.skipped) return '';
+  const reason = question.rationales?.[attempt.choice];
+  return reason ? `<p class="explain"><strong>Why ${letter(attempt.choice)} falls short</strong> · ${esc(reason)}</p>` : '';
+}
+
 export function viewSession(session, now, report = null) {
   if (session.phase === 'summary') return viewSummary(session);
   const question = currentQuestion(session);
@@ -489,8 +502,11 @@ export function viewSession(session, now, report = null) {
     return `<button class="${cls}" type="button" data-act="pick" data-i="${index}" ${locked ? 'disabled' : `aria-pressed="${session.selected === index}"`}>
       <span class="letter">${letter(index)}</span><span class="opt-text">${tag}${esc(option)}</span></button>`;
   }).join('');
+  const attempt = locked ? session.log[session.index] : null;
+  const note = confidenceNote(attempt);
+  const reason = choiceReason(question, attempt);
   const rationales = (question.rationales || []).map((text, index) =>
-    text ? `<li><strong>${letter(index)}.</strong> ${esc(text)}</li>` : ''
+    text && !(reason && index === attempt.choice) ? `<li><strong>${letter(index)}.</strong> ${esc(text)}</li>` : ''
   ).join('');
   const left = remainingMs(session, now);
   const last = session.index === session.questions.length - 1;
@@ -535,12 +551,14 @@ export function viewSession(session, now, report = null) {
       </label>` : ''}
     ${locked ? `<section class="feedback" aria-live="polite">
       <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
+      ${note ? `<p class="meta"><strong>${note}</strong> · ${ok ? 'Scheduled for another look in 10 minutes.' : 'Revisit this in your study plan.'}</p>` : ''}
+      ${reason}
       <p class="explain">${esc(question.explanation)}</p>
       ${question.hook || question.trap ? `<div class="notes">
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
         ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
       </div>` : ''}
-      ${rationales ? `<details class="why"><summary>Why each option</summary><ul class="rationales">${rationales}</ul></details>` : ''}
+      ${rationales ? `<details class="why"><summary>${reason ? 'Other options' : 'Why each option'}</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
     <div class="actions">${actions}</div>
     ${reportPanel(report, question)}
@@ -595,15 +613,16 @@ function viewSummary(session) {
     const attempt = session.log[index];
     const correct = Boolean(attempt?.correct);
     const skipped = Boolean(attempt?.skipped);
-    const status = skipped ? 'Unanswered' : (correct ? '✓ Correct' : '✗ Not this one');
+    const status = confidenceNote(attempt) || (skipped ? 'Unanswered' : (correct ? '✓ Correct' : '✗ Not this one'));
     if (question.stem == null) {
       return `<details class="miss"><summary><span>Q${index + 1} · ${esc(question.topic || 'Question')}</span><span class="bad">${status}</span></summary>
       <p class="meta">You didn’t reach this question, so it wasn’t loaded.</p></details>`;
     }
-    return `<details class="miss" ${correct ? '' : 'open'}>
+    return `<details class="miss" ${correct && !confidenceNote(attempt) ? '' : 'open'}>
       <summary><span>Q${index + 1} · ${esc(question.topic || 'Question')}</span><span class="${correct ? 'good' : 'bad'}">${status}</span></summary>
       <p class="miss-stem">${esc(question.stem)}</p>
       <p><strong>Best answer:</strong> ${letter(question.answer)}. ${esc(question.options[question.answer])}</p>
+      ${choiceReason(question, attempt)}
       ${attempt?.choiceText ? `<p><strong>You chose:</strong> ${esc(attempt.choiceText)}</p>` : ''}
       <p class="explain">${esc(question.explanation)}</p>
       ${question.hook || question.trap ? `<div class="notes">

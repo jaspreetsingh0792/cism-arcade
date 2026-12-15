@@ -56,3 +56,34 @@ test('unseen mocks exclude skipped items and disable short pools', async () => {
   assert.match(html,/data-preset="unseen-full" disabled/);
   assert.doesNotMatch(html,/data-preset="unseen" disabled/);
 });
+
+test('correct guesses respect review timing, while confident misses remain available', () => {
+  const store = { attempts, srs: { 'one:1': {due:600000}, 'one:2': {due:600000} } };
+  const ids = now => studyPlan(questions, store, 'today', now).questions.map(q => q.id);
+  assert.equal(ids(0)[0], '2');
+  assert.ok(!ids(599999).includes('1'));
+  assert.ok(ids(600000).includes('1'));
+});
+
+test('wrong choice explanation is shown once and carried into results, with confidence context', () => {
+  const q = { ...questions[0], rationales: [null, 'Wrong <choice>', 'Other reason', null] };
+  const session = selectOption(createSession({mode:'practice',questions:[q],label:'Practice'}),1);
+  session.confidence = 'sure';
+  const checked = checkAnswer(session).session;
+  for (const html of [viewSession(checked),viewSession(continueSession(checked))]) {
+    assert.equal(html.split('Wrong &lt;choice&gt;').length,2);
+    assert.match(html,/Confident miss/);
+    assert.doesNotMatch(html,/<choice>/);
+  }
+  assert.match(viewSession(checked), /Other reason/);
+});
+
+test('a correct guess is flagged for review without changing the score', () => {
+  const session = selectOption(createSession({mode:'practice',questions:[questions[0]],label:'Practice'}),0);
+  session.confidence = 'guess';
+  const checked = checkAnswer(session).session;
+  assert.match(viewSession(checked),/10 minutes/);
+  const html = viewSession(continueSession(checked));
+  assert.match(html,/Correct guess/);
+  assert.match(html,/1\/1/);
+});
