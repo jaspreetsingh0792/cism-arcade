@@ -1,6 +1,6 @@
 import { DOMAINS, domainQuotas, SEC_PER_QUESTION } from './domains.js';
 import { seededShuffle, shuffle } from './format.js';
-import { latestAttemptMap } from './analytics.js';
+import { firstAnswers, latestAttemptMap, MIN_ANSWERS } from './analytics.js';
 
 export const MOCK_PRESETS = [
   { id: 'quick', label: 'Quick mock', questions: 25, blurb: '25 questions, 40 minutes. Same 1.6 min/question pace as the real exam.' },
@@ -95,6 +95,40 @@ export function unseenPool(questions, attempts) {
   return questions.filter(q => !seen.has(`${q.bank}:${q.id}`));
 }
 
+// Within each domain the daily shuffle determines the order. The first
+// five distinct answers unlock a domain estimate, so fill those gaps first.
+function newMaterial(fresh, attempts, limit) {
+  const pools = new Map();
+  for (const q of fresh) {
+    if (!pools.has(q.domain)) pools.set(q.domain, { items: [], seen: 0, correct: 0, picked: 0 });
+    pools.get(q.domain).items.push(q);
+  }
+  for (const a of firstAnswers(attempts)) {
+    const pool = pools.get(a.domain);
+    if (!pool) continue;
+    pool.seen++;
+    if (a.correct) pool.correct++;
+  }
+  const gap = p => Math.max(0, MIN_ANSWERS - p.seen - p.picked);
+  // A weak domain gets up to twice the share of a strong one.
+  const priority = p => (2 - p.correct / Math.max(1, p.seen)) / (1 + p.picked);
+  const items = [];
+  let focus = '';
+  while (items.length < limit) {
+    const [next] = [...pools.values()].filter(p => p.items.length)
+      .sort((a,b) => gap(b) - gap(a) || priority(b) - priority(a));
+    if (!next) break;
+    const q = next.items.pop();
+    if (!items.length) {
+      const domain = DOMAINS.find(d => d.id === q.domain);
+      if (domain) focus = gap(next) ? `Build coverage in ${domain.short}` : `Start new material in ${domain.short}`;
+    }
+    items.push(q);
+    next.picked++;
+  }
+  return { items, focus };
+}
+
 export function studyPlan(questions, store, seed, now = Date.now()) {
   const latest = latestAttemptMap(store.attempts);
   const groups = [[], [], [], [], []];
@@ -110,5 +144,6 @@ export function studyPlan(questions, store, seed, now = Date.now()) {
   const review = groups.flat();
   // Reserve room for new material when both pools have enough questions.
   const n = Math.min(review.length, Math.max(5, 10 - fresh.length));
-  return { questions: review.slice(0, n).concat(fresh.slice(0, 10 - n)), review: n };
+  const { items, focus } = newMaterial(fresh, store.attempts, 10 - n);
+  return { questions: review.slice(0, n).concat(items), review: n, focus };
 }

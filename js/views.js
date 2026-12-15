@@ -356,7 +356,7 @@ export function viewPractice(model) {
     ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
     ${model.questionCount ? '' : `<div class="banner"><p>No ${EXAM.name} questions to practise yet. Import a bank of original questions you have the rights to use.</p><a class="btn small primary" href="#/banks">Import a bank</a></div>`}
     ${model.plan?.questions.length ? `<div class="banner">
-      <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. Confident mistakes come first, followed by other misses, guesses and due reviews.</p>
+      <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>
       <button class="btn primary" type="button" data-act="study-plan">Start my plan</button>
     </div>` : ''}
     <section class="kpis" aria-label="Key metrics">${kpis}</section>
