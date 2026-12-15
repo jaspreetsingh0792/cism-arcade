@@ -366,7 +366,7 @@ export function viewPractice(model) {
         <h2>Keep going</h2>
         <div class="menu">
           ${quietLink('#/mock', 'Timed mock exam', `${pace()} a question`)}
-          ${quietLink('#/review', 'Review missed', String(model.missed))}
+          ${quietLink('#/review', 'Mistake notebook', String(model.missed))}
           ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
           ${quietLink('#/daily', 'Quick practice', 'five from your banks')}
           ${quietLink('#/drill', 'Filter a drill by domain')}
@@ -416,13 +416,21 @@ export function viewDrill(model) {
 }
 
 export function viewReview(model) {
+  const rows = model.notebook.map(({ question, attempt, count }) => `
+    <div class="list-row">
+      <div class="list-main">
+        <strong>${esc(question.topic || 'Practice question')}</strong>
+        <span class="meta">${esc(domainById(question.domain)?.short || '')} · ${count ? `${count} miss${count === 1 ? '' : 'es'}` : 'Skipped'} · ${esc(question.id)}</span>
+        ${attempt.choiceText ? `<details><summary>My last choice</summary><p>${esc(attempt.choiceText)}</p></details>` : ''}
+      </div>
+      <button class="btn small" type="button" data-act="retry-mistake" data-bank="${esc(question.bank)}" data-question="${esc(question.id)}" aria-label="Retry ${esc(question.id)}">Retry</button>
+    </div>`).join('');
   return `
     <section>
-      <h1>Review what you got wrong.</h1>
-      <p class="lede">${model.missed ? `${model.missed} questions whose latest attempt was incorrect.` : 'Nothing in the miss pile. That is either a clean start or a clean sheet.'}</p>
-      <div class="stack">
-        <button class="btn primary" type="button" data-act="start" data-mode="review" ${model.missed ? '' : 'disabled'}>Review missed</button>
-      </div>
+      <h1>Mistake notebook</h1>
+      <p class="lede">${rows ? 'Repeated misses appear first. Answer a question correctly to clear it from this list.' : 'No mistakes to revisit in your selected banks.'}</p>
+      ${rows ? `<button class="btn primary" type="button" data-act="start" data-mode="review">Review all (${model.missed})</button>
+        <div class="list">${rows}</div>` : '<a class="btn primary" href="#/practice">Go to practice</a>'}
     </section>`;
 }
 
