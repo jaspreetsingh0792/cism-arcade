@@ -118,3 +118,18 @@ test('the confirmation email points to the day’s 10 questions (010)', () => {
   assert.doesNotMatch(sql.split('\n').filter((l) => !l.startsWith('--')).join('\n'), /set of 20/);
   assert.match(sql, /revoke all on function public\.send_confirmation\(text, uuid\) from public, anon, authenticated;/);
 });
+
+test('all daily schedules cover every domain daily and use the entire bank', () => {
+  for (const exam of EXAMS) {
+    const bank = JSON.parse(read(exam.data));
+    const domains = new Map(bank.questions.map(q => [q.id, q.domain]));
+    const order = dailyOrder(bank.questions);
+    assert.equal(new Set(order).size, domains.size, exam.id);
+    for (let day = 0; day <= order.length / 10 + 1; day++) {
+      const ids = dailyPick(order, day);
+      assert.equal(new Set(ids).size, 10, exam.id);
+      assert.equal(new Set(ids.map(id => domains.get(id))).size, exam.domains.length, exam.id);
+    }
+    assert.equal(questionFor(bank, 10).id, dailyPick(order, 10)[0]);
+  }
+});

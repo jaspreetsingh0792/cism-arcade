@@ -14,7 +14,7 @@ Launching or running the site: [LAUNCH.md](LAUNCH.md) · agent team: [agents/](a
 
 - **Practice** with instant feedback: explanation, the trap, and a memory hook. Change your mind before you check; that change is recorded.
 - **Mock exam** at the real pace: 150 questions / 240 minutes is 1.6 minutes each. A quick mock is 25 questions and 40 minutes. A full mock uses up to 150 and scales the clock when the bank is shorter.
-- **Topic drills**, **review missed**, **spaced repetition**, and a **daily set** of five.
+- **Topic drills**, **review missed**, **spaced repetition**, and a **daily quiz** of ten plus five-question quick practice.
 - **Dashboard**: accuracy overall, by domain, and by topic; median and average time; time on correct answers versus misses; slowest topics; stronger and weaker areas; a 14-day streak and questions-per-day; mock history with pace against 1.6 min/question; repeated misses and the wrong choices you keep picking.
 - **Guest mode.** With no account, everything is stored in this browser (`localStorage`). The site is usable the moment it is published.
 - **Optional accounts** (magic link, GitHub, or Google) so progress follows you. On sign-in you can copy guest data into the account.
@@ -52,7 +52,7 @@ On the live site the app gets one question at a time from Supabase (`get_questio
 
 Published daily quizzes stay at the old addresses:
 
-- [`daily/today.html`](daily/today.html) redirects to the latest `daily/day-N.html`
+- [`daily/today.html`](daily/today.html) redirects to the CISM daily quiz
 - [`daily/day-1.html`](daily/day-1.html) is the Day 1 set
 
 Answering there records an attempt in the same store as the dashboard.
@@ -154,17 +154,13 @@ Files over 2 MB or 2,000 questions are rejected. A bad row rejects the file so q
 
 ## Readiness estimate
 
-Each domain shows a study readiness number from 0 to 100 once you have at least five attempts there. It blends recent accuracy (last 30 attempts, weighted 75%) with coverage (how many of that domain’s questions you have seen, 25%). Confidence is low under 12 attempts or under 25% coverage, medium until 30 attempts and 50% coverage, then higher.
-
-The overall number weights those domain estimates by the outline (18 / 20 / 33 / 29) and renormalizes over the domains that have an estimate. Domains you have not practiced are left out, and the screen says so.
+A domain needs five distinct answered questions. Only the earliest non-skipped answer per bank and question counts. The most recent 30 of those first attempts contribute 75% and coverage contributes 25%. The overall estimate uses exam weights and stays blank until every domain qualifies.
 
 ISACA reports the real exam on a **200–800** scale. This app does not estimate that score.
 
 ## Daily pages
 
-A publisher can keep shipping `daily/day-N.html` and pointing `daily/today.html` at it. `today.html` is a refresh plus `location.replace('day-N.html')`. Each day file is self-contained: a `DAY` constant, a `QUESTIONS` array (`id`, `t`, `k`, `q`, `choices`, `answer`, `x`, `b`, `m`), and the `cismDaily_v1` local streak.
-
-Day 1 also loads `js/daily-bridge.js` and calls `CISMDaily.onAnswer` when an answer is committed, so the attempt lands in the practice store (question id `d1-017` for legacy id 17, plus choice, correctness, and time). Copy that script tag and call if a new day file is generated from this one. A day file without the hook still works as a quiz; it just does not feed the dashboard.
+The build generates `daily/<exam>/` for each bank. Each ten-question set includes all domains. Smaller domains can repeat before larger domains run out. The email and quiz share the same schedule and Amsterdam day boundary. Each exam has its own local streak. Older numbered sets keep their separate history.
 
 ## Self-host and GitHub Pages
 

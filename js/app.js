@@ -227,7 +227,7 @@ function model() {
     due: srsQueue(all, state.store, Date.now(), 0).length,
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
-    daily: readDailyStreak(localStorage),
+    daily: readDailyStreak(localStorage, EXAM.id),
     resume: state.savedSession && !state.session ? state.savedSession.label : '',
     today: dayKey(new Date()),
     drillDomain: state.drillDomain,
@@ -438,7 +438,7 @@ function begin(mode, extra = {}) {
     mock: extra.label || 'Mock',
     review: 'Review missed',
     srs: 'Spaced repetition',
-    daily: 'Daily set'
+    daily: 'Quick practice'
   };
   openSession(createSession({
     mode,

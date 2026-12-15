@@ -55,14 +55,27 @@ function confidenceFor(n, coverage) {
   return 'high';
 }
 
-function readinessFor(domainAttempts, available, weight) {
+export const MIN_ANSWERS = 5;
+
+export function firstAnswers(rows) {
+  const first = new Map();
+  for (const row of rows) {
+    if (row.skipped || !row.questionId || typeof row.correct !== 'boolean') continue;
+    const key = questionKey(row);
+    if (!first.has(key) || String(row.at) < String(first.get(key).at)) first.set(key, row);
+  }
+  return [...first.values()];
+}
+
+export function readinessFor(domainAttempts, available, weight) {
   const stats = groupStats(domainAttempts);
-  const recent = domainAttempts.slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-30);
+  const unique = firstAnswers(domainAttempts);
+  const recent = unique.slice().sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-30);
   const recentStats = groupStats(recent);
-  const seen = new Set(domainAttempts.map(questionKey)).size;
-  const coverage = available > 0 ? seen / available : null;
+  const seen = unique.length;
+  const coverage = available > 0 ? Math.min(1, seen / available) : null;
   let estimate = null;
-  if (stats.n >= 5 && recentStats.accuracy != null) {
+  if (seen >= MIN_ANSWERS && recentStats.accuracy != null) {
     const blended = coverage == null
       ? recentStats.accuracy
       : 0.75 * recentStats.accuracy + 0.25 * coverage;
@@ -78,7 +91,7 @@ function readinessFor(domainAttempts, available, weight) {
     available,
     coverage,
     estimate,
-    confidence: confidenceFor(stats.n, coverage),
+    confidence: confidenceFor(seen, coverage),
     weight
   };
 }
@@ -242,7 +255,7 @@ export function summarize({ attempts = [], sessions = [], questions = [], now = 
 
   const practiced = byDomain.filter((d) => d.estimate != null);
   const weightSum = practiced.reduce((sum, d) => sum + d.weight, 0);
-  const overallEstimate = weightSum
+  const overallEstimate = weightSum && practiced.length === byDomain.length
     ? Math.round(practiced.reduce((sum, d) => sum + d.estimate * d.weight, 0) / weightSum)
     : null;
 

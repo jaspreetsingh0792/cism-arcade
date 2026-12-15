@@ -72,7 +72,7 @@ export function progressSection(model) {
   if (!progress.n) {
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <h2 id="my-progress-title">My progress</h2>
-      <p>No ${exam} answers yet. Each one you submit is saved in this browser, and in your account when you are signed in. A domain is labelled only after ${MIN_ANSWERS} answers.</p>
+      <p>No ${exam} answers yet. Each one you submit is saved in this browser, and in your account when you are signed in. A domain is labelled only after ${MIN_ANSWERS} distinct answers.</p>
     </section>`;
   }
   const overall = `<div class="kpi">
@@ -84,7 +84,7 @@ export function progressSection(model) {
     const ready = progress.readiness.score == null ? '—' : String(progress.readiness.score);
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <div class="head-row"><h2 id="my-progress-title">My progress</h2><span class="meta">${exam} · your answers only</span></div>
-      <p class="meta">Recent answers count more than older ones. A domain needs ${MIN_ANSWERS} answers before it is labelled Strong, On track, or Focus area.</p>
+      <p class="meta">Recent first attempts count more than older ones. A domain needs ${MIN_ANSWERS} distinct answers before it is labelled Strong, On track, or Focus area.</p>
       <div class="progress-kpis">${overall}<div class="kpi">
         <span class="kpi-label">Readiness</span>
         <b class="kpi-value">${ready}</b>

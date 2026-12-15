@@ -1,3 +1,5 @@
+import { MIN_ANSWERS } from './analytics.js';
+import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
@@ -70,7 +72,7 @@ function timingSentence(timing) {
 function readinessNote(domain) {
   if (!domain.available && !domain.n) return 'No questions yet. Import a private bank you have the rights to use.';
   if (!domain.n) return `${domain.available} question${domain.available === 1 ? '' : 's'} waiting.`;
-  if (domain.estimate == null) return `${domain.n} of 5 attempts needed for an estimate.`;
+  if (domain.estimate == null) return `${domain.seen} of ${MIN_ANSWERS} different questions answered.`;
   const confidence = { low: 'Low confidence', medium: 'Medium confidence', high: 'Higher confidence' }[domain.confidence] || 'Estimate';
   const coverage = domain.available ? `${domain.seen} of ${domain.available} seen` : 'no catalog coverage';
   return `${confidence} · ${coverage}`;
@@ -218,7 +220,7 @@ export function viewChooseExam(current, first, counts) {
   const options = SAMPLE.options.map((text, i) => `<li><button type="button" class="demo-opt" data-act="demo-pick" data-i="${i}"><span class="demo-letter">${letter(i)}</span><span>${esc(text)}</span></button></li>`).join('');
   const features = [
     ['trap', 'Every answer explains the trap', 'Not just the right letter. You see why the tempting wrong answer is wrong, the way the exam writers set it up.'],
-    ['mock', 'Timed mocks at exam pace', 'Full-length mock exams with the real question count and time limit, so exam day feels familiar.'],
+    ['mock', 'Timed mocks at exam pace', 'Practise pacing with fixed-length timed mocks. Adaptive exams can end earlier and vary in difficulty.'],
     ['stats', 'Readiness by domain', 'Accuracy, pace and coverage for each domain, weighted like the exam, so you study what moves the score.'],
     ['srs', 'Spaced repetition for misses', 'Questions you get wrong come back at the right moment until they stick.']
   ].map(([id, title, body]) => `<article class="feature reveal">${featureIcon(id)}<h3>${title}</h3><p>${body}</p></article>`).join('');
@@ -278,7 +280,7 @@ export function viewChooseExam(current, first, counts) {
 
     <section class="land-section steps reveal">
       <ol>
-        <li><b>Pick your exam</b><span>Questions follow the current published outline and domain weights.</span></li>
+        <li><b>Pick your exam</b><span>Explore practice questions grouped by exam domain and topic.</span></li>
         <li><b>Practise in short sets</b><span>Ten minutes a day, with an explanation after every answer.</span></li>
         <li><b>Mock when you're ready</b><span>Your readiness estimate tells you when to sit a full timed mock.</span></li>
       </ol>
@@ -290,7 +292,7 @@ export function viewPractice(model) {
   const stats = model.stats;
   const last = stats.mocks[0];
   const kpis = [
-    ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? 'Needs 5 attempts in a domain' : 'Estimate, not an exam score'],
+    ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? `Answer ${MIN_ANSWERS} different questions per domain` : 'Estimate, not an exam score'],
     ['Accuracy', pctLabel(stats.overall.accuracy), stats.overall.n ? `${stats.overall.correct} of ${stats.overall.n} correct` : 'No attempts yet'],
     ['Answered', String(stats.overall.n), `${stats.todayCount} today`],
     ['Streak', `${stats.streak.current} day${stats.streak.current === 1 ? '' : 's'}`, `Longest ${stats.streak.longest}`],
@@ -347,7 +349,7 @@ export function viewPractice(model) {
       <div class="home-actions">
         <button class="btn primary" type="button" data-act="start" data-mode="practice">Start practice</button>
         <a class="btn" href="#/mock">Mock exam</a>
-        <a class="btn" href="${EXAM.id === 'cism' ? 'daily/today.html' : '#/daily'}">Today’s 5</a>
+        <a class="btn" href="daily/${EXAM.id}/">Today’s ${DAILY_COUNT}</a>
         <a class="btn ghost" href="#/home">Switch certification</a>
       </div>
     </section>
@@ -366,7 +368,7 @@ export function viewPractice(model) {
           ${quietLink('#/mock', 'Timed mock exam', `${pace()} a question`)}
           ${quietLink('#/review', 'Review missed', String(model.missed))}
           ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
-          ${quietLink('#/daily', 'Daily set in the app', 'five from your banks')}
+          ${quietLink('#/daily', 'Quick practice', 'five from your banks')}
           ${quietLink('#/drill', 'Filter a drill by domain')}
           ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
         </div>
@@ -436,15 +438,13 @@ export function viewSrs(model) {
 }
 
 export function viewDaily(model) {
-  const published = EXAM.id === 'cism';
   return `
     <section>
-      <h1>Five for today.</h1>
-      ${published ? '<p class="lede">The published quiz lives at the same address every morning: <a href="daily/today.html">daily/today.html</a>, which opens <code>daily/day-N.html</code>. Answers there are stored with your other attempts.</p>' : ''}
+      <h1>Quick practice · ${esc(EXAM.name)}</h1>
       <p class="lede">This in-app set is a stable five from your ${esc(EXAM.name)} banks for ${esc(model.today)}. Retaking it records another attempt.</p>
       <div class="stack">
-        <button class="btn primary" type="button" data-act="start" data-mode="daily">Start the in-app five</button>
-        ${published ? '<a class="btn" href="daily/today.html">Open today’s published page</a>' : ''}
+        <button class="btn primary" type="button" data-act="start" data-mode="daily">Start 5 questions</button>
+        <a class="btn" href="daily/${EXAM.id}/">Open today’s ${DAILY_COUNT}-question quiz</a>
       </div>
     </section>`;
 }
@@ -663,7 +663,7 @@ export function viewDashboard(model) {
         <p class="meta">${esc(stats.readiness.label)}</p>
         <h1>${stats.readiness.overall == null ? 'Not enough yet' : stats.readiness.overall}</h1>
         <p class="caption">Study estimate, not an exam score. ${esc(EXAM.scoreLine)}</p>
-        <p class="meta">Weighted by the exam outline over the ${stats.readiness.domainsPracticed} of 4 domains with an estimate. Five attempts in a domain unlock its estimate.</p>
+        <p class="meta">Ready domains: ${stats.readiness.domainsPracticed} of ${DOMAINS.length}. Answer ${MIN_ANSWERS} different questions in each. Each domain combines first-attempt accuracy on the latest 30 distinct questions (75%) with coverage (25%). Domains are weighted by the exam outline.</p>
       </div>
       <div class="dgrid">${domains}</div>
     </section>
