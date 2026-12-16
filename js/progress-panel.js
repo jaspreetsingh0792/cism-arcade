@@ -66,6 +66,7 @@ export function progressSection(model) {
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <h2 id="my-progress-title">My progress</h2>
       <p>No ${exam} answers yet. Each one you submit is saved in this browser, and in your account when you are signed in. A domain is labelled only after ${MIN_ANSWERS} distinct answers.</p>
+      ${model.premium ? '' : `<p class="meta">Readiness, domain labels and the accuracy trend come with the ${exam} exam pass. <a href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">See the exam pass</a></p>`}
     </section>`;
   }
   const overall = `<div class="kpi">

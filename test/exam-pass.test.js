@@ -73,3 +73,11 @@ test('prices: two tiers in USD, INR and EUR by time zone', () => {
   assert.equal(passPrice(examById('sscp'), 'Europe/Berlin'), '€18');
   assert.equal(passPrice(examById('cisa'), 'Europe/Berlin'), '€27');
 });
+
+test('the Stats panel links to the exam pass even before any answers', async () => {
+  const { progressSection } = await import('../js/progress-panel.js');
+  const empty = progressSection({ progress: { n: 0 } });
+  assert.match(empty, /No CISM answers yet/);
+  assert.match(empty, /href="#\/pass" data-track="paywall-click" data-exam="cism">See the exam pass</);
+  assert.doesNotMatch(progressSection({ progress: { n: 0 }, premium: true }), /#\/pass/);
+});
