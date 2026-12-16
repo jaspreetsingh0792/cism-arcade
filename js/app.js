@@ -312,6 +312,18 @@ function unfinishedSession() {
   return decision === 'drop' ? null : { label: state.savedSession.label, decision };
 }
 
+/** Back to the unfinished session: the open one, or the saved one if the restore policy allows. */
+function resumeUnfinished() {
+  if (state.session && !state.session.finishedAt) {
+    if (currentRoute() === 'session') render();
+    else location.hash = '#/session';
+    return;
+  }
+  if (!state.savedSession) return render();
+  if (tryResume()) openSession(state.session);
+  else render();
+}
+
 function saveLive() {
   if (!state.session || state.session.phase === 'summary') {
     sessionStorage.removeItem(LIVE);
@@ -619,8 +631,26 @@ function clearEntryDomain() {
   try { sessionStorage.removeItem(entryKey(EXAM.id)); } catch {}
 }
 
-/** Every new session starts here: one session-start event, then the session opens. Resuming does not count. */
-function startSession(session, kind, domain = null) {
+/**
+ * Every new session starts here: one session-start event, then the session opens. Resuming does not count.
+ * Unfinished work is never replaced silently: unless the person already chose to replace it, ask first.
+ */
+function startSession(session, kind, domain = null, replace = false) {
+  const current = replace ? null : unfinishedSession();
+  if (current) {
+    ask({
+      type: 'replace',
+      start: { session, kind, domain },
+      title: 'Replace your unfinished session?',
+      body: `You have an unfinished ${current.label || 'session'}. Starting a new session will replace it.`,
+      actions: [
+        ...(current.decision === 'resume' ? [{ id: 'resume', label: 'Resume existing session', kind: 'primary' }] : []),
+        { id: 'start', label: 'Start new session', kind: 'rose' },
+        { id: 'stay', label: 'Cancel', kind: 'ghost' }
+      ]
+    });
+    return;
+  }
   trackEvent('session-start', { exam: EXAM.id, kind, ...(domain ? { domain } : {}) });
   openSession(session);
 }
@@ -668,7 +698,7 @@ function begin(mode, extra = {}) {
     questions,
     label: labels[mode] || mode,
     allottedMs: mode === 'mock' ? mockAllottedMs(questions.length) : null
-  }), extra.kind || mode), extra.kind || mode, extra.domain ? Number(extra.domain) : null);
+  }), extra.kind || mode), extra.kind || mode, extra.domain ? Number(extra.domain) : null, Boolean(extra.replace));
 }
 
 function remember(attempt, grade) {
@@ -965,7 +995,9 @@ function onClick(event) {
     begin(mode, {
       topic: button.dataset.topic || '',
       domain: button.dataset.domain || '',
-      limit: mode === 'drill' ? 10 : (mode === 'srs' ? 10 : undefined)
+      limit: mode === 'drill' ? 10 : (mode === 'srs' ? 10 : undefined),
+      // The domain banner already asked; its "Start new practice" is that answer.
+      replace: entryStart && button.dataset.replace === '1'
     });
   } else if (act === 'remove-exam-date') {
     delete state.store.examDates[EXAM.id];
@@ -1066,10 +1098,7 @@ function onClick(event) {
     });
   } else if (act === 'resume') {
     state.confirmReplace = false;
-    if (state.session && !state.session.finishedAt) { location.hash = '#/session'; return; }
-    if (!state.savedSession) return;
-    if (tryResume()) openSession(state.session);
-    else render();
+    resumeUnfinished();
   } else if (act === 'discard') {
     discardSession();
     render();
@@ -1081,7 +1110,9 @@ function onClick(event) {
       render();
       return;
     }
-    if (dialog.type === 'end-mock' && choice === 'score') endMock();
+    if (dialog.type === 'replace' && choice === 'start') startSession(dialog.start.session, dialog.start.kind, dialog.start.domain, true);
+    else if (dialog.type === 'replace' && choice === 'resume') resumeUnfinished();
+    else if (dialog.type === 'end-mock' && choice === 'score') endMock();
     else if (dialog.type === 'leave' && choice === 'score') {
       endMock();
       leaveTo(dialog.href);

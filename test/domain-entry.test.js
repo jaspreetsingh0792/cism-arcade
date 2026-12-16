@@ -133,8 +133,9 @@ test('Cancel only closes the question: the saved session and the domain choice s
 });
 
 test('Resume existing session goes through the normal resume path and closes the question', () => {
-  const resume = branch('resume');
-  assert.match(resume, /state\.confirmReplace = false;\s*if \(state\.session && !state\.session\.finishedAt\) \{ location\.hash = '#\/session'; return; \}[\s\S]*if \(tryResume\(\)\) openSession\(state\.session\);/,
+  assert.match(branch('resume'), /state\.confirmReplace = false;\s*resumeUnfinished\(\);/);
+  const fn = app.slice(app.indexOf('function resumeUnfinished()'), app.indexOf('function saveLive()'));
+  assert.match(fn, /if \(state\.session && !state\.session\.finishedAt\) \{[\s\S]*location\.hash = '#\/session';[\s\S]*if \(tryResume\(\)\) openSession\(state\.session\);/,
     'an open session is returned to; a saved one goes through tryResume');
   assert.match(app, /replace: state\.confirmReplace \? unfinishedSession\(\) : null,/, 'the question disappears once nothing is unfinished');
 });
