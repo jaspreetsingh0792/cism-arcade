@@ -773,6 +773,7 @@ function leaveTo(href) {
 
 function onClick(event) {
   const link = event.target.closest('a[href]');
+  if (link?.dataset.track) trackEvent(link.dataset.track, link.dataset.exam ? { exam: link.dataset.exam } : undefined);
   if (link && link.getAttribute('href') === '#analytics-waitlist') {
     event.preventDefault();
     const note = document.getElementById('analytics-waitlist');
@@ -823,6 +824,7 @@ function onClick(event) {
       ? 'Correct. Assess first, then choose controls.'
       : `Not quite. The best answer is ${'ABCD'[answer]}: assess the gap first.`;
     why.hidden = false;
+    trackEvent('demo-answer', { correct: picked === answer });
   } else if (act === 'pick-exam') {
     if (mockLive() || !examById(button.dataset.exam)) return;
     trackEvent('exam-picked', { exam: button.dataset.exam });
