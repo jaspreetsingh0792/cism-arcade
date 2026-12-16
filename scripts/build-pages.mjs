@@ -985,6 +985,11 @@ export function build() {
     }
   }
 
+  for (const exam of EXAMS) {
+    // One public sample per exam for the landing's try-it question (also shown on the compare pages).
+    const q = sampleQuestion(exam);
+    if (q) files.set(`data/index/samples/${exam.id}.json`, JSON.stringify({ q: q.stem, options: q.options, answer: q.answer, trap: q.trap }));
+  }
   files.set('data/index/counts.json', JSON.stringify(Object.fromEntries(EXAMS.map((exam) => [exam.id, (JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || []).length]))));
   files.set('compare/comptia-security-path.html', comptiaPathPage());
   urls.push({ url: '/compare/comptia-security-path.html', source: 'scripts/build-pages.mjs' });

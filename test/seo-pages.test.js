@@ -214,3 +214,13 @@ test('llms.txt links every exam hub, the daily quizzes and the guides', () => {
   assert.ok(llms.includes(`(${SITE}/daily/)`));
   assert.match(llms, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
 });
+
+test('each exam has a landing sample with a trap', () => {
+  const files = build();
+  for (const exam of EXAMS) {
+    const sample = JSON.parse(files.get(`data/index/samples/${exam.id}.json`));
+    assert.ok(sample.q && sample.trap, exam.id);
+    assert.equal(sample.options.length, 4, exam.id);
+    assert.ok(Number.isInteger(sample.answer), exam.id);
+  }
+});

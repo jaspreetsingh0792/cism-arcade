@@ -165,7 +165,10 @@ const SAMPLE = {
     'Rewrite the information security policy'
   ],
   answer: 1,
-  trap: 'Encrypting sounds decisive, which is why people pick it. But you cannot choose controls before you know the gap. FIRST questions reward assessment before action.'
+  trap: 'Encrypting sounds decisive, which is why people pick it. But you cannot choose controls before you know the gap. FIRST questions reward assessment before action.',
+  heading: 'A manager-level question, the way the exam asks it',
+  right: 'Correct. Assess first, then choose controls.',
+  wrong: 'Not quite. The best answer is B: assess the gap first.'
 };
 
 function heroArt() {
@@ -199,7 +202,23 @@ function heroArt() {
 }
 
 /** The landing page: what the site is, a sample question, and every certification grouped by awarding body. */
-export function viewChooseExam(current, first, counts) {
+/** The landing's try-it question: one from the chosen exam once loaded, else the CISM one. */
+function demoSample(sample, current, first) {
+  if (!sample || first) return SAMPLE;
+  const exam = examById(current);
+  return {
+    q: sample.q,
+    options: sample.options,
+    answer: sample.answer,
+    trap: sample.trap,
+    heading: `A ${exam?.name || 'practice'} question, the way the exam asks it`,
+    right: 'Correct.',
+    wrong: `Not quite. The best answer is ${letter(sample.answer)}.`
+  };
+}
+
+export function viewChooseExam(current, first, counts, sample = null) {
+  const demo = demoSample(sample, current, first);
   const total = counts ? Object.values(counts).reduce((sum, n) => sum + (n || 0), 0) : 0;
   const totalLabel = total ? `${(Math.floor(total / 1000) * 1000).toLocaleString('en')}+` : 'Thousands of';
   const groups = ORGS.map((org) => {
@@ -217,7 +236,7 @@ export function viewChooseExam(current, first, counts) {
     </section>`;
   }).join('');
   const resume = !first && examById(current);
-  const options = SAMPLE.options.map((text, i) => `<li><button type="button" class="demo-opt" data-act="demo-pick" data-i="${i}"><span class="demo-letter">${letter(i)}</span><span>${esc(text)}</span></button></li>`).join('');
+  const options = demo.options.map((text, i) => `<li><button type="button" class="demo-opt" data-act="demo-pick" data-i="${i}"><span class="demo-letter">${letter(i)}</span><span>${esc(text)}</span></button></li>`).join('');
   const features = [
     ['trap', 'Every answer explains the trap', 'Not just the right letter. You see why the tempting wrong answer is wrong, the way the exam writers set it up.'],
     ['mock', 'Timed mocks at exam pace', 'Practise pacing with fixed-length timed mocks. Adaptive exams can end earlier and vary in difficulty.'],
@@ -247,15 +266,15 @@ export function viewChooseExam(current, first, counts) {
     <section class="land-section try" id="try">
       <div class="try-copy reveal">
         <p class="eyebrow">Try one now</p>
-        <h2>A manager-level question, the way the exam asks it</h2>
+        <h2>${esc(demo.heading)}</h2>
         <p class="lede">Pick an answer. You'll see the reasoning and the trap straight away, the same as every question on the site.</p>
       </div>
-      <div class="demo reveal" data-answer="${SAMPLE.answer}">
-        <p class="demo-q">${esc(SAMPLE.q)}</p>
+      <div class="demo reveal" data-answer="${demo.answer}" data-right="${esc(demo.right)}" data-wrong="${esc(demo.wrong)}">
+        <p class="demo-q">${esc(demo.q)}</p>
         <ol class="demo-opts">${options}</ol>
         <div class="demo-why" hidden>
           <p class="demo-verdict"></p>
-          <p><b>The trap:</b> ${esc(SAMPLE.trap)}</p>
+          <p><b>The trap:</b> ${esc(demo.trap)}</p>
           ${resume
             ? `<a class="btn small primary" href="#/practice">Practise more ${esc(resume.name)} questions</a>`
             : '<button class="btn small primary" type="button" data-act="scroll" data-to="certs">Choose your exam and keep going</button>'}
