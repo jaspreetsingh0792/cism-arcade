@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { isPremium, passFor, PREMIUM_DEV_KEY } from '../js/premium.js';
+import { isPremium, passCurrency, passFor, passPrice, PREMIUM_DEV_KEY } from '../js/premium.js';
+import { examById } from '../js/domains.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
 const now = new Date('2026-12-16T12:00:00Z');
@@ -40,7 +41,8 @@ test('free visitors keep the quick mock; full and unseen mocks link to the pass 
 
   const page = viewPass({ waitlist: '' });
   assert.match(page, /data-act="join-waitlist">Join the waitlist</);
-  assert.match(page, /€24<\/b> once · 6 months/);
+  assert.match(page, /€27<\/b> once · 6 months of CISM/);
+  assert.match(viewPass({ waitlist: '', timeZone: 'Asia/Kolkata' }), /₹799<\/b> once/);
   assert.match(page, /No payment is taken on this site yet/);
   assert.match(viewPass({ waitlist: 'joined', userEmail: 'a@b.c' }), /You’re on the waitlist\. We’ll email a@b\.c/);
   assert.match(viewPass({ waitlist: 'guest' }), /href="#\/account">Sign in/);
@@ -55,4 +57,19 @@ test('migration 011: browsers read only their own passes and cannot write entitl
   assert.match(sql, /revoke all on public\.pass_waitlist from anon, authenticated;/);
   assert.match(sql, /if auth\.uid\(\) is null then raise exception/);
   assert.match(sql, /revoke all on function public\.join_pass_waitlist\(text\) from public, anon;/);
+});
+
+test('prices: two tiers in USD, INR and EUR by time zone', () => {
+  assert.equal(passCurrency('Asia/Kolkata'), 'INR');
+  assert.equal(passCurrency('Asia/Calcutta'), 'INR');
+  assert.equal(passCurrency('America/New_York'), 'USD');
+  assert.equal(passCurrency('America/Sao_Paulo'), 'USD');
+  assert.equal(passCurrency('Europe/Amsterdam'), 'EUR');
+  assert.equal(passCurrency(''), 'EUR');
+  assert.equal(passPrice(examById('cissp'), 'America/Chicago'), '$29');
+  assert.equal(passPrice(examById('secplus'), 'America/Chicago'), '$19');
+  assert.equal(passPrice(examById('cism'), 'Asia/Kolkata'), '₹799');
+  assert.equal(passPrice(examById('cc'), 'Asia/Kolkata'), '₹499');
+  assert.equal(passPrice(examById('sscp'), 'Europe/Berlin'), '€18');
+  assert.equal(passPrice(examById('cisa'), 'Europe/Berlin'), '€27');
 });

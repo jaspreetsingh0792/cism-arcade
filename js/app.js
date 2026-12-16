@@ -316,7 +316,8 @@ function model() {
     premium: isPremium(EXAM.id, localStorage, state.entitlements),
     pass: passFor(EXAM.id, state.entitlements),
     waitlist: state.waitlist,
-    userEmail: state.user?.email || ''
+    userEmail: state.user?.email || '',
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   };
 }
 
