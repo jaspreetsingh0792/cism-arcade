@@ -3,12 +3,15 @@
 //   node scripts/build-pages.mjs          write the files
 //   node scripts/build-pages.mjs --check  fail if a committed file is out of date
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXAMS } from '../js/domains.js';
 import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
+import * as CISM from './seo-content/cism.mjs';
+import { lastmodManifest, parseManifest } from './lastmod.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
@@ -82,7 +85,16 @@ function crumbs(parts) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
 }
 
-function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer, privateLink = false, head = '', scripts = '' }) {
+// Click events for static calls to action (Umami's data-umami-event attributes; fixed values only).
+export function track(event, props = {}) {
+  const attrs = [`data-umami-event="${esc(event)}"`];
+  for (const [key, value] of Object.entries(props)) {
+    if (/^[a-z]{2,12}$/.test(key) && /^[a-z0-9-]{1,32}$/.test(String(value))) attrs.push(`data-umami-event-${key}="${esc(value)}"`);
+  }
+  return attrs.join(' ');
+}
+
+function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer, privateLink = false, head = '', scripts = '', ogType = 'website', pageType = 'page' }) {
   const up = '../'.repeat(depth);
   const extras = [
     refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}" />` : '',
@@ -101,7 +113,9 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
   ${extras ? `${extras}\n  ` : ''}<meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${SITE}${url}" />
-  <meta property="og:type" content="website" />${OG}
+  <meta property="og:type" content="${ogType}" />
+  <meta property="og:site_name" content="SecurityCertPrep" />
+  <meta name="twitter:card" content="summary_large_image" />${OG}
   <link rel="icon" href="${up}favicon.ico" />
   <link rel="stylesheet" href="${up}css/pages.css" />${head}${linkedData || ''}${privateLink ? '' : UMAMI}
 </head>
@@ -109,12 +123,12 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
   <div class="wrap">
     <header class="top">
       <a class="brand" href="${up}">SecurityCertPrep</a>
-      <a class="btn" href="${up}?exam=${exam.id}#/practice">Practise ${esc(exam.name)} free</a>
+      <a class="btn" href="${up}?exam=${exam.id}#/practice"${privateLink ? '' : ` ${track('seo-practice-click', { exam: exam.id, page: pageType, cta: 'header' })}`}>Practise ${esc(exam.name)} free</a>
     </header>
 ${body}
     <footer class="fine">
       <p>Unofficial practice. Not affiliated with or endorsed by ${esc(disclaimer || `${exam.org}. ${exam.mark}`)} All questions on SecurityCertPrep are original writing, not exam items.</p>
-      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}#/feedback">Feedback</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
+      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}about/">About and methodology</a> · <a href="${up}#/feedback">Feedback</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>${scripts}
 </body>
@@ -279,7 +293,7 @@ function moreBlock(exam, n) {
   return `
       <h2>${rest} more ${questionWord(rest)} on this topic</h2>
       <p>Practise them in the app, free and without sign-up, with your score, a dashboard by domain and spaced repetition for the ones you miss.</p>
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise ${rest} more ${esc(exam.name)} ${questionWord(rest)}</a></div>`;
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'more' })}>Practise ${rest} more ${esc(exam.name)} ${questionWord(rest)}</a></div>`;
 }
 
 function pickRelated(group, groups) {
@@ -831,6 +845,322 @@ ${samples}
   });
 }
 
+// ---- CISM flagship pages (content in scripts/seo-content/cism.mjs) ----
+
+const nf = (n) => n.toLocaleString('en-US');
+
+/** A sample with its answer, explanation, why the other options lose, the principle and its domain. */
+function sampleArticle(q, exam, { n = null, principle = '', others = '', note = '', level = 3 } = {}) {
+  const domain = domainById(exam, q.domain);
+  const options = q.options.map((o) => `<li>${esc(o)}</li>`).join('');
+  return `
+      <article class="q" id="${esc(q.id)}">
+        <h${level}>${n ? `${n}. ` : ''}${esc(q.stem)}</h${level}>
+        <ol type="A">${options}</ol>
+        <details>
+          <summary>Show the answer</summary>
+          <p class="right">${LETTERS[q.answer]}. ${esc(q.options[q.answer])}</p>
+          <p>${esc(q.explanation)}</p>
+          ${others ? `<p><strong>Why not the others:</strong> ${esc(others)}</p>` : ''}
+          ${note ? `<p><strong>Reasoning:</strong> ${esc(note)}</p>` : ''}
+          ${q.trap ? `<p class="trap"><strong>Trap:</strong> ${esc(q.trap)}</p>` : ''}
+          ${principle ? `<p><strong>Principle tested:</strong> ${esc(principle)}</p>` : ''}
+          <p class="q-meta">Domain ${domain.id}: ${esc(domain.name)} · <a href="${esc(q.topicHref || '')}">${esc(q.topic)} practice</a></p>
+        </details>
+      </article>`;
+}
+
+/** Ids already shown as samples on indexable topic pages: the only bank questions these pages may reuse. */
+function publicSamples(exam, groups) {
+  const out = new Map();
+  for (const group of groups) {
+    if (group.redirectTo || group.noindex) continue;
+    for (const q of samplePick(group.items)) out.set(q.id, { ...q, topicHref: `${group.slug}.html` });
+  }
+  return out;
+}
+
+function pickSample(pub, id) {
+  const q = pub.get(id);
+  if (!q) throw new Error(`${id} is not a public topic-page sample, so it cannot be shown here`);
+  return q;
+}
+
+/** Rewrites a topic link for a page that sits deeper than /cism/. */
+function deeper(q, prefix) {
+  return { ...q, topicHref: `${prefix}${q.topicHref}` };
+}
+
+const sourcesList = () => `<ul class="sources">${CISM.SOURCES.map((s) => `<li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>`;
+const reviewedLine = () => `<p class="reviewed">Exam facts last checked against ISACA’s pages on <time datetime="${CISM.REVIEWED}">${CISM.REVIEWED_LABEL}</time>. Applies to the CISM exam outline in use from ${CISM.EXAM_FACTS.outlineDate}.</p>`;
+
+export function cismLanding(exam, questions, groups, pub) {
+  const count = questions.length;
+  const counts = new Map(exam.domains.map((d) => [d.id, questions.filter((q) => q.domain === d.id).length]));
+  const crumbsList = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'CISM', href: null, absolute: `${SITE}/cism/` }
+  ];
+  const cta = (event, place) => track(event, { exam: 'cism', page: 'hub', cta: place });
+  const samples = CISM.LANDING_SAMPLES.map((s, i) => sampleArticle(pickSample(pub, s.id), exam, { n: i + 1, principle: s.principle, others: s.others })).join('');
+  const domainCards = exam.domains.map((d) => {
+    const topics = groups.filter((g) => !g.redirectTo && g.primaryDomain === d.id && !g.noindex)
+      .sort((a, b) => b.items.length - a.items.length).slice(0, 6)
+      .map((g) => `<a href="${g.slug}.html">${esc(g.topic)}</a>`).join(' · ');
+    return `<li><span class="w">${pct(d.weight)}</span><h3><a href="domain-${d.id}/" ${track('seo-domain-click', { exam: 'cism', page: 'hub', domain: `d${d.id}` })}>Domain ${d.id}: ${esc(d.name)}</a></h3>
+          <p>${esc(CISM.DOMAIN_PAGES[d.id].lede)}</p>
+          <p class="topics">${nf(counts.get(d.id))} practice questions. Popular topics: ${topics}</p></li>`;
+  }).join('\n        ');
+  const faq = [
+    ['Are the CISM practice questions free?', `Yes. All ${nf(count)} practice questions, their explanations, the daily quiz, 25-question quick mocks and the mistake notebook are free. Full-length 150-question mocks, unseen-question mocks and readiness analytics are planned for an optional paid exam pass, which is not on sale yet.`],
+    ['Do I need an account?', 'No. You can practise without registering; your progress is kept in this browser. A free account is optional and lets your progress follow you to another device.'],
+    ['How many questions are available?', `${nf(count)} CISM questions across the four domains. Each topic page shows ${SAMPLE_PER_TOPIC} samples; the rest are in the practice app.`],
+    ['How long is the CISM exam?', `ISACA states ${CISM.EXAM_FACTS.questions} multiple-choice questions in four hours (${CISM.EXAM_FACTS.minutes} minutes), scored on a ${CISM.EXAM_FACTS.scale} scale with ${CISM.EXAM_FACTS.pass} needed to pass.`],
+    ['What are the CISM domains?', exam.domains.map((d) => `Domain ${d.id}, ${d.name} (${pct(d.weight)})`).join('; ') + '.'],
+    ['Are these official ISACA questions?', 'No. SecurityCertPrep is independent and is not affiliated with or endorsed by ISACA. The questions are original practice items, not exam questions or dumps.'],
+    ['How should I review incorrect answers?', 'Read why the right answer is right and why yours was tempting, then write one line on what the examiner wanted. The mistake notebook collects your misses so you can retry them later.'],
+    ['Can I take a timed practice test?', 'Yes. The free quick mock is 25 questions with a timer based on the real exam’s pace. Full-length timed mocks are part of the planned exam pass.'],
+    ['Is my progress saved?', 'Yes, in this browser without an account. With a free account it is also saved to your account.'],
+    ['Does the practice score predict an exam pass?', 'No. Our questions are original and are not calibrated to ISACA’s scoring, so a practice score cannot forecast your result. Use it to find weak domains.']
+  ];
+  const body = `
+    <main class="landing">
+      ${crumbs(crumbsList)}
+      <section class="hero">
+        <h1>Free CISM practice questions</h1>
+        <p class="lede">Practise with ${nf(count)} original questions across all four CISM domains. See why each answer is right, why the alternatives are wrong and what the examiner is testing.</p>
+        <div class="actions">
+          <a class="btn" href="../?exam=cism#/practice" ${cta('seo-practice-click', 'hero')}>Start practising free</a>
+          <a class="btn quiet" href="../?exam=cism#/mock" ${cta('seo-mock-click', 'hero')}>Take a free 25-question mock</a>
+          <a class="btn quiet" href="../daily/cism/" ${cta('seo-daily-click', 'hero')}>Try today’s 10 questions</a>
+        </div>
+        <ul class="trust">
+          <li>No registration needed for free practice</li>
+          <li>An explanation and the trap for every answer</li>
+          <li>Original questions, not exam dumps</li>
+          <li>All four domains of the ${esc(CISM.EXAM_FACTS.outlineDate)} outline</li>
+          <li>Independent and unofficial</li>
+        </ul>
+      </section>
+      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
+
+      <h2 id="samples">Ten CISM sample questions with explanations</h2>
+      <p>Pick an answer in your head, then open it. Each explanation shows why the other options lose and which management principle the question tests.</p>
+      ${samples}
+      <div class="actions"><a class="btn" href="../?exam=cism#/practice" ${cta('seo-practice-click', 'after-samples')}>Practise ${nf(count - CISM.LANDING_SAMPLES.length)} more questions</a></div>
+
+      <h2 id="exam">How the CISM exam is structured</h2>
+      <table class="facts">
+        <tr><th scope="row">Questions</th><td>${CISM.EXAM_FACTS.questions} multiple-choice</td></tr>
+        <tr><th scope="row">Time</th><td>4 hours (${CISM.EXAM_FACTS.minutes} minutes)</td></tr>
+        <tr><th scope="row">Scoring</th><td>Scaled ${CISM.EXAM_FACTS.scale}; ${CISM.EXAM_FACTS.pass} or higher passes</td></tr>
+        <tr><th scope="row">Outline</th><td>Updated exam available from ${CISM.EXAM_FACTS.outlineDate}</td></tr>
+        <tr><th scope="row">Awarded by</th><td>ISACA</td></tr>
+      </table>
+      <p>What changed in the new outline, and what it means for your preparation: <a href="guides/cism-exam-outline-2026.html">the 2026 CISM exam outline</a>. To compare certifications, see <a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP</a>.</p>
+
+      <h2 id="domains">What each domain tests</h2>
+      <ul class="domains">
+        ${domainCards}
+      </ul>
+
+      <h2 id="approach">How to answer management scenarios</h2>
+      <p>CISM rewards the answer an information security manager would give: start from the business objective, put the decision with its owner, get the sequence right and fix causes rather than symptoms. Read <a href="guides/think-like-a-cism-manager.html">how to think like a CISM manager</a>.</p>
+      <p>The qualifier word tells you which kind of right answer is wanted. FIRST asks for sequence, BEST for the strongest overall option, MOST for degree and PRIMARY for the main purpose. The method and examples are in <a href="guides/first-best-most-questions.html">FIRST, BEST, MOST and PRIMARY questions</a>.</p>
+
+      <h2 id="study">How to study with this site</h2>
+      <ul>
+        <li><strong>Review incorrect answers properly.</strong> For each miss, read why your choice was tempting and write one line on what the examiner wanted.</li>
+        <li><strong>Use the mistake notebook.</strong> Every miss goes there. Retry them on review days until you get them right for the right reason.</li>
+        <li><strong>Take a quick mock at checkpoints.</strong> A 25-question timed mock after each week of study shows which domain to fix next.</li>
+        <li><strong>Keep the schedule realistic.</strong> Short daily sessions beat occasional long ones. Our <a href="guides/30-day-study-plan.html">illustrative 30-day study plan</a> shows one way to pace it.</li>
+        <li><strong>Start without signing up.</strong> Open the practice app, pick a domain and answer. Your progress stays in this browser.</li>
+      </ul>
+
+      <h2 id="free">What is free and what is planned</h2>
+      <p>Free: every practice question with its explanation, the daily quiz, 25-question quick mocks, the mistake notebook and spaced repetition. Planned for an optional paid exam pass: full-length 150-question mocks, unseen-question mocks and readiness analytics. The exam pass is not on sale yet.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">${faq.map(([q, a]) => `
+        <h3>${esc(q)}</h3>
+        <p>${esc(a)}</p>`).join('')}
+      </div>
+
+      <h2>Sources</h2>
+      ${sourcesList()}
+      ${reviewedLine()}
+    </main>`;
+  return { body, title: 'Free CISM Practice Questions with Explanations | SecurityCertPrep',
+    description: `Prepare for CISM with ${nf(count)} free practice questions, detailed explanations, 25-question timed quick mocks and all four ISACA domains. No registration required.`,
+    crumbs: crumbsList };
+}
+
+export function cismDomainPage(exam, domain, questions, groups, pub) {
+  const content = CISM.DOMAIN_PAGES[domain.id];
+  const url = `/cism/domain-${domain.id}/`;
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../../', absolute: `${SITE}/` },
+    { name: 'CISM', href: '../', absolute: `${SITE}/cism/` },
+    { name: `Domain ${domain.id}: ${domain.name}`, href: null, absolute: `${SITE}${url}` }
+  ];
+  const count = questions.filter((q) => q.domain === domain.id).length;
+  const topics = groups.filter((g) => !g.redirectTo && !g.noindex && g.primaryDomain === domain.id)
+    .sort((a, b) => b.items.length - a.items.length || a.topic.localeCompare(b.topic));
+  const scenarios = content.scenarios.map((s, i) => sampleArticle(deeper(pickSample(pub, s.id), '../'), exam, { n: i + 1, note: s.note })).join('');
+  const others = exam.domains.filter((d) => d.id !== domain.id).map((d) => `<a href="../domain-${d.id}/">Domain ${d.id}: ${esc(d.name)}</a>`).join(' · ');
+  const cta = (place) => track('seo-domain-practice-click', { exam: 'cism', page: 'domain', domain: `d${domain.id}`, cta: place });
+  // Opens Practice with this domain offered (js/app.js reads ?domain= only together with ?exam=).
+  const practiceHref = `../../?exam=cism&amp;domain=${domain.id}#/practice`;
+  const body = `
+    <main>
+      ${crumbs(trail)}
+      <h1>CISM Domain ${domain.id}: ${esc(domain.name)}</h1>
+      <p class="lede">${esc(content.lede)} It is ${pct(domain.weight)} of the exam.</p>
+      <div class="actions"><a class="btn" href="${practiceHref}" ${cta('hero')}>Practise ${nf(count)} Domain ${domain.id} questions free</a></div>
+      <h2>Decisions this domain tests</h2>
+      <ul>${content.decisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      <h2>Key concepts</h2>
+      <dl class="concepts">${content.concepts.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>
+      <h2>Common mistakes</h2>
+      <ul>${content.mistakes.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      <h2>Worked scenarios</h2>
+      <p>Original questions from our practice bank, with the reasoning behind every option.</p>
+      ${scenarios}
+      <h2>Revision checklist</h2>
+      <ul class="checklist">${content.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      <h2>Domain ${domain.id} practice topics</h2>
+      <ul class="related">
+        ${topics.map((g) => `<li><a href="../${g.slug}.html">${esc(g.topic)}</a> <span class="count">${g.items.length} ${questionWord(g.items.length)}</span></li>`).join('\n        ')}
+      </ul>
+      <div class="actions"><a class="btn" href="${practiceHref}" ${cta('after-topics')}>Start Domain ${domain.id} practice</a></div>
+      <p>The button opens free practice with Domain ${domain.id} selected. No account needed.</p>
+      <h2>Study guides</h2>
+      <p>${CISM.GUIDES.map((g) => `<a href="../guides/${g.slug}.html">${esc(g.title)}</a>`).join(' · ')}</p>
+      <h2>Other CISM domains</h2>
+      <p>${others}</p>
+      <p><a href="../">Back to the CISM practice questions overview</a></p>
+      ${reviewedLine()}
+    </main>`;
+  return {
+    file: `cism/domain-${domain.id}/index.html`,
+    url,
+    html: page({
+      title: `CISM Domain ${domain.id}: ${domain.name} (${pct(domain.weight)}) | SecurityCertPrep`,
+      description: `CISM Domain ${domain.id}, ${domain.name}: the decisions it tests, key concepts, common mistakes, worked scenarios and ${nf(count)} free practice questions.`,
+      url, depth: 2, exam, body, pageType: 'domain',
+      linkedData: jsonLdScript(breadcrumbLd(trail))
+    })
+  };
+}
+
+export function cismGuidePage(exam, guide, pub) {
+  const url = `/cism/guides/${guide.slug}.html`;
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../../', absolute: `${SITE}/` },
+    { name: 'CISM', href: '../', absolute: `${SITE}/cism/` },
+    { name: guide.title, href: null, absolute: `${SITE}${url}` }
+  ];
+  const body = `
+    <main>
+      ${crumbs(trail)}
+      <article class="guide">
+        <h1>${esc(guide.title)}</h1>
+        <p class="lede">${esc(guide.lede)}</p>
+        ${guide.body.replace(/\{\{sample:([a-z0-9-]+)\}\}/g, (_, id) => sampleArticle(deeper(pickSample(pub, id), '../'), exam))}
+        <div class="actions">
+          <a class="btn" href="../../?exam=cism#/practice" ${track('study-guide-practice-click', { exam: 'cism', page: 'guide', cta: guide.slug.slice(0, 32) })}>Practise CISM questions free</a>
+          <a class="btn quiet" href="../">CISM overview</a>
+        </div>
+        <h2>Sources</h2>
+        ${sourcesList()}
+        ${reviewedLine()}
+      </article>
+    </main>`;
+  const ld = [breadcrumbLd(trail), {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.description,
+    url: `${SITE}${url}`,
+    mainEntityOfPage: `${SITE}${url}`,
+    dateModified: CISM.REVIEWED,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'SecurityCertPrep', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: 'SecurityCertPrep', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo-512.png` } },
+    image: OG_IMAGE
+  }];
+  return {
+    file: `cism/guides/${guide.slug}.html`,
+    url,
+    html: page({
+      title: `${guide.metaTitle} | SecurityCertPrep`,
+      description: guide.description,
+      url, depth: 2, exam, body, ogType: 'article', pageType: 'guide',
+      linkedData: ld.map(jsonLdScript).join('')
+    })
+  };
+}
+
+/**
+ * Where questions came from, by the bank's own `source` field. Only the pipeline (scripts/qgen) writes
+ * 'generated'; 'original' means added outside it. Anything else is unknown, never assumed to be AI.
+ * Used for internal reports; the public page states the process, not these counts.
+ */
+export function provenance(questions) {
+  const out = { total: 0, original: 0, generated: 0, unknown: 0 };
+  for (const q of questions) {
+    out.total++;
+    if (q?.source === 'original') out.original++;
+    else if (q?.source === 'generated') out.generated++;
+    else out.unknown++;
+  }
+  return out;
+}
+
+/** /about/: what the site is, how questions are made and checked, and how to report a mistake. */
+export function aboutPage(totals) {
+  const exam = EXAMS.find((e) => e.id === 'cism');
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'About and methodology', href: null, absolute: `${SITE}/about/` }
+  ];
+  const body = `
+    <main>
+      ${crumbs(trail)}
+      <h1>About SecurityCertPrep and how the questions are made</h1>
+      <p class="lede">SecurityCertPrep is an independent practice site for ${EXAMS.length} security certifications from ISACA, ISC2 and CompTIA. It is not affiliated with or endorsed by any of them.</p>
+      <h2>What the site does</h2>
+      <p>It offers ${nf(totals.all)} practice questions across ${EXAMS.length} certifications, each with the correct answer, an explanation, the trap in the tempting wrong answer and a memory hook. Practice, the daily quiz, 25-question quick mocks and the mistake notebook are free and work without an account.</p>
+      <h2>How questions are written</h2>
+      <p>SecurityCertPrep uses AI-assisted drafting alongside original author-written questions and automated quality checks. Questions are designed around published certification exam outlines. We welcome reports of inaccuracies and regularly update our practice material.</p>
+      <ul>
+        <li><strong>AI-assisted drafting:</strong> most questions are drafted with an AI model, working from the published exam outline and our written question-quality rules.</li>
+        <li><strong>Written directly:</strong> a smaller set of questions, including scenario questions supplied by the site’s owner, was written for the site outside the drafting pipeline.</li>
+      </ul>
+      <p>Questions are practice material written to test the published outlines. They are not official exam questions, and we do not claim that any question appears on a real exam. If you think a question is too close to someone else’s material, tell us and we will review it.</p>
+      <h2>How questions are checked</h2>
+      <p>Every change to a question bank runs automated checks: the answer key and structure, four distinct options, no “all of the above”, a minimum explanation length, no placeholder text, and duplicate and near-duplicate detection within and across exams.</p>
+      <p>These checks are automated. They catch structural mistakes and copies, but they cannot confirm that every answer is the best one, and not every question has been reviewed by a certified subject-matter expert. That is why every question can be reported.</p>
+      <h2>How outlines are mapped</h2>
+      <p>Each question is filed under one domain of the current outline for its exam, using the domain names and weights the certification body publishes. When an outline changes, we update the domains and weights and review the mapping. For CISM, see <a href="../cism/guides/cism-exam-outline-2026.html">the 2026 outline update</a>.</p>
+      <h2>Report a mistake</h2>
+      <p>Use <strong>Report this question</strong> in a practice session or on a daily quiz answer, send a note from the <a href="../#/feedback">Feedback page</a>, or email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>. Reports are read by the site’s owner. Confirmed errors are fixed in the question bank, and the corrected question goes live with the next daily site update.</p>
+      <h2>Limits of practice scores</h2>
+      <p>Our questions are original and not calibrated to any exam’s scoring, so a practice score, mock result or readiness view cannot forecast your exam result. Use them to find weak domains.</p>
+      <h2>Trademarks</h2>
+      <p>CISM®, CISA®, CRISC®, CGEIT®, CDPSE® and other ISACA certification names are trademarks of ISACA. CISSP®, CCSP®, CSSLP® and other ISC2 certification names are registered marks of ISC2, Inc. CompTIA Security+, CySA+, PenTest+ and SecurityX are trademarks of CompTIA, Inc. Their use here only identifies the exams; it does not imply endorsement.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a> · <a href="../privacy.html">Privacy</a></p>
+    </main>`;
+  return page({
+    title: 'About SecurityCertPrep: How Our Practice Questions Are Made',
+    description: 'How SecurityCertPrep writes, checks and maps its practice questions to exam outlines, how to report a mistake, and why practice scores do not predict exam results.',
+    url: '/about/', depth: 1, exam, body, pageType: 'about',
+    disclaimer: 'ISACA, ISC2 or CompTIA. Certification names are trademarks of their owners.',
+    linkedData: jsonLdScript(breadcrumbLd(trail))
+  });
+}
+
 /** llms.txt (llmstxt.org): a short map of the site for AI assistants that cite sources. */
 function llmsTxt() {
   const exams = EXAMS.map((exam) => `- [${exam.name} practice questions](${SITE}/${exam.id}/): ${exam.org} ${exam.title}. Original questions by domain with explanations and the trap behind each wrong answer.`).join('\n');
@@ -848,22 +1178,38 @@ ${exams}
 
 - [Daily quizzes](${SITE}/daily/): 10 questions a day for each exam, the same for everyone that day.
 
+## CISM study resources
+
+- [CISM practice questions](${SITE}/cism/): overview, ten sample questions with explanations, exam structure and FAQ.
+${EXAMS.find((e) => e.id === 'cism').domains.map((d) => `- [CISM Domain ${d.id}: ${d.name}](${SITE}/cism/domain-${d.id}/): what the domain tests, worked scenarios and a revision checklist.`).join('\n')}
+${CISM.GUIDES.map((g) => `- [${g.title}](${SITE}/cism/guides/${g.slug}.html): ${g.description}`).join('\n')}
+
 ## Guides
 
+- [About and methodology](${SITE}/about/): how questions are written, checked and corrected.
 - [CISM vs CISA vs CISSP](${SITE}/compare/cism-vs-cisa-vs-cissp.html): which certification fits which role.
 - [CompTIA security path](${SITE}/compare/comptia-security-path.html): Security+, CySA+, PenTest+ and SecurityX in order.
 `;
 }
 
-export function build() {
+export { lastmodManifest } from './lastmod.mjs';
+
+/**
+ * Builds every generated file in memory. `previous` and `status` come from the last deploy's
+ * page-lastmod.json (see scripts/lastmod.mjs); `today` is passed in so tests control the clock.
+ */
+export function build({ previous = null, status = previous ? 'ok' : 'absent', today = new Date().toISOString().slice(0, 10) } = {}) {
   const files = new Map();
   const urls = [
     { url: '/', source: 'index.html' },
     { url: '/privacy.html', source: 'privacy.html' }
   ];
+  const ranking = new Set(CISM.RANKING_URLS);
+  const totals = { all: 0 };
   for (const exam of EXAMS) {
     const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));
     const questions = bank.questions || [];
+    totals.all += questions.length;
     const groups = groupTopics(questions);
     const domainRows = exam.domains.map((domain) => {
       const mine = groups.filter((group) => !group.redirectTo && group.domainCounts.has(domain.id));
@@ -885,9 +1231,9 @@ export function build() {
       <h1>Free ${esc(exam.name)} practice questions</h1>
       <p class="lede">${esc(exam.title)} (${esc(exam.name)}) practice with an explanation, the trap and a memory hook for every answer. ${count ? `${count} original ${questionWord(count)} so far, free, no sign-up.` : 'Questions are being written now.'}</p>
       <div class="actions">
-        <a class="btn" href="../?exam=${exam.id}#/practice">Start practising</a>
-        <a class="btn quiet" href="../?exam=${exam.id}#/mock">Timed mock exam</a>
-        <a class="btn quiet" href="../daily/">Daily quiz</a>
+        <a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'hub', cta: 'hero' })}>Start practising</a>
+        <a class="btn quiet" href="../?exam=${exam.id}#/mock" ${track('seo-mock-click', { exam: exam.id, page: 'hub', cta: 'hero' })}>Free 25-question timed mock</a>
+        <a class="btn quiet" href="../daily/${exam.id}/">Daily quiz</a>
       </div>
       <h2>The ${esc(exam.name)} exam at a glance</h2>
       <table class="facts">
@@ -897,19 +1243,38 @@ export function build() {
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
       </table>
       ${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
-      ` : ''} and their share of the exam</h2>
-      ${['cism', 'cisa', 'cissp'].includes(exam.id) ? `<p class="compare-link"><a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP: which exam fits you?</a></p>
+      ` : ''}${['cism', 'cisa', 'cissp'].includes(exam.id) ? `<p class="compare-link"><a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP: which exam fits you?</a></p>
       ` : ''}      <h2>Domains and their share of the exam</h2>
       <ul class="domains">
         ${domainRows}
       </ul>
     </main>`;
-    files.set(`${exam.id}/index.html`, page({
-      title: `Free ${exam.name} practice questions with explanations | SecurityCertPrep`,
-      description: `Free, unofficial ${exam.name} practice questions by domain, with the trap and a memory hook for every answer. ${asSentence(exam.format)}.`,
-      url: `/${exam.id}/`, depth: 1, exam, body: indexBody,
-      linkedData: jsonLdScript(breadcrumbLd(hubCrumbs))
-    }));
+    const pub = publicSamples(exam, groups);
+    if (exam.id === 'cism') {
+      const landing = cismLanding(exam, questions, groups, pub);
+      files.set('cism/index.html', page({
+        title: landing.title, description: landing.description,
+        url: '/cism/', depth: 1, exam, body: landing.body, pageType: 'hub',
+        linkedData: jsonLdScript(breadcrumbLd(landing.crumbs))
+      }));
+      for (const domain of exam.domains) {
+        const built = cismDomainPage(exam, domain, questions, groups, pub);
+        files.set(built.file, built.html);
+        urls.push({ url: built.url, source: 'scripts/seo-content/cism.mjs' });
+      }
+      for (const guide of CISM.GUIDES) {
+        const built = cismGuidePage(exam, guide, pub);
+        files.set(built.file, built.html);
+        urls.push({ url: built.url, source: 'scripts/seo-content/cism.mjs' });
+      }
+    } else {
+      files.set(`${exam.id}/index.html`, page({
+        title: `Free ${exam.name} practice questions with explanations | SecurityCertPrep`,
+        description: `${count.toLocaleString('en-US')} free ${exam.name} practice questions by domain, each with an explanation, the trap in the wrong answers and a memory hook. Free timed mocks, no sign-up.`,
+        url: `/${exam.id}/`, depth: 1, exam, body: indexBody, pageType: 'hub',
+        linkedData: jsonLdScript(breadcrumbLd(hubCrumbs))
+      }));
+    }
     urls.push({ url: `/${exam.id}/`, source: exam.data });
     for (const group of groups) {
       if (group.redirectTo) {
@@ -939,18 +1304,26 @@ export function build() {
       }
       const n = group.items.length;
       const word = questionWord(n);
+      const primary = domainById(exam, group.primaryDomain);
+      const hasDomainPage = exam.id === 'cism';
       const topicCrumbs = [
         { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
         { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
+        ...(hasDomainPage ? [{ name: `Domain ${primary.id}: ${primary.name}`, href: `domain-${primary.id}/`, absolute: `${SITE}/${exam.id}/domain-${primary.id}/` }] : []),
         { name: group.topic, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
       ];
       const related = pickRelated(group, groups);
+      const topicNote = CISM.TOPIC_NOTES[`${exam.id}/${group.slug}`];
+      const noteHtml = topicNote ? `
+      <p class="topic-note">${esc(topicNote.note)}${topicNote.guide ? ` <a href="${topicNote.guide.href}">${esc(topicNote.guide.label)}</a>.` : ''}</p>` : '';
+      const domainLink = hasDomainPage ? `
+      <p>Part of <a href="domain-${primary.id}/">CISM Domain ${primary.id}: ${esc(primary.name)}</a>: the decisions it tests, common mistakes and worked scenarios.</p>` : '';
       const body = `
     <main>
       ${crumbs(topicCrumbs)}
       <h1>${esc(exam.name)} practice questions: ${esc(group.topic)}</h1>
-      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n)}</p>
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice">Practise with a score and a dashboard</a></div>
+      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n)}</p>${noteHtml}${domainLink}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise with a score and a dashboard</a></div>
       ${relatedBlock(related)}
       ${renderQuestionList(samplePick(group.items))}
       ${moreBlock(exam, n)}
@@ -965,7 +1338,7 @@ export function build() {
         robots: group.noindex ? 'noindex, follow' : '',
         linkedData: jsonLdScript(breadcrumbLd(topicCrumbs))
       }));
-      if (!group.noindex && n >= SITEMAP_MIN_QUESTIONS) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
+      if (!group.noindex && (n >= SITEMAP_MIN_QUESTIONS || ranking.has(`/${exam.id}/${group.slug}.html`))) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
       const oldSlug = legacySlug(group.topic);
       if (oldSlug !== group.slug && !files.has(`${exam.id}/${oldSlug}.html`)) {
         files.set(`${exam.id}/${oldSlug}.html`, page({
@@ -1016,12 +1389,23 @@ export function build() {
     files.set('daily/answer.html', answerPage());
   }
 
+  files.set('about/index.html', aboutPage(totals));
+  urls.push({ url: '/about/', source: 'scripts/build-pages.mjs' });
+
   const seen = new Set();
-  const body = urls.filter((entry) => {
+  const entries = urls.filter((entry) => {
     if (seen.has(entry.url)) return false;
     seen.add(entry.url);
     return true;
-  }).map((entry) => `  <url><loc>${SITE}${entry.url}</loc><lastmod>${lastmod(entry.source)}</lastmod></url>`).join('\n');
+  });
+  const pageHtml = (entry) => {
+    const key = entry.url === '/' ? 'index.html' : entry.url.endsWith('/') ? `${entry.url.slice(1)}index.html` : entry.url.slice(1);
+    return files.get(key) ?? (fs.existsSync(path.join(ROOT, key)) ? fs.readFileSync(path.join(ROOT, key), 'utf8') : '');
+  };
+  const manifest = lastmodManifest(entries, pageHtml, { status, previous, today, fallback: (entry) => lastmod(entry.source) });
+  files.set('page-lastmod.json', `${JSON.stringify(manifest, null, 0)}\n`);
+  // A page whose date cannot be known gets no <lastmod> (it is optional) rather than a made-up one.
+  const body = entries.map((entry) => `  <url><loc>${SITE}${entry.url}</loc>${manifest[entry.url].date ? `<lastmod>${manifest[entry.url].date}</lastmod>` : ''}</url>`).join('\n');
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   files.set('llms.txt', llmsTxt());
@@ -1031,7 +1415,21 @@ export function build() {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const check = process.argv.includes('--check');
   const stale = [];
-  for (const [rel, content] of build()) {
+  // The deploy runs scripts/fetch-lastmod.mjs first, which leaves a status file and, when valid, the live
+  // page-lastmod.json. Locally there is no status file and the last build's copy is used.
+  const today = new Date().toISOString().slice(0, 10);
+  const manifestFile = path.join(ROOT, 'page-lastmod.json');
+  const statusFile = process.env.LASTMOD_STATUS_FILE || path.join(process.env.RUNNER_TEMP || path.join(ROOT, '.seo-audit'), 'lastmod-status');
+  const fetched = fs.existsSync(statusFile) ? fs.readFileSync(statusFile, 'utf8').trim() : null;
+  let status = fetched === 'unknown' ? 'unknown' : 'absent';
+  let previous = null;
+  if (fetched !== 'unknown' && fs.existsSync(manifestFile)) {
+    const parsed = parseManifest(fs.readFileSync(manifestFile, 'utf8'), today);
+    status = parsed.status;
+    previous = parsed.entries || null;
+    if (parsed.status !== 'ok') console.warn(`page-lastmod.json not usable (${parsed.reason}); <lastmod> left out`);
+  }
+  for (const [rel, content] of build({ previous, status, today })) {
     const file = path.join(ROOT, rel);
     const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
     if (current === content) continue;

@@ -29,7 +29,8 @@ const ALLOWED = {
   reason: (v) => typeof v === 'string' && SLUG.test(v),
   method: (v) => typeof v === 'string' && SLUG.test(v),
   feature: (v) => typeof v === 'string' && SLUG.test(v),
-  source: (v) => typeof v === 'string' && SLUG.test(v)
+  source: (v) => typeof v === 'string' && SLUG.test(v),
+  domain: (v) => Number.isInteger(v) && v >= 1 && v <= 9
 };
 
 export function eventData(data) {
