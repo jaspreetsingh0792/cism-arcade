@@ -228,7 +228,8 @@ function model() {
     missed: notebook.length,
     notebook,
     plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(active, { ...state.store, attempts }, dayKey(new Date())) : null,
-    unseen: state.route === 'mock' ? unseenPool(active, attempts).length : 0,
+    examDate: state.store.examDates[EXAM.id] || '',
+    unseen: ['practice', 'exam', 'mock'].includes(state.route) ? unseenPool(active, attempts).length : 0,
     due: srsQueue(all, state.store, Date.now(), 0).length,
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
@@ -841,6 +842,10 @@ function onClick(event) {
       domain: button.dataset.domain || '',
       limit: mode === 'drill' ? 10 : (mode === 'srs' ? 10 : undefined)
     });
+  } else if (act === 'remove-exam-date') {
+    delete state.store.examDates[EXAM.id];
+    persist();
+    render();
   } else if (act === 'study-plan') {
     const { questions } = model().plan;
     if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
@@ -1118,6 +1123,14 @@ async function onSubmit(event) {
   const form = event.target.closest('form[data-act]');
   if (!form) return;
   event.preventDefault();
+  if (form.dataset.act === 'exam-date') {
+    const date = form.elements.examDate.value;
+    if (!date || date < dayKey(new Date())) return;
+    state.store.examDates[EXAM.id] = date;
+    persist();
+    render();
+    return;
+  }
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;
