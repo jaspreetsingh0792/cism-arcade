@@ -221,7 +221,7 @@ function finish() {
   try { localStorage.removeItem(PKEY); } catch { /* ignore */ }
   state.mode = 'result';
   renderResult(s, earned, already);
-  window.umami?.track?.('daily-finish', { day: DAY, exam: EXAM, score: s });
+  window.umami?.track?.('daily-finish', { day: DAY, exam: EXAM });
 }
 
 function verdict(s) {
