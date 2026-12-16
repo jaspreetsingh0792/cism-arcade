@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/factory/check.mjs
       - run: node scripts/build-pages.mjs
       - run: node scripts/stamp-assets.mjs ci
       - name: Lighthouse (home, an exam guide, a topic page, a daily quiz)

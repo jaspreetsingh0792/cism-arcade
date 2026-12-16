@@ -276,21 +276,24 @@ export function indexEntry(q) {
 }
 
 // Topic pages show a sample, not the whole bank (issue #7): the rest is served one question at a time in the app.
+import topicPlan from './factory/topics.json' with { type: 'json' };
+const studyNotes = new Map(topicPlan.map(t => [t.url, t.note]));
 export const SAMPLE_PER_TOPIC = 3;
 
-function samplePick(items) {
+export function samplePick(items) {
+  items = items.filter(q => !q.id.startsWith('fv2-'));
   return items.filter((q) => !q.mergedFrom).concat(items.filter((q) => q.mergedFrom)).slice(0, SAMPLE_PER_TOPIC);
 }
 
-function sampleLine(n) {
-  return n > SAMPLE_PER_TOPIC
-    ? `Here are ${SAMPLE_PER_TOPIC} to try before you open the answer; the other ${n - SAMPLE_PER_TOPIC} are in the free practice app.`
+function sampleLine(n, shown) {
+  return n > shown
+    ? `Here are ${shown} to try before you open the answer; the other ${n - shown} are in the free practice app.`
     : 'Try each one before you open the answer.';
 }
 
-function moreBlock(exam, n) {
-  if (n <= SAMPLE_PER_TOPIC) return '';
-  const rest = n - SAMPLE_PER_TOPIC;
+function moreBlock(exam, n, shown) {
+  if (n <= shown) return '';
+  const rest = n - shown;
   return `
       <h2>${rest} more ${questionWord(rest)} on this topic</h2>
       <p>Practise them in the app, free and without sign-up, with your score, a dashboard by domain and spaced repetition for the ones you miss.</p>
@@ -691,7 +694,7 @@ const SOURCE_MONTH = 'December 2026';
 
 function sampleQuestion(exam) {
   const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));
-  return (bank.questions || []).find((q) => q.trap && q.stem.length < 320 && q.options.every((o) => o.length < 140)) || null;
+  return (bank.questions || []).find((q) => !q.id.startsWith('fv2-') && q.trap && q.stem.length < 320 && q.options.every((o) => o.length < 140)) || null;
 }
 
 function comptiaPathPage() {
@@ -915,7 +918,7 @@ export function cismLanding(exam, questions, groups, pub) {
   const faq = [
     ['Are the CISM practice questions free?', `Yes. All ${nf(count)} practice questions, their explanations, the daily quiz, 25-question quick mocks and the mistake notebook are free. Full-length 150-question mocks, unseen-question mocks and readiness analytics are planned for an optional paid exam pass, which is not on sale yet.`],
     ['Do I need an account?', 'No. You can practise without registering; your progress is kept in this browser. A free account is optional and lets your progress follow you to another device.'],
-    ['How many questions are available?', `${nf(count)} CISM questions across the four domains. Each topic page shows ${SAMPLE_PER_TOPIC} samples; the rest are in the practice app.`],
+    ['How many questions are available?', `${nf(count)} CISM questions across the four domains. Each topic page shows up to ${SAMPLE_PER_TOPIC} samples; the rest are in the practice app.`],
     ['How long is the CISM exam?', `ISACA states ${CISM.EXAM_FACTS.questions} multiple-choice questions in four hours (${CISM.EXAM_FACTS.minutes} minutes), scored on a ${CISM.EXAM_FACTS.scale} scale with ${CISM.EXAM_FACTS.pass} needed to pass.`],
     ['What are the CISM domains?', exam.domains.map((d) => `Domain ${d.id}, ${d.name} (${pct(d.weight)})`).join('; ') + '.'],
     ['Are these official ISACA questions?', 'No. SecurityCertPrep is independent and is not affiliated with or endorsed by ISACA. The questions are original practice items, not exam questions or dumps.'],
@@ -1315,6 +1318,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
         { name: group.topic, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
       ];
       const related = pickRelated(group, groups);
+      const samples = samplePick(group.items);
+      const note = studyNotes.get('/' + exam.id + '/' + group.slug + '.html');
       const topicNote = CISM.TOPIC_NOTES[`${exam.id}/${group.slug}`];
       const noteHtml = topicNote ? `
       <p class="topic-note">${esc(topicNote.note)}${topicNote.guide ? ` <a href="${topicNote.guide.href}">${esc(topicNote.guide.label)}</a>.` : ''}</p>` : '';
@@ -1324,11 +1329,11 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     <main>
       ${crumbs(topicCrumbs)}
       <h1>${esc(exam.name)} practice questions: ${esc(group.topic)}</h1>
-      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n)}</p>${noteHtml}${domainLink}
+      <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
       <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise with a score and a dashboard</a></div>
       ${relatedBlock(related)}
-      ${renderQuestionList(samplePick(group.items))}
-      ${moreBlock(exam, n)}
+      ${renderQuestionList(samples)}
+      ${moreBlock(exam, n, samples.length)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
         title: `${exam.name} ${group.topic} practice questions (free) | SecurityCertPrep`,

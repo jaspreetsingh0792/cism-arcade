@@ -1,0 +1,342 @@
+[
+  {
+    "url": "/cism/digital-trust-and-culture.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Digital Trust & Culture",
+    "domain": 1,
+    "before": 3,
+    "sibling": "culture",
+    "note": "A low incident count can mean people are reluctant to report problems. Compare reporting delays with staff feedback before calling a culture programme successful."
+  },
+  {
+    "url": "/cism/legal-and-regulatory.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Legal & Regulatory",
+    "domain": 1,
+    "before": 2,
+    "sibling": "legal",
+    "note": "A service can meet a contract and still fall short of a legal obligation. Map each requirement to an accountable owner, the affected operation and evidence of compliance."
+  },
+  {
+    "url": "/cism/metrics-and-kris.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Metrics & KRIs",
+    "domain": 1,
+    "before": 3,
+    "sibling": "metrics",
+    "note": "A training completion rate measures activity. A growing share of overdue high-risk exceptions can signal exposure. Decide who acts when that indicator crosses an agreed threshold."
+  },
+  {
+    "url": "/cism/threat-intelligence.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Threat Intelligence",
+    "domain": 2,
+    "before": 3,
+    "sibling": "threat-modelling",
+    "note": "A threat report becomes useful when it changes a decision. Ask which business services are exposed, how reliable the source is and when the information will expire."
+  },
+  {
+    "url": "/cism/threat-modelling.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Threat Modelling",
+    "domain": 2,
+    "before": 2,
+    "sibling": "threat-intelligence",
+    "note": "Sketch how information moves through a proposed service. Mark changes in trust and ask what could go wrong at each boundary before selecting controls."
+  },
+  {
+    "url": "/cism/threat-assessment.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Threat Assessment",
+    "domain": 2,
+    "before": 2,
+    "sibling": "threat-intelligence",
+    "note": "Separate the event that might occur from the weakness that could make it possible. Estimate likelihood using evidence relevant to this organisation."
+  },
+  {
+    "url": "/cism/vulnerability-management.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Vulnerability Management",
+    "domain": 2,
+    "before": 3,
+    "sibling": "vulnerability-identification-and-assessment",
+    "note": "Two systems can have the same technical finding but very different business exposure. Compare reachability, service criticality and existing controls before setting deadlines."
+  },
+  {
+    "url": "/cism/third-party-and-nth-party-risk.html",
+    "group": "C",
+    "exam": "cism",
+    "topic": "Third-party & Nth-party Risk",
+    "domain": 2,
+    "before": 3,
+    "sibling": "third-party",
+    "note": "A payroll provider may depend on a separate hosting company. Trace that dependency, check which obligations flow down and identify who will notify you of a disruption."
+  },
+  {
+    "url": "/cism/ai-supply-chain.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "AI Supply Chain",
+    "domain": 2,
+    "before": 2,
+    "sibling": "ai-governance",
+    "note": "A model supplier may change its underlying model or data sources. Decide what evidence of provenance, change notification and revalidation the contract needs."
+  },
+  {
+    "url": "/cism/zero-trust.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Zero Trust",
+    "domain": 3,
+    "before": 3,
+    "sibling": "digital-trust-and-culture",
+    "note": "An employee connecting from an office still needs an access decision for the requested resource. Consider identity, device condition and the sensitivity of the operation together."
+  },
+  {
+    "url": "/cism/controls-and-assurance.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Controls & Assurance",
+    "domain": 3,
+    "before": 2,
+    "sibling": "index",
+    "note": "A control can be well designed and poorly operated. Compare the documented procedure with evidence from a representative set of actual transactions."
+  },
+  {
+    "url": "/cism/forensics.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "Forensics",
+    "domain": 4,
+    "before": 2,
+    "sibling": "digital-forensics",
+    "note": "Record who collected evidence, when and how it was handled. Coordinate evidence preservation with service recovery so that urgent changes are documented."
+  },
+  {
+    "url": "/cism/ai-enabled-threats.html",
+    "group": "D",
+    "exam": "cism",
+    "topic": "AI-enabled Threats",
+    "domain": 4,
+    "before": 2,
+    "sibling": "ai-governance",
+    "note": "A convincing synthetic voice can create pressure to approve an urgent request. Use an independently established contact channel and the normal approval process."
+  },
+  {
+    "url": "/cism/post-incident-and-hunting.html",
+    "group": "C",
+    "exam": "cism",
+    "topic": "Post-incident & Hunting",
+    "domain": 4,
+    "before": 3,
+    "sibling": "post-incident-review",
+    "note": "A review asks what happened and which decisions need improvement. A follow-up investigation asks where else the same exposure may exist and what evidence would settle that question."
+  },
+  {
+    "url": "/cism/information-asset-classification.html",
+    "group": "C",
+    "exam": "cism",
+    "topic": "Information asset classification",
+    "domain": 1,
+    "before": 6,
+    "sibling": "information-asset-identification",
+    "note": "An inventory identifies an asset and its owner. Classification assigns sensitivity and handling rules based on potential harm from disclosure or misuse."
+  },
+  {
+    "url": "/cissp/cryptography.html",
+    "group": "D",
+    "exam": "cissp",
+    "topic": "Cryptography",
+    "domain": 3,
+    "before": 2,
+    "sibling": "security-models",
+    "note": "Start with the required property. Confidentiality, integrity and proof of origin call for different protections. Include key ownership and recovery in the design."
+  },
+  {
+    "url": "/cissp/handling-requirements-for-media.html",
+    "group": "D",
+    "exam": "cissp",
+    "topic": "Handling requirements for media",
+    "domain": 2,
+    "before": 2,
+    "sibling": "resource-protection-and-media-management",
+    "note": "A backup inherits the handling requirements of the information it contains. Check transport, storage, retention and disposal across the entire media lifecycle."
+  },
+  {
+    "url": "/cissp/security-architecture-and-configuration-reviews.html",
+    "group": "D",
+    "exam": "cissp",
+    "topic": "Security architecture and configuration reviews",
+    "domain": 6,
+    "before": 3,
+    "sibling": "configuration-and-change-management",
+    "note": "Architecture review checks whether the design can meet a requirement. Configuration review compares the deployed settings with that design and the approved baseline."
+  },
+  {
+    "url": "/cgeit/succession-planning.html",
+    "group": "D",
+    "exam": "cgeit",
+    "topic": "Succession planning",
+    "domain": 2,
+    "before": 2,
+    "sibling": "governance-of-it-strategy-development-and-strategic-planning",
+    "note": "A named deputy alone does not ensure continuity. Verify that authority, knowledge and access can transfer when a critical decision maker is unavailable."
+  },
+  {
+    "url": "/ccoa/evasion.html",
+    "group": "D",
+    "exam": "ccoa",
+    "topic": "Evasion",
+    "domain": 3,
+    "before": 3,
+    "sibling": "network-models-and-protocols",
+    "note": "A quiet monitoring dashboard may reflect missing telemetry. Check log coverage, collection health and independent evidence before drawing conclusions about an incident."
+  },
+  {
+    "url": "/ccoa/secure-software-development-and-application-security-controls.html",
+    "group": "D",
+    "exam": "ccoa",
+    "topic": "Secure software development and application security controls",
+    "domain": 5,
+    "before": 3,
+    "sibling": "web-application-attacks",
+    "note": "Define the security requirement before choosing a test. Review both how the application behaves when a request is valid and how it handles a rejected request."
+  },
+  {
+    "url": "/cc/authentication-factors.html",
+    "group": "C",
+    "exam": "cc",
+    "topic": "Authentication factors",
+    "domain": 3,
+    "before": 17,
+    "sibling": "authentication-methods-and-factors",
+    "note": "A PIN and a password both demonstrate knowledge. When counting factors, identify the kind of evidence each step provides, independently of how many prompts appear."
+  },
+  {
+    "url": "/cc/security-awareness-and-operational-controls-for-endpoints-and-data.html",
+    "group": "D",
+    "exam": "cc",
+    "topic": "Security awareness and operational controls for endpoints and data",
+    "domain": 5,
+    "before": 3,
+    "sibling": "security-awareness",
+    "note": "When a device goes missing, prompt reporting and centrally managed controls work together. Staff should know whom to contact and what information to provide."
+  },
+  {
+    "url": "/sscp/asset-management.html",
+    "group": "D",
+    "exam": "sscp",
+    "topic": "Asset management",
+    "domain": 1,
+    "before": 3,
+    "sibling": "cia-triad-and-its-application-to-asset-protection",
+    "note": "An inventory only supports accountability if someone reconciles it with actual devices. Check how ownership changes and retirement are recorded."
+  },
+  {
+    "url": "/sscp/cryptographic-attacks.html",
+    "group": "D",
+    "exam": "sscp",
+    "topic": "Cryptographic attacks",
+    "domain": 5,
+    "before": 2,
+    "sibling": "common-network-attacks",
+    "note": "Distinguish a weakness in a mathematical design from a problem with implementation or key handling. Replacing an algorithm alone may leave the original exposure intact."
+  },
+  {
+    "url": "/ccsp/business-continuity-and-disaster-recovery-design-in-cloud.html",
+    "group": "C",
+    "exam": "ccsp",
+    "topic": "Business continuity and disaster recovery design in cloud",
+    "domain": 1,
+    "before": 14,
+    "sibling": "disaster-recovery-and-business-continuity-plan-implementation",
+    "note": "Design starts with tolerable downtime and data loss. Compare those goals with regional dependencies and the recovery capabilities a provider actually offers."
+  },
+  {
+    "url": "/ccsp/disaster-recovery-and-business-continuity-plan-implementation.html",
+    "group": "C",
+    "exam": "ccsp",
+    "topic": "Disaster recovery and business continuity plan implementation",
+    "domain": 3,
+    "before": 14,
+    "sibling": "business-continuity-and-disaster-recovery-design-in-cloud",
+    "note": "Turn recovery objectives into named responsibilities, access arrangements and restoration steps. Check that the recovery environment can operate independently of the failed service."
+  },
+  {
+    "url": "/ccsp/business-continuity-and-disaster-recovery-operations-and-testing.html",
+    "group": "C",
+    "exam": "ccsp",
+    "topic": "Business continuity and disaster recovery operations and testing",
+    "domain": 5,
+    "before": 14,
+    "sibling": "business-continuity-and-disaster-recovery-design-in-cloud",
+    "note": "Measure actual restoration time and recovered data during exercises. Assign owners to gaps and retest after changes to the service."
+  },
+  {
+    "url": "/ccsp/communication-with-stakeholders-and-managing-cloud-security-operations.html",
+    "group": "D",
+    "exam": "ccsp",
+    "topic": "Communication with stakeholders and managing cloud security operations",
+    "domain": 5,
+    "before": 2,
+    "sibling": "security-operations-center",
+    "note": "A service owner needs impact and decision deadlines. An operations team needs current evidence and assigned actions. Keep a shared timeline for both audiences."
+  },
+  {
+    "url": "/ccsp/privacy-impact-assessments-and-privacy-program-controls.html",
+    "group": "D",
+    "exam": "ccsp",
+    "topic": "Privacy impact assessments and privacy program controls",
+    "domain": 6,
+    "before": 2,
+    "sibling": "privacy-regulations-and-frameworks",
+    "note": "Map how personal data is collected, used, shared and removed. Revisit the assessment when a new cloud processor or purpose changes the risk to individuals."
+  },
+  {
+    "url": "/csslp/safe-use-of-language-features.html",
+    "group": "D",
+    "exam": "csslp",
+    "topic": "Safe use of language features",
+    "domain": 5,
+    "before": 3,
+    "sibling": "secure-use-of-cryptographic-libraries-and-random-number-generation",
+    "note": "Choose language features that make invalid states harder to represent. Review how missing values, errors and resource lifetimes are handled at component boundaries."
+  },
+  {
+    "url": "/cgrc/security-awareness.html",
+    "group": "D",
+    "exam": "cgrc",
+    "topic": "Security awareness",
+    "domain": 1,
+    "before": 3,
+    "sibling": "governance",
+    "note": "Attendance records demonstrate participation. To assess effectiveness, look for changes in how staff recognise, report and respond to relevant situations."
+  },
+  {
+    "url": "/cgrc/remediation-validation-and-follow-up-assessment.html",
+    "group": "D",
+    "exam": "cgrc",
+    "topic": "Remediation validation and follow-up assessment",
+    "domain": 5,
+    "before": 3,
+    "sibling": "assessment-methods",
+    "note": "A closed ticket records an action. Verify the original deficiency against the acceptance criteria and retain evidence of the result before closing the finding."
+  },
+  {
+    "url": "/issmp/managing-compliance-programs-and-regulatory-change.html",
+    "group": "D",
+    "exam": "issmp",
+    "topic": "Managing compliance programs and regulatory change",
+    "domain": 6,
+    "before": 3,
+    "sibling": "legal-and-regulatory-compliance-requirements",
+    "note": "Translate a regulatory change into affected processes, control owners and deadlines. Validate applicability with the appropriate advisers and schedule a check after implementation."
+  }
+]
