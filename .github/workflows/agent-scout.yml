@@ -33,22 +33,27 @@ jobs:
           exists=$(jq --arg title "$title" 'any(.[]; .title == $title)' scout-history.json)
           echo "exists=$exists" >> "$GITHUB_OUTPUT"
           echo "TITLE=$title" >> "$GITHUB_ENV"
-          test ! -e scout-draft.md
+          test ! -e scout-draft.md && test ! -L scout-draft.md || exit 1
+          echo 'SCOUT_DRAFT_PENDING' > scout-draft.md
       - if: steps.queue.outputs.exists == 'false'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Today’s issue is ${{ env.TITLE }}. Write its body to scout-draft.md only. Never sign in, post or create issues yourself.
+            You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Today’s issue is ${{ env.TITLE }}. Read scout-draft.md and use Edit to replace SCOUT_DRAFT_PENDING with the issue body. Never sign in, post or create issues yourself.
           claude_args: |
             --permission-mode default
-            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Write(./scout-draft.md)"
+            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Edit(./scout-draft.md)"
       - name: Create and verify the review issue
         if: steps.queue.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -f scout-draft.md && test ! -L scout-draft.md || exit 1
+          if grep -Fq SCOUT_DRAFT_PENDING scout-draft.md; then
+            echo "Scout left the draft placeholder unchanged"
+            exit 1
+          fi
           grep -q '[^[:space:]]' scout-draft.md || { echo "Missing draft content"; exit 1; }
           if grep -Eiq '@|reddit[.]com|redd[.]it' scout-draft.md; then
             echo "Draft contains a mention, address or paused source"
