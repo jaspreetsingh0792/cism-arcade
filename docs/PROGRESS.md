@@ -28,7 +28,7 @@ Readiness stays hidden until every domain qualifies. Each domain combines accura
 
 **Free:** every practice question and explanation, the daily quiz, quick 25-question mocks, the mistake notebook and spaced repetition.
 
-**Exam pass, one per exam:** full-length mocks, unseen mocks, and the readiness score, domain labels, trend, most-missed topics and focus drill. The planned price is `PASS_PRICE` for `PASS_MONTHS` months, both in `js/premium.js`.
+**Exam pass, one per exam:** full-length mocks, unseen mocks, and the readiness score, domain labels, trend, most-missed topics and focus drill. The planned prices are in `PASS_PRICES` in `js/premium.js`, for `PASS_MONTHS` months, one-time. Professional exams cost $29, ₹799 or €27. Entry exams (`passTier: 'entry'` in `js/domains.js`: CC, SSCP, Security+) cost $19, ₹499 or €18. The currency comes from the browser's time zone: India gets INR, the Americas USD, everywhere else EUR (which includes VAT).
 
 - **Locked features:** they link to `#/pass`, which explains the pass and has **Join the waitlist**. No payment is taken.
 - **Waitlist clicks:** every click sends the Umami event `pass-waitlist` (exam, signedIn). For a signed-in visitor, `join_pass_waitlist()` also adds a row to `pass_waitlist`, so they can be emailed when the pass opens. Clicks on locked features send `paywall-click`.

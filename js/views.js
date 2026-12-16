@@ -1,5 +1,5 @@
 import { MIN_ANSWERS } from './analytics.js';
-import { PASS_MONTHS, PASS_PRICE } from './premium.js';
+import { PASS_MONTHS, passPrice } from './premium.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
@@ -1051,7 +1051,7 @@ export function viewPass(model) {
         </div>
         <div class="panel pass-panel">
           <h2>Exam pass</h2>
-          <p class="pass-price"><b>${PASS_PRICE}</b> once · ${PASS_MONTHS} months of ${exam} <span class="meta">(planned price)</span></p>
+          <p class="pass-price"><b>${passPrice(EXAM, model.timeZone)}</b> once · ${PASS_MONTHS} months of ${exam} <span class="meta">(planned price)</span></p>
           <ul class="ticks">
             <li>Full-length timed mocks at real exam length</li>
             <li>Unseen mocks that skip questions you’ve already answered</li>

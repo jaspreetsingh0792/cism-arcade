@@ -20,9 +20,30 @@
  */
 export const PREMIUM_DEV_KEY = 'cism.premium.dev';
 
-/** Planned price, shown on the exam pass page while payments are off. */
-export const PASS_PRICE = '€24';
 export const PASS_MONTHS = 6;
+
+/**
+ * Planned exam pass prices, shown while payments are off (competitor analysis, 2026-12-16).
+ * "entry" exams are marked passTier: 'entry' in js/domains.js; every other exam is "pro".
+ * EUR prices include VAT.
+ */
+export const PASS_PRICES = {
+  USD: { pro: '$29', entry: '$19' },
+  INR: { pro: '₹799', entry: '₹499' },
+  EUR: { pro: '€27', entry: '€18' }
+};
+
+/** Currency from the browser's time zone: India → INR, the Americas → USD, everywhere else → EUR. */
+export function passCurrency(timeZone = '') {
+  const zone = String(timeZone || '');
+  if (zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta') return 'INR';
+  if (zone.startsWith('America/')) return 'USD';
+  return 'EUR';
+}
+
+export function passPrice(exam, timeZone = '') {
+  return PASS_PRICES[passCurrency(timeZone)][exam?.passTier === 'entry' ? 'entry' : 'pro'];
+}
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 

@@ -208,7 +208,7 @@ export const EXAMS = [
     ['Identity and Access Management Concepts', 'IAM', 0.20 / 0.999],
     ['Networking and Cloud Security Concepts', 'Network & cloud', 0.213 / 0.999],
     ['Security Operations and Incident Response', 'Operations', 0.173 / 0.999]
-  ], [[/identity|access/, 3], [/network|cloud/, 4], [/operation|incident/, 5], [/govern/, 2], [/principle/, 1]]),
+  ], [[/identity|access/, 3], [/network|cloud/, 4], [/operation|incident/, 5], [/govern/, 2], [/principle/, 1]], { passTier: 'entry' }),
   isc2('sscp', 'SSCP', 'Systems Security Certified Practitioner', 'Outline effective 1 Oct 2025', 100, 120, 'an adaptive exam of 100–125 questions in 2 hours', [
     ['Security Concepts and Practices', 'Concepts', 0.16],
     ['Access Controls', 'Access', 0.15],
@@ -217,7 +217,7 @@ export const EXAMS = [
     ['Cryptography', 'Crypto', 0.09],
     ['Network and Communications Security', 'Network', 0.16],
     ['Systems and Application Security', 'Systems', 0.15]
-  ], [[/access/, 2], [/risk|monitor/, 3], [/incident|recover/, 4], [/crypt/, 5], [/network|communication/, 6], [/system|application/, 7], [/concept|practice/, 1]]),
+  ], [[/access/, 2], [/risk|monitor/, 3], [/incident|recover/, 4], [/crypt/, 5], [/network|communication/, 6], [/system|application/, 7], [/concept|practice/, 1]], { passTier: 'entry' }),
   isc2('ccsp', 'CCSP', 'Certified Cloud Security Professional', 'Outline effective 1 Aug 2026', 150, 180, 'an adaptive exam of 100–150 questions in 3 hours', [
     ['Cloud Concepts, Architecture and Design', 'Concepts', 0.17],
     ['Cloud Data Security', 'Data', 0.20],
@@ -273,7 +273,7 @@ export const EXAMS = [
     ['Security Architecture', 'Architecture', 0.19],
     ['Security Operations', 'Operations', 0.27],
     ['Security Program Management and Oversight', 'Program', 0.14]
-  ], [[/threat|vulnerab|attack/, 2], [/architect/, 3], [/operation/, 4], [/program|oversight/, 5], [/concept/, 1]]),
+  ], [[/threat|vulnerab|attack/, 2], [/architect/, 3], [/operation/, 4], [/program|oversight/, 5], [/concept/, 1]], { passTier: 'entry' }),
   comptia('cysa', 'CySA+', 'CompTIA CySA+ (CS0-004)', 'Exam CS0-004, launched 23 Jun 2026', 85, 165, [
     ['Security Operations', 'Operations', 0.34],
     ['Vulnerability Management', 'Vulnerabilities', 0.26],
