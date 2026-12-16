@@ -26,24 +26,98 @@ Readiness stays hidden until every domain qualifies. Each domain combines accura
 
 ## Free and paid (exam pass, payments off)
 
-**Free:** every practice question and explanation, the daily quiz, quick 25-question mocks, the mistake notebook and spaced repetition.
+Payments are **off**. No payment provider is integrated. The waitlist is the only commercial call to action. The pre-launch checklist is in `docs/PAYMENT-READINESS.md`.
 
-**Exam pass, one per exam:** full-length mocks, unseen mocks, and the readiness score, domain labels, trend, most-missed topics and focus drill. The planned prices are in `PASS_PRICES` in `js/premium.js`, for `PASS_MONTHS` months, one-time. Professional exams cost $29, ₹799 or €27. Entry exams (`passTier: 'entry'` in `js/domains.js`: CC, SSCP, Security+) cost $19, ₹499 or €18. The currency comes from the browser's time zone: India gets INR, the Americas USD, everywhere else EUR (which includes VAT).
+| Free forever | Exam pass (per exam) |
+| --- | --- |
+| Every practice question and full explanation | Full-length timed mocks (`EXAM.questions` questions) |
+| Daily 10-question quiz | Unseen quick mock (25) and unseen full-length mock |
+| Quick 25-question timed mocks, mock history | Readiness score and per-domain readiness estimates |
+| Mistake notebook, spaced repetition | Domain labels (Strong / On track / Focus area) |
+| Study plan, daily coverage goals | Accuracy trend (Stats "Accuracy by day" and My progress trend) |
+| Accuracy, answer counts, coverage, streaks, timing, slowest topics | Most-missed topics, weakest 12 topics ranked, weaker/stronger topics |
+| Accuracy by domain and by topic (A–Z, every topic), weakest domain, mistake patterns | Personalised focus drill |
 
-- **Locked features:** they link to `#/pass`, which explains the pass and has **Join the waitlist**. No payment is taken.
-- **Waitlist clicks:** every click sends the Umami event `pass-waitlist` (exam, signedIn). For a signed-in visitor, `join_pass_waitlist()` also adds a row to `pass_waitlist`, so they can be emailed when the pass opens. Clicks on locked features send `paywall-click`.
-- **Who has a pass:** `isPremium(exam, storage, entitlements)` is true when `my_entitlements()` returns an unexpired row for that exam or `all`. The rows live in `entitlements` (migration 011). Only the owner, with service_role in the dashboard, can write them; the payment provider's webhook will too once payments open. To give someone a pass by hand:
+Readiness appears once: the readiness panel at the top of Stats (and the Practice KPI) for pass holders. Free users get a "Domain accuracy" panel in the same place and a Coverage KPI on Practice. The locked preview under My progress is **static example markup** (`PREVIEW` in `js/progress-panel.js`), inert and `aria-hidden`; it never contains the visitor's numbers.
+
+### Prices and currency
+
+`PASS_PRICES` in `js/premium.js` (amounts) and `passTier()` (from `passTier: 'entry'` in `js/domains.js`). Shown everywhere by `passPrice(exam, currency)`.
+
+| Tier | USD | INR | EUR (incl. VAT) |
+| --- | --- | --- | --- |
+| Professional (18 exams) | US$29 | ₹799 | €27 |
+| Entry: CC, SSCP, Security+ | US$19 | ₹499 | €18 |
+
+One-time, `PASS_MONTHS` = 6 calendar months, one exam, no automatic renewal (all planned; nothing is sold).
+
+Currency: a choice made in the selector on `#/pass` is saved in `localStorage['cism.pass.currency']` (validated against USD/INR/EUR) and wins. Otherwise `passCurrency(timeZone)`: `Asia/Kolkata` or `Asia/Calcutta` → INR; euro-area zones (listed in `EURO_ZONES`, including Bulgaria and Croatia and euro-using territories) → EUR; everything else, including the UK, Switzerland, Canada, Australia, New Zealand, Singapore, the Gulf, Hawaii, UTC and unknown zones → USD. No geolocation or IP lookup. A time zone is a guess about display preference only: travellers, VPNs and shared devices get the wrong default, and it says nothing about residence or tax status.
+
+### Who has a pass (entitlement state)
+
+`state.entitlements` is `{ status, rows, userId }` with status `guest`, `loading`, `ready` or `error`. `passStatus(exam, state.entitlements)` turns it into one of:
+
+- `guest`: not signed in. Free; the pass page offers the waitlist.
+- `loading`: a signed-in check is running. No paid access yet, and no upsell either ("Checking your exam pass…").
+- `error`: `my_entitlements()` failed or returned something unexpected. No paid access; free practice works; **Try again** (`retry-pass`).
+- `none`: checked, no pass for this exam.
+- `active`: an unexpired row for this exam or `all` (the latest expiry wins; a pass ends exactly at `expires_at`). Malformed rows and invalid timestamps are ignored.
+- `dev`: the localhost override below. Unlocks features, shows "Development override", never a purchase or an expiry.
+
+`js/account.js` loads entitlements once per sign-in (and on **Refresh pass status** / **Try again**), never per render. Each identity change bumps a generation number: sign-out or switching account clears passes, the waitlist note, the daily-email switch and progress at once, and any late response for an earlier identity, or an older request for the same one, is dropped. Same-user token refreshes change nothing.
+
+To give someone a pass by hand (owner, SQL editor):
 
 ```sql
 insert into entitlements (user_id, exam, expires_at, source)
 values ('<user uuid>', 'cism', now() + interval '6 months', 'manual');
 ```
 
-- **Soft gate:** the site is open source and the check runs in the browser, so it is not an access-control boundary.
+**Soft gate:** the site is open source and the check runs in the browser, so it is not an access-control boundary. Paid actions are also checked where they run (`paidActionGate` in the click handler), so stale or edited markup cannot start a paid mock or the focus drill through the normal app flow; someone editing the JavaScript still can.
+
+### Sessions and resuming
+
+New sessions carry `meta: { exam, kind, paid, owner }` (kind: `quick`, `full`, `unseen`, `unseen-full`, `focus`, or the mode for free ones). `restoreDecision()` in `js/premium.js` is the one policy used by Resume, `#/session`, start-up and reload:
+
+- Another exam, another account, or malformed data: dropped. A guest never resumes an account's session.
+- Free sessions: resume.
+- Paid sessions: resume with an active pass (or the dev override); kept with a "Checking your exam pass…" banner while the check runs (and opened automatically if you were on `#/session`); kept but locked, with a link to the pass and Discard, when there is no pass.
+- Older sessions without `meta`: a 25-question "Quick mock" or a non-mock session of public questions resumes; other mocks and the old "Focus areas" drill count as paid; sessions holding private-bank questions are dropped because the owner is unknown.
+- A pass that expires during an uninterrupted mock does not end it; only starting or resuming checks the pass.
+
+### Mock lengths
+
+`mockAvailability()` in `js/queue.js`: quick needs exactly 25 questions (smaller pools can still be practised from Practice), full needs the exam's `questions`, unseen presets count only unseen questions. A mock is never shortened; the button is disabled with "needs N questions; M are available" (recalculated when **Include my private banks** changes), and the click handler checks again.
+
+### Waitlist
+
+- Guests: the button records interest in Umami only (`pass-waitlist`, `signedIn: false`, once per page) and explains that signing in and joining is needed to get an email. No database row.
+- Signed in: `join_pass_waitlist(exam)` once per exam. Only `'joined'` or `'already'` count as success; anything else, an RPC error or a network failure shows a retryable error. The button is disabled while the request runs. A response that arrives after a sign-out or account switch is ignored.
+- The server allows 30 committed calls per account per hour (migration 012). Calls rejected with an exception (invalid exam) roll back their own count, so they are not limited; they write nothing; after that the page says "Too many tries in the last hour" and sends `pass-waitlist-error` with `reason: rate-limited`.
+- Retention (privacy page): registrations for an exam are deleted within 30 days after its launch notification, or 12 months after joining if it has not launched, whichever is first. **This is a manual owner task; nothing deletes them automatically.** Monthly, run:
+
+```sql
+-- 12 months without launch (adjust per exam once a launch notification has gone out: then delete within 30 days of it)
+delete from public.pass_waitlist where created_at < now() - interval '12 months';
+```
+- Status text is mirrored into the persistent `#live` region in `index.html` and focus moves to it when the button disappears.
+
+### Analytics events (Umami)
+
+`trackEvent` keeps only these properties: `exam` (exam id), `signedIn`, `correct` (booleans), `questions` (integer), `kind`, `reason`, `method`, `feature`, `source` (short slugs). Anything else, including emails, account ids, tokens, URLs and question or answer text, is dropped. Page views use `/app/<exam>/<route>` with route names only; anything else is counted as `other`.
+
+| Event | When | Properties |
+| --- | --- | --- |
+| `paywall-click` | A locked feature is clicked | `exam`, `feature`: `full-mock`, `unseen-quick`, `unseen-full`, `analytics` |
+| `pass-discovery` (new) | A link that just explains the pass | `exam`, `source`: `menu`, `practice`, `practice-domains`, `mock`, `stats-domains`, `stats-empty` |
+| `pass-waitlist` | Waitlist button accepted (unchanged meaning) | `exam`, `signedIn` |
+| `pass-waitlist-joined` / `-already` / `-error` (new) | Signed-in registration outcome | `exam` |
+
+Change from before: the "See the exam pass" link on an empty My progress panel used to send `paywall-click`; it now sends `pass-discovery` with `source: stats-empty`, so `paywall-click` means a locked feature only. Clicks on links during a running mock (which open the leave dialog) are not counted. Umami's own script adds hostname, language, screen size, referrer and page title; Umami is not loaded on pages opened from an emailed sign-in link. We have not inspected Umami's network payloads, so network-level privacy is not verified.
 
 ### Try the paid view locally
 
-On localhost only, in the browser console, then reload:
+On localhost, 127.0.0.1 or [::1] only, in the browser console, then reload:
 
 ```js
 localStorage.setItem('cism.premium.dev', '1')          // every exam
@@ -51,7 +125,25 @@ localStorage.setItem('cism.premium.dev', 'cism,cissp') // only those exams
 localStorage.removeItem('cism.premium.dev')           // back to free
 ```
 
-This flag is ignored on securitycertprep.com, and it is not a purchase.
+This flag is ignored on securitycertprep.com and any other host, and it is not a purchase.
+
+### Database: migration 012 (NOT applied)
+
+`supabase/migrations/012_exam_pass_hardening.sql` adds a per-account throttle for `join_pass_waitlist` (30 calls an hour, counter table `pass_waitlist_hits`), restricts `entitlements.exam` to the 21 registry ids plus `all`, and `pass_waitlist.exam` to the 21 ids. It also recreates `my_entitlements()` and `join_pass_waitlist(text)` with the same signatures and results, `search_path = ''` and qualified names, and restates the grants. It deletes and rewrites nothing.
+
+1. Run `supabase/checks/012_exam_pass_hardening_preflight.sql` (read-only). It must return no rows; if it does, decide about those rows by hand first.
+2. Optional but recommended: on an isolated local database (`npx supabase start`), apply 001–012 and run `supabase/checks/012_exam_pass_hardening.verify.sql`. **Never run it on production**: it inserts test users (inside a transaction it rolls back).
+3. Deploy the app code first or after: the RPC contracts are unchanged, so the order does not matter.
+4. Run 012 in the SQL editor. If validation fails, the transaction rolls back and nothing changes.
+5. Rollback: `supabase/checks/012_exam_pass_hardening_rollback.sql` (drops the constraints, restores the 011 functions).
+
+Adding a new exam later requires a migration that extends both constraints and the function list (`test/migration-012.test.js` fails until it does). Status: implemented, pending independent review. **Database behaviour verified on 16 Dec 2026** in a throwaway `postgres:17-alpine` container using `supabase/checks/supabase-standin.sql` (roles, `auth.users`, `auth.uid()` and Supabase's default grants), then 011, 012 and the verify script: all checks passed. Negative controls:
+- The verify script fails on 011 alone.
+- With planted invalid rows, the preflight lists them, and 012 aborts with no change.
+- 012 can be re-applied safely.
+- Across 31 separately committed calls, the 31st is refused with `rate_limited`.
+
+Not verified: a real Supabase stack (PostgREST, its JWT handling, real default privileges). The stand-in reproduces only what 011 and 012 touch.
 
 ## Schema you already have
 

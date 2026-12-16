@@ -2,10 +2,27 @@ import { DOMAINS, domainQuotas, SEC_PER_QUESTION } from './domains.js';
 import { dayKey, examCountdown, seededShuffle, shuffle } from './format.js';
 import { firstAnswers, latestAttemptMap, MIN_ANSWERS } from './analytics.js';
 
-export const MOCK_PRESETS = [
-  { id: 'quick', label: 'Quick mock', questions: 25, blurb: '25 questions, 40 minutes. Same 1.6 min/question pace as the real exam.' },
-  { id: 'full', label: 'Full mock', questions: 150, blurb: 'Up to 150 questions and 4 hours. Shorter if your banks do not have 150 items yet.' }
-];
+/** Mock presets on the Mock page: quick is free; the rest need the exam pass. A mock is never shortened. */
+export const QUICK_MOCK = 25;
+const PRESET = {
+  quick: { label: 'Quick mock', paid: false, unseen: false, full: false },
+  full: { label: 'Full mock', paid: true, unseen: false, full: true },
+  unseen: { label: 'Unseen quick mock', paid: true, unseen: true, full: false },
+  'unseen-full': { label: 'Unseen full mock', paid: true, unseen: true, full: true }
+};
+
+/**
+ * Whether a preset can start with the selected pool. `pool` is the number of questions in the
+ * selected banks, `unseen` the number never attempted, `examQuestions` the real exam's length.
+ * @returns {{preset, label, paid, need, have, ok} | null}
+ */
+export function mockAvailability(preset, { pool = 0, unseen = 0, examQuestions }) {
+  const spec = PRESET[preset];
+  if (!spec) return null;
+  const need = spec.full ? examQuestions : QUICK_MOCK;
+  const have = spec.unseen ? unseen : pool;
+  return { preset, label: spec.label, paid: spec.paid, need, have, ok: have >= need && need > 0 };
+}
 
 export function mockAllottedMs(count) {
   return Math.round(count * SEC_PER_QUESTION * 1000);

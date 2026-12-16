@@ -39,14 +39,14 @@ test('free visitors keep the quick mock; full and unseen mocks link to the pass 
   assert.match(paid, /data-preset="full"/);
   assert.doesNotMatch(paid, /paywall-click/);
 
-  const page = viewPass({ waitlist: '' });
+  const page = viewPass({ waitlist: { status: '' }, currency: 'EUR' });
   assert.match(page, /data-act="join-waitlist">Join the waitlist</);
-  assert.match(page, /€27<\/b> once · 6 months of CISM/);
-  assert.match(viewPass({ waitlist: '', timeZone: 'Asia/Kolkata' }), /₹799<\/b> once/);
-  assert.match(page, /No payment is taken on this site yet/);
-  assert.match(viewPass({ waitlist: 'joined', userEmail: 'a@b.c' }), /You’re on the waitlist\. We’ll email a@b\.c/);
-  assert.match(viewPass({ waitlist: 'guest' }), /href="#\/account">Sign in/);
-  assert.match(viewPass({ pass: { expires_at: '2027-06-16T00:00:00Z' } }), /active until 2027-06-16/);
+  assert.match(page, /€27<\/b> for six months/);
+  assert.match(viewPass({ waitlist: { status: '' }, currency: 'INR' }), /₹799<\/b> for six months/);
+  assert.match(page, /Payments are not open yet/);
+  assert.match(viewPass({ waitlist: { status: 'joined', exam: 'cism' }, userEmail: 'a@b.c', user: { id: 'u' } }), /You’re on the waitlist for the CISM exam pass\. We’ll email a@b\.c/);
+  assert.match(viewPass({ waitlist: { status: 'guest', exam: 'cism' } }), /href="#\/account">sign in<\/a> and join the waitlist/);
+  assert.match(viewPass({ pass: { expires_at: '2027-06-16T00:00:00Z' } }), /active until <time datetime="2027-06-16T00:00:00\.000Z">/);
 });
 
 test('migration 011: browsers read only their own passes and cannot write entitlements', () => {
@@ -65,9 +65,9 @@ test('prices: two tiers in USD, INR and EUR by time zone', () => {
   assert.equal(passCurrency('America/New_York'), 'USD');
   assert.equal(passCurrency('America/Sao_Paulo'), 'USD');
   assert.equal(passCurrency('Europe/Amsterdam'), 'EUR');
-  assert.equal(passCurrency(''), 'EUR');
-  assert.equal(passPrice(examById('cissp'), 'America/Chicago'), '$29');
-  assert.equal(passPrice(examById('secplus'), 'America/Chicago'), '$19');
+  assert.equal(passCurrency(''), 'USD', 'unknown time zone: USD (product decision 2026-12-16)');
+  assert.equal(passPrice(examById('cissp'), 'America/Chicago'), 'US$29');
+  assert.equal(passPrice(examById('secplus'), 'America/Chicago'), 'US$19');
   assert.equal(passPrice(examById('cism'), 'Asia/Kolkata'), '₹799');
   assert.equal(passPrice(examById('cc'), 'Asia/Kolkata'), '₹499');
   assert.equal(passPrice(examById('sscp'), 'Europe/Berlin'), '€18');
@@ -78,13 +78,14 @@ test('the Stats panel links to the exam pass even before any answers', async () 
   const { progressSection } = await import('../js/progress-panel.js');
   const empty = progressSection({ progress: { n: 0 } });
   assert.match(empty, /No CISM answers yet/);
-  assert.match(empty, /href="#\/pass" data-track="paywall-click" data-exam="cism">See the exam pass</);
+  assert.match(empty, /href="#\/pass" data-track="pass-discovery" data-source="stats-empty" data-exam="cism">See the exam pass</);
   assert.doesNotMatch(progressSection({ progress: { n: 0 }, premium: true }), /#\/pass/);
 });
 
 test('the main menu links to the exam pass and marks it current on #/pass', async () => {
   const { shell } = await import('../js/views.js');
   const html = shell({ route: 'pass', body: '' });
-  assert.match(html, /<a href="#\/pass" aria-current="page"><svg[^>]*>.*?<\/svg><span>Exam pass<\/span><\/a>/s);
-  assert.match(shell({ route: 'dashboard', body: '' }), /<a href="#\/pass"><svg/);
+  assert.match(html, /<a href="#\/pass" aria-current="page" aria-label="Exam pass"[^>]*><svg[^>]*>.*?<\/svg><span class="nav-long">Exam pass<\/span><span class="nav-short" aria-hidden="true">Pass<\/span><\/a>/s);
+  assert.match(shell({ route: 'dashboard', body: '' }), /<a href="#\/pass" aria-label="Exam pass"[^>]*><svg/);
+  assert.doesNotMatch(shell({ route: 'dashboard', body: '' }), /href="#\/pass" aria-current/);
 });
