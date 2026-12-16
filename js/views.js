@@ -680,6 +680,10 @@ function viewSummary(session) {
         <a class="btn primary" href="#/dashboard">See this on the dashboard</a>
         <a class="btn ghost" href="#/practice">Practice something else</a>
       </div>
+      ${session.mode === 'mock' ? `<div class="stack">
+        <button class="btn ghost" type="button" data-act="share-score" data-score="${Math.round(score.accuracy * 100)}" data-total="${score.total}">Share my score</button>
+        <a class="btn ghost" href="daily/${EXAM.id}/" data-track="mock-daily" data-exam="${EXAM.id}">Get one ${esc(EXAM.name)} question every morning</a>
+      </div>` : ''}
     </section>
     <section class="section"><h2>Review</h2><div class="list">${review}</div></section>`;
 }
