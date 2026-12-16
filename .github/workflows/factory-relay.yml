@@ -1,0 +1,31 @@
+name: Weekly release relay
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Read-only migration check
+        type: boolean
+        default: true
+permissions:
+  actions: write
+  contents: write
+  issues: read
+  pull-requests: read
+concurrency:
+  group: factory-relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/main' && vars.FACTORY_V3_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/factory/relay.py ${{ inputs.probe && '--probe' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BANK_READER: ${{ secrets.BANKS_REPO_TOKEN }}
