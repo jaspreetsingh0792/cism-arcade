@@ -64,7 +64,7 @@ CISM "scenario-based practice questions" has no page of its own on purpose: the 
 ## Umami: is organic search turning into practice?
 
 - Static pages count their own path, such as `/cism/` or `/cism/domain-2/`. The app counts virtual paths `/app/<exam>/<route>`. A first-time visitor who has not picked an exam is counted as `/app/none/home`. Earlier, that visit was counted as `/app/cism/home`.
-  - **Attribution change date.** The change takes effect with the first deploy that includes branch `seo-cism-growth`. It was written on 16 December 2026 and is not deployed yet. Record the deploy date here: `____-__-__`.
+  - **Attribution change date: 16 December 2026.** It took effect with the deploy of PR #63 (merge commit `25e4bdc`), at about 18:48 UTC.
   - CISM app numbers before that date include every first-time homepage visit, for all exams. Compare CISM before and after only from that date.
 - Domain pages send `seo-domain-practice-click` (`exam`, `page=domain`, `domain=d1…d4`, `cta`). They open free practice with that domain selected (`?exam=cism&domain=N`), but the session does not start until the visitor presses Start.
 - `session-start` is sent once for each new session, after its questions are chosen:
