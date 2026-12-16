@@ -17,7 +17,12 @@ const OG_IMAGE = `${SITE}/assets/og.png`;
 const STOP = new Set(['and', 'of', 'the', 'a', 'an', 'for', 'to', 'in', 'on', 'with']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-export const slug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const legacySlug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// "ATT&CK" used to become "attandck"; the old address now redirects to the readable one.
+export const slug = (s) => legacySlug(String(s).replace(/ATT&CK/gi, 'attack'));
+// Topic pages with fewer questions stay live and indexable but are left out of the sitemap,
+// so a young domain points Google's crawl at its strongest pages first.
+export const SITEMAP_MIN_QUESTIONS = 20;
 const pct = (w) => `${Math.round(w * 100)}%`;
 const questionWord = (n) => (n === 1 ? 'question' : 'questions');
 const asSentence = (s) => {
@@ -936,7 +941,23 @@ export function build() {
         robots: group.noindex ? 'noindex, follow' : '',
         linkedData: jsonLdScript(breadcrumbLd(topicCrumbs))
       }));
-      if (!group.noindex) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
+      if (!group.noindex && n >= SITEMAP_MIN_QUESTIONS) urls.push({ url: `/${exam.id}/${group.slug}.html`, source: exam.data });
+      const oldSlug = legacySlug(group.topic);
+      if (oldSlug !== group.slug && !files.has(`${exam.id}/${oldSlug}.html`)) {
+        files.set(`${exam.id}/${oldSlug}.html`, page({
+          title: `${exam.name} ${group.topic} practice questions (free) | SecurityCertPrep`,
+          description: `This page moved to /${exam.id}/${group.slug}.html.`,
+          url: `/${exam.id}/${group.slug}.html`,
+          depth: 1,
+          exam,
+          body: `
+    <main>
+      <h1>${esc(group.topic)}</h1>
+      <p><a href="${group.slug}.html">This page has moved. Continue to ${esc(group.topic)}</a></p>
+    </main>`,
+          refresh: `${SITE}/${exam.id}/${group.slug}.html`
+        }));
+      }
     }
   }
 

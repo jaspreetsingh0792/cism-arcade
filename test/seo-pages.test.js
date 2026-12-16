@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { EXAMS } from '../js/domains.js';
-import { build } from '../scripts/build-pages.mjs';
+import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 
 const SITE = 'https://securitycertprep.com';
 
@@ -68,7 +68,8 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
       continue;
     }
     assert.ok(articles >= 2, `${name} indexable topic page has ${articles} questions`);
-    assert.ok(urls.has(url), `${name} is in the sitemap`);
+    const total = Number((html.match(/<p class="lede">(\d+) original/) || [])[1]);
+    assert.equal(urls.has(url), Number.isNaN(total) || total >= SITEMAP_MIN_QUESTIONS, `${name} (${total} questions) sitemap entry`);
   }
   const legal = files.get('cism/legal.html');
   assert.equal((legal.match(/<article class="q"/g) || []).length, 3, 'topic pages show 3 sample questions');
@@ -193,4 +194,15 @@ test('building a daily page twice gives the same page (the build writes over its
   const days = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   const once = dailyPage('day-9.html', source, days);
   assert.equal(dailyPage('day-9.html', once, days), once);
+});
+
+test('ATT&CK topics get a readable address and the old one redirects', () => {
+  const files = build();
+  assert.equal(slug('MITRE ATT&CK framework structure and usage'), 'mitre-attack-framework-structure-and-usage');
+  assert.equal(slug('IT governance & audit'), 'it-governance-and-audit');
+  const moved = files.get('ccoa/mitre-attandck-framework-structure-and-usage.html');
+  assert.ok(files.get('ccoa/mitre-attack-framework-structure-and-usage.html'));
+  assert.match(moved, /http-equiv="refresh" content="0; url=https:\/\/securitycertprep\.com\/ccoa\/mitre-attack-framework-structure-and-usage\.html"/);
+  assert.match(moved, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/ccoa\/mitre-attack-framework-structure-and-usage\.html" \/>/);
+  assert.doesNotMatch(files.get('sitemap.xml'), /attandck/);
 });
