@@ -232,8 +232,8 @@ export function viewChooseExam(current, first, counts) {
         <p class="lede">${totalLabel} original practice questions for ISACA, ISC2 and CompTIA exams. Every answer explains the reasoning and the mistake the exam is waiting for. Timed mocks and a readiness dashboard included.</p>
         <div class="hero-actions">
           ${resume
-            ? `<a class="btn primary" href="#/practice">Continue ${esc(resume.name)} practice</a><button class="btn ghost" type="button" data-act="scroll" data-to="certs">Switch certification</button>`
-            : `<button class="btn primary" type="button" data-act="scroll" data-to="certs">Choose your exam</button><button class="btn ghost" type="button" data-act="scroll" data-to="try">Try a sample question</button>`}
+            ? `<a class="btn primary" href="#/practice">Continue ${esc(resume.name)} practice</a><a class="btn ghost" href="daily/${resume.id}/" data-track="home-daily" data-exam="${resume.id}">Today’s 10 ${esc(resume.name)} questions</a><button class="btn ghost" type="button" data-act="scroll" data-to="certs">Switch certification</button>`
+            : `<button class="btn primary" type="button" data-act="scroll" data-to="try">Try a question now</button><button class="btn ghost" type="button" data-act="scroll" data-to="certs">Choose your exam</button><a class="btn ghost" href="daily/" data-track="home-daily">Today’s 10 questions</a>`}
         </div>
         <ul class="hero-proof">
           <li>No account needed</li>
@@ -242,18 +242,6 @@ export function viewChooseExam(current, first, counts) {
         </ul>
       </div>
       ${heroArt()}
-    </section>
-
-    <section class="stat-band reveal" aria-label="At a glance">
-      <div><b>${EXAMS.length}</b><span>certifications</span></div>
-      <div><b>${totalLabel.replace(' of', '')}</b><span>practice questions</span></div>
-      <div><b>3</b><span>awarding bodies covered</span></div>
-      <div><b>$0</b><span>to start, no card</span></div>
-    </section>
-
-    <section class="land-section">
-      <div class="land-head reveal"><p class="eyebrow">Why it works</p><h2>Built around how these exams actually trick you</h2></div>
-      <div class="features">${features}</div>
     </section>
 
     <section class="land-section try" id="try">
@@ -268,9 +256,23 @@ export function viewChooseExam(current, first, counts) {
         <div class="demo-why" hidden>
           <p class="demo-verdict"></p>
           <p><b>The trap:</b> ${esc(SAMPLE.trap)}</p>
-          <button class="btn small primary" type="button" data-act="scroll" data-to="certs">Practise 1,000 more like this</button>
+          ${resume
+            ? `<a class="btn small primary" href="#/practice">Practise more ${esc(resume.name)} questions</a>`
+            : '<button class="btn small primary" type="button" data-act="scroll" data-to="certs">Choose your exam and keep going</button>'}
         </div>
       </div>
+    </section>
+
+    <section class="stat-band reveal" aria-label="At a glance">
+      <div><b>${EXAMS.length}</b><span>certifications</span></div>
+      <div><b>${totalLabel.replace(' of', '')}</b><span>practice questions</span></div>
+      <div><b>3</b><span>awarding bodies covered</span></div>
+      <div><b>$0</b><span>to start, no card</span></div>
+    </section>
+
+    <section class="land-section">
+      <div class="land-head reveal"><p class="eyebrow">Why it works</p><h2>Built around how these exams actually trick you</h2></div>
+      <div class="features">${features}</div>
     </section>
 
     <section class="land-section" id="certs">
