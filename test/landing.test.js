@@ -23,3 +23,14 @@ test('a finished mock offers to share the score and the daily question', async (
   assert.match(mock, /href="daily\/cism\/" data-track="mock-daily"/);
   assert.doesNotMatch(viewSession({ ...base, mode: 'practice' }, 60000), /share-score/);
 });
+
+test('the try-it question comes from the chosen exam once its sample loads', () => {
+  const sample = { q: 'What is the ALE?', options: ['$2,000,000', '$20,000', '$200,000', '$10,000'], answer: 1, trap: 'Multiplying by 10.' };
+  const cissp = viewChooseExam('cissp', false, null, sample);
+  assert.match(cissp, /<h2>A CISSP question, the way the exam asks it<\/h2>/);
+  assert.match(cissp, /data-answer="1" data-right="Correct\." data-wrong="Not quite\. The best answer is B\."/);
+  assert.match(cissp, /What is the ALE\?/);
+  const fresh = viewChooseExam('cissp', true, null, sample);
+  assert.match(fresh, /A manager-level question/, 'first-time visitors without an exam keep the built-in sample');
+  assert.match(viewChooseExam('cism', false, null), /data-right="Correct\. Assess first, then choose controls\."/);
+});

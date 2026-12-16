@@ -61,15 +61,55 @@ let LIVE = 'cism.liveSession';
 /** First visit with no exam chosen yet: home shows the certification chooser. */
 let CHOOSE = false;
 
-/** The exam comes from ?exam= in the URL, else the last one used, else CISM. */
+/** Set when this page was opened with ?exam= (a link or an exam switch): the account then follows it. */
+let URL_EXAM = null;
+
+/** The exam saved on the signed-in account, read from the stored session without a network call. */
+function accountExam() {
+  try {
+    const key = Object.keys(localStorage).find((k) => /^sb-.+-auth-token$/.test(k));
+    const stored = key && JSON.parse(localStorage.getItem(key));
+    const exam = (stored?.user || stored?.currentSession?.user)?.user_metadata?.exam;
+    return examById(exam) ? exam : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The exam comes from ?exam= in the URL, else the last one used here, else the signed-in account. */
 function pickExam() {
   const fromUrl = new URLSearchParams(location.search).get('exam');
   let saved = null;
   try { saved = localStorage.getItem(EXAM_KEY); } catch {}
-  CHOOSE = !examById(fromUrl) && !examById(saved);
-  const exam = setExam(examById(fromUrl) ? fromUrl : saved);
+  URL_EXAM = examById(fromUrl) ? examById(fromUrl).id : null;
+  const choice = URL_EXAM || (examById(saved) ? saved : null) || accountExam();
+  CHOOSE = !choice;
+  const exam = setExam(choice);
   if (!CHOOSE) { try { localStorage.setItem(EXAM_KEY, exam.id); } catch {} }
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
+  // The choice is remembered, so keep ?exam= out of the address bar, bookmarks and autocomplete.
+  if (fromUrl !== null) {
+    const url = new URL(location.href);
+    url.searchParams.delete('exam');
+    history.replaceState(history.state, '', url.toString());
+  }
+}
+
+/**
+ * Keeps the account's exam in step: a page opened with ?exam= saves that exam to the account;
+ * otherwise an exam chosen on another device wins, with one reload before any session starts.
+ */
+async function syncExamChoice(user) {
+  if (!remote?.supabase) return;
+  let saved = user.user_metadata?.exam;
+  try { saved = (await remote.supabase.auth.getUser()).data.user?.user_metadata?.exam ?? saved; } catch {}
+  if (!URL_EXAM && examById(saved) && saved !== EXAM.id && !state.session && !state.savedSession) {
+    // ?exam= makes the next load settle on that exam (it wins and is saved here), so this runs once.
+    location.replace(`${location.pathname}?exam=${encodeURIComponent(saved)}${location.hash}`);
+    return;
+  }
+  if (saved === EXAM.id || CHOOSE) return;
+  try { await remote.supabase.auth.updateUser({ data: { exam: EXAM.id } }); } catch {}
 }
 
 const mine = (record) => examOf(record) === EXAM.id;
@@ -104,7 +144,9 @@ const state = {
   hideMigration: false,
   allowLeave: false,
   /** Option picked on the landing's sample question, kept across redraws. */
-  demoPick: null
+  demoPick: null,
+  /** The chosen exam's sample for the landing (data/index/samples/<exam>.json); CISM's is built in. */
+  demoSample: null
 };
 
 let memoryKey = GUEST_KEY;
@@ -316,7 +358,7 @@ function render() {
   else if (route === 'account') body = viewAccount(data);
   else if (route === 'feedback') body = viewFeedback(data);
   else {
-    body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts);
+    body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts, state.demoSample);
     landing = CHOOSE ? 'first' : 'again';
   }
   // Until the bank and sign-in have loaded, only the landing page (which needs neither) is drawn.
@@ -593,6 +635,7 @@ async function adopt(session) {
 
 async function doAdopt(user) {
   state.user = user;
+  void syncExamChoice(user);
   loadDailyEmail();
   memoryKey = userKey(user.id);
   const local = loadStore(localStorage, memoryKey);
@@ -800,9 +843,7 @@ function showDemoAnswer(demo, picked) {
     else if (i === picked) opt.classList.add('is-wrong');
   });
   const why = demo.querySelector('.demo-why');
-  why.querySelector('.demo-verdict').textContent = picked === answer
-    ? 'Correct. Assess first, then choose controls.'
-    : `Not quite. The best answer is ${'ABCD'[answer]}: assess the gap first.`;
+  why.querySelector('.demo-verdict').textContent = picked === answer ? demo.dataset.right : demo.dataset.wrong;
   why.hidden = false;
 }
 
@@ -1281,10 +1322,16 @@ async function loadProviders() {
 }
 
 async function loadCounts() {
+  const sample = !CHOOSE && EXAM.id !== 'cism'
+    ? fetch(`data/index/samples/${EXAM.id}.json`).then((res) => (res.ok ? res.json() : null)).catch(() => null)
+    : null;
   try {
     const res = await fetch('data/index/counts.json', { cache: 'no-cache' });
     if (res.ok) state.examCounts = await res.json();
   } catch {}
+  const loaded = await sample;
+  // Never swap the question under someone who has already answered it.
+  if (loaded?.options?.length && state.demoPick == null) state.demoSample = loaded;
   render();
 }
 
