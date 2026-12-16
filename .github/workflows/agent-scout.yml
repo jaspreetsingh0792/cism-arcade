@@ -12,24 +12,52 @@ permissions:
   issues: write
   id-token: write
 
+concurrency: thread-scout
+
 jobs:
   scout:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure the review queue label exists
+      - name: Check the review queue
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh label list --limit 1000 --json name --jq '.[].name' | grep -Fxq marketing-queue; then
             gh label create marketing-queue --color 2457d6
           fi
-      - uses: anthropics/claude-code-action@v1
+          title="Thread drafts $(date -u +%F)"
+          gh issue list --label marketing-queue --state all --limit 30 --json body,title > scout-history.json
+          exists=$(jq --arg title "$title" 'any(.[]; .title == $title)' scout-history.json)
+          echo "exists=$exists" >> "$GITHUB_OUTPUT"
+          echo "TITLE=$title" >> "$GITHUB_ENV"
+          test ! -e scout-draft.md
+      - if: steps.queue.outputs.exists == 'false'
+        uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Draft only; never post, comment or sign in anywhere outside this repository.
+            You are the SecurityCertPrep thread scout. Read agents/README.md, then follow agents/scout.md exactly. Today’s issue is ${{ env.TITLE }}. Write its body to scout-draft.md only. Never sign in, post or create issues yourself.
           claude_args: |
             --permission-mode default
-            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Bash(date:*),Bash(ls:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*)"
+            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Write(./scout-draft.md)"
+      - name: Create and verify the review issue
+        if: steps.queue.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f scout-draft.md && test ! -L scout-draft.md || exit 1
+          grep -q '[^[:space:]]' scout-draft.md || { echo "Missing draft content"; exit 1; }
+          if grep -Eiq '@|reddit[.]com|redd[.]it' scout-draft.md; then
+            echo "Draft contains a mention, address or paused source"
+            exit 1
+          fi
+          url=$(gh issue create --label marketing-queue --title "$TITLE" --body-file scout-draft.md)
+          gh issue view "$url" --json title,labels,body > "$RUNNER_TEMP/created.json"
+          jq -e --arg title "$TITLE" --rawfile draft scout-draft.md '
+            .title == $title and any(.labels[]; .name == "marketing-queue") and
+            (.body | rtrimstr("\n")) == ($draft | rtrimstr("\n"))
+          ' "$RUNNER_TEMP/created.json" >/dev/null
+          echo "Review drafts at $url" >> "$GITHUB_STEP_SUMMARY"
