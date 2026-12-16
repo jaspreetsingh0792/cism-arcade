@@ -13,11 +13,6 @@
       "id": "d1-043"
     },
     {
-      "check": "explanation-copies-answer",
-      "file": "data/questions.json",
-      "id": "d1-090"
-    },
-    {
       "check": "near-duplicate",
       "file": "data/exams/aaism.json",
       "id": "aaism-d2-g0060",
