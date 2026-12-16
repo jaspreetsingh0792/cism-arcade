@@ -40,3 +40,6 @@ test-results/
 /daily/confirm.html
 /daily/unsubscribe.html
 /daily/*/
+/.seo-audit/
+/page-lastmod.json
+/about/

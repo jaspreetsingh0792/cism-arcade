@@ -306,6 +306,16 @@ export function examById(id) {
   return EXAMS.find((exam) => exam.id === String(id || '').toLowerCase()) || null;
 }
 
+/**
+ * A domain chosen on a public page (?exam=<id>&domain=<n>): the domain number of that exam, or null.
+ * Only a plain number that is one of that exam's own domains is accepted; anything else is ignored.
+ */
+export function entryDomain(exam, value) {
+  if (!exam || typeof value !== 'string' || !/^[1-9]$/.test(value)) return null;
+  const id = Number(value);
+  return exam.domains.some((d) => d.id === id) ? id : null;
+}
+
 /** Make an exam the active one. Unknown ids fall back to CISM. Returns the exam. */
 export function setExam(id) {
   EXAM = examById(id) || EXAMS[0];

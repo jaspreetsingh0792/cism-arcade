@@ -6,7 +6,7 @@ import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
 import { dayKey, esc } from './format.js';
-import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
+import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, examById, examOf, setExam } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
@@ -60,6 +60,10 @@ let CHOOSE = false;
 /** Set when this page was opened with ?exam= (a link or an exam switch): the account then follows it. */
 let URL_EXAM = null;
 
+/** Domain offered on Practice after a public domain page linked here (?exam=<id>&domain=<n>). Kept for this tab only. */
+let ENTRY_DOMAIN = null;
+const entryKey = (id) => `cism.entryDomain.${id}`;
+
 /** The exam saved on the signed-in account, read from the stored session without a network call. */
 function accountExam() {
   try {
@@ -74,7 +78,8 @@ function accountExam() {
 
 /** The exam comes from ?exam= in the URL, else the last one used here, else the signed-in account. */
 function pickExam() {
-  const fromUrl = new URLSearchParams(location.search).get('exam');
+  const params = new URLSearchParams(location.search);
+  const fromUrl = params.get('exam');
   let saved = null;
   try { saved = localStorage.getItem(EXAM_KEY); } catch {}
   URL_EXAM = examById(fromUrl) ? examById(fromUrl).id : null;
@@ -83,10 +88,18 @@ function pickExam() {
   const exam = setExam(choice);
   if (!CHOOSE) { try { localStorage.setItem(EXAM_KEY, exam.id); } catch {} }
   LIVE = exam.id === 'cism' ? 'cism.liveSession' : `cism.liveSession.${exam.id}`;
-  // The choice is remembered, so keep ?exam= out of the address bar, bookmarks and autocomplete.
-  if (fromUrl !== null) {
+  // A domain only counts with an explicit ?exam= for the same exam, so it can never land on another exam.
+  const fromDomain = URL_EXAM ? entryDomain(exam, params.get('domain')) : null;
+  try {
+    if (fromDomain) sessionStorage.setItem(entryKey(exam.id), String(fromDomain));
+    else if (URL_EXAM) sessionStorage.removeItem(entryKey(exam.id));
+    ENTRY_DOMAIN = entryDomain(exam, sessionStorage.getItem(entryKey(exam.id)));
+  } catch { ENTRY_DOMAIN = fromDomain; }
+  // The choice is remembered, so keep ?exam= and ?domain= out of the address bar, bookmarks and autocomplete.
+  if (fromUrl !== null || params.has('domain')) {
     const url = new URL(location.href);
     url.searchParams.delete('exam');
+    url.searchParams.delete('domain');
     history.replaceState(history.state, '', url.toString());
   }
 }
@@ -120,6 +133,7 @@ const state = {
   store: emptyStore(),
   session: null,
   savedSession: null,
+  confirmReplace: false,
   notice: '',
   accountMessage: '',
   /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
@@ -291,6 +305,13 @@ function mockLive() {
   return Boolean(state.session && state.session.mode === 'mock' && state.session.phase !== 'summary');
 }
 
+/** The unfinished session a new start would replace: the open one, or the one saved for later. */
+function unfinishedSession() {
+  if (state.session && !state.session.finishedAt) return { label: state.session.label, decision: 'resume' };
+  const decision = state.savedSession ? savedDecision() : 'drop';
+  return decision === 'drop' ? null : { label: state.savedSession.label, decision };
+}
+
 function saveLive() {
   if (!state.session || state.session.phase === 'summary') {
     sessionStorage.removeItem(LIVE);
@@ -368,6 +389,8 @@ function model() {
     resume: state.savedSession && !state.session ? { label: state.savedSession.label, decision: savedDecision() } : null,
     today,
     drillDomain: state.drillDomain,
+    replace: state.confirmReplace ? unfinishedSession() : null,
+    entryDomain: ENTRY_DOMAIN && domainById(ENTRY_DOMAIN) ? { ...domainById(ENTRY_DOMAIN), count: catalog(state.includePrivate).filter((q) => q.domain === ENTRY_DOMAIN).length } : null,
     drillTopic: state.drillTopic,
     topicsForDrill: drillTopics,
     pool: drillPool.length,
@@ -477,7 +500,8 @@ function render() {
   // Loading the bank after the first tap redraws the landing; keep a sample answer already given.
   const demo = landing && state.demoPick != null && root.querySelector('.demo');
   if (demo) showDemoAnswer(demo, state.demoPick);
-  trackView(EXAM.id, landing ? 'home' : route);
+  // Before an exam is chosen the app falls back to CISM; count that landing as no exam, not as CISM demand.
+  trackView(landing && CHOOSE ? 'none' : EXAM.id, landing ? 'home' : route);
   armTimer();
 }
 
@@ -590,6 +614,17 @@ function withMeta(session, kind = session.mode) {
   return { ...session, meta: { exam: EXAM.id, kind, paid: PAID_KINDS.has(kind), owner: state.user?.id || null } };
 }
 
+function clearEntryDomain() {
+  ENTRY_DOMAIN = null;
+  try { sessionStorage.removeItem(entryKey(EXAM.id)); } catch {}
+}
+
+/** Every new session starts here: one session-start event, then the session opens. Resuming does not count. */
+function startSession(session, kind, domain = null) {
+  trackEvent('session-start', { exam: EXAM.id, kind, ...(domain ? { domain } : {}) });
+  openSession(session);
+}
+
 function openSession(session) {
   state.session = withMeta(session);
   state.savedSession = null;
@@ -619,20 +654,21 @@ function begin(mode, extra = {}) {
     render();
     return;
   }
+  const domainName = extra.domain ? domainById(extra.domain)?.name : '';
   const labels = {
-    practice: extra.topic ? `Practice · ${extra.topic}` : (extra.label || 'Practice'),
+    practice: extra.topic ? `Practice · ${extra.topic}` : (extra.label || (domainName ? `Practice · Domain ${extra.domain}: ${domainName}` : 'Practice')),
     drill: extra.label || (extra.topic ? `Drill · ${extra.topic}` : 'Drill'),
     mock: extra.label || 'Mock',
     review: 'Review missed',
     srs: 'Spaced repetition',
     daily: 'Quick practice'
   };
-  openSession(withMeta(createSession({
+  startSession(withMeta(createSession({
     mode,
     questions,
     label: labels[mode] || mode,
     allottedMs: mode === 'mock' ? mockAllottedMs(questions.length) : null
-  }), extra.kind || mode));
+  }), extra.kind || mode), extra.kind || mode, extra.domain ? Number(extra.domain) : null);
 }
 
 function remember(attempt, grade) {
@@ -907,8 +943,25 @@ function onClick(event) {
       return;
     }
     begin('drill', { questions, limit: questions.length, label: 'Focus areas', kind: 'focus' });
+  } else if (act === 'clear-entry') {
+    state.confirmReplace = false;
+    clearEntryDomain();
+    render();
+  } else if (act === 'cancel-replace') {
+    // Only closes the question: the saved session and the domain choice both stay.
+    state.confirmReplace = false;
+    render();
   } else if (act === 'start') {
     const mode = button.dataset.mode || 'practice';
+    const entryStart = Boolean(ENTRY_DOMAIN) && Number(button.dataset.domain) === ENTRY_DOMAIN;
+    // A domain link never silently replaces unfinished work: ask first, start only on "Start new practice".
+    if (entryStart && unfinishedSession() && button.dataset.replace !== '1') {
+      state.confirmReplace = true;
+      render();
+      return;
+    }
+    state.confirmReplace = false;
+    if (entryStart) clearEntryDomain();
     begin(mode, {
       topic: button.dataset.topic || '',
       domain: button.dataset.domain || '',
@@ -922,11 +975,12 @@ function onClick(event) {
     const questions = model().goal?.items;
     if (!questions?.length) return render();
     trackEvent('coverage-start', { exam: EXAM.id });
-    openSession(createSession({ mode: 'drill', questions, label: 'Daily coverage' }));
+    startSession(createSession({ mode: 'drill', questions, label: 'Daily coverage' }), 'coverage');
   } else if (act === 'study-plan') {
-    trackEvent('study-plan-start', { exam: EXAM.id });
     const { questions } = model().plan;
-    if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
+    if (!questions.length) return render();
+    trackEvent('study-plan-start', { exam: EXAM.id });
+    startSession(createSession({ mode: 'drill', questions, label: 'My study plan' }), 'study-plan');
   } else if (act === 'start-mock') {
     // The pass and the pool size are checked here too, in case the page is stale.
     readInclude();
@@ -1011,6 +1065,8 @@ function onClick(event) {
       ]
     });
   } else if (act === 'resume') {
+    state.confirmReplace = false;
+    if (state.session && !state.session.finishedAt) { location.hash = '#/session'; return; }
     if (!state.savedSession) return;
     if (tryResume()) openSession(state.session);
     else render();

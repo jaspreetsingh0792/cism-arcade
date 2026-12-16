@@ -36,6 +36,11 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      # Sitemap lastmod follows page content: start from the dates the live site already publishes, so
+      # unchanged pages keep their date. Timeouts, retries and validation are in scripts/lastmod.mjs;
+      # a 404 seeds dates from git, any other failure leaves <lastmod> out with a warning.
+      - name: Fetch the published lastmod dates
+        run: node scripts/fetch-lastmod.mjs
       - run: node scripts/build-pages.mjs
       # Copy the banks into Supabase; the app fetches one question at a time (issue #7).
       # Fails without the secret, so a site that can't serve questions is never deployed.
