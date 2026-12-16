@@ -84,7 +84,12 @@ test('14–16. partial download, network failure and timeout are "unknown", neve
   const down = await fetchManifest('https://x.test/m.json', { today: TODAY, wait: noWait, fetchImpl: async () => { calls++; throw new TypeError('fetch failed'); } });
   assert.deepEqual([down.status, calls], ['unknown', 3], 'bounded retries');
   const slow = await fetchManifest('https://x.test/m.json', { today: TODAY, wait: noWait, retries: 1, timeoutMs: 20,
-    fetchImpl: (url, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason))) });
+    // A hanging request: the held timer stands in for the open socket a real request keeps alive
+    // (AbortSignal.timeout's own timer does not keep Node running), so the timeout is what ends it.
+    fetchImpl: (url, { signal }) => new Promise((resolve, reject) => {
+      const held = setTimeout(() => reject(new Error('the timeout never fired')), 5000);
+      signal.addEventListener('abort', () => { clearTimeout(held); reject(signal.reason); });
+    }) });
   assert.equal(slow.status, 'unknown');
   assert.match(slow.reason, /timed out/);
   const flaky = [response(503, ''), response(200, JSON.stringify(manifestFor(pages, '2026-12-01')))];
