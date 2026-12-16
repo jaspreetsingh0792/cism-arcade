@@ -1,5 +1,6 @@
 import { MIN_ANSWERS } from './analytics.js';
-import { PASS_MONTHS, passPrice } from './premium.js';
+import { CURRENCIES, PASS_MONTHS, passPrice } from './premium.js';
+import { mockAvailability, QUICK_MOCK } from './queue.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
@@ -11,7 +12,7 @@ const NAV = [
   ['home', 'Home'],
   ['practice', 'Practice'],
   ['dashboard', 'Stats'],
-  ['pass', 'Exam pass'],
+  ['pass', 'Exam pass', 'Pass'],
   ['banks', 'Banks'],
   ['account', 'Account'],
   ['feedback', 'Feedback']
@@ -106,10 +107,15 @@ function quietLink(href, title, meta = '') {
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
   const current = route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
-  const nav = NAV.map(([id, label]) => {
+  const nav = NAV.map(([id, label, short]) => {
     const href = `#/${id}`;
     const on = current === id ? ' aria-current="page"' : '';
-    return `<a href="${href}"${on}>${icon(id)}<span>${label}</span></a>`;
+    // A shorter label on narrow screens; the accessible name stays the full label.
+    const text = short
+      ? `<span class="nav-long">${label}</span><span class="nav-short" aria-hidden="true">${short}</span>`
+      : `<span>${label}</span>`;
+    const track = id === 'pass' ? ` data-track="pass-discovery" data-source="menu" data-exam="${EXAM.id}"` : '';
+    return `<a href="${href}"${on}${short ? ` aria-label="${label}"` : ''}${track}>${icon(id)}${text}</a>`;
   }).join('');
   return `
     <nav class="tabbar" aria-label="Main">
@@ -242,8 +248,8 @@ export function viewChooseExam(current, first, counts, sample = null) {
   const options = demo.options.map((text, i) => `<li><button type="button" class="demo-opt" data-act="demo-pick" data-i="${i}"><span class="demo-letter">${letter(i)}</span><span>${esc(text)}</span></button></li>`).join('');
   const features = [
     ['trap', 'Every answer explains the trap', 'Not just the right letter. You see why the tempting wrong answer is wrong, the way the exam writers set it up.'],
-    ['mock', 'Timed mocks at exam pace', 'Practise pacing with fixed-length timed mocks. Adaptive exams can end earlier and vary in difficulty.'],
-    ['stats', 'Readiness by domain', 'Accuracy, pace and coverage for each domain, weighted like the exam, so you study what moves the score.'],
+    ['mock', 'Timed mocks at exam pace', 'Practise pacing with free 25-question timed mocks. Full-length mocks are planned for the optional exam pass. Adaptive exams can end earlier and vary in difficulty.'],
+    ['stats', 'Readiness by domain', 'Accuracy, pace and coverage for each domain are free. Readiness estimates weighted like the exam are planned for the optional exam pass.'],
     ['srs', 'Spaced repetition for misses', 'Questions you get wrong come back at the right moment until they stick.']
   ].map(([id, title, body]) => `<article class="feature reveal">${featureIcon(id)}<h3>${title}</h3><p>${body}</p></article>`).join('');
   return `
@@ -251,7 +257,7 @@ export function viewChooseExam(current, first, counts, sample = null) {
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span>Free · No sign-up · ${EXAMS.length} certifications</p>
         <h1>Pass your security exam by learning <em>the trap</em>, not just the answer.</h1>
-        <p class="lede">${totalLabel} original practice questions for ISACA, ISC2 and CompTIA exams. Every answer explains the reasoning and the mistake the exam is waiting for. Timed mocks and a readiness dashboard included.</p>
+        <p class="lede">${totalLabel} original practice questions for ISACA, ISC2 and CompTIA exams. Every answer explains the reasoning and the mistake the exam is waiting for. Free timed quick mocks and progress stats included.</p>
         <div class="hero-actions">
           ${resume
             ? `<a class="btn primary" href="#/practice">Continue ${esc(resume.name)} practice</a><a class="btn ghost" href="daily/${resume.id}/" data-track="home-daily" data-exam="${resume.id}">Today’s 10 ${esc(resume.name)} questions</a><button class="btn ghost" type="button" data-act="scroll" data-to="certs">Switch certification</button>`
@@ -306,7 +312,7 @@ export function viewChooseExam(current, first, counts, sample = null) {
       <ol>
         <li><b>Pick your exam</b><span>Explore practice questions grouped by exam domain and topic.</span></li>
         <li><b>Practise in short sets</b><span>Ten minutes a day, with an explanation after every answer.</span></li>
-        <li><b>Mock when you're ready</b><span>Your readiness estimate tells you when to sit a full timed mock.</span></li>
+        <li><b>Mock when you're ready</b><span>A free 25-question timed mock checks your pace and accuracy.</span></li>
       </ol>
     </section>`;
 }
@@ -346,12 +352,54 @@ export function examDatePanel({ today, examDate, unseen, goal }) {
   </section>`;
 }
 
+/**
+ * What to show for a paid feature: 'open' (pass or dev override), 'checking' (signed-in pass check
+ * still running: no upsell yet), 'error' (check failed: offer a retry) or 'locked' (free).
+ */
+export function gate(model) {
+  if (model.premium || model.access?.premium) return 'open';
+  const status = model.access?.status;
+  if (status === 'loading') return 'checking';
+  if (status === 'error') return 'error';
+  return 'locked';
+}
+
+/** One line for locked analytics: an upsell for free users, nothing definitive while checking. */
+export function passNote(model, text, source) {
+  const g = gate(model);
+  if (g === 'open') return '';
+  if (g === 'checking') return '<p class="meta" role="status">Checking your exam pass…</p>';
+  if (g === 'error') return `<p class="meta">We couldn’t check your exam pass. Free practice still works. <button class="linkish" type="button" data-act="retry-pass">Try again</button></p>`;
+  return `<p class="meta">${text} <a href="#/pass" data-track="pass-discovery" data-source="${source}" data-exam="${EXAM.id}">See the ${esc(EXAM.name)} exam pass</a></p>`;
+}
+
+/** The unfinished-session banner, following the restore policy in premium.js. */
+export function resumeBanner(resume) {
+  if (!resume || resume.decision === 'drop') return '';
+  const label = esc(resume.label || 'session');
+  const discard = '<button class="btn small ghost" type="button" data-act="discard">Discard</button>';
+  if (resume.decision === 'wait') return `<div class="banner"><p role="status">You have an unfinished ${label}. Checking your exam pass before it can resume…</p>${discard}</div>`;
+  if (resume.decision === 'locked') return `<div class="banner"><p>Your unfinished ${label} needs an active ${esc(EXAM.name)} exam pass to resume.</p><a class="btn small" href="#/pass">See the exam pass</a>${discard}</div>`;
+  return `<div class="banner"><p>You have an unfinished ${label}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button>${discard}</div>`;
+}
+
+/** Share of the selected questions answered at least once. */
+function coverageOf(byDomain) {
+  const seen = byDomain.reduce((sum, d) => sum + (d.seen || 0), 0);
+  const available = byDomain.reduce((sum, d) => sum + (d.available || 0), 0);
+  return { seen, available, ratio: available ? seen / available : null };
+}
+
 /** Practice: the chosen exam's start page (actions, readiness, domains, topics). */
 export function viewPractice(model) {
   const stats = model.stats;
   const last = stats.mocks[0];
+  const open = gate(model) === 'open';
+  const cover = coverageOf(stats.byDomain);
   const kpis = [
-    ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? `Answer ${MIN_ANSWERS} different questions per domain` : 'Estimate, not an exam score'],
+    open
+      ? ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? `Answer ${MIN_ANSWERS} different questions per domain` : 'Estimate, not an exam score']
+      : ['Coverage', pctLabel(cover.ratio), cover.available ? `${cover.seen} of ${cover.available} questions seen` : 'No questions yet'],
     ['Accuracy', pctLabel(stats.overall.accuracy), stats.overall.n ? `${stats.overall.correct} of ${stats.overall.n} correct` : 'No attempts yet'],
     ['Answered', String(stats.overall.n), `${stats.todayCount} today`],
     ['Streak', `${stats.streak.current} day${stats.streak.current === 1 ? '' : 's'}`, `Longest ${stats.streak.longest}`],
@@ -371,7 +419,9 @@ export function viewPractice(model) {
       <h3>${esc(domain.name)}</h3>
       <dl class="dc-stats">
         <div><dt>Accuracy</dt><dd>${pctLabel(domain.accuracy)}</dd></div>
-        <div><dt>Estimate</dt><dd>${domain.estimate == null ? '—' : domain.estimate}</dd></div>
+        ${open
+          ? `<div><dt>Estimate</dt><dd>${domain.estimate == null ? '—' : domain.estimate}</dd></div>`
+          : `<div><dt>Coverage</dt><dd>${available ? `${coverage}%` : '—'}</dd></div>`}
         <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
       </dl>
       <div class="dc-cover">
@@ -412,7 +462,7 @@ export function viewPractice(model) {
         <a class="btn ghost" href="#/home">Switch certification</a>
       </div>
     </section>
-    ${model.resume ? `<div class="banner"><p>You have an unfinished ${esc(model.resume)}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button><button class="btn small ghost" type="button" data-act="discard">Discard</button></div>` : ''}
+    ${resumeBanner(model.resume)}
     ${model.questionCount ? '' : `<div class="banner"><p>No ${EXAM.name} questions to practise yet. Import a bank of original questions you have the rights to use.</p><a class="btn small primary" href="#/banks">Import a bank</a></div>`}
     ${model.plan?.questions.length ? `<div class="banner">
       <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>
@@ -424,6 +474,7 @@ export function viewPractice(model) {
       <div class="head-row"><h2>Exam domains</h2><span class="meta">Share of the ${EXAM.name} exam · ${esc(EXAM.outlineNote)}</span></div>
       <div class="mix" role="img" aria-label="Exam mix: ${mixLabel}">${mix}</div>
       <div class="domain-cards">${cards}</div>
+      ${passNote(model, 'Readiness estimates for each domain come with the exam pass.', 'practice-domains')}
     </section>
     <div class="section split-2">
       <section class="panel">
@@ -435,7 +486,7 @@ export function viewPractice(model) {
           ${quietLink('#/daily', 'Quick practice', 'five from your banks')}
           ${quietLink('#/drill', 'Filter a drill by domain')}
           ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
-          ${model.premium ? '' : quietLink('#/pass', `${esc(EXAM.name)} exam pass`, 'full mocks and readiness, coming soon')}
+          ${gate(model) === 'locked' ? `<a class="row-link" href="#/pass" data-track="pass-discovery" data-source="practice" data-exam="${EXAM.id}"><span>${esc(EXAM.name)} exam pass</span><span class="meta">full mocks and readiness, coming soon</span></a>` : ''}
         </div>
         ${model.daily ? `<p class="meta">Published daily quiz: ${model.daily.streak} day streak · ${model.daily.points} pts · ${model.daily.completed} days logged here.</p>` : ''}
       </section>
@@ -447,29 +498,34 @@ export function viewPractice(model) {
 }
 
 export function viewMock(model) {
-  const full = Math.min(EXAM.questions, model.questionCount);
+  const g = gate(model);
+  const sizes = { pool: model.questionCount, unseen: model.unseen, examQuestions: EXAM.questions };
+  const [quick, full, unseen, unseenFull] = ['quick', 'full', 'unseen', 'unseen-full'].map((id) => mockAvailability(id, sizes));
+  const time = (n) => clock(n * SEC_PER_QUESTION * 1000);
+  const start = (a, primary = false) => `<button class="btn${primary ? ' primary' : ''}" type="button" data-act="start-mock" data-preset="${a.preset}"${a.ok ? '' : ' disabled'}>${a.label} <span class="btn-meta">${a.need} questions · ${time(a.need)}</span></button>`;
+  const locked = (a, feature) => `<a class="btn locked" href="#/pass" data-track="paywall-click" data-feature="${feature}" data-exam="${EXAM.id}" aria-label="${a.label}, ${a.need} questions: needs the ${esc(EXAM.name)} exam pass">${a.label} <span class="btn-meta">${a.need} questions · Exam pass</span></a>`;
+  const checking = (a) => `<button class="btn" type="button" disabled>${a.label} <span class="btn-meta">Checking your exam pass…</span></button>`;
+  const paid = (a, feature) => (g === 'open' ? start(a) : g === 'checking' ? checking(a) : locked(a, feature));
+  const pool = model.includePrivate === false ? ' (private banks excluded)' : '';
+  const shortfall = (a) => (a.ok ? '' : `<p class="meta">${a.label} needs ${a.need} questions; ${a.have} ${a.preset.startsWith('unseen') ? 'unseen ' : ''}${a.have === 1 ? 'is' : 'are'} available${pool}.${a.preset === 'quick' && a.have ? ' You can still practise them from <a href="#/practice">Practice</a>.' : ''}</p>`);
   return `
     <section>
       <h1>Mock exam</h1>
       <p class="lede">The real ${EXAM.name} exam is ${EXAM.format}, about ${pace()} a question. ${esc(EXAM.mockNote)} Feedback waits until you submit. You can change an answer before Next. Unanswered questions are marked incorrect if you end or time out.</p>
       <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks (${model.questionCount} questions)</label>
       <div class="stack">
-        <button class="btn primary" type="button" data-act="start-mock" data-preset="quick">Quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
-        ${model.premium
-          ? `<button class="btn" type="button" data-act="start-mock" data-preset="full">Full mock <span class="btn-meta">${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</span></button>`
-          : `<a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Full mock <span class="btn-meta">${full} questions · Exam pass</span></a>`}
+        ${start(quick, true)}
+        ${paid(full, 'full-mock')}
       </div>
+      ${shortfall(quick)}${g === 'open' ? shortfall(full) : ''}
       <h2>Unseen questions</h2>
       <p class="meta">${model.unseen} questions have no recorded attempts. These mocks exclude previous answers and skips. The domain mix may vary as you use the pool.</p>
-      ${model.premium ? `<div class="stack">
-        <button class="btn" type="button" data-act="start-mock" data-preset="unseen" ${model.unseen >= 25 ? '' : 'disabled'}>Unseen quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
-        <button class="btn" type="button" data-act="start-mock" data-preset="unseen-full" ${model.unseen >= EXAM.questions ? '' : 'disabled'}>Unseen full mock <span class="btn-meta">${EXAM.questions} questions · ${clock(EXAM.questions * SEC_PER_QUESTION * 1000)}</span></button>
-      </div>` : `<div class="stack">
-        <a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unseen quick mock <span class="btn-meta">25 questions · Exam pass</span></a>
-        <a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unseen full mock <span class="btn-meta">${EXAM.questions} questions · Exam pass</span></a>
+      <div class="stack">
+        ${paid(unseen, 'unseen-quick')}
+        ${paid(unseenFull, 'unseen-full')}
       </div>
-      <p class="meta">Full-length and unseen mocks are part of the ${esc(EXAM.name)} exam pass. The quick mock stays free. <a href="#/pass">See the exam pass</a></p>`}
-      ${full < EXAM.questions ? `<p class="meta">The full set is shorter than ${EXAM.questions} because your banks have ${model.questionCount} questions. The clock still uses ${pace()} each.</p>` : ''}
+      ${g === 'open' ? shortfall(unseen) + shortfall(unseenFull) : ''}
+      ${passNote(model, `Full-length and unseen mocks are part of the ${esc(EXAM.name)} exam pass. The ${QUICK_MOCK}-question quick mock stays free.`, 'mock')}
     </section>`;
 }
 
@@ -731,6 +787,17 @@ export function confidencePanel(ratings) {
 
 export function viewDashboard(model) {
   const stats = model.stats;
+  const open = gate(model) === 'open';
+  // Free: accuracy, attempts and coverage per domain. Paid: the readiness estimate on top.
+  const freeDomains = stats.byDomain.map((domain) => `
+    <article class="dcard" style="${dstyle(domain)}">
+      <p class="dcard-head"><span class="dot" aria-hidden="true"></span>${esc(domain.short)}<span class="meta">${Math.round(domain.weight * 100)}%</span></p>
+      <dl class="dcard-stats">
+        <div><dt>Accuracy</dt><dd>${pctLabel(domain.accuracy)}</dd></div>
+        <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
+        <div><dt>Seen</dt><dd>${domain.available ? `${domain.seen} of ${domain.available}` : '—'}</dd></div>
+      </dl>
+    </article>`).join('');
   const domains = stats.byDomain.map((domain) => `
     <article class="dcard" style="${dstyle(domain)}">
       <p class="dcard-head"><span class="dot" aria-hidden="true"></span>${esc(domain.short)}<span class="meta">${Math.round(domain.weight * 100)}%</span></p>
@@ -741,7 +808,9 @@ export function viewDashboard(model) {
         <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
       </dl>
     </article>`).join('');
-  const topicRows = stats.byTopic.slice(0, 12).map((topic) => ({
+  // Free: every topic's accuracy, A–Z. Pass: the 12 weakest, ranked (a ranked top 12 would leak the ranking).
+  const topicList = open ? stats.byTopic.slice(0, 12) : stats.byTopic.slice().sort((a, b) => a.topic.localeCompare(b.topic));
+  const topicRows = topicList.map((topic) => ({
     label: topic.topic,
     value: topic.accuracy == null ? 0 : Math.round(topic.accuracy * 100),
     display: `${topic.n ? pctLabel(topic.accuracy) : '—'} · ${topic.n}`,
@@ -786,7 +855,7 @@ export function viewDashboard(model) {
   const timeBar = (ms) => ms == null ? 0 : Math.round((ms / timeMax) * 100);
   return `
     <div class="dash">
-    <section class="panel span2 readiness">
+    ${open ? `<section class="panel span2 readiness">
       <div class="ready-main">
         <p class="meta">${esc(stats.readiness.label)}</p>
         <h1>${stats.readiness.overall == null ? 'Not enough yet' : stats.readiness.overall}</h1>
@@ -794,7 +863,15 @@ export function viewDashboard(model) {
         <p class="meta">Ready domains: ${stats.readiness.domainsPracticed} of ${DOMAINS.length}. Answer ${MIN_ANSWERS} different questions in each. Each domain combines first-attempt accuracy on the latest 30 distinct questions (75%) with coverage (25%). Domains are weighted by the exam outline.</p>
       </div>
       <div class="dgrid">${domains}</div>
-    </section>
+    </section>` : `<section class="panel span2 readiness">
+      <div class="ready-main">
+        <p class="meta">Domain accuracy</p>
+        <h1>${pctLabel(stats.overall.accuracy)}</h1>
+        <p class="caption">${stats.overall.correct} of ${stats.overall.n} correct across ${esc(EXAM.name)} domains.</p>
+        ${passNote(model, 'Readiness estimates, domain labels and the accuracy trend come with the exam pass.', 'stats-domains')}
+      </div>
+      <div class="dgrid">${freeDomains}</div>
+    </section>`}
     ${confidencePanel(stats.ratings)}
     <section class="panel">
       <h2>Time per question</h2>
@@ -810,15 +887,16 @@ export function viewDashboard(model) {
       <div class="head-row"><h2>Questions per day</h2><span class="meta">Last 14 days</span></div>
       ${columns(dayBars)}
       <p class="meta">Streak ${stats.streak.current} · longest ${stats.streak.longest}</p>
-      ${trendChart ? `<h3>Accuracy by day</h3>${trendChart}` : ''}
+      ${open && trendChart ? `<h3>Accuracy by day</h3>${trendChart}` : ''}
     </section>
     <section class="panel">
-      <div class="head-row"><h2>Accuracy by topic</h2><span class="meta">Worst first</span></div>
+      <div class="head-row"><h2>Accuracy by topic</h2><span class="meta">${open ? 'Weakest 12, worst first' : 'A–Z'}</span></div>
       ${topicRows.length ? hbars(topicRows, { max: 100 }) : '<p class="meta">Topics appear after the first attempt.</p>'}
+      ${topicRows.length ? passNote(model, 'Your weakest topics ranked, and most-missed topics, come with the exam pass.', 'stats-topics') : ''}
     </section>
-    ${strong || weak || slow ? `<section class="panel">
-      ${weak ? `<h2>Weaker</h2>${weak}` : ''}
-      ${strong ? `<h2>Stronger</h2>${strong}` : ''}
+    ${(open && (strong || weak)) || slow ? `<section class="panel">
+      ${open && weak ? `<h2>Weaker</h2>${weak}` : ''}
+      ${open && strong ? `<h2>Stronger</h2>${strong}` : ''}
       ${slow ? `<h2>Slowest topics</h2>${slow}` : ''}
     </section>` : ''}
     <section class="panel">
@@ -1019,55 +1097,110 @@ const FEEDBACK_KINDS = [
   ['other', 'Something else']
 ];
 
-/** The Feedback page: anyone can send a message; it goes to the feedback table (migration 008). */
+const CURRENCY_NAMES = { USD: 'US dollars (US$)', INR: 'Indian rupees (₹)', EUR: 'Euros (€)' };
+
+/** Exact expiry in the datetime attribute; the visible text in the reader's locale and time zone. */
+function expiryTime(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return esc(String(iso));
+  let text = date.toISOString();
+  try { text = date.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }); } catch { /* keep ISO */ }
+  return `<time datetime="${date.toISOString()}">${esc(text)}</time>`;
+}
+
+/** The exam pass page: what is free, what the planned pass adds, its price, and the waitlist. */
 export function viewPass(model) {
   const exam = esc(EXAM.name);
-  if (model.pass) {
+  const access = model.access || (model.pass ? { status: 'active', pass: model.pass } : { status: model.user ? 'none' : 'guest' });
+  const notice = `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${esc(EXAM.org)}. ${esc(EXAM.mark)} Readiness figures are study estimates, not a prediction of ${esc(EXAM.scale)}.</p>`;
+  if (access.status === 'active' && access.pass) {
     return `
     <section>
       <h1>${exam} exam pass</h1>
-      <p class="lede">Your pass is active until ${esc(String(model.pass.expires_at).slice(0, 10))}. Full mocks, unseen mocks and readiness analytics are unlocked.</p>
-      <div class="stack"><a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a></div>
+      <p class="pass-active"><span class="badge">✓ Active</span> Your ${exam} exam pass is active until ${expiryTime(access.pass.expires_at)} (your time zone).</p>
+      <p class="meta">Full-length mocks, unseen mocks and full analytics are unlocked for ${exam}. Access ends at the time shown.</p>
+      <div class="stack"><a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
+      ${notice}
     </section>`;
   }
-  const note = model.waitlist;
-  const message = note === 'joined' || note === 'already'
-    ? `You’re on the waitlist${model.userEmail ? `. We’ll email ${esc(model.userEmail)} when the ${exam} exam pass opens` : ''}.`
-    : note === 'guest'
-      ? `Thanks, we’ve counted your interest. <a href="#/account">Sign in</a> and tap the button again if you want an email when it opens.`
-      : note === 'error' ? 'That didn’t work. Try again in a minute.' : '';
+  if (access.status === 'dev') {
+    return `
+    <section>
+      <h1>${exam} exam pass</h1>
+      <p class="pass-active"><span class="badge">Development override</span> Paid features are unlocked on this computer for testing.</p>
+      <p class="meta">This is the localhost-only <code>cism.premium.dev</code> switch, not a purchase. It has no expiry and does nothing on the live site.</p>
+      ${notice}
+    </section>`;
+  }
+  const currency = CURRENCIES.includes(model.currency) ? model.currency : 'USD';
+  const waitlist = model.waitlist && typeof model.waitlist === 'object' && model.waitlist.exam === EXAM.id ? model.waitlist : { status: '' };
+  const note = waitlist.status;
+  const email = model.userEmail ? esc(model.userEmail) : 'your account email';
+  const messages = {
+    joined: `You’re on the waitlist for the ${exam} exam pass. We’ll email ${email} when it launches.`,
+    already: `You’re already on the waitlist for the ${exam} exam pass. We’ll email ${email} when it launches.`,
+    guest: 'Thanks. To get an email when it launches, <a href="#/account">sign in</a> and join the waitlist. Without an account we can’t email you.',
+    error: 'That didn’t work, so you’re not on the waitlist yet. Check your connection and try again.',
+    limited: 'Too many tries in the last hour, so you’re not on the waitlist yet. Try again later.'
+  };
+  let action;
+  if (access.status === 'loading') {
+    action = '<p class="meta">Checking your exam pass…</p>';
+  } else if (access.status === 'error') {
+    action = `<p class="meta">We couldn’t check whether you have an exam pass. Free practice still works.</p>
+          <button class="btn" type="button" data-act="retry-pass">Try again</button>`;
+  } else {
+    const joined = note === 'joined' || note === 'already';
+    action = `${access.status === 'guest' && !note ? '<p>Interested in the exam pass? Sign in and join the waitlist to receive an email when it launches.</p>' : ''}
+          ${joined ? '' : `<button class="btn primary" type="button" id="join-waitlist" data-act="join-waitlist"${note === 'busy' ? ' disabled aria-disabled="true"' : ''}>${note === 'busy' ? 'Joining…' : 'Join the waitlist'}</button>`}
+          <p class="meta" id="waitlist-status" tabindex="-1" data-announce>${messages[note] || ''}</p>
+          ${access.status === 'none' ? '<p class="meta">Bought a pass already? <button class="linkish" type="button" data-act="refresh-pass">Refresh pass status</button></p>' : ''}`;
+  }
+  const options = CURRENCIES.map((code) => `<option value="${code}"${code === currency ? ' selected' : ''}>${CURRENCY_NAMES[code]}</option>`).join('');
   return `
     <section>
       <p class="eyebrow">Coming soon</p>
       <h1>${exam} exam pass</h1>
-      <p class="lede">Everything you need for exam day, for one payment. Payments aren’t open yet: join the waitlist and we’ll tell you when they are.</p>
+      <p class="lede">Practice stays free. The planned exam pass adds full-length mocks and deeper analytics for one exam. Payments aren’t open yet: join the waitlist and we’ll tell you when they are.</p>
       <div class="split-2 pass-compare">
         <div class="panel">
           <h2>Free, always</h2>
           <ul class="ticks">
             <li>Every practice question with full explanations</li>
             <li>The daily ${DAILY_COUNT}-question quiz</li>
-            <li>Quick 25-question timed mocks</li>
+            <li>Quick ${QUICK_MOCK}-question timed mocks and mock history</li>
             <li>Mistake notebook and spaced repetition</li>
+            <li>Study plan and daily coverage goals</li>
+            <li>Accuracy, answer counts, coverage, streaks and timing</li>
+            <li>Accuracy by domain and by topic, and your weakest domain</li>
           </ul>
         </div>
         <div class="panel pass-panel">
           <h2>Exam pass</h2>
-          <p class="pass-price"><b>${passPrice(EXAM, model.timeZone)}</b> once · ${PASS_MONTHS} months of ${exam} <span class="meta">(planned price)</span></p>
+          <p class="pass-price"><b>${passPrice(EXAM, currency)}</b> for six months</p>
+          <p class="meta">${currency === 'EUR' ? 'Planned one-time price, including VAT. No automatic renewal.' : 'Planned one-time price. No automatic renewal. Any tax will be confirmed before payments open.'}</p>
+          <p class="meta">One exam (${exam}), ${PASS_MONTHS} calendar months of access from purchase.</p>
+          <p class="meta">Payments are not open yet. Joining the waitlist is free.</p>
           <ul class="ticks">
-            <li>Full-length timed mocks at real exam length</li>
-            <li>Unseen mocks that skip questions you’ve already answered</li>
-            <li>Readiness score, domain labels and accuracy trend</li>
-            <li>Most-missed topics and a focus drill</li>
+            <li>Full-length timed mocks at real exam length (${EXAM.questions} questions)</li>
+            <li>Unseen quick and full-length mocks that skip questions you’ve answered</li>
+            <li>Readiness score with estimates and labels for each domain</li>
+            <li>Accuracy trend, your weakest topics ranked, and most-missed topics</li>
+            <li>A personalised focus drill on your weakest areas</li>
           </ul>
-          <button class="btn primary" type="button" data-act="join-waitlist"${note === 'busy' ? ' disabled' : ''}>Join the waitlist</button>
-          <p class="meta" role="status">${message}</p>
+          ${action}
+          <div class="currency-pick">
+            <label for="pass-currency">Currency</label>
+            <select id="pass-currency">${options}</select>
+          </div>
+          <p class="fineprint">Suggested from your time zone. Changing it only changes how the price is shown here.</p>
         </div>
       </div>
-      <p class="meta">No payment is taken on this site yet. Not affiliated with or endorsed by ${esc(EXAM.org)}.</p>
+      ${notice}
     </section>`;
 }
 
+/** The Feedback page: anyone can send a message; it goes to the feedback table (migration 008). */
 export function viewFeedback(model) {
   const state = model.feedback || {};
   if (state.sent) {

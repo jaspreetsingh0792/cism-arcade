@@ -3,6 +3,13 @@ import { EXAM } from './domains.js';
 import { esc, pctLabel } from './format.js';
 import { LABEL_TEXT, MIN_ANSWERS } from './mastery.js';
 
+/** 'open', 'checking', 'error' or 'locked'; the same rule as gate() in views.js. */
+function gateOf(model) {
+  if (model.premium || model.access?.premium) return 'open';
+  const status = model.access?.status;
+  return status === 'loading' ? 'checking' : status === 'error' ? 'error' : 'locked';
+}
+
 function dstyle(domain) {
   return domain?.color ? `--c:${domain.color};--cd:${domain.deep || domain.color}` : '--c:var(--muted);--cd:var(--muted)';
 }
@@ -42,9 +49,6 @@ function detail(progress) {
   return `<div class="progress-detail">
     <h3>Domains</h3>
     <ul class="mastery">${domainRows(progress.domains)}</ul>
-    <h3>Readiness</h3>
-    <p class="readiness-score">${progress.readiness.score == null ? 'Not enough yet' : progress.readiness.score}</p>
-    <p class="meta">${esc(progress.readiness.caveat)} ${esc(EXAM.scoreLine)}</p>
     <h3>Accuracy trend</h3>
     ${trend || `<p class="meta">A line appears after answers on three different days. Each point is your accuracy up to that day, with newer answers counting more.</p>`}
     <h3>Most-missed topics</h3>
@@ -55,18 +59,46 @@ function detail(progress) {
 
 
 /**
- * New block on the existing Stats dashboard. The free Stats view above it is unchanged.
- * Free visitors see an overall score and their weakest domain; the rest is blurred.
+ * Static stand-in for the locked analytics: the same shape as the real panel, with made-up
+ * example values. It never contains the visitor's own numbers; it is inert and hidden from
+ * assistive technology, and the link to the pass sits outside it.
+ */
+const PREVIEW = `<div class="progress-locked" inert aria-hidden="true">
+    <div class="progress-detail">
+      <h3>Domains</h3>
+      <ul class="mastery">
+        <li style="--c:var(--muted);--cd:var(--muted)"><span class="dot"></span><span class="mastery-name">Domain A</span><span class="tag tag-strong">Strong</span><span class="mastery-score">84%</span><span class="meta">24 answers</span></li>
+        <li style="--c:var(--muted);--cd:var(--muted)"><span class="dot"></span><span class="mastery-name">Domain B</span><span class="tag tag-on-track">On track</span><span class="mastery-score">71%</span><span class="meta">18 answers</span></li>
+        <li style="--c:var(--muted);--cd:var(--muted)"><span class="dot"></span><span class="mastery-name">Domain C</span><span class="tag tag-focus">Focus area</span><span class="mastery-score">52%</span><span class="meta">15 answers</span></li>
+      </ul>
+      <h3>Accuracy trend</h3>
+      <p class="meta">Example chart</p>
+      <h3>Most-missed topics</h3>
+      <ul class="missed-topics"><li><span>Example topic</span><strong>3 missed of 7</strong></li></ul>
+    </div>
+  </div><!-- /progress-locked -->`;
+
+/**
+ * "My progress" on the Stats dashboard. Overall score and weakest domain are free.
+ * Domain labels, the trend, most-missed topics and the focus drill come with the exam pass.
  */
 export function progressSection(model) {
   const progress = model.progress;
   if (!progress) return '';
   const exam = esc(EXAM.name);
+  const g = gateOf(model);
+  const remove = '<div class="progress-delete"><button class="btn small ghost danger" type="button" data-act="delete-progress">Delete my progress data</button></div>';
+  const status = g === 'checking'
+    ? '<p class="meta" role="status">Checking your exam pass…</p>'
+    : g === 'error'
+      ? '<p class="meta">We couldn’t check your exam pass. Free stats still work. <button class="btn small" type="button" data-act="retry-pass">Try again</button></p>'
+      : '';
   if (!progress.n) {
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <h2 id="my-progress-title">My progress</h2>
       <p>No ${exam} answers yet. Each one you submit is saved in this browser, and in your account when you are signed in. A domain is labelled only after ${MIN_ANSWERS} distinct answers.</p>
-      ${model.premium ? '' : `<p class="meta">Readiness, domain labels and the accuracy trend come with the ${exam} exam pass. <a href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">See the exam pass</a></p>`}
+      ${g === 'locked' ? `<p class="meta">Readiness, domain labels and the accuracy trend come with the ${exam} exam pass. <a href="#/pass" data-track="pass-discovery" data-source="stats-empty" data-exam="${EXAM.id}">See the exam pass</a></p>` : status}
+      ${remove}
     </section>`;
   }
   const overall = `<div class="kpi">
@@ -74,35 +106,27 @@ export function progressSection(model) {
     <b class="kpi-value">${pctLabel(progress.accuracy)}</b>
     <span class="kpi-sub">${progress.correct} of ${progress.n} correct</span>
   </div>`;
-  if (model.premium) {
-    const ready = progress.readiness.score == null ? '—' : String(progress.readiness.score);
+  const weak = progress.weakest;
+  const weakest = `<div class="kpi">
+      <span class="kpi-label">Weakest domain</span>
+      <b class="kpi-value">${weak ? esc(weak.short) : '—'}</b>
+      <span class="kpi-sub">${weak ? `${pctLabel(weak.accuracy)} · ${weak.n} answer${weak.n === 1 ? '' : 's'}` : 'Answer a domain to see it'}</span>
+    </div>`;
+  if (g === 'open') {
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <div class="head-row"><h2 id="my-progress-title">My progress</h2><span class="meta">${exam} · your answers only</span></div>
       <p class="meta">Recent first attempts count more than older ones. A domain needs ${MIN_ANSWERS} distinct answers before it is labelled Strong, On track, or Focus area.</p>
-      <div class="progress-kpis">${overall}<div class="kpi">
-        <span class="kpi-label">Readiness</span>
-        <b class="kpi-value">${ready}</b>
-        <span class="kpi-sub">${progress.readiness.domainsUsed} of ${progress.readiness.domainsTotal} domains</span>
-      </div></div>
+      <div class="progress-kpis">${overall}${weakest}</div>
       ${detail(progress)}
-      <div class="progress-delete"><button class="btn small ghost danger" type="button" data-act="delete-progress">Delete my progress data</button></div>
+      ${remove}
     </section>`;
   }
-  const weak = progress.weakest;
-  const weakValue = weak ? esc(weak.short) : '—';
-  const weakSub = weak
-    ? `${pctLabel(weak.accuracy)} · ${weak.n} answer${weak.n === 1 ? '' : 's'}`
-    : 'Answer a domain to see it';
   return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
     <div class="head-row"><h2 id="my-progress-title">My progress</h2><span class="meta">${exam} · your answers only</span></div>
-    <p class="meta">Your score and weakest domain are free. Domain labels, readiness, the trend, most-missed topics, and a focus drill are part of full analytics.</p>
-    <div class="progress-kpis">${overall}<div class="kpi">
-      <span class="kpi-label">Weakest domain</span>
-      <b class="kpi-value">${weakValue}</b>
-      <span class="kpi-sub">${weakSub}</span>
-    </div></div>
-    <div class="progress-locked" inert aria-hidden="true">${detail(progress)}</div>
-    <a class="btn primary" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unlock with the exam pass</a>
-    <div class="progress-delete"><button class="btn small ghost danger" type="button" data-act="delete-progress">Delete my progress data</button></div>
+    <p class="meta">Your score and weakest domain are free. Domain labels, the accuracy trend, most-missed topics and a focus drill are part of the ${exam} exam pass.</p>
+    <div class="progress-kpis">${overall}${weakest}</div>
+    ${g === 'locked' ? `${PREVIEW}
+    <a class="btn primary" href="#/pass" data-track="paywall-click" data-feature="analytics" data-exam="${EXAM.id}">Unlock full analytics with the ${exam} exam pass</a>` : status}
+    ${remove}
   </section>`;
 }

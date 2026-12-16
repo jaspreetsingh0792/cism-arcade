@@ -3,11 +3,11 @@ import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami
 import { connect, configured, redirectTo, authReturn, authReturnMessage } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
-import { isPremium, passFor } from './premium.js';
-import { dayKey, esc, uid } from './format.js';
+import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
+import { createAccount } from './account.js';
+import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
-import { parseBankFile } from './import-bank.js';
-import { coverageGoal, buildQueue, mistakeNotebook, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
+import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
   closeMock,
@@ -19,21 +19,16 @@ import {
   selectOption
 } from './session.js';
 import {
-  applyDelta,
   deltaCount,
   emptyStore,
   exportPayload,
   GUEST_KEY,
   guestDelta,
   loadStore,
-  mergeStores,
-  payloadToDelta,
   readDailyStreak,
   saveStore,
   scheduleAttempt,
-  userKey,
   withAttempt,
-  withBank,
   withoutBank,
   withSession
 } from './store.js';
@@ -100,10 +95,12 @@ function pickExam() {
  * Keeps the account's exam in step: a page opened with ?exam= saves that exam to the account;
  * otherwise an exam chosen on another device wins, with one reload before any session starts.
  */
-async function syncExamChoice(user) {
+async function syncExamChoice(user, token) {
   if (!remote?.supabase) return;
   let saved = user.user_metadata?.exam;
   try { saved = (await remote.supabase.auth.getUser()).data.user?.user_metadata?.exam ?? saved; } catch {}
+  // Another sign-in or a sign-out happened meanwhile: this answer is about someone else.
+  if (!account.isCurrent(token)) return;
   if (!URL_EXAM && examById(saved) && saved !== EXAM.id && !state.session && !state.savedSession) {
     // ?exam= makes the next load settle on that exam (it wins and is saved here), so this runs once.
     location.replace(`${location.pathname}?exam=${encodeURIComponent(saved)}${location.hash}`);
@@ -148,13 +145,16 @@ const state = {
   demoPick: null,
   /** The chosen exam's sample for the landing (data/index/samples/<exam>.json); CISM's is built in. */
   demoSample: null,
-  /** Active exam passes from my_entitlements() (migration 011); empty for guests. */
-  entitlements: [],
-  /** Exam pass waitlist button: '', 'busy', 'joined', 'already', 'guest' or 'error'. */
-  waitlist: ''
+  /** Exam passes from my_entitlements() (migration 011): status 'guest' | 'loading' | 'ready' | 'error'. */
+  entitlements: { status: 'guest', rows: [], userId: null },
+  /** Exam pass waitlist button for one exam and account: status '', 'busy', 'joined', 'already', 'guest' or 'error'. */
+  waitlist: { status: '', exam: '', userId: null },
+  /** localStorage key of the current identity's progress (guest or the signed-in user). */
+  memoryKey: GUEST_KEY,
+  /** #/session was opened while a paid session waited for the pass check: open it once the check passes. */
+  pendingResume: false
 };
 
-let memoryKey = GUEST_KEY;
 let remote = null;
 let timer = 0;
 /** Same as index.html's <title>, so the landing keeps it after JS runs. */
@@ -165,11 +165,80 @@ const AUTH_BACK = authReturn(location.href);
 const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
-let adoptPromise = null;
 
 function persist() {
-  saveStore(localStorage, state.store, memoryKey);
-  localStorage.setItem('cism.practice.activeKey', memoryKey);
+  saveStore(localStorage, state.store, state.memoryKey);
+  localStorage.setItem('cism.practice.activeKey', state.memoryKey);
+}
+
+const account = createAccount({
+  state,
+  storage: localStorage,
+  client: () => remote?.supabase || null,
+  pullAll,
+  pushDelta,
+  persist,
+  render: () => render(),
+  exam: () => EXAM.id,
+  examName: () => EXAM.name,
+  remote: { deleteAttemptsRemote, deleteAllRemote, pushBank },
+  cloud,
+  track: trackEvent,
+  onIdentity: (user, token) => {
+    // A session started by another account never continues under this one (its answers would land here).
+    const owner = state.session?.meta?.owner;
+    if (state.session && owner && owner !== (user?.id || null)) {
+      state.session = null;
+      sessionStorage.removeItem(LIVE);
+      if (state.route === 'session') state.route = 'practice';
+    }
+    state.pendingResume = false;
+    if (user) void syncExamChoice(user, token);
+  },
+  onEntitlements: () => {
+    if (!state.pendingResume || currentRoute() !== 'session' || state.session) return;
+    state.pendingResume = false;
+    if (tryResume()) openSession(state.session);
+  }
+});
+
+/** This exam's pass status: guest, loading, error, none, active or dev (see premium.js). */
+function access() {
+  return passStatus(EXAM.id, state.entitlements);
+}
+
+/** One restore policy for saved sessions (Resume, #/session, start-up, reload). Identity must be known first. */
+function savedDecision() {
+  if (!state.savedSession) return 'drop';
+  if (!state.ready) return 'wait';
+  return restoreDecision(state.savedSession, { exam: EXAM.id, userId: state.user?.id || null, access: access(), publicBank: EXAM.publicBank });
+}
+
+/** Takes the saved session for resuming, stamping older ones with what we now know about them. */
+function takeSaved() {
+  const session = state.savedSession;
+  state.savedSession = null;
+  if (session && !session.meta) {
+    const kind = sessionKind(session);
+    session.meta = { exam: EXAM.id, kind, paid: PAID_KINDS.has(kind), owner: state.user?.id || null };
+  }
+  return session;
+}
+
+/** Resumes the saved session if the policy allows; returns whether it did. */
+function tryResume() {
+  const decision = savedDecision();
+  if (decision === 'resume') {
+    state.session = takeSaved();
+    if (state.session.mode === 'mock' && state.session.phase !== 'summary' && remainingMs(state.session) <= 0) endMock();
+    return true;
+  }
+  if (decision === 'wait') state.pendingResume = true;
+  if (decision === 'drop') {
+    state.savedSession = null;
+    sessionStorage.removeItem(LIVE);
+  }
+  return false;
 }
 
 function cloud(task) {
@@ -243,6 +312,16 @@ function loadLive() {
   }
 }
 
+function timeZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
+}
+
+/** access (full status), premium (can use paid features) and pass (the active entitlement row, if any). */
+function passModel() {
+  const status = access();
+  return { access: status, premium: status.premium, pass: status.pass };
+}
+
 function model() {
   const all = catalog(true);
   const active = catalog(state.includePrivate);
@@ -286,7 +365,7 @@ function model() {
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
     daily: readDailyStreak(localStorage, EXAM.id),
-    resume: state.savedSession && !state.session ? state.savedSession.label : '',
+    resume: state.savedSession && !state.session ? { label: state.savedSession.label, decision: savedDecision() } : null,
     today,
     drillDomain: state.drillDomain,
     drillTopic: state.drillTopic,
@@ -313,11 +392,10 @@ function model() {
       now: new Date(),
       exam: EXAM.id
     }),
-    premium: isPremium(EXAM.id, localStorage, state.entitlements),
-    pass: passFor(EXAM.id, state.entitlements),
+    ...passModel(),
     waitlist: state.waitlist,
     userEmail: state.user?.email || '',
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+    currency: chosenCurrency(timeZone())
   };
 }
 
@@ -344,6 +422,10 @@ function render() {
   if (state.loadError) {
     root.innerHTML = `<div class="app"><h1>The question bank didn’t load.</h1><p>${esc(state.loadError)}</p></div>`;
     return;
+  }
+  if (state.ready && state.savedSession && !state.session && savedDecision() === 'drop') {
+    state.savedSession = null;
+    sessionStorage.removeItem(LIVE);
   }
   const data = model();
   const route = state.route;
@@ -387,13 +469,46 @@ function render() {
   document.title = landing ? LANDING_TITLE : `${EXAM.name} practice questions · SecurityCertPrep`;
   if (landing && html === lastLanding) return;
   lastLanding = landing ? html : '';
+  const focus = focusKey(root);
   root.innerHTML = html;
+  restoreFocus(root, focus);
+  announce(root);
   if (landing) armReveal();
   // Loading the bank after the first tap redraws the landing; keep a sample answer already given.
   const demo = landing && state.demoPick != null && root.querySelector('.demo');
   if (demo) showDemoAnswer(demo, state.demoPick);
   trackView(EXAM.id, landing ? 'home' : route);
   armTimer();
+}
+
+/** Which control had focus, so a redraw can put focus back on the same control. */
+function focusKey(root) {
+  const el = document.activeElement;
+  if (!el || el === document.body || !root.contains(el)) return null;
+  if (el.id) return { selector: `#${CSS.escape(el.id)}` };
+  if (!el.dataset?.act) return null;
+  let selector = `[data-act="${CSS.escape(el.dataset.act)}"]`;
+  for (const key of ['preset', 'mode', 'i', 'choice', 'domain', 'topic']) {
+    if (el.dataset[key] != null) selector += `[data-${key}="${CSS.escape(el.dataset[key])}"]`;
+  }
+  return { selector };
+}
+
+function restoreFocus(root, key) {
+  if (!key) return;
+  // The button may be gone (the waitlist confirmation replaces it): move focus to its status instead.
+  const el = root.querySelector(key.selector) || (key.selector === '#join-waitlist' ? root.querySelector('#waitlist-status') : null);
+  el?.focus({ preventScroll: true });
+}
+
+/** Status text the page marks with data-announce goes to the persistent live region in index.html. */
+let lastAnnounced = '';
+function announce(root) {
+  const live = document.getElementById('live');
+  const text = root.querySelector('[data-announce]')?.textContent.trim() || '';
+  if (!live || text === lastAnnounced) return;
+  lastAnnounced = text;
+  live.textContent = text;
 }
 
 /** Public questions arrive one at a time from Supabase get_question(); the browser never has the whole bank. */
@@ -469,8 +584,14 @@ function readInclude() {
   if (box) state.includePrivate = box.checked;
 }
 
+/** Sessions carry what the restore policy needs: exam, kind (preset), whether it is paid, and the account. */
+function withMeta(session, kind = session.mode) {
+  if (session.meta) return session;
+  return { ...session, meta: { exam: EXAM.id, kind, paid: PAID_KINDS.has(kind), owner: state.user?.id || null } };
+}
+
 function openSession(session) {
-  state.session = session;
+  state.session = withMeta(session);
   state.savedSession = null;
   state.notice = '';
   state.questionError = '';
@@ -506,12 +627,12 @@ function begin(mode, extra = {}) {
     srs: 'Spaced repetition',
     daily: 'Quick practice'
   };
-  openSession(createSession({
+  openSession(withMeta(createSession({
     mode,
     questions,
     label: labels[mode] || mode,
     allottedMs: mode === 'mock' ? mockAllottedMs(questions.length) : null
-  }));
+  }), extra.kind || mode));
 }
 
 function remember(attempt, grade) {
@@ -601,120 +722,9 @@ function ask(dialog) {
   render();
 }
 
-async function migrateGuest() {
-  const delta = migrationDelta();
-  if (!delta || !state.user) return;
+function migrateGuest() {
   const clearBox = document.getElementById('clear-guest');
-  const shouldClear = Boolean(clearBox && clearBox.checked);
-  try {
-    if (remote?.supabase) await pushDelta(remote.supabase, delta, state.user.id);
-    state.store = applyDelta(state.store, delta);
-    persist();
-    if (shouldClear) saveStore(localStorage, { ...emptyStore(), migratedTo: state.user.id }, GUEST_KEY);
-    state.notice = 'Guest progress is saved to your account.';
-    state.hideMigration = true;
-    state.accountMessage = '';
-  } catch (error) {
-    state.accountMessage = error.message;
-  }
-  render();
-}
-
-async function adopt(session) {
-  const user = session?.user || null;
-  if (!user) {
-    if (!state.user) return;
-    state.user = null;
-    state.hideMigration = false;
-    state.dailyEmail = null;
-    state.entitlements = [];
-    memoryKey = GUEST_KEY;
-    state.store = loadStore(localStorage, memoryKey);
-    render();
-    return;
-  }
-  if (state.user?.id === user.id) {
-    state.user = user;
-    return;
-  }
-  if (adoptPromise) return adoptPromise;
-  adoptPromise = doAdopt(user).finally(() => {
-    adoptPromise = null;
-  });
-  return adoptPromise;
-}
-
-async function doAdopt(user) {
-  state.user = user;
-  void syncExamChoice(user);
-  loadDailyEmail();
-  void loadEntitlements();
-  memoryKey = userKey(user.id);
-  const local = loadStore(localStorage, memoryKey);
-  state.syncing = true;
-  render();
-  try {
-    const remoteStore = await pullAll(remote.supabase);
-    const extra = guestDelta(local, remoteStore);
-    state.store = mergeStores(remoteStore, local);
-    persist();
-    if (deltaCount(extra)) await pushDelta(remote.supabase, extra, user.id);
-    state.accountMessage = '';
-  } catch (error) {
-    state.store = loadStore(localStorage, memoryKey);
-    state.accountMessage = isMissingRelation(error)
-      ? 'Signed in. Answer history stays in this browser until the attempts table exists.'
-      : error.message;
-  } finally {
-    state.syncing = false;
-    render();
-  }
-}
-
-// Exam passes (supabase/migrations/011_exam_pass.sql). Until 011 runs the call fails and nobody has a pass.
-async function loadEntitlements() {
-  if (!remote?.supabase || !state.user) return;
-  const { data, error } = await remote.supabase.rpc('my_entitlements');
-  state.entitlements = error || !Array.isArray(data) ? [] : data;
-  render();
-}
-
-/** Counts every click in Umami; signed-in people are also added to pass_waitlist so we can email them. */
-async function joinWaitlist() {
-  if (state.waitlist === 'busy') return;
-  trackEvent('pass-waitlist', { exam: EXAM.id, signedIn: Boolean(state.user) });
-  if (!remote?.supabase || !state.user) {
-    state.waitlist = 'guest';
-    render();
-    return;
-  }
-  state.waitlist = 'busy';
-  render();
-  const { data, error } = await remote.supabase.rpc('join_pass_waitlist', { p_exam: EXAM.id });
-  state.waitlist = error ? 'error' : (data === 'already' ? 'already' : 'joined');
-  render();
-}
-
-// The daily email switch on the Account page (supabase/migrations/006_account_daily_email.sql).
-// If the functions are not there yet the panel stays hidden.
-async function loadDailyEmail() {
-  if (!remote?.supabase || !state.user) return;
-  const { data, error } = await remote.supabase.rpc('my_daily_email');
-  state.dailyEmail = error || !Array.isArray(data) ? null : data;
-  render();
-}
-
-async function setDailyEmail(on) {
-  if (!remote?.supabase || !state.user) return;
-  const before = state.dailyEmail;
-  state.dailyEmail = 'busy';
-  render();
-  const { data, error } = await remote.supabase.rpc('set_my_daily_email', { p_exam: EXAM.id, p_on: on });
-  state.dailyEmail = error || !Array.isArray(data) ? before : data;
-  state.accountMessage = error
-    ? 'Could not change the daily email. Try again in a minute.'
-    : on ? `Daily ${EXAM.name} email is on. The first question arrives at 07:00 Amsterdam time.` : `Daily ${EXAM.name} email is off.`;
-  render();
+  return account.migrateGuest(Boolean(clearBox && clearBox.checked));
 }
 
 // The Feedback page (supabase/migrations/008_feedback.sql). Guests can send it too.
@@ -792,61 +802,11 @@ function download(filename, value) {
   URL.revokeObjectURL(url);
 }
 
-async function onFile(input) {
+function onFile(input) {
   const file = input.files && input.files[0];
   input.value = '';
-  if (!file) return;
-  if (file.size > 2 * 1024 * 1024) {
-    state.importErrors = ['That file is larger than 2 MB.'];
-    render();
-    return;
-  }
-  const text = await file.text();
-  if (input.dataset.act === 'restore') {
-    let payload;
-    try {
-      payload = JSON.parse(text);
-    } catch {
-      state.importErrors = ['That file is not valid JSON.'];
-      render();
-      return;
-    }
-    const parsed = payloadToDelta(payload);
-    if (parsed.error) {
-      state.importErrors = [parsed.error];
-      render();
-      return;
-    }
-    state.store = applyDelta(state.store, parsed.delta);
-    persist();
-    state.importErrors = [];
-    state.notice = 'Export merged into this profile.';
-    cloud(async (supabase, userId) => pushDelta(supabase, parsed.delta, userId));
-    render();
-    return;
-  }
-  const parsed = parseBankFile(file.name, text);
-  const nameInput = document.getElementById('bank-name');
-  if (parsed.errors.length || !parsed.questions.length) {
-    state.importErrors = parsed.errors.length ? parsed.errors : ['No questions found in that file.'];
-    render();
-    return;
-  }
-  const id = uid();
-  const bank = {
-    id,
-    name: (nameInput && nameInput.value.trim()) || parsed.name || 'Imported bank',
-    exam: EXAM.id,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    questions: parsed.questions.map((question) => ({ ...question, bank: id }))
-  };
-  state.store = withBank(state.store, bank);
-  persist();
-  state.importErrors = [];
-  state.notice = `Imported “${bank.name}” (${bank.questions.length}). It stays private to you.`;
-  cloud(async (supabase, userId) => pushBank(supabase, bank, userId));
-  render();
+  const bankName = document.getElementById('bank-name')?.value.trim() || '';
+  return account.importFile(file, input.dataset.act, bankName);
 }
 
 function leaveTo(href) {
@@ -885,7 +845,11 @@ function showDemoAnswer(demo, picked) {
 
 function onClick(event) {
   const link = event.target.closest('a[href]');
-  if (link?.dataset.track) trackEvent(link.dataset.track, link.dataset.exam ? { exam: link.dataset.exam } : undefined);
+  if (link?.dataset.track && !(mockLive() && !state.dialog)) {
+    // Only fixed attributes from our own markup; umami.js drops anything else.
+    const { exam, feature, source } = link.dataset;
+    trackEvent(link.dataset.track, { exam, feature, source });
+  }
   if (link && mockLive() && !state.dialog) {
     const href = link.getAttribute('href') || '';
     if (href.startsWith('#') || href.includes('daily/')) {
@@ -917,7 +881,9 @@ function onClick(event) {
     showDemoAnswer(demo, state.demoPick);
     trackEvent('demo-answer', { correct: state.demoPick === Number(demo.dataset.answer) });
   } else if (act === 'join-waitlist') {
-    void joinWaitlist();
+    void account.joinWaitlist();
+  } else if (act === 'retry-pass' || act === 'refresh-pass') {
+    void account.loadEntitlements();
   } else if (act === 'share-score') {
     void shareScore(button);
   } else if (act === 'pick-exam') {
@@ -930,14 +896,17 @@ function onClick(event) {
       q.bank === button.dataset.bank && String(q.id) === button.dataset.question);
     begin('review', { questions });
   } else if (act === 'focus-practice') {
-    if (!isPremium(EXAM.id, localStorage, state.entitlements)) return;
+    // Checked here, not only by hiding the button.
+    const gate = paidActionGate(access());
+    if (gate === 'pass') location.hash = '#/pass';
+    if (gate) return;
     const questions = focusQuestions(catalog(true), state.store.attempts.filter(mine), model().progress);
     if (!questions.length) {
       state.notice = 'No focus questions yet. Miss one, or answer five in a domain.';
       render();
       return;
     }
-    begin('drill', { questions, limit: questions.length, label: 'Focus areas' });
+    begin('drill', { questions, limit: questions.length, label: 'Focus areas', kind: 'focus' });
   } else if (act === 'start') {
     const mode = button.dataset.mode || 'practice';
     begin(mode, {
@@ -959,21 +928,24 @@ function onClick(event) {
     const { questions } = model().plan;
     if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
   } else if (act === 'start-mock') {
-    if (button.dataset.preset !== 'quick' && !isPremium(EXAM.id, localStorage, state.entitlements)) {
-      location.hash = '#/pass';
-      return;
-    }
+    // The pass and the pool size are checked here too, in case the page is stale.
     readInclude();
+    const preset = button.dataset.preset;
     const pool = catalog(state.includePrivate);
-    if (button.dataset.preset === 'unseen' || button.dataset.preset === 'unseen-full') {
-      const questions = unseenPool(pool, state.store.attempts.filter(mine));
-      const limit = button.dataset.preset === 'unseen' ? 25 : EXAM_QUESTIONS;
-      if (questions.length >= limit) begin('mock', { questions, limit, label: 'Unseen mock' });
+    const unseen = unseenPool(pool, state.store.attempts.filter(mine));
+    const plan = mockAvailability(preset, { pool: pool.length, unseen: unseen.length, examQuestions: EXAM_QUESTIONS });
+    if (!plan) return;
+    if (plan.paid) {
+      const gate = paidActionGate(access());
+      if (gate === 'pass') location.hash = '#/pass';
+      if (gate) return;
+    }
+    if (!plan.ok) {
+      state.notice = `${plan.label} needs ${plan.need} questions; ${plan.have} ${plan.have === 1 ? 'is' : 'are'} available.`;
+      render();
       return;
     }
-    const full = button.dataset.preset === 'full';
-    const count = Math.min(full ? EXAM_QUESTIONS : 25, pool.length);
-    begin('mock', { limit: count, label: full ? 'Full mock' : 'Quick mock' });
+    begin('mock', { questions: preset.startsWith('unseen') ? unseen : undefined, limit: plan.need, label: plan.label, kind: preset });
   } else if (act === 'start-drill') {
     readInclude();
     const domain = document.getElementById('drill-domain')?.value || state.drillDomain;
@@ -1040,12 +1012,8 @@ function onClick(event) {
     });
   } else if (act === 'resume') {
     if (!state.savedSession) return;
-    state.session = state.savedSession;
-    state.savedSession = null;
-    if (state.session.mode === 'mock' && state.session.phase !== 'summary' && remainingMs(state.session) <= 0) {
-      endMock();
-    }
-    openSession(state.session);
+    if (tryResume()) openSession(state.session);
+    else render();
   } else if (act === 'discard') {
     discardSession();
     render();
@@ -1076,9 +1044,9 @@ function onClick(event) {
       cloud(async (supabase) => deleteBankRemote(supabase, dialog.bankId));
       render();
     } else if (dialog.type === 'delete-cloud' && choice === 'yes') {
-      wipeCloud();
+      void account.wipeCloud();
     } else if (dialog.type === 'delete-progress' && choice === 'yes') {
-      void deleteProgress();
+      void account.deleteProgress();
     } else render();
   } else if (act === 'migrate') {
     migrateGuest();
@@ -1129,7 +1097,7 @@ function onClick(event) {
       ]
     });
   } else if (act === 'daily-email') {
-    setDailyEmail(button.dataset.on === '1');
+    void account.setDailyEmail(button.dataset.on === '1');
   } else if (act === 'report-open') {
     const question = state.session && currentQuestion(state.session);
     if (!question) return;
@@ -1144,6 +1112,8 @@ function onClick(event) {
     render();
   } else if (act === 'sign-out') {
     remote?.supabase.auth.signOut();
+    // Clear this account's passes, waitlist and progress now, not when the sign-out event arrives.
+    void account.adopt(null);
   } else if (act === 'oauth') {
     signInWith(button.dataset.provider);
   } else if (act === 'auth-mode') {
@@ -1165,45 +1135,6 @@ async function signInWith(provider) {
   }
 }
 
-async function deleteProgress() {
-  const examId = EXAM.id;
-  let cloudNote = '';
-  if (remote?.supabase && state.user) {
-    try {
-      await deleteAttemptsRemote(remote.supabase, state.user.id, examId);
-      cloudNote = ' and your account';
-    } catch (error) {
-      if (!isMissingRelation(error)) {
-        state.accountMessage = error.message;
-        state.notice = 'Account answer history was not deleted. The copy in this browser is unchanged.';
-        render();
-        return;
-      }
-      cloudNote = '. The account table is not there yet, so nothing was removed in the cloud';
-    }
-  }
-  state.store = {
-    ...state.store,
-    attempts: state.store.attempts.filter((row) => examOf(row) !== examId)
-  };
-  persist();
-  state.notice = `Answer history for ${EXAM.name} was deleted from this browser${cloudNote}.`;
-  render();
-}
-
-async function wipeCloud() {
-  if (!remote?.supabase || !state.user) return;
-  try {
-    await deleteAllRemote(remote.supabase, state.user.id);
-    state.store = emptyStore();
-    persist();
-    state.notice = 'Cloud data deleted.';
-  } catch (error) {
-    state.accountMessage = error.message;
-  }
-  render();
-}
-
 function onChange(event) {
   const target = event.target;
   if (target.name === 'confidence' && state.session?.phase === 'ask') {
@@ -1215,6 +1146,11 @@ function onChange(event) {
     if (mockLive() || !examById(target.value)) return;
     try { localStorage.setItem(EXAM_KEY, target.value); } catch {}
     location.assign(`${location.pathname}?exam=${encodeURIComponent(target.value)}#/practice`);
+    return;
+  }
+  if (target.id === 'pass-currency') {
+    saveCurrency(target.value);
+    render();
     return;
   }
   if (target.id === 'include-private') {
@@ -1328,11 +1264,9 @@ function onHash() {
     return;
   }
   state.allowLeave = false;
-  if (route === 'session' && !state.session) {
-    if (state.savedSession) {
-      state.session = state.savedSession;
-      state.savedSession = null;
-    } else {
+  // Before sign-in has settled, loadRest() decides about #/session once it knows who this is.
+  if (route === 'session' && !state.session && state.ready && !tryResume()) {
+    if (!state.pendingResume) {
       location.hash = '#/practice';
       return;
     }
@@ -1416,8 +1350,8 @@ async function loadRest() {
     state.loadError = error.message || 'The question bank could not be loaded.';
   }
   window.addEventListener('storage', (event) => {
-    if (event.key === memoryKey) {
-      state.store = loadStore(localStorage, memoryKey);
+    if (event.key === state.memoryKey) {
+      state.store = loadStore(localStorage, state.memoryKey);
       render();
     }
   });
@@ -1440,9 +1374,9 @@ async function loadRest() {
           state.recovery = true;
           location.hash = '#/account';
         }
-        void adopt(session);
+        void account.adopt(session);
       });
-      if (data.session) await adopt(data.session);
+      if (data.session) await account.adopt(data.session);
       if (AUTH_BACK) {
         history.replaceState(null, '', new URL('#/account', AUTH_BACK.clean).toString());
         if (data.session) state.accountMessage = state.recovery ? '' : 'You are signed in.';
@@ -1457,14 +1391,9 @@ async function loadRest() {
     state.accountMessage = 'Sign-in is configured, but the auth library did not load. Guest mode still works.';
   }
   const route = currentRoute();
-  if (route === 'session') {
-    if (state.savedSession) {
-      state.session = state.savedSession;
-      state.savedSession = null;
-    } else state.route = 'practice';
-  }
-  state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
   state.ready = true;
+  if (route === 'session' && !state.session) tryResume();
+  state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
   render();
 }
 

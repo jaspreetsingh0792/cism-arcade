@@ -838,7 +838,7 @@ function llmsTxt() {
 
 > Free, unofficial practice questions for ${EXAMS.length} security certifications from ISACA, ISC2 and CompTIA. Every question is original (never exam dumps) and explains the best answer and why the tempting wrong answers are wrong. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA.
 
-The web app at ${SITE}/ offers practice by domain, timed mocks and a readiness dashboard with no sign-up. Progress is stored in the browser.
+The web app at ${SITE}/ offers free practice by domain, 25-question timed mocks and progress stats with no sign-up. Progress is stored in the browser. Full-length mocks and readiness analytics are planned for an optional paid exam pass; payments are not open yet.
 
 ## Exams
 
