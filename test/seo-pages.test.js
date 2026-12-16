@@ -4,6 +4,7 @@ import test from 'node:test';
 import { EXAMS } from '../js/domains.js';
 import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
+import { SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
 const SITE = 'https://securitycertprep.com';
 
@@ -70,8 +71,8 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
     }
     assert.ok(articles >= 2, `${name} indexable topic page has ${articles} questions`);
     const total = Number((html.match(/<p class="lede">(\d+) original/) || [])[1]);
-    // Pages Search Console already shows (RANKING_URLS) stay in the sitemap below the size threshold.
-    assert.equal(urls.has(url), Number.isNaN(total) || total >= SITEMAP_MIN_QUESTIONS || RANKING_URLS.includes(`/${name}`), `${name} (${total} questions) sitemap entry`);
+    // Pages Search Console already shows (RANKING_URLS) and the sitemap batches are listed below the size threshold.
+    assert.equal(urls.has(url), Number.isNaN(total) || total >= SITEMAP_MIN_QUESTIONS || RANKING_URLS.includes(`/${name}`) || SITEMAP_BATCH_URLS.includes(`/${name}`), `${name} (${total} questions) sitemap entry`);
   }
   const legal = files.get('cism/legal.html');
   assert.equal((legal.match(/<article class="q"/g) || []).length, 3, 'topic pages show 3 sample questions');
