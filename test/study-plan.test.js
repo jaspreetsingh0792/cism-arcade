@@ -52,7 +52,7 @@ test('mixed plans reserve five new items and exclude mastered items until due', 
 test('unseen mocks exclude skipped items and disable short pools', async () => {
   const { viewMock } = await import('../js/views.js');
   assert.equal(unseenPool(questions,[{ ...attempts[0], skipped:true }]).length,14);
-  const html = viewMock({questionCount:200, unseen:30});
+  const html = viewMock({questionCount:200, unseen:30, premium:true});
   assert.match(html,/data-preset="unseen-full" disabled/);
   assert.doesNotMatch(html,/data-preset="unseen" disabled/);
 });

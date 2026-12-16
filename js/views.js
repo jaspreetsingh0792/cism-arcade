@@ -1,4 +1,5 @@
 import { MIN_ANSWERS } from './analytics.js';
+import { PASS_MONTHS, PASS_PRICE } from './premium.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
@@ -101,7 +102,7 @@ function quietLink(href, title, meta = '') {
 }
 
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
-  const current = route === 'session' || route === 'exam' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
+  const current = route === 'session' || route === 'exam' || route === 'pass' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label]) => {
     const href = `#/${id}`;
@@ -432,6 +433,7 @@ export function viewPractice(model) {
           ${quietLink('#/daily', 'Quick practice', 'five from your banks')}
           ${quietLink('#/drill', 'Filter a drill by domain')}
           ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
+          ${model.premium ? '' : quietLink('#/pass', `${esc(EXAM.name)} exam pass`, 'full mocks and readiness, coming soon')}
         </div>
         ${model.daily ? `<p class="meta">Published daily quiz: ${model.daily.streak} day streak · ${model.daily.points} pts · ${model.daily.completed} days logged here.</p>` : ''}
       </section>
@@ -451,14 +453,20 @@ export function viewMock(model) {
       <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks (${model.questionCount} questions)</label>
       <div class="stack">
         <button class="btn primary" type="button" data-act="start-mock" data-preset="quick">Quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
-        <button class="btn" type="button" data-act="start-mock" data-preset="full">Full mock <span class="btn-meta">${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</span></button>
+        ${model.premium
+          ? `<button class="btn" type="button" data-act="start-mock" data-preset="full">Full mock <span class="btn-meta">${full} questions · ${clock(full * SEC_PER_QUESTION * 1000)}</span></button>`
+          : `<a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Full mock <span class="btn-meta">${full} questions · Exam pass</span></a>`}
       </div>
       <h2>Unseen questions</h2>
       <p class="meta">${model.unseen} questions have no recorded attempts. These mocks exclude previous answers and skips. The domain mix may vary as you use the pool.</p>
-      <div class="stack">
+      ${model.premium ? `<div class="stack">
         <button class="btn" type="button" data-act="start-mock" data-preset="unseen" ${model.unseen >= 25 ? '' : 'disabled'}>Unseen quick mock <span class="btn-meta">25 questions · ${clock(25 * SEC_PER_QUESTION * 1000)}</span></button>
         <button class="btn" type="button" data-act="start-mock" data-preset="unseen-full" ${model.unseen >= EXAM.questions ? '' : 'disabled'}>Unseen full mock <span class="btn-meta">${EXAM.questions} questions · ${clock(EXAM.questions * SEC_PER_QUESTION * 1000)}</span></button>
+      </div>` : `<div class="stack">
+        <a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unseen quick mock <span class="btn-meta">25 questions · Exam pass</span></a>
+        <a class="btn locked" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unseen full mock <span class="btn-meta">${EXAM.questions} questions · Exam pass</span></a>
       </div>
+      <p class="meta">Full-length and unseen mocks are part of the ${esc(EXAM.name)} exam pass. The quick mock stays free. <a href="#/pass">See the exam pass</a></p>`}
       ${full < EXAM.questions ? `<p class="meta">The full set is shorter than ${EXAM.questions} because your banks have ${model.questionCount} questions. The clock still uses ${pace()} each.</p>` : ''}
     </section>`;
 }
@@ -1010,6 +1018,54 @@ const FEEDBACK_KINDS = [
 ];
 
 /** The Feedback page: anyone can send a message; it goes to the feedback table (migration 008). */
+export function viewPass(model) {
+  const exam = esc(EXAM.name);
+  if (model.pass) {
+    return `
+    <section>
+      <h1>${exam} exam pass</h1>
+      <p class="lede">Your pass is active until ${esc(String(model.pass.expires_at).slice(0, 10))}. Full mocks, unseen mocks and readiness analytics are unlocked.</p>
+      <div class="stack"><a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a></div>
+    </section>`;
+  }
+  const note = model.waitlist;
+  const message = note === 'joined' || note === 'already'
+    ? `You’re on the waitlist${model.userEmail ? `. We’ll email ${esc(model.userEmail)} when the ${exam} exam pass opens` : ''}.`
+    : note === 'guest'
+      ? `Thanks, we’ve counted your interest. <a href="#/account">Sign in</a> and tap the button again if you want an email when it opens.`
+      : note === 'error' ? 'That didn’t work. Try again in a minute.' : '';
+  return `
+    <section>
+      <p class="eyebrow">Coming soon</p>
+      <h1>${exam} exam pass</h1>
+      <p class="lede">Everything you need for exam day, for one payment. Payments aren’t open yet: join the waitlist and we’ll tell you when they are.</p>
+      <div class="split-2 pass-compare">
+        <div class="panel">
+          <h2>Free, always</h2>
+          <ul class="ticks">
+            <li>Every practice question with full explanations</li>
+            <li>The daily ${DAILY_COUNT}-question quiz</li>
+            <li>Quick 25-question timed mocks</li>
+            <li>Mistake notebook and spaced repetition</li>
+          </ul>
+        </div>
+        <div class="panel pass-panel">
+          <h2>Exam pass</h2>
+          <p class="pass-price"><b>${PASS_PRICE}</b> once · ${PASS_MONTHS} months of ${exam} <span class="meta">(planned price)</span></p>
+          <ul class="ticks">
+            <li>Full-length timed mocks at real exam length</li>
+            <li>Unseen mocks that skip questions you’ve already answered</li>
+            <li>Readiness score, domain labels and accuracy trend</li>
+            <li>Most-missed topics and a focus drill</li>
+          </ul>
+          <button class="btn primary" type="button" data-act="join-waitlist"${note === 'busy' ? ' disabled' : ''}>Join the waitlist</button>
+          <p class="meta" role="status">${message}</p>
+        </div>
+      </div>
+      <p class="meta">No payment is taken on this site yet. Not affiliated with or endorsed by ${esc(EXAM.org)}.</p>
+    </section>`;
+}
+
 export function viewFeedback(model) {
   const state = model.feedback || {};
   if (state.sent) {
