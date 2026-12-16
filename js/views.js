@@ -287,7 +287,7 @@ export function viewChooseExam(current, first, counts) {
     </section>`;
 }
 
-export function examDatePanel({ today, examDate, unseen }) {
+export function examDatePanel({ today, examDate, unseen, goal }) {
   const countdown = examCountdown(today, examDate, unseen);
   const date = countdown ? examDate : '';
   let heading = '';
@@ -296,9 +296,17 @@ export function examDatePanel({ today, examDate, unseen }) {
     const { days, perDay } = countdown;
     heading = days < 0 ? 'Your exam date has passed' : days === 0 ? 'Exam day' :
       `${days} day${days === 1 ? '' : 's'} until ${esc(EXAM.name)}`;
-    if (days > 0) pace = perDay
+    if (days > 0 && !goal) pace = perDay
       ? `To cover the remaining ${unseen} questions before exam day, aim for ${perDay} new question${perDay === 1 ? '' : 's'} a day.`
       : 'You’ve attempted every question in your selected banks. Review your mistakes.';
+    if (goal) {
+      const { done, target, remaining, items } = goal;
+      pace = remaining ? `<strong>${done} of ${target}</strong> first answers today · ${remaining} questions left before exam day.` :
+        'You’ve answered every question in your selected banks. Review your mistakes.';
+      if (target) pace += `<progress aria-label="Daily coverage" max="${target}" value="${Math.min(done,target)}"></progress>`;
+      if (items.length) pace += `<button class="btn small primary" type="button" data-act="coverage-goal">Practise ${items.length} unanswered question${items.length === 1 ? '' : 's'}</button>`;
+      else if (remaining) pace += 'Daily goal reached. Review mistakes or come back tomorrow.';
+    }
   }
   return `<section class="exam-date" aria-label="Exam countdown">
     ${date ? `<div><strong>${heading}</strong> · <time datetime="${date}">${date}</time>${pace ? `<p class="meta">${pace}</p>` : ''}</div>` : ''}
@@ -309,7 +317,7 @@ export function examDatePanel({ today, examDate, unseen }) {
         <button type="submit" class="btn small primary">Save date</button>
         ${date ? '<button type="button" class="btn small ghost" data-act="remove-exam-date">Remove date</button>' : ''}
       </form>
-      <p class="meta">Saved only in this browser for this exam. The pace covers unseen questions in your selected banks.</p>
+      <p class="meta">Saved only in this browser for this exam. The pace covers unanswered questions in your selected banks.</p>
     </details>
   </section>`;
 }
@@ -674,6 +682,18 @@ function viewSummary(session) {
     <section class="section"><h2>Review</h2><div class="list">${review}</div></section>`;
 }
 
+export function confidencePanel(ratings) {
+  if (!ratings?.length) return '';
+  const sure = ratings.find(r => r.value === 'sure');
+  const misses = sure ? sure.n - sure.correct : 0;
+  return `<section class="panel span2">
+    <h2>Confidence and accuracy</h2>
+    <p class="meta">First answers with a confidence rating on this device. Retries don’t change these results.</p>
+    ${ratings.map(r => `<div class="statline"><span>${r.label}</span><strong>${r.correct}/${r.n} · ${pctLabel(r.accuracy)}</strong></div>`).join('')}
+    ${misses ? `<p>You missed ${misses} question${misses === 1 ? '' : 's'} you felt very confident about. Check which assumptions led you there.</p><a class="btn small" href="#/review">Review mistakes</a>` : ''}
+  </section>`;
+}
+
 export function viewDashboard(model) {
   const stats = model.stats;
   const domains = stats.byDomain.map((domain) => `
@@ -740,6 +760,7 @@ export function viewDashboard(model) {
       </div>
       <div class="dgrid">${domains}</div>
     </section>
+    ${confidencePanel(stats.ratings)}
     <section class="panel">
       <h2>Time per question</h2>
       <div class="statline"><span>Accuracy</span><strong>${pctLabel(stats.overall.accuracy)} <span class="meta">· ${stats.overall.correct} of ${stats.overall.n}</span></strong></div>

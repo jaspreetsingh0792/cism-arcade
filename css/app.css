@@ -487,7 +487,7 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .dash .panel h2 + .statline { margin-top: 4px; }
 .ready-main h1 { font-size: 3rem; line-height: 1; margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
 .caption { color: var(--ink); font-weight: 500; max-width: 52ch; }
-.dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-top: 16px; }
 .dcard {
   background: var(--surface-2);
   border-radius: var(--r);
@@ -649,7 +649,7 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 
   .home-head { grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
   .kpis { grid-template-columns: repeat(6, 1fr); }
-  .domain-cards { grid-template-columns: repeat(4, 1fr); }
+  .domain-cards { grid-template-columns: repeat(auto-fit, minmax(218px, 1fr)); }
   /* Five domains (CISA): three cards, then two wider ones, instead of one left alone. */
   .domain-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
   .domain-cards:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
@@ -668,7 +668,7 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .dash > .panel { break-inside: avoid; margin: 0 0 16px; }
   .dash > .span2 { column-span: all; }
   .readiness { display: grid; grid-template-columns: minmax(260px, 1fr) 2.2fr; gap: 24px; align-items: start; }
-  .readiness .dgrid { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+  .readiness .dgrid { margin-top: 0; }
   .ready-main h1 { font-size: 3.5rem; }
   .dialog-back { align-items: center; }
 }
@@ -962,3 +962,4 @@ html.js #app > .crawl { display: none; }
 .exam-date form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .exam-date label { display: grid; gap: 6px; }
 .exam-date input { padding: 8px; border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--input); color: var(--ink); min-height: 44px; }
+.exam-date progress { display: block; width: 100%; height: 12px; margin: 10px 0; accent-color: var(--accent); }
