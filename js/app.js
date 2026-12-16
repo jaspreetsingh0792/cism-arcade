@@ -102,7 +102,9 @@ const state = {
   drillDomain: '',
   drillTopic: '',
   hideMigration: false,
-  allowLeave: false
+  allowLeave: false,
+  /** Option picked on the landing's sample question, kept across redraws. */
+  demoPick: null
 };
 
 let memoryKey = GUEST_KEY;
@@ -335,6 +337,9 @@ function render() {
   lastLanding = landing ? html : '';
   root.innerHTML = html;
   if (landing) armReveal();
+  // Loading the bank after the first tap redraws the landing; keep a sample answer already given.
+  const demo = landing && state.demoPick != null && root.querySelector('.demo');
+  if (demo) showDemoAnswer(demo, state.demoPick);
   trackView(EXAM.id, landing ? 'home' : route);
   armTimer();
 }
@@ -771,6 +776,23 @@ function leaveTo(href) {
   else location.assign(href);
 }
 
+/** Marks the landing's sample question as answered; re-applied after a redraw. */
+function showDemoAnswer(demo, picked) {
+  const answer = Number(demo.dataset.answer);
+  demo.classList.add('answered');
+  demo.querySelectorAll('.demo-opt').forEach((opt) => {
+    const i = Number(opt.dataset.i);
+    opt.disabled = true;
+    if (i === answer) opt.classList.add('is-right');
+    else if (i === picked) opt.classList.add('is-wrong');
+  });
+  const why = demo.querySelector('.demo-why');
+  why.querySelector('.demo-verdict').textContent = picked === answer
+    ? 'Correct. Assess first, then choose controls.'
+    : `Not quite. The best answer is ${'ABCD'[answer]}: assess the gap first.`;
+  why.hidden = false;
+}
+
 function onClick(event) {
   const link = event.target.closest('a[href]');
   if (link?.dataset.track) trackEvent(link.dataset.track, link.dataset.exam ? { exam: link.dataset.exam } : undefined);
@@ -810,21 +832,9 @@ function onClick(event) {
   } else if (act === 'demo-pick') {
     const demo = button.closest('.demo');
     if (!demo || demo.classList.contains('answered')) return;
-    const answer = Number(demo.dataset.answer);
-    const picked = Number(button.dataset.i);
-    demo.classList.add('answered');
-    demo.querySelectorAll('.demo-opt').forEach((opt) => {
-      const i = Number(opt.dataset.i);
-      opt.disabled = true;
-      if (i === answer) opt.classList.add('is-right');
-      else if (i === picked) opt.classList.add('is-wrong');
-    });
-    const why = demo.querySelector('.demo-why');
-    why.querySelector('.demo-verdict').textContent = picked === answer
-      ? 'Correct. Assess first, then choose controls.'
-      : `Not quite. The best answer is ${'ABCD'[answer]}: assess the gap first.`;
-    why.hidden = false;
-    trackEvent('demo-answer', { correct: picked === answer });
+    state.demoPick = Number(button.dataset.i);
+    showDemoAnswer(demo, state.demoPick);
+    trackEvent('demo-answer', { correct: state.demoPick === Number(demo.dataset.answer) });
   } else if (act === 'pick-exam') {
     if (mockLive() || !examById(button.dataset.exam)) return;
     trackEvent('exam-picked', { exam: button.dataset.exam });
