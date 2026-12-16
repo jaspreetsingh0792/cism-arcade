@@ -12,6 +12,7 @@ import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
+import { SITEMAP_BATCH_URLS } from './seo-content/sitemap-batches.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://securitycertprep.com';
@@ -1204,7 +1205,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     { url: '/', source: 'index.html' },
     { url: '/privacy.html', source: 'privacy.html' }
   ];
-  const ranking = new Set(CISM.RANKING_URLS);
+  // Smaller topic pages listed anyway: ones that already rank, and the Search Console batches.
+  const ranking = new Set([...CISM.RANKING_URLS, ...SITEMAP_BATCH_URLS]);
   const totals = { all: 0 };
   for (const exam of EXAMS) {
     const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));

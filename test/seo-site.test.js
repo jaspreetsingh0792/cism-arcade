@@ -4,6 +4,7 @@ import test from 'node:test';
 import { auditFiles, siteFiles, SITE, mainText } from '../scripts/audit-seo.mjs';
 import { build } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
+import { SITEMAP_BATCHES, SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
 const files = siteFiles(build({ previous: null, today: '2026-12-16' }));
 const { summary, pages, byUrl } = auditFiles(files);
@@ -92,6 +93,23 @@ test('pages that already rank keep their URL, stay indexable and are listed in t
     assert.ok(page, `${url} still built`);
     assert.equal(page.type, 'topic');
     assert.ok(page.indexable, url);
+    assert.ok(sitemapLocs.includes(`${SITE}${url}`), `${url} in sitemap`);
+  }
+});
+
+test('sitemap batches list real, indexable topic pages, each once, and the sitemap includes them', () => {
+  assert.equal(new Set(SITEMAP_BATCH_URLS).size, SITEMAP_BATCH_URLS.length, 'no URL in two batches');
+  for (const batch of SITEMAP_BATCHES) {
+    assert.ok(batch.urls.length >= 25 && batch.urls.length <= 50, `batch ${batch.batch} has 25–50 pages`);
+    assert.match(batch.added, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(batch.rule.length > 40, 'the selection rule is written down');
+  }
+  for (const url of SITEMAP_BATCH_URLS) {
+    assert.ok(!RANKING_URLS.includes(url), `${url} is not already a ranking URL`);
+    const page = byUrl.get(url);
+    assert.ok(page, `${url} still built`);
+    assert.equal(page.type, 'topic', url);
+    assert.ok(page.indexable && page.canonicalSelf, `${url} indexable and self-canonical`);
     assert.ok(sitemapLocs.includes(`${SITE}${url}`), `${url} in sitemap`);
   }
 });
