@@ -6,6 +6,7 @@ export const DAILY_KEY = 'cismDaily_v1';
 export function emptyStore() {
   return {
     version: 1,
+    examDates: {},
     attempts: [],
     sessions: [],
     banks: [],
@@ -36,6 +37,7 @@ export function normalizeStore(raw) {
   if (!raw || typeof raw !== 'object') return base;
   return {
     version: 1,
+    examDates: raw.examDates || {},
     attempts: asArray(raw.attempts),
     sessions: asArray(raw.sessions),
     banks: asArray(raw.banks).filter((bank) => bank && bank.id && Array.isArray(bank.questions)),
@@ -119,6 +121,7 @@ export function mergeStores(remote, local) {
   // Confidence stays on this device when the cloud returns the same attempt.
   const ratings = new Map(localStore.attempts.filter(a => a.confidence).map(a => [a.id, a.confidence]));
   return normalizeStore({
+    examDates: localStore.examDates,
     attempts: unionById(remoteStore.attempts, localStore.attempts).map(a =>
       ratings.has(a.id) ? { ...a, confidence: ratings.get(a.id) } : a),
     sessions: unionById(remoteStore.sessions, localStore.sessions),

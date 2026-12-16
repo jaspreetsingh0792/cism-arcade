@@ -34,6 +34,15 @@ export function dayKey(date) {
   return `${y}-${m}-${day}`;
 }
 
+// Both inputs are local calendar dates. UTC arithmetic avoids daylight-saving shifts.
+export function examCountdown(today, date, unseen) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const target = Date.parse(date);
+  if (!Number.isFinite(target) || new Date(target).toISOString().slice(0, 10) !== date) return null;
+  const days = (target - Date.parse(today)) / 86400000;
+  return { days, perDay: days > 0 ? Math.ceil(unseen / days) : 0 };
+}
+
 export function addDays(key, n) {
   const [y, m, d] = key.split('-').map(Number);
   const dt = new Date(y, m - 1, d);

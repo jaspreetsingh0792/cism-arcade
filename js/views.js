@@ -1,7 +1,7 @@
 import { MIN_ANSWERS } from './analytics.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
-import { clock, esc, humanTime, pctLabel } from './format.js';
+import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
@@ -287,6 +287,33 @@ export function viewChooseExam(current, first, counts) {
     </section>`;
 }
 
+export function examDatePanel({ today, examDate, unseen }) {
+  const countdown = examCountdown(today, examDate, unseen);
+  const date = countdown ? examDate : '';
+  let heading = '';
+  let pace = '';
+  if (countdown) {
+    const { days, perDay } = countdown;
+    heading = days < 0 ? 'Your exam date has passed' : days === 0 ? 'Exam day' :
+      `${days} day${days === 1 ? '' : 's'} until ${esc(EXAM.name)}`;
+    if (days > 0) pace = perDay
+      ? `To cover the remaining ${unseen} questions before exam day, aim for ${perDay} new question${perDay === 1 ? '' : 's'} a day.`
+      : 'You’ve attempted every question in your selected banks. Review your mistakes.';
+  }
+  return `<section class="exam-date" aria-label="Exam countdown">
+    ${date ? `<div><strong>${heading}</strong> · <time datetime="${date}">${date}</time>${pace ? `<p class="meta">${pace}</p>` : ''}</div>` : ''}
+    <details>
+      <summary>${date ? 'Change exam date' : 'Set an exam date'}</summary>
+      <form data-act="exam-date">
+        <label>${esc(EXAM.name)} exam date <input type="date" name="examDate" required min="${today}" max="9999-12-31" value="${date >= today ? date : ''}"></label>
+        <button type="submit" class="btn small primary">Save date</button>
+        ${date ? '<button type="button" class="btn small ghost" data-act="remove-exam-date">Remove date</button>' : ''}
+      </form>
+      <p class="meta">Saved only in this browser for this exam. The pace covers unseen questions in your selected banks.</p>
+    </details>
+  </section>`;
+}
+
 /** Practice: the chosen exam's start page (actions, readiness, domains, topics). */
 export function viewPractice(model) {
   const stats = model.stats;
@@ -359,6 +386,7 @@ export function viewPractice(model) {
       <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>
       <button class="btn primary" type="button" data-act="study-plan">Start my plan</button>
     </div>` : ''}
+    ${examDatePanel(model)}
     <section class="kpis" aria-label="Key metrics">${kpis}</section>
     <section class="section">
       <div class="head-row"><h2>Exam domains</h2><span class="meta">Share of the ${EXAM.name} exam · ${esc(EXAM.outlineNote)}</span></div>
