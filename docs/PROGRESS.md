@@ -24,27 +24,34 @@ Readiness stays hidden until every domain qualifies. Each domain combines accura
 
 **Practice my focus areas** starts a drill of missed questions in Focus area domains, then other missed questions, then more questions from those domains (up to 10). With no labelled focus domain, it uses the weakest domain that has any answers.
 
-## Free and paid
+## Free and paid (exam pass, payments off)
 
-`isPremium(exam)` in `js/premium.js` takes an exam id (`cism`, `cissp`, …). It returns **false**. Free visitors see their overall score and their single weakest domain. The labels, readiness estimate, trend, most-missed topics, and focus drill are blurred, with **Unlock full analytics** linking to a coming-soon note. That note asks people to email hello@securitycertprep.com. The page does not take payment and does not pretend a purchase succeeded.
+**Free:** every practice question and explanation, the daily quiz, quick 25-question mocks, the mistake notebook and spaced repetition.
 
-The check is a soft gate. This site is open source and the check runs in the browser, so it is not an access-control boundary. A server-side `analytics_summary()` that returns the paid breakdown only for an entitled user is a later phase. It is intentionally not in the database yet.
+**Exam pass, one per exam:** full-length mocks, unseen mocks, and the readiness score, domain labels, trend, most-missed topics and focus drill. The planned price is `PASS_PRICE` for `PASS_MONTHS` months, both in `js/premium.js`.
 
-### Try the full view locally
+- **Locked features:** they link to `#/pass`, which explains the pass and has **Join the waitlist**. No payment is taken.
+- **Waitlist clicks:** every click sends the Umami event `pass-waitlist` (exam, signedIn). For a signed-in visitor, `join_pass_waitlist()` also adds a row to `pass_waitlist`, so they can be emailed when the pass opens. Clicks on locked features send `paywall-click`.
+- **Who has a pass:** `isPremium(exam, storage, entitlements)` is true when `my_entitlements()` returns an unexpired row for that exam or `all`. The rows live in `entitlements` (migration 011). Only the owner, with service_role in the dashboard, can write them; the payment provider's webhook will too once payments open. To give someone a pass by hand:
 
-In the browser console, then reload Stats:
+```sql
+insert into entitlements (user_id, exam, expires_at, source)
+values ('<user uuid>', 'cism', now() + interval '6 months', 'manual');
+```
+
+- **Soft gate:** the site is open source and the check runs in the browser, so it is not an access-control boundary.
+
+### Try the paid view locally
+
+On localhost only, in the browser console, then reload:
 
 ```js
 localStorage.setItem('cism.premium.dev', '1')          // every exam
 localStorage.setItem('cism.premium.dev', 'cism,cissp') // only those exams
-localStorage.removeItem('cism.premium.dev')           // back to the teaser
+localStorage.removeItem('cism.premium.dev')           // back to free
 ```
 
-This flag is not a purchase.
-
-### Later: entitlements
-
-`isPremium` should read a Supabase `entitlements` row keyed by user, exam, and expiry. Planned payments are Lemon Squeezy or Paddle, with a webhook writing that row. Do not return true until the row exists and has not expired.
+This flag is ignored on securitycertprep.com, and it is not a purchase.
 
 ## Schema you already have
 

@@ -761,15 +761,16 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   pointer-events: none;
   margin-top: 8px;
 }
-.waitlist {
-  margin-top: 12px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface-2);
-}
-.waitlist h3 { margin-top: 0; }
-.waitlist p + p { margin-top: 8px; }
+/* Exam pass (paid tier, payments off) */
+.btn.locked { opacity: .8; }
+.btn.locked .btn-meta::before { content: "🔒 "; }
+.pass-compare { margin-top: 16px; }
+.pass-panel { border-color: var(--accent, #2457d6); }
+.pass-price { margin: 4px 0 12px; }
+.pass-price b { font-size: 1.6rem; }
+.ticks { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.ticks li { padding-left: 24px; position: relative; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
 @media (max-width: 420px) {
   .progress-kpis { grid-template-columns: 1fr; }
   .missed-topics li { flex-direction: column; gap: 2px; }

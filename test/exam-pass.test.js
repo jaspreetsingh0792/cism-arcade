@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { isPremium, passFor, PREMIUM_DEV_KEY } from '../js/premium.js';
+
+const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+const now = new Date('2026-12-16T12:00:00Z');
+
+test('an unexpired entitlement for the exam or "all" unlocks the pass', () => {
+  const rows = [{ exam: 'cissp', expires_at: '2027-06-16T00:00:00Z' }, { exam: 'cism', expires_at: '2026-12-01T00:00:00Z' }];
+  assert.equal(isPremium('cissp', memory(), rows, now), true);
+  assert.equal(isPremium('cism', memory(), rows, now), false, 'expired');
+  assert.equal(isPremium('cisa', memory(), [{ exam: 'all', expires_at: '2027-01-01T00:00:00Z' }], now), true);
+  assert.equal(passFor('cissp', rows, now).expires_at, '2027-06-16T00:00:00Z');
+});
+
+test('the dev override works on localhost only', () => {
+  const storage = memory();
+  storage.setItem(PREMIUM_DEV_KEY, '1');
+  const original = globalThis.location;
+  try {
+    globalThis.location = { hostname: 'securitycertprep.com' };
+    assert.equal(isPremium('cism', storage), false);
+    globalThis.location = { hostname: 'localhost' };
+    assert.equal(isPremium('cism', storage), true);
+  } finally {
+    globalThis.location = original;
+  }
+});
+
+test('free visitors keep the quick mock; full and unseen mocks link to the pass page', async () => {
+  const { viewMock, viewPass } = await import('../js/views.js');
+  const free = viewMock({ questionCount: 1000, unseen: 900 });
+  assert.match(free, /data-act="start-mock" data-preset="quick"/);
+  assert.doesNotMatch(free, /data-preset="full"|data-preset="unseen/);
+  assert.equal((free.match(/href="#\/pass" data-track="paywall-click"/g) || []).length, 3);
+  const paid = viewMock({ questionCount: 1000, unseen: 900, premium: true });
+  assert.match(paid, /data-preset="full"/);
+  assert.doesNotMatch(paid, /paywall-click/);
+
+  const page = viewPass({ waitlist: '' });
+  assert.match(page, /data-act="join-waitlist">Join the waitlist</);
+  assert.match(page, /€24<\/b> once · 6 months/);
+  assert.match(page, /No payment is taken on this site yet/);
+  assert.match(viewPass({ waitlist: 'joined', userEmail: 'a@b.c' }), /You’re on the waitlist\. We’ll email a@b\.c/);
+  assert.match(viewPass({ waitlist: 'guest' }), /href="#\/account">Sign in/);
+  assert.match(viewPass({ pass: { expires_at: '2027-06-16T00:00:00Z' } }), /active until 2027-06-16/);
+});
+
+test('migration 011: browsers read only their own passes and cannot write entitlements', () => {
+  const sql = readFileSync(new URL('../supabase/migrations/011_exam_pass.sql', import.meta.url), 'utf8');
+  assert.match(sql, /revoke all on public\.entitlements from anon, authenticated;/);
+  assert.match(sql, /where e\.user_id = auth\.uid\(\) and e\.expires_at > now\(\)/);
+  assert.match(sql, /revoke all on function public\.my_entitlements\(\) from public, anon;/);
+  assert.match(sql, /revoke all on public\.pass_waitlist from anon, authenticated;/);
+  assert.match(sql, /if auth\.uid\(\) is null then raise exception/);
+  assert.match(sql, /revoke all on function public\.join_pass_waitlist\(text\) from public, anon;/);
+});

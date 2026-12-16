@@ -53,13 +53,6 @@ function detail(progress) {
   </div>`;
 }
 
-function waitlist() {
-  return `<div class="waitlist" id="analytics-waitlist" tabindex="-1">
-    <h3>Full analytics are coming soon</h3>
-    <p>Strong, On track, and Focus area labels, the readiness estimate, the accuracy trend, most-missed topics, and the focus drill will be a paid feature. This page does not take payment.</p>
-    <p>Join the waitlist by emailing <a href="mailto:hello@securitycertprep.com?subject=Analytics%20waitlist">hello@securitycertprep.com</a> with the exam you are studying. We will write when you can buy it.</p>
-  </div>`;
-}
 
 /**
  * New block on the existing Stats dashboard. The free Stats view above it is unchanged.
@@ -108,8 +101,7 @@ export function progressSection(model) {
       <span class="kpi-sub">${weakSub}</span>
     </div></div>
     <div class="progress-locked" inert aria-hidden="true">${detail(progress)}</div>
-    <a class="btn primary" href="#analytics-waitlist">Unlock full analytics</a>
-    ${waitlist()}
+    <a class="btn primary" href="#/pass" data-track="paywall-click" data-exam="${EXAM.id}">Unlock with the exam pass</a>
     <div class="progress-delete"><button class="btn small ghost danger" type="button" data-act="delete-progress">Delete my progress data</button></div>
   </section>`;
 }

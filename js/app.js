@@ -3,7 +3,7 @@ import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami
 import { connect, configured, redirectTo, authReturn, authReturnMessage } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
-import { isPremium } from './premium.js';
+import { isPremium, passFor } from './premium.js';
 import { dayKey, esc, uid } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
@@ -46,6 +46,7 @@ import {
   viewDashboard,
   viewDrill,
   viewFeedback,
+  viewPass,
   REPORT_REASONS,
   viewMock,
   viewPractice,
@@ -146,7 +147,11 @@ const state = {
   /** Option picked on the landing's sample question, kept across redraws. */
   demoPick: null,
   /** The chosen exam's sample for the landing (data/index/samples/<exam>.json); CISM's is built in. */
-  demoSample: null
+  demoSample: null,
+  /** Active exam passes from my_entitlements() (migration 011); empty for guests. */
+  entitlements: [],
+  /** Exam pass waitlist button: '', 'busy', 'joined', 'already', 'guest' or 'error'. */
+  waitlist: ''
 };
 
 let memoryKey = GUEST_KEY;
@@ -157,7 +162,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback']);
+const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 let adoptPromise = null;
@@ -308,7 +313,10 @@ function model() {
       now: new Date(),
       exam: EXAM.id
     }),
-    premium: isPremium(EXAM.id)
+    premium: isPremium(EXAM.id, localStorage, state.entitlements),
+    pass: passFor(EXAM.id, state.entitlements),
+    waitlist: state.waitlist,
+    userEmail: state.user?.email || ''
   };
 }
 
@@ -357,6 +365,7 @@ function render() {
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
   else if (route === 'feedback') body = viewFeedback(data);
+  else if (route === 'pass') body = viewPass(data);
   else {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts, state.demoSample);
     landing = CHOOSE ? 'first' : 'again';
@@ -617,6 +626,7 @@ async function adopt(session) {
     state.user = null;
     state.hideMigration = false;
     state.dailyEmail = null;
+    state.entitlements = [];
     memoryKey = GUEST_KEY;
     state.store = loadStore(localStorage, memoryKey);
     render();
@@ -637,6 +647,7 @@ async function doAdopt(user) {
   state.user = user;
   void syncExamChoice(user);
   loadDailyEmail();
+  void loadEntitlements();
   memoryKey = userKey(user.id);
   const local = loadStore(localStorage, memoryKey);
   state.syncing = true;
@@ -657,6 +668,30 @@ async function doAdopt(user) {
     state.syncing = false;
     render();
   }
+}
+
+// Exam passes (supabase/migrations/011_exam_pass.sql). Until 011 runs the call fails and nobody has a pass.
+async function loadEntitlements() {
+  if (!remote?.supabase || !state.user) return;
+  const { data, error } = await remote.supabase.rpc('my_entitlements');
+  state.entitlements = error || !Array.isArray(data) ? [] : data;
+  render();
+}
+
+/** Counts every click in Umami; signed-in people are also added to pass_waitlist so we can email them. */
+async function joinWaitlist() {
+  if (state.waitlist === 'busy') return;
+  trackEvent('pass-waitlist', { exam: EXAM.id, signedIn: Boolean(state.user) });
+  if (!remote?.supabase || !state.user) {
+    state.waitlist = 'guest';
+    render();
+    return;
+  }
+  state.waitlist = 'busy';
+  render();
+  const { data, error } = await remote.supabase.rpc('join_pass_waitlist', { p_exam: EXAM.id });
+  state.waitlist = error ? 'error' : (data === 'already' ? 'already' : 'joined');
+  render();
 }
 
 // The daily email switch on the Account page (supabase/migrations/006_account_daily_email.sql).
@@ -850,15 +885,6 @@ function showDemoAnswer(demo, picked) {
 function onClick(event) {
   const link = event.target.closest('a[href]');
   if (link?.dataset.track) trackEvent(link.dataset.track, link.dataset.exam ? { exam: link.dataset.exam } : undefined);
-  if (link && link.getAttribute('href') === '#analytics-waitlist') {
-    event.preventDefault();
-    const note = document.getElementById('analytics-waitlist');
-    if (note) {
-      note.scrollIntoView({ block: 'nearest' });
-      note.focus();
-    }
-    return;
-  }
   if (link && mockLive() && !state.dialog) {
     const href = link.getAttribute('href') || '';
     if (href.startsWith('#') || href.includes('daily/')) {
@@ -889,6 +915,8 @@ function onClick(event) {
     state.demoPick = Number(button.dataset.i);
     showDemoAnswer(demo, state.demoPick);
     trackEvent('demo-answer', { correct: state.demoPick === Number(demo.dataset.answer) });
+  } else if (act === 'join-waitlist') {
+    void joinWaitlist();
   } else if (act === 'share-score') {
     void shareScore(button);
   } else if (act === 'pick-exam') {
@@ -901,7 +929,7 @@ function onClick(event) {
       q.bank === button.dataset.bank && String(q.id) === button.dataset.question);
     begin('review', { questions });
   } else if (act === 'focus-practice') {
-    if (!isPremium(EXAM.id)) return;
+    if (!isPremium(EXAM.id, localStorage, state.entitlements)) return;
     const questions = focusQuestions(catalog(true), state.store.attempts.filter(mine), model().progress);
     if (!questions.length) {
       state.notice = 'No focus questions yet. Miss one, or answer five in a domain.';
@@ -930,6 +958,10 @@ function onClick(event) {
     const { questions } = model().plan;
     if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
   } else if (act === 'start-mock') {
+    if (button.dataset.preset !== 'quick' && !isPremium(EXAM.id, localStorage, state.entitlements)) {
+      location.hash = '#/pass';
+      return;
+    }
     readInclude();
     const pool = catalog(state.includePrivate);
     if (button.dataset.preset === 'unseen' || button.dataset.preset === 'unseen-full') {
