@@ -39,6 +39,7 @@ test-results/
 /.banks/
 /daily/confirm.html
 /daily/unsubscribe.html
+/daily/answer.html
 /daily/*/
 /.seo-audit/
 /page-lastmod.json
