@@ -7,7 +7,7 @@ import { isPremium } from './premium.js';
 import { dayKey, esc, uid } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, examById, examOf, setExam } from './domains.js';
 import { parseBankFile } from './import-bank.js';
-import { buildQueue, mistakeNotebook, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
+import { coverageGoal, buildQueue, mistakeNotebook, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
   closeMock,
@@ -213,6 +213,8 @@ function model() {
   const delta = migrationDelta();
   const attempts = state.store.attempts.filter(mine);
   const notebook = mistakeNotebook(active, attempts);
+  const today = dayKey(new Date());
+  const examDate = state.store.examDates[EXAM.id] || '';
   return {
     stats: summarize({
       attempts,
@@ -228,14 +230,15 @@ function model() {
     missed: notebook.length,
     notebook,
     plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(active, { ...state.store, attempts }, dayKey(new Date())) : null,
-    examDate: state.store.examDates[EXAM.id] || '',
+    examDate,
+    goal: examDate && ['practice','exam'].includes(state.route) ? coverageGoal(active, attempts, today, examDate) : null,
     unseen: ['practice', 'exam', 'mock'].includes(state.route) ? unseenPool(active, attempts).length : 0,
     due: srsQueue(all, state.store, Date.now(), 0).length,
     srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
     daily: readDailyStreak(localStorage, EXAM.id),
     resume: state.savedSession && !state.session ? state.savedSession.label : '',
-    today: dayKey(new Date()),
+    today,
     drillDomain: state.drillDomain,
     drillTopic: state.drillTopic,
     topicsForDrill: drillTopics,
@@ -849,7 +852,13 @@ function onClick(event) {
     delete state.store.examDates[EXAM.id];
     persist();
     render();
+  } else if (act === 'coverage-goal') {
+    const questions = model().goal?.items;
+    if (!questions?.length) return render();
+    trackEvent('coverage-start', { exam: EXAM.id });
+    openSession(createSession({ mode: 'drill', questions, label: 'Daily coverage' }));
   } else if (act === 'study-plan') {
+    trackEvent('study-plan-start', { exam: EXAM.id });
     const { questions } = model().plan;
     if (questions.length) openSession(createSession({ mode: 'drill', questions, label: 'My study plan' }));
   } else if (act === 'start-mock') {
@@ -1130,6 +1139,7 @@ async function onSubmit(event) {
     const date = form.elements.examDate.value;
     if (!date || date < dayKey(new Date())) return;
     state.store.examDates[EXAM.id] = date;
+    trackEvent('exam-date-set', { exam: EXAM.id });
     persist();
     render();
     return;

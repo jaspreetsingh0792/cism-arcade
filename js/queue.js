@@ -1,5 +1,5 @@
 import { DOMAINS, domainQuotas, SEC_PER_QUESTION } from './domains.js';
-import { seededShuffle, shuffle } from './format.js';
+import { dayKey, examCountdown, seededShuffle, shuffle } from './format.js';
 import { firstAnswers, latestAttemptMap, MIN_ANSWERS } from './analytics.js';
 
 export const MOCK_PRESETS = [
@@ -146,4 +146,23 @@ export function studyPlan(questions, store, seed, now = Date.now()) {
   const n = Math.min(review.length, Math.max(5, 10 - fresh.length));
   const { items, focus } = newMaterial(fresh, store.attempts, 10 - n);
   return { questions: review.slice(0, n).concat(items), review: n, focus };
+}
+
+// Count the first actual answer in the selected banks. Skipping a mock item
+// excludes it from unseen mocks, but leaves it available for coverage practice.
+export function coverageGoal(questions, attempts, today, date) {
+  const first = firstAnswers(attempts);
+  const answered = new Map(first.map(a => [`${a.bank}:${a.questionId}`, dayKey(a.at)]));
+  let done = 0;
+  const remaining = questions.filter(q => {
+    const when = answered.get(`${q.bank}:${q.id}`);
+    if (when === today) done++;
+    return !when;
+  });
+  const countdown = examCountdown(today, date, remaining.length + done);
+  if (!countdown || countdown.days <= 0) return null;
+  const target = countdown.perDay;
+  const limit = Math.min(10, Math.max(0, target - done));
+  const { items } = newMaterial(seededShuffle(remaining, today), first, limit);
+  return { done, target, remaining: remaining.length, items };
 }

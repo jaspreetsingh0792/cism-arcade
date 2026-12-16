@@ -143,6 +143,10 @@ function rankTopics(topics) {
 export function summarize({ attempts = [], sessions = [], questions = [], now = new Date() } = {}) {
   const today = dayKey(now);
   const overall = groupStats(attempts);
+  const first = firstAnswers(attempts);
+  const ratings = [['sure','Very confident'],['unsure','Somewhat sure'],['guess','Guessing']]
+    .map(([value,label]) => ({ value, label, ...groupStats(first.filter(a => a.confidence === value)) }))
+    .filter(row => row.n);
   const availableByDomain = new Map(DOMAINS.map((d) => [d.id, 0]));
   for (const question of questions) {
     if (availableByDomain.has(question.domain)) {
@@ -261,6 +265,7 @@ export function summarize({ attempts = [], sessions = [], questions = [], now = 
 
   return {
     overall,
+    ratings,
     byDomain,
     byTopic,
     timing,
