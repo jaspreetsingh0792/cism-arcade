@@ -14,7 +14,7 @@ Goal: each Monday, tell the owner how traffic moved and pick the **three changes
 1. **Search demand we half-meet:** queries with impressions but position > 10 or CTR < 2%. Fix with a better title/description, a deeper page, or a new topic page.
 2. **Pages that lose people:** high-exit or high-bounce entry pages. Propose one concrete change per page.
 3. **Pages Google ignores:** sitemap pages never seen in Search Console pages after 4+ weeks; thin or near-duplicate guide pages.
-4. **Funnel:** landing → exam picked → first answer → second session (Umami events). Name the biggest drop.
+4. **Study activity.** Report available weekly event counts for `exam-picked` (landing card), `first-answer`, `five-answers`, `second-study-day` (a second local calendar day with an answer), `study-plan-start`, `exam-date-set` and `coverage-start`. Answer milestones are per exam and saved history. Skips are excluded. People can enter directly, switch devices, or start in different weeks. These totals cannot establish conversion or retention rates. Mark missing events as unavailable. Suggest one experiment based on the observed counts.
 
 ## Output
 

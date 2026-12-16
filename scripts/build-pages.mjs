@@ -77,7 +77,7 @@ function crumbs(parts) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
 }
 
-function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer, head = '', scripts = '' }) {
+function page({ title, description, url, depth, body, exam, refresh, robots, linkedData, disclaimer, privateLink = false, head = '', scripts = '' }) {
   const up = '../'.repeat(depth);
   const extras = [
     refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}" />` : '',
@@ -88,6 +88,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${privateLink ? '<meta name="referrer" content="no-referrer" />' : ''}
   ${THEME}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -97,7 +98,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
   <meta property="og:url" content="${SITE}${url}" />
   <meta property="og:type" content="website" />${OG}
   <link rel="icon" href="${up}favicon.ico" />
-  <link rel="stylesheet" href="${up}css/pages.css" />${head}${linkedData || ''}${UMAMI}
+  <link rel="stylesheet" href="${up}css/pages.css" />${head}${linkedData || ''}${privateLink ? '' : UMAMI}
 </head>
 <body>
   <div class="wrap">
@@ -438,6 +439,7 @@ function emailPage(kind) {
     depth: 1,
     exam,
     body,
+    privateLink: true,
     robots: 'noindex, nofollow',
     head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
     scripts: `\n  <script type="module" src="../js/daily-subscribe.js"></script>`
@@ -462,6 +464,7 @@ function answerPage() {
     exam: EXAMS.find((e) => e.id === 'cism'),
     disclaimer: 'ISACA, ISC2 or CompTIA. CISM®, CISA® and other names are trademarks of their owners.',
     body,
+    privateLink: true,
     robots: 'noindex, nofollow',
     head: `\n  <link rel="stylesheet" href="../css/daily.css" />`,
     scripts: `\n  <script type="module" src="../js/daily-answer.js"></script>`

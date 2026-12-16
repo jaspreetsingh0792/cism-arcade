@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { startAnalytics, trackEvent, trackView } from './umami.js';
+import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo, authReturn, authReturnMessage } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
@@ -332,7 +332,7 @@ function render() {
   lastLanding = landing ? html : '';
   root.innerHTML = html;
   if (landing) armReveal();
-  trackView(EXAM.id, route);
+  trackView(EXAM.id, landing ? 'home' : route);
   armTimer();
 }
 
@@ -458,12 +458,14 @@ function remember(attempt, grade) {
   if (!attempt) return;
   attempt = { ...attempt, exam: EXAM.id };
   const key = `${attempt.bank}:${attempt.questionId}`;
+  const previous = state.store;
   state.store = withAttempt(state.store, attempt);
+  if (state.store === previous) return;
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
-  const answered = state.store.attempts.filter(mine).length;
-  if (answered === 1) trackEvent('first-answer', { exam: EXAM.id });
-  if (answered === 5) trackEvent('five-answers', { exam: EXAM.id });
+  for (const event of answerMilestones(previous.attempts.filter(mine), attempt)) {
+    trackEvent(event, { exam: EXAM.id });
+  }
   const card = state.store.srs[key];
   cloud(async (supabase, userId) => {
     await pushAttempt(supabase, attempt, userId);
@@ -820,6 +822,7 @@ function onClick(event) {
     why.hidden = false;
   } else if (act === 'pick-exam') {
     if (mockLive() || !examById(button.dataset.exam)) return;
+    trackEvent('exam-picked', { exam: button.dataset.exam });
     try { localStorage.setItem(EXAM_KEY, button.dataset.exam); } catch {}
     location.assign(`${location.pathname}?exam=${encodeURIComponent(button.dataset.exam)}#/practice`);
   } else if (act === 'retry-mistake') {
@@ -1250,7 +1253,7 @@ async function loadCounts() {
 
 async function boot() {
   pickExam();
-  startAnalytics(CONFIG);
+  if (!AUTH_BACK && !location.hash.includes('access_token=')) startAnalytics(CONFIG);
   state.store = loadStore(localStorage, GUEST_KEY);
   state.savedSession = loadLive();
   // Same sign-in label from the first paint, so the landing isn't redrawn when auth loads.

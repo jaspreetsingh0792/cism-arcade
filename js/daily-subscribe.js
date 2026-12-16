@@ -55,7 +55,7 @@ document.addEventListener('click', async (event) => {
   try {
     if (button.dataset.mail === 'confirm') {
       const result = await rpc('confirm_subscription', { p_token: token });
-      if (result === 'active') { say(msg, 'You’re in. Your first question arrives tomorrow at 07:00 Amsterdam time.', 'ok'); button.hidden = true; window.umami?.track?.('daily-confirm'); }
+      if (result === 'active') { say(msg, 'You’re in. Your first question arrives tomorrow at 07:00 Amsterdam time.', 'ok'); button.hidden = true; }
       else if (result === 'unsubscribed') say(msg, 'This address unsubscribed. Sign up again on any daily quiz page.', 'bad');
       else say(msg, 'We couldn’t find this sign-up. Sign up again on any daily quiz page.', 'bad');
     } else {

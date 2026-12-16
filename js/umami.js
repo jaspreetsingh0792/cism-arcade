@@ -1,3 +1,5 @@
+import { dayKey } from './format.js';
+
 // Umami: cookieless counts of page views and a few funnel events.
 // Off unless umamiSrc and umamiWebsiteId are set in js/config.js.
 // Nothing here identifies a person: no email, no user id, no answers.
@@ -34,4 +36,21 @@ export function trackView(exam, route) {
 
 export function trackEvent(name, data) {
   if (on) call(() => window.umami.track(name, data));
+}
+
+// Scoped to one exam and one local history. A return means a different
+// calendar day, regardless of how many sessions someone opened.
+export function answerMilestones(previous, attempt) {
+  if (attempt.skipped) return [];
+  const answered = previous.filter(a => !a.skipped);
+  const events = [];
+  if (!answered.length) events.push('first-answer');
+  if (answered.length === 4) events.push('five-answers');
+  if (answered.length) {
+    const firstDay = dayKey(answered[0].at);
+    if (dayKey(attempt.at) !== firstDay && answered.every(a => dayKey(a.at) === firstDay)) {
+      events.push('second-study-day');
+    }
+  }
+  return events;
 }
