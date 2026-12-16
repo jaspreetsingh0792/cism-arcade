@@ -127,7 +127,7 @@ localStorage.removeItem('cism.premium.dev')           // back to free
 
 This flag is ignored on securitycertprep.com and any other host, and it is not a purchase.
 
-### Database: migration 012 (NOT applied)
+### Database: migration 012 (applied 16 Dec 2026)
 
 `supabase/migrations/012_exam_pass_hardening.sql` adds a per-account throttle for `join_pass_waitlist` (30 calls an hour, counter table `pass_waitlist_hits`), restricts `entitlements.exam` to the 21 registry ids plus `all`, and `pass_waitlist.exam` to the 21 ids. It also recreates `my_entitlements()` and `join_pass_waitlist(text)` with the same signatures and results, `search_path = ''` and qualified names, and restates the grants. It deletes and rewrites nothing.
 
@@ -137,7 +137,7 @@ This flag is ignored on securitycertprep.com and any other host, and it is not a
 4. Run 012 in the SQL editor. If validation fails, the transaction rolls back and nothing changes.
 5. Rollback: `supabase/checks/012_exam_pass_hardening_rollback.sql` (drops the constraints, restores the 011 functions).
 
-Adding a new exam later requires a migration that extends both constraints and the function list (`test/migration-012.test.js` fails until it does). Status: implemented, pending independent review. **Database behaviour verified on 16 Dec 2026** in a throwaway `postgres:17-alpine` container using `supabase/checks/supabase-standin.sql` (roles, `auth.users`, `auth.uid()` and Supabase's default grants), then 011, 012 and the verify script: all checks passed. Negative controls:
+Adding a new exam later requires a migration that extends both constraints and the function list (`test/migration-012.test.js` fails until it does). **Applied to production on 16 Dec 2026** in the SQL editor, after the preflight returned no rows (production then had 0 entitlements and 0 waitlist rows). A read-only catalog check afterwards confirmed: both constraints validated; `pass_waitlist_hits` exists with RLS on and no `authenticated` select; both functions have `search_path=""`; `join_pass_waitlist` has the throttle; `anon` cannot execute it and `authenticated` can. **Database behaviour verified on 16 Dec 2026** in a throwaway `postgres:17-alpine` container using `supabase/checks/supabase-standin.sql` (roles, `auth.users`, `auth.uid()` and Supabase's default grants), then 011, 012 and the verify script: all checks passed. Negative controls:
 - The verify script fails on 011 alone.
 - With planted invalid rows, the preflight lists them, and 012 aborts with no change.
 - 012 can be re-applied safely.

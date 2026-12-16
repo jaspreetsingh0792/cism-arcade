@@ -1,5 +1,5 @@
--- Exam pass hardening. NOT APPLIED YET. Run after 011, in the Supabase SQL editor, only after
--- supabase/checks/012_exam_pass_hardening_preflight.sql returns no rows.
+-- Exam pass hardening. Applied to production on 16 Dec 2026. Run after 011, in the Supabase SQL editor,
+-- only after supabase/checks/012_exam_pass_hardening_preflight.sql returns no rows.
 --
 -- What it changes (no rows are deleted or rewritten):
 --   * entitlements.exam must be a supported exam id or 'all'.

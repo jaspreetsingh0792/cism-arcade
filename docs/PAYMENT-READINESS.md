@@ -22,7 +22,6 @@ Payments are **off** and no payment provider is integrated. This lists what must
 18. **Testing.** Test end to end in the provider's sandbox on a staging copy, then run a controlled launch: one exam first, and verify the first real purchases by hand.
 
 Also before launch:
-- Apply migration 012 (see `docs/PROGRESS.md`), after its preflight.
 - Put the waitlist retention deletions on a schedule (30 days after each launch notification, or 12 months after joining; see `docs/PROGRESS.md`).
 - Email the waitlist only for the launch notification promised on the privacy page.
 - Check the free-vs-paid wording on `#/pass` and the landing page against what is actually sold.
