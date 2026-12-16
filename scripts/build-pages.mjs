@@ -831,6 +831,30 @@ ${samples}
   });
 }
 
+/** llms.txt (llmstxt.org): a short map of the site for AI assistants that cite sources. */
+function llmsTxt() {
+  const exams = EXAMS.map((exam) => `- [${exam.name} practice questions](${SITE}/${exam.id}/): ${exam.org} ${exam.title}. Original questions by domain with explanations and the trap behind each wrong answer.`).join('\n');
+  return `# SecurityCertPrep
+
+> Free, unofficial practice questions for ${EXAMS.length} security certifications from ISACA, ISC2 and CompTIA. Every question is original (never exam dumps) and explains the best answer and why the tempting wrong answers are wrong. Not affiliated with or endorsed by ISACA, ISC2 or CompTIA.
+
+The web app at ${SITE}/ offers practice by domain, timed mocks and a readiness dashboard with no sign-up. Progress is stored in the browser.
+
+## Exams
+
+${exams}
+
+## Daily practice
+
+- [Daily quizzes](${SITE}/daily/): 10 questions a day for each exam, the same for everyone that day.
+
+## Guides
+
+- [CISM vs CISA vs CISSP](${SITE}/compare/cism-vs-cisa-vs-cissp.html): which certification fits which role.
+- [CompTIA security path](${SITE}/compare/comptia-security-path.html): Security+, CySA+, PenTest+ and SecurityX in order.
+`;
+}
+
 export function build() {
   const files = new Map();
   const urls = [
@@ -995,6 +1019,7 @@ export function build() {
   }).map((entry) => `  <url><loc>${SITE}${entry.url}</loc><lastmod>${lastmod(entry.source)}</lastmod></url>`).join('\n');
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  files.set('llms.txt', llmsTxt());
   return files;
 }
 

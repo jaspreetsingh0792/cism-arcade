@@ -206,3 +206,11 @@ test('ATT&CK topics get a readable address and the old one redirects', () => {
   assert.match(moved, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/ccoa\/mitre-attack-framework-structure-and-usage\.html" \/>/);
   assert.doesNotMatch(files.get('sitemap.xml'), /attandck/);
 });
+
+test('llms.txt links every exam hub, the daily quizzes and the guides', () => {
+  const llms = build().get('llms.txt');
+  assert.match(llms, /^# SecurityCertPrep\n\n> Free, unofficial/);
+  for (const exam of EXAMS) assert.ok(llms.includes(`(${SITE}/${exam.id}/)`), exam.id);
+  assert.ok(llms.includes(`(${SITE}/daily/)`));
+  assert.match(llms, /Not affiliated with or endorsed by ISACA, ISC2 or CompTIA/);
+});

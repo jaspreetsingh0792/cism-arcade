@@ -776,6 +776,19 @@ function leaveTo(href) {
   else location.assign(href);
 }
 
+/** Mock score as plain text: the native share sheet on phones, the clipboard elsewhere. */
+async function shareScore(button) {
+  const text = `I scored ${button.dataset.score}% on a ${button.dataset.total}-question ${EXAM.name} practice mock. Free practice questions: ${location.origin}/${EXAM.id}/`;
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied. Paste it anywhere.';
+    }
+    trackEvent('score-shared', { exam: EXAM.id });
+  } catch { /* cancelled */ }
+}
+
 /** Marks the landing's sample question as answered; re-applied after a redraw. */
 function showDemoAnswer(demo, picked) {
   const answer = Number(demo.dataset.answer);
@@ -835,6 +848,8 @@ function onClick(event) {
     state.demoPick = Number(button.dataset.i);
     showDemoAnswer(demo, state.demoPick);
     trackEvent('demo-answer', { correct: state.demoPick === Number(demo.dataset.answer) });
+  } else if (act === 'share-score') {
+    void shareScore(button);
   } else if (act === 'pick-exam') {
     if (mockLive() || !examById(button.dataset.exam)) return;
     trackEvent('exam-picked', { exam: button.dataset.exam });
