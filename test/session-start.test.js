@@ -64,7 +64,7 @@ test('rendering never starts or counts a session', () => {
 test('every start passes a fixed kind; the domain goes only to domain practice', () => {
   const starts = [...app.matchAll(/startSession\(([\s\S]*?)\);\n/g)].map((m) => m[1]);
   assert.ok(starts.length >= 3);
-  assert.match(body('begin'), /startSession\([\s\S]*extra\.kind \|\| mode\), extra\.kind \|\| mode, extra\.domain \? Number\(extra\.domain\) : null\);/);
+  assert.match(body('begin'), /startSession\([\s\S]*extra\.kind \|\| mode\), extra\.kind \|\| mode, extra\.domain \? Number\(extra\.domain\) : null, Boolean\(extra\.replace\)\);/);
   assert.match(act('coverage-goal'), /startSession\(createSession\([^)]*\), 'coverage'\);/);
   assert.match(act('study-plan'), /startSession\(createSession\([^)]*\), 'study-plan'\);/);
 });
