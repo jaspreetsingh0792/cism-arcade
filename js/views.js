@@ -11,6 +11,7 @@ const NAV = [
   ['home', 'Home'],
   ['practice', 'Practice'],
   ['dashboard', 'Stats'],
+  ['pass', 'Exam pass'],
   ['banks', 'Banks'],
   ['account', 'Account'],
   ['feedback', 'Feedback']
@@ -40,6 +41,7 @@ const ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   practice: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   dashboard: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pass: '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="m12 8.5 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/>',
   banks: '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
   account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   feedback: '<path d="M4 5h16v11H9l-5 4z"/>'
@@ -102,7 +104,7 @@ function quietLink(href, title, meta = '') {
 }
 
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
-  const current = route === 'session' || route === 'exam' || route === 'pass' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
+  const current = route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label]) => {
     const href = `#/${id}`;

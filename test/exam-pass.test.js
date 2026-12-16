@@ -81,3 +81,10 @@ test('the Stats panel links to the exam pass even before any answers', async () 
   assert.match(empty, /href="#\/pass" data-track="paywall-click" data-exam="cism">See the exam pass</);
   assert.doesNotMatch(progressSection({ progress: { n: 0 }, premium: true }), /#\/pass/);
 });
+
+test('the main menu links to the exam pass and marks it current on #/pass', async () => {
+  const { shell } = await import('../js/views.js');
+  const html = shell({ route: 'pass', body: '' });
+  assert.match(html, /<a href="#\/pass" aria-current="page"><svg[^>]*>.*?<\/svg><span>Exam pass<\/span><\/a>/s);
+  assert.match(shell({ route: 'dashboard', body: '' }), /<a href="#\/pass"><svg/);
+});
