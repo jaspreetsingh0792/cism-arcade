@@ -380,7 +380,8 @@ export function passNote(model, text, source) {
  * pressed Start while an unfinished session is saved: ask before replacing it. Resume is offered only
  * when that session can actually resume (`resume.decision === 'resume'`).
  */
-export function entryBanner(domain, { confirming = false, resume = null } = {}) {
+export function entryBanner(domain, { confirming = false, resume = null, topic = null } = {}) {
+  if (!domain && topic) return topicBanner(topic, { confirming, resume });
   if (!domain) return '';
   if (confirming) {
     const label = esc(resume?.label || 'session');
@@ -395,6 +396,25 @@ export function entryBanner(domain, { confirming = false, resume = null } = {}) 
       <p><strong>Domain ${domain.id}: ${esc(domain.name)}</strong><br>${domain.count} free ${domain.count === 1 ? 'question' : 'questions'} from this domain only, with an explanation for every answer.</p>
       <button class="btn primary" type="button" data-act="start" data-mode="practice" data-domain="${domain.id}" ${domain.count ? '' : 'disabled'}>Start Domain ${domain.id} practice</button>
       <button class="btn ghost" type="button" data-act="clear-entry">All domains</button>
+    </div>`;
+}
+
+/** Offered after arriving from a topic page: practise only that topic's questions. */
+function topicBanner(topic, { confirming, resume }) {
+  const start = `data-act="start" data-mode="practice" data-entry-topic="${esc(topic.slug)}"`;
+  if (confirming) {
+    const label = esc(resume?.label || 'session');
+    return `<div class="banner entry-domain" role="region" aria-label="Replace your unfinished session?">
+      <p><strong>You have an unfinished ${label}.</strong><br>Starting ${esc(topic.name)} practice will replace your saved session.</p>
+      ${resume?.decision === 'resume' ? '<button class="btn primary" type="button" data-act="resume">Resume existing session</button>' : ''}
+      <button class="btn" type="button" ${start} data-replace="1">Start new practice</button>
+      <button class="btn ghost" type="button" data-act="cancel-replace">Cancel</button>
+    </div>`;
+  }
+  return `<div class="banner entry-domain" role="region" aria-label="${esc(topic.name)} practice">
+      <p><strong>${esc(topic.name)}</strong><br>${topic.count} free ${topic.count === 1 ? 'question' : 'questions'} on this topic only, with an explanation for every answer.</p>
+      <button class="btn primary" type="button" ${start}>Start ${esc(topic.name)} practice</button>
+      <button class="btn ghost" type="button" data-act="clear-entry">All topics</button>
     </div>`;
 }
 
@@ -487,7 +507,7 @@ export function viewPractice(model) {
       </div>
     </section>
     ${resumeBanner(model.resume)}
-    ${entryBanner(model.entryDomain, { confirming: Boolean(model.replace), resume: model.replace })}
+    ${entryBanner(model.entryDomain, { confirming: Boolean(model.replace), resume: model.replace, topic: model.entryTopic })}
     ${model.questionCount ? '' : `<div class="banner"><p>No ${EXAM.name} questions to practise yet. Import a bank of original questions you have the rights to use.</p><a class="btn small primary" href="#/banks">Import a bank</a></div>`}
     ${model.plan?.questions.length ? `<div class="banner">
       <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>

@@ -316,6 +316,21 @@ export function entryDomain(exam, value) {
   return exam.domains.some((d) => d.id === id) ? id : null;
 }
 
+/** The URL slug of a topic page (scripts/build-pages.mjs uses this for /<exam>/<slug>.html). */
+export function topicSlug(topic) {
+  return String(topic).replace(/ATT&CK/gi, 'attack').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/**
+ * A topic chosen on a public topic page (?exam=<id>&topic=<slug>[,<slug>…]): the page's own slug first, then any
+ * one-question topics merged into that page. Returns the comma-joined slugs, or null if any part is not slug-shaped.
+ */
+export function entryTopic(value) {
+  if (typeof value !== 'string' || value.length > 400) return null;
+  const slugs = value.split(',');
+  return slugs.length <= 10 && slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) ? value : null;
+}
+
 /** Make an exam the active one. Unknown ids fall back to CISM. Returns the exam. */
 export function setExam(id) {
   EXAM = examById(id) || EXAMS[0];
