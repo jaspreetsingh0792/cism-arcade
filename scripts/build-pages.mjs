@@ -1230,8 +1230,9 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     { url: '/', source: 'index.html' },
     { url: '/privacy.html', source: 'privacy.html' }
   ];
-  // Smaller topic pages listed anyway: ones that already rank, and the Search Console batches.
-  const ranking = new Set([...CISM.RANKING_URLS, ...SITEMAP_BATCH_URLS]);
+  // Smaller topic pages listed anyway: ones that already rank, the Search Console batches, and pages with a study guide.
+  const guideUrls = Object.keys(TOPIC_GUIDES).map((key) => `/${key}.html`);
+  const ranking = new Set([...CISM.RANKING_URLS, ...SITEMAP_BATCH_URLS, ...guideUrls]);
   const totals = { all: 0 };
   for (const exam of EXAMS) {
     const bank = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8'));
