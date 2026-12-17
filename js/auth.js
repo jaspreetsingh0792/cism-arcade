@@ -67,14 +67,18 @@ export async function connect(config) {
   return { enabled: true, supabase };
 }
 
-// A guest's intent is a return destination only. Joining requires a separate signed-in click.
+/**
+ * Where a guest goes after signing in from the exam pass page: null, or { join }.
+ * `join` is true only when the guest asked to join by email and ticked the consent box before the link was sent;
+ * otherwise this is a return destination only and joining needs a separate signed-in click.
+ */
 export function takeWaitlistReturn(storage, exam, now = Date.now()) {
   try {
     const value = storage.getItem('pass.return');
     storage.removeItem('pass.return');
     const pending = JSON.parse(value);
-    return pending?.exam === exam && pending.until > now;
+    return pending?.exam === exam && pending.until > now ? { join: pending.join === true } : null;
   } catch {
-    return false;
+    return null;
   }
 }

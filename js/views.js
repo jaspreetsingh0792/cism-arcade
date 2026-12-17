@@ -1186,7 +1186,9 @@ export function viewPass(model) {
     already: `You’re already on the waitlist for the ${exam} exam pass. We’ll email ${email} when it launches.`,
     guest: 'You have not joined yet. To get an email when it launches, <a href="#/account">sign in</a> and join the waitlist. Without an account we can’t email you.',
     error: 'That didn’t work, so you’re not on the waitlist yet. Check your connection and try again.',
-    limited: 'Too many tries in the last hour, so you’re not on the waitlist yet. Try again later.'
+    limited: 'Too many tries in the last hour, so you’re not on the waitlist yet. Try again later.',
+    sent: `Check ${esc(waitlist.email || 'your email')} and open the link we sent, in this browser. You’re on the waitlist once you do; until then nothing is saved.`,
+    'send-error': `We couldn’t send the email, so you’re not on the waitlist yet${waitlist.message ? ` (${esc(waitlist.message)})` : ''}. Check the address and try again in a minute.`
   };
   let action;
   if (access.status === 'loading') {
@@ -1194,6 +1196,17 @@ export function viewPass(model) {
   } else if (access.status === 'error') {
     action = `<p class="meta">We couldn’t check whether you have an exam pass. Free practice still works.</p>
           <button class="btn" type="button" data-act="retry-pass">Try again</button>`;
+  } else if (access.status === 'guest' && model.authEnabled && note !== 'guest') {
+    // Guests join with an email only: the ticked box is their consent, the emailed link confirms the address.
+    const busy = note === 'busy';
+    action = `${note === 'sent' ? '' : `<form class="stack" data-act="waitlist-email">
+          <label class="field">Email<input type="email" name="email" required autocomplete="email" maxlength="254"${busy ? ' disabled' : ''}/></label>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> Email me when the ${exam} exam pass launches</label>
+          <button class="btn primary" type="submit" id="join-waitlist"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Sending…' : 'Join the waitlist'}</button>
+          <p class="meta">We’ll email you a link to confirm. Opening it also creates a free account for that address; no password needed. You can delete the account, and with it your registration, at any time. <a href="privacy.html#waitlist">How we use your email</a></p>
+        </form>`}
+          <p class="meta" id="waitlist-status" tabindex="-1" data-announce>${messages[note] || ''}</p>
+          <p class="meta">Already have an account? <button class="linkish" type="button" data-act="join-waitlist">Sign in to join</button></p>`;
   } else {
     const joined = note === 'joined' || note === 'already';
     action = `${access.status === 'guest' && !note ? '<p>Interested in the exam pass? Sign in first, then confirm here to receive a launch email.</p>' : ''}

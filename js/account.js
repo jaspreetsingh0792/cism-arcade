@@ -132,7 +132,7 @@ export function createAccount(deps) {
    * The waitlist button. Guests are counted in analytics only (no database row).
    * Signed-in users are added once per exam; only 'joined' or 'already' from the RPC count as success.
    */
-  async function joinWaitlist() {
+  async function joinWaitlist({ count = true } = {}) {
     const examId = exam();
     const current = state.waitlist || {};
     if (current.status === 'busy') return;
@@ -148,7 +148,8 @@ export function createAccount(deps) {
     if ((current.status === 'joined' || current.status === 'already') && current.exam === examId) return;
     const token = generation;
     state.waitlist = { status: 'busy', exam: examId, userId: user.id };
-    track('pass-waitlist', { exam: examId, signedIn: true });
+    // A join confirmed from an emailed link was already counted when the guest sent the form.
+    if (count) track('pass-waitlist', { exam: examId, signedIn: true });
     render();
     let status = 'error';
     try {

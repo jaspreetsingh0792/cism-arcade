@@ -9,13 +9,15 @@ import { viewPass } from '../js/views.js';
 const privacy = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
 
 test('privacy page explains the exam pass waitlist', () => {
-  const section = privacy.slice(privacy.indexOf('<h2>Exam pass waitlist</h2>'), privacy.indexOf('<h2>Visit counts</h2>'));
+  const section = privacy.slice(privacy.indexOf('<h2 id="waitlist">Exam pass waitlist</h2>'), privacy.indexOf('<h2>Visit counts</h2>'));
   assert.ok(section.length > 100, 'section exists');
   assert.match(section, /account identifier/);
   assert.match(section, /the exam you chose/);
   assert.match(section, /when you joined/);
   assert.match(section, /email address of your existing account/);
-  assert.match(section, /not signed in, the button does not register you/);
+  assert.match(section, /not signed in and choose <strong>Sign in to join<\/strong> instead, that button does not register you/);
+  assert.match(section, /join with your email address instead: you tick that you want an email when the pass launches/);
+  assert.match(section, /Nothing is registered until you open the link/);
   assert.match(section, /mailto:hello@securitycertprep\.com/);
   assert.match(section, /Deleting your account deletes your registrations/);
   assert.match(section, /do not use it for other marketing/);
