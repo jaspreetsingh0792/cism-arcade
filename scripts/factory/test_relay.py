@@ -45,3 +45,16 @@ class Relay(unittest.TestCase):
         relay.relay(state,now)
         relay.relay(state,now)
         dispatch.assert_called_once_with('agent-factory','main','-f','issue=9')
+
+    @patch('relay.dispatch')
+    @patch('relay.verdict.clean', return_value=False)
+    @patch('relay.api')
+    def test_already_merged_requires_current_review(self,api,clean,dispatch):
+        head = 'a'*40
+        state = dict(week='2026-W52',task=9,v4=True,items=[[relay.SITE,'agent/factory-9',head]],
+                     request=dict(id='b'*24,phase='public',head=head,base='base'))
+        api.side_effect=[dict(workflow_runs=[]),dict(commit=dict(sha=head))]
+        with self.assertRaises(RuntimeError):
+            relay.relay(state,dt.datetime(2026,12,23))
+        clean.assert_called_once_with(relay.api,relay.SITE,'agent/factory-9',head,merged=True)
+        dispatch.assert_not_called()

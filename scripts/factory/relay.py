@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import verdict
 
 SITE = 'jaspreetsingh0792/cism-arcade'
 BANK = SITE + '-banks'
@@ -73,6 +74,9 @@ def relay(s,now):
         branches=api('git/matching-refs/heads/'+name)
         if any(b['ref']=='refs/heads/'+name for b in branches):
             check(name,'main')
+            if not api('pulls?state=all&base=main&head='+SITE.split('/')[0]+':'+name+'&per_page=1'):
+                api('pulls','-X','POST','-f','base=main','-f','head='+name,
+                    '-f','title=Review site content for #'+str(task),'-f','body=Closes #'+str(task))
             return
         issue=api('issues/'+str(task))
         cutoff=(now-dt.timedelta(days=7)).date().isoformat()
@@ -91,6 +95,8 @@ def relay(s,now):
     if req['phase']=='public':
         head=req['head']
         require(task and re.fullmatch('[a-f0-9]{40}',head))
+        require(s.get('v4') and [SITE,name,head] in s.get('items',[]))
+        require(verdict.clean(api,SITE,name,head,merged=current!=base))
         if current==base:
             check(name,base,head)
             current=api('merges','-X','POST','-f','base=main','-f','head='+head)['sha']
