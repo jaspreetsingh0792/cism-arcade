@@ -12,7 +12,7 @@ permissions:
   actions: write
   contents: write
   issues: read
-  pull-requests: read
+  pull-requests: write
 concurrency:
   group: factory-relay
   cancel-in-progress: false

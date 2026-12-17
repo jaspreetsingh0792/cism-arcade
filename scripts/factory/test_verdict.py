@@ -1,3 +1,4 @@
+import json
 import unittest
 import verdict
 
@@ -6,25 +7,31 @@ class Gate(unittest.TestCase):
     def setUp(self):
         self.sha = 'a'*40
         self.pr = dict(number=1,draft=False,head=dict(sha=self.sha,ref='branch',repo=dict(full_name='a/b')),base=dict(ref='main'))
-        self.review = dict(user=dict(zip(('id','login','type'),verdict.BOT)),commit_id=self.sha,
-                           state='COMMENTED',body='FACTORY-V4 MINOR '+self.sha)
+        self.status = dict(commit_sha=self.sha,status='completed',has_any_findings=False,has_unresolved_findings=False)
+        self.bot = dict(zip(('id','login','type'),verdict.BOT))
 
-    def vote(self, rows, comments=None):
-        data = iter([[self.pr],rows,comments or []])
-        return verdict.decision(lambda _:next(data),'a/b','branch',self.sha)
+    def result(self, change=None, comments=None, reviews=None, merged=False, app=verdict.APP, user=None):
+        data = dict(code_review=dict(self.status,**(change or {})),security_review=dict(status=None))
+        body = '<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 '+json.dumps(data)+' -->'
+        row = dict(user=user or self.bot,performed_via_github_app=dict(id=app),body=body)
+        api = iter([[self.pr], [row] if comments is None else comments, reviews or []])
+        return verdict.clean(lambda _:next(api),'a/b','branch',self.sha,merged)
 
-    def test_explicit_decision(self):
-        self.assertEqual(self.vote([self.review]),'minor')
-        self.assertEqual(self.vote([dict(self.review,body='FACTORY-V4 MAJOR '+self.sha)]),'major')
+    def test_explicit_decision_and_recovery(self):
+        self.assertTrue(self.result())
+        self.assertFalse(self.result(merged=True))
+        self.pr['merged_at']='today'
+        self.assertTrue(self.result(merged=True))
+        self.assertFalse(self.result())
 
     def test_fail_closed(self):
-        for change in (dict(state='DISMISSED'),dict(state='CHANGES_REQUESTED'),dict(commit_id='old'),
-                       dict(body='👍'),dict(body='FACTORY-V4 MINOR '+'b'*40),dict(body='No findings'),
-                       dict(body='> '+self.review['body']),dict(user=dict(self.review['user'],id=1)),
-                       dict(user=dict(self.review['user'],login='github-actions[bot]'))):
-            self.assertEqual(self.vote([dict(self.review,**change)]),'hold')
-        self.assertEqual(self.vote([]),'hold')
-        self.assertEqual(self.vote([self.review]*2),'hold')
-        self.assertEqual(self.vote([self.review],[dict(commit_id=self.sha)]),'hold')
+        for change in (dict(status='running'),dict(status='failed'),dict(commit_sha='old'),
+                       dict(has_any_findings=True),dict(has_any_findings=None),dict(has_unresolved_findings=True)):
+            self.assertFalse(self.result(change))
+        self.assertFalse(self.result(comments=[]))
+        self.assertFalse(self.result(app=0))
+        self.assertFalse(self.result(user=dict(self.bot,id=1)))
+        self.assertFalse(self.result(user=dict(self.bot,login='github-actions[bot]')))
+        self.assertFalse(self.result(reviews=[dict(state='CHANGES_REQUESTED')]))
         self.pr['head']['repo']['full_name']='fork/b'
-        self.assertEqual(self.vote([self.review]),'hold')
+        self.assertFalse(self.result())
