@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
-import { connect, configured, redirectTo, authReturn, authReturnMessage } from './auth.js';
+import { connect, configured, redirectTo, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
@@ -185,6 +185,7 @@ function persist() {
   localStorage.setItem('cism.practice.activeKey', state.memoryKey);
 }
 
+let returnToPass = false;
 const account = createAccount({
   state,
   storage: localStorage,
@@ -197,7 +198,13 @@ const account = createAccount({
   examName: () => EXAM.name,
   remote: { deleteAttemptsRemote, deleteAllRemote, pushBank },
   cloud,
-  track: trackEvent,
+  track(name, data) {
+    trackEvent(name, data);
+    if (name === 'pass-waitlist' && remote?.supabase) {
+      // Analytics failure must never block joining.
+      void Promise.resolve(remote.supabase.rpc('count_waitlist_click')).catch(() => {});
+    }
+  },
   onIdentity: (user, token) => {
     // A session started by another account never continues under this one (its answers would land here).
     const owner = state.session?.meta?.owner;
@@ -207,6 +214,11 @@ const account = createAccount({
       if (state.route === 'session') state.route = 'practice';
     }
     state.pendingResume = false;
+    if (user && !state.recovery && !state.session && currentRoute() === 'account' && takeWaitlistReturn(localStorage, EXAM.id)) {
+      URL_EXAM = EXAM.id;
+      if (state.ready) location.hash = '#/pass';
+      else returnToPass = true;
+    }
     if (user) void syncExamChoice(user, token);
   },
   onEntitlements: () => {
@@ -948,6 +960,11 @@ function onClick(event) {
     trackEvent('demo-answer', { correct: state.demoPick === Number(demo.dataset.answer) });
   } else if (act === 'join-waitlist') {
     void account.joinWaitlist();
+    if (!state.user && remote?.supabase) {
+      try { localStorage.setItem('pass.return', JSON.stringify({ exam: EXAM.id, until: Date.now() + 3600000 })); } catch {}
+      state.accountMessage = 'Sign in or create a free account, then confirm on the exam pass page. You have not joined yet.';
+      location.hash = '#/account';
+    }
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
   } else if (act === 'share-score') {
@@ -1477,6 +1494,7 @@ async function loadRest() {
     state.authEnabled = Boolean(configured(CONFIG));
     state.accountMessage = 'Sign-in is configured, but the auth library did not load. Guest mode still works.';
   }
+  if (returnToPass && state.user && !state.recovery) location.hash = '#/pass';
   const route = currentRoute();
   state.ready = true;
   if (route === 'session' && !state.session) tryResume();

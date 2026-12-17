@@ -1164,7 +1164,7 @@ export function viewPass(model) {
   const messages = {
     joined: `You’re on the waitlist for the ${exam} exam pass. We’ll email ${email} when it launches.`,
     already: `You’re already on the waitlist for the ${exam} exam pass. We’ll email ${email} when it launches.`,
-    guest: 'Thanks. To get an email when it launches, <a href="#/account">sign in</a> and join the waitlist. Without an account we can’t email you.',
+    guest: 'You have not joined yet. To get an email when it launches, <a href="#/account">sign in</a> and join the waitlist. Without an account we can’t email you.',
     error: 'That didn’t work, so you’re not on the waitlist yet. Check your connection and try again.',
     limited: 'Too many tries in the last hour, so you’re not on the waitlist yet. Try again later.'
   };
@@ -1176,8 +1176,8 @@ export function viewPass(model) {
           <button class="btn" type="button" data-act="retry-pass">Try again</button>`;
   } else {
     const joined = note === 'joined' || note === 'already';
-    action = `${access.status === 'guest' && !note ? '<p>Interested in the exam pass? Sign in and join the waitlist to receive an email when it launches.</p>' : ''}
-          ${joined ? '' : `<button class="btn primary" type="button" id="join-waitlist" data-act="join-waitlist"${note === 'busy' ? ' disabled aria-disabled="true"' : ''}>${note === 'busy' ? 'Joining…' : 'Join the waitlist'}</button>`}
+    action = `${access.status === 'guest' && !note ? '<p>Interested in the exam pass? Sign in first, then confirm here to receive a launch email.</p>' : ''}
+          ${joined ? '' : `<button class="btn primary" type="button" id="join-waitlist" data-act="join-waitlist"${note === 'busy' ? ' disabled aria-disabled="true"' : ''}>${note === 'busy' ? 'Joining…' : access.status === 'guest' ? 'Sign in to join the waitlist' : 'Join the waitlist'}</button>`}
           <p class="meta" id="waitlist-status" tabindex="-1" data-announce>${messages[note] || ''}</p>
           ${access.status === 'none' ? '<p class="meta">Bought a pass already? <button class="linkish" type="button" data-act="refresh-pass">Refresh pass status</button></p>' : ''}`;
   }
