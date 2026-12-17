@@ -369,6 +369,30 @@ export const GUIDES = [
 
 /** Short opening notes for topic pages that already rank, keyed by exam/slug. Kept in each page's existing intent. */
 export const TOPIC_NOTES = {
+  'cc/non-repudiation-and-digital-signatures': {
+    note: 'A digital signature supports non-repudiation by providing evidence of who signed a document and whether it has changed. Suppose a buyer signs a purchase order with a private key. If someone changes the quantity from 10 to 100, verification with the corresponding public key fails. A shared signing key weakens the evidence about who signed. To keep the order confidential, the buyer also needs encryption.',
+    guide: { href: 'logging-and-monitoring-of-identity-and-access-activity.html', label: 'How access logs help trace a disputed action' }
+  },
+  'aaia/use-of-generative-ai-by-auditors': {
+    note: 'Auditors can use generative AI to flag gaps in evidence. Suppose an AI summary says a supplier contract lacks a right-to-audit clause. Before reporting a gap, check the signed contract, its schedules and any amendments. The clause may appear under “inspection rights”. Use an approved tool and remove confidential details the task does not require. The auditor remains responsible for the finding.',
+    guide: { href: 'human-oversight.html', label: 'When an AI-assisted decision needs human oversight' }
+  },
+  'cc/risk-treatment-options': {
+    note: 'The four risk treatment options are avoidance, mitigation, transfer and acceptance. Consider the risk of a supplier losing customer records. Keeping those records out of the service avoids that exposure. Restricting access reduces its likelihood. Insurance transfers some financial loss. The risk owner can formally accept the remaining risk within agreed limits. Buying insurance still leaves the organisation responsible for protecting the records.',
+    guide: { href: 'third-party-and-vendor-risk-management.html', label: 'How to assess risk when using a supplier' }
+  },
+  'aaism/training': {
+    note: 'Role-based AI literacy training starts with the decisions people make at work. Give a support agent a sample customer complaint to summarise safely. Ask a developer to spot sensitive data in a test log. To measure learning, repeat the exercise with unfamiliar examples and compare the percentage handled correctly. Attendance tells you who took the course. The follow-up shows who can apply it.',
+    guide: { href: 'ai-program-metrics.html', label: 'AI program metrics that show a change in behaviour' }
+  },
+  'aaism/ai-risk-appetite': {
+    note: 'AI risk appetite describes how much risk an organisation is willing to take to achieve a goal. Risk tolerance turns that choice into an operating limit. A retailer might accept occasional routing errors to speed up support, but set a limit of two misrouted tickets per 100. If five go astray, escalate to the risk owner and use manual routing while investigating. The threshold is specific to this example.',
+    guide: { href: 'ai-policies.html', label: 'How AI policies translate risk decisions into rules' }
+  },
+  'aaism/ethical-ai-principles': {
+    note: 'A hiring tool rejects an applicant. Transparency means disclosing how the tool was used. Explainability means giving the applicant a reason, such as a missing qualification. To assess fairness, compare how often the tool wrongly rejects qualified candidates across groups. If the tool missed a qualification on the CV, the applicant also needs a way to correct the record and request human review.',
+    guide: { href: 'bias-and-fairness-risk-measurement-and-mitigation.html', label: 'How to measure and reduce bias in AI decisions' }
+  },
   'cism/third-party-and-vendor-risk-assessment-and-due-diligence': {
     note: 'On CISM, third-party questions are about timing and leverage. Assess the risk of the data and access involved first, build security requirements into selection and the contract, and keep monitoring after signature. Accountability for the data stays with your organisation even when the work moves to the vendor.',
     guide: { href: 'guides/first-best-most-questions.html', label: 'How to answer FIRST questions on vendor risk' }
