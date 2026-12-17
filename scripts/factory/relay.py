@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import verdict
 
 SITE = 'jaspreetsingh0792/cism-arcade'
 BANK = SITE + '-banks'
@@ -93,6 +94,8 @@ def relay(s,now):
         require(task and re.fullmatch('[a-f0-9]{40}',head))
         if current==base:
             check(name,base,head)
+            vote = verdict.decision(api,SITE,name,head)
+            require(s.get('v4') and vote == ('minor' if s.get('auto') else 'major'))
             current=api('merges','-X','POST','-f','base=main','-f','head='+head)['sha']
         require(current==head or [p['sha'] for p in api('commits/'+current)['parents']]==[base,head])
     else:
