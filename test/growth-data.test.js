@@ -44,3 +44,15 @@ test('zero search traffic is a valid response for a 28-day inclusive range', () 
   assert.deepEqual(data.totals,[]);
   assert.equal((Date.parse(data.range.endDate)-Date.parse(data.range.startDate))/86400000,27);
 });
+
+import { report } from '../scripts/growth-report.mjs';
+
+test('daily report uses aggregate metrics and never prints raw query or page values', () => {
+  const searchConsole = {range:{startDate:'2026-11-17',endDate:'2026-12-14'},
+    totals:[{clicks:2,impressions:100,ctr:0.02,position:12.3}],
+    queries:[{keys:['private-query']}],pages:[{keys:['private-url'],impressions:1,position:14}],sitemaps:{}};
+  const text = report({searchConsole},[{number:78,author:{login:'app/claude'}}]);
+  assert.match(text,/2 clicks.*100 impressions.*2.00%.*12.3/);
+  assert.match(text,/#78/);
+  assert.doesNotMatch(text,/private-/);
+});

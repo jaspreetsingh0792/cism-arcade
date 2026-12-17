@@ -44,16 +44,18 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             You are the SecurityCertPrep growth analyst. Read agents/README.md, then follow agents/growth.md exactly.
-            Read growth-data.json in the current directory. Write the final Markdown report to growth-report.md
-            using Write. The next step publishes it. Always write the file, even on a rerun or if there
-            are no proposals. Use gh issue create only for eligible growth proposals.
+            Read growth-data.json and check existing proposals first. The workflow renders the daily
+            report automatically. Only create new, distinct, evidence-based growth proposals.
+            Do not infer index coverage from the deprecated sitemap indexed count.
           claude_args: |
             --permission-mode default
-            --allowedTools "Read,Write(./growth-report.md),Glob,Grep,WebFetch,Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(node:*)"
+            --allowedTools "Read,Glob,Grep,WebFetch,Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue create:*),Bash(node:*)"
       - name: Publish and verify the daily report
         if: ${{ !inputs.verify_only }}
         run: |
           set -euo pipefail
+          gh issue list --label growth --json number,author > "$RUNNER_TEMP/proposals.json"
+          node scripts/growth-report.mjs "$GROWTH_DATA" "$RUNNER_TEMP/proposals.json" > growth-report.md
           test -s growth-report.md
           test ! -L growth-report.md
           grep -qi 'impressions' growth-report.md
