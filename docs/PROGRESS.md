@@ -91,7 +91,8 @@ New sessions carry `meta: { exam, kind, paid, owner }` (kind: `quick`, `full`, `
 
 ### Waitlist
 
-- Guests: the button records interest in Umami only (`pass-waitlist`, `signedIn: false`, once per page) and explains that signing in and joining is needed to get an email. No database row.
+- Guests: the button ("Sign in to join the waitlist") records the click, saves the exam and a one-hour expiry in `localStorage` (`pass.return`), and opens Account. After sign-in the visitor returns to that exam's pass page and must click again to join; nothing is joined automatically. No registration row.
+- Every accepted click, guest or signed in, sends the Umami event `pass-waitlist` and adds one to the day's total in Supabase (`count_waitlist_click()`, migration 013). These are clicks, not people.
 - Signed in: `join_pass_waitlist(exam)` once per exam. Only `'joined'` or `'already'` count as success; anything else, an RPC error or a network failure shows a retryable error. The button is disabled while the request runs. A response that arrives after a sign-out or account switch is ignored.
 - The server allows 30 committed calls per account per hour (migration 012). Calls rejected with an exception (invalid exam) roll back their own count, so they are not limited; they write nothing; after that the page says "Too many tries in the last hour" and sends `pass-waitlist-error` with `reason: rate-limited`.
 - Retention (privacy page): registrations for an exam are deleted within 30 days after its launch notification, or 12 months after joining if it has not launched, whichever is first. **This is a manual owner task; nothing deletes them automatically.** Monthly, run:
@@ -126,6 +127,10 @@ localStorage.removeItem('cism.premium.dev')           // back to free
 ```
 
 This flag is ignored on securitycertprep.com and any other host, and it is not a purchase.
+
+### Database: migration 013 (applied 17 Dec 2026)
+
+`supabase/migrations/013_waitlist_metrics.sql` adds `waitlist_daily` (clicks per UTC day, no visitor identifiers), `count_waitlist_click()` for the site, and `waitlist_summary(report_token)` for the private weekly report. The summary returns totals only, and only for the reporting token, whose SHA-256 digest is in the function; the token itself is the `WAITLIST_REPORT` secret in the private banks repo. To rotate it, update both. Click counting starts on 17 Dec 2026; earlier clicks are in Umami only. Neither `anon` nor `authenticated` can read `pass_waitlist` or `waitlist_daily`.
 
 ### Database: migration 012 (applied 16 Dec 2026)
 
