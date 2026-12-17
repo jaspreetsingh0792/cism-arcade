@@ -11,6 +11,7 @@ import { EXAMS } from '../js/domains.js';
 import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
+import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
 import { SITEMAP_BATCH_URLS } from './seo-content/sitemap-batches.mjs';
 
@@ -306,6 +307,27 @@ function pickRelated(group, groups) {
     .map((page) => ({ page, score: jaccard(toks(group.slug), toks(page.slug)) }))
     .sort((a, b) => b.score - a.score || Number(a.page.noindex) - Number(b.page.noindex) || b.page.items.length - a.page.items.length || a.page.slug.localeCompare(b.page.slug));
   return ranked.slice(0, Math.min(8, ranked.length)).map((row) => row.page);
+}
+
+function topicGuideBlock(guide) {
+  const row = ([name, ...cells]) => `<tr><th scope="row">${esc(name)}</th>${cells.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`;
+  return `
+      <section class="guide topic-guide">
+        <h2>${esc(guide.title)}</h2>
+        ${guide.intro.map((text) => `<p>${esc(text)}</p>`).join('\n        ')}
+        <table class="facts">
+          <thead><tr>${guide.table.head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead>
+          <tbody>
+          ${guide.table.rows.map(row).join('\n          ')}
+          </tbody>
+        </table>${guide.extra ? `
+        <p>${esc(guide.extra)}</p>` : ''}
+        <h3>Worked example</h3>
+        <p>${esc(guide.example)}</p>
+        <h3>Choosing between close answers</h3>
+        <ul class="checklist">${guide.tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>
+        <p>Read next: ${guide.links.map((link) => `<a href="${link.href}">${esc(link.label)}</a>`).join(' · ')}</p>
+      </section>`;
 }
 
 function relatedBlock(related) {
@@ -1311,11 +1333,13 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const word = questionWord(n);
       const primary = domainById(exam, group.primaryDomain);
       const hasDomainPage = exam.id === 'cism';
+      const guide = TOPIC_GUIDES[`${exam.id}/${group.slug}`];
+      const label = guide?.label || group.topic;
       const topicCrumbs = [
         { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
         { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
         ...(hasDomainPage ? [{ name: `Domain ${primary.id}: ${primary.name}`, href: `domain-${primary.id}/`, absolute: `${SITE}/${exam.id}/domain-${primary.id}/` }] : []),
-        { name: group.topic, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
+        { name: label, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
       ];
       const related = pickRelated(group, groups);
       const samples = samplePick(group.items);
@@ -1328,16 +1352,18 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const body = `
     <main>
       ${crumbs(topicCrumbs)}
-      <h1>${esc(exam.name)} practice questions: ${esc(group.topic)}</h1>
+      <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise with a score and a dashboard</a></div>
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise with a score and a dashboard</a></div>${guide ? topicGuideBlock(guide) : ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
       ${moreBlock(exam, n, samples.length)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
-        title: `${exam.name} ${group.topic} practice questions (free) | SecurityCertPrep`,
-        description: `${n} free ${exam.name} practice ${word} on ${group.topic}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`,
+        title: `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
+        description: guide
+          ? `${guide.title}${/[?]$/.test(guide.title) ? '' : '.'} Study guide with a worked example, plus ${n} free ${exam.name} practice ${word} on ${label}.`
+          : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`,
         url: `/${exam.id}/${group.slug}.html`,
         depth: 1,
         exam,

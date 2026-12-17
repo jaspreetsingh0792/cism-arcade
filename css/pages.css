@@ -71,6 +71,8 @@ h2 { font-size: 1.25rem; margin: 40px 0 12px; }
 .reviewed { color: var(--muted); font-size: 0.875rem; }
 .topic-note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: var(--ink-2); }
 .guide table.facts th { width: auto; }
+.topic-guide .facts th, .topic-guide .facts td { padding-right: 16px; }
+.topic-guide .facts tbody th { color: inherit; font-weight: 650; }
 h1, h2, h3, .q h3 { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .wrap { padding: 16px 16px 48px; }

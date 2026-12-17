@@ -1,0 +1,601 @@
+/**
+ * Study guides for topic pages Google had crawled but not indexed (Search Console, 17 December 2026).
+ * Keyed by exam/slug. Where two exams share a topic, each guide takes the angle of its own exam.
+ * `label` replaces a bank topic name that means little on its own in the page title and heading.
+ */
+export const TOPIC_GUIDES = {
+  'csslp/threat-modeling-methodologies': {
+    title: 'Which threat modelling method fits which question?',
+    intro: [
+      'Threat modelling asks what could go wrong with a design while the design is still cheap to change. Most methods share the same start: draw how data moves, mark the trust boundaries, then look for threats where data crosses them. They differ in what they help you find.'
+    ],
+    table: {
+      head: ['Method', 'What it is for', 'Clue in the question'],
+      rows: [
+        ['STRIDE', 'Sorting threats to a design into six categories', 'A data flow diagram, or a single threat to name'],
+        ['PASTA', 'Seven stages that tie technical threats to business objectives and simulate attacks', 'Risk-centric, business impact, attack simulation'],
+        ['LINDDUN', 'Privacy threats such as linking or identifying people', 'Personal data, privacy by design'],
+        ['Attack trees', 'Breaking one attacker goal into the steps that reach it', 'One goal at the root, AND/OR branches'],
+        ['DREAD', 'Scoring threats that are already known', 'Ranking, not discovery']
+      ]
+    },
+    extra: 'Each STRIDE category breaks one security property: spoofing breaks authentication, tampering breaks integrity, repudiation breaks non-repudiation, information disclosure breaks confidentiality, denial of service breaks availability and elevation of privilege breaks authorisation.',
+    example: 'A mobile app sends a transfer request to an API, which writes to a ledger. The request crosses a trust boundary between the phone and the API. Could someone pose as the user (spoofing)? Change the amount on the way (tampering)? Deny sending it later (repudiation)? Signed requests address the second question, and an audit record tied to the user addresses the third. Neither stops a flood of requests, so availability still needs its own control.',
+    tips: [
+      'If no model exists yet, drawing the data flows comes before listing threats or choosing controls.',
+      'A model goes out of date when the design changes. Adding a new external integration is a reason to revisit it.',
+      'STRIDE finds and names threats. It does not rank them, so an answer that uses it to set priorities is incomplete.'
+    ],
+    links: [{ href: 'data-flow-diagrams-and-trust-boundaries.html', label: 'Data flow diagrams and trust boundaries' }, { href: 'abuse-cases-and-misuse-cases.html', label: 'Abuse and misuse cases' }]
+  },
+
+  'pentest/password-attacks': {
+    title: 'Choosing a password attack during a test',
+    intro: [
+      'A tester picks a password attack by asking what they hold: a login page, a captured hash or a list of leaked credentials. Online attacks touch the live service, so they are slow, logged and can lock people out. Offline attacks work on captured hashes and are limited only by hardware and the hash type.'
+    ],
+    table: {
+      head: ['What you hold', 'Attack', 'Main constraint'],
+      rows: [
+        ['Many usernames, no passwords', 'Password spraying: one likely password across all accounts', 'Lockout threshold and observation window'],
+        ['Username and password pairs from another breach', 'Credential stuffing', 'Only works where people reuse passwords; MFA stops most of it'],
+        ['NTLM hashes', 'Offline cracking (hashcat mode 1000), or pass the hash without cracking', 'Password strength'],
+        ['A captured NetNTLMv2 exchange', 'Offline cracking (mode 5600) or relay', 'Cannot be passed like an NTLM hash'],
+        ['Kerberos service tickets', 'Kerberoasting: crack the service account password offline', 'Long managed passwords defeat it']
+      ]
+    },
+    extra: 'In hashcat, -m names the hash type and -a names the attack mode: 0 is a straight wordlist, 1 combines two lists, 3 is a mask, 6 is a wordlist plus a mask and 7 is a mask plus a wordlist. Rules (-r) change each word, for example by adding a year.',
+    example: 'The rules of engagement allow spraying and the client’s policy locks an account after five failures in 30 minutes. A tester tries one password per account, waits longer than 30 minutes and tries the next. Ten quick guesses against one account would have locked out a real user and stopped the test for a reason that has nothing to do with security.',
+    tips: [
+      'Read -m and -a separately. Many wrong answers describe the other flag.',
+      'One password across many accounts is spraying. Many passwords against one account is brute force. Known pairs are stuffing.',
+      'If the scenario mentions lockouts or production users, the best answer usually respects the agreed limits before it aims for speed.'
+    ],
+    links: [{ href: 'authentication-and-kerberos-attacks.html', label: 'Authentication and Kerberos attacks' }, { href: '../secplus/password-attacks.html', label: 'How the same attacks look in the logs (Security+)' }]
+  },
+
+  'cism/ea': {
+    label: 'Enterprise architecture (EA)',
+    title: 'What enterprise architecture means for a security manager',
+    intro: [
+      'Enterprise architecture (EA) describes how an organisation’s processes, information, applications and technology fit together, now and in the planned future. Security architecture is part of that picture. On CISM you are not asked to draw it. You are asked to use it to keep security aligned with the business and to see the effect of a change before it happens.'
+    ],
+    table: {
+      head: ['Architecture view', 'Question it answers', 'Security use'],
+      rows: [
+        ['Business', 'Which processes and goals depend on this?', 'Ties protection to what matters most'],
+        ['Data', 'What information exists and where does it flow?', 'Classification and ownership'],
+        ['Application', 'Which systems exchange that information?', 'Dependencies and trust between systems'],
+        ['Technology', 'What does it run on?', 'Standards, platforms and technical controls']
+      ]
+    },
+    extra: 'A logical design shows services, data flows and relationships without naming products. A physical design names the platforms and hardware. If a question says no product has been chosen, the logical view is the one that fits.',
+    example: 'A business unit wants to buy a customer portal outside the approved platforms. The architecture shows that three billing processes read the same customer data. That turns a product debate into a business one: the unit can see which processes are exposed, the architect can propose an approved pattern, and any exception goes to the risk owner with the facts attached.',
+    tips: [
+      'Prefer answers that align security with the existing architecture over answers that build a separate security design.',
+      'Architecture informs a decision. The business owner still makes the risk decision.',
+      'Before retiring or replacing a system, look for the view that shows dependencies.'
+    ],
+    links: [{ href: 'strategy.html', label: 'Security strategy' }, { href: 'governance.html', label: 'Security governance' }]
+  },
+
+  'pentest/defense-evasion-and-anti-forensics': {
+    title: 'Evasion techniques and the evidence they leave',
+    intro: [
+      'PenTest+ expects you to recognise how attackers avoid detection and to know what each technique leaves behind. The second half matters as much as the first, because your report has to help the client detect the same behaviour next time.'
+    ],
+    table: {
+      head: ['Technique', 'What it does', 'Evidence that remains'],
+      rows: [
+        ['Living off the land', 'Uses signed tools already on the system, such as certutil or rundll32', 'Unusual command lines and parent processes'],
+        ['Clearing event logs', 'Removes local history', 'Event ID 1102 for the Security log, and copies already forwarded to the SIEM'],
+        ['Timestomping', 'Changes file times to blend in', 'Mismatch between $STANDARD_INFORMATION and $FILE_NAME times in the MFT'],
+        ['Obfuscation or packing', 'Hides code from static inspection', 'High entropy, few readable strings, script block logs after decoding'],
+        ['In-memory execution', 'Avoids writing a file to disk', 'Memory images, process injection alerts, network connections']
+      ]
+    },
+    example: 'On an authorised test, a tool was copied to a server and its timestamps were altered. The tester records the original values, the file’s hash and the time of the change, then restores the file or removes it during cleanup. The report explains that comparing the two sets of NTFS timestamps would have exposed the change. The client gets a detection idea as well as a finding.',
+    tips: [
+      'Clearing a log is itself an event. “No trace” answers are rarely right.',
+      'Destroying client logs is normally outside the rules of engagement. Check the scope before choosing an action that removes evidence.',
+      'If a question stresses application control, look for a signed, built-in binary.'
+    ],
+    links: [{ href: 'cleanup-and-restoration-activities.html', label: 'Cleanup and restoration' }, { href: 'command-and-control.html', label: 'Command and control' }]
+  },
+
+  'cysa/cvss-scoring': {
+    title: 'Reading a CVSS vector and adjusting it for your environment',
+    intro: [
+      'A CVSS base score describes how severe a vulnerability is in general. An analyst’s job is to read the vector behind the number, then add what is known about exploitation and about the affected asset. The vector tells you more than the score.'
+    ],
+    table: {
+      head: ['Base metric (v3.1)', 'Values, worst first', 'Plain question'],
+      rows: [
+        ['Attack Vector (AV)', 'Network, Adjacent, Local, Physical', 'From how far away?'],
+        ['Attack Complexity (AC)', 'Low, High', 'Does it need special conditions?'],
+        ['Privileges Required (PR)', 'None, Low, High', 'Is a login needed first?'],
+        ['User Interaction (UI)', 'None, Required', 'Must somebody else act?'],
+        ['Scope (S)', 'Changed, Unchanged', 'Does it reach beyond the vulnerable component’s authority?'],
+        ['Impact (C, I, A)', 'High, Low, None', 'What is lost?']
+      ]
+    },
+    extra: 'Severity bands in v3.1 are Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9 and Critical 9.0–10.0. Temporal metrics cover exploit maturity, available fixes and confidence in the report. Environmental metrics cover your own asset. CVSS v4.0 renames the temporal group to Threat, drops Scope in favour of separate impact on subsequent systems, and adds Attack Requirements.',
+    example: 'AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N scores 7.5: anyone on the network can read everything the component holds, but cannot change or stop it. AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H scores 7.8, slightly higher, yet the attacker already needs an account on the machine. If the first sits on an internet-facing customer database and the second on an isolated lab host, the lower score comes first.',
+    tips: [
+      'New exploit code changes the temporal (threat) metrics. It never changes the base score.',
+      'Asset importance belongs in the environmental metrics, through the confidentiality, integrity and availability requirements.',
+      'Scope describes crossing a security authority. High impact on its own does not mean scope has changed.'
+    ],
+    links: [{ href: 'mitigation-and-remediation.html', label: 'Mitigation and remediation' }, { href: '../pentest/cvss-scoring.html', label: 'CVSS with EPSS and KEV, from a tester’s view (PenTest+)' }]
+  },
+
+  'pentest/cvss-scoring': {
+    title: 'CVSS, EPSS and KEV: deciding what to report first',
+    intro: [
+      'A scanner can return hundreds of findings with a Critical label. A useful penetration test report explains which ones matter to this client. That takes three different signals, and PenTest+ questions often test whether you know what each one measures.'
+    ],
+    table: {
+      head: ['Signal', 'What it tells you', 'What it does not tell you'],
+      rows: [
+        ['CVSS base score', 'How severe the flaw is if exploited, on a 0–10 scale', 'Whether anyone is exploiting it'],
+        ['EPSS', 'Estimated probability of exploitation in the wild in the next 30 days', 'How much damage it would do to this client'],
+        ['CISA KEV catalog', 'Exploitation has been confirmed', 'That anything missing from the list is safe'],
+        ['Your own test result', 'Whether it works here, with these controls', 'How widely it is exploited elsewhere']
+      ]
+    },
+    extra: 'Include the vector and the CVSS version with every score. A 9.8 under v3.1 and a score under v4.0 come from different formulas and should not be compared as if they were the same scale.',
+    example: 'Finding A is AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, a 9.8, on a host that only two administrators can reach. Finding B is reflected cross-site scripting, AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N, a 6.1, on the public login page, and your test used it to capture a working session. Report both, but B may be the more urgent story because you showed it leads to account takeover. Explain that reasoning in the report and leave the base score unchanged.',
+    tips: [
+      'If one option is confirmed as exploited and exposed to the internet, it usually outranks a higher score on an isolated system.',
+      'Do not raise a base score to express urgency. Use the priority or risk rating in the report instead.',
+      'A chain of two medium findings can have a high combined impact. Describe the chain as its own finding.'
+    ],
+    links: [{ href: 'risk-based-prioritization-using-exploitability.html', label: 'Risk-based prioritisation' }, { href: '../cysa/cvss-scoring.html', label: 'How to read each CVSS metric (CySA+)' }]
+  },
+
+  'cism/quantum-computing': {
+    title: 'The quantum risk a security manager has to plan for',
+    intro: [
+      'A large enough quantum computer would break the public-key algorithms that protect most key exchange and digital signatures today. No such machine is publicly known, so the management question is about timing: how long must the data stay secret, and how long will migration take?'
+    ],
+    table: {
+      head: ['In use today', 'Effect of a large quantum computer', 'Planned response'],
+      rows: [
+        ['RSA, Diffie-Hellman and elliptic curve', 'Broken by Shor’s algorithm', 'Replace with post-quantum algorithms'],
+        ['AES', 'Grover’s algorithm weakens the effective key strength', 'Use 256-bit keys'],
+        ['SHA-2 and SHA-3', 'Weakened, not broken', 'Use longer outputs where needed']
+      ]
+    },
+    extra: 'NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM) for key establishment, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures.',
+    example: 'A hospital group must keep research records confidential for 25 years. An attacker can record encrypted traffic now and decrypt it later. If migration takes five years and a capable machine appears in 15, data sent today is already at risk, because 5 + 25 is more than 15. A session token that expires in ten minutes carries no such risk. The first action is an inventory of where public-key cryptography protects long-lived data.',
+    tips: [
+      'Look for data with a long confidentiality life. That is where “harvest now, decrypt later” matters.',
+      'Inventory and risk assessment come before buying a product.',
+      'Crypto-agility, the ability to change algorithms without rebuilding systems, is a programme goal and belongs in supplier requirements too.'
+    ],
+    links: [{ href: 'risk-treatment-options.html', label: 'Risk treatment options' }, { href: 'risk-assessment-methodologies.html', label: 'Risk assessment methodologies' }]
+  },
+
+  'cysa/threat-hunting': {
+    title: 'How to turn a suspicion into a threat hunt',
+    intro: [
+      'Threat hunting starts where alerts stop. The hunter assumes something has been missed, states what it would look like and searches for it. The quality of a hunt depends on the hypothesis: it should name a behaviour, a place to look and the evidence that would prove it wrong.'
+    ],
+    table: {
+      head: ['Suspected behaviour', 'Where to look', 'What stands out'],
+      rows: [
+        ['Persistence through scheduled tasks', 'Event ID 4698, Sysmon process creation (ID 1)', 'Tasks that start encoded PowerShell'],
+        ['Service-based lateral movement', 'Event ID 7045 with a type 3 logon (4624)', 'A new service right after a remote logon'],
+        ['Remote execution through WMI', 'Process creation logs', 'WmiPrvSE.exe starting a command shell'],
+        ['Command-and-control beaconing', 'Proxy, DNS and network connection logs', 'Regular intervals to a rare domain'],
+        ['Credential dumping', 'Sysmon process access (ID 10)', 'An unusual process reading LSASS memory']
+      ]
+    },
+    example: 'Hypothesis: “If someone is using WMI to move between our servers, WmiPrvSE.exe will have started cmd.exe or powershell.exe on at least one of them in the last 30 days.” The search returns 40 hits. Thirty-eight match the inventory tool’s service account and schedule. Two come from a user workstation at night. Those two go to incident response, and the query becomes a detection rule with the inventory tool excluded.',
+    tips: [
+      'In ATT&CK, a tactic is the goal and a technique is the method.',
+      'A good hypothesis can be tested with data you collect. If the logs do not exist, the first result of the hunt is a logging gap.',
+      'A hunt that finds nothing still has value if it produces a new detection or confirms coverage.'
+    ],
+    links: [{ href: 'log-sources-and-log-ingestion.html', label: 'Log sources and ingestion' }, { href: '../securityx/threat-hunting-and-threat-intelligence.html', label: 'Sharing intelligence with STIX and TAXII (SecurityX)' }]
+  },
+
+  'cysa/attack-identification-and-root-cause-analysis': {
+    title: 'From the alert to the root cause',
+    intro: [
+      'An alert shows a symptom. Root cause analysis works backwards from it until you reach the condition that let the attacker in, and forwards until you know how far they got. Fixing only the symptom invites the same attacker back through the same door.'
+    ],
+    table: {
+      head: ['Evidence', 'What it suggests', 'Next question'],
+      rows: [
+        ['Web server process starts a command shell', 'Web shell or code execution in the application', 'Which upload or request came just before?'],
+        ['Zone.Identifier stream on a file', 'The file arrived from the internet', 'Which site or email delivered it?'],
+        ['Many failures, then one success', 'A guessed or sprayed password', 'Why was one factor enough?'],
+        ['Office application starts a script host', 'Malicious document', 'Who else received it?'],
+        ['Same file hash on several hosts', 'Spread, or a shared source', 'Which host had it first?']
+      ]
+    },
+    example: 'A server runs an unknown binary. The process tree shows that the web server started it. The access log shows a file upload two minutes earlier, and the upload form accepts any file type. The binary is the symptom, the upload is the entry point, and the missing file validation is the root cause. Removing the binary contains nothing if the form stays open, and the analyst still has to check whether the server’s stored credentials were used elsewhere.',
+    tips: [
+      'Build a timeline in a single time zone before naming a cause.',
+      'To find the scope, search all telemetry for the domain, address and hash. Do not stop at the first host.',
+      'Root cause is something you can fix: a missing control, a misconfiguration or a process gap. “Malware” is not a root cause.'
+    ],
+    links: [{ href: 'containment-strategies.html', label: 'Containment strategies' }, { href: 'digital-forensics.html', label: 'Digital forensics' }]
+  },
+
+  'issap/privileged-access-management-and-just-in-time-access': {
+    title: 'Designing privileged access that does not stand open',
+    intro: [
+      'Permanent administrator rights are an exposure every hour they exist, even when nobody uses them. An ISSAP design reduces that exposure in layers: know which privileged accounts exist, protect their credentials, then remove standing rights wherever work allows it.'
+    ],
+    table: {
+      head: ['Component', 'Purpose', 'Design question'],
+      rows: [
+        ['Discovery', 'Finds administrator, service, application and shared accounts', 'How are new accounts detected after the first scan?'],
+        ['Credential vault', 'Stores and rotates secrets', 'What happens if the vault is unavailable?'],
+        ['Session broker', 'Connects the administrator without revealing the password, and records the session', 'Can anyone go around it?'],
+        ['Just-in-time elevation', 'Grants rights for a limited time after approval', 'Who approves at 3 a.m.?'],
+        ['Break-glass account', 'Access when the normal path fails', 'How is use detected and reviewed?']
+      ]
+    },
+    extra: 'Just-in-time limits how long a right exists. Just-enough administration limits what the right allows. A strong design uses both.',
+    example: 'Six engineers hold permanent domain administrator rights that they use about four hours a month. In the new design their daily accounts have no privileges. An approved request grants a role for two hours, through a broker that records the session, from a hardened workstation. Two break-glass accounts stay outside the broker, with sealed credentials and an alert on any use. Standing exposure for the six drops from about 730 hours a month each to the hours actually worked.',
+    tips: [
+      'If the organisation does not know which privileged accounts exist, discovery comes first.',
+      'Service accounts need rotation and scope limits too. They cannot answer an MFA prompt.',
+      'A vault that administrators can bypass is storage, not control. Look for the design that closes the direct path.'
+    ],
+    links: [{ href: 'identity-governance-and-administration.html', label: 'Identity governance and administration' }, { href: 'session-management-and-token-security.html', label: 'Session management and token security' }]
+  },
+
+  'issap/server': {
+    label: 'Server and virtualisation security',
+    title: 'Choosing the right isolation for a server workload',
+    intro: [
+      'Server questions in ISSAP are design questions. How strongly must workloads be separated, how do you know a host is still in its approved state, and who can change it? The strength of the separation should follow the sensitivity of what runs side by side.'
+    ],
+    table: {
+      head: ['Option', 'What tenants share', 'When it fits'],
+      rows: [
+        ['Separate physical hosts', 'Network and facilities only', 'Highest sensitivity, or a regulatory demand'],
+        ['Virtual machines on a Type 1 hypervisor', 'Hypervisor and hardware', 'Different trust levels with a managed host'],
+        ['Virtual machines on a Type 2 hypervisor', 'Hypervisor, host operating system and hardware', 'Desktops and labs'],
+        ['Containers', 'Operating system kernel', 'Workloads at the same trust level']
+      ]
+    },
+    extra: 'A hardened baseline, such as one adapted from a CIS Benchmark, sets the approved state. Secure Boot checks signatures before code runs at start-up. Measured Boot records what ran, in a TPM, so that another system can verify it later.',
+    example: 'A provider runs a payroll service and a public demo site. Containers on one host would be cheap, but a kernel flaw reached through the demo would expose payroll. The architect puts them on separate virtual machines in different clusters, keeps the hypervisor management network apart from both, and builds each role from its own baseline. The demo team loses nothing, and payroll no longer depends on the demo being well written.',
+    tips: [
+      'Define the baseline before automating the build. Automation repeats mistakes as reliably as good settings.',
+      'Containers share a kernel. If tenants must not trust each other, look for a stronger boundary.',
+      'Access to the hypervisor’s management interface equals access to every guest. Treat it as privileged.'
+    ],
+    links: [{ href: 'cloud-infrastructure-security.html', label: 'Cloud infrastructure security' }, { href: 'network-segmentation-and-microsegmentation-design.html', label: 'Segmentation design' }]
+  },
+
+  'securityx/authentication-and-authorization-models': {
+    title: 'Matching the access model and the sign-in method to the case',
+    intro: [
+      'Authentication proves who is asking. Authorisation decides what they may do. SecurityX scenarios usually fail in one of the two, so decide which one is broken before you look at the options.'
+    ],
+    table: {
+      head: ['Model', 'Access is decided by', 'Clue in the scenario'],
+      rows: [
+        ['RBAC', 'The person’s role', 'Stable job functions, easy review'],
+        ['ABAC', 'Attributes of user, resource, action and context', 'Department and device and location together'],
+        ['MAC', 'Labels and clearances set centrally', 'Classified data; owners cannot change access'],
+        ['DAC', 'The resource owner', 'Users share their own files'],
+        ['Rule-based', 'Conditions that apply to everyone', 'Firewall rules, time-of-day limits']
+      ]
+    },
+    extra: 'Sign-in methods differ in how they resist phishing. A one-time code or a push prompt can be relayed or approved by mistake. A FIDO2/WebAuthn credential is tied to the genuine site’s origin, so a look-alike site gets nothing it can use. Number matching makes push fatigue harder to exploit, but it does not make push phishing-resistant.',
+    example: 'A nurse should open a record only for patients on the current ward, from a hospital device. With roles alone, you would need a role for each ward and device type, and it would change every shift. With attributes, one policy covers it: role is nurse, patient’s ward equals nurse’s ward, device is managed. The role still matters, as one attribute among several.',
+    tips: [
+      'When several conditions must hold together, ABAC is usually the answer.',
+      'If the attacker already had the correct password, the fix is in the second factor or the session, not in password length.',
+      'OAuth 2.0 delegates authorisation. OpenID Connect adds the identity layer.'
+    ],
+    links: [{ href: 'identity-and-access-management-architecture.html', label: 'Identity and access management architecture' }, { href: 'identity-engineering-and-implementation.html', label: 'Fixing SAML, OIDC and secrets problems' }]
+  },
+
+  'secplus/technical-change-management-implications': {
+    title: 'What a technical change can break, and how to check first',
+    intro: [
+      'Security+ treats change management as a security control, because many outages and exposures begin with an approved change nobody tested. The technical side asks what the change touches: lists that allow or block software, running services, old applications and anything that depends on them.'
+    ],
+    table: {
+      head: ['Implication', 'What can go wrong', 'Check before the change'],
+      rows: [
+        ['Allow list', 'A legitimate program is blocked', 'Run in audit mode and review what would be blocked'],
+        ['Deny list', 'A new or altered threat is not on the list', 'Do not rely on it alone'],
+        ['Service or application restart', 'Users lose sessions or unsaved work', 'Use a maintenance window and tell users'],
+        ['Legacy application', 'It fails with the new setting and has no vendor support', 'Test it separately and plan an exception'],
+        ['Dependencies', 'Another system stops when this one changes', 'Map what connects to it']
+      ]
+    },
+    extra: 'Finish the change by updating diagrams, procedures and the version record. Out-of-date documents turn the next incident into guesswork.',
+    example: 'A team disables an old TLS version on a web server. The site works, but a warehouse scanner that uses the old version stops sending stock updates. A dependency check would have found it. So would a pilot on one server. The backout plan, restoring the previous configuration file from version control, brings the scanners back in minutes while a supported client is arranged.',
+    tips: [
+      'An allow list blocks everything that is not approved. A deny list permits everything that is not known to be bad.',
+      'For “what should be done FIRST” with a risky rollout, look for testing or audit mode before enforcement.',
+      'A backout plan is written before the change, not during the outage.'
+    ],
+    links: [{ href: 'change-management-business-processes.html', label: 'Change management business processes' }, { href: 'secure-baselines-and-hardening-of-endpoints.html', label: 'Secure baselines and hardening' }]
+  },
+
+  'secplus/indicators-of-malicious-activity': {
+    title: 'Reading indicators: what each sign points to',
+    intro: [
+      'An indicator is a clue that something may be wrong. One clue rarely proves an attack, so Security+ questions give you a short log or a description and ask for the most likely explanation. Read the pattern first: how many accounts, how many sources, over how much time.'
+    ],
+    table: {
+      head: ['Indicator', 'Often points to', 'An innocent explanation to rule out'],
+      rows: [
+        ['Account lockouts across many users', 'Password guessing or spraying', 'An expired password saved in a service'],
+        ['Impossible travel', 'Stolen credentials', 'A VPN or mobile gateway in another country'],
+        ['Concurrent sessions', 'A shared or stolen account', 'A phone and a laptop in use together'],
+        ['High processor or network use', 'Cryptomining, a botnet or data theft', 'A backup or update'],
+        ['Missing logs or an odd logging time', 'An attacker hiding activity', 'A failed log agent or a wrong clock'],
+        ['Files that cannot be opened', 'Ransomware', 'A storage or permission fault']
+      ]
+    },
+    example: 'At 02:10 one workstation starts sending 400 MB an hour to an address it has never contacted. The backup runs at 23:00 to a known server, so that does not explain it. The same user also signed in at 02:05 from a new location. Two separate indicators now agree, which makes data theft through a stolen account far more likely than a fault. The next step is to contain the host and the account, and keep the logs.',
+    tips: [
+      'Many accounts with one or two failures each suggests spraying. One account with many failures suggests brute force.',
+      'Missing logs are an indicator in their own right.',
+      'Choose the option that explains every detail in the log. Discard one that explains only the first line.'
+    ],
+    links: [{ href: 'password-attacks.html', label: 'Password attacks' }, { href: 'security-monitoring-and-alerting.html', label: 'Security monitoring and alerting' }]
+  },
+
+  'secplus/password-attacks': {
+    title: 'How to tell password attacks apart in a log',
+    intro: [
+      'Security+ password questions usually show you a pattern and ask for its name or the best defence. Three counts settle most of them: how many accounts, how many passwords per account, and whether the attacker already had valid pairs.'
+    ],
+    table: {
+      head: ['Attack', 'Pattern', 'Best-fitting defence'],
+      rows: [
+        ['Brute force', 'One account, many passwords', 'Lockout or throttling, long passwords'],
+        ['Password spraying', 'Many accounts, one or two common passwords each', 'Banned-password list, MFA, alerts across accounts'],
+        ['Credential stuffing', 'Many accounts, one specific pair each, a small success rate', 'MFA, checks against breached passwords'],
+        ['Dictionary', 'Likely words and variations', 'Longer passphrases, banned-password list'],
+        ['Rainbow table', 'Offline, using precomputed hashes', 'A unique salt for each password']
+      ]
+    },
+    extra: 'Spraying slips under a lockout rule because each account sees only one or two failures. You notice it by counting failures across all accounts, for example by source address.',
+    example: 'A log shows 500 accounts with one failed sign-in each within half an hour, then three successes. Lockout never triggered. That is spraying, and the three successes need a password reset and a session review now. Had the log shown 500 different email and password pairs with a one per cent success rate, it would be credential stuffing, and the company’s own password database might be perfectly intact.',
+    tips: [
+      'Salting defeats precomputed tables. It does not stop someone guessing a weak password.',
+      'Lockout helps against brute force and does little against spraying.',
+      'MFA is the most useful single control when the attacker already holds a correct password.'
+    ],
+    links: [{ href: 'indicators-of-malicious-activity.html', label: 'Indicators of malicious activity' }, { href: '../pentest/password-attacks.html', label: 'Which attack a tester would choose, and why (PenTest+)' }]
+  },
+
+  'secplus/wireless-security': {
+    title: 'Choosing Wi-Fi security settings for a scenario',
+    intro: [
+      'Two decisions answer most Security+ wireless questions. First, which WPA mode: a shared password for a home or small office, or individual sign-in for a company. Second, if it is a company, which EAP method carries the sign-in.'
+    ],
+    table: {
+      head: ['Option', 'How it authenticates', 'When to choose it'],
+      rows: [
+        ['WPA2-Personal', 'Pre-shared key; a captured handshake can be attacked offline', 'Only when devices cannot use WPA3'],
+        ['WPA3-Personal', 'SAE, which resists offline guessing', 'A shared password is acceptable'],
+        ['Enterprise with EAP-TLS', 'Certificates on both client and server', 'Strongest choice; needs certificates on devices'],
+        ['Enterprise with PEAP', 'Server certificate, then a password inside the tunnel', 'No client certificates'],
+        ['Enterprise with EAP-TTLS', 'Server certificate, with a choice of inner methods', 'Mixed clients']
+      ]
+    },
+    extra: 'In an 802.1X network the device is the supplicant, the access point is the authenticator and the RADIUS server is the authentication server. WPA3 also requires protected management frames, which block the forged deauthentication messages used to force a new handshake.',
+    example: 'A clinic uses WPA2-Personal and the password is known to former staff. Changing the password helps for a week. Moving to WPA3-Personal stops offline guessing but still gives everyone the same secret. With Enterprise mode and EAP-TLS, each device has its own certificate, and a lost tablet is dealt with by revoking one certificate. Patients get a separate guest network with no route to clinical systems.',
+    tips: [
+      'If the question says no passwords, or certificates on both sides, choose EAP-TLS.',
+      'A site survey comes before buying or placing access points. A heat map shows the result.',
+      'Hiding the SSID and filtering MAC addresses are not security controls you can depend on.'
+    ],
+    links: [{ href: 'access-control-models-and-mfa.html', label: 'Access control models and MFA' }, { href: 'firewall-rules.html', label: 'Firewall rules' }]
+  },
+
+  'issap/operational-technology': {
+    title: 'Why OT architecture puts safety before confidentiality',
+    intro: [
+      'Operational technology controls physical processes: pumps, turbines, production lines. A wrong command can injure someone, and a restart can stop a plant. That changes the order of priorities. Safety and availability come first, and familiar IT actions such as scanning, patching or isolating a host need agreement with operations.'
+    ],
+    table: {
+      head: ['Design element', 'What it does', 'Point to remember'],
+      rows: [
+        ['Purdue levels', 'Separate field devices and control (0–2), site operations (3) and business systems (4–5)', 'Traffic should not jump straight from business to control'],
+        ['Industrial DMZ', 'Holds shared services between levels 3 and 4', 'Sessions end there; nothing passes straight through'],
+        ['Zones (ISA/IEC 62443)', 'Group assets with the same security requirements', 'Each zone has a target security level'],
+        ['Conduits (ISA/IEC 62443)', 'Group the communications that connect zones', 'Controls are applied to the conduit'],
+        ['Unidirectional gateway', 'Lets data leave in hardware, with no return path', 'Suits monitoring; no remote control through it']
+      ]
+    },
+    example: 'A bottling plant wants production figures in a cloud dashboard. Connecting the cloud service to the controllers would be quick and would open a path back to them. Instead, the historian at level 3 copies its data to a replica in the industrial DMZ, and the dashboard reads the replica. If the dashboard is compromised, the attacker reaches a copy. Where even that is too much risk, a unidirectional gateway replaces the firewall on the outbound path.',
+    tips: [
+      'With a live process, assess the safety effect with operations before isolating anything.',
+      'If a controller cannot be patched, look for compensating controls: segmentation, allow-listing and passive monitoring.',
+      'Active scanning can crash older devices. Passive discovery is the safer first step.'
+    ],
+    links: [{ href: 'network-segmentation-and-microsegmentation-design.html', label: 'Segmentation design' }, { href: 'secure-remote-access.html', label: 'Secure remote access' }]
+  },
+
+  'ccsp/software-composition-analysis-and-supply-chain-security': {
+    title: 'Knowing what is inside the software you run in the cloud',
+    intro: [
+      'Most cloud applications contain more third-party code than code written in-house. Software composition analysis (SCA) lists those components and checks them against known vulnerabilities and licences. Supply chain security asks a wider question: can you trust how the component was built and delivered?'
+    ],
+    table: {
+      head: ['Control', 'Question it answers', 'Where it stops'],
+      rows: [
+        ['SCA', 'Do our components have known flaws or licence issues?', 'Cannot find new flaws in your own code'],
+        ['SAST', 'Does our own source code contain weaknesses?', 'Says little about third-party packages'],
+        ['SBOM (SPDX or CycloneDX)', 'What is in this release?', 'A list, not a risk decision'],
+        ['VEX', 'Does this known flaw affect this product?', 'Depends on the supplier’s analysis'],
+        ['Signing and provenance (for example SLSA)', 'Who built this, from which source, and was it changed?', 'Signed code can still be vulnerable']
+      ]
+    },
+    extra: 'Two package attacks are easy to confuse. Typosquatting relies on a misspelled name. Dependency confusion publishes a public package with the same name as your private one, hoping the build tool picks the public copy.',
+    example: 'A critical flaw is announced in a logging library. Team A searches its SBOM store and knows in minutes that 4 of 60 services include the affected version. Team B starts asking developers. Team A then checks which of the four actually call the vulnerable function, patches the exposed one first and blocks the bad version in the build pipeline. The SBOM did not fix anything, but it turned a week of searching into a short list.',
+    tips: [
+      'A finding in a transitive dependency still needs a decision. Check whether the code path can be reached, then patch, replace or apply a compensating control.',
+      'Pin versions and verify hashes, so that the build uses what you tested.',
+      'The cloud provider secures its platform. The packages you deploy on it are your responsibility.'
+    ],
+    links: [{ href: 'devsecops-and-ci-cd-pipeline-security.html', label: 'CI/CD pipeline security' }, { href: 'application-security-testing.html', label: 'Application security testing' }]
+  },
+
+  'securityx/attack-techniques-and-detection': {
+    title: 'Windows attack techniques and the events that expose them',
+    intro: [
+      'SecurityX expects you to go from raw events to a named technique and then to a fix. For Windows domains, the event ID tells you what happened, and the detail beside it, such as the logon type, the encryption type or the service name, tells you why it matters.'
+    ],
+    table: {
+      head: ['Technique', 'Telltale evidence', 'Durable fix'],
+      rows: [
+        ['Pass the hash', '4624 logon type 3 using NTLM from an unexpected host', 'Unique local administrator passwords (LAPS), less NTLM'],
+        ['PsExec-style movement', '7045 new service shortly after a type 3 logon', 'Restrict administrator shares and remote service creation'],
+        ['Kerberoasting', 'Many 4769 requests from one user, often with RC4 (0x17)', 'Group managed service accounts, AES only'],
+        ['Golden Ticket', '4769 activity without a matching 4768', 'Reset the KRBTGT password twice'],
+        ['Silver Ticket', 'Service access with no 4769 on the domain controller', 'Rotate the service account’s key'],
+        ['DCSync', '4662 replication rights used by a host that is not a domain controller', 'Remove replication rights from ordinary accounts']
+      ]
+    },
+    example: 'At 14:02 one user account requests tickets for 35 services in 20 seconds, all with encryption type 0x17. Nobody uses 35 services in 20 seconds. The requests are legitimate Kerberos traffic, so blocking them would break sign-in. The attacker wants to crack the service passwords offline. Disabling the user removes the symptom. Moving the services to managed accounts with long random passwords makes the stolen tickets worthless.',
+    tips: [
+      'A Golden Ticket forges the ticket-granting ticket with the KRBTGT key. A Silver Ticket forges one service’s ticket with that service’s key.',
+      'KRBTGT is reset twice because the domain keeps the previous password valid.',
+      'Prefer fixes that remove the weakness over answers that block one address or one user.'
+    ],
+    links: [{ href: 'log-analysis-and-artifact-interpretation.html', label: 'Log analysis and artifact interpretation' }, { href: 'security-orchestration-and-detection-engineering.html', label: 'Detection engineering' }]
+  },
+
+  'securityx/malware-and-attack-analysis': {
+    title: 'Picking the next step when you analyse a sample',
+    intro: [
+      'Malware questions in SecurityX rarely ask for a family name. They give you partial results and ask what to do next, or what a set of API calls means. Work from the cheapest and safest step to the most expensive: triage, behaviour, then code.'
+    ],
+    table: {
+      head: ['What you see', 'What it suggests', 'Sensible next step'],
+      rows: [
+        ['UPX sections, high entropy, few strings', 'The file is packed', 'Unpack it, then repeat static analysis'],
+        ['Checks of processor count, memory or mouse movement, then exit', 'Sandbox evasion', 'Use a realistic, instrumented environment'],
+        ['Long sleep calls', 'Waiting out the sandbox', 'Extend or accelerate time'],
+        ['CREATE_SUSPENDED, unmap, write memory, resume thread', 'Process hollowing', 'Dump the process memory'],
+        ['A signed program loads an unsigned library from its own folder', 'DLL side-loading', 'Compare the library’s path and signature']
+      ]
+    },
+    extra: 'Packing alone is not proof of malice, because some legitimate software is packed. Treat it as a reason to look deeper.',
+    example: 'A sample does nothing for three minutes in a sandbox with one processor and no user activity. An analyst could report it as harmless. The trace shows that it read the processor count and the cursor position and then exited, so it made a decision. Run again with four processors, realistic files and simulated mouse movement, it contacts a server. That address, the mutex name and the dropped file’s hash become indicators for the rest of the estate.',
+    tips: [
+      'A clean sandbox result means “not observed”, not “safe”.',
+      'Read API sequences as a story. The order shows the technique.',
+      'Collect volatile evidence such as memory before you shut down an infected host.'
+    ],
+    links: [{ href: 'digital-forensics-and-evidence-handling.html', label: 'Digital forensics and evidence handling' }, { href: 'attack-techniques-and-detection.html', label: 'Windows attack techniques and their events' }]
+  },
+
+  'securityx/network-security-engineering': {
+    title: 'Placing network controls where they can act',
+    intro: [
+      'Network engineering questions are about fit. Each control sees one layer of traffic and can act at one point. Start with what must be stopped, then find the control that can see it, and check that it is in a mode that acts.'
+    ],
+    table: {
+      head: ['Problem', 'Control that fits', 'Common wrong turn'],
+      rows: [
+        ['Clients look up malicious domains', 'Protective DNS or a sinkhole', 'DNSSEC, which proves a record is genuine but blocks nothing'],
+        ['Data hidden in DNS queries', 'Query inspection, limits and forced use of internal resolvers', 'Blocking one domain at a time'],
+        ['SQL injection against a web application', 'WAF in blocking mode, plus a fix in the code', 'A network firewall rule on port 443'],
+        ['Attackers move between servers', 'Microsegmentation', 'A stronger perimeter'],
+        ['Unknown devices plugged in', '802.1X network access control', 'MAC filtering'],
+        ['Stolen route to your addresses', 'RPKI route origin validation', 'TLS alone']
+      ]
+    },
+    extra: 'Encrypted DNS hides lookups from your own monitoring too. DNS over TLS uses port 853 and is easy to spot. DNS over HTTPS blends in with web traffic on port 443, so managed devices should be configured to use an approved resolver.',
+    example: 'One host sends 300 TXT queries an hour to random-looking names under a single domain. The firewall allows DNS, so it sees nothing unusual. The length and randomness of the names suggest tunnelling. The engineer isolates the host, blocks direct DNS to the internet for all clients, and adds a detection on query volume and name length at the internal resolver. The next tunnel through a new domain is caught by the pattern.',
+    tips: [
+      'Check the mode. A WAF or IPS in detection mode logs an attack and lets it through.',
+      'Tune before you block. Switching untuned rules to blocking causes the outage you wanted to prevent.',
+      'DNSSEC gives authenticity and integrity. It does not give confidentiality.'
+    ],
+    links: [{ href: 'wireless-and-remote-access-security.html', label: 'Wireless and remote access security' }, { href: 'cloud-and-container-security-engineering.html', label: 'Cloud and container security engineering' }]
+  },
+
+  'securityx/threat-hunting-and-threat-intelligence': {
+    title: 'Sharing threat intelligence and making it useful',
+    intro: [
+      'Threat intelligence has value when it changes what you detect or decide. SecurityX tests the plumbing that moves it between organisations, the rules for sharing it, and the judgement about which intelligence lasts.'
+    ],
+    table: {
+      head: ['Term', 'What it is', 'Easy to confuse with'],
+      rows: [
+        ['STIX 2.1', 'A JSON format that describes threats and how they relate', 'TAXII'],
+        ['TAXII 2.1', 'An HTTPS-based protocol for exchanging that content', 'STIX'],
+        ['TAXII collection', 'A set of objects that a client requests from a server', 'A channel, which is a publish and subscribe model'],
+        ['Traffic Light Protocol', 'Labels that say how far information may be shared', 'A severity rating'],
+        ['Pyramid of Pain', 'How hard it is for an attacker to change each kind of indicator', 'A kill chain']
+      ]
+    },
+    extra: 'TLP 2.0 has four main labels: RED for named recipients only, AMBER for the recipient’s organisation and its clients on a need-to-know basis, GREEN for the community and CLEAR for anyone. AMBER+STRICT limits sharing to the organisation itself.',
+    example: 'A partner shares a report marked TLP:AMBER with 200 IP addresses and a note that the group disables backups before encrypting. The addresses will be stale within days, so they go into an automated block list with an expiry date. The behaviour goes into a detection rule that will still work after the group changes servers. The report can be shared with clients who need it to protect themselves, but it cannot be posted on a public forum.',
+    tips: [
+      'STIX is the content and TAXII is the transport.',
+      'Hashes are trivial for an attacker to change. Tactics, techniques and procedures are the hardest.',
+      'Intelligence without an expiry date or a source rating turns into false positives.'
+    ],
+    links: [{ href: 'security-monitoring-and-siem-engineering.html', label: 'Monitoring and SIEM engineering' }, { href: '../cysa/threat-hunting.html', label: 'Writing and testing a hunt hypothesis (CySA+)' }]
+  },
+
+  'csslp/risk-concepts': {
+    title: 'Risk vocabulary for software, with one worked calculation',
+    intro: [
+      'CSSLP risk questions often hinge on a single word. A threat is something that could cause harm. A vulnerability is the weakness it could use. Risk combines how likely that is with how bad it would be. Confusing these terms leads to the wrong control.'
+    ],
+    table: {
+      head: ['Term', 'In a software project', 'Who decides or acts'],
+      rows: [
+        ['Asset', 'Customer records in the order system', 'Business owner sets the value'],
+        ['Threat', 'A criminal testing stolen passwords', 'Security team describes it'],
+        ['Vulnerability', 'A login form with no limit on attempts', 'Development team fixes it'],
+        ['Residual risk', 'What remains after throttling and MFA', 'Business owner accepts it or asks for more'],
+        ['Compensating control', 'A rule at the gateway until the fix ships', 'Operations, for a limited time']
+      ]
+    },
+    extra: 'For a quantitative estimate, single loss expectancy (SLE) is asset value times exposure factor. Annualised loss expectancy (ALE) is SLE times the annual rate of occurrence.',
+    example: 'An order system is worth €400,000 to the business, and an outage caused by a known flaw would cost 25% of that. SLE is €100,000. If it is expected once every five years, the annual rate is 0.2 and ALE is €20,000. A fix costing €8,000 a year that removes most of the risk is easy to defend. One costing €50,000 a year is not, unless something the formula leaves out, such as patient safety or a legal duty, decides the matter.',
+    tips: [
+      'Developers and security staff recommend. The accountable business owner accepts the risk, in writing.',
+      'If people could be harmed while a fix is built, interim protection comes before the perfect solution.',
+      'Transferring risk to an insurer or supplier moves some cost. It does not move accountability.'
+    ],
+    links: [{ href: 'threat-modeling-methodologies.html', label: 'Threat modelling methods' }, { href: 'defense-in-depth-and-layered-controls.html', label: 'Defence in depth' }]
+  },
+
+  'securityx/identity-engineering-and-implementation': {
+    title: 'Troubleshooting federation, tokens and secrets',
+    intro: [
+      'These SecurityX questions put you in front of a broken integration or a leaked secret. The error message usually contains the answer, if you know which protocol does what and which check failed.'
+    ],
+    table: {
+      head: ['Protocol', 'Job', 'Typical failure'],
+      rows: [
+        ['SAML 2.0', 'Browser single sign-on with signed XML assertions', 'Clock skew, wrong audience, expired signing certificate'],
+        ['OAuth 2.0', 'Delegated access to APIs', 'Access token used as proof of identity'],
+        ['OpenID Connect', 'Identity layer on OAuth 2.0, with an ID token', 'Issuer, audience or nonce not validated'],
+        ['SCIM', 'Creates, updates and removes accounts', 'Leavers stay active because removal is not connected'],
+        ['Kerberos', 'Tickets inside a domain', 'Clock skew or a wrong service principal name']
+      ]
+    },
+    extra: 'Mobile and single-page apps cannot keep a client secret. They should use the authorisation code flow with PKCE, which ties the code to the app that requested it.',
+    example: 'Users sign in at the identity provider but the application rejects them with “NotOnOrAfter” two minutes in the past. The password, the signature and the user mapping are all fine, because the check that failed is about time. One server’s clock is wrong. Pointing both at the same time source fixes it. Extending the assertion’s lifetime to an hour would also make the error go away, and would give a stolen assertion an hour of use.',
+    tips: [
+      'A leaked key is rotated or revoked first. Deleting it from the repository leaves it in the history, and possibly in someone’s copy.',
+      'Prefer short-lived credentials issued at run time over keys stored in files.',
+      'Single sign-on and provisioning are separate. Disabling sign-in does not always end sessions or API keys in the application.'
+    ],
+    links: [{ href: 'authentication-and-authorization-models.html', label: 'Access models and phishing-resistant sign-in' }, { href: 'cryptographic-implementation.html', label: 'Cryptographic implementation' }]
+  }
+};
