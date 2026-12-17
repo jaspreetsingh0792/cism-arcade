@@ -4,6 +4,7 @@ import test from 'node:test';
 import { EXAMS } from '../js/domains.js';
 import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
+import { TOPIC_GUIDES } from '../scripts/seo-content/topic-guides.mjs';
 import { SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
 const SITE = 'https://securitycertprep.com';
@@ -226,4 +227,29 @@ test('each exam has a landing sample with a trap', () => {
     assert.equal(sample.options.length, 4, exam.id);
     assert.ok(Number.isInteger(sample.answer), exam.id);
   }
+});
+
+test('every topic study guide is on its page, with working links and its own text', () => {
+  const files = build();
+  const seen = new Set();
+  for (const [key, guide] of Object.entries(TOPIC_GUIDES)) {
+    const html = files.get(`${key}.html`);
+    assert.ok(html, `guide has a page: ${key}`);
+    assert.doesNotMatch(html, /noindex|http-equiv="refresh"/, key);
+    const block = html.split('<section class="guide topic-guide">')[1]?.split('</section>')[0];
+    assert.ok(block, `${key} shows its guide`);
+    assert.ok(html.indexOf('topic-guide') < html.indexOf('<article class="q"'), `${key} guide comes before the questions`);
+    assert.ok(block.replace(/<[^>]+>/g, ' ').split(/\s+/).length >= 220, `${key} guide is substantial`);
+    for (const row of guide.table.rows) assert.equal(row.length, guide.table.head.length, `${key}: ${row[0]}`);
+    for (const { href } of guide.links) {
+      const target = new URL(href, `${SITE}/${key}.html`).pathname.slice(1);
+      assert.ok(files.has(target), `${key} links to ${target}`);
+      assert.doesNotMatch(files.get(target), /http-equiv="refresh"/, `${key} links to a redirect: ${target}`);
+    }
+    for (const text of [...guide.intro, guide.example, guide.title, ...guide.tips]) {
+      assert.ok(!seen.has(text), `repeated text in ${key}`);
+      seen.add(text);
+    }
+  }
+  assert.match(files.get('cism/ea.html'), /<title>CISM Enterprise architecture \(EA\) practice questions/);
 });
