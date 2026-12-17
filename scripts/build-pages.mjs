@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXAMS, topicSlug } from '../js/domains.js';
+import { METRICS as CVSS_METRICS, baseScore as cvssScore, parseVector as parseCvss, vectorString as vectorCvss } from '../js/cvss.js';
+const CVSS_DEFAULT = parseCvss('AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H');
 import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
@@ -789,6 +791,81 @@ const COMPARE_SAMPLES = [
   { examId: 'cissp', id: 'cissp-d1-002' }
 ];
 
+/** A free CVSS v3.1 base score calculator (js/cvss.js does the maths, js/cvss-page.js the form). */
+function cvssPage() {
+  const pentest = EXAMS.find((e) => e.id === 'pentest');
+  const url = '/tools/cvss-calculator.html';
+  const crumbList = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'CVSS v3.1 calculator', href: null, absolute: `${SITE}${url}` }
+  ];
+  const fieldsets = CVSS_METRICS.map((m) => `
+        <fieldset class="cvss-metric">
+          <legend>${esc(m.name)} (${m.id})</legend>
+          <div class="cvss-options">${m.values.map(([v, label]) => `<label><input type="radio" name="${m.id}" value="${v}"${CVSS_DEFAULT[m.id] === v ? ' checked' : ''} /> ${esc(label)}</label>`).join('')}</div>
+        </fieldset>`).join('');
+  const example = (vector, note) => {
+    const r = cvssScore(parseCvss(vector));
+    return `<tr><td><a href="#CVSS:3.1/${vector}"><code>${vector}</code></a></td><td>${r.score.toFixed(1)} ${r.severity}</td><td>${esc(note)}</td></tr>`;
+  };
+  const start = cvssScore(CVSS_DEFAULT);
+  const practice = (exam, slug, label) => `<a class="btn${exam === 'pentest' ? '' : ' quiet'}" href="../?exam=${exam}&amp;topic=${slug}#/practice" ${track('tool-practice-click', { exam, page: 'tool', cta: 'cvss' })}>${label}</a>`;
+  const body = `
+    <main>
+      ${crumbs(crumbList)}
+      <h1>CVSS v3.1 calculator</h1>
+      <p class="lede">Choose the eight base metrics, or paste a vector, to get the CVSS v3.1 base score and severity. The score is worked out in your browser with the formulas from the FIRST specification; nothing you enter is sent anywhere.</p>
+      <form class="cvss" id="cvss" aria-describedby="cvss-result">${fieldsets}
+        <div class="cvss-result" id="cvss-result" role="status" aria-live="polite">
+          <p class="cvss-score"><b id="cvss-score">${start.score.toFixed(1)}</b> <span id="cvss-severity" class="cvss-sev" data-sev="${start.severity}">${start.severity}</span></p>
+          <p class="reviewed">Impact <span id="cvss-impact">${start.impact.toFixed(1)}</span> · Exploitability <span id="cvss-expl">${start.exploitability.toFixed(1)}</span></p>
+          <p><code id="cvss-vector">${vectorCvss(CVSS_DEFAULT)}</code></p>
+        </div>
+        <label class="cvss-paste">Paste a vector<input type="text" id="cvss-input" spellcheck="false" autocomplete="off" placeholder="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" /></label>
+        <p class="reviewed" id="cvss-error" role="alert"></p>
+        <noscript><p>The calculator needs JavaScript. The worked examples below show scores for common vectors.</p></noscript>
+      </form>
+      <h2>How the base score is worked out</h2>
+      <p>The base score combines two parts. <strong>Exploitability</strong> comes from Attack Vector, Attack Complexity, Privileges Required and User Interaction: how easy the flaw is to reach and use. <strong>Impact</strong> comes from the loss of confidentiality, integrity and availability. <strong>Scope</strong> says whether a successful attack reaches beyond the vulnerable component’s own security authority, for example escaping a virtual machine. When scope is changed, Privileges Required weighs less and the total is multiplied by 1.08. If there is no impact at all, the score is 0. The result is rounded <em>up</em> to one decimal and capped at 10.</p>
+      <table class="facts cvss-table">
+        <thead><tr><th scope="col">Score</th><th scope="col">Severity (v3.1)</th></tr></thead>
+        <tbody><tr><td>0.0</td><td>None</td></tr><tr><td>0.1–3.9</td><td>Low</td></tr><tr><td>4.0–6.9</td><td>Medium</td></tr><tr><td>7.0–8.9</td><td>High</td></tr><tr><td>9.0–10.0</td><td>Critical</td></tr></tbody>
+      </table>
+      <h2>Worked examples</h2>
+      <table class="facts cvss-table">
+        <thead><tr><th scope="col">Vector</th><th scope="col">Score</th><th scope="col">What it describes</th></tr></thead>
+        <tbody>
+          ${example('AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H', 'Anyone on the network can take the component over, with no login and no help')}
+          ${example('AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N', 'Anyone on the network can read everything, but change nothing')}
+          ${example('AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H', 'A local user can take full control: a typical privilege escalation')}
+          ${example('AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N', 'Reflected cross-site scripting: the victim must click, and the script runs in their browser')}
+        </tbody>
+      </table>
+      <h2>What the base score leaves out</h2>
+      <ul>
+        <li><strong>Exploitation in the wild.</strong> The base score never changes when exploit code appears. Temporal metrics (Threat metrics in CVSS v4.0), EPSS and the CISA Known Exploited Vulnerabilities catalog cover that.</li>
+        <li><strong>Your environment.</strong> How important the asset is to you, and the controls around it, belong in the environmental metrics or your own risk rating, not in a changed base score.</li>
+        <li><strong>The version.</strong> A CVSS v4.0 score uses different metrics and formulas. Always quote the version and the vector with a score. This calculator covers v3.1 (v3.0 vectors score the same way here).</li>
+      </ul>
+      <p>Read more in <a href="../cysa/cvss-scoring.html">reading a CVSS vector (CySA+)</a> and <a href="../pentest/cvss-scoring.html">CVSS, EPSS and KEV for a test report (PenTest+)</a>.</p>
+      <h2>Practise CVSS questions</h2>
+      <p>Exam questions rarely ask you to calculate a score. They ask what a metric means, which finding to fix first, or what a score leaves out. Try the free questions on this topic.</p>
+      <div class="actions">
+        ${practice('pentest', 'cvss-scoring', 'PenTest+ CVSS questions')}
+        ${practice('cysa', 'cvss-scoring', 'CySA+ CVSS questions')}
+      </div>
+      <p class="reviewed">CVSS is a published standard of FIRST.Org, Inc. This calculator is an independent implementation of the v3.1 base formulas; check important scores against the <a href="https://www.first.org/cvss/calculator/3.1" rel="noopener">official FIRST calculator</a>.</p>
+    </main>`;
+  return page({
+    title: 'CVSS v3.1 Calculator: Base Score and Severity | SecurityCertPrep',
+    description: 'Free CVSS v3.1 base score calculator. Pick the metrics or paste a vector to get the score and severity, with worked examples and what the score leaves out.',
+    url, depth: 1, exam: pentest, body, pageType: 'tool',
+    disclaimer: 'FIRST.Org or CompTIA. CVSS is a FIRST standard; PenTest+ and CySA+ are CompTIA trademarks.',
+    linkedData: jsonLdScript(breadcrumbLd(crumbList)),
+    scripts: `\n  <script type="module" src="../js/cvss-page.js"></script>`
+  });
+}
+
 function comparePage() {
   const [cism, cisa, cissp] = ['cism', 'cisa', 'cissp'].map((id) => EXAMS.find((e) => e.id === id));
   const all = [cism, cisa, cissp];
@@ -1427,6 +1504,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
 
   files.set('about/index.html', aboutPage(totals));
   urls.push({ url: '/about/', source: 'scripts/build-pages.mjs' });
+  files.set('tools/cvss-calculator.html', cvssPage());
+  urls.push({ url: '/tools/cvss-calculator.html', source: 'scripts/build-pages.mjs' });
 
   const seen = new Set();
   const entries = urls.filter((entry) => {

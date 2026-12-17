@@ -126,7 +126,7 @@ export const TOPIC_GUIDES = {
       'Asset importance belongs in the environmental metrics, through the confidentiality, integrity and availability requirements.',
       'Scope describes crossing a security authority. High impact on its own does not mean scope has changed.'
     ],
-    links: [{ href: 'mitigation-and-remediation.html', label: 'Mitigation and remediation' }, { href: '../pentest/cvss-scoring.html', label: 'CVSS with EPSS and KEV, from a tester’s view (PenTest+)' }]
+    links: [{ href: 'mitigation-and-remediation.html', label: 'Mitigation and remediation' }, { href: '../pentest/cvss-scoring.html', label: 'CVSS with EPSS and KEV, from a tester’s view (PenTest+)' }, { href: '../tools/cvss-calculator.html', label: 'Free CVSS v3.1 calculator' }]
   },
 
   'pentest/cvss-scoring': {
@@ -150,7 +150,7 @@ export const TOPIC_GUIDES = {
       'Do not raise a base score to express urgency. Use the priority or risk rating in the report instead.',
       'A chain of two medium findings can have a high combined impact. Describe the chain as its own finding.'
     ],
-    links: [{ href: 'risk-based-prioritization-using-exploitability.html', label: 'Risk-based prioritisation' }, { href: '../cysa/cvss-scoring.html', label: 'How to read each CVSS metric (CySA+)' }]
+    links: [{ href: 'risk-based-prioritization-using-exploitability.html', label: 'Risk-based prioritisation' }, { href: '../cysa/cvss-scoring.html', label: 'How to read each CVSS metric (CySA+)' }, { href: '../tools/cvss-calculator.html', label: 'Free CVSS v3.1 calculator' }]
   },
 
   'cism/quantum-computing': {
