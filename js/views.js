@@ -814,6 +814,10 @@ function viewSummary(session) {
         <button class="btn ghost" type="button" data-act="share-score" data-score="${Math.round(score.accuracy * 100)}" data-total="${score.total}">Share my score</button>
         <a class="btn ghost" href="daily/${EXAM.id}/" data-track="mock-daily" data-exam="${EXAM.id}">Get one ${esc(EXAM.name)} question every morning</a>
       </div>` : ''}
+      ${session.mode === 'mock' && !session.meta?.paid ? `<div class="banner mock-pass">
+        <p><strong>Ready for the full ${EXAM.questions}-question ${esc(EXAM.name)} mock?</strong><br>The planned exam pass adds full-length timed mocks, unseen mocks and a readiness score by domain. It isn’t on sale yet: join the free waitlist and we’ll email you once when it launches.</p>
+        <a class="btn" href="#/pass" data-track="pass-discovery" data-source="mock-summary" data-exam="${EXAM.id}">See the exam pass</a>
+      </div>` : ''}
     </section>
     <section class="section"><h2>Review</h2><div class="list">${review}</div></section>`;
 }

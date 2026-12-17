@@ -110,7 +110,7 @@ delete from public.pass_waitlist where created_at < now() - interval '12 months'
 | Event | When | Properties |
 | --- | --- | --- |
 | `paywall-click` | A locked feature is clicked | `exam`, `feature`: `full-mock`, `unseen-quick`, `unseen-full`, `analytics` |
-| `pass-discovery` (new) | A link that just explains the pass | `exam`, `source`: `menu`, `practice`, `practice-domains`, `mock`, `stats-domains`, `stats-empty` |
+| `pass-discovery` (new) | A link that just explains the pass | `exam`, `source`: `menu`, `practice`, `practice-domains`, `mock`, `mock-summary` (results of a free quick mock), `stats-domains`, `stats-empty` |
 | `pass-waitlist` | Waitlist button accepted (unchanged meaning) | `exam`, `signedIn` |
 | `pass-waitlist-joined` / `-already` / `-error` (new) | Signed-in registration outcome | `exam` |
 
