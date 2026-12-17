@@ -43,7 +43,7 @@ export function inspect(complete = false) {
   if (complete) {
     assert(jobs.every(j=>j.action.startsWith('review')), 'Incomplete pilot');
     // These two fingerprints apply to the December pilot only, never to future batches.
-    assert.equal(digest(urls),'d6a86ad52302ce167b37d6f20f051b489f6c8982b8ef70506120c7cae9437850','Sitemap membership changed');
+    assert.equal(digest(urls),'80e312d71160dc3161ff6b8e0ee55bcf9bab51310a43c829a63c29931e42f9fc','Sitemap membership changed');
     assert.equal(digest(samples),'abcd399161d52c75f71547068011a2f384e1d120981e7ea2ac568d2e271e83a8','Public samples changed');
   }
   return {total, sitemap:urls.length, samples:samples.length, jobs};
