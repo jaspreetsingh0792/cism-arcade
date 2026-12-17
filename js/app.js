@@ -196,6 +196,15 @@ function persist() {
 }
 
 let returnToPass = false;
+
+function trackWaitlist(name, data) {
+  trackEvent(name, data);
+  if (name === 'pass-waitlist' && remote?.supabase) {
+    // Analytics failure must never block joining.
+    void Promise.resolve(remote.supabase.rpc('count_waitlist_click')).catch(() => {});
+  }
+}
+
 const account = createAccount({
   state,
   storage: localStorage,
@@ -208,13 +217,7 @@ const account = createAccount({
   examName: () => EXAM.name,
   remote: { deleteAttemptsRemote, deleteAllRemote, pushBank },
   cloud,
-  track(name, data) {
-    trackEvent(name, data);
-    if (name === 'pass-waitlist' && remote?.supabase) {
-      // Analytics failure must never block joining.
-      void Promise.resolve(remote.supabase.rpc('count_waitlist_click')).catch(() => {});
-    }
-  },
+  track: trackWaitlist,
   onIdentity: (user, token) => {
     // A session started by another account never continues under this one (its answers would land here).
     const owner = state.session?.meta?.owner;
@@ -224,10 +227,13 @@ const account = createAccount({
       if (state.route === 'session') state.route = 'practice';
     }
     state.pendingResume = false;
-    if (user && !state.recovery && !state.session && currentRoute() === 'account' && takeWaitlistReturn(localStorage, EXAM.id)) {
+    const back = user && !state.recovery && !state.session && currentRoute() === 'account' ? takeWaitlistReturn(localStorage, EXAM.id) : null;
+    if (back) {
       URL_EXAM = EXAM.id;
       if (state.ready) location.hash = '#/pass';
       else returnToPass = true;
+      // The guest ticked "email me when it launches" before the link was sent: that link is their confirmation.
+      if (back.join) queueMicrotask(() => void account.joinWaitlist({ count: false }));
     }
     if (user) void syncExamChoice(user, token);
   },
@@ -1326,6 +1332,7 @@ async function onSubmit(event) {
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;
+  if (form.dataset.act === 'waitlist-email') return joinByEmail(new FormData(form));
   const fields = new FormData(form);
   const email = String(fields.get('email') || '').trim();
   const password = String(fields.get('password') || '');
@@ -1353,6 +1360,31 @@ async function onSubmit(event) {
   } else return;
   if (!error && act !== 'new-password') trackEvent('sign-in-requested', { exam: EXAM.id, method: act });
   state.accountMessage = error ? error.message : message;
+  render();
+}
+
+/**
+ * A guest joins the waitlist with only an email: the consent box must be ticked, then a sign-in link is sent.
+ * Opening it (in this browser) signs them in and adds them to this exam's waitlist; until then nothing is stored.
+ */
+async function joinByEmail(fields) {
+  const email = String(fields.get('email') || '').trim();
+  const exam = EXAM.id;
+  if (!email || fields.get('consent') !== 'yes' || state.user || state.waitlist?.status === 'busy') return;
+  try { localStorage.setItem('pass.return', JSON.stringify({ exam, until: Date.now() + 3600000, join: true })); } catch {}
+  state.waitlist = { status: 'busy', exam, userId: null };
+  trackWaitlist('pass-waitlist', { exam, signedIn: false, method: 'email' });
+  render();
+  let error = null;
+  try {
+    ({ error } = await remote.supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } }));
+  } catch (failure) { error = failure; }
+  if (state.user || state.waitlist.exam !== exam) return;
+  state.waitlist = error ? { status: 'send-error', exam, userId: null, message: error.message || '' } : { status: 'sent', exam, userId: null, email };
+  if (error) {
+    try { localStorage.removeItem('pass.return'); } catch {}
+    trackEvent('pass-waitlist-error', { exam, reason: 'email-not-sent' });
+  } else trackEvent('pass-waitlist-email-sent', { exam });
   render();
 }
 

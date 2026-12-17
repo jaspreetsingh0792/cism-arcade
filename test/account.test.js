@@ -330,6 +330,16 @@ test('waitlist: joined, already, rapid double clicks', async () => {
   assert.equal(again.state.waitlist.status, 'already');
 });
 
+test('waitlist: a join confirmed from the emailed link is not counted as a second click', async () => {
+  const h = harness();
+  h.account.adopt({ user: A });
+  const join = h.account.joinWaitlist({ count: false });
+  h.pending('join_pass_waitlist')[0].resolve({ data: 'joined', error: null });
+  await join;
+  assert.equal(h.state.waitlist.status, 'joined');
+  assert.deepEqual(h.events.map((e) => e.name), ['pass-waitlist-joined']);
+});
+
 test('waitlist: RPC error, thrown error and unexpected values are errors; retry works', async () => {
   for (const outcome of [{ data: null, error: { message: 'nope' } }, 'throw', { data: 'ok', error: null }, { data: true, error: null }, { data: undefined, error: null }]) {
     const h = harness();
