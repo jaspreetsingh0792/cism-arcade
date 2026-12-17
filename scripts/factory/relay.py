@@ -58,25 +58,28 @@ def check(name, base, expected=None):
 
 
 def relay(s,now):
-    if s.get('week')!=now.strftime('%G-W%V') or s.get('done') or s.get('blocked'):
+    if s.get('week')!=now.strftime('%G-W%V') or s.get('blocked'):
         return
-    task=s.get('task')
+    req=s.get('request')
+    today=now.date().isoformat()
+    task=s.get('task') if req else s.get('daily_task')
     require(task is None or type(task) is int)
     name='agent/factory-'+str(task)
-    req=s.get('request')
+    if req and s.get('done'):
+        return
     if not req:
-        if not task or s.get('issue'):
+        if not task or s.get('task_day')!=today:
             return
         branches=api('git/matching-refs/heads/'+name)
         if any(b['ref']=='refs/heads/'+name for b in branches):
             check(name,'main')
             return
         issue=api('issues/'+str(task))
-        monday=(now-dt.timedelta(days=now.weekday())).date().isoformat()
+        cutoff=(now-dt.timedelta(days=7)).date().isoformat()
         if (issue['state']=='open' and issue['user']['login']=='claude[bot]' and not issue['comments']
-                and issue['created_at'][:10]>=monday and 'growth' in {x['name'] for x in issue['labels']}
+                and issue['created_at'][:10]>=cutoff and 'growth' in {x['name'] for x in issue['labels']}
                 and not re.search('payment|checkout|pass|sitemap|pricing|billing|batch 2',issue['title'],re.I)
-                and not any(r['created_at'][:10]>=monday for r in runs('agent-factory','event=workflow_dispatch'))):
+                and not any(r['created_at'][:10]>=today for r in runs('agent-factory','event=workflow_dispatch'))):
             dispatch('agent-factory','main','-f','issue='+str(task))
         return
     key=req['id']
