@@ -18,7 +18,8 @@ permissions:
 
 jobs:
   growth:
-    if: github.ref == 'refs/heads/main' && vars.GSC_PROVIDER != '' && vars.GSC_SERVICE_ACCOUNT_EMAIL != ''
+    if: github.ref == 'refs/heads/main'
+    environment: search-console
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -29,20 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Get read-only Search Console access
-        id: google
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
-        with:
-          workload_identity_provider: ${{ vars.GSC_PROVIDER }}
-          service_account: ${{ vars.GSC_SERVICE_ACCOUNT_EMAIL }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
-          access_token_lifetime: 300s
-          create_credentials_file: false
-          export_environment_variables: false
       - name: Verify Search Console and collect traffic data
         env:
-          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          GSC_OAUTH: ${{ secrets.GSC_OAUTH }}
         run: node scripts/growth-data.mjs "$GROWTH_DATA"
       - if: ${{ !inputs.verify_only }}
         run: |

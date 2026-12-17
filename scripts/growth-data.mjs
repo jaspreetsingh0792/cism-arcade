@@ -1,8 +1,5 @@
 #!/usr/bin/env node
-// Collects last week's traffic for the growth agent and writes it to one JSON
-// file, so the agent sees numbers but never the keys.
-//
-// GSC_ACCESS_TOKEN is a short-lived, read-only Google access token issued to this job.
+// Exchange the environment secret only in the collector. No credentials enter the report.
 import fs from 'node:fs';
 
 const GSC_SITE = 'sc-domain:securitycertprep.com';
@@ -14,8 +11,19 @@ const start = end - 7 * DAY;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 async function searchConsoleData() {
-  const token = process.env.GSC_ACCESS_TOKEN;
-  if (!token) return { connected: false };
+  if (!process.env.GSC_OAUTH) return { connected: false };
+  const { client_id, client_secret, refresh_token } = JSON.parse(process.env.GSC_OAUTH);
+  if (!client_id || !client_secret || !refresh_token) return { connected: false, error: 'Incomplete OAuth configuration' };
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    redirect: 'error',
+    body: new URLSearchParams({ client_id, client_secret, refresh_token, grant_type: 'refresh_token' })
+  });
+  if (!res.ok) return { connected: false, error: 'OAuth refresh HTTP ' + res.status };
+  const { access_token: token, scope } = await res.json();
+  if (!token || scope !== 'https://www.googleapis.com/auth/webmasters.readonly') {
+    return { connected: false, error: 'Missing token or unexpected scope' };
+  }
   const base = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}`;
   const auth = { Authorization: `Bearer ${token}` };
   // Search data lags about 3 days; use the 28 days ending 3 days ago.
