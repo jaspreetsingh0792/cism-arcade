@@ -162,7 +162,7 @@ export const TOPIC_GUIDES = {
       head: ['In use today', 'Effect of a large quantum computer', 'Planned response'],
       rows: [
         ['RSA, Diffie-Hellman and elliptic curve', 'Broken by Shor’s algorithm', 'Replace with post-quantum algorithms'],
-        ['AES', 'Grover’s algorithm weakens the effective key strength', 'Use 256-bit keys'],
+        ['AES', 'Grover’s algorithm roughly halves the effective key strength; AES is not broken', 'Prefer 256-bit keys for data that must stay secret for decades'],
         ['SHA-2 and SHA-3', 'Weakened, not broken', 'Use longer outputs where needed']
       ]
     },
