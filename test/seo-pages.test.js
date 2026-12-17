@@ -72,8 +72,8 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
     }
     assert.ok(articles >= 2, `${name} indexable topic page has ${articles} questions`);
     const total = Number((html.match(/<p class="lede">(\d+) original/) || [])[1]);
-    // Pages Search Console already shows (RANKING_URLS) and the sitemap batches are listed below the size threshold.
-    assert.equal(urls.has(url), Number.isNaN(total) || total >= SITEMAP_MIN_QUESTIONS || RANKING_URLS.includes(`/${name}`) || SITEMAP_BATCH_URLS.includes(`/${name}`), `${name} (${total} questions) sitemap entry`);
+    // Pages Search Console already shows (RANKING_URLS), the sitemap batches and pages with a study guide are listed below the size threshold.
+    assert.equal(urls.has(url), Number.isNaN(total) || total >= SITEMAP_MIN_QUESTIONS || RANKING_URLS.includes(`/${name}`) || SITEMAP_BATCH_URLS.includes(`/${name}`) || name.replace(/\.html$/, '') in TOPIC_GUIDES, `${name} (${total} questions) sitemap entry`);
   }
   const legal = files.get('cism/legal.html');
   assert.equal((legal.match(/<article class="q"/g) || []).length, 3, 'topic pages show 3 sample questions');
