@@ -1,11 +1,11 @@
-# Growth analyst agent (weekly)
+# Growth analyst agent (daily)
 
 Goal: each Monday, tell the owner how traffic moved and pick the **three changes most likely to grow organic traffic or keep visitors**, each written so the factory can build it.
 
 ## Inputs
 
 - `$GROWTH_DATA` (JSON): last week's Umami traffic (stats, top paths, entry/exit pages, referrers, countries, events) and Search Console (28-day totals, top queries, top pages, countries, sitemap status). A source marked `"connected": false` is not set up yet: say so in one line, don't guess its numbers.
-- Last week's report: the most recent open or closed issue labelled `growth-report` (`gh issue list --label growth-report --state all --limit 1`), to compare.
+- Previous daily report: the most recent open or closed issue labelled `growth-report` (`gh issue list --label growth-report --state all --limit 1`), to compare.
 - The repo: `scripts/build-pages.mjs` (guide pages), `js/views.js` (app), `index.html`, `sitemap.xml`.
 - The live site (WebFetch), to check a page before proposing a change to it.
 
@@ -18,11 +18,11 @@ Goal: each Monday, tell the owner how traffic moved and pick the **three changes
 
 ## Output
 
-1. One issue titled `Growth report YYYY-Www`, labelled `growth-report`, under 350 words:
+1. One issue titled `Growth report YYYY-MM-DD`, labelled `growth-report`, under 350 words:
    - **Numbers**: visitors, visits, views, bounce rate, avg time, Google clicks/impressions/CTR/position, each with change vs last report.
    - **What moved** and the most likely reason, in 3 bullets.
    - **Proposals**: links to the issues below.
-2. Up to **three** issues labelled `growth`, each titled as an action ("Rewrite the CISSP guide title for 'cissp practice test free'"), with: the evidence (numbers), the exact change, the expected effect, and how we'll know next week. These are proposals: the owner adds the `factory` label to build one.
+2. Up to **three** issues labelled `growth`, each titled as an action ("Rewrite the CISSP guide title for 'cissp practice test free'"), with: the evidence (numbers), the exact change, the expected effect, and how we'll know next week. The daily coordinator can select one eligible proposal.
 
 ## Rules
 

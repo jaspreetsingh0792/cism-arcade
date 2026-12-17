@@ -1,11 +1,11 @@
 name: "Agent: growth analyst"
 
-# Mondays 06:30 UTC, before the chief of staff's brief. Reads last week's
+# Daily at 06:30 UTC. Reads last week's
 # Umami + Search Console numbers and opens a report plus up to three proposals.
 # Secrets (optional; the report says what's missing): UMAMI_API_KEY, GSC_SERVICE_ACCOUNT.
 on:
   schedule:
-    - cron: "30 6 * * 1"
+    - cron: "30 6 * * *"
   workflow_dispatch:
 
 permissions:

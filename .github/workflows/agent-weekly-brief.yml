@@ -2,7 +2,7 @@ name: "Agent: weekly brief"
 
 on:
   schedule:
-    - cron: "0 7 * * 1"
+    - cron: "0 7 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
   brief:
     needs: topic-status
     if: always() && !cancelled()
+    # The topic audit runs daily. Only the Monday run writes a weekly brief.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -47,7 +48,10 @@ jobs:
         if: needs.topic-status.result == 'success'
         with:
           name: topic-status
+      - id: cadence
+        run: echo "weekday=$(date -u +%u)" >> "$GITHUB_OUTPUT"
       - uses: anthropics/claude-code-action@v1
+        if: github.event_name == 'workflow_dispatch' || steps.cadence.outputs.weekday == '1'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |

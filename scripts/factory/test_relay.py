@@ -32,3 +32,16 @@ class Relay(unittest.TestCase):
         self.assertTrue(relay.scoped([file]))
         for delta in [dict(patch='+payments'),dict(filename='scripts/seo-content/sitemap-batches.mjs'),dict(status='removed')]:
             self.assertFalse(relay.scoped([dict(file,**delta)]))
+
+    @patch('relay.dispatch')
+    @patch('relay.api')
+    def test_daily_work_after_approval(self,api,dispatch):
+        now=dt.datetime(2026,12,23)
+        state=dict(week='2026-W52',issue=42,done=True,daily_task=9,task_day='2026-12-23')
+        issue=dict(state='open',user=dict(login='claude[bot]'),comments=0,labels=[dict(name='growth')],
+                   title='Improve CISM notes',created_at='2026-12-22')
+        api.side_effect=[[],issue,dict(workflow_runs=[dict(created_at='2026-12-22')]),
+                         [],issue,dict(workflow_runs=[dict(created_at='2026-12-23')])]
+        relay.relay(state,now)
+        relay.relay(state,now)
+        dispatch.assert_called_once_with('agent-factory','main','-f','issue=9')
