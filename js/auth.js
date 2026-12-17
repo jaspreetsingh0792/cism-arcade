@@ -66,3 +66,15 @@ export async function connect(config) {
   });
   return { enabled: true, supabase };
 }
+
+// A guest's intent is a return destination only. Joining requires a separate signed-in click.
+export function takeWaitlistReturn(storage, exam, now = Date.now()) {
+  try {
+    const value = storage.getItem('pass.return');
+    storage.removeItem('pass.return');
+    const pending = JSON.parse(value);
+    return pending?.exam === exam && pending.until > now;
+  } catch {
+    return false;
+  }
+}

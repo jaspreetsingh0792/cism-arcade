@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { authReturn, authReturnMessage } from '../js/auth.js';
+import { authReturn, authReturnMessage, takeWaitlistReturn } from '../js/auth.js';
 
 test('a plain visit is not an auth return', () => {
   assert.equal(authReturn('https://securitycertprep.com/?exam=cism#/practice'), null);
@@ -30,4 +30,19 @@ test('the message explains an expired link and a different-browser link', () => 
   assert.match(authReturnMessage({ errorCode: 'otp_expired', error: '' }), /expired or was already used/);
   assert.match(authReturnMessage({ errorCode: '', error: '' }), /different browser/);
   assert.match(authReturnMessage({ errorCode: '', error: '' }), /sign in below with your email and password/);
+});
+
+test('waitlist return is single-use, exam specific and expires', () => {
+  let saved;
+  const storage = { getItem: () => saved, removeItem: () => { saved = null; } };
+  const entry = JSON.stringify({ exam: 'cism', until: 100 });
+  saved = entry;
+  assert.equal(takeWaitlistReturn(storage, 'cism', 99), true);
+  assert.equal(takeWaitlistReturn(storage, 'cism', 99), false);
+  saved = entry;
+  assert.equal(takeWaitlistReturn(storage, 'cc', 99), false);
+  saved = entry;
+  assert.equal(takeWaitlistReturn(storage, 'cism', 100), false);
+  saved = 'broken';
+  assert.equal(takeWaitlistReturn(storage, 'cism', 99), false);
 });

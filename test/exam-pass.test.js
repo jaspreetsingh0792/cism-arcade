@@ -40,7 +40,8 @@ test('free visitors keep the quick mock; full and unseen mocks link to the pass 
   assert.doesNotMatch(paid, /paywall-click/);
 
   const page = viewPass({ waitlist: { status: '' }, currency: 'EUR' });
-  assert.match(page, /data-act="join-waitlist">Join the waitlist</);
+  assert.match(page, /data-act="join-waitlist">Sign in to join the waitlist</);
+  assert.match(viewPass({ access: { status: 'none' } }), /data-act="join-waitlist">Join the waitlist</);
   assert.match(page, /€27<\/b> for six months/);
   assert.match(viewPass({ waitlist: { status: '' }, currency: 'INR' }), /₹799<\/b> for six months/);
   assert.match(page, /Payments are not open yet/);

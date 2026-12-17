@@ -22,8 +22,9 @@ function idLists(text) {
 
 test('012 is the next migration number and 011 is unchanged in place', () => {
   const files = readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((f) => f.endsWith('.sql')).sort();
-  assert.equal(files.at(-1), '012_exam_pass_hardening.sql');
-  assert.equal(files.at(-2), '011_exam_pass.sql');
+  assert.equal(files.at(-1), '013_waitlist_metrics.sql');
+  assert.equal(files.at(-2), '012_exam_pass_hardening.sql');
+  assert.equal(files.at(-3), '011_exam_pass.sql');
   assert.match(read('migrations/011_exam_pass.sql'), /check \(exam ~ '\^\[a-z0-9\]\{2,12\}\$'\)/, '011 kept as applied');
 });
 
