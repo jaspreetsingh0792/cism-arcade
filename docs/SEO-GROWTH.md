@@ -25,7 +25,7 @@ Local results say what we publish. They do not say what Google has indexed: only
 
 ## Sitemap rules
 
-- In: home, privacy, about, the 21 exam hubs, CISM domain pages and guides, compare pages, daily hubs and day pages, and topic pages with 20 or more questions.
+- In: home, privacy, about, the 21 exam hubs, CISM domain pages and guides, compare pages, free tools (`/tools/cvss-calculator.html`, added 17 December 2026, 489 → 490), daily hubs and day pages, and topic pages with 20 or more questions.
 - Also in: every URL in `RANKING_URLS` (`scripts/seo-content/cism.mjs`), whatever its size. Add a URL there when Search Console shows it at position 20 or better with real impressions.
 - Also in: the Search Console batches in `scripts/seo-content/sitemap-batches.mjs`. Each batch is 25–50 smaller topic pages, chosen by a written rule from Search Console data, with the date it was added.
   - **Batch 1, 16 December 2026:** 45 pages with 3 or more impressions in the last 3 months, or 2 impressions at an average position of 10 or better. Only distinct topics, not pages that overlap a deeper sibling or show every question of a 2–3 question topic. This took the sitemap from 409 to 454 URLs.

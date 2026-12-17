@@ -55,7 +55,7 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
   const urls = new Set(locs(sitemap));
   for (const [name, html] of files) {
     if (!/^[a-z0-9]+\/(?!index\.html$)[a-z0-9-]+\.html$/.test(name)) continue;
-    if (name.startsWith('daily/')) continue;
+    if (name.startsWith('daily/') || name.startsWith('tools/')) continue;
     const articles = (html.match(/<article class="q"/g) || []).length;
     const url = `${SITE}/${name}`;
     if (html.includes('http-equiv="refresh"')) {

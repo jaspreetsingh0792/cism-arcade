@@ -80,3 +80,24 @@ h1, h2, h3, .q h3 { overflow-wrap: anywhere; }
   .actions .btn { flex: 1 1 100%; justify-content: center; }
   .guide table.facts { display: block; overflow-x: auto; }
 }
+/* CVSS calculator (tools/cvss-calculator.html) */
+.cvss { display: grid; gap: 12px; margin: 24px 0; }
+.cvss-metric { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 12px; margin: 0; background: var(--surface); }
+.cvss-metric legend { font-weight: 650; padding: 0 4px; }
+.cvss-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.cvss-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.cvss-options label:has(input:checked) { border-color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cvss-options input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+.cvss-result { position: sticky; bottom: 0; background: var(--surface); border: 1px solid var(--accent-ink); border-radius: 12px; padding: 10px 14px; }
+.cvss-result p { margin: 4px 0; }
+.cvss-result code { word-break: break-all; }
+.cvss-score b { font-size: 2rem; margin-right: 8px; }
+.cvss-sev { font-weight: 650; }
+.cvss-sev[data-sev="Critical"], .cvss-sev[data-sev="High"] { color: #e5484d; }
+html[data-theme="light"] .cvss-sev[data-sev="Critical"], html[data-theme="light"] .cvss-sev[data-sev="High"] { color: #b42318; }
+.cvss-sev[data-sev="Medium"] { color: var(--warn); }
+.cvss-sev[data-sev="Low"], .cvss-sev[data-sev="None"] { color: var(--good); }
+.cvss-paste { display: grid; gap: 6px; font-weight: 650; }
+.cvss-paste input { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+.cvss-table th, .cvss-table td { padding-right: 16px; width: auto; }
+.cvss-table code { word-break: break-all; }
