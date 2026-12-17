@@ -1,6 +1,6 @@
 # Where SecurityCertPrep posts, and the rules there
 
-Read a community's rules (sidebar, pinned post or wiki) before the first post, then fill in the "Rules checked" column. Most communities ban accounts that only drop links. Contribute first; link only when it answers the question.
+Read a community's rules (sidebar, pinned post or wiki) before the first post, then fill in the "Rules checked" column. Copy-paste drafts for Bing, GitHub lists, Show HN, Reddit, directories and LinkedIn: [drafts/free-channels.md](drafts/free-channels.md). Most communities ban accounts that only drop links. Contribute first; link only when it answers the question.
 
 | Community | Size | Promotion rules | Rules checked | Plan |
 | --- | --- | --- | --- | --- |
