@@ -56,6 +56,38 @@ export const SITEMAP_BATCHES = [
       '/csslp/memory-safety-flaws.html',
       '/cysa/breach-notification-and-regulatory-reporting-requirements.html'
     ]
+  },
+  {
+    batch: 2,
+    added: '2026-12-17',
+    rule: 'Top 25 distinct group A/B topics outside the live sitemap by final Search Console web impressions, 2026-09-18 through 2026-12-16 Pacific (available data only). Break ties by better average position, then URL. Direct URL matches only.',
+    urls: [
+      '/cc/backup-types-and-restoration-strategies.html',
+      '/pentest/buffer-overflows.html',
+      '/cc/business-continuity-planning-and-testing.html',
+      '/pentest/lateral-movement-techniques.html',
+      '/cissp/privileged-access-management.html',
+      '/cissp/risk-management.html',
+      '/cgrc/privacy-data-inventory-and-personally-identifiable-information.html',
+      '/pentest/compliance-frameworks-and-regulatory-requirements.html',
+      '/pentest/authorization-letters-and-permission-to-test-documentation.html',
+      '/crisc/endpoint.html',
+      '/ccsp/capacity.html',
+      '/cissp/voice.html',
+      '/secplus/infrastructure-security.html',
+      '/sscp/containment.html',
+      '/csslp/confidentiality.html',
+      '/cisa/backup.html',
+      '/cdpse/privacy-governance-frameworks-and-models.html',
+      '/aaia/bias-and-fairness-testing-techniques-and-metrics.html',
+      '/csslp/data-flow-diagrams-and-trust-boundaries.html',
+      '/csslp/abuse-cases-and-misuse-cases.html',
+      '/aaia/audit-sampling.html',
+      '/sscp/cloud-security-shared-responsibility-and-service-models.html',
+      '/crisc/cryptography.html',
+      '/cgrc/legal.html',
+      '/secplus/technical.html'
+    ]
   }
 ];
 
