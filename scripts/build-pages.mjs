@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXAMS } from '../js/domains.js';
+import { EXAMS, topicSlug } from '../js/domains.js';
 import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
@@ -24,7 +24,7 @@ const STOP = new Set(['and', 'of', 'the', 'a', 'an', 'for', 'to', 'in', 'on', 'w
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const legacySlug = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // "ATT&CK" used to become "attandck"; the old address now redirects to the readable one.
-export const slug = (s) => legacySlug(String(s).replace(/ATT&CK/gi, 'attack'));
+export const slug = topicSlug;
 // Topic pages with fewer questions stay live and indexable but are left out of the sitemap,
 // so a young domain points Google's crawl at its strongest pages first.
 export const SITEMAP_MIN_QUESTIONS = 20;
@@ -292,13 +292,13 @@ function sampleLine(n, shown) {
     : 'Try each one before you open the answer.';
 }
 
-function moreBlock(exam, n, shown) {
+function moreBlock(exam, n, shown, topic) {
   if (n <= shown) return '';
   const rest = n - shown;
   return `
       <h2>${rest} more ${questionWord(rest)} on this topic</h2>
       <p>Practise them in the app, free and without sign-up, with your score, a dashboard by domain and spaced repetition for the ones you miss.</p>
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'more' })}>Practise ${rest} more ${esc(exam.name)} ${questionWord(rest)}</a></div>`;
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${topic}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'more' })}>Practise ${rest} more ${esc(exam.name)} ${questionWord(rest)}</a></div>`;
 }
 
 function pickRelated(group, groups) {
@@ -1343,6 +1343,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
         { name: label, href: null, absolute: `${SITE}/${exam.id}/${group.slug}.html` }
       ];
       const related = pickRelated(group, groups);
+      // The practice links name this page's topic plus any one-question topics merged into it (js/domains.js entryTopic).
+      const practiceTopics = [group.slug, ...new Set(group.items.filter((q) => q.mergedFrom).map((q) => slug(q.mergedFrom)))].join(',');
       const samples = samplePick(group.items);
       const note = studyNotes.get('/' + exam.id + '/' + group.slug + '.html');
       const topicNote = CISM.TOPIC_NOTES[`${exam.id}/${group.slug}`];
@@ -1355,10 +1357,10 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       ${crumbs(topicCrumbs)}
       <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise with a score and a dashboard</a></div>${guide ? topicGuideBlock(guide) : ''}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
-      ${moreBlock(exam, n, samples.length)}
+      ${moreBlock(exam, n, samples.length, practiceTopics)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
         title: `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,

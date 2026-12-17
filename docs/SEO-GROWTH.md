@@ -73,6 +73,7 @@ CISM "scenario-based practice questions" has no page of its own on purpose: the 
   - **Attribution change date: 16 December 2026.** It took effect with the deploy of PR #63 (merge commit `25e4bdc`), at about 18:48 UTC.
   - CISM app numbers before that date include every first-time homepage visit, for all exams. Compare CISM before and after only from that date.
 - Domain pages send `seo-domain-practice-click` (`exam`, `page=domain`, `domain=d1…d4`, `cta`). They open free practice with that domain selected (`?exam=cism&domain=N`), but the session does not start until the visitor presses Start.
+- Topic pages (both practice buttons, `seo-practice-click` with `page=topic`) open free practice offering only that topic (`?exam=<id>&topic=<slug>`, plus the slugs of one-question topics merged into the page, comma-separated). The app matches slugs with `topicSlug()` in `js/domains.js`, which the build also uses, and again waits for Start. `test/topic-entry.test.js` checks every topic page finds exactly the questions it promises.
 - `session-start` is sent once for each new session, after its questions are chosen:
   - not when a saved session is resumed
   - not when the set is empty

@@ -6,7 +6,7 @@ import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
 import { dayKey, esc } from './format.js';
-import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, examById, examOf, setExam } from './domains.js';
+import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
 import {
   checkAnswer,
@@ -63,6 +63,8 @@ let URL_EXAM = null;
 /** Domain offered on Practice after a public domain page linked here (?exam=<id>&domain=<n>). Kept for this tab only. */
 let ENTRY_DOMAIN = null;
 const entryKey = (id) => `cism.entryDomain.${id}`;
+let ENTRY_TOPIC = null;
+const topicKey = (id) => `cism.entryTopic.${id}`;
 
 /** The exam saved on the signed-in account, read from the stored session without a network call. */
 function accountExam() {
@@ -95,11 +97,19 @@ function pickExam() {
     else if (URL_EXAM) sessionStorage.removeItem(entryKey(exam.id));
     ENTRY_DOMAIN = entryDomain(exam, sessionStorage.getItem(entryKey(exam.id)));
   } catch { ENTRY_DOMAIN = fromDomain; }
-  // The choice is remembered, so keep ?exam= and ?domain= out of the address bar, bookmarks and autocomplete.
-  if (fromUrl !== null || params.has('domain')) {
+  // A topic page link works the same way (?exam=<id>&topic=<slug>); it is matched against topic names once the index loads.
+  const fromTopic = URL_EXAM && !fromDomain ? entryTopic(params.get('topic')) : null;
+  try {
+    if (fromTopic) sessionStorage.setItem(topicKey(exam.id), fromTopic);
+    else if (URL_EXAM) sessionStorage.removeItem(topicKey(exam.id));
+    ENTRY_TOPIC = entryTopic(sessionStorage.getItem(topicKey(exam.id)));
+  } catch { ENTRY_TOPIC = fromTopic; }
+  // The choice is remembered, so keep ?exam=, ?domain= and ?topic= out of the address bar, bookmarks and autocomplete.
+  if (fromUrl !== null || params.has('domain') || params.has('topic')) {
     const url = new URL(location.href);
     url.searchParams.delete('exam');
     url.searchParams.delete('domain');
+    url.searchParams.delete('topic');
     history.replaceState(history.state, '', url.toString());
   }
 }
@@ -415,6 +425,7 @@ function model() {
     drillDomain: state.drillDomain,
     replace: state.confirmReplace ? unfinishedSession() : null,
     entryDomain: ENTRY_DOMAIN && domainById(ENTRY_DOMAIN) ? { ...domainById(ENTRY_DOMAIN), count: catalog(state.includePrivate).filter((q) => q.domain === ENTRY_DOMAIN).length } : null,
+    entryTopic: entryTopicModel(),
     drillTopic: state.drillTopic,
     topicsForDrill: drillTopics,
     pool: drillPool.length,
@@ -640,7 +651,26 @@ function withMeta(session, kind = session.mode) {
 
 function clearEntryDomain() {
   ENTRY_DOMAIN = null;
-  try { sessionStorage.removeItem(entryKey(EXAM.id)); } catch {}
+  ENTRY_TOPIC = null;
+  try { sessionStorage.removeItem(entryKey(EXAM.id)); sessionStorage.removeItem(topicKey(EXAM.id)); } catch {}
+}
+
+/** The questions of the topic page the visitor came from (matched by slug, so merged spellings count too). */
+function entryTopicQuestions() {
+  if (!ENTRY_TOPIC) return [];
+  const slugs = new Set(ENTRY_TOPIC.split(','));
+  return catalog(state.includePrivate).filter((q) => q.topic && slugs.has(topicSlug(q.topic)));
+}
+
+function entryTopicName(questions, slugs) {
+  const main = slugs?.split(',')[0];
+  return questions.find((q) => topicSlug(q.topic) === main)?.topic || '';
+}
+
+function entryTopicModel() {
+  const questions = entryTopicQuestions();
+  const name = entryTopicName(questions, ENTRY_TOPIC);
+  return name ? { slug: ENTRY_TOPIC, name, count: questions.length } : null;
 }
 
 /**
@@ -1000,7 +1030,8 @@ function onClick(event) {
     render();
   } else if (act === 'start') {
     const mode = button.dataset.mode || 'practice';
-    const entryStart = Boolean(ENTRY_DOMAIN) && Number(button.dataset.domain) === ENTRY_DOMAIN;
+    const topicStart = Boolean(ENTRY_TOPIC) && button.dataset.entryTopic === ENTRY_TOPIC;
+    const entryStart = topicStart || (Boolean(ENTRY_DOMAIN) && Number(button.dataset.domain) === ENTRY_DOMAIN);
     // A domain link never silently replaces unfinished work: ask first, start only on "Start new practice".
     if (entryStart && unfinishedSession() && button.dataset.replace !== '1') {
       state.confirmReplace = true;
@@ -1008,6 +1039,13 @@ function onClick(event) {
       return;
     }
     state.confirmReplace = false;
+    if (topicStart) {
+      const questions = entryTopicQuestions();
+      clearEntryDomain();
+      const name = entryTopicName(questions, button.dataset.entryTopic);
+      begin('practice', { questions, label: `Practice · ${name}`, replace: button.dataset.replace === '1' });
+      return;
+    }
     if (entryStart) clearEntryDomain();
     begin(mode, {
       topic: button.dataset.topic || '',
