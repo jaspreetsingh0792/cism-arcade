@@ -133,7 +133,7 @@ function page({ title, description, url, depth, body, exam, refresh, robots, lin
 ${body}
     <footer class="fine">
       <p>Unofficial practice. Not affiliated with or endorsed by ${esc(disclaimer || `${exam.org}. ${exam.mark}`)} All questions on SecurityCertPrep are original writing, not exam items.</p>
-      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}about/">About and methodology</a> · <a href="${up}#/feedback">Feedback</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
+      <p><a href="${up}cism/">CISM</a> · <a href="${up}cisa/">CISA</a> · <a href="${up}cissp/">CISSP</a> · <a href="${up}daily/">Daily quiz</a> · <a href="${up}about/">About and methodology</a> · <a href="${up}trainers/">For trainers</a> · <a href="${up}#/feedback">Feedback</a> · <a href="${up}privacy.html">Privacy</a> · <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a></p>
     </footer>
   </div>${scripts}
 </body>
@@ -1265,6 +1265,57 @@ export function aboutPage(totals) {
   });
 }
 
+/** /trainers/: the cohort offer for certification trainers (free pilot, no own-domain white label yet). */
+export function trainersPage(totals) {
+  const exam = EXAMS.find((e) => e.id === 'cissp');
+  const trail = [
+    { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
+    { name: 'For trainers', href: null, absolute: `${SITE}/trainers/` }
+  ];
+  // Illustration only: made-up names and scores, labelled as an example.
+  const sample = [['Student A', [82, 74, 58, 77]], ['Student B', [71, 69, 52, 80]], ['Student C', [88, 79, 63, 72]], ['Student D', [64, 81, 70, 66]]];
+  const domains = ['Risk', 'Assets', 'IAM', 'Operations'];
+  const cell = (v) => `<td class="heat heat-${v < 65 ? 'red' : v < 75 ? 'amber' : 'green'}">${v}%</td>`;
+  const table = `<div class="table-wrap"><table class="cohort-heat"><caption>Example tracker with made-up students: three of four are below 65% on IAM, so that is the next session’s focus.</caption>
+        <thead><tr><th scope="col">Student</th>${domains.map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead>
+        <tbody>${sample.map(([n, v]) => `<tr><th scope="row">${n}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const mail = 'mailto:hello@securitycertprep.com?subject=Trainer%20pilot';
+  const body = `
+    <main>
+      ${crumbs(trail)}
+      <h1>A practice platform and batch tracker for certification trainers</h1>
+      <p class="lede">Give your students ${nf(totals.all)} original practice questions for ${EXAMS.length} ISACA, ISC2 and CompTIA exams, and see which exam domain your batch needs to work on before the next session.</p>
+      <div class="actions"><a class="btn" href="${mail}" ${track('trainer-pilot-click', { page: 'trainers', cta: 'hero' })}>Ask for a free pilot</a></div>
+      <h2>What you get</h2>
+      <ul>
+        <li><strong>A join link for your batch.</strong> Students sign in, open your link and agree to share their progress with you. No setup on your side.</li>
+        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%).</li>
+        <li><strong>Practice that explains the trap.</strong> Every question has the answer, an explanation and why the tempting wrong option is wrong. Students also get the daily quiz, timed mocks and a mistake notebook.</li>
+        <li><strong>Your name on it.</strong> Students see your batch name when they join.</li>
+      </ul>
+      ${table}
+      <h2>The free pilot</h2>
+      <p>We are running free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
+      <h2>What students share, and what they don’t</h2>
+      <p>Students join only by ticking a consent box. You see the display name they choose and their accuracy per domain for your batch’s exam. You do not see their email address or their individual answers, and they can leave the batch at any time from their account. See <a href="../privacy.html">Privacy</a>.</p>
+      <h2>Good to know</h2>
+      <ul>
+        <li>The questions are original practice material written to the published exam outlines, drafted with AI assistance and checked automatically. Not every question has been reviewed by a certified expert, so every question has a report link, and confirmed errors are fixed with the next daily update. See <a href="../about/">how questions are made</a>.</li>
+        <li>SecurityCertPrep is not affiliated with ISACA, ISC2 or CompTIA, and it is not official training material. Please don’t present it as such.</li>
+        <li>The question bank is not exported or licensed for other platforms; students practise on SecurityCertPrep.</li>
+      </ul>
+      <h2>Start a pilot</h2>
+      <p>Email <a href="${mail}">hello@securitycertprep.com</a> with your batch’s exam, its size and start date. We will set up your batch and send you the join link.</p>
+    </main>`;
+  return page({
+    title: 'For Trainers: Free Batch Tracker and Practice Questions | SecurityCertPrep',
+    description: `Give your CISSP, CISM or Security+ batch ${nf(totals.all)} free practice questions and see which exam domain they need to work on. Free pilot for trainers.`,
+    url: '/trainers/', depth: 1, exam, body, pageType: 'about',
+    disclaimer: 'ISACA, ISC2 or CompTIA. Certification names are trademarks of their owners.',
+    linkedData: jsonLdScript(breadcrumbLd(trail))
+  });
+}
+
 /** llms.txt (llmstxt.org): a short map of the site for AI assistants that cite sources. */
 function llmsTxt() {
   const exams = EXAMS.map((exam) => `- [${exam.name} practice questions](${SITE}/${exam.id}/): ${exam.org} ${exam.title}. Original questions by domain with explanations and the trap behind each wrong answer.`).join('\n');
@@ -1507,6 +1558,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
 
   files.set('about/index.html', aboutPage(totals));
   urls.push({ url: '/about/', source: 'scripts/build-pages.mjs' });
+  files.set('trainers/index.html', trainersPage(totals));
+  urls.push({ url: '/trainers/', source: 'scripts/build-pages.mjs' });
   files.set('tools/cvss-calculator.html', cvssPage());
   urls.push({ url: '/tools/cvss-calculator.html', source: 'scripts/build-pages.mjs' });
 
