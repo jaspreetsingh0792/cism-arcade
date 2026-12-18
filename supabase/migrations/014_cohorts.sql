@@ -57,6 +57,8 @@ create policy cohort_members_select_own on public.cohort_members
 
 revoke all on table public.cohorts from anon, public;
 revoke all on table public.cohort_members from anon, public;
+-- Clear default table privileges before granting specific columns.
+revoke all on table public.cohorts, public.cohort_members from authenticated;
 -- Column grants: a trainer sets name and exam on create, and can rename or archive, but cannot change
 -- the owner, the code or the dates.
 grant select on table public.cohorts to authenticated;
