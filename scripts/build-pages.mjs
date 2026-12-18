@@ -14,6 +14,7 @@ import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
 import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
+import { TOPIC_SNIPPETS } from './seo-content/snippets.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
 import { SITEMAP_BATCH_URLS } from './seo-content/sitemap-batches.mjs';
 
@@ -1413,6 +1414,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const hasDomainPage = exam.id === 'cism';
       const guide = TOPIC_GUIDES[`${exam.id}/${group.slug}`];
       const label = guide?.label || group.topic;
+      const snippet = TOPIC_SNIPPETS[`${exam.id}/${group.slug}`];
       const topicCrumbs = [
         { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
         { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
@@ -1432,7 +1434,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const body = `
     <main>
       ${crumbs(topicCrumbs)}
-      <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>
+      <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>${snippet ? `
+      <p class="definition">${esc(snippet.definition)}</p>` : ''}
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
       <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}
       ${relatedBlock(related)}
@@ -1440,10 +1443,10 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       ${moreBlock(exam, n, samples.length, practiceTopics)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
-        title: `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
-        description: guide
+        title: snippet?.title || `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
+        description: snippet?.description || (guide
           ? `${guide.title}${/[?]$/.test(guide.title) ? '' : '.'} Study guide with a worked example, plus ${n} free ${exam.name} practice ${word} on ${label}.`
-          : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`,
+          : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`),
         url: `/${exam.id}/${group.slug}.html`,
         depth: 1,
         exam,

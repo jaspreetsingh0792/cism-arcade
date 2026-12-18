@@ -5,6 +5,7 @@ import { EXAMS } from '../js/domains.js';
 import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
 import { TOPIC_GUIDES } from '../scripts/seo-content/topic-guides.mjs';
+import { TOPIC_SNIPPETS } from '../scripts/seo-content/snippets.mjs';
 import { SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
 const SITE = 'https://securitycertprep.com';
@@ -252,4 +253,21 @@ test('every topic study guide is on its page, with working links and its own tex
     }
   }
   assert.match(files.get('cism/ea.html'), /<title>CISM Enterprise architecture \(EA\) practice questions/);
+});
+
+test('topic pages with question-led snippets use them and stay within display limits', () => {
+  const files = build();
+  const titles = new Set();
+  for (const [key, snippet] of Object.entries(TOPIC_SNIPPETS)) {
+    const html = files.get(`${key}.html`);
+    assert.ok(html, `${key} exists`);
+    assert.ok(snippet.title.length <= 62, `${key} title length ${snippet.title.length}`);
+    assert.ok(snippet.description.length <= 160, `${key} description length ${snippet.description.length}`);
+    assert.ok(!titles.has(snippet.title), `${key} title is unique`);
+    titles.add(snippet.title);
+    assert.ok(html.includes(`<title>${snippet.title}</title>`), `${key} title`);
+    assert.ok(html.includes(`<p class="definition">${snippet.definition}</p>`), `${key} definition`);
+    assert.ok(html.indexOf('class="definition"') < html.indexOf('<article class="q"'), `${key} definition is above the questions`);
+    assert.match(html, /Not affiliated with or endorsed by/);
+  }
 });
