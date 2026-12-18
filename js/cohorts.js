@@ -182,7 +182,7 @@ export function createCohorts(deps) {
       const value = Number(el.dataset.value);
       if (THRESHOLDS.includes(value)) { trainer.threshold = value; trainer.panel = null; render(); }
     } else if (name === 'cohort-panel') {
-      trainer.panel = trainer.panel === Number(el.dataset.domain) ? null : Number(el.dataset.domain);
+      trainer.panel = Number(el.dataset.domain);
       render();
     } else if (name === 'cohort-refresh') {
       void loadStats();
@@ -284,7 +284,7 @@ export function viewTrainer(model) {
   else body = '<p class="lede">No cohort yet. Create one and share its join link.</p>';
   return `<section>
     <p class="meta">Trainer</p>
-    <h1>Where does your batch need focus?</h1>
+    <h1>${cohort ? esc(cohort.exam.toUpperCase() + ' · ' + cohort.name) : 'Where does your batch need focus?'}</h1>
     ${t.error ? `<p class="toast">${esc(t.error)}</p>` : ''}
     ${t.list.length ? `<label class="field">Cohort<select data-act="cohort-select">${t.list.map((c) => `<option value="${esc(c.id)}"${c.id === t.selected ? ' selected' : ''}>${esc(c.name)} (${esc(examById(c.exam)?.name || c.exam)})</option>`).join('')}</select></label>` : ''}
     ${body}
@@ -297,7 +297,7 @@ function trackerBody(model, t, cohort) {
   const exam = examById(cohort.exam);
   const link = model.joinLink;
   const head = `<div class="panel">
-      <p>Join link: <code>${esc(link)}</code>
+      <p>Join link: <code class="invite-url">${esc(link)}</code>
       <button class="btn small" type="button" data-act="cohort-copy">${t.copied ? 'Copied' : 'Copy link'}</button></p>
       <button class="btn small ghost" type="button" data-act="cohort-refresh">Refresh</button>
       <button class="btn small ghost danger" type="button" data-act="cohort-archive">Archive cohort</button>
@@ -310,23 +310,23 @@ function trackerBody(model, t, cohort) {
   const f = tracker.focus;
   const banner = f
     ? `<div class="panel focus-banner" role="status"><strong>${f.below} of ${f.total} students need attention on ${esc(names.get(f.domain))}</strong>
-        <p>Cohort average there: ${f.avg}%. Threshold ${t.threshold}%.</p></div>`
-    : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus</strong>
+        <p>Cohort average there is ${f.avg}%.</p></div>`
+    : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
         <p>Nobody with at least ${MIN_ATTEMPTS} attempts is below ${t.threshold}% in any domain.</p></div>`;
-  const switcher = `<div class="stack" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
+  const switcher = `<div class="actions" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
     `<button class="btn small ${v === t.threshold ? 'primary' : 'ghost'}" type="button" data-act="cohort-threshold" data-value="${v}" aria-pressed="${v === t.threshold}">${v}%</button>`).join('')}</div>`;
-  const header = exam.domains.map((d) => `<th scope="col"><button class="btn small ghost" type="button" data-act="cohort-panel" data-domain="${d.id}" aria-expanded="${t.panel === d.id}">${esc(d.short)}</button></th>`).join('');
+  const selected = t.panel ?? f?.domain ?? exam.domains[0].id;
+  const header = exam.domains.map((d, i) => `<th scope="col"><button class="btn small ghost" type="button" data-act="cohort-panel" data-domain="${d.id}" aria-pressed="${selected === d.id}">${esc(d.short)}<br/>${tracker.domains[i].below} need help</button></th>`).join('');
   const rows = tracker.students.map((s) => `<tr><th scope="row">${esc(s.name)}</th>${s.cells.map((c) => heat(c, t.threshold)).join('')}</tr>`).join('');
   const avg = `<tr><th scope="row">Cohort average</th>${tracker.domains.map((d) => `<td class="heat heat-avg">${d.avg == null ? '—' : `${d.avg}%`}</td>`).join('')}</tr>`;
-  let panel = '';
-  if (t.panel != null) {
-    const d = tracker.domains.find((x) => x.domain === t.panel);
-    panel = `<aside class="panel" aria-label="${esc(names.get(t.panel))}"><h2>${esc(names.get(t.panel))}</h2>
-      ${d && d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
-      <p class="fineprint">${d ? d.counted : 0} of ${tracker.total} students have at least ${MIN_ATTEMPTS} attempts here.</p></aside>`;
-  }
-  return `${head}${banner}${switcher}
+  const d = tracker.domains.find((x) => x.domain === selected);
+  const panel = `<aside class="panel" aria-label="${esc(names.get(selected))}"><h2>${esc(names.get(selected))}</h2>
+    ${d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
+    <p class="fineprint">${d.counted} of ${tracker.total} students have at least ${MIN_ATTEMPTS} attempts here.</p></aside>`;
+  return `<p>${tracker.total} participants · last 14 days · needs attention = below ${t.threshold}% in a domain</p>
+    ${head}${switcher}${banner}
+    <div class="tracker-results">
     <div class="table-wrap"><table class="cohort-heat"><caption>Accuracy per domain, last 14 days. “—” means fewer than ${MIN_ATTEMPTS} attempts.</caption>
       <thead><tr><th scope="col">Student</th>${header}</tr></thead><tbody>${rows}${avg}</tbody></table></div>
-    ${panel}`;
+    ${panel}</div>`;
 }
