@@ -1,0 +1,142 @@
+// Contract tests for supabase/migrations/014_cohorts.sql. They read the SQL text: they catch missing RLS,
+// grants or the ownership check, but they do not prove how the database behaves.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { examById } from '../js/domains.js';
+import { rememberJoin, takeJoin, joinCodeFromHash, viewJoin, viewTrainer, cohortsPanel, CONSENT_LINE, freshCohortState } from '../js/cohorts.js';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const sql = read('supabase/migrations/014_cohorts.sql');
+const code = sql.replace(/--.*$/gm, '');
+const fn = (name) => {
+  const start = code.indexOf(`function public.${name}(`);
+  assert.ok(start > 0, name);
+  return code.slice(start, code.indexOf('$$;', code.indexOf('as $$', start)));
+};
+
+test('both tables have RLS enabled and forced, and no anon access', () => {
+  for (const table of ['cohorts', 'cohort_members']) {
+    assert.match(code, new RegExp(`alter table public\\.${table} enable row level security;`));
+    assert.match(code, new RegExp(`alter table public\\.${table} force row level security;`));
+    assert.match(code, new RegExp(`revoke all on table public\\.${table} from anon, public;`));
+  }
+  assert.doesNotMatch(code, /grant [^;]* to anon/);
+  assert.match(code, /primary key \(cohort_id, user_id\)/);
+});
+
+test('trainers manage only their own cohorts; students read only their own membership', () => {
+  assert.match(code, /create policy cohorts_select_own on public\.cohorts\s+for select to authenticated using \(auth\.uid\(\) = owner_id\)/);
+  assert.match(code, /create policy cohorts_insert_own[\s\S]*with check \(auth\.uid\(\) = owner_id\)/);
+  assert.match(code, /create policy cohorts_update_own[\s\S]*using \(auth\.uid\(\) = owner_id\) with check \(auth\.uid\(\) = owner_id\)/);
+  assert.match(code, /create policy cohort_members_select_own on public\.cohort_members\s+for select to authenticated using \(auth\.uid\(\) = user_id\)/);
+  assert.doesNotMatch(code, /create policy \w+ on public\.cohort_members\s+for (insert|update|delete|all)/);
+  assert.doesNotMatch(code, /grant (insert|update|delete)[^;]* on table public\.cohort_members/);
+  assert.match(code, /grant insert \(owner_id, name, exam\) on table public\.cohorts/);
+  assert.match(code, /grant update \(name, archived_at\) on table public\.cohorts/);
+});
+
+test('attempts policies and grants are not touched', () => {
+  assert.doesNotMatch(code, /(create|drop) policy[^;]*on public\.attempts|grant [^;]*on table public\.attempts|alter table public\.attempts/);
+});
+
+test('cohort_domain_stats checks ownership, filters to consenting current members, exam and window, returns counts only', () => {
+  const body = fn('cohort_domain_stats');
+  assert.match(body, /c\.id = p_cohort_id and c\.owner_id = auth\.uid\(\)/);
+  assert.match(body, /if cohort_exam is null then raise exception 'not your cohort'/);
+  assert.ok(body.indexOf('not your cohort') < body.indexOf('public.attempts'), 'ownership is checked before attempts are read');
+  assert.match(body, /m\.consented_at is not null and m\.left_at is null/);
+  assert.match(body, /a\.exam = cohort_exam/);
+  assert.match(body, /a\.answered_at >= pg_catalog\.now\(\) - pg_catalog\.make_interval\(days => days\)/);
+  assert.match(code, /returns table \(member_no integer, display_name text, domain integer, attempts bigint, correct bigint\)/);
+  assert.doesNotMatch(body, /question_id|choice|email|a\.topic|a\.user_id,\s*a\.domain,\s*a\.id/);
+});
+
+test('every function is security definer with an empty search_path; execute only for signed-in users', () => {
+  const names = ['cohort_preview(text)', 'join_cohort(text, text, boolean)', 'leave_cohort(uuid)', 'my_cohorts()', 'cohort_domain_stats(uuid, integer)'];
+  assert.equal((code.match(/security definer\s+set search_path = ''/g) || []).length, names.length);
+  assert.doesNotMatch(code, /set search_path = public/);
+  for (const name of names) {
+    const escaped = name.replace(/[()]/g, '\\$&');
+    assert.match(code, new RegExp(`revoke all on function public\\.${escaped} from public, anon;`), name);
+    assert.match(code, new RegExp(`grant execute on function public\\.${escaped} to authenticated;`), name);
+  }
+});
+
+test('joining needs sign-in, consent, a short display name and an active code; leaving sets left_at', () => {
+  const join = fn('join_cohort');
+  assert.match(join, /if auth\.uid\(\) is null then raise exception 'sign in first'/);
+  assert.match(join, /p_consent is distinct from true then raise exception 'consent required'/);
+  assert.match(join, /char_length\(clean\) > 40/);
+  assert.match(join, /c\.archived_at is null/);
+  assert.match(join, /values \(target, auth\.uid\(\), clean, pg_catalog\.now\(\)\)/);
+  assert.match(fn('leave_cohort'), /set left_at = pg_catalog\.now\(\)\s+where cohort_id = p_cohort_id and user_id = auth\.uid\(\)/);
+});
+
+test('join codes are random, unique and not the id', () => {
+  assert.match(code, /join_code text not null unique default substr\(replace\(gen_random_uuid\(\)::text, '-', ''\), 1, 12\)/);
+  assert.match(code, /exam text not null check \(exam ~ '\^\[a-z0-9\]\{2,12\}\$'\)/);
+});
+
+test('the rollback drops everything 014 adds', () => {
+  const rollback = read('supabase/checks/014_cohorts_rollback.sql');
+  for (const name of ['cohort_domain_stats', 'my_cohorts', 'leave_cohort', 'join_cohort', 'cohort_preview']) assert.match(rollback, new RegExp(`drop function if exists public\\.${name}`));
+  assert.match(rollback, /drop table if exists public\.cohort_members;/);
+  assert.match(rollback, /drop table if exists public\.cohorts;/);
+});
+
+// ---- the pages ----
+
+const model = (extra = {}) => ({ authEnabled: true, user: { id: 'u1', email: 'a@b.c' }, cohort: freshCohortState(), joinCode: 'abc123abc123', joinLink: '', ...extra });
+
+test('join codes from the address are plain letters and digits only', () => {
+  assert.equal(joinCodeFromHash('#/join?code=ABC123def456'), 'abc123def456');
+  assert.equal(joinCodeFromHash('#/join?code=<script>'), '');
+  assert.equal(joinCodeFromHash('#/join'), '');
+});
+
+test('the join page shows the consent line, asks guests to sign in, and escapes the cohort name', () => {
+  const ready = model();
+  ready.cohort.join = { code: 'abc123abc123', status: 'ready', preview: { name: '<img src=x onerror=1>', exam: 'cism' }, error: '', name: 'Ana' };
+  const html = viewJoin(ready);
+  assert.ok(html.includes(CONSENT_LINE));
+  assert.match(html, /<input type="checkbox" name="consent" required/);
+  assert.doesNotMatch(html, /<img src=x/);
+  assert.match(viewJoin(model({ user: null })), /Sign in first/);
+  ready.cohort.join.status = 'done';
+  assert.match(viewJoin(ready), /href="\?exam=cism#\/practice"/);
+});
+
+test('the tracker page is for signed-in users and the Account list offers Leave', () => {
+  assert.match(viewTrainer(model({ user: null })), /Sign in first/);
+  const account = model();
+  account.cohort.mine = { status: 'ready', rows: [{ cohort_id: 'c1', name: 'March batch', exam: 'cism', joined_at: 'x' }], error: '' };
+  assert.match(cohortsPanel(account), /data-act="cohort-leave" data-id="c1"/);
+});
+
+test('the heatmap shows numbers beside colour, "—" for thin data, and the focus banner', () => {
+  const m = model();
+  const cism = examById('cism');
+  m.cohort.trainer = { ...m.cohort.trainer, status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }], selected: 'c1', statsStatus: 'ready', threshold: 65,
+    stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 10, correct: 4 }, { member_no: 2, display_name: 'Ben', domain: 2, attempts: 3, correct: 3 }] };
+  m.joinLink = 'https://example.test/#/join?code=abc123abc123';
+  const html = viewTrainer(m);
+  assert.match(html, /1 of 2 students need attention on Information Security Risk Management/);
+  assert.match(html, /heat-red[^>]*>40%/);
+  assert.match(html, /heat-none[^>]*>—/);
+  assert.match(html, /Cohort average/);
+  assert.equal(cism.domains[1].name, 'Information Security Risk Management');
+  m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 10, correct: 9 }];
+  assert.match(viewTrainer(m), /No domain needs extra focus/);
+});
+
+test('a guest invite resumes once at consent and rejects invalid stored routes', () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) };
+  assert.match(viewJoin(model({ user: null })), /data-act="cohort-signin"/);
+  rememberJoin(storage, '#/join?code=ABC123def456');
+  assert.equal(takeJoin(storage), '#/join?code=abc123def456');
+  assert.equal(takeJoin(storage), '');
+  rememberJoin(storage, '#/join?code=bad%26redirect');
+  assert.equal(takeJoin(storage), '');
+});
