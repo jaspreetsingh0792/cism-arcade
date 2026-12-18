@@ -22,6 +22,21 @@ export function joinCodeFromHash(hash) {
   return /^[a-z0-9]{4,32}$/i.test(raw) ? raw.toLowerCase() : '';
 }
 
+const PENDING_JOIN = 'pending-cohort-join';
+
+export function rememberJoin(storage, hash) {
+  const code = joinCodeFromHash(hash);
+  if (code) storage.setItem(PENDING_JOIN, code);
+  else storage.removeItem(PENDING_JOIN);
+}
+
+// Consume once when sign-in returns. The URL then holds the code until submission.
+export function takeJoin(storage) {
+  const code = storage.getItem(PENDING_JOIN);
+  storage.removeItem(PENDING_JOIN);
+  return /^[a-z0-9]{4,32}$/i.test(code || '') ? '#/join?code=' + code : '';
+}
+
 export function joinLink(code, loc) {
   return `${loc.origin}${loc.pathname}#/join?code=${encodeURIComponent(code)}`;
 }
@@ -213,8 +228,8 @@ function gate(model, what) {
   if (!model.authEnabled) return `<section class="auth"><h1>${esc(what)}</h1><p class="lede">Accounts are not switched on here yet.</p></section>`;
   if (!model.user) {
     return `<section class="auth"><h1>${esc(what)}</h1><p class="lede">Sign in first. Your answers are only stored for signed-in accounts, so a cohort cannot see guest practice.</p>
-      <div class="actions"><a class="btn primary" href="#/account">Sign in or create an account</a></div>
-      <p class="fineprint">After signing in, open this link again.</p></section>`;
+      <div class="actions"><a class="btn primary" href="#/account"${model.joinCode ? ' data-act="cohort-signin"' : ''}>Sign in or create an account</a></div>
+      <p class="fineprint">${model.joinCode ? 'Sign in in this tab to return here and review consent.' : 'After signing in, open this link again.'}</p></section>`;
   }
   return '';
 }

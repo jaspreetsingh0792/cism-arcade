@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { examById } from '../js/domains.js';
-import { joinCodeFromHash, viewJoin, viewTrainer, cohortsPanel, CONSENT_LINE, freshCohortState } from '../js/cohorts.js';
+import { rememberJoin, takeJoin, joinCodeFromHash, viewJoin, viewTrainer, cohortsPanel, CONSENT_LINE, freshCohortState } from '../js/cohorts.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const sql = read('supabase/migrations/014_cohorts.sql');
@@ -126,4 +126,15 @@ test('the heatmap shows numbers beside colour, "—" for thin data, and the focu
   assert.equal(cism.domains[1].name, 'Information Security Risk Management');
   m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 10, correct: 9 }];
   assert.match(viewTrainer(m), /No domain needs extra focus/);
+});
+
+test('a guest invite resumes once at consent and rejects invalid stored routes', () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) };
+  assert.match(viewJoin(model({ user: null })), /data-act="cohort-signin"/);
+  rememberJoin(storage, '#/join?code=ABC123def456');
+  assert.equal(takeJoin(storage), '#/join?code=abc123def456');
+  assert.equal(takeJoin(storage), '');
+  rememberJoin(storage, '#/join?code=bad%26redirect');
+  assert.equal(takeJoin(storage), '');
 });

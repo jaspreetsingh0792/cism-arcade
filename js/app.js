@@ -5,7 +5,7 @@ import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
-import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, viewJoin, viewTrainer } from './cohorts.js';
+import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, rememberJoin, takeJoin, viewJoin, viewTrainer } from './cohorts.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
@@ -534,6 +534,13 @@ function render() {
     state.savedSession = null;
     sessionStorage.removeItem(LIVE);
   }
+  if (state.ready && state.user && !state.session && !state.recovery && state.route === 'account' && currentRoute() === 'account') {
+    const invite = takeJoin(sessionStorage);
+    if (invite) {
+      history.replaceState(null, '', invite);
+      state.route = 'join';
+    }
+  }
   const data = model();
   const route = state.route;
   cohortRoute(route);
@@ -1032,6 +1039,7 @@ function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button) return;
   const act = button.dataset.act;
+  if (act === 'cohort-signin') return rememberJoin(sessionStorage, location.hash);
   if (act.startsWith('cohort-')) {
     if (button.tagName === 'SELECT' || button.tagName === 'FORM') return;
     cohorts.act(act, button, location);
