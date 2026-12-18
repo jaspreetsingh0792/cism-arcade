@@ -101,3 +101,14 @@ html[data-theme="light"] .cvss-sev[data-sev="Critical"], html[data-theme="light"
 .cvss-paste input { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-family: ui-monospace, monospace; font-size: 0.9rem; }
 .cvss-table th, .cvss-table td { padding-right: 16px; width: auto; }
 .cvss-table code { word-break: break-all; }
+
+/* Trainers page: example batch heatmap */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+.cohort-heat { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.cohort-heat caption { text-align: left; color: var(--muted); padding-bottom: 8px; caption-side: top; }
+.cohort-heat th, .cohort-heat td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.cohort-heat tbody th { text-align: left; white-space: nowrap; }
+.heat { font-weight: 700; }
+.heat-red { background: #fee2e2; color: #861b1b; }
+.heat-amber { background: #fef3c7; color: #713708; }
+.heat-green { background: #dcfce7; color: #14532d; }

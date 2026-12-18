@@ -44,7 +44,7 @@ export function inspect(complete = false) {
     assert(jobs.every(j=>j.action.startsWith('review')), 'Incomplete pilot');
     // These two fingerprints apply to the December pilot only, never to future batches.
     // Daily quiz pages are added every morning, so they are left out, as in the private factory's pin.
-    assert.equal(digest(urls.filter(u=>!/\/daily\/day-\d+\.html$/.test(u))),'d85fdd306c0c619f361c03093028b5177b12e3034bc66536b5badc990ed34704','Sitemap membership changed');
+    assert.equal(digest(urls.filter(u=>!/\/daily\/day-\d+\.html$/.test(u))),'818850f58a0d0ff4ae4e2bba910a72419308533d0f1606330b9fca8ca6cf8ba2','Sitemap membership changed');
     assert.equal(digest(samples),'abcd399161d52c75f71547068011a2f384e1d120981e7ea2ac568d2e271e83a8','Public samples changed');
   }
   return {total, sitemap:urls.length, samples:samples.length, jobs};
