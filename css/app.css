@@ -988,7 +988,11 @@ html.js #app > .crawl { display: none; }
 .tracker-results { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 16px; margin-top: 16px; align-items: start; }
 .tracker-results .table-wrap { position: relative; margin: 0; }
 .cohort-heat button { white-space: nowrap; }
-.cohort-heat button[aria-pressed="true"] { background: #174880; color: white; }
+.cohort-thresholds { display: flex; gap: 8px; margin-top: 16px; }
+.cohort-thresholds .btn.primary:hover,
+form[data-act^="cohort-"] .btn.primary:hover,
+.cohort-auth .btn.primary:hover,
+.cohort-heat button.btn[aria-pressed="true"] { background: #174880; color: white; }
 @media (max-width: 900px) {
   .tracker-results { grid-template-columns: minmax(0, 1fr); }
 }

@@ -103,6 +103,8 @@ test('the join page shows the consent line, asks guests to sign in, and escapes 
   assert.match(html, /<input type="checkbox" name="consent" required/);
   assert.doesNotMatch(html, /<img src=x/);
   assert.match(viewJoin(model({ user: null })), /Sign in first/);
+  ready.cohort.join.status = 'done';
+  assert.match(viewJoin(ready), /href="\?exam=cism#\/practice"/);
 });
 
 test('the tracker page is for signed-in users and the Account list offers Leave', () => {

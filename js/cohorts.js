@@ -225,11 +225,11 @@ export function createCohorts(deps) {
 // ---- views -------------------------------------------------------------------------------------
 
 function gate(model, what) {
-  if (!model.authEnabled) return `<section class="auth"><h1>${esc(what)}</h1><p class="lede">Accounts are not switched on here yet.</p></section>`;
+  if (!model.authEnabled) return `<section class="auth cohort-auth"><h1>${esc(what)}</h1><p class="lede">Accounts are not switched on here yet.</p></section>`;
   if (!model.user) {
-    return `<section class="auth"><h1>${esc(what)}</h1><p class="lede">Sign in first. Your answers are only stored for signed-in accounts, so a cohort cannot see guest practice.</p>
+    return `<section class="auth cohort-auth"><h1>${esc(what)}</h1><p class="lede">Sign in first. Your answers are only stored for signed-in accounts, so a cohort cannot see guest practice.</p>
       <div class="actions"><a class="btn primary" href="#/account"${model.joinCode ? ' data-act="cohort-signin"' : ''}>Sign in or create an account</a></div>
-      <p class="fineprint">${model.joinCode ? 'Sign in in this tab to return here and review consent.' : 'After signing in, open this link again.'}</p></section>`;
+      <p class="fineprint">${model.joinCode ? 'Sign in here to return to this invitation and review consent.' : 'After signing in, open this link again.'}</p></section>`;
   }
   return '';
 }
@@ -238,17 +238,17 @@ export function viewJoin(model) {
   const blocked = gate(model, 'Join your trainer’s cohort');
   if (blocked) return blocked;
   const join = model.cohort.join;
-  if (!model.joinCode) return `<section class="auth"><h1>Join your trainer’s cohort</h1><p class="lede">Open the join link your trainer gave you.</p></section>`;
-  if (join.status === 'loading' || join.status === 'idle') return `<section class="auth"><h1>Join your trainer’s cohort</h1><p class="lede">Checking the code…</p></section>`;
-  if (join.status === 'error') return `<section class="auth"><h1>Join your trainer’s cohort</h1><p class="toast">${esc(join.error)}</p></section>`;
+  if (!model.joinCode) return `<section class="auth cohort-auth"><h1>Join your trainer’s cohort</h1><p class="lede">Open the join link your trainer gave you.</p></section>`;
+  if (join.status === 'loading' || join.status === 'idle') return `<section class="auth cohort-auth"><h1>Join your trainer’s cohort</h1><p class="lede">Checking the code…</p></section>`;
+  if (join.status === 'error') return `<section class="auth cohort-auth"><h1>Join your trainer’s cohort</h1><p class="toast">${esc(join.error)}</p></section>`;
   const exam = examById(join.preview.exam);
   if (join.status === 'done') {
-    return `<section class="auth"><h1>You joined ${esc(join.preview.name)}.</h1>
+    return `<section class="auth cohort-auth"><h1>You joined ${esc(join.preview.name)}.</h1>
       <p class="lede">${join.result === 'already' ? 'You were already a member. ' : ''}Keep practising ${esc(exam?.name || join.preview.exam)}. You can leave any time from Account.</p>
-      <div class="actions"><a class="btn primary" href="#/practice">Back to practice</a> <a class="btn ghost" href="#/account">Account</a></div></section>`;
+      <div class="actions"><a class="btn primary" href="?exam=${encodeURIComponent(join.preview.exam)}#/practice">Back to practice</a> <a class="btn ghost" href="#/account">Account</a></div></section>`;
   }
   const busy = join.status === 'busy' ? 'disabled' : '';
-  return `<section class="auth">
+  return `<section class="auth cohort-auth">
     <h1>Join ${esc(join.preview.name)}</h1>
     <p class="lede">Exam: ${esc(exam?.name || join.preview.exam)}.</p>
     ${join.error ? `<p class="toast">${esc(join.error)}</p>` : ''}
@@ -304,7 +304,7 @@ export function viewTrainer(model) {
     ${t.list.length ? `<label class="field">Cohort<select data-act="cohort-select">${t.list.map((c) => `<option value="${esc(c.id)}"${c.id === t.selected ? ' selected' : ''}>${esc(c.name)} (${esc(examById(c.exam)?.name || c.exam)})</option>`).join('')}</select></label>` : ''}
     ${body}
     <details class="panel"><summary>Create a cohort</summary>${create}</details>
-    <p class="fineprint">Students see exactly what you see: their display name and accuracy per domain, last 14 days. Never email or answers. They can leave at any time.</p>
+    <p class="fineprint">You see each student’s display name and domain accuracy for the last 14 days. Emails and individual answers stay private. They can leave at any time.</p>
   </section>`;
 }
 
@@ -328,7 +328,7 @@ function trackerBody(model, t, cohort) {
         <p>Cohort average there is ${f.avg}%.</p></div>`
     : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
         <p>Nobody with at least ${MIN_ATTEMPTS} attempts is below ${t.threshold}% in any domain.</p></div>`;
-  const switcher = `<div class="actions" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
+  const switcher = `<div class="cohort-thresholds" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
     `<button class="btn small ${v === t.threshold ? 'primary' : 'ghost'}" type="button" data-act="cohort-threshold" data-value="${v}" aria-pressed="${v === t.threshold}">${v}%</button>`).join('')}</div>`;
   const selected = t.panel ?? f?.domain ?? exam.domains[0].id;
   const header = exam.domains.map((d, i) => `<th scope="col"><button class="btn small ghost" type="button" data-act="cohort-panel" data-domain="${d.id}" aria-pressed="${selected === d.id}">${esc(d.short)}<br/>${tracker.domains[i].below} need help</button></th>`).join('');
