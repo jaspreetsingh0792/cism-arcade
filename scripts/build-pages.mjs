@@ -53,7 +53,8 @@ function lastmod(rel) {
   if (lastmodCache.has(rel)) return lastmodCache.get(rel);
   let date = '';
   try {
-    date = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    // The commit date in UTC, like `today`: a commit made just after midnight in Europe must not look like a future date.
+    date = execFileSync('git', ['log', '-1', '--format=%cd', '--date=format-local:%Y-%m-%d', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, TZ: 'UTC' } }).trim();
   } catch { /* shallow checkouts and missing files fall through */ }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     try { date = fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10); }
