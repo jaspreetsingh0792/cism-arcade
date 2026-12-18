@@ -5,6 +5,7 @@ import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
+import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, viewJoin, viewTrainer } from './cohorts.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
@@ -146,6 +147,8 @@ const state = {
   confirmReplace: false,
   notice: '',
   accountMessage: '',
+  /** Trainer cohorts (js/cohorts.js); replaced on every identity change. */
+  cohort: freshCohortState(),
   /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
   feedback: {},
   /** Inline report on a session question: { id, reason, detail, busy, error, sent }. */
@@ -186,7 +189,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass']);
+const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 
@@ -204,6 +207,13 @@ function trackWaitlist(name, data) {
     void Promise.resolve(remote.supabase.rpc('count_waitlist_click')).catch(() => {});
   }
 }
+
+const cohorts = createCohorts({
+  state,
+  client: () => remote?.supabase || null,
+  render: () => render(),
+  track: (name, data) => trackEvent(name, data)
+});
 
 const account = createAccount({
   state,
@@ -446,6 +456,9 @@ function model() {
     accountMessage: state.accountMessage,
     dailyEmail: state.dailyEmail,
     feedback: state.feedback,
+    cohort: state.cohort,
+    joinCode: joinCodeFromHash(location.hash),
+    joinLink: selectedJoinLink(),
     reportRef: reportRef(),
     exam: EXAM,
     migration: delta,
@@ -480,6 +493,36 @@ function armReveal() {
   items.forEach((el) => seen.observe(el));
 }
 
+/** The tracker and join pages are private: ask search engines to leave them out. */
+function setRobots(noindex) {
+  let meta = document.querySelector('meta[name="robots"]');
+  if (noindex) {
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'robots';
+      document.head.append(meta);
+    }
+    meta.content = 'noindex';
+    meta.dataset.cohort = '1';
+  } else if (meta?.dataset.cohort) {
+    meta.remove();
+  }
+}
+
+function selectedJoinLink() {
+  const t = state.cohort.trainer;
+  const cohort = t.list.find((c) => c.id === t.selected);
+  return cohort ? joinLink(cohort.join_code, location) : '';
+}
+
+/** Loads what the current cohort route needs, once per identity and code. */
+function cohortRoute(route) {
+  if (!state.user || !remote?.supabase) return;
+  if (route === 'trainer' && state.cohort.trainer.status === 'idle') void cohorts.loadTrainer();
+  else if (route === 'join') void cohorts.ensureJoin(joinCodeFromHash(location.hash));
+  else if (route === 'account' && state.cohort.mine.status === 'idle') void cohorts.loadMine();
+}
+
 function render() {
   const root = document.getElementById('app');
   if (!root) return;
@@ -493,6 +536,7 @@ function render() {
   }
   const data = model();
   const route = state.route;
+  cohortRoute(route);
   let body;
   let landing = '';
   if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
@@ -513,6 +557,8 @@ function render() {
   else if (route === 'account') body = viewAccount(data);
   else if (route === 'feedback') body = viewFeedback(data);
   else if (route === 'pass') body = viewPass(data);
+  else if (route === 'trainer') body = viewTrainer(data);
+  else if (route === 'join') body = viewJoin(data);
   else {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts, state.demoSample);
     landing = CHOOSE ? 'first' : 'again';
@@ -530,6 +576,7 @@ function render() {
     dialog: state.dialog,
     landing
   });
+  setRobots(route === 'trainer' || route === 'join');
   document.title = landing ? LANDING_TITLE : `${EXAM.name} practice questions · SecurityCertPrep`;
   if (landing && html === lastLanding) return;
   lastLanding = landing ? html : '';
@@ -985,6 +1032,11 @@ function onClick(event) {
   const button = event.target.closest('[data-act]');
   if (!button) return;
   const act = button.dataset.act;
+  if (act.startsWith('cohort-')) {
+    if (button.tagName === 'SELECT' || button.tagName === 'FORM') return;
+    cohorts.act(act, button, location);
+    return;
+  }
   if (act === 'scroll') {
     const target = document.getElementById(button.dataset.to);
     if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -1285,6 +1337,10 @@ async function signInWith(provider) {
 
 function onChange(event) {
   const target = event.target;
+  if (target.dataset?.act === 'cohort-select') {
+    cohorts.act('cohort-select', target, location);
+    return;
+  }
   if (target.name === 'confidence' && state.session?.phase === 'ask') {
     state.session.confidence = target.value || null;
     saveLive();
@@ -1329,6 +1385,7 @@ async function onSubmit(event) {
     render();
     return;
   }
+  if (form.dataset.act.startsWith('cohort-')) return cohorts.submit(form.dataset.act, new FormData(form));
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;

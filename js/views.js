@@ -5,6 +5,7 @@ import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
+import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 
@@ -1131,6 +1132,7 @@ export function viewAccount(model) {
         <button class="btn primary" type="button" data-act="migrate">Save guest data to this account</button>
       </div>` : ''}
       ${dailyEmailPanel(model.dailyEmail, model.exam)}
+      ${cohortsPanel(model)}
       <div class="stack">
         <button class="btn" type="button" data-act="sign-out">Sign out</button>
         <button class="btn ghost danger" type="button" data-act="delete-progress">Delete my progress data</button>

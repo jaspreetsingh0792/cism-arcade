@@ -971,3 +971,16 @@ html.js #app > .crawl { display: none; }
 .exam-date label { display: grid; gap: 6px; }
 .exam-date input { padding: 8px; border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--input); color: var(--ink); min-height: 44px; }
 .exam-date progress { display: block; width: 100%; height: 12px; margin: 10px 0; accent-color: var(--accent); }
+
+/* Trainer cohort tracker */
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+.cohort-heat { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cohort-heat caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+.cohort-heat th, .cohort-heat td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.cohort-heat tbody th { text-align: left; font-weight: 600; }
+.heat-red { background: var(--bad); color: var(--bad-on); font-weight: 700; }
+.heat-amber { background: var(--warn); color: #1c1402; font-weight: 700; }
+.heat-green { background: var(--good); color: var(--good-on); font-weight: 700; }
+.heat-none, .heat-avg { color: var(--muted); }
+.focus-banner { margin-top: 16px; border-left: 4px solid var(--bad); }
+.focus-banner.focus-ok { border-left-color: var(--good); }
