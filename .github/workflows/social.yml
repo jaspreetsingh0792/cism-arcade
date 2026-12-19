@@ -1,7 +1,9 @@
 name: Social posts
 
 # Each morning: open an issue with today's brand post (scripts/social-post.mjs draft).
-# The owner edits it if they like and adds the "approved" label; only then is it posted to Bluesky and X.
+# The owner edits it if they like and adds the "approved" label; only then is it posted to Bluesky, X, Mastodon
+# and Telegram. With the repository variable SOCIAL_AUTOPOST set to 'true' (owner's choice), the draft is posted
+# at once and the issue is kept as the log.
 on:
   schedule:
     - cron: "45 6 * * *"
@@ -36,7 +38,24 @@ jobs:
           done
           node scripts/social-post.mjs draft > post.json
           jq -r .body post.json > body.md
-          gh issue create --title "$(jq -r .title post.json)" --body-file body.md --label social-post
+          url=$(gh issue create --title "$(jq -r .title post.json)" --body-file body.md --label social-post)
+          if [ "$AUTOPOST" = "true" ]; then
+            node scripts/social-post.mjs publish body.md > result.md
+            gh issue comment "$url" --body-file result.md
+            gh issue close "$url"
+          fi
+        env:
+          AUTOPOST: ${{ vars.SOCIAL_AUTOPOST }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          MASTODON_URL: ${{ secrets.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
 
   publish:
     if: >-
@@ -67,3 +86,7 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          MASTODON_URL: ${{ secrets.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}

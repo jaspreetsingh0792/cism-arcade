@@ -1,10 +1,13 @@
-// Brand posts for X and Bluesky, approved by the owner before they go out (.github/workflows/social.yml).
+// Brand posts for X, Bluesky, Mastodon and a Telegram channel (.github/workflows/social.yml): approved by the
+// owner on a GitHub issue, or posted at once when the repository variable SOCIAL_AUTOPOST is 'true'.
 //   node scripts/social-post.mjs draft            print today's post (JSON: title, body) for a GitHub issue
 //   node scripts/social-post.mjs publish <file>   post the text in <file> to every platform with secrets set
 // The post is that day's daily question (question 1 of /daily/<exam>/, the same as the daily email),
 // for one exam in a weekly rotation. Secrets (GitHub, created by the owner):
 //   Bluesky: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
 //   X:       X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET
+//   Mastodon: MASTODON_URL (e.g. https://infosec.exchange), MASTODON_TOKEN (scope write:statuses)
+//   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL (@name; the bot must be an admin of the channel)
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +49,7 @@ export function draft(now = new Date()) {
   const text = postText(exam, q);
   return {
     title: `Social post: ${exam.name} question of the day (${now.toISOString().slice(0, 10)})`,
-    body: `${text}\n\n${MARKER}\n\nEdit the text above if you like, then add the \`approved\` label to post it to Bluesky and X. Close the issue to skip it.\n\nAnswer: ${LETTERS[q.answer]}. Question \`${q.id}\`.`
+    body: `${text}\n\n${MARKER}\n\nEdit the text above if you like, then add the \`approved\` label to post it to Bluesky, X, Mastodon and Telegram. Close the issue to skip it.\n\nAnswer: ${LETTERS[q.answer]}. Question \`${q.id}\`.`
   };
 }
 
@@ -98,11 +101,34 @@ async function postX(text, env) {
   return `https://x.com/i/web/status/${data.id}`;
 }
 
+async function postMastodon(text, env) {
+  const res = await fetch(`${env.MASTODON_URL.replace(/\/+$/, '')}/api/v1/statuses`, {
+    method: 'POST', headers: { authorization: `Bearer ${env.MASTODON_TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ status: text, language: 'en' })
+  });
+  if (!res.ok) throw new Error(`Mastodon post: HTTP ${res.status} ${await res.text()}`);
+  return (await res.json()).url;
+}
+
+async function postTelegram(text, env) {
+  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHANNEL, text })
+  });
+  // The token is part of the URL: never echo the request, only the API's own description.
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.ok) throw new Error(`Telegram post: HTTP ${res.status} ${body.description || ''}`.trim());
+  const { chat, message_id: id } = body.result;
+  return chat.username ? `https://t.me/${chat.username}/${id}` : `Telegram message ${id}`;
+}
+
 export async function publish(text, env = process.env) {
   if (!fits(text)) throw new Error('The post is longer than X (280) or Bluesky (300) allows. Shorten it and add the label again.');
   const targets = [
     ['Bluesky', ['BLUESKY_HANDLE', 'BLUESKY_APP_PASSWORD'], postBluesky],
-    ['X', ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_SECRET'], postX]
+    ['X', ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_SECRET'], postX],
+    ['Mastodon', ['MASTODON_URL', 'MASTODON_TOKEN'], postMastodon],
+    ['Telegram', ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHANNEL'], postTelegram]
   ];
   const lines = [];
   for (const [name, keys, post] of targets) {

@@ -101,12 +101,13 @@ test('brand posts fit X and Bluesky, carry a link facet, and only post after own
   const [facet] = blueskyFacets('é https://x.y/z');
   assert.deepEqual(facet.index, { byteStart: 3, byteEnd: 16 });
   assert.match(oauthHeader('POST', 'https://api.x.com/2/tweets', { X_API_KEY: 'k', X_API_SECRET: 's', X_ACCESS_TOKEN: 't', X_ACCESS_SECRET: 'a' }, 'n', '1'), /^OAuth oauth_consumer_key="k", oauth_nonce="n", oauth_signature="[^"]+", oauth_signature_method="HMAC-SHA1"/);
-  assert.equal(await publish('hi https://securitycertprep.com', {}), '- Bluesky: skipped (secrets not set)\n- X: skipped (secrets not set)');
+  assert.equal(await publish('hi https://securitycertprep.com', {}), '- Bluesky: skipped (secrets not set)\n- X: skipped (secrets not set)\n- Mastodon: skipped (secrets not set)\n- Telegram: skipped (secrets not set)');
   const wf = read('.github/workflows/social.yml');
   assert.match(wf, /github\.event\.label\.name == 'approved'/);
   assert.match(wf, /github\.event\.sender\.login == github\.repository_owner/);
   assert.match(wf, /ISSUE_BODY: \$\{\{ github\.event\.issue\.body \}\}/, 'issue text reaches the shell as an env var, not inline');
   assert.doesNotMatch(wf.replace(/ISSUE_BODY: .*/, ''), /\$\{\{ github\.event\.issue\.body/);
+  assert.match(wf, /AUTOPOST: \$\{\{ vars\.SOCIAL_AUTOPOST \}\}/, 'posting without approval only when the owner sets the variable');
   const scout = read('.github/workflows/agent-scout.yml');
   assert.doesNotMatch(scout, /gh issue comment|gh pr merge|git push/);
 });
