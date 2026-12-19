@@ -4,6 +4,33 @@
  * `label` replaces a bank topic name that means little on its own in the page title and heading.
  */
 export const TOPIC_GUIDES = {
+  'cc/incident-response-lifecycle-phases': {
+    title: 'The phases of incident response, explained',
+    intro: [
+      'An incident response lifecycle puts the work in order, from getting ready to learning afterwards. The version below has six phases. Frameworks differ in how many phases they count: some join containment, eradication and recovery into one phase, so you may see four phases or five instead of six. The order and the purpose of each step stay the same, and exam questions usually ask which step comes next.'
+    ],
+    table: {
+      head: ['Phase', 'What happens', 'Typical question clue'],
+      rows: [
+        ['1. Preparation', 'Write the plan, name the team, set up logging and contact lists, and run exercises', 'Before anything has gone wrong'],
+        ['2. Detection and analysis', 'Notice an event, confirm whether it is an incident, judge its scope and rank its severity', 'An alert, a user report or an odd log entry'],
+        ['3. Containment', 'Limit the spread, for example by isolating a host or disabling an account, while keeping evidence', 'Stop it growing, not yet fix it'],
+        ['4. Eradication', 'Remove the cause: malware, attacker access, the weakness that let them in', 'Root cause removed'],
+        ['5. Recovery', 'Restore systems from known-good sources, test them and watch for the problem returning', 'Back to normal service'],
+        ['6. Post-incident activity', 'Review what happened, record lessons, update the plan and close the incident', 'Lessons learned, report, improvement']
+      ]
+    },
+    extra: 'Containment, eradication and recovery are often drawn as one block, and in practice they overlap and repeat. Analysis continues throughout, because new findings can change the scope.',
+    example: 'A help desk reports that one finance laptop is sending large amounts of data to an unknown address. The analyst confirms it is not a backup job, so it is an incident (detection and analysis). Moving the laptop to an isolated network segment stops the transfer and keeps its memory and disk for later (containment). Removing the malicious program and the account the attacker created, and fixing the unpatched software they used, is eradication. Rebuilding the laptop from a clean image and watching it for a week is recovery. The review meeting that finds the alert was ignored for two days is post-incident activity. Wiping the laptop first would have felt quick, but it would have destroyed the evidence.',
+    tips: [
+      'If the question asks what to do first and there is no plan yet, the answer belongs to preparation. If an event has just been reported, confirming it is an incident comes before containing it.',
+      'Containment limits damage and eradication removes the cause. An answer that deletes malware before the spread is stopped is usually out of order.',
+      'Recovery comes after eradication. Restoring a system while the attacker still has access invites a repeat.',
+      'The lessons-learned review is part of the lifecycle, not an optional extra, and it feeds back into preparation.'
+    ],
+    links: [{ href: 'incident-response-team-roles-and-communication-plans.html', label: 'Incident response team roles and communication plans' }, { href: '../cism/incident-management-program-objectives.html', label: 'CISM: incident management program objectives' }, { href: '../cissp/incident-management-lifecycle.html', label: 'CISSP: incident management lifecycle' }]
+  },
+
   'csslp/threat-modeling-methodologies': {
     title: 'Which threat modelling method fits which question?',
     intro: [
