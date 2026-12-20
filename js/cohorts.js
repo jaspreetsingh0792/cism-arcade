@@ -397,7 +397,10 @@ function trackerBody(model, t, cohort) {
   const banner = f
     ? `<div class="panel focus-banner" role="status"><strong>${f.below} of ${f.total} students need attention on ${esc(names.get(f.domain))}</strong>
         <p>Cohort average there is ${f.avg}%.</p></div>`
-    : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
+    : !tracker.domains.some(d => d.counted)
+      ? `<div class="panel focus-banner" role="status"><strong>Waiting for practice results</strong>
+        <p>Ask students to answer at least ${MIN_ATTEMPTS} questions in one domain within 14 days.</p></div>`
+      : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
         <p>Nobody with at least ${MIN_ATTEMPTS} attempts is below ${t.threshold}% in any domain.</p></div>`;
   const switcher = `<div class="cohort-thresholds" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
     `<button class="btn small ${v === t.threshold ? 'primary' : 'ghost'}" type="button" data-act="cohort-threshold" data-value="${v}" aria-pressed="${v === t.threshold}">${v}%</button>`).join('')}</div>`;

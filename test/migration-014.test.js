@@ -128,6 +128,9 @@ test('the heatmap shows numbers beside colour, "—" for thin data, and the focu
   assert.equal(cism.domains[1].name, 'Information Security Risk Management');
   m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 18 }];
   assert.match(viewTrainer(m), /No domain needs extra focus/);
+  m.cohort.trainer.stats[0].attempts = 19;
+  assert.doesNotMatch(viewTrainer(m), /No domain needs extra focus/);
+  assert.match(viewTrainer(m), /at least 20 questions in one domain/);
 });
 
 test('before and after: hidden without migration 015, offers a snapshot, then compares with answers since', () => {
