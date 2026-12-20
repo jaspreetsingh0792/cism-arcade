@@ -73,8 +73,8 @@ def relay(s,now):
             return
         branches=api('git/matching-refs/heads/'+name)
         if any(b['ref']=='refs/heads/'+name for b in branches):
-            check(name,'main')
             if not api('pulls?state=all&base=main&head='+SITE.split('/')[0]+':'+name+'&per_page=1'):
+                check(name,'main')
                 api('pulls','-X','POST','-f','base=main','-f','head='+name,
                     '-f','title=Review site content for #'+str(task),'-f','body=Closes #'+str(task))
             return
