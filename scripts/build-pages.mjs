@@ -1348,13 +1348,14 @@ export function trainersPage(totals) {
       <h2>What you get</h2>
       <ul>
         <li><strong>A join link for your batch.</strong> Students sign in, open your link and agree to share their progress with you. No setup on your side.</li>
-        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%).</li>
+        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%). A student’s domain only counts once they have answered at least 20 questions in it, so a few lucky or unlucky answers don’t decide it.</li>
+        <li><strong>Before and after.</strong> Save a snapshot of the batch, for example at the end of week one, and compare it with the answers given since.</li>
         <li><strong>Practice that explains the trap.</strong> Every question has the answer, an explanation and why the tempting wrong option is wrong. Students also get the daily quiz, timed mocks and a mistake notebook.</li>
         <li><strong>Your name on it.</strong> Students see your batch name when they join.</li>
       </ul>
       ${table}
       <h2>The free pilot</h2>
-      <p>We are running free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
+      <p>The batch tracker is new, and we are now starting free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
       <h2>What students share, and what they don’t</h2>
       <p>Students join only by ticking a consent box. You see the display name they choose and their accuracy per domain for your batch’s exam. You do not see their email address or their individual answers, and they can leave the batch at any time from their account. See <a href="../privacy.html">Privacy</a>.</p>
       <h2>Good to know</h2>
