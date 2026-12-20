@@ -5,6 +5,7 @@ import { EXAMS } from '../js/domains.js';
 import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
 import { TOPIC_GUIDES } from '../scripts/seo-content/topic-guides.mjs';
+import { TOPIC_OVERVIEWS } from '../scripts/seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from '../scripts/seo-content/snippets.mjs';
 import { SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
@@ -268,6 +269,19 @@ test('topic pages with question-led snippets use them and stay within display li
     assert.ok(html.includes(`<title>${snippet.title}</title>`), `${key} title`);
     assert.ok(html.includes(`<p class="definition">${snippet.definition}</p>`), `${key} definition`);
     assert.ok(html.indexOf('class="definition"') < html.indexOf('<article class="q"'), `${key} definition is above the questions`);
+    assert.match(html, /Not affiliated with or endorsed by/);
+  }
+});
+
+test('topic overviews render above the questions with a short meta description', () => {
+  const files = build();
+  for (const [key, overview] of Object.entries(TOPIC_OVERVIEWS)) {
+    const html = files.get(`${key}.html`);
+    assert.ok(html, `${key} exists`);
+    assert.ok(overview.description.length <= 160, `${key} description length ${overview.description.length}`);
+    assert.ok(html.includes(`<meta name="description" content="${overview.description}" />`), `${key} meta description`);
+    assert.ok(html.includes(`<h2>${overview.title}</h2>`), `${key} overview heading`);
+    assert.ok(html.indexOf('class="guide topic-overview"') < html.indexOf('<article class="q"'), `${key} overview is above the questions`);
     assert.match(html, /Not affiliated with or endorsed by/);
   }
 });
