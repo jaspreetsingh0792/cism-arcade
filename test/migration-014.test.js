@@ -139,13 +139,17 @@ test('before and after: hidden without migration 015, offers a snapshot, then co
   assert.doesNotMatch(viewTrainer(m), /Before and after/);
   m.cohort.trainer = { ...m.cohort.trainer, ...base, snapStatus: 'ready', snapshot: null };
   assert.match(viewTrainer(m), /data-act="cohort-snapshot"[^>]*>Save a snapshot/);
-  const snapshot = { id: 's1', taken_at: '2026-12-13T10:00:00Z', data: { threshold: 65, minAttempts: 20, total: 1,
-    domains: [{ domain: 1, counted: 0, avg: null, below: 0 }, { domain: 2, counted: 1, avg: 40, below: 1 }] } };
-  m.cohort.trainer = { ...m.cohort.trainer, snapshot, since: { days: 7, rows: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 14 }] } };
+  const snapshot = { id: 's1', taken_at: '2026-12-13T10:00:00Z', threshold: 65, min_attempts: 20,
+    domains: [{ domain: 1, counted: 1, avg: null, below: null }, { domain: 2, counted: 3, avg: 40, below: 3 }] };
+  const since = ['Ana', 'Ben', 'Cy'].map((name, i) => ({ member_no: i + 1, display_name: name, domain: 2, attempts: 20, correct: 14 }));
+  m.cohort.trainer = { ...m.cohort.trainer, snapshot, since };
   const html = viewTrainer(m);
   assert.match(html, /Snapshot 13 Dec/);
-  assert.match(html, /Since then \(7 days\)/);
-  assert.match(html, /40% <span class="fineprint">\(1 of 1 below\)<\/span><\/td>\s*<td>70% <span class="fineprint">\(0 of 1 below\)<\/span><\/td>\s*<td>\+30 pts/);
+  assert.match(html, /40% <span class="fineprint">\(3 of 3 below\)<\/span><\/td><td>70% <span class="fineprint">\(0 of 3 below\)<\/span><\/td>\s*<td>\+30 pts/);
+  assert.match(html, /— <span class="fineprint">\(1 with enough answers\)/, 'one student: no figure');
+  m.cohort.trainer = { ...m.cohort.trainer, since: null, sinceError: true };
+  assert.match(viewTrainer(m), /data-act="cohort-since-retry"/);
+  m.cohort.trainer = { ...m.cohort.trainer, since, sinceError: false };
   assert.match(html, /Save a new snapshot/);
 });
 

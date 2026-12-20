@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cellLevel, cohortTracker, compareSnapshot, daysSince, MIN_ATTEMPTS, snapshotData } from '../js/cohort-logic.js';
+import { cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
 import { examById } from '../js/domains.js';
 
 const domains = examById('cism').domains;
@@ -86,29 +86,24 @@ test('the output has one cell per exam domain, in the exam order', () => {
   assert.equal(t.domains.length, domains.length);
 });
 
-test('a snapshot keeps group figures only, with the rules they were worked out with', () => {
-  const rows = [row(1, 'Ana', 1, 20, 10), row(2, 'Ben', 1, 20, 18)];
-  const snap = snapshotData(cohortTracker(rows, domains, { threshold: 70 }));
-  assert.deepEqual(Object.keys(snap).sort(), ['domains', 'minAttempts', 'threshold', 'total']);
-  assert.equal(snap.threshold, 70);
-  assert.equal(snap.minAttempts, MIN_ATTEMPTS);
-  assert.deepEqual(snap.domains[0], { domain: 1, counted: 2, avg: 70, below: 1 });
-  assert.doesNotMatch(JSON.stringify(snap), /Ana|Ben|member_no|key|name/, 'no student names or numbers');
+test('comparing a snapshot with answers since: change in average, hidden below 3 students', () => {
+  const snapshot = { threshold: 65, min_attempts: 20, domains: [
+    { domain: 1, counted: 3, avg: 55, below: 2 }, { domain: 2, counted: 1, avg: 40, below: 1 }] };
+  const after = cohortTracker([
+    row(1, 'Ana', 1, 20, 16), row(2, 'Ben', 1, 20, 14), row(3, 'Cy', 1, 20, 12),
+    row(1, 'Ana', 2, 20, 10), row(2, 'Ben', 2, 20, 18)], domains);
+  const [d1, d2, d3] = compareSnapshot(snapshot, after, domains);
+  assert.deepEqual(d1, { domain: 1, before: { counted: 3, avg: 55, below: 2 }, after: { counted: 3, avg: 70, below: 1 }, change: 15 });
+  assert.deepEqual(d2.before, { counted: 1, avg: null, below: null }, 'one student: their score would show');
+  assert.deepEqual(d2.after, { counted: 2, avg: null, below: null });
+  assert.equal(d2.change, null);
+  assert.deepEqual(d3, { domain: 3, before: { counted: 0, avg: null, below: null }, after: { counted: 0, avg: null, below: null }, change: null });
+  assert.equal(MIN_GROUP, 3);
 });
 
-test('comparing a snapshot with answers since: change in average, null when a side lacks data', () => {
-  const before = snapshotData(cohortTracker([row(1, 'Ana', 1, 20, 10), row(2, 'Ben', 1, 20, 12)], domains));
-  const after = cohortTracker([row(1, 'Ana', 1, 20, 16), row(2, 'Ben', 1, 20, 14), row(1, 'Ana', 2, 20, 10)], domains);
-  const [d1, d2] = compareSnapshot(before, after, domains);
-  assert.deepEqual(d1, { domain: 1, before: { counted: 2, avg: 55, below: 2 }, after: { counted: 2, avg: 75, below: 0 }, change: 20 });
-  assert.equal(d2.change, null, 'domain 2 had no data in the snapshot');
+test('snapshot values are coerced to numbers, so nothing else reaches the page', () => {
+  const [d1] = compareSnapshot({ domains: [{ domain: '1', counted: '4', avg: '<b>x</b>', below: '2' }] }, null, domains);
+  assert.deepEqual(d1.before, { counted: 4, avg: null, below: 2 });
   assert.equal(compareSnapshot(null, null, domains).length, domains.length);
-});
-
-test('days since a snapshot: rounded up, at least one', () => {
-  const now = Date.parse('2026-12-20T12:00:00Z');
-  assert.equal(daysSince('2026-12-20T11:00:00Z', now), 1);
-  assert.equal(daysSince('2026-12-13T12:00:00Z', now), 7);
-  assert.equal(daysSince('2026-12-13T11:00:00Z', now), 8);
-  assert.equal(daysSince('not a date', now), 1);
+  assert.equal(compareSnapshot({ domains: 'nope' }, null, domains)[0].before.counted, 0);
 });

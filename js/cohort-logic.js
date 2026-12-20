@@ -70,40 +70,28 @@ export function cohortTracker(rows, domains, { threshold = DEFAULT_THRESHOLD, mi
   };
 }
 
-/**
- * What a saved snapshot keeps: group figures per domain only (no names, no member numbers), plus the
- * threshold and minimum they were worked out with, so a later comparison uses the same rules.
- */
-export function snapshotData(tracker) {
-  return {
-    threshold: tracker.threshold,
-    minAttempts: tracker.minAttempts,
-    total: tracker.total,
-    domains: tracker.domains.map(({ domain, counted, avg, below }) => ({ domain, counted, avg, below }))
-  };
-}
+/** Fewer students than this in a domain and a group figure would be one student's own score. */
+export const MIN_GROUP = 3;
 
-/** Whole days from a snapshot to now, at least 1: the window for "since the snapshot". */
-export function daysSince(takenAt, now = Date.now()) {
-  const ms = now - new Date(takenAt).getTime();
-  return Number.isFinite(ms) ? Math.max(1, Math.ceil(ms / 86400000)) : 1;
-}
+const num = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Math.round(Number(v)) : null);
 
 /**
- * Before (the snapshot) against after (a tracker built from answers since the snapshot, with the snapshot's
- * threshold and minimum). change is null when either side has no students with enough answers.
+ * Before (a snapshot row from save_cohort_snapshot: { threshold, min_attempts, domains: [{ domain, counted,
+ * avg, below }] }) against after (a tracker built from answers since the snapshot with the snapshot's
+ * threshold and minimum). Values are coerced to numbers. A side with fewer than MIN_GROUP students shows no
+ * average or count below; change is null unless both sides have an average.
  */
 export function compareSnapshot(snapshot, after, domains) {
-  const before = new Map((snapshot?.domains || []).map((d) => [d.domain, d]));
+  const before = new Map((Array.isArray(snapshot?.domains) ? snapshot.domains : []).map((d) => [num(d?.domain), d]));
   const now = new Map((after?.domains || []).map((d) => [d.domain, d]));
+  const side = (d) => {
+    const counted = num(d?.counted) ?? 0;
+    const shown = counted >= MIN_GROUP;
+    return { counted, avg: shown ? num(d?.avg) : null, below: shown ? num(d?.below) : null };
+  };
   return domains.map(({ id }) => {
-    const b = before.get(id) || { counted: 0, avg: null, below: 0 };
-    const a = now.get(id) || { counted: 0, avg: null, below: 0 };
-    return {
-      domain: id,
-      before: { counted: b.counted, avg: b.avg, below: b.below },
-      after: { counted: a.counted, avg: a.avg, below: a.below },
-      change: b.avg == null || a.avg == null ? null : a.avg - b.avg
-    };
+    const b = side(before.get(id));
+    const a = side(now.get(id));
+    return { domain: id, before: b, after: a, change: b.avg == null || a.avg == null ? null : a.avg - b.avg };
   });
 }
