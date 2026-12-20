@@ -193,6 +193,7 @@ export function createCohorts(deps) {
     const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load;
     const previous = trainer.snapshot;
     trainer.snapStatus = 'saving';
+    trainer.sinceError = false;
     render();
     const { data: saved, error } = await supabase.rpc('save_cohort_snapshot', { p_cohort_id: id, p_threshold: trainer.threshold });
     if (!current()) return;
@@ -201,7 +202,7 @@ export function createCohorts(deps) {
     if (error || !saved) {
       next.error = friendly(error);
       // Taking a number above dropped any comparison still loading for the previous snapshot: load it again.
-      if (previous && !next.since) { next.sinceError = false; render(); await loadSince(previous, current); return; }
+      if (previous && !next.since) { render(); await loadSince(previous, current); return; }
       render();
       return;
     }
@@ -260,7 +261,7 @@ export function createCohorts(deps) {
       void saveSnapshot();
     } else if (name === 'cohort-since-retry') {
       const snapshot = trainer.snapshot;
-      if (snapshot) {
+      if (snapshot && trainer.snapStatus === 'ready') {
         const ok = guard();
         const id = trainer.selected;
         const load = ++trainer.loadId;
@@ -396,7 +397,10 @@ function trackerBody(model, t, cohort) {
   const banner = f
     ? `<div class="panel focus-banner" role="status"><strong>${f.below} of ${f.total} students need attention on ${esc(names.get(f.domain))}</strong>
         <p>Cohort average there is ${f.avg}%.</p></div>`
-    : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
+    : !tracker.domains.some(d => d.counted)
+      ? `<div class="panel focus-banner" role="status"><strong>Waiting for practice results</strong>
+        <p>Ask students to answer at least ${MIN_ATTEMPTS} questions in one domain within 14 days.</p></div>`
+      : `<div class="panel focus-banner focus-ok" role="status"><strong>No domain needs extra focus right now</strong>
         <p>Nobody with at least ${MIN_ATTEMPTS} attempts is below ${t.threshold}% in any domain.</p></div>`;
   const switcher = `<div class="cohort-thresholds" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
     `<button class="btn small ${v === t.threshold ? 'primary' : 'ghost'}" type="button" data-act="cohort-threshold" data-value="${v}" aria-pressed="${v === t.threshold}">${v}%</button>`).join('')}</div>`;

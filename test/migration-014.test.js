@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { examById } from '../js/domains.js';
-import { rememberJoin, takeJoin, joinCodeFromHash, viewJoin, viewTrainer, cohortsPanel, CONSENT_LINE, freshCohortState } from '../js/cohorts.js';
+import { createCohorts, rememberJoin, takeJoin, joinCodeFromHash, viewJoin, viewTrainer, cohortsPanel, CONSENT_LINE, freshCohortState } from '../js/cohorts.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const sql = read('supabase/migrations/014_cohorts.sql');
@@ -128,6 +128,9 @@ test('the heatmap shows numbers beside colour, "—" for thin data, and the focu
   assert.equal(cism.domains[1].name, 'Information Security Risk Management');
   m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 18 }];
   assert.match(viewTrainer(m), /No domain needs extra focus/);
+  m.cohort.trainer.stats[0].attempts = 19;
+  assert.doesNotMatch(viewTrainer(m), /No domain needs extra focus/);
+  assert.match(viewTrainer(m), /at least 20 questions in one domain/);
 });
 
 test('before and after: hidden without migration 015, offers a snapshot, then compares with answers since', () => {
@@ -162,4 +165,33 @@ test('a guest invite resumes once at consent and rejects invalid stored routes',
   assert.equal(takeJoin(storage), '');
   rememberJoin(storage, '#/join?code=bad%26redirect');
   assert.equal(takeJoin(storage), '');
+});
+
+test('retrying a failed comparison cannot invalidate a new snapshot save', async () => {
+  const state = model();
+  const t = state.cohort.trainer;
+  const cohort = { id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' };
+  const saved = { id: 'new', taken_at: '2026-12-20T10:00:00Z', threshold: 70, min_attempts: 20,
+    domains: [{ domain: 2, counted: 3, avg: 60, below: 2 }] };
+  Object.assign(t, { status: 'ready', list: [cohort], selected: cohort.id, threshold: 70,
+    statsStatus: 'ready', stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 12 }],
+    snapStatus: 'ready', snapshot: { ...saved, id: 'old' }, sinceError: true });
+  const calls = [];
+  const rpc = async (name, args) => {
+    calls.push([name, args]);
+    return { data: name === 'save_cohort_snapshot' ? saved : [{ domain: 2, counted: 3, avg: 75, below: 1 }] };
+  };
+  const controller = createCohorts({ state, client: () => ({ rpc }), render() {} });
+  assert.match(viewTrainer(state), /cohort-since-retry/);
+  controller.act('cohort-snapshot');
+  const saving = viewTrainer(state);
+  controller.act('cohort-since-retry');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(t.snapStatus, 'ready');
+  assert.doesNotMatch(saving, /cohort-since-retry/);
+  assert.deepEqual(calls, [
+    ['save_cohort_snapshot', { p_cohort_id: 'c1', p_threshold: 70 }],
+    ['cohort_snapshot_since', { p_snapshot_id: 'new' }]
+  ]);
+  assert.match(viewTrainer(state), /\+15 pts/);
 });
