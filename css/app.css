@@ -993,6 +993,12 @@ html.js #app > .crawl { display: none; }
 form[data-act^="cohort-"] .btn.primary:hover,
 .cohort-auth .btn.primary:hover,
 .cohort-heat button.btn[aria-pressed="true"] { background: #174880; color: white; }
+.cohort-compare { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cohort-compare caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+.cohort-compare th, .cohort-compare td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.cohort-compare thead th { font-weight: 600; }
+.cohort-compare tbody th { font-weight: 600; }
+.cohort-compare td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 1440px) {
   .tracker-results { grid-template-columns: minmax(0, 1fr); }
 }

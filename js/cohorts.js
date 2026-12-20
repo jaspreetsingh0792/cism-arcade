@@ -170,13 +170,13 @@ export function createCohorts(deps) {
     next.snapStatus = snap.error ? 'off' : 'ready';
     next.snapshot = snap.error ? null : snap.data?.[0] || null;
     render();
-    if (next.snapshot) await loadSince(id, next.snapshot, current);
+    if (next.snapshot) await loadSince(next.snapshot, current);
   }
 
-  /** Answers from the snapshot's exact moment on, so the comparison never counts an answer twice. */
-  async function loadSince(id, snapshot, current) {
+  /** Group figures from answers after the snapshot, worked out in the database (cohort_snapshot_since). */
+  async function loadSince(snapshot, current) {
     const supabase = client();
-    const { data, error } = await supabase.rpc('cohort_domain_stats_since', { p_cohort_id: id, p_since: snapshot.taken_at });
+    const { data, error } = await supabase.rpc('cohort_snapshot_since', { p_snapshot_id: snapshot.id });
     if (!current()) return;
     slice().trainer.since = error ? null : data || [];
     slice().trainer.sinceError = Boolean(error);
@@ -191,20 +191,27 @@ export function createCohorts(deps) {
     const id = trainer.selected;
     const load = ++trainer.loadId;
     const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load;
+    const previous = trainer.snapshot;
     trainer.snapStatus = 'saving';
     render();
     const { data: saved, error } = await supabase.rpc('save_cohort_snapshot', { p_cohort_id: id, p_threshold: trainer.threshold });
     if (!current()) return;
     const next = slice().trainer;
     next.snapStatus = 'ready';
-    if (error || !saved) { next.error = friendly(error); render(); return; }
+    if (error || !saved) {
+      next.error = friendly(error);
+      // Taking a number above dropped any comparison still loading for the previous snapshot: load it again.
+      if (previous && !next.since) { next.sinceError = false; render(); await loadSince(previous, current); return; }
+      render();
+      return;
+    }
     next.error = '';
     next.snapshot = saved;
     next.since = null;
     next.sinceError = false;
     deps.track?.('cohort-snapshot', { exam: next.list.find((c) => c.id === id)?.exam });
     render();
-    await loadSince(id, saved, current);
+    await loadSince(saved, current);
   }
 
   async function createCohort(fields) {
@@ -252,8 +259,16 @@ export function createCohorts(deps) {
     } else if (name === 'cohort-snapshot') {
       void saveSnapshot();
     } else if (name === 'cohort-since-retry') {
-      const current = () => slice().trainer.selected === trainer.selected && slice().trainer.snapshot === trainer.snapshot;
-      if (trainer.snapshot) { trainer.sinceError = false; render(); void loadSince(trainer.selected, trainer.snapshot, current); }
+      const snapshot = trainer.snapshot;
+      if (snapshot) {
+        const ok = guard();
+        const id = trainer.selected;
+        const load = ++trainer.loadId;
+        const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load && slice().trainer.snapshot === snapshot;
+        trainer.sinceError = false;
+        render();
+        void loadSince(snapshot, current);
+      }
     } else if (name === 'cohort-refresh') {
       void loadStats();
     } else if (name === 'cohort-archive') {
@@ -422,11 +437,10 @@ function snapshotPanel(t, exam, names) {
   let table = '<p class="lede">Loading answers since the snapshot…</p>';
   if (t.sinceError) table = '<p class="toast">Could not load the answers since the snapshot. <button class="btn small ghost" type="button" data-act="cohort-since-retry">Retry</button></p>';
   else if (t.since) {
-    const after = cohortTracker(t.since, exam.domains, { threshold, minAttempts });
-    const rows = compareSnapshot(snap, after, exam.domains).map((r) => `<tr><th scope="row">${esc(names.get(r.domain))}</th>
+    const rows = compareSnapshot(snap, { domains: t.since }, exam.domains).map((r) => `<tr><th scope="row">${esc(names.get(r.domain))}</th>
       <td>${fmt(r.before)}</td><td>${fmt(r.after)}</td>
       <td>${r.change == null ? '—' : `${r.change > 0 ? '+' : ''}${r.change} pts`}</td></tr>`).join('');
-    table = `<div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it.</caption>
+    table = `<div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it, within the last 14 days.</caption>
       <thead><tr><th scope="col">Domain</th><th scope="col">Snapshot ${esc(shortDate(snap.taken_at))}</th><th scope="col">Since then</th><th scope="col">Change</th></tr></thead>
       <tbody>${rows}</tbody></table></div>`;
   }

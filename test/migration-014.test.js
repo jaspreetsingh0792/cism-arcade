@@ -141,7 +141,7 @@ test('before and after: hidden without migration 015, offers a snapshot, then co
   assert.match(viewTrainer(m), /data-act="cohort-snapshot"[^>]*>Save a snapshot/);
   const snapshot = { id: 's1', taken_at: '2026-12-13T10:00:00Z', threshold: 65, min_attempts: 20,
     domains: [{ domain: 1, counted: 1, avg: null, below: null }, { domain: 2, counted: 3, avg: 40, below: 3 }] };
-  const since = ['Ana', 'Ben', 'Cy'].map((name, i) => ({ member_no: i + 1, display_name: name, domain: 2, attempts: 20, correct: 14 }));
+  const since = [{ domain: 2, counted: 3, avg: 70, below: 0, since: '2026-12-13T10:00:00Z' }];
   m.cohort.trainer = { ...m.cohort.trainer, snapshot, since };
   const html = viewTrainer(m);
   assert.match(html, /Snapshot 13 Dec/);

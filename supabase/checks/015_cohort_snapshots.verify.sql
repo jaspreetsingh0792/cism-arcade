@@ -38,23 +38,30 @@ do $$ declare s public.cohort_snapshots; d1 jsonb; d2 jsonb; begin
   s := public.save_cohort_snapshot(current_setting('test.cohort')::uuid, 65);
   select e into d1 from jsonb_array_elements(s.domains) e where (e->>'domain')::int = 1;
   select e into d2 from jsonb_array_elements(s.domains) e where (e->>'domain')::int = 2;
-  if d1 <> '{"domain":1,"counted":3,"avg":67,"below":2}'::jsonb then raise exception 'domain 1 wrong: %', d1; end if;
-  if d2 <> '{"domain":2,"counted":1,"avg":null,"below":null}'::jsonb then raise exception 'lone student not hidden: %', d2; end if;
+  if d1 is distinct from '{"domain":1,"counted":3,"avg":67,"below":2}'::jsonb then raise exception 'domain 1 wrong: %', d1; end if;
+  if d2 is distinct from '{"domain":2,"counted":1,"avg":null,"below":null}'::jsonb then raise exception 'lone student not hidden: %', d2; end if;
   if s.threshold <> 65 or s.min_attempts <> 20 then raise exception 'rules not stored'; end if;
   if s.domains::text ~ 'S[0-9]|2000' then raise exception 'snapshot holds identifiers'; end if;
   begin perform public.save_cohort_snapshot(current_setting('test.cohort')::uuid, 50); raise exception 'bad threshold accepted';
   exception when raise_exception then if sqlerrm <> 'bad threshold' then raise; end if; end;
-  perform set_config('test.taken', s.taken_at::text, true);
+  perform set_config('test.taken', s.taken_at::text, true), set_config('test.snap', s.id::text, true);
 end $$;
--- An answer after the snapshot counts "since"; the snapshot's own answers do not.
+-- Answers after the snapshot count "since"; the snapshot's own answers do not. Students 2-4 each answer
+-- 20 more domain-1 questions after it (all correct), student 5 20 more domain-2 (alone: hidden).
 reset role;
 insert into public.attempts(user_id,question_id,bank,correct,answered_at,mode,domain,exam)
-values ('20000000-0000-4000-8000-000000000002','late','b',true, current_setting('test.taken')::timestamptz + interval '1 second','practice',1,'cism');
+select ('20000000-0000-4000-8000-00000000000'||u)::uuid, 'late'||n, 'b', true,
+  current_setting('test.taken')::timestamptz + interval '1 second', 'practice', case when u = 5 then 2 else 1 end, 'cism'
+from generate_series(2,5) u, generate_series(1,20) n;
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000001"}';
-do $$ begin
-  if (select coalesce(sum(attempts),0) from public.cohort_domain_stats_since(current_setting('test.cohort')::uuid, current_setting('test.taken')::timestamptz)) <> 1
-    then raise exception 'since window wrong'; end if;
+do $$ declare r record; n integer := 0; begin
+  for r in select * from public.cohort_snapshot_since(current_setting('test.snap')::uuid) loop
+    n := n + 1;
+    if r.domain = 1 and (r.counted, r.avg, r.below) is distinct from (3, 100, 0) then raise exception 'since domain 1 wrong: %', r; end if;
+    if r.domain = 2 and (r.counted, r.avg, r.below) is distinct from (1, null::integer, null::integer) then raise exception 'since lone student not hidden: %', r; end if;
+  end loop;
+  if n <> 2 then raise exception 'since returned % domains', n; end if;
 end $$;
 
 -- Another trainer: cannot save, read, query since, or delete.
@@ -63,7 +70,7 @@ do $$ begin
   if (select count(*) from public.cohort_snapshots) <> 0 then raise exception 'other trainer reads snapshot'; end if;
   begin perform public.save_cohort_snapshot(current_setting('test.cohort')::uuid, 65); raise exception 'other trainer saved';
   exception when insufficient_privilege then null; end;
-  begin perform * from public.cohort_domain_stats_since(current_setting('test.cohort')::uuid, now() - interval '1 day'); raise exception 'other trainer read since';
+  begin perform * from public.cohort_snapshot_since(current_setting('test.snap')::uuid); raise exception 'other trainer read since';
   exception when insufficient_privilege then null; end;
   begin insert into public.cohort_snapshots(cohort_id,threshold,min_attempts,domains) values (current_setting('test.cohort')::uuid,65,20,'[]'); raise exception 'direct insert allowed';
   exception when insufficient_privilege then null; end;

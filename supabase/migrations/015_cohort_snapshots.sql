@@ -8,7 +8,7 @@
 -- after that student left, so those figures are not stored. No names, member numbers, user ids or answers.
 -- Only the cohort's owner can save, read or delete its snapshots.
 -- Rollback: drop function public.save_cohort_snapshot(uuid, integer);
---           drop function public.cohort_domain_stats_since(uuid, timestamptz);
+--           drop function public.cohort_snapshot_since(uuid);
 --           drop table public.cohort_snapshots;
 
 begin;
@@ -84,46 +84,58 @@ begin
 end;
 $$;
 
--- Like cohort_domain_stats(), but from an exact moment (a snapshot's taken_at) instead of whole days,
--- so "since the snapshot" never counts an answer from before it. Same privacy rules and owner check.
-create or replace function public.cohort_domain_stats_since(p_cohort_id uuid, p_since timestamptz)
-returns table (member_no integer, display_name text, domain integer, attempts bigint, correct bigint)
+-- The "since then" side of a snapshot: the same group figures, worked out here with the snapshot's own
+-- threshold and minimum, from answers given after the snapshot (and within the last 14 days, the window
+-- students agreed to). Group figures only, with the same fewer-than-3 rule; owner of the cohort only.
+create or replace function public.cohort_snapshot_since(p_snapshot_id uuid)
+returns table (domain integer, counted integer, avg integer, below integer, since timestamptz)
 language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
 declare
+  min_group constant integer := 3;
+  snap public.cohort_snapshots;
   cohort_exam text;
-  since timestamptz := greatest(coalesce(p_since, pg_catalog.now()), pg_catalog.now() - interval '365 days');
+  from_at timestamptz;
 begin
   if auth.uid() is null then raise exception 'sign in first'; end if;
-  select c.exam into cohort_exam from public.cohorts c where c.id = p_cohort_id and c.owner_id = auth.uid();
-  if cohort_exam is null then raise exception 'not your cohort' using errcode = '42501'; end if;
+  select s.* into snap from public.cohort_snapshots s
+    join public.cohorts c on c.id = s.cohort_id and c.owner_id = auth.uid()
+    where s.id = p_snapshot_id;
+  if snap.id is null then raise exception 'not your cohort' using errcode = '42501'; end if;
+  select c.exam into cohort_exam from public.cohorts c where c.id = snap.cohort_id;
+  from_at := greatest(snap.taken_at, pg_catalog.now() - interval '14 days');
   return query
-    with members as (
-      select m.user_id, m.display_name,
-             pg_catalog.dense_rank() over (order by m.joined_at, m.user_id)::integer as no
-      from public.cohort_members m
-      where m.cohort_id = p_cohort_id and m.consented_at is not null and m.left_at is null
-    ), counts as (
-      select a.user_id, a.domain, pg_catalog.count(*) as n, pg_catalog.count(*) filter (where a.correct) as ok
-      from public.attempts a
-      where a.exam = cohort_exam and a.skipped = false and a.domain is not null
-        and a.answered_at >= since
-        and a.user_id in (select user_id from members)
-      group by a.user_id, a.domain
-    )
-    select mb.no, mb.display_name, c.domain, coalesce(c.n, 0), coalesce(c.ok, 0)
-    from members mb left join counts c on c.user_id = mb.user_id
-    order by mb.no, c.domain;
+    select d.domain, d.counted,
+           case when d.counted >= min_group then d.avg end,
+           case when d.counted >= min_group then d.below end,
+           from_at
+    from (
+      select s.domain, pg_catalog.count(*)::integer as counted,
+             pg_catalog.round(pg_catalog.avg(s.pct))::integer as avg,
+             (pg_catalog.count(*) filter (where s.pct < snap.threshold))::integer as below
+      from (
+        select a.user_id, a.domain, pg_catalog.round(100.0 * pg_catalog.count(*) filter (where a.correct) / pg_catalog.count(*)) as pct
+        from public.attempts a
+        join public.cohort_members m on m.user_id = a.user_id and m.cohort_id = snap.cohort_id
+          and m.consented_at is not null and m.left_at is null
+        where a.exam = cohort_exam and a.skipped = false and a.domain is not null
+          and a.answered_at >= from_at
+        group by a.user_id, a.domain
+        having pg_catalog.count(*) >= snap.min_attempts
+      ) s
+      group by s.domain
+    ) d
+    order by d.domain;
 end;
 $$;
 
 revoke all on function public.save_cohort_snapshot(uuid, integer) from public, anon;
-revoke all on function public.cohort_domain_stats_since(uuid, timestamptz) from public, anon;
+revoke all on function public.cohort_snapshot_since(uuid) from public, anon;
 grant execute on function public.save_cohort_snapshot(uuid, integer) to authenticated;
-grant execute on function public.cohort_domain_stats_since(uuid, timestamptz) to authenticated;
+grant execute on function public.cohort_snapshot_since(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 commit;
