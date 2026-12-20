@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { cardLines, shareWithCard } from './score-card.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
 import { summarize } from './analytics.js';
@@ -983,16 +984,16 @@ function leaveTo(href) {
   else location.assign(href);
 }
 
-/** Mock score as plain text: the native share sheet on phones, the clipboard elsewhere. */
+/** Mock score: a picture plus text, in the share sheet on phones, copied and downloaded elsewhere. */
 async function shareScore(button) {
   const text = `I scored ${button.dataset.score}% on a ${button.dataset.total}-question ${EXAM.name} practice mock. Free practice questions: ${location.origin}/${EXAM.id}/`;
+  const total = Number(button.dataset.total);
+  const right = Math.round((Number(button.dataset.score) / 100) * total);
   try {
-    if (navigator.share) await navigator.share({ text });
-    else {
-      await navigator.clipboard.writeText(text);
-      button.textContent = 'Copied. Paste it anywhere.';
-    }
-    trackEvent('score-shared', { exam: EXAM.id });
+    const card = { ...cardLines({ exam: EXAM.name, kind: 'mock', right, total, path: `/${EXAM.id}/` }), big: `${button.dataset.score}%` };
+    const how = await shareWithCard(text, card);
+    if (how === 'copied') button.textContent = 'Text copied, picture saved';
+    if (how !== 'cancelled') trackEvent('score-shared', { exam: EXAM.id });
   } catch { /* cancelled */ }
 }
 

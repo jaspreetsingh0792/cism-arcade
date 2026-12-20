@@ -56,7 +56,7 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
   const urls = new Set(locs(sitemap));
   for (const [name, html] of files) {
     if (!/^[a-z0-9]+\/(?!index\.html$)[a-z0-9-]+\.html$/.test(name)) continue;
-    if (name.startsWith('daily/') || name.startsWith('tools/')) continue;
+    if (name.startsWith('daily/') || name.startsWith('tools/') || name.startsWith('embed/')) continue;
     const articles = (html.match(/<article class="q"/g) || []).length;
     const url = `${SITE}/${name}`;
     if (html.includes('http-equiv="refresh"')) {
@@ -270,4 +270,24 @@ test('topic pages with question-led snippets use them and stay within display li
     assert.ok(html.indexOf('class="definition"') < html.indexOf('<article class="q"'), `${key} definition is above the questions`);
     assert.match(html, /Not affiliated with or endorsed by/);
   }
+});
+
+test('every exam has an embeddable question box: noindex, out of the sitemap, no bank in the page, code links back', async () => {
+  const { embedCode } = await import('../scripts/build-pages.mjs');
+  const files = build();
+  const sitemap = files.get('sitemap.xml');
+  for (const exam of EXAMS) {
+    const html = files.get(`embed/${exam.id}.html`);
+    assert.ok(html, exam.id);
+    assert.match(html, /<meta name="robots" content="noindex, follow" \/>/);
+    assert.ok(!sitemap.includes(`/embed/${exam.id}.html`));
+    assert.match(html, /src="\.\.\/js\/embed-daily\.js"/);
+    assert.doesNotMatch(html, /"stem"|"explanation"/, 'only question ids, never question text, are in the page');
+    assert.match(html, new RegExp(`href="https://securitycertprep\\.com/daily/${exam.id}/" target="_blank" rel="noopener"`));
+  }
+  const code = embedCode(EXAMS.find((e) => e.id === 'cissp'));
+  assert.match(code, /<iframe src="https:\/\/securitycertprep\.com\/embed\/cissp\.html"[^>]* loading="lazy"><\/iframe>/);
+  assert.match(code, /<p><a href="https:\/\/securitycertprep\.com\/daily\/cissp\/">Free CISSP practice questions<\/a>/, 'a plain link outside the iframe');
+  assert.match(files.get('trainers/index.html'), /id="embed"[\s\S]*&lt;iframe src=&quot;https:\/\/securitycertprep\.com\/embed\/cissp\.html/);
+  assert.match(files.get('daily/cissp/index.html'), /href="\.\.\/\.\.\/trainers\/#embed"/);
 });

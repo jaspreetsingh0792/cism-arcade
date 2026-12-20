@@ -4,6 +4,7 @@
 // js/daily-pick.js and each question loads with get_question(), so the bank stays private.
 import { CONFIG } from './config.js';
 import { DAILY_COUNT, dailyPick, dayNumber } from './daily-pick.js';
+import { cardLines, shareWithCard } from './score-card.js';
 
 const data = JSON.parse(document.getElementById('daily-data').textContent);
 const LIVE = Array.isArray(data.order);
@@ -350,9 +351,9 @@ async function share() {
     ? `${EXAM_NAME} daily, ${new Date().toISOString().slice(0, 10)}: ${s}/${QS.length}\n${grid}\n${location.origin}/daily/${EXAM}/`
     : `CISM daily, day ${DAY}: ${s}/${QS.length}\n${grid}\n${location.origin}/daily/day-${DAY}.html`;
   const note = $('.d-share-note', stage);
+  const card = cardLines({ exam: EXAM_NAME, kind: 'daily', right: s, total: QS.length, grid: QS.map((q, i) => state.answers[i] === q.answer), path: LIVE ? `/daily/${EXAM}/` : '/daily/' });
   try {
-    if (navigator.share) await navigator.share({ text });
-    else { await navigator.clipboard.writeText(text); note.textContent = 'Copied. Paste it anywhere.'; note.hidden = false; }
+    if (await shareWithCard(text, card) === 'copied') { note.textContent = 'Text copied and picture saved. Paste the text and attach the picture.'; note.hidden = false; }
   } catch { /* cancelled */ }
 }
 
