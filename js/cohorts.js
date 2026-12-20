@@ -193,6 +193,7 @@ export function createCohorts(deps) {
     const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load;
     const previous = trainer.snapshot;
     trainer.snapStatus = 'saving';
+    trainer.sinceError = false;
     render();
     const { data: saved, error } = await supabase.rpc('save_cohort_snapshot', { p_cohort_id: id, p_threshold: trainer.threshold });
     if (!current()) return;
@@ -201,7 +202,7 @@ export function createCohorts(deps) {
     if (error || !saved) {
       next.error = friendly(error);
       // Taking a number above dropped any comparison still loading for the previous snapshot: load it again.
-      if (previous && !next.since) { next.sinceError = false; render(); await loadSince(previous, current); return; }
+      if (previous && !next.since) { render(); await loadSince(previous, current); return; }
       render();
       return;
     }
@@ -260,7 +261,7 @@ export function createCohorts(deps) {
       void saveSnapshot();
     } else if (name === 'cohort-since-retry') {
       const snapshot = trainer.snapshot;
-      if (snapshot) {
+      if (snapshot && trainer.snapStatus === 'ready') {
         const ok = guard();
         const id = trainer.selected;
         const load = ++trainer.loadId;
