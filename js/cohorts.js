@@ -2,7 +2,7 @@
  * Trainer cohorts: the #/trainer tracker, the #/join page and the Account list (supabase/migrations/014_cohorts.sql).
  * Students are never shown to anyone but their trainer, and only as a display name plus accuracy per domain.
  */
-import { cohortTracker, DEFAULT_THRESHOLD, MIN_ATTEMPTS, THRESHOLDS } from './cohort-logic.js';
+import { cohortTracker, compareSnapshot, DEFAULT_THRESHOLD, MIN_ATTEMPTS, MIN_GROUP, THRESHOLDS } from './cohort-logic.js';
 import { EXAMS, examById } from './domains.js';
 import { esc } from './format.js';
 
@@ -11,7 +11,7 @@ export const CONSENT_LINE = 'Your trainer will see your name and your accuracy p
 export function freshCohortState() {
   return {
     mine: { status: 'idle', rows: [], error: '' },
-    trainer: { status: 'idle', list: [], error: '', selected: '', stats: null, statsStatus: 'idle', threshold: DEFAULT_THRESHOLD, panel: null, copied: false },
+    trainer: { status: 'idle', list: [], error: '', selected: '', stats: null, statsStatus: 'idle', threshold: DEFAULT_THRESHOLD, panel: null, copied: false, snapshot: null, since: null, sinceError: false, snapStatus: 'idle', loadId: 0 },
     join: { code: '', status: 'idle', preview: null, error: '', name: '' }
   };
 }
@@ -146,15 +146,72 @@ export function createCohorts(deps) {
     if (!state.user || !supabase || !trainer.selected) return;
     const ok = guard();
     const id = trainer.selected;
+    // Each load or save takes a number; a reply for an older number is dropped, so a refresh that
+    // started before a save cannot overwrite it.
+    const load = ++trainer.loadId;
+    const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load;
     trainer.statsStatus = 'loading';
     trainer.panel = null;
+    trainer.snapshot = null;
+    trainer.since = null;
+    trainer.sinceError = false;
+    trainer.snapStatus = 'idle';
     render();
-    const { data, error } = await supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 14 });
-    if (!ok() || slice().trainer.selected !== id) return;
-    slice().trainer.stats = error ? null : data || [];
-    slice().trainer.statsStatus = error ? 'error' : 'ready';
-    if (error) slice().trainer.error = friendly(error);
+    const [{ data, error }, snap] = await Promise.all([
+      supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 14 }),
+      supabase.from('cohort_snapshots').select('id,taken_at,threshold,min_attempts,domains').eq('cohort_id', id).order('taken_at', { ascending: false }).limit(1)
+    ]);
+    if (!current()) return;
+    const next = slice().trainer;
+    next.stats = error ? null : data || [];
+    next.statsStatus = error ? 'error' : 'ready';
+    if (error) next.error = friendly(error);
+    // Without migration 015 the snapshot table is missing: hide snapshots, keep the tracker.
+    next.snapStatus = snap.error ? 'off' : 'ready';
+    next.snapshot = snap.error ? null : snap.data?.[0] || null;
     render();
+    if (next.snapshot) await loadSince(next.snapshot, current);
+  }
+
+  /** Group figures from answers after the snapshot, worked out in the database (cohort_snapshot_since). */
+  async function loadSince(snapshot, current) {
+    const supabase = client();
+    const { data, error } = await supabase.rpc('cohort_snapshot_since', { p_snapshot_id: snapshot.id });
+    if (!current()) return;
+    slice().trainer.since = error ? null : data || [];
+    slice().trainer.sinceError = Boolean(error);
+    render();
+  }
+
+  async function saveSnapshot() {
+    const supabase = client();
+    const trainer = slice().trainer;
+    if (!state.user || !supabase || !trainer.selected || trainer.snapStatus !== 'ready') return;
+    const ok = guard();
+    const id = trainer.selected;
+    const load = ++trainer.loadId;
+    const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load;
+    const previous = trainer.snapshot;
+    trainer.snapStatus = 'saving';
+    render();
+    const { data: saved, error } = await supabase.rpc('save_cohort_snapshot', { p_cohort_id: id, p_threshold: trainer.threshold });
+    if (!current()) return;
+    const next = slice().trainer;
+    next.snapStatus = 'ready';
+    if (error || !saved) {
+      next.error = friendly(error);
+      // Taking a number above dropped any comparison still loading for the previous snapshot: load it again.
+      if (previous && !next.since) { next.sinceError = false; render(); await loadSince(previous, current); return; }
+      render();
+      return;
+    }
+    next.error = '';
+    next.snapshot = saved;
+    next.since = null;
+    next.sinceError = false;
+    deps.track?.('cohort-snapshot', { exam: next.list.find((c) => c.id === id)?.exam });
+    render();
+    await loadSince(saved, current);
   }
 
   async function createCohort(fields) {
@@ -199,6 +256,19 @@ export function createCohorts(deps) {
     } else if (name === 'cohort-panel') {
       trainer.panel = Number(el.dataset.domain);
       render();
+    } else if (name === 'cohort-snapshot') {
+      void saveSnapshot();
+    } else if (name === 'cohort-since-retry') {
+      const snapshot = trainer.snapshot;
+      if (snapshot) {
+        const ok = guard();
+        const id = trainer.selected;
+        const load = ++trainer.loadId;
+        const current = () => ok() && slice().trainer.selected === id && slice().trainer.loadId === load && slice().trainer.snapshot === snapshot;
+        trainer.sinceError = false;
+        render();
+        void loadSince(snapshot, current);
+      }
     } else if (name === 'cohort-refresh') {
       void loadStats();
     } else if (name === 'cohort-archive') {
@@ -339,9 +409,40 @@ function trackerBody(model, t, cohort) {
     ${d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
     <p class="fineprint">${d.counted} of ${tracker.total} students have at least ${MIN_ATTEMPTS} attempts here.</p></aside>`;
   return `<p>${tracker.total} participants · last 14 days · needs attention = below ${t.threshold}% in a domain</p>
-    ${head}${switcher}${banner}
+    ${head}${switcher}${banner}${snapshotPanel(t, exam, names)}
     <div class="tracker-results">
     <div class="table-wrap"><table class="cohort-heat"><caption>Accuracy per domain, last 14 days. “—” means fewer than ${MIN_ATTEMPTS} attempts.</caption>
       <thead><tr><th scope="col">Student</th>${header}</tr></thead><tbody>${rows}${avg}</tbody></table></div>
     ${panel}</div>`;
+}
+
+function shortDate(iso) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+
+/** Save a snapshot (e.g. at the end of week one), then compare it with the answers given since. */
+function snapshotPanel(t, exam, names) {
+  if (t.snapStatus === 'off' || t.snapStatus === 'idle') return '';
+  const saving = t.snapStatus === 'saving';
+  const button = `<button class="btn small" type="button" data-act="cohort-snapshot" ${saving ? 'disabled' : ''}>${saving ? 'Saving…' : t.snapshot ? 'Save a new snapshot' : 'Save a snapshot'}</button>`;
+  const intro = `<p class="fineprint">A snapshot keeps group figures per domain for the last 14 days, without student names, so you can compare before and after. For a two-week pilot, save one at the end of week one. Domains with fewer than ${MIN_GROUP} students with enough answers show no figures, so no single student’s score can be read from them.</p>`;
+  if (!t.snapshot) return `<div class="panel cohort-snapshot"><h2>Before and after</h2>${intro}${button}</div>`;
+  const snap = t.snapshot;
+  const threshold = THRESHOLDS.includes(Number(snap.threshold)) ? Number(snap.threshold) : DEFAULT_THRESHOLD;
+  const minAttempts = Number.isInteger(Number(snap.min_attempts)) && Number(snap.min_attempts) > 0 ? Number(snap.min_attempts) : MIN_ATTEMPTS;
+  const fmt = (side) => side.avg == null
+    ? `— <span class="fineprint">(${side.counted} with enough answers)</span>`
+    : `${side.avg}% <span class="fineprint">(${side.below} of ${side.counted} below)</span>`;
+  let table = '<p class="lede">Loading answers since the snapshot…</p>';
+  if (t.sinceError) table = '<p class="toast">Could not load the answers since the snapshot. <button class="btn small ghost" type="button" data-act="cohort-since-retry">Retry</button></p>';
+  else if (t.since) {
+    const rows = compareSnapshot(snap, { domains: t.since }, exam.domains).map((r) => `<tr><th scope="row">${esc(names.get(r.domain))}</th>
+      <td>${fmt(r.before)}</td><td>${fmt(r.after)}</td>
+      <td>${r.change == null ? '—' : `${r.change > 0 ? '+' : ''}${r.change} pts`}</td></tr>`).join('');
+    table = `<div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it, within the last 14 days.</caption>
+      <thead><tr><th scope="col">Domain</th><th scope="col">Snapshot ${esc(shortDate(snap.taken_at))}</th><th scope="col">Since then</th><th scope="col">Change</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  return `<div class="panel cohort-snapshot"><h2>Before and after</h2>${table}${intro}${button}</div>`;
 }

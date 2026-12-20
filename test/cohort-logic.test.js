@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cellLevel, cohortTracker } from '../js/cohort-logic.js';
+import { cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
 import { examById } from '../js/domains.js';
 
 const domains = examById('cism').domains;
@@ -8,9 +8,9 @@ const row = (no, name, domain, attempts, correct) => ({ member_no: no, display_n
 
 test('a domain where most students are below the threshold becomes the focus', () => {
   const rows = [
-    row(1, 'Ana', 1, 10, 9), row(1, 'Ana', 2, 10, 5),
-    row(2, 'Ben', 1, 10, 4), row(2, 'Ben', 2, 10, 6),
-    row(3, 'Cy', 1, 10, 8), row(3, 'Cy', 2, 10, 3)
+    row(1, 'Ana', 1, 20, 18), row(1, 'Ana', 2, 20, 10),
+    row(2, 'Ben', 1, 20, 8), row(2, 'Ben', 2, 20, 12),
+    row(3, 'Cy', 1, 20, 16), row(3, 'Cy', 2, 20, 6)
   ];
   const t = cohortTracker(rows, domains);
   assert.equal(t.total, 3);
@@ -22,32 +22,33 @@ test('a domain where most students are below the threshold becomes the focus', (
 });
 
 test('a tie for the focus domain goes to the lower domain index', () => {
-  const rows = [row(1, 'Ana', 1, 10, 2), row(1, 'Ana', 3, 10, 2), row(2, 'Ben', 1, 10, 2), row(2, 'Ben', 3, 10, 2)];
+  const rows = [row(1, 'Ana', 1, 20, 4), row(1, 'Ana', 3, 20, 4), row(2, 'Ben', 1, 20, 4), row(2, 'Ben', 3, 20, 4)];
   assert.equal(cohortTracker(rows, domains).focus.domain, 1);
-  const later = [row(1, 'Ana', 3, 10, 2), row(2, 'Ben', 3, 10, 2), row(1, 'Ana', 1, 10, 2)];
+  const later = [row(1, 'Ana', 3, 20, 4), row(2, 'Ben', 3, 20, 4), row(1, 'Ana', 1, 20, 4)];
   assert.equal(cohortTracker(later, domains).focus.domain, 3, 'a higher count beats a lower index');
 });
 
 test('nobody below the threshold means no focus domain', () => {
-  const rows = [row(1, 'Ana', 1, 10, 9), row(2, 'Ben', 1, 10, 8)];
+  const rows = [row(1, 'Ana', 1, 20, 18), row(2, 'Ben', 1, 20, 16)];
   const t = cohortTracker(rows, domains);
   assert.equal(t.focus, null);
   assert.equal(t.domains[0].below, 0);
   assert.equal(t.domains[0].avg, 85);
 });
 
-test('fewer than 5 attempts is "not enough data": no percentage, not counted, not averaged', () => {
-  const rows = [row(1, 'Ana', 1, 4, 0), row(2, 'Ben', 1, 5, 5), row(3, 'Cy', null, 0, 0)];
+test('fewer than 20 attempts is "not enough data": no percentage, not counted, not averaged', () => {
+  assert.equal(MIN_ATTEMPTS, 20, 'five answers are too few to judge a student');
+  const rows = [row(1, 'Ana', 1, 19, 0), row(2, 'Ben', 1, 20, 20), row(3, 'Cy', null, 0, 0)];
   const t = cohortTracker(rows, domains);
   assert.equal(t.total, 3, 'a member with no attempts is still a student');
   const ana = t.students[0].cells[0];
-  assert.deepEqual([ana.pct, ana.level, ana.attempts], [null, 'none', 4]);
+  assert.deepEqual([ana.pct, ana.level, ana.attempts], [null, 'none', 19]);
   assert.equal(t.domains[0].counted, 1);
   assert.equal(t.domains[0].below, 0);
   assert.equal(t.domains[0].avg, 100);
   assert.equal(t.focus, null);
   assert.equal(t.students[2].cells.every((c) => c.pct == null), true);
-  assert.equal(cohortTracker(rows, domains, { minAttempts: 4 }).focus.domain, 1, 'the minimum is a parameter');
+  assert.equal(cohortTracker(rows, domains, { minAttempts: 19 }).focus.domain, 1, 'the minimum is a parameter');
 });
 
 test('changing the threshold changes who is below and the colours', () => {
@@ -71,7 +72,7 @@ test('colour bands: below is red, within 10 points above is amber, otherwise gre
 });
 
 test('students with the same display name stay separate; empty input is safe', () => {
-  const rows = [row(1, 'Sam', 1, 10, 1), row(2, 'Sam', 1, 10, 9)];
+  const rows = [row(1, 'Sam', 1, 20, 2), row(2, 'Sam', 1, 20, 18)];
   const t = cohortTracker(rows, domains);
   assert.equal(t.total, 2);
   assert.equal(t.domains[0].below, 1);
@@ -80,7 +81,29 @@ test('students with the same display name stay separate; empty input is safe', (
 });
 
 test('the output has one cell per exam domain, in the exam order', () => {
-  const t = cohortTracker([row(1, 'Ana', 4, 10, 10)], domains);
+  const t = cohortTracker([row(1, 'Ana', 4, 20, 20)], domains);
   assert.deepEqual(t.students[0].cells.map((c) => c.domain), domains.map((d) => d.id));
   assert.equal(t.domains.length, domains.length);
+});
+
+test('comparing a snapshot with answers since: change in average, hidden below 3 students', () => {
+  const snapshot = { threshold: 65, min_attempts: 20, domains: [
+    { domain: 1, counted: 3, avg: 55, below: 2 }, { domain: 2, counted: 1, avg: 40, below: 1 }] };
+  const after = cohortTracker([
+    row(1, 'Ana', 1, 20, 16), row(2, 'Ben', 1, 20, 14), row(3, 'Cy', 1, 20, 12),
+    row(1, 'Ana', 2, 20, 10), row(2, 'Ben', 2, 20, 18)], domains);
+  const [d1, d2, d3] = compareSnapshot(snapshot, after, domains);
+  assert.deepEqual(d1, { domain: 1, before: { counted: 3, avg: 55, below: 2 }, after: { counted: 3, avg: 70, below: 1 }, change: 15 });
+  assert.deepEqual(d2.before, { counted: 1, avg: null, below: null }, 'one student: their score would show');
+  assert.deepEqual(d2.after, { counted: 2, avg: null, below: null });
+  assert.equal(d2.change, null);
+  assert.deepEqual(d3, { domain: 3, before: { counted: 0, avg: null, below: null }, after: { counted: 0, avg: null, below: null }, change: null });
+  assert.equal(MIN_GROUP, 3);
+});
+
+test('snapshot values are coerced to numbers, so nothing else reaches the page', () => {
+  const [d1] = compareSnapshot({ domains: [{ domain: '1', counted: '4', avg: '<b>x</b>', below: '2' }] }, null, domains);
+  assert.deepEqual(d1.before, { counted: 4, avg: null, below: 2 });
+  assert.equal(compareSnapshot(null, null, domains).length, domains.length);
+  assert.equal(compareSnapshot({ domains: 'nope' }, null, domains)[0].before.counted, 0);
 });

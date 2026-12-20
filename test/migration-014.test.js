@@ -118,7 +118,7 @@ test('the heatmap shows numbers beside colour, "—" for thin data, and the focu
   const m = model();
   const cism = examById('cism');
   m.cohort.trainer = { ...m.cohort.trainer, status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }], selected: 'c1', statsStatus: 'ready', threshold: 65,
-    stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 10, correct: 4 }, { member_no: 2, display_name: 'Ben', domain: 2, attempts: 3, correct: 3 }] };
+    stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 8 }, { member_no: 2, display_name: 'Ben', domain: 2, attempts: 3, correct: 3 }] };
   m.joinLink = 'https://example.test/#/join?code=abc123abc123';
   const html = viewTrainer(m);
   assert.match(html, /1 of 2 students need attention on Information Security Risk Management/);
@@ -126,8 +126,31 @@ test('the heatmap shows numbers beside colour, "—" for thin data, and the focu
   assert.match(html, /heat-none[^>]*>—/);
   assert.match(html, /Cohort average/);
   assert.equal(cism.domains[1].name, 'Information Security Risk Management');
-  m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 10, correct: 9 }];
+  m.cohort.trainer.stats = [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 18 }];
   assert.match(viewTrainer(m), /No domain needs extra focus/);
+});
+
+test('before and after: hidden without migration 015, offers a snapshot, then compares with answers since', () => {
+  const m = model();
+  const base = { status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }], selected: 'c1', statsStatus: 'ready', threshold: 65,
+    stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 20, correct: 8 }] };
+  m.joinLink = 'https://example.test/#/join?code=abc123abc123';
+  m.cohort.trainer = { ...m.cohort.trainer, ...base, snapStatus: 'off' };
+  assert.doesNotMatch(viewTrainer(m), /Before and after/);
+  m.cohort.trainer = { ...m.cohort.trainer, ...base, snapStatus: 'ready', snapshot: null };
+  assert.match(viewTrainer(m), /data-act="cohort-snapshot"[^>]*>Save a snapshot/);
+  const snapshot = { id: 's1', taken_at: '2026-12-13T10:00:00Z', threshold: 65, min_attempts: 20,
+    domains: [{ domain: 1, counted: 1, avg: null, below: null }, { domain: 2, counted: 3, avg: 40, below: 3 }] };
+  const since = [{ domain: 2, counted: 3, avg: 70, below: 0, since: '2026-12-13T10:00:00Z' }];
+  m.cohort.trainer = { ...m.cohort.trainer, snapshot, since };
+  const html = viewTrainer(m);
+  assert.match(html, /Snapshot 13 Dec/);
+  assert.match(html, /40% <span class="fineprint">\(3 of 3 below\)<\/span><\/td><td>70% <span class="fineprint">\(0 of 3 below\)<\/span><\/td>\s*<td>\+30 pts/);
+  assert.match(html, /— <span class="fineprint">\(1 with enough answers\)/, 'one student: no figure');
+  m.cohort.trainer = { ...m.cohort.trainer, since: null, sinceError: true };
+  assert.match(viewTrainer(m), /data-act="cohort-since-retry"/);
+  m.cohort.trainer = { ...m.cohort.trainer, since, sinceError: false };
+  assert.match(html, /Save a new snapshot/);
 });
 
 test('a guest invite resumes once at consent and rejects invalid stored routes', () => {
