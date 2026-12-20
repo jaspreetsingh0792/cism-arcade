@@ -636,7 +636,7 @@ export function dailyExamPage(exam, questions) {
         <p>The exam: ${esc(exam.format)}. Today’s set comes from ${order.length.toLocaleString('en-US')} original practice questions across ${exam.domains.length} domains:</p>
         <ul>${exam.domains.map((d) => `<li>Domain ${d.id}: ${esc(d.name)} (${pct(d.weight)})</li>`).join('')}</ul>
         <p>Want more than ${DAILY_COUNT}? <a href="../../?exam=${exam.id}#/practice">Practise all ${esc(exam.name)} domains in the app</a>, free with a dashboard and spaced repetition. <a href="../../${exam.id}/">${esc(exam.name)} topics and study guide</a>.</p>
-        <p><a href="../">Daily quizzes for other exams</a></p>
+        <p><a href="../">Daily quizzes for other exams</a> · <a href="../../trainers/#embed">Put today’s question on your site</a></p>
       </section>
     </main>`;
   return page({
@@ -650,6 +650,64 @@ export function dailyExamPage(exam, questions) {
     linkedData: jsonLdScript(breadcrumbLd(trail)),
     scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../../js/daily-bridge.js"></script>\n  <script type="module" src="../../js/daily-quiz.js"></script>`
   });
+}
+
+/** The embed code a site owner pastes: the iframe plus a plain link, so the host page links to us. */
+export function embedCode(exam) {
+  return `<iframe src="${SITE}/embed/${exam.id}.html" title="${exam.name} question of the day" width="100%" height="520" style="border:0;max-width:600px" loading="lazy"></iframe>
+<p><a href="${SITE}/daily/${exam.id}/">Free ${exam.name} practice questions</a> from SecurityCertPrep</p>`;
+}
+
+// embed/<exam>.html: today's question 1 in a small box other sites show in an iframe. Not indexed.
+export function embedPage(exam, questions) {
+  const link = `${SITE}/daily/${exam.id}/`;
+  const data = { exam: exam.id, examName: exam.name, order: dailyOrder(questions), link };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>${esc(exam.name)} question of the day | SecurityCertPrep</title>
+  <link rel="canonical" href="${link}" />
+  <style>
+    :root { --bg: #fff; --ink: #14213d; --muted: #52607a; --line: #d6dcea; --accent: #2457d6; --ok: #12733f; --okbg: #e3f6ea; --no: #b42318; --nobg: #fdecea; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111a2e; --ink: #e8edf7; --muted: #a3afc6; --line: #2b3954; --accent: #8db1ff; --ok: #5fd497; --okbg: #12341f; --no: #ff8a80; --nobg: #3a1717; } }
+    :root[data-theme="dark"] { --bg: #111a2e; --ink: #e8edf7; --muted: #a3afc6; --line: #2b3954; --accent: #8db1ff; --ok: #5fd497; --okbg: #12341f; --no: #ff8a80; --nobg: #3a1717; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: transparent; }
+    .e-box { display: flex; flex-direction: column; height: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; max-width: 600px; }
+    .e-q { flex: 1; min-height: 0; overflow-y: auto; }
+    .e-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .e-head strong { color: var(--accent); }
+    .e-stem { font-weight: 600; margin: 0 0 12px; }
+    .e-opts { display: grid; gap: 8px; }
+    .e-opts button { display: flex; gap: 10px; align-items: flex-start; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+    .e-opts button:hover:not(:disabled), .e-opts button:focus-visible { border-color: var(--accent); }
+    .e-opts button:disabled { cursor: default; }
+    .e-opts button b { color: var(--accent); }
+    .e-opts .ok { border-color: var(--ok); background: var(--okbg); }
+    .e-opts .no { border-color: var(--no); background: var(--nobg); }
+    .e-why p { margin: 10px 0 0; }
+    .e-verdict { font-weight: 700; }
+    .e-verdict.ok { color: var(--ok); } .e-verdict.no { color: var(--no); }
+    .e-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+    .e-foot a { color: var(--accent); font-weight: 600; }
+    .e-foot span { color: var(--muted); }
+  </style>${UMAMI}
+</head>
+<body>
+  <div class="e-box" id="box">
+    <div class="e-head"><strong>${esc(exam.name)} question of the day</strong><span>SecurityCertPrep</span></div>
+    <div class="e-q"><p class="e-stem">Loading today’s question…</p></div>
+    <div class="e-foot"><a href="${link}" target="_blank" rel="noopener" ${track('embed-click', { exam: exam.id })}>Try today’s ${DAILY_COUNT} ${esc(exam.name)} questions →</a><span>Free, original practice questions. Unofficial.</span></div>
+  </div>
+  <script type="application/json" id="embed-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  <script type="module" src="../js/embed-daily.js"></script>
+</body>
+</html>
+`;
 }
 
 // daily/: one link per exam's daily quiz.
@@ -1305,6 +1363,11 @@ export function trainersPage(totals) {
         <li>SecurityCertPrep is not affiliated with ISACA, ISC2 or CompTIA, and it is not official training material. Please don’t present it as such.</li>
         <li>The question bank is not exported or licensed for other platforms; students practise on SecurityCertPrep.</li>
       </ul>
+      <h2 id="embed">Put today’s question on your own site</h2>
+      <p>A free box with one new practice question a day, with the answer and the trap explained. It suits a training site, a blog or a study-group page. Paste this code where you want it:</p>
+      <pre class="embed-code"><code>${esc(embedCode(exam))}</code></pre>
+      <p>For another exam, replace both <code>cissp</code> in the code with one of these, and the exam name in the link text: ${EXAMS.filter((e) => e.id !== 'cissp').map((e) => `<code>${e.id}</code> (${esc(e.name)})`).join(', ')}. Add <code>?theme=dark</code> or <code>?theme=light</code> after <code>.html</code> to fix the colours; otherwise it follows the visitor’s setting.</p>
+      <iframe src="../embed/cissp.html" title="Preview: ${esc(exam.name)} question of the day" width="100%" height="520" style="border:0;max-width:600px" loading="lazy"></iframe>
       <h2>Start a pilot</h2>
       <p>Email <a href="${mail}">hello@securitycertprep.com</a> with your batch’s exam, its size and start date. We will set up your batch and send you the join link.</p>
     </main>`;
@@ -1549,8 +1612,10 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     files.set('daily/index.html', dailyHub(dayNumbers[dayNumbers.length - 1]));
     urls.push({ url: '/daily/', source: 'scripts/build-pages.mjs' });
     for (const exam of EXAMS) {
-      files.set(`daily/${exam.id}/index.html`, dailyExamPage(exam, JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || []));
+      const questions = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || [];
+      files.set(`daily/${exam.id}/index.html`, dailyExamPage(exam, questions));
       urls.push({ url: `/daily/${exam.id}/`, source: 'scripts/build-pages.mjs' });
+      files.set(`embed/${exam.id}.html`, embedPage(exam, questions));
     }
     files.set('daily/confirm.html', emailPage('confirm'));
     files.set('daily/unsubscribe.html', emailPage('unsubscribe'));

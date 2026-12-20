@@ -112,3 +112,4 @@ html[data-theme="light"] .cvss-sev[data-sev="Critical"], html[data-theme="light"
 .heat-red { background: #fee2e2; color: #861b1b; }
 .heat-amber { background: #fef3c7; color: #713708; }
 .heat-green { background: #dcfce7; color: #14532d; }
+.embed-code { overflow-x: auto; white-space: pre-wrap; word-break: break-all; padding: 12px 14px; border: 1px solid var(--line, #2b3954); border-radius: 8px; font-size: 13px; }
