@@ -405,12 +405,12 @@ function trackerBody(model, t, cohort) {
   const switcher = `<div class="cohort-thresholds" role="group" aria-label="Threshold">${THRESHOLDS.map((v) =>
     `<button class="btn small ${v === t.threshold ? 'primary' : 'ghost'}" type="button" data-act="cohort-threshold" data-value="${v}" aria-pressed="${v === t.threshold}">${v}%</button>`).join('')}</div>`;
   const selected = t.panel ?? f?.domain ?? exam.domains[0].id;
-  const header = exam.domains.map((d, i) => `<th scope="col"><button class="btn small ghost" type="button" data-act="cohort-panel" data-domain="${d.id}" aria-pressed="${selected === d.id}">${esc(d.short)}<br/>${tracker.domains[i].below} need help</button></th>`).join('');
+  const header = exam.domains.map((d, i) => `<th scope="col"><button class="btn small ghost" type="button" data-act="cohort-panel" data-domain="${d.id}" aria-pressed="${selected === d.id}">${esc(d.short)}<br/>${tracker.domains[i].counted ? `${tracker.domains[i].below} need help` : 'Not enough data'}</button></th>`).join('');
   const rows = tracker.students.map((s) => `<tr><th scope="row">${esc(s.name)}</th>${s.cells.map((c) => heat(c, t.threshold)).join('')}</tr>`).join('');
   const avg = `<tr><th scope="row">Cohort average</th>${tracker.domains.map((d) => `<td class="heat heat-avg">${d.avg == null ? '—' : `${d.avg}%`}</td>`).join('')}</tr>`;
   const d = tracker.domains.find((x) => x.domain === selected);
   const panel = `<aside class="panel" aria-label="${esc(names.get(selected))}"><h2>${esc(names.get(selected))}</h2>
-    ${d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
+    ${!d.counted ? '<p>Not enough data to assess this domain.</p>' : d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
     <p class="fineprint">${d.counted} of ${tracker.total} students have at least ${MIN_ATTEMPTS} attempts here.</p></aside>`;
   return `<p>${tracker.total} participants · last 14 days · needs attention = below ${t.threshold}% in a domain</p>
     ${head}${switcher}${banner}${snapshotPanel(t, exam, names)}
