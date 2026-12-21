@@ -108,37 +108,15 @@ test('snapshot values are coerced to numbers, so nothing else reaches the page',
   assert.equal(compareSnapshot({ domains: 'nope' }, null, domains)[0].before.counted, 0);
 });
 
-test('weekly trends detect turnover even when the qualifying count is unchanged', () => {
-  const prior = [10, 12, 14, 8, 0];
-  const recent = [12, 14, 16, 0, 20];
-  const rows = prior.map((n,i) => row(i+1, 'Sam', 1, (n ? 20 : 0)+(recent[i] ? 20 : 0), n+recent[i]));
-  const week = recent.map((n,i) => row(i+1, 'Sam', n ? 1 : null, n ? 20 : 0, n));
-  const result = weeklyProgress(rows, week, domains);
-  assert.equal(result.active, 4);
-  assert.equal(result.paused.length, 1);
-  assert.deepEqual(result.domains[0], { domain: 1, before: 4, after: 4, joined: 1, lost: 1, paired: 3, from: 60, to: 70, change: 10 });
+test('weekly totals detect turnover and changes match displayed values', () => {
+  const group = {domain:1, before:4, after:4, paired:3, from:60, to:70.1};
+  const week = {total:5, active:4, paused:1, domains:[group]};
+  const result = weeklyProgress(week, domains);
+  assert.deepEqual(result.domains[0], {...group, joined:1, lost:1, change:10.1});
   assert.equal(result.domains[1].change, null);
-  week[0].attempts = 19;
-  assert.equal(weeklyProgress(rows, week, domains).domains[0].from, null);
-  assert.equal(weeklyProgress(rows, week, domains).domains[0].to, null);
-});
-
-test('missing or inconsistent windows cannot create inactivity or progress claims', () => {
-  const rows = [row(1, 'S', 1, 21, 14)];
-  for (const bad of [null, [], [row(1,'Other',1,21,14)], [row(1,'S',1,22,14)], [row(1,'S',1,20,10)]]) {
-    assert.equal(weeklyProgress(rows,bad,domains),null);
-  }
-  const none = [row(1,'S',null,0,0)];
-  assert.deepEqual(weeklyProgress(none,none,domains).paused, []);
-});
-
-test('selective attrition cannot inflate the paired change', () => {
-  const rows = [], week = [];
-  for (let i=1;i<=16;i++) {
-    rows.push(row(i,'S'+i,1,i<=10 ? 40 : 20,i<=10 ? 24 : 5));
-    week.push(row(i,'S'+i,i<=10 ? 1 : null,i<=10 ? 20 : 0,i<=10 ? 12 : 0));
-  }
-  const d = weeklyProgress(rows,week,domains).domains[0];
-  assert.equal(d.lost,6);
-  assert.equal(d.change,0);
+  assert.equal(weeklyProgress({...week,domains:[{...group,to:Infinity}]},domains).domains[0].change,null);
+  group.paired = 2;
+  const hidden = weeklyProgress(week, domains).domains[0];
+  assert.deepEqual([hidden.from, hidden.to, hidden.change], [null,null,null]);
+  for (const bad of [null, [], {...week,total:2}]) assert.equal(weeklyProgress(bad,domains),null);
 });
