@@ -29,6 +29,32 @@ export const TOPIC_GUIDES = {
     links: [{ href: 'data-flow-diagrams-and-trust-boundaries.html', label: 'Data flow diagrams and trust boundaries' }, { href: 'abuse-cases-and-misuse-cases.html', label: 'Abuse and misuse cases' }]
   },
 
+  'cc/business-continuity-planning-and-testing': {
+    title: 'Which continuity test type is the question describing?',
+    intro: [
+      'A business continuity plan is only trusted once it has been tried. Tests run from cheap and safe to realistic and risky, and exam questions usually describe a test without naming it. Match the description to the type by asking two things: did people only talk, or did systems actually run, and was live production touched?',
+      'Names vary a little between sources. Read-through and walkthrough are sometimes used for the same thing, so rely on what the scenario says happens rather than on the label alone.'
+    ],
+    table: {
+      head: ['Test type', 'What happens', 'Risk to live operations'],
+      rows: [
+        ['Read-through (checklist)', 'Owners read the plan alone and check that contacts, steps and resources are current', 'None'],
+        ['Walkthrough', 'Plan owners step through the procedures together in a meeting to find gaps', 'None'],
+        ['Tabletop exercise', 'A facilitator presents an outage scenario and the team talks through who decides and does what', 'None'],
+        ['Simulation', 'A realistic scenario with some procedures actually carried out, such as staff relocating or recovery steps being run', 'Low'],
+        ['Parallel test', 'Recovery systems are brought up and processing is run there while production carries on as normal', 'Low to moderate'],
+        ['Full interruption', 'Production is stopped and the work moves to the recovery site', 'High']
+      ]
+    },
+    example: 'A company runs its payroll batch on the recovery environment at the same time as on the production servers, then compares the two sets of results. Nobody is moved and production never stops, so it is not a full interruption. Systems really run at the recovery site, so it is more than a tabletop exercise. The matching test is a parallel test.',
+    tips: [
+      'If the scenario says people only discussed what they would do, it is a tabletop exercise or a walkthrough, whatever the stem calls it.',
+      'Stopping production to prove the recovery site can carry the load is the full interruption test. Expect it to be the answer only when the stem accepts that risk.',
+      'When asked which test to run first or with least risk to the business, choose the discussion-based options before the technical ones.'
+    ],
+    links: [{ href: 'disaster-recovery-strategies-and-site-types.html', label: 'Disaster recovery strategies and site types' }, { href: 'backup-types-and-restoration-strategies.html', label: 'Backup types and restoration strategies' }]
+  },
+
   'pentest/password-attacks': {
     title: 'Choosing a password attack during a test',
     intro: [

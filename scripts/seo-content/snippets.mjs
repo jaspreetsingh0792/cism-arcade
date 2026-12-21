@@ -19,6 +19,11 @@ export const TOPIC_SNIPPETS = {
     description: 'Know, have or are? Free CC practice questions on authentication methods and factors, with the trap behind each wrong answer.',
     definition: 'Authentication proves a claimed identity with something you know, something you have or something you are. Using two or more different types of factor is multifactor authentication.'
   },
+  'cc/business-continuity-planning-and-testing': {
+    title: 'Business Continuity Test Types: CC Practice Questions',
+    description: 'Tabletop, walkthrough, simulation, parallel or full interruption? Free CC practice questions on continuity test types, with the trap in each wrong answer.',
+    definition: 'Business continuity testing checks that a recovery plan works before a real outage. Tests range from discussion-only exercises to a full interruption that moves live work to the recovery site.'
+  },
   'cc/cia-triad': {
     title: 'What Is the CIA Triad? CC Practice Questions (Free)',
     description: 'What is the CIA triad? Confidentiality, integrity and availability. Free CC practice questions with explanations and the trap in each wrong answer.',
