@@ -149,7 +149,7 @@ test('before and after: hidden without migration 015, offers a snapshot, then co
   assert.match(viewTrainer(m), /Participation changed in/);
   assert.match(viewTrainer(m), /Even equal counts/);
   since[0].avg = 30;
-  assert.match(viewTrainer(m), /Review declining group scores/);
+  assert.match(viewTrainer(m), /Review group drops/);
   assert.match(viewTrainer(m), /risk owner/);
   since[0].avg = 70;
   const html = viewTrainer(m);
@@ -225,10 +225,11 @@ test('weekly panel separates participation from paired performance and offers do
   Object.assign(t, { status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }],
     selected: 'c1', statsStatus: 'ready', snapStatus: 'off',
     stats: [1,2,3].map(n => row(n,40,26)).concat(row(4,20,5),row(5,20,20)),
-    week: [1,2,3].map(n => row(n,20,10)).concat(row(4,0,0),row(5,20,20)) });
+    week: { total:5, active:4, paused:null, domains:[{domain:2,before:4,after:4,paired:3,from:80,to:50}] } });
   const html = viewTrainer(m);
-  assert.match(html,/4 of 5<\/strong> current students/);
-  assert.match(html,/Check in with 1/);
+  assert.match(html,/4 of 5<\/strong> answered/);
+  assert.doesNotMatch(html,/no answers in the last 7 days/);
+  assert.doesNotMatch(html.split('class="panel weekly-progress"')[1].split('</div>')[0],/&lt;Sam|Check in/);
   assert.match(html,/&lt;Sam&gt;/);
   assert.doesNotMatch(html,/<Sam>/);
   assert.match(html,/1 newly qualified · 1 no longer qualified/);
@@ -236,9 +237,30 @@ test('weekly panel separates participation from paired performance and offers do
   assert.match(html,/-30 pts/);
   assert.match(html,/risk owner/);
   assert.match(html,/exam=cism&amp;domain=2#\/practice/);
-  t.week[0].attempts = 19;
+  t.week.domains[0].to = 79.9;
+  assert.doesNotMatch(viewTrainer(m),/Where to reteach/);
+  t.week.domains[0].paired = 2;
   assert.doesNotMatch(viewTrainer(m),/Where to reteach|80% → 50%/);
+  t.week.total = 6;
+  assert.match(viewTrainer(m),/Weekly participation unavailable/);
   t.week = null;
   assert.match(viewTrainer(m),/Weekly participation unavailable/);
   assert.match(viewTrainer(m),/cohort-heat/);
+});
+
+test('weekly consent falls back only when the new join RPC is missing', async () => {
+  for (const code of ['PGRST202','42501',null]) {
+    const state = model();
+    state.cohort.join = {status:'ready',code:state.joinCode};
+    const calls = [];
+    const rpc = async (name) => {
+      calls.push(name);
+      return name === 'join_cohort_weekly' && code ? {error:{code}} : {data:'joined'};
+    };
+    const controller = createCohorts({ state, client: () => ({rpc}), render() {} });
+    await controller.submit('cohort-join',new URLSearchParams({name:'Sam',consent:'on'}));
+    assert.equal(calls[0],'join_cohort_weekly');
+    assert.equal(calls.includes('join_cohort'),code === 'PGRST202');
+    assert.equal(state.cohort.join.status,code === '42501' ? 'ready' : 'done');
+  }
 });

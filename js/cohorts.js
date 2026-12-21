@@ -6,7 +6,7 @@ import { cohortTracker, weeklyProgress, compareSnapshot, DEFAULT_THRESHOLD, MIN_
 import { EXAMS, examById } from './domains.js';
 import { esc } from './format.js';
 
-export const CONSENT_LINE = 'Your trainer will see your name and your accuracy per domain for this exam. They will not see your email or individual answers. You can leave at any time from Account.';
+export const CONSENT_LINE = 'Your trainer will see your name and per-domain answer counts and accuracy for this exam over the last 14 days. Your practice contributes to group weekly participation and score comparisons. They will not see your email or individual answers. You can leave at any time from Account.';
 
 export function freshCohortState() {
   return {
@@ -116,7 +116,11 @@ export function createCohorts(deps) {
     const ok = guard();
     slice().join = { ...join, name, status: 'busy', error: '' };
     render();
-    const { data, error } = await supabase.rpc('join_cohort', { p_code: join.code, p_display_name: name, p_consent: true });
+    const args = { p_code: join.code, p_display_name: name, p_consent: true };
+    let { data, error } = await supabase.rpc('join_cohort_weekly', args);
+    if (ok() && error?.code === 'PGRST202') {
+      ({ data, error } = await supabase.rpc('join_cohort', args));
+    }
     if (!ok()) return;
     slice().join = error ? { ...slice().join, status: 'ready', error: friendly(error) } : { ...slice().join, status: 'done', result: data };
     if (!error) { deps.track?.('cohort-joined', { exam: join.preview?.exam }); void loadMine(); }
@@ -159,7 +163,7 @@ export function createCohorts(deps) {
     render();
     const [{ data, error }, recent, snap] = await Promise.all([
       supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 14 }),
-      supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 7 }),
+      supabase.rpc('cohort_weekly', { p_cohort_id: id }),
       supabase.from('cohort_snapshots').select('id,taken_at,threshold,min_attempts,domains').eq('cohort_id', id).order('taken_at', { ascending: false }).limit(1)
     ]);
     if (!current()) return;
@@ -422,6 +426,8 @@ function trackerBody(model, t, cohort) {
     ${panel}</div>`;
 }
 
+const REVIEW_DROP = 5;
+
 function intervention(exam, domain) {
   const cue = exam.id === 'cism' ? {
     1: 'Ask pairs to separate a board decision from a management task. Who owns the decision and why?',
@@ -430,16 +436,19 @@ function intervention(exam, domain) {
     4: 'Walk through an incident. Pause before containment and ask what to protect first and whom to notify.'
   }[domain.id] : '';
   return `<p><strong>Review ${esc(domain.name)}</strong> · ${cue || 'Have students answer independently, then explain which detail rules out the strongest alternative.'}
-    Try five fresh questions afterwards. Check back once at least ${MIN_GROUP} students have ${MIN_ATTEMPTS} answers each week.
+    Try five fresh questions afterwards.
     <a href="?exam=${esc(exam.id)}&amp;domain=${domain.id}#/practice">Open domain practice</a></p>`;
 }
 
 function weeklyPanel(t, exam, total) {
-  const week = weeklyProgress(t.stats, t.week, exam.domains);
-  if (!week) return '<p class="fineprint">Weekly participation unavailable. Refresh to try again. The 14-day tracker is still available.</p>';
+  const week = weeklyProgress(t.week, exam.domains);
+  if (total < MIN_GROUP) return '';
+  if (!week || week.total > total) return '<p class="fineprint">Weekly participation unavailable. The 14-day tracker is still available. Weekly reporting requires at least three members to accept weekly sharing via the join link.</p>';
   const changed = week.domains.filter(g => g.joined || g.lost);
-  const declines = week.domains.filter(g => g.change < 0).sort((a,b) => a.change - b.change);
-  const rows = week.domains.map((g,i) => `<tr>
+  const declines = week.domains.filter(g => g.change <= -REVIEW_DROP).sort((a,b) => a.change - b.change);
+  const rows = week.domains.map((g,i) => g.paired < MIN_GROUP
+    ? `<tr><th scope="row">${esc(exam.domains[i].name)}</th><td colspan="4">Insufficient shared results</td></tr>`
+    : `<tr>
     <th scope="row">${esc(exam.domains[i].name)}</th>
     <td>${g.before} → ${g.after}${g.joined || g.lost ? `<br><span class="fineprint">${g.joined} newly qualified · ${g.lost} no longer qualified</span>` : ''}</td>
     <td>${g.paired}</td>
@@ -447,18 +456,16 @@ function weeklyPanel(t, exam, total) {
     <td>${g.change == null ? '—' : `${g.change > 0 ? '+' : ''}${g.change} pts`}</td></tr>`).join('');
   return `<div class="panel weekly-progress">
     <h2>Weekly participation</h2>
-    <p><strong>${week.active} of ${total}</strong> current students answered questions in the last 7 days.</p>
-    ${week.paused.length ? `<details><summary>Check in with ${week.paused.length} · active the previous week, no answers in the last 7 days</summary>
-      <ul>${week.paused.map(name => `<li>${esc(name)}</li>`).join('')}</ul>
-      <p>Ask what got in the way and offer a short practice set.</p></details>` : ''}
+    <p>Weekly sharing includes ${week.total} of ${total} students. ${week.active == null ? '' : `<strong>${week.active} of ${week.total}</strong> answered questions in the last 7 days.`}</p>
+    ${week.paused ? `<p>Active in the previous week with no answers in the last 7 days: <strong>${week.paused}</strong>. Offer the group a short practice set.</p>` : ''}
     ${changed.length ? '<p class="participation-note"><strong>Who qualified changed.</strong> Group averages can shift when different students qualify. Compare the same students below.</p>' : ''}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Weekly domain comparison">
-      <table class="cohort-compare"><caption>Previous 7 days → last 7 days. Accuracy compares only current students with at least ${MIN_ATTEMPTS} answers in that domain each week. Scores are hidden when fewer than ${MIN_GROUP} students qualify in both weeks.</caption>
+      <table class="cohort-compare"><caption>Previous 7 days → last 7 days. Accuracy compares only current students with at least ${MIN_ATTEMPTS} answers in that domain each week. Domain figures are hidden when fewer than ${MIN_GROUP} students qualify in both weeks.</caption>
       <thead><tr><th scope="col">Domain</th><th scope="col">Qualified</th><th scope="col">Both weeks</th><th scope="col">Same students’ accuracy</th><th scope="col">Change</th></tr></thead>
       <tbody>${rows}</tbody></table>
     </div>
-    ${declines.length ? `<h3>Where to reteach</h3>${declines.map(g => intervention(exam,exam.domains.find(d => d.id === g.domain))).join('')}` : ''}
-    <p class="fineprint">These weeks roll forward daily. Changes in practice scores alone cannot establish what caused them.</p>
+    ${declines.length ? `<h3>Where to reteach</h3><p>Review drops of ${REVIEW_DROP} points or more. This is a teaching prompt, not a significance test.</p>${declines.map(g => intervention(exam,exam.domains.find(d => d.id === g.domain))).join('')}` : ''}
+    <p class="fineprint">These windows move with each refresh. Changes in practice scores alone cannot establish what caused them.</p>
   </div>`;
 }
 
@@ -488,12 +495,12 @@ function snapshotPanel(t, exam, names) {
       <td>${fmt(r.before)}</td><td>${fmt(r.after)}</td>
       <td>${r.change == null ? '—' : `${r.change > 0 ? '+' : ''}${r.change} pts`}</td></tr>`).join('');
     const shifted = comparison.filter(r => r.before.counted !== r.after.counted).map(r => esc(names.get(r.domain)));
-    const declines = comparison.filter(r => r.change < 0);
+    const declines = comparison.filter(r => r.change <= -REVIEW_DROP);
     table = `<p class="participation-note">${shifted.length ? `<strong>Participation changed in ${shifted.join(', ')}.</strong> ` : ''}Snapshots compare groups. Even equal counts can include different students. Check weekly participation before interpreting a change.</p>
       <div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it, within the last 14 days.</caption>
       <thead><tr><th scope="col">Domain</th><th scope="col">Snapshot ${esc(shortDate(snap.taken_at))}</th><th scope="col">Since then</th><th scope="col">Change</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-      ${declines.length ? `<details><summary>Review declining group scores (${declines.length})</summary><p>First check who qualified and how much practice each period covers.</p>${declines.map(r => intervention(exam,exam.domains.find(d => d.id === r.domain))).join('')}</details>` : ''}`;
+      ${declines.length ? `<details><summary>Review group drops of ${REVIEW_DROP}+ points (${declines.length})</summary><p>First check who qualified and how much practice each period covers.</p>${declines.map(r => intervention(exam,exam.domains.find(d => d.id === r.domain))).join('')}</details>` : ''}`;
   }
   return `<div class="panel cohort-snapshot"><h2>Before and after</h2>${table}${intro}${button}</div>`;
 }

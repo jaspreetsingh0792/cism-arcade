@@ -96,46 +96,15 @@ export function compareSnapshot(snapshot, after, domains) {
   });
 }
 
-/** Subtract the last seven days from the rolling 14. Never pair separate saved snapshots. */
-export function weeklyProgress(fortnight, week, domains) {
-  if (!Array.isArray(fortnight) || !Array.isArray(week)) return null;
-  const total = cohortTracker(fortnight, domains).students;
-  const recent = cohortTracker(week, domains).students;
-  if (total.length !== recent.length) return null;
-  const groups = domains.map(d => ({ domain: d.id, before: 0, after: 0, paired: 0, from: 0, to: 0 }));
-  let active = 0;
-  const paused = [];
-  for (const [i, student] of total.entries()) {
-    const current = recent[i];
-    if (student.key !== current.key || student.name !== current.name) return null;
-    let previousCount = 0, currentCount = 0;
-    for (const [j, cell] of student.cells.entries()) {
-      const now = current.cells[j];
-      const n = cell.attempts - now.attempts;
-      const correct = cell.correct - now.correct;
-      if (correct < 0 || correct > n || now.correct < 0 || now.correct > now.attempts) return null;
-      previousCount += n;
-      currentCount += now.attempts;
-      const g = groups[j];
-      if (n >= MIN_ATTEMPTS) g.before++;
-      if (now.attempts >= MIN_ATTEMPTS) g.after++;
-      if (n >= MIN_ATTEMPTS && now.attempts >= MIN_ATTEMPTS) {
-        g.paired++;
-        g.from += 100 * correct / n;
-        g.to += 100 * now.correct / now.attempts;
-      }
-    }
-    if (currentCount) active++;
-    else if (previousCount) paused.push(student.name);
-  }
-  const round = value => Math.round(value * 10) / 10;
-  for (const g of groups) {
-    g.joined = g.after - g.paired;
-    g.lost = g.before - g.paired;
-    const show = g.paired >= MIN_GROUP;
-    g.change = show ? round((g.to - g.from) / g.paired) : null;
-    g.from = show ? round(g.from / g.paired) : null;
-    g.to = show ? round(g.to / g.paired) : null;
-  }
-  return { active, paused, domains: groups };
+/** Weekly RPC returns group totals only. Compare the same rounded values trainers see. */
+export function weeklyProgress(week, domains) {
+  if (!Array.isArray(week?.domains) || week.total < MIN_GROUP) return null;
+  return { ...week, domains: domains.map(({ id }) => {
+    const group = week.domains.find(g => g.domain === id);
+    const { before = 0, after = 0, paired = 0 } = group || {};
+    const show = paired >= MIN_GROUP && Number.isFinite(group.from) && Number.isFinite(group.to);
+    return { domain: id, before, after, paired, joined: after - paired, lost: before - paired,
+      from: show ? group.from : null, to: show ? group.to : null,
+      change: show ? Math.round((group.to - group.from) * 10) / 10 : null };
+  }) };
 }
