@@ -78,3 +78,11 @@ export function createDailyOffer(state, storage, account, track, render) {
 
   return { status, observe, act, answered };
 }
+
+// Both analytics sinks are best effort. Only a fixed event name reaches the counter.
+export function countDailyOffer(client, name) {
+  if (!client || !/^daily-offer-(view|dismiss|enroll|error|return)$/.test(name)) return;
+  void Promise.resolve().then(() => client.rpc('count_daily_offer', {
+    p_event: name.slice('daily-offer-'.length)
+  })).catch(() => {});
+}
