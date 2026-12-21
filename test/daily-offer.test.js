@@ -79,3 +79,20 @@ test('offer names the exam and explains timing, consent and withdrawal', () => {
   assert.match(html,/Maybe later/);
   assert.doesNotMatch(html,/checked|autofocus/);
 });
+
+test('aggregate counter allows only offer events and ignores analytics failures', async () => {
+  const { countDailyOffer } = await import('../js/daily-offer.js');
+  const calls = [];
+  const client = { rpc(name, payload) {
+    calls.push([name,payload]);
+    if (calls.length === 1) throw Error('unavailable');
+    return Promise.reject(Error('offline'));
+  }};
+  const events = ['view','dismiss','enroll','error','return'];
+  for (const event of [...events,'other','view-extra','view@example.com']) {
+    countDailyOffer(client,'daily-offer-'+event);
+  }
+  countDailyOffer(null,'daily-offer-view');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls,events.map(p_event => ['count_daily_offer',{p_event}]));
+});

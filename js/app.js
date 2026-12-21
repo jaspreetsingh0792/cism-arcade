@@ -1,4 +1,4 @@
-import { createDailyOffer } from './daily-offer.js';
+import { createDailyOffer, countDailyOffer } from './daily-offer.js';
 import { CONFIG } from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
@@ -256,7 +256,10 @@ const account = createAccount({
   }
 });
 
-const dailyOffer = createDailyOffer(state, localStorage, account, trackEvent, render);
+const dailyOffer = createDailyOffer(state, localStorage, account, (name, data) => {
+  trackEvent(name, data);
+  if (state.user && location.hostname === 'securitycertprep.com') countDailyOffer(remote?.supabase, name);
+}, render);
 
 /** This exam's pass status: guest, loading, error, none, active or dev (see premium.js). */
 function access() {
