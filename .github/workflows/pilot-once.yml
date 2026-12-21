@@ -1,0 +1,38 @@
+name: Approved pilot invitation
+on:
+  pull_request:
+    types: [opened]
+permissions: {}
+jobs:
+  invite:
+    if: github.actor == 'jaspreetsingh0792' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ops/approved-pilot-20261221' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify sender and submit one approved message
+        env:
+          KEY: ${{ secrets.BREVO_API_KEY }}
+          MESSAGE: ${{ secrets.SCP_PILOT_ONCE_20261221 }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.request
+          raw=base64.b64decode(os.environ['MESSAGE'])
+          if hashlib.sha256(raw).hexdigest() != '267dcd05d97c079e33184bc3f30de86195a08292c75d1a30e0a59c307b4b0587':
+              raise SystemExit('Missing or changed approval')
+          approved=json.loads(raw)
+          sender='hello@securitycertprep.com'
+          def call(path,body=None):
+              req=urllib.request.Request('https://api.brevo.com/v3/'+path,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={'api-key':os.environ['KEY'],'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  return json.load(res)
+          if not any(s.get('active') and s.get('email','').lower()==sender for s in call('senders')['senders']):
+              raise SystemExit('Required sender inactive')
+          print('Domain sender verified',flush=True)
+          receipt=call('smtp/email',dict(sender=dict(name='The SecurityCertPrep team',email=sender),
+              to=[dict(email=approved['email'])],subject=approved['subject'],textContent=approved['body']))
+          if not receipt.get('messageId'):
+              raise SystemExit('Check provider receipt before retrying')
+          print('One invitation accepted by provider')
+          PY
