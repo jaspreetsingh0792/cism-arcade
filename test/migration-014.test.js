@@ -195,3 +195,19 @@ test('retrying a failed comparison cannot invalidate a new snapshot save', async
   ]);
   assert.match(viewTrainer(state), /\+15 pts/);
 });
+
+test('selected domain shows insufficient data at 19 attempts and an all-clear at 20', () => {
+  const m = model();
+  const t = m.cohort.trainer;
+  Object.assign(t, { status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }], selected: 'c1', statsStatus: 'ready', threshold: 65, panel: 2,
+    stats: [{ member_no: 1, display_name: 'Ana', domain: 2, attempts: 19, correct: 18 }] });
+  const thin = viewTrainer(m);
+  assert.match(thin, /data-domain="2" aria-pressed="true">[^<]*<br\/>Not enough data<\/button>/);
+  assert.match(thin, /<aside[^>]*>[\s\S]*?<p>Not enough data to assess this domain\.<\/p>/);
+  assert.doesNotMatch(thin, /Nobody is below 65% here/);
+  t.stats[0].attempts = 20;
+  const ready = viewTrainer(m);
+  assert.match(ready, /data-domain="2" aria-pressed="true">[^<]*<br\/>0 need help<\/button>/);
+  assert.match(ready, /<aside[^>]*>[\s\S]*?<p>Nobody is below 65% here\.<\/p>/);
+  assert.doesNotMatch(ready, /Not enough data to assess this domain/);
+});
