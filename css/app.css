@@ -1003,3 +1003,10 @@ form[data-act^="cohort-"] .btn.primary:hover,
   .tracker-results { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+.weekly-progress .cohort-compare { min-width: 38rem; }
+.weekly-progress .cohort-compare td { font-variant-numeric: tabular-nums; }
+.weekly-progress h3, .cohort-snapshot details { margin-top: 16px; }
+.weekly-progress summary, .cohort-snapshot summary { cursor: pointer; color: var(--accent-ink); }
+.weekly-progress ul { padding-inline-start: 1.5rem; overflow-wrap: anywhere; }
+.participation-note { padding: 10px 14px; border-inline-start: 3px solid var(--accent-ink); background: var(--surface-2); }

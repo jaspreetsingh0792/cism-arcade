@@ -146,6 +146,12 @@ test('before and after: hidden without migration 015, offers a snapshot, then co
     domains: [{ domain: 1, counted: 1, avg: null, below: null }, { domain: 2, counted: 3, avg: 40, below: 3 }] };
   const since = [{ domain: 2, counted: 3, avg: 70, below: 0, since: '2026-12-13T10:00:00Z' }];
   m.cohort.trainer = { ...m.cohort.trainer, snapshot, since };
+  assert.match(viewTrainer(m), /Participation changed in/);
+  assert.match(viewTrainer(m), /Even equal counts/);
+  since[0].avg = 30;
+  assert.match(viewTrainer(m), /Review declining group scores/);
+  assert.match(viewTrainer(m), /risk owner/);
+  since[0].avg = 70;
   const html = viewTrainer(m);
   assert.match(html, /Snapshot 13 Dec/);
   assert.match(html, /40% <span class="fineprint">\(3 of 3 below\)<\/span><\/td><td>70% <span class="fineprint">\(0 of 3 below\)<\/span><\/td>\s*<td>\+30 pts/);
@@ -210,4 +216,29 @@ test('selected domain shows insufficient data at 19 attempts and an all-clear at
   assert.match(ready, /data-domain="2" aria-pressed="true">[^<]*<br\/>0 need help<\/button>/);
   assert.match(ready, /<aside[^>]*>[\s\S]*?<p>Nobody is below 65% here\.<\/p>/);
   assert.doesNotMatch(ready, /Not enough data to assess this domain/);
+});
+
+test('weekly panel separates participation from paired performance and offers domain practice', () => {
+  const m = model();
+  const t = m.cohort.trainer;
+  const row = (n, attempts, correct) => ({ member_no: n, display_name: n === 4 ? '<Sam>' : 'S'+n, domain: 2, attempts, correct });
+  Object.assign(t, { status: 'ready', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }],
+    selected: 'c1', statsStatus: 'ready', snapStatus: 'off',
+    stats: [1,2,3].map(n => row(n,40,26)).concat(row(4,20,5),row(5,20,20)),
+    week: [1,2,3].map(n => row(n,20,10)).concat(row(4,0,0),row(5,20,20)) });
+  const html = viewTrainer(m);
+  assert.match(html,/4 of 5<\/strong> current students/);
+  assert.match(html,/Check in with 1/);
+  assert.match(html,/&lt;Sam&gt;/);
+  assert.doesNotMatch(html,/<Sam>/);
+  assert.match(html,/1 newly qualified · 1 no longer qualified/);
+  assert.match(html,/80% → 50%/);
+  assert.match(html,/-30 pts/);
+  assert.match(html,/risk owner/);
+  assert.match(html,/exam=cism&amp;domain=2#\/practice/);
+  t.week[0].attempts = 19;
+  assert.doesNotMatch(viewTrainer(m),/Where to reteach|80% → 50%/);
+  t.week = null;
+  assert.match(viewTrainer(m),/Weekly participation unavailable/);
+  assert.match(viewTrainer(m),/cohort-heat/);
 });
