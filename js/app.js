@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
-import { connect, configured, redirectTo, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
+import { connect, configured, redirectTo, exchangeReturn, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
@@ -246,7 +246,7 @@ const account = createAccount({
       // The guest ticked "email me when it launches" before the link was sent: that link is their confirmation.
       if (back.join) queueMicrotask(() => void account.joinWaitlist({ count: false }));
     }
-    if (user) void syncExamChoice(user, token);
+    if (user && !state.recovery) void syncExamChoice(user, token);
   },
   onEntitlements: () => {
     if (!state.pendingResume || currentRoute() !== 'session' || state.session) return;
@@ -1549,8 +1549,8 @@ async function boot() {
   state.savedSession = loadLive();
   // Same sign-in label from the first paint, so the landing isn't redrawn when auth loads.
   state.authEnabled = Boolean(configured(CONFIG));
-  // An emailed link lands on the account page, keeping its ?code= for the auth library.
-  if (AUTH_BACK) history.replaceState(null, '', `${location.pathname}${location.search}#/account`);
+  // Consume the callback once ourselves so the SDK cannot discard the recovery type.
+  if (AUTH_BACK) history.replaceState(null, '', new URL('#/account', AUTH_BACK.clean).toString());
   state.route = currentRoute();
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
@@ -1603,7 +1603,11 @@ async function loadRest() {
       remote = conn;
       // Token-hash links work in any browser; ?code= links only in the one that asked.
       let failure = '';
-      if (AUTH_BACK?.tokenHash) {
+      if (AUTH_BACK?.code) {
+        const result = await exchangeReturn(conn.supabase.auth, AUTH_BACK.code);
+        failure = result.failure;
+        state.recovery = result.recovery;
+      } else if (AUTH_BACK?.tokenHash) {
         const { error } = await conn.supabase.auth.verifyOtp({ token_hash: AUTH_BACK.tokenHash, type: AUTH_BACK.type });
         if (error) failure = error.message;
         else if (AUTH_BACK.type === 'recovery') state.recovery = true;
