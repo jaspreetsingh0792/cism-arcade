@@ -197,12 +197,14 @@ export function createAccount(deps) {
       error = thrown;
     }
     if (!isCurrent(token)) return;
-    state.dailyEmail = error || !Array.isArray(data) ? before : data;
+    const saved = !error && Array.isArray(data) && data.includes(exam()) === on;
+    state.dailyEmail = saved ? data : before;
     const name = deps.examName();
-    state.accountMessage = error
+    state.accountMessage = !saved
       ? 'Could not change the daily email. Try again in a minute.'
       : on ? `Daily ${name} email is on. The first question arrives at 07:00 Amsterdam time.` : `Daily ${name} email is off.`;
     render();
+    return saved;
   }
 
   /** Saves this browser's guest progress to the signed-in account that asked for it, and nowhere else. */

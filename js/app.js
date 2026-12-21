@@ -1,3 +1,4 @@
+import { createDailyOffer } from './daily-offer.js';
 import { CONFIG } from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
@@ -254,6 +255,8 @@ const account = createAccount({
     if (tryResume()) openSession(state.session);
   }
 });
+
+const dailyOffer = createDailyOffer(state, localStorage, account, trackEvent, render);
 
 /** This exam's pass status: guest, loading, error, none, active or dev (see premium.js). */
 function access() {
@@ -551,7 +554,7 @@ function render() {
     body = viewQuestionLoading(state.questionError);
     if (!state.questionError) void fillCurrent();
   } else if (route === 'session' && state.session) {
-    body = viewSession(state.session, Date.now(), state.report);
+    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status());
     void fillCurrent();
   }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
@@ -590,6 +593,7 @@ function render() {
   lastLanding = landing ? html : '';
   const focus = focusKey(root);
   root.innerHTML = html;
+  dailyOffer.observe(root.querySelector('[data-daily-offer]'));
   restoreFocus(root, focus);
   announce(root);
   if (landing) armReveal();
@@ -813,6 +817,7 @@ function remember(attempt, grade) {
   if (state.store === previous) return;
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
+  if (!attempt.skipped) dailyOffer.answered(EXAM.id);
   for (const event of answerMilestones(previous.attempts.filter(mine), attempt)) {
     trackEvent(event, { exam: EXAM.id });
   }
@@ -1305,6 +1310,8 @@ function onClick(event) {
         { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
       ]
     });
+  } else if (act === 'daily-enroll' || act === 'daily-later') {
+    void dailyOffer.act(act);
   } else if (act === 'daily-email') {
     void account.setDailyEmail(button.dataset.on === '1');
   } else if (act === 'report-open') {
