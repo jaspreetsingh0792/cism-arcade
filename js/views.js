@@ -649,7 +649,23 @@ function choiceReason(question, attempt) {
   return reason ? `<p class="explain"><strong>Why ${letter(attempt.choice)} falls short</strong> · ${esc(reason)}</p>` : '';
 }
 
-export function viewSession(session, now, report = null) {
+export function dailyOfferPanel(status, exam) {
+  if (!status) return '';
+  const name = esc(exam.name);
+  if (status === 'saved') return `<p class="panel" role="status">Daily ${name} email is on. You can turn it off in <a href="#/account">Account</a>.</p>`;
+  if (status === 'busy') return '<p class="panel" role="status">Saving your email preference…</p>';
+  return `<aside class="panel daily-offer" data-daily-offer aria-label="Daily practice by email">
+    <h2>One ${name} question each morning?</h2>
+    <p>We’ll send a free question to your sign-in email every day at 07:00 Amsterdam time. Unsubscribe anytime.</p>
+    ${status === 'error' ? '<p role="alert">Couldn’t confirm your subscription. Please try again.</p>' : ''}
+    <div class="daily-offer-actions">
+      <button class="btn" type="button" data-act="daily-enroll">Send me daily questions</button>
+      <button class="btn ghost" type="button" data-act="daily-later">Maybe later</button>
+    </div>
+  </aside>`;
+}
+
+export function viewSession(session, now, report = null, offer = '') {
   if (session.phase === 'summary') return viewSummary(session);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
@@ -731,6 +747,7 @@ export function viewSession(session, now, report = null) {
     </section>` : ''}
     <div class="actions">${actions}</div>
     ${reportPanel(report, question)}
+    ${dailyOfferPanel(offer, EXAM)}
     </div>
     </div>`;
 }

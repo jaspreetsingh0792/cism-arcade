@@ -960,6 +960,9 @@ html.js #app > .crawl { display: none; }
 .report-link:hover { color: var(--ink); }
 .report-form { margin-top: 16px; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface-2); max-width: 520px; }
 .report-title { margin: 0; font-weight: 600; }
+.daily-offer { margin-top: 20px; border-left: 3px solid var(--accent-ink); }
+.daily-offer h2 { font-size: 1.1rem; }
+.daily-offer-actions { display: grid; gap: 8px; margin-top: 14px; }
 .report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .report-done { margin-top: 14px; }
 .confidence-picker { display: grid; gap: 6px; margin-block: 12px; }
