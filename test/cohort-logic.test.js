@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
+import { weeklyProgress, cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
 import { examById } from '../js/domains.js';
 
 const domains = examById('cism').domains;
@@ -106,4 +106,39 @@ test('snapshot values are coerced to numbers, so nothing else reaches the page',
   assert.deepEqual(d1.before, { counted: 4, avg: null, below: 2 });
   assert.equal(compareSnapshot(null, null, domains).length, domains.length);
   assert.equal(compareSnapshot({ domains: 'nope' }, null, domains)[0].before.counted, 0);
+});
+
+test('weekly trends detect turnover even when the qualifying count is unchanged', () => {
+  const prior = [10, 12, 14, 8, 0];
+  const recent = [12, 14, 16, 0, 20];
+  const rows = prior.map((n,i) => row(i+1, 'Sam', 1, (n ? 20 : 0)+(recent[i] ? 20 : 0), n+recent[i]));
+  const week = recent.map((n,i) => row(i+1, 'Sam', n ? 1 : null, n ? 20 : 0, n));
+  const result = weeklyProgress(rows, week, domains);
+  assert.equal(result.active, 4);
+  assert.equal(result.paused.length, 1);
+  assert.deepEqual(result.domains[0], { domain: 1, before: 4, after: 4, joined: 1, lost: 1, paired: 3, from: 60, to: 70, change: 10 });
+  assert.equal(result.domains[1].change, null);
+  week[0].attempts = 19;
+  assert.equal(weeklyProgress(rows, week, domains).domains[0].from, null);
+  assert.equal(weeklyProgress(rows, week, domains).domains[0].to, null);
+});
+
+test('missing or inconsistent windows cannot create inactivity or progress claims', () => {
+  const rows = [row(1, 'S', 1, 21, 14)];
+  for (const bad of [null, [], [row(1,'Other',1,21,14)], [row(1,'S',1,22,14)], [row(1,'S',1,20,10)]]) {
+    assert.equal(weeklyProgress(rows,bad,domains),null);
+  }
+  const none = [row(1,'S',null,0,0)];
+  assert.deepEqual(weeklyProgress(none,none,domains).paused, []);
+});
+
+test('selective attrition cannot inflate the paired change', () => {
+  const rows = [], week = [];
+  for (let i=1;i<=16;i++) {
+    rows.push(row(i,'S'+i,1,i<=10 ? 40 : 20,i<=10 ? 24 : 5));
+    week.push(row(i,'S'+i,i<=10 ? 1 : null,i<=10 ? 20 : 0,i<=10 ? 12 : 0));
+  }
+  const d = weeklyProgress(rows,week,domains).domains[0];
+  assert.equal(d.lost,6);
+  assert.equal(d.change,0);
 });

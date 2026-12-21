@@ -2,7 +2,7 @@
  * Trainer cohorts: the #/trainer tracker, the #/join page and the Account list (supabase/migrations/014_cohorts.sql).
  * Students are never shown to anyone but their trainer, and only as a display name plus accuracy per domain.
  */
-import { cohortTracker, compareSnapshot, DEFAULT_THRESHOLD, MIN_ATTEMPTS, MIN_GROUP, THRESHOLDS } from './cohort-logic.js';
+import { cohortTracker, weeklyProgress, compareSnapshot, DEFAULT_THRESHOLD, MIN_ATTEMPTS, MIN_GROUP, THRESHOLDS } from './cohort-logic.js';
 import { EXAMS, examById } from './domains.js';
 import { esc } from './format.js';
 
@@ -11,7 +11,7 @@ export const CONSENT_LINE = 'Your trainer will see your name and your accuracy p
 export function freshCohortState() {
   return {
     mine: { status: 'idle', rows: [], error: '' },
-    trainer: { status: 'idle', list: [], error: '', selected: '', stats: null, statsStatus: 'idle', threshold: DEFAULT_THRESHOLD, panel: null, copied: false, snapshot: null, since: null, sinceError: false, snapStatus: 'idle', loadId: 0 },
+    trainer: { status: 'idle', list: [], error: '', selected: '', stats: null, week: null, statsStatus: 'idle', threshold: DEFAULT_THRESHOLD, panel: null, copied: false, snapshot: null, since: null, sinceError: false, snapStatus: 'idle', loadId: 0 },
     join: { code: '', status: 'idle', preview: null, error: '', name: '' }
   };
 }
@@ -157,12 +157,14 @@ export function createCohorts(deps) {
     trainer.sinceError = false;
     trainer.snapStatus = 'idle';
     render();
-    const [{ data, error }, snap] = await Promise.all([
+    const [{ data, error }, recent, snap] = await Promise.all([
       supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 14 }),
+      supabase.rpc('cohort_domain_stats', { p_cohort_id: id, p_days: 7 }),
       supabase.from('cohort_snapshots').select('id,taken_at,threshold,min_attempts,domains').eq('cohort_id', id).order('taken_at', { ascending: false }).limit(1)
     ]);
     if (!current()) return;
     const next = slice().trainer;
+    next.week = recent?.error ? null : recent?.data ?? null;
     next.stats = error ? null : data || [];
     next.statsStatus = error ? 'error' : 'ready';
     if (error) next.error = friendly(error);
@@ -396,7 +398,7 @@ function trackerBody(model, t, cohort) {
   const f = tracker.focus;
   const banner = f
     ? `<div class="panel focus-banner" role="status"><strong>${f.below} of ${f.total} students need attention on ${esc(names.get(f.domain))}</strong>
-        <p>Cohort average there is ${f.avg}%.</p></div>`
+        <p>Cohort average there is ${f.avg}% among ${tracker.domains.find(d => d.domain === f.domain).counted} qualifying students.</p></div>`
     : !tracker.domains.some(d => d.counted)
       ? `<div class="panel focus-banner" role="status"><strong>Waiting for practice results</strong>
         <p>Ask students to answer at least ${MIN_ATTEMPTS} questions in one domain within 14 days.</p></div>`
@@ -413,11 +415,51 @@ function trackerBody(model, t, cohort) {
     ${!d.counted ? '<p>Not enough data to assess this domain.</p>' : d.weakest.length ? `<ol>${d.weakest.map((w) => `<li>${esc(w.name)} · ${w.pct}%</li>`).join('')}</ol>` : `<p>Nobody is below ${t.threshold}% here.</p>`}
     <p class="fineprint">${d.counted} of ${tracker.total} students have at least ${MIN_ATTEMPTS} attempts here.</p></aside>`;
   return `<p>${tracker.total} participants · last 14 days · needs attention = below ${t.threshold}% in a domain</p>
-    ${head}${switcher}${banner}${snapshotPanel(t, exam, names)}
+    ${head}${switcher}${banner}${weeklyPanel(t, exam, tracker.total)}${snapshotPanel(t, exam, names)}
     <div class="tracker-results">
     <div class="table-wrap"><table class="cohort-heat"><caption>Accuracy per domain, last 14 days. “—” means fewer than ${MIN_ATTEMPTS} attempts.</caption>
       <thead><tr><th scope="col">Student</th>${header}</tr></thead><tbody>${rows}${avg}</tbody></table></div>
     ${panel}</div>`;
+}
+
+function intervention(exam, domain) {
+  const cue = exam.id === 'cism' ? {
+    1: 'Ask pairs to separate a board decision from a management task. Who owns the decision and why?',
+    2: 'Give pairs a risk scenario. Have them name the risk owner and justify a response before choosing a control.',
+    3: 'Ask teams to connect a control to a business objective and choose a measure of its effectiveness.',
+    4: 'Walk through an incident. Pause before containment and ask what to protect first and whom to notify.'
+  }[domain.id] : '';
+  return `<p><strong>Review ${esc(domain.name)}</strong> · ${cue || 'Have students answer independently, then explain which detail rules out the strongest alternative.'}
+    Try five fresh questions afterwards. Check back once at least ${MIN_GROUP} students have ${MIN_ATTEMPTS} answers each week.
+    <a href="?exam=${esc(exam.id)}&amp;domain=${domain.id}#/practice">Open domain practice</a></p>`;
+}
+
+function weeklyPanel(t, exam, total) {
+  const week = weeklyProgress(t.stats, t.week, exam.domains);
+  if (!week) return '<p class="fineprint">Weekly participation unavailable. Refresh to try again. The 14-day tracker is still available.</p>';
+  const changed = week.domains.filter(g => g.joined || g.lost);
+  const declines = week.domains.filter(g => g.change < 0).sort((a,b) => a.change - b.change);
+  const rows = week.domains.map((g,i) => `<tr>
+    <th scope="row">${esc(exam.domains[i].name)}</th>
+    <td>${g.before} → ${g.after}${g.joined || g.lost ? `<br><span class="fineprint">${g.joined} newly qualified · ${g.lost} no longer qualified</span>` : ''}</td>
+    <td>${g.paired}</td>
+    <td>${g.change == null ? '—' : `${g.from}% → ${g.to}%`}</td>
+    <td>${g.change == null ? '—' : `${g.change > 0 ? '+' : ''}${g.change} pts`}</td></tr>`).join('');
+  return `<div class="panel weekly-progress">
+    <h2>Weekly participation</h2>
+    <p><strong>${week.active} of ${total}</strong> current students answered questions in the last 7 days.</p>
+    ${week.paused.length ? `<details><summary>Check in with ${week.paused.length} · active the previous week, no answers in the last 7 days</summary>
+      <ul>${week.paused.map(name => `<li>${esc(name)}</li>`).join('')}</ul>
+      <p>Ask what got in the way and offer a short practice set.</p></details>` : ''}
+    ${changed.length ? '<p class="participation-note"><strong>Who qualified changed.</strong> Group averages can shift when different students qualify. Compare the same students below.</p>' : ''}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Weekly domain comparison">
+      <table class="cohort-compare"><caption>Previous 7 days → last 7 days. Accuracy compares only current students with at least ${MIN_ATTEMPTS} answers in that domain each week. Scores are hidden when fewer than ${MIN_GROUP} students qualify in both weeks.</caption>
+      <thead><tr><th scope="col">Domain</th><th scope="col">Qualified</th><th scope="col">Both weeks</th><th scope="col">Same students’ accuracy</th><th scope="col">Change</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>
+    ${declines.length ? `<h3>Where to reteach</h3>${declines.map(g => intervention(exam,exam.domains.find(d => d.id === g.domain))).join('')}` : ''}
+    <p class="fineprint">These weeks roll forward daily. Changes in practice scores alone cannot establish what caused them.</p>
+  </div>`;
 }
 
 function shortDate(iso) {
@@ -441,12 +483,17 @@ function snapshotPanel(t, exam, names) {
   let table = '<p class="lede">Loading answers since the snapshot…</p>';
   if (t.sinceError) table = '<p class="toast">Could not load the answers since the snapshot. <button class="btn small ghost" type="button" data-act="cohort-since-retry">Retry</button></p>';
   else if (t.since) {
-    const rows = compareSnapshot(snap, { domains: t.since }, exam.domains).map((r) => `<tr><th scope="row">${esc(names.get(r.domain))}</th>
+    const comparison = compareSnapshot(snap, { domains: t.since }, exam.domains);
+    const rows = comparison.map((r) => `<tr><th scope="row">${esc(names.get(r.domain))}</th>
       <td>${fmt(r.before)}</td><td>${fmt(r.after)}</td>
       <td>${r.change == null ? '—' : `${r.change > 0 ? '+' : ''}${r.change} pts`}</td></tr>`).join('');
-    table = `<div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it, within the last 14 days.</caption>
+    const shifted = comparison.filter(r => r.before.counted !== r.after.counted).map(r => esc(names.get(r.domain)));
+    const declines = comparison.filter(r => r.change < 0);
+    table = `<p class="participation-note">${shifted.length ? `<strong>Participation changed in ${shifted.join(', ')}.</strong> ` : ''}Snapshots compare groups. Even equal counts can include different students. Check weekly participation before interpreting a change.</p>
+      <div class="table-wrap"><table class="cohort-compare"><caption>Group average per domain, and students below ${threshold}% among those with at least ${minAttempts} answers. The snapshot covers the 14 days before it; “since then” counts only answers given after it, within the last 14 days.</caption>
       <thead><tr><th scope="col">Domain</th><th scope="col">Snapshot ${esc(shortDate(snap.taken_at))}</th><th scope="col">Since then</th><th scope="col">Change</th></tr></thead>
-      <tbody>${rows}</tbody></table></div>`;
+      <tbody>${rows}</tbody></table></div>
+      ${declines.length ? `<details><summary>Review declining group scores (${declines.length})</summary><p>First check who qualified and how much practice each period covers.</p>${declines.map(r => intervention(exam,exam.domains.find(d => d.id === r.domain))).join('')}</details>` : ''}`;
   }
   return `<div class="panel cohort-snapshot"><h2>Before and after</h2>${table}${intro}${button}</div>`;
 }
