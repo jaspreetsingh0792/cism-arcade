@@ -8,12 +8,12 @@ import { checkSite } from '../scripts/check-scene-leaks.mjs';
 import { CONFIG } from '../js/config.js';
 import { SCENE_EXAMS } from '../js/scene-exams.js';
 
-const freeSample = { exam:'cism', id:'cism-s-998', free:true, title:'Sample title',
-  brief:'Sample brief', steps:[{goal:'Sample goal',say:'Sample line'}], ask:'Sample prompt', options:[{text:'Sample option',why:'Sample reason'}],
-  lesson:'Sample lesson' };
-const sample = { exam:'cism', id:'cism-s-999', free:false, title:'Example title',
-  brief:'Example brief', steps:[{goal:'Example goal',say:'Example line'}], ask:'Example prompt', options:[{text:'Example option',why:'Example reason'}],
-  lesson:'Example lesson' };
+const story = kind => ({ options:[{at:'legal',text:kind+' option with enough words',why:kind+' reason with enough words'}],
+  game:{intro:[kind+' opening with enough words'],goal:kind+' goal with enough words',
+    people:{legal:{name:'Legal',line:kind+' line with enough words'}},outcomes:{legal:kind+' ending with enough words'},
+    rule:kind+' rule with enough words'} });
+const freeSample = { exam:'cism', id:'cism-s-998', free:true, topic:'Public topic name with many words', title:'Sample title', ...story('Sample') };
+const sample = { exam:'cism', id:'cism-s-999', free:false, topic:'Public topic name with many words', title:'Example title', ...story('Example') };
 
 function fixture(t) {
   const stage = fs.mkdtempSync(path.resolve('.scene-test-'));
@@ -25,7 +25,7 @@ function fixture(t) {
   fs.writeFileSync(path.join(stage,'data/questions.json'),'{"questions":[]}');
   fs.writeFileSync(path.join(stage,'scenes/scene-worlds.js'),'export const worlds = {};');
   fs.writeFileSync(path.join(stage,'scenes/scene-check.js'),
-    'export function validateScenes(rows) { if (!rows[0].title) throw Error(rows[0].ask); }');
+    'export function validateScenes(rows) { if (!rows[0].title) throw Error(rows[0].id); }');
   const write = rows => fs.writeFileSync(path.join(stage,'data/scenes/cism.json'), JSON.stringify(rows));
   write([freeSample, sample]);
   return {stage,site,write};
@@ -50,11 +50,11 @@ test('absent staging blocks publish and sync even before the private release', a
 test('publish guard catches renamed files, embedded private copy (including sample) and validator', {skip:!SCENE_EXAMS.length}, t => {
   const {stage,site} = fixture(t);
   const file = path.join(site,'asset.txt');
-  fs.writeFileSync(file,'Generic pass page');
+  fs.writeFileSync(file,'Generic pass page. Legal. Public topic name with many words');
   checkSite(site,stage);
-  for (const leak of [freeSample.id, freeSample.title, freeSample.brief, freeSample.steps[0].goal, freeSample.steps[0].say, freeSample.options[0].text, freeSample.lesson,
-    JSON.stringify(freeSample), sample.title, sample.brief, sample.steps[0].goal, sample.steps[0].say, sample.options[0].text, sample.lesson,
-    JSON.stringify(sample),fs.readFileSync(path.join(stage,'scenes/scene-check.js'),'utf8')]) {
+  const texts = s => [s.id, s.title, s.options[0].text, s.options[0].why, s.game.intro[0], s.game.goal,
+    s.game.people.legal.line, s.game.outcomes.legal, s.game.rule, JSON.stringify(s)];
+  for (const leak of [...texts(freeSample), ...texts(sample), fs.readFileSync(path.join(stage,'scenes/scene-check.js'),'utf8')]) {
     fs.writeFileSync(file,'before '+leak+' after');
     assert.throws(() => checkSite(site,stage),/Private scene content/);
   }
