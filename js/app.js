@@ -1,5 +1,6 @@
+import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
-import { CONFIG } from './config.js';
+import * as config from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
 import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo, exchangeReturn, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
@@ -37,7 +38,7 @@ import {
 } from './store.js';
 import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
-  shell,
+  shell, sceneRoute, sceneGate,
   viewAccount,
   viewBanks,
   viewDaily,
@@ -54,6 +55,14 @@ import {
   viewSrs,
   viewChooseExam
 } from './views.js';
+
+const { CONFIG = {} } = config;
+
+// Some browsers throw even when reading the storage object.
+let localStorage;
+try { localStorage = window.localStorage; } catch {
+  localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+}
 
 const EXAM_KEY = 'cism.exam';
 let LIVE = 'cism.liveSession';
@@ -191,7 +200,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
+const APP_ROUTES = new Set(['scenes', 'session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 
@@ -263,7 +272,7 @@ const dailyOffer = createDailyOffer(state, localStorage, account, (name, data) =
 
 /** This exam's pass status: guest, loading, error, none, active or dev (see premium.js). */
 function access() {
-  return passStatus(EXAM.id, state.entitlements);
+  return passStatus(EXAM.id, state.entitlements, { storage: localStorage });
 }
 
 /** One restore policy for saved sessions (Resume, #/session, start-up, reload). Identity must be known first. */
@@ -340,10 +349,13 @@ function migrationDelta() {
   return deltaCount(delta) ? delta : null;
 }
 
+function routePath() {
+  return location.hash.replace(/^#\/?/, '').split('?')[0];
+}
+
 function currentRoute() {
-  const raw = (location.hash || '#/').replace(/^#\/?/, '');
-  const name = raw.split('?')[0];
-  return name || 'home';
+  const name = routePath();
+  return sceneRoute(name) !== null ? 'scenes' : name || 'home';
 }
 
 function mockLive() {
@@ -530,10 +542,148 @@ function cohortRoute(route) {
   else if (route === 'account' && state.cohort.mine.status === 'idle') void cohorts.loadMine();
 }
 
+function sceneUrl(path) {
+  const url = new URL(path, import.meta.url);
+  const version = new URL(import.meta.url).searchParams.get('v');
+  if (version) url.searchParams.set('v', version);
+  return url;
+}
+
+let styles, sceneSession, sceneTimer;
+function currentSceneStatus() {
+  return sceneStatus(EXAM.id, access(), state.ready);
+}
+
+function stillAllowed(session) {
+  return session === sceneSession && session.owner === state.entitlements && session.status === currentSceneStatus();
+}
+
+function sceneError(session, error) {
+  if (!stillAllowed(session)) return;
+  if (error.message === 'pass_required' && state.user) {
+    state.entitlements = { status: 'ready', rows: state.entitlements.rows.filter(row =>
+      row.exam !== EXAM.id && row.exam !== 'all'), userId: state.user.id };
+    render();
+  }
+}
+
+// Expiry is local. Recheck early revocation while private material is visible.
+async function recheckScenes() {
+  const session = sceneSession;
+  if (!session) return;
+  if (!stillAllowed(session)) return render();
+  if (session.status !== 'active') return;
+  // Do not defer the expiry timer while the server is slow or unreachable.
+  watchScenePass();
+  if (session.checking) return;
+  session.checking = true;
+  try {
+    const { data, error } = await remote.supabase.rpc('my_entitlements');
+    if (error || !Array.isArray(data)) throw Error();
+    if (stillAllowed(session) && !passStatus(EXAM.id, data, { storage: localStorage }).pass) {
+      sceneError(session, Error('pass_required'));
+    }
+  } catch {
+    if (stillAllowed(session)) void account.loadEntitlements();
+  } finally {
+    session.checking = false;
+  }
+}
+
+function watchScenePass() {
+  clearTimeout(sceneTimer);
+  if (sceneSession?.status !== 'active') return;
+  const expires = Date.parse(access().pass?.expires_at);
+  sceneTimer = setTimeout(recheckScenes, Math.min(60000, Math.max(0, expires - Date.now())));
+}
+
+function loadStyles() {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = sceneUrl('../css/scenes.css');
+  return new Promise((resolve, reject) => {
+    link.onload = resolve;
+    link.onerror = () => { link.remove(); styles = null; reject(); };
+    document.head.append(link);
+  });
+}
+
+async function openScenes(node, id, session) {
+  const current = () => node.isConnected && stillAllowed(session);
+  if (session.status !== 'dev' && !state.ready && !remote?.supabase) {
+    node.textContent = 'Loading scenes…';
+    return;
+  }
+  try {
+    const { rows, scene } = await readScenes(remote?.supabase, EXAM.id, session.status, id);
+    if (!current()) return;
+    if (!rows.length && !id) {
+      if (session.status === 'loading') node.innerHTML = '<p role="status">Checking your exam pass…</p>';
+      else if (session.status === 'error') node.innerHTML = '<p>Couldn’t check your exam pass.</p><button class="btn" type="button" data-act="retry-pass">Try again</button>';
+      else node.textContent = 'No scenes available.';
+      return;
+    }
+    const [player] = await Promise.all([import('./scenes.js'), styles ??= loadStyles()]);
+    if (current()) {
+      session.rows = rows;
+      session.scene = scene || null;
+      session.control = player.mount(node, rows, DOMAINS, scene, trackEvent, { status: session.status, exam: EXAM.id }) || null;
+    }
+  } catch (error) {
+    if (!current()) return;
+    if (error.message === 'pass_required') {
+      sceneError(session, error);
+      if (stillAllowed(session)) {
+        node.innerHTML = `<p>This scene requires an active ${esc(EXAM.name)} exam pass.</p><a class="btn locked" href="#/pass" data-track="paywall-click" data-feature="scenes" data-exam="${EXAM.id}">See the exam pass</a>`;
+      }
+      return;
+    }
+    node.innerHTML = `<p>${error.message === 'rate_limited'
+      ? 'You have opened a lot of scenes in a short time. Wait a minute, then try again.'
+      : 'Scenes aren’t available right now. Please try again.'}</p><button class="btn" type="button" data-act="retry-scenes">Try again</button>`;
+  }
+}
+
+async function practiceLinks(session) {
+  if (session.status !== 'dev' && !state.ready && !remote?.supabase) return;
+  session.rows = [];
+  try {
+    const { rows } = await readScenes(remote?.supabase, EXAM.id, session.status);
+    if (!stillAllowed(session)) return;
+    session.rows = rows;
+    render();
+  } catch (error) {
+    sceneError(session, error);
+  }
+}
+
+// Keep the live player connected while account state and notices change.
+function updateSceneShell(root, html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  for (const selector of ['.top', '#notice', '.app > .banner', '.dialog-back']) {
+    const old = root.querySelector(selector);
+    const next = template.content.querySelector(selector);
+    if (old && next) old.replaceWith(next);
+    else if (old) old.remove();
+    else if (next && selector === '.dialog-back') root.append(next);
+    else if (next) root.querySelector('#main').before(next);
+  }
+}
+
 function render() {
   const root = document.getElementById('app');
   if (!root) return;
-  if (state.loadError) {
+  const scenes = state.route === 'scenes';
+  const id = scenes ? sceneRoute(routePath()) : null;
+  const feedback = state.route === 'session' && state.session?.mode === 'practice' &&
+    state.session.phase === 'feedback' && state.session.selected !== currentQuestion(state.session).answer;
+  const status = scenes || feedback ? currentSceneStatus() : 'hidden';
+  const hasPass = status === 'active' || status === 'dev';
+  const previous = sceneSession;
+  sceneSession = sceneSessionFor(previous, state.entitlements, status, id);
+  if (previous !== sceneSession) watchScenePass();
+  if (!scenes && state.loadError) {
     root.innerHTML = `<div class="app"><h1>The question bank didn’t load.</h1><p>${esc(state.loadError)}</p></div>`;
     return;
   }
@@ -548,16 +698,21 @@ function render() {
       state.route = 'join';
     }
   }
-  const data = model();
+  const data = scenes ? { migration: migrationDelta() } : model();
   const route = state.route;
   cohortRoute(route);
   let body;
   let landing = '';
-  if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
+  if (scenes) body = `${state.session?.mode === 'practice' ? '<a class="btn" href="#/session">Return to practice</a>' : ''}
+    ${sceneSession ? `<div id="scenes" data-id="${esc(id)}">Loading scenes…</div>` :
+      status === 'hidden' ? '<p>Page unavailable.</p>' : `<h1>Workplace scenes</h1>${sceneGate(status)}`}`;
+  else if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
     body = viewQuestionLoading(state.questionError);
     if (!state.questionError) void fillCurrent();
   } else if (route === 'session' && state.session) {
-    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status());
+    if (feedback && sceneSession && !sceneSession.rows) void practiceLinks(sceneSession);
+    const sceneRows = hasPass ? (sceneSession?.rows || []) : (sceneSession?.rows || []).filter(s => s.free === true);
+    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status(), sceneRows);
     void fillCurrent();
   }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
@@ -577,8 +732,11 @@ function render() {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts, state.demoSample);
     landing = CHOOSE ? 'first' : 'again';
   }
-  // Until the bank and sign-in have loaded, only the landing page (which needs neither) is drawn.
-  if (!state.ready && (!landing || route === 'session')) return;
+  // The scene gate renders while sign-in settles.
+  if (!scenes && !state.ready && (!landing || route === 'session')) {
+    root.querySelector('#scenes')?.remove();
+    return;
+  }
   const html = shell({
     route,
     body,
@@ -595,9 +753,18 @@ function render() {
   if (landing && html === lastLanding) return;
   lastLanding = landing ? html : '';
   const focus = focusKey(root);
-  root.innerHTML = html;
+  const active = root.querySelector('#scenes');
+  if (scenes && sceneSession && active?.dataset.id === id &&
+      (previous === sceneSession || sceneSession.control)) {
+    updateSceneShell(root, html);
+    if (previous !== sceneSession) sceneSession.control.setStatus(status, sceneSession.rows);
+  } else {
+    root.innerHTML = html;
+    if (scenes && sceneSession) void openScenes(root.querySelector('#scenes'), id, sceneSession);
+  }
   dailyOffer.observe(root.querySelector('[data-daily-offer]'));
-  restoreFocus(root, focus);
+  if (scenes && state.dialog) root.querySelector('.dialog button')?.focus();
+  else if (!scenes || !active?.contains(document.activeElement)) restoreFocus(root, focus);
   announce(root);
   if (landing) armReveal();
   // Loading the bank after the first tap redraws the landing; keep a sample answer already given.
@@ -1072,6 +1239,12 @@ function onClick(event) {
     }
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
+  } else if (act === 'retry-scenes') {
+    const node = document.getElementById('scenes');
+    if (node && sceneSession) {
+      node.textContent = 'Loading scenes…';
+      void openScenes(node, sceneRoute(routePath()), sceneSession);
+    } else render();
   } else if (act === 'share-score') {
     void shareScore(button);
   } else if (act === 'pick-exam') {
@@ -1104,6 +1277,10 @@ function onClick(event) {
     state.confirmReplace = false;
     render();
   } else if (act === 'start') {
+    if (state.route === 'scenes' && (!state.ready || state.loadError)) {
+      button.textContent = 'Practice unavailable until questions load. Try again';
+      return;
+    }
     const mode = button.dataset.mode || 'practice';
     const topicStart = Boolean(ENTRY_TOPIC) && button.dataset.entryTopic === ENTRY_TOPIC;
     const entryStart = topicStart || (Boolean(ENTRY_DOMAIN) && Number(button.dataset.domain) === ENTRY_DOMAIN);
@@ -1465,6 +1642,7 @@ async function joinByEmail(fields) {
 }
 
 function onKey(event) {
+  if (state.route === 'scenes') return;
   if (event.target.closest('input, textarea, select')) return;
   if (!state.session || state.session.phase !== 'ask') return;
   const index = '1234'.indexOf(event.key);
@@ -1571,6 +1749,13 @@ async function boot() {
   });
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', onHash);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) void recheckScenes();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'cism.premium.dev' && (sceneSession || state.route === 'scenes')) render();
+  });
+  if (state.route === 'scenes') render();
   void loadCounts();
   // The landing needs neither the question bank nor sign-in: load them on the
   // visitor's first interaction (or after 10 s), and at once if they head into
@@ -1648,7 +1833,7 @@ async function loadRest() {
   const route = currentRoute();
   state.ready = true;
   if (route === 'session' && !state.session) tryResume();
-  state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
+  state.route = state.session && route !== 'scenes' ? 'session' : (route === 'session' ? 'practice' : route);
   render();
 }
 

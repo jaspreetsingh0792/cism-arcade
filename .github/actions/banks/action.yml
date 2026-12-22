@@ -1,9 +1,12 @@
 name: Question banks
-description: Copies the private question banks (cism-arcade-banks) into data/, at the paths js/domains.js expects.
+description: Copy question banks and optionally stage pass assets outside the site.
 inputs:
   token:
-    description: Read-only token for jaspreetsingh0792/cism-arcade-banks (the BANKS_REPO_TOKEN secret)
+    description: Read-only banks repository token
     required: true
+  scenes:
+    description: Set to optional for tests or required for deploy
+    default: 'off'
 runs:
   using: composite
   steps:
@@ -14,8 +17,28 @@ runs:
         path: .banks
         persist-credentials: false
     - shell: bash
+      env:
+        SCENE_MODE: ${{ inputs.scenes }}
       run: |
+        set -euo pipefail
+        trap 'rm -rf .banks' EXIT
         mkdir -p data/exams
         cp .banks/data/questions.json data/
         cp .banks/data/exams/*.json data/exams/
+        if [[ "$SCENE_MODE" != off ]]; then
+          if [[ ! -d .banks/scenes && ! -d .banks/data/scenes && "$SCENE_MODE" == optional ]]; then
+            echo 'export const SCENE_EXAMS = [];' > js/scene-exams.js
+          elif [[ ! -d .banks/scenes || ! -d .banks/data/scenes ]]; then
+            echo "::error::Private scene staging is missing or incomplete"
+            exit 1
+          else
+            stage=$(mktemp -d "$RUNNER_TEMP/scenes.XXXXXXXX")
+            mkdir "$stage/data"
+            mv .banks/data/scenes "$stage/data/"
+            mv .banks/scenes "$stage/"
+            cp "$stage"/scenes/{scenes.js,scene-worlds.js} js/
+            cp "$stage/scenes/scenes.css" css/
+            echo "SCENES_ROOT=$stage" >> "$GITHUB_ENV"
+          fi
+        fi
         rm -rf .banks
