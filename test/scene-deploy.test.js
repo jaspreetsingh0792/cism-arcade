@@ -9,10 +9,10 @@ import { CONFIG } from '../js/config.js';
 import { SCENE_EXAMS } from '../js/scene-exams.js';
 
 const freeSample = { exam:'cism', id:'cism-s-998', free:true, title:'Sample title',
-  steps:[{say:'Sample line'}], ask:'Sample prompt', options:[{text:'Sample option',why:'Sample reason'}],
+  brief:'Sample brief', steps:[{goal:'Sample goal',say:'Sample line'}], ask:'Sample prompt', options:[{text:'Sample option',why:'Sample reason'}],
   lesson:'Sample lesson' };
 const sample = { exam:'cism', id:'cism-s-999', free:false, title:'Example title',
-  steps:[{say:'Example line'}], ask:'Example prompt', options:[{text:'Example option',why:'Example reason'}],
+  brief:'Example brief', steps:[{goal:'Example goal',say:'Example line'}], ask:'Example prompt', options:[{text:'Example option',why:'Example reason'}],
   lesson:'Example lesson' };
 
 function fixture(t) {
@@ -52,8 +52,8 @@ test('publish guard catches renamed files, embedded private copy (including samp
   const file = path.join(site,'asset.txt');
   fs.writeFileSync(file,'Generic pass page');
   checkSite(site,stage);
-  for (const leak of [freeSample.id, freeSample.title, freeSample.steps[0].say, freeSample.options[0].text, freeSample.lesson,
-    JSON.stringify(freeSample), sample.title, sample.steps[0].say, sample.options[0].text, sample.lesson,
+  for (const leak of [freeSample.id, freeSample.title, freeSample.brief, freeSample.steps[0].goal, freeSample.steps[0].say, freeSample.options[0].text, freeSample.lesson,
+    JSON.stringify(freeSample), sample.title, sample.brief, sample.steps[0].goal, sample.steps[0].say, sample.options[0].text, sample.lesson,
     JSON.stringify(sample),fs.readFileSync(path.join(stage,'scenes/scene-check.js'),'utf8')]) {
     fs.writeFileSync(file,'before '+leak+' after');
     assert.throws(() => checkSite(site,stage),/Private scene content/);
