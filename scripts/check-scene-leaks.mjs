@@ -9,7 +9,7 @@ export function checkSite(site, stage) {
   if (!fs.existsSync(validator)) throw Error('Missing staged scene validator.');
   const privateText = [fs.readFileSync(validator, 'utf8').trim()];
   for (const s of rows) {
-    privateText.push(s.id, s.title, s.ask, s.lesson, ...s.steps.map(v => v.say),
+    privateText.push(s.id, s.title, s.brief, s.ask, s.lesson, ...s.steps.flatMap(v => [v.goal, v.say]),
       ...s.options.flatMap(o => [o.text, o.why]));
   }
   if (privateText.some(s => !s)) throw Error('Incomplete staged scene text.');
