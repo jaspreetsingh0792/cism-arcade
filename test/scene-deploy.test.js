@@ -11,7 +11,7 @@ import { SCENE_EXAMS } from '../js/scene-exams.js';
 const story = kind => ({ options:[{at:'legal',text:kind+' option with enough words',why:kind+' reason with enough words'}],
   game:{intro:[kind+' opening with enough words'],goal:kind+' goal with enough words',
     people:{legal:{name:'Legal',line:kind+' line with enough words'}},outcomes:{legal:kind+' ending with enough words'},
-    rule:kind+' rule with enough words'} });
+    rule:kind+' “rule” & words <enough>'} });
 const freeSample = { exam:'cism', id:'cism-s-998', free:true, topic:'Public topic name with many words', title:'Sample title', ...story('Sample') };
 const sample = { exam:'cism', id:'cism-s-999', free:false, topic:'Public topic name with many words', title:'Example title', ...story('Example') };
 
@@ -57,6 +57,11 @@ test('publish guard catches renamed files, embedded private copy (including samp
   for (const leak of [...texts(freeSample), ...texts(sample), fs.readFileSync(path.join(stage,'scenes/scene-check.js'),'utf8')]) {
     fs.writeFileSync(file,'before '+leak+' after');
     assert.throws(() => checkSite(site,stage),/Private scene content/);
+  }
+  for (const leak of ['Sample line\n      with enough words', 'Example \\u201crule\\u201d & words <enough>',
+    'Example “rule” &#38; words &#60;enough&#62;', 'Example “rule” &amp; words &lt;enough&gt;']) {
+    fs.writeFileSync(file,leak);
+    assert.throws(() => checkSite(site,stage),/Private scene content/,leak);
   }
   fs.unlinkSync(file);
   fs.mkdirSync(path.join(site,'scenes'));

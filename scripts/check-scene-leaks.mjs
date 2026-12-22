@@ -17,7 +17,11 @@ export function checkSite(site, stage) {
     if (!s.id || !s.title || !found.length) throw Error('Incomplete staged scene text.');
     privateText.push(s.id, s.title, ...found);
   }
-  const patterns = privateText.flatMap(s => [s, JSON.stringify(s).slice(1,-1),
+  // The same words can be wrapped over lines or written with HTML or JS escapes.
+  const flat = s => s.replace(/\s+/g,' ');
+  const patterns = privateText.map(flat).flatMap(s => [s, JSON.stringify(s).slice(1,-1),
+    JSON.stringify(s).slice(1,-1).replace(/[^\x20-\x7e]/g,c => '\\u' + c.charCodeAt(0).toString(16).padStart(4,'0')),
+    s.replace(/[&<>"']/g,c => `&#${c.charCodeAt(0)};`),
     s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')]);
   const needles = [...new Set(patterns)];
   function scan(dir) {
@@ -29,7 +33,7 @@ export function checkSite(site, stage) {
       }
       if (entry.isDirectory()) scan(file);
       else {
-        const text = fs.readFileSync(file, 'utf8');
+        const text = flat(fs.readFileSync(file, 'utf8'));
         if (needles.some(value => text.includes(value))) throw Error('Private scene content in Pages tree.');
       }
     }
