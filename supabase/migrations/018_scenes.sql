@@ -23,6 +23,8 @@ create table if not exists public.scene_hits (
   n integer not null default 0,
   primary key (ip, bucket)
 );
+-- Without this, the clean-up below scans the whole table.
+create index if not exists scene_hits_bucket on public.scene_hits (bucket);
 alter table public.scene_hits enable row level security;
 revoke all on public.scene_hits from public, anon, authenticated;
 
