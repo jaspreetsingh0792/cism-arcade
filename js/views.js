@@ -8,6 +8,33 @@ import { columns, hbars, lineChart } from './charts.js';
 import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
+import { SCENE_EXAMS } from './scene-exams.js';
+
+export function sceneGate(status) {
+  if (status === 'hidden') return '';
+  if (status === 'loading') {
+    return '<p>Try the free sample scene.</p><a class="btn" href="#/scenes">Play the sample scene</a><p class="meta" role="status">Checking your exam pass…</p>';
+  }
+  if (status === 'error') {
+    return '<p>Try the free sample scene.</p><a class="btn" href="#/scenes">Play the sample scene</a><p class="meta">Couldn’t check your exam pass.</p><button class="btn" data-act="retry-pass">Try again</button>';
+  }
+  if (status === 'guest' || status === 'none') {
+    return `<p>Try one free sample scene. The full set requires an active ${esc(EXAM.name)} exam pass.</p>
+      <a class="btn" href="#/scenes">Play the sample scene</a>
+      <a class="btn locked" href="#/pass" data-track="paywall-click" data-feature="scenes" data-exam="${EXAM.id}">See the exam pass</a>`;
+  }
+  return '<a class="btn" href="#/scenes">Play a scene</a>';
+}
+
+export function sceneRoute(path) {
+  if (path === 'scenes') return '';
+  if (!path.startsWith('scenes/')) return null;
+  return /^scenes\/[a-z0-9]+-s-\d{3}$/.test(path) ? path.slice(7) : 'invalid';
+}
+
+export function matchingScene(rows, question, hasPass = true) {
+  return rows.find(s => (hasPass || s.free === true) && s.domain === question.domain && s.topic === question.topic);
+}
 
 const NAV = [
   ['home', 'Home'],
@@ -106,7 +133,7 @@ function quietLink(href, title, meta = '') {
 }
 
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
-  const current = route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
+  const current = route === 'scenes' || route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label, short]) => {
     const href = `#/${id}`;
@@ -514,6 +541,7 @@ export function viewPractice(model) {
       <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>
       <button class="btn primary" type="button" data-act="study-plan">Start my plan</button>
     </div>` : ''}
+    ${SCENE_EXAMS.includes(EXAM.id) ? `<section class="banner"><strong>Workplace scenes</strong>${sceneGate(model.access?.status || 'guest')}</section>` : ''}
     ${examDatePanel(model)}
     <section class="kpis" aria-label="Key metrics">${kpis}</section>
     <section class="section">
@@ -665,11 +693,12 @@ export function dailyOfferPanel(status, exam) {
   </aside>`;
 }
 
-export function viewSession(session, now, report = null, offer = '') {
+export function viewSession(session, now, report = null, offer = '', scenes = []) {
   if (session.phase === 'summary') return viewSummary(session);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
+  const scene = locked && !ok && session.mode === 'practice' && matchingScene(scenes, question);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
     let cls = 'opt';
@@ -738,6 +767,7 @@ export function viewSession(session, now, report = null, offer = '') {
       <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
       ${note ? `<p class="meta"><strong>${note}</strong> · ${ok ? 'Scheduled for another look in 10 minutes.' : 'Revisit this in your study plan.'}</p>` : ''}
       ${reason}
+      ${scene ? `<a class="btn" href="#/scenes/${esc(scene.id)}">Play this topic · ${esc(scene.title)}</a>` : ''}
       <p class="explain">${esc(question.explanation)}</p>
       ${question.hook || question.trap ? `<div class="notes">
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
@@ -1178,6 +1208,9 @@ function expiryTime(iso) {
 
 /** The exam pass page: what is free, what the planned pass adds, its price, and the waitlist. */
 export function viewPass(model) {
+  const hasScenes = SCENE_EXAMS.includes(EXAM.id);
+  const sceneNames = SCENE_EXAMS.map(id => esc(examById(id).name)).join(', ');
+  const sceneLink = hasScenes ? '<a class="btn" href="#/scenes">Play workplace scenes</a>' : '';
   const exam = esc(EXAM.name);
   const access = model.access || (model.pass ? { status: 'active', pass: model.pass } : { status: model.user ? 'none' : 'guest' });
   const notice = `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${esc(EXAM.org)}. ${esc(EXAM.mark)} Readiness figures are study estimates, not a prediction of ${esc(EXAM.scale)}.</p>`;
@@ -1187,7 +1220,7 @@ export function viewPass(model) {
       <h1>${exam} exam pass</h1>
       <p class="pass-active"><span class="badge">✓ Active</span> Your ${exam} exam pass is active until ${expiryTime(access.pass.expires_at)} (your time zone).</p>
       <p class="meta">Full-length mocks, unseen mocks and full analytics are unlocked for ${exam}. Access ends at the time shown.</p>
-      <div class="stack"><a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
+      <div class="stack">${sceneLink}<a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
       ${notice}
     </section>`;
   }
@@ -1195,6 +1228,7 @@ export function viewPass(model) {
     return `
     <section>
       <h1>${exam} exam pass</h1>
+      ${sceneLink}
       <p class="pass-active"><span class="badge">Development override</span> Paid features are unlocked on this computer for testing.</p>
       <p class="meta">This is the localhost-only <code>cism.premium.dev</code> switch, not a purchase. It has no expiry and does nothing on the live site.</p>
       ${notice}
@@ -1254,6 +1288,7 @@ export function viewPass(model) {
             <li>Study plan and daily coverage goals</li>
             <li>Accuracy, answer counts, coverage, streaks and timing</li>
             <li>Accuracy by domain and by topic, and your weakest domain</li>
+            ${SCENE_EXAMS.includes('cism') ? '<li>One sample CISM workplace scene</li>' : ''}
           </ul>
         </div>
         <div class="panel pass-panel">
@@ -1268,6 +1303,7 @@ export function viewPass(model) {
             <li>Readiness score with estimates and labels for each domain</li>
             <li>Accuracy trend, your weakest topics ranked, and most-missed topics</li>
             <li>A personalised focus drill on your weakest areas</li>
+            ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
           ${action}
           <div class="currency-pick">

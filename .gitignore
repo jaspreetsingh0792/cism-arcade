@@ -44,3 +44,11 @@ test-results/
 /.seo-audit/
 /page-lastmod.json
 /about/
+
+# Local-only exam pass assets from the private banks checkout.
+/js/scenes.js
+/js/scene-worlds.js
+/js/scene-check.js
+/css/scenes.css
+/scenes/
+/data/scenes/
