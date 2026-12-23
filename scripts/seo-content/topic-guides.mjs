@@ -4,6 +4,29 @@
  * `label` replaces a bank topic name that means little on its own in the page title and heading.
  */
 export const TOPIC_GUIDES = {
+  'cisa/data-classification': {
+    title: 'Data classification levels: what the auditor checks at each one',
+    intro: [
+      'Classification ties the protection an asset gets to the harm its exposure would cause. Organisations name the levels differently, but four are common. A CISA question usually asks whether the handling matches the label, not what the label is called.'
+    ],
+    table: {
+      head: ['Level', 'Example', 'Handling rule'],
+      rows: [
+        ['Public', 'Published annual report, marketing pages', 'Approved for release. Protect integrity so nobody can alter it.'],
+        ['Internal', 'Staff directory, internal procedures', 'Employees and contractors under agreement only. Not posted outside the organisation.'],
+        ['Confidential', 'Customer contracts, unreleased financial results', 'Need-to-know access, encryption in transit and at rest, access logged.'],
+        ['Restricted', 'Cardholder data, health records, encryption keys', 'Named individuals only, strong authentication, encrypted, approved disposal, reviewed often.']
+      ]
+    },
+    extra: 'The data owner, a business manager accountable for the data, decides the classification and who may access it. The custodian, usually IT, applies the controls the owner requires and does not choose the label. An auditor tests that an owner is named for each data set, that labels follow the policy, and that the controls in place match the label.',
+    example: 'An auditor samples a file share holding customer contracts labelled confidential. Access is open to every employee, and nobody in the business has reviewed it for two years. The finding is not that the label is wrong. The finding is that the controls do not meet the handling rule and that no owner is reviewing access. The recommendation is for the business owner to confirm the label and approve a restricted access list, with IT as custodian applying it.',
+    tips: [
+      'When asked who classifies data, choose the owner. The custodian implements, and security advises on the scheme.',
+      'If data is unlabelled, the first step is to find the owner and classify it. Applying the strictest controls everywhere is rarely the best answer.',
+      'Reclassify when the value or sensitivity changes, for example when results are published or a contract ends. Disposal must also match the level.'
+    ],
+    links: [{ href: 'identity-and-access-management.html', label: 'Identity and access management' }, { href: 'encryption.html', label: 'Encryption' }, { href: 'it-asset-management.html', label: 'IT asset management' }]
+  },
   'csslp/threat-modeling-methodologies': {
     title: 'Which threat modelling method fits which question?',
     intro: [
