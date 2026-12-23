@@ -2,7 +2,6 @@ import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
 import * as config from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
-import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo, exchangeReturn, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
@@ -213,6 +212,15 @@ function persist() {
 }
 
 let returnToPass = false;
+
+// Ad blockers may refuse this file. Never import it statically: that would blank the whole site.
+const visits = import('./visits.js').catch(() => null);
+const startAnalytics = (config) => visits.then((v) => v?.startAnalytics(config));
+const trackView = (exam, route) => visits.then((v) => v?.trackView(exam, route));
+const trackEvent = (name, data) => visits.then((v) => v?.trackEvent(name, data));
+const trackMilestones = (previous, attempt, exam) => visits.then((v) => {
+  for (const event of v?.answerMilestones(previous, attempt) || []) v.trackEvent(event, { exam });
+});
 
 function trackWaitlist(name, data) {
   trackEvent(name, data);
@@ -985,9 +993,7 @@ function remember(attempt, grade) {
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
   if (!attempt.skipped) dailyOffer.answered(EXAM.id);
-  for (const event of answerMilestones(previous.attempts.filter(mine), attempt)) {
-    trackEvent(event, { exam: EXAM.id });
-  }
+  trackMilestones(previous.attempts.filter(mine), attempt, EXAM.id);
   const card = state.store.srs[key];
   cloud(async (supabase, userId) => {
     await pushAttempt(supabase, attempt, userId);
@@ -1187,7 +1193,7 @@ function showDemoAnswer(demo, picked) {
 function onClick(event) {
   const link = event.target.closest('a[href]');
   if (link?.dataset.track && !(mockLive() && !state.dialog)) {
-    // Only fixed attributes from our own markup; umami.js drops anything else.
+    // Only fixed attributes from our own markup; visits.js drops anything else.
     const { exam, feature, source } = link.dataset;
     trackEvent(link.dataset.track, { exam, feature, source });
   }
