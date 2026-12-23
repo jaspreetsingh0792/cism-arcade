@@ -146,9 +146,15 @@ function newMaterial(fresh, attempts, limit) {
   return { items, focus };
 }
 
-export function studyPlan(questions, store, seed, now = Date.now()) {
+/** How many of a session's questions are review; the page uses it too while the slider moves. */
+export function reviewShare(size, review, fresh) {
+  return Math.min(size, review, Math.max(Math.ceil(size / 2), size - fresh));
+}
+
+export function studyPlan(questions, store, seed, now = Date.now(), size = 10) {
   const latest = latestAttemptMap(store.attempts);
   const groups = [[], [], [], [], []];
+  const known = [];
   for (const q of seededShuffle(questions, seed)) {
     const key = `${q.bank}:${q.id}`;
     const a = latest.get(key);
@@ -156,13 +162,20 @@ export function studyPlan(questions, store, seed, now = Date.now()) {
     else if (!a.correct) groups[a.confidence === 'sure' ? 0 : 1].push(q);
     else if (a.confidence === 'guess' && !(store.srs[key]?.due > now)) groups[2].push(q);
     else if (store.srs[key]?.due <= now) groups[3].push(q);
+    else known.push(q);
   }
   const fresh = groups.pop();
   const review = groups.flat();
   // Reserve room for new material when both pools have enough questions.
-  const n = Math.min(review.length, Math.max(5, 10 - fresh.length));
-  const { items, focus } = newMaterial(fresh, store.attempts, 10 - n);
-  return { questions: review.slice(0, n).concat(items), review: n, focus };
+  const n = reviewShare(size, review.length, fresh.length);
+  const { items, focus } = newMaterial(fresh, store.attempts, size - n);
+  // Questions already known fill what is left, so a session can be as long as the bank.
+  return {
+    questions: review.slice(0, n).concat(items, known.slice(0, size - n - items.length)),
+    review: n,
+    focus,
+    pool: { review: review.length, fresh: fresh.length }
+  };
 }
 
 // Count the first actual answer in the selected banks. Skipping a mock item
