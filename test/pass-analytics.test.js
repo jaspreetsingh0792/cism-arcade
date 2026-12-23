@@ -1,7 +1,7 @@
 // Phase 4.1: analytics payloads and the pass events, with a fake Umami. Nothing is sent anywhere.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { eventData, startAnalytics, trackEvent, trackView, viewUrl } from '../js/umami.js';
+import { eventData, startAnalytics, trackEvent, trackView, viewUrl } from '../js/visits.js';
 import { shell, viewMock, viewPractice } from '../js/views.js';
 import { progressSection } from '../js/progress-panel.js';
 import { model } from './helpers/pass-fixture.js';

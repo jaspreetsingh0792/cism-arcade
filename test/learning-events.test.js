@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerMilestones } from '../js/umami.js';
+import { answerMilestones } from '../js/visits.js';
 import { build } from '../scripts/build-pages.mjs';
 
 const first = {at:'2027-01-01T23:59:00'};
