@@ -38,7 +38,7 @@ import {
 } from './store.js';
 import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
-  shell, sceneRoute, sceneGate,
+  shell, sceneRoute, sceneGate, sessionText,
   viewAccount,
   viewBanks,
   viewDaily,
@@ -175,6 +175,9 @@ const state = {
   user: null,
   syncing: false,
   includePrivate: true,
+  /** The next session on the practice page: how many questions, and which domains (none = all). */
+  sessionSize: 10,
+  sessionDomains: [],
   drillDomain: '',
   drillTopic: '',
   hideMigration: false,
@@ -415,15 +418,7 @@ function passModel() {
 function model() {
   const all = catalog(true);
   const active = catalog(state.includePrivate);
-  const seen = new Set(state.store.attempts.filter((attempt) => attempt.bank === EXAM.publicBank).map((attempt) => attempt.questionId));
-  const publicTopics = topicSummary(state.publicQuestions).map((topic) => {
-    const rows = state.publicQuestions.filter((question) => question.topic === topic.topic);
-    return { ...topic, total: rows.length, seen: rows.filter((question) => seen.has(question.id)).length };
-  });
-  const domainCounts = Object.fromEntries(DOMAINS.map((domain) => [domain.id, 0]));
-  for (const question of all) {
-    if (domainCounts[question.domain] != null) domainCounts[question.domain] += 1;
-  }
+  const sessionPool = state.sessionDomains.length ? active.filter((question) => state.sessionDomains.includes(question.domain)) : active;
   let drillPool = active.slice();
   if (state.drillDomain) drillPool = drillPool.filter((question) => String(question.domain) === String(state.drillDomain));
   const drillTopics = topicSummary(drillPool);
@@ -440,19 +435,18 @@ function model() {
       questions: all,
       now: new Date()
     }),
-    publicTopics,
-    domainCounts,
     topics: topicSummary(active),
     questionCount: active.length,
     includePrivate: state.includePrivate,
     missed: notebook.length,
     notebook,
-    plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(active, { ...state.store, attempts }, dayKey(new Date())) : null,
+    plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(sessionPool, { ...state.store, attempts }, dayKey(new Date()), Date.now(), state.sessionSize) : null,
+    sessionDomains: state.sessionDomains,
+    sessionTotal: sessionPool.length,
     examDate,
     goal: examDate && ['practice','exam'].includes(state.route) ? coverageGoal(active, attempts, today, examDate) : null,
     unseen: ['practice', 'exam', 'mock'].includes(state.route) ? unseenPool(active, attempts).length : 0,
     due: srsQueue(all, state.store, Date.now(), 0).length,
-    srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
     daily: readDailyStreak(localStorage, EXAM.id),
     resume: state.savedSession && !state.session ? { label: state.savedSession.label, decision: savedDecision() } : null,
@@ -759,7 +753,10 @@ function render() {
     updateSceneShell(root, html);
     if (previous !== sceneSession) sceneSession.control.setStatus(status, sceneSession.rows);
   } else {
+    // A redraw (sync, size choice) keeps the domains the learner opened.
+    const open = [...root.querySelectorAll('.domain-row[open]')].map((el) => el.id);
     root.innerHTML = html;
+    for (const id of open) root.querySelector(`#${id}`)?.setAttribute('open', '');
     if (scenes && sceneSession) void openScenes(root.querySelector('#scenes'), id, sceneSession);
   }
   dailyOffer.observe(root.querySelector('[data-daily-offer]'));
@@ -1319,7 +1316,7 @@ function onClick(event) {
     const { questions } = model().plan;
     if (!questions.length) return render();
     trackEvent('study-plan-start', { exam: EXAM.id });
-    startSession(createSession({ mode: 'drill', questions, label: 'My study plan' }), 'study-plan');
+    startSession(createSession({ mode: 'practice', questions, label: 'Practice session' }), 'study-plan');
   } else if (act === 'start-mock') {
     // The pass and the pool size are checked here too, in case the page is stale.
     readInclude();
@@ -1531,6 +1528,27 @@ async function signInWith(provider) {
   }
 }
 
+/** A whole number between 1 and what is available; an empty box goes back to 10. */
+function sessionSize(input) {
+  const total = Number(document.getElementById('session-size').dataset.total);
+  return Math.min(total, Math.max(1, Math.round(Number(input.value)) || 10));
+}
+
+/** While the slider moves or a number is typed, only the numbers on the card change. A redraw would drop the drag. */
+function previewSession(input) {
+  if (!input.value) return;
+  const slider = document.getElementById('session-size');
+  const count = document.getElementById('session-count');
+  const size = sessionSize(input);
+  const { total, review, fresh } = slider.dataset;
+  const text = sessionText(size, Number(review), Number(fresh));
+  if (input === slider) count.value = size;
+  else slider.value = size;
+  slider.setAttribute('aria-valuetext', `${size} of ${total} questions`);
+  document.querySelector('[data-act="study-plan"]').textContent = text.start;
+  document.getElementById('session-about').textContent = text.about;
+}
+
 function onChange(event) {
   const target = event.target;
   if (target.dataset?.act === 'cohort-select') {
@@ -1553,7 +1571,17 @@ function onChange(event) {
     render();
     return;
   }
-  if (target.id === 'include-private') {
+  if (target.id === 'session-size' || target.id === 'session-count') {
+    state.sessionSize = sessionSize(target);
+    render();
+  } else if (target.name === 'session-domain') {
+    const id = Number(target.value);
+    if (!id) state.sessionDomains = [];
+    else state.sessionDomains = target.checked ? [...state.sessionDomains, id] : state.sessionDomains.filter((d) => d !== id);
+    // Every domain ticked is the same as "All".
+    if (state.sessionDomains.length === DOMAINS.length) state.sessionDomains = [];
+    render();
+  } else if (target.id === 'include-private') {
     state.includePrivate = target.checked;
     render();
   } else if (target.id === 'drill-domain') {
@@ -1745,6 +1773,7 @@ async function boot() {
   document.addEventListener('submit', onSubmit);
   // Keep a half-typed report when the session redraws (picking an option, sync).
   document.addEventListener('input', (event) => {
+    if (event.target.id === 'session-size' || event.target.id === 'session-count') previewSession(event.target);
     if (state.report && event.target.matches?.('.report-form textarea')) state.report.detail = event.target.value;
   });
   document.addEventListener('keydown', onKey);

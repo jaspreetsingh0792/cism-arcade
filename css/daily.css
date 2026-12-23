@@ -26,8 +26,6 @@ html[data-theme="light"] .daily { --no: #c0264f; }
 .d-stats.small strong { font-size: 1.25rem; }
 .daily button.btn { border: 0; font: inherit; font-weight: 650; cursor: pointer; }
 .daily button.btn.quiet { border: 1px solid var(--line); }
-.d-start { min-height: 52px; padding: 0 26px; font-size: 1.0625rem; box-shadow: 0 8px 24px -10px var(--accent); transition: transform .15s ease, box-shadow .15s ease; }
-.d-start:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px var(--accent); }
 .d-topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 0; }
 .d-topics li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8125rem; font-weight: 600;
   color: var(--ink); background: color-mix(in srgb, var(--t) 16%, transparent); border: 1px solid color-mix(in srgb, var(--t) 40%, transparent); }
@@ -77,7 +75,7 @@ html[data-theme="light"] .daily { --no: #c0264f; }
 .d-plus { position: absolute; right: 16px; top: 10px; font-weight: 800; color: var(--ok); animation: d-float .9s ease-out forwards; pointer-events: none; }
 .d-hint { color: var(--muted); font-size: .875rem; margin: 14px 2px 0; }
 kbd { font: 600 .75rem var(--font); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface-2); }
-.btn kbd { margin-left: 8px; background: rgba(255,255,255,.18); border-color: transparent; color: inherit; }
+.btn kbd { margin-left: 8px; background: transparent; border-color: currentColor; color: inherit; }
 
 .d-feedback { margin-top: 16px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); animation: d-up .35s ease both; }
 .d-feedback.is-ok { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
