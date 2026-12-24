@@ -597,5 +597,79 @@ export const TOPIC_GUIDES = {
       'Single sign-on and provisioning are separate. Disabling sign-in does not always end sessions or API keys in the application.'
     ],
     links: [{ href: 'authentication-and-authorization-models.html', label: 'Access models and phishing-resistant sign-in' }, { href: 'cryptographic-implementation.html', label: 'Cryptographic implementation' }]
+  },
+
+  // Pages that ranked near the top 10 before impressions fell (Search Console, 24 December 2026).
+  'cc/cia-triad': {
+    title: 'How to tell which part of the CIA triad is affected',
+    intro: [
+      'Most CIA triad questions describe an event and ask which goal it broke. Start with what happened to the data or the system, not with who did it or how. If someone saw data they should not have seen, confidentiality failed. If data or a system was changed without approval, integrity failed. If people who needed it could not use it, availability failed.'
+    ],
+    table: {
+      head: ['Goal', 'Typical failures', 'Controls that support it'],
+      rows: [
+        ['Confidentiality', 'Stolen laptop, misdirected email, shoulder surfing', 'Encryption, access control, data classification'],
+        ['Integrity', 'Altered records, a corrupted file, a tampered download', 'Hashing, digital signatures, change control'],
+        ['Availability', 'Power loss, denial of service, failed disk', 'Redundancy, backups, spare capacity']
+      ]
+    },
+    extra: 'One event can break more than one goal. Ransomware that encrypts files stops people using them, so availability is the usual answer. If the attackers also copied the files first, confidentiality is lost too. The three goals can also pull against each other: every extra approval step protects confidentiality but can slow down people who need the data quickly.',
+    example: 'A college publishes exam results on a web portal. On Monday the site is down for three hours, so students cannot see their results: availability. On Tuesday a fault shows some students another person’s results: confidentiality. On Wednesday staff find that a grade was changed from 58 to 85 with no approval on record: integrity. It is the same system and the same data, but each day needs a different control: a second server, a fix to the access check, and an approval step with an audit log.',
+    tips: [
+      'Encryption mainly protects confidentiality. A plain hash can reveal a change, but it does not hide the data.',
+      'Backups restore availability, and they can also bring back a correct copy after data is altered. Read what the question says was lost.',
+      'Authentication and non-repudiation are related ideas, but they are not letters in the triad. Here the A stands for availability.'
+    ],
+    links: [{ href: 'non-repudiation-and-digital-signatures.html', label: 'Non-repudiation and digital signatures' }, { href: 'defense-in-depth-and-layered-security.html', label: 'Defense in depth' }]
+  },
+
+  'cgeit/vendor-selection': {
+    title: 'What a well-governed vendor selection looks like',
+    intro: [
+      'CGEIT looks at vendor selection from the governance side. The question is rarely which product is best. It is whether the enterprise decided what it needed, agreed how to judge the offers, involved the right people and can show why it chose the winner. The order of the steps matters, because criteria written after the proposals arrive can be shaped to fit a favourite.'
+    ],
+    table: {
+      head: ['Step', 'What governance expects', 'Warning sign'],
+      rows: [
+        ['Business case', 'A defined need, an accountable sponsor and a decision to buy rather than build', 'A product was chosen before the need was written down'],
+        ['Requirements and criteria', 'Weighted criteria agreed before proposals are opened', 'Weights change after the scores are known'],
+        ['Request to the market', 'An RFI to learn what exists, an RFP to compare solutions, an RFQ to compare prices for a known specification', 'An RFQ is sent while the solution is still unclear'],
+        ['Due diligence', 'Checks on finances, references, security, compliance and key subcontractors', 'The lowest bidder is accepted without checks'],
+        ['Contract', 'Service levels, audit rights, data ownership and exit terms agreed before signing', 'Exit terms are left for later'],
+        ['Handover to oversight', 'A named owner who tracks performance, risk and benefits', 'Nobody owns the relationship after signature']
+      ]
+    },
+    extra: 'Outsourcing moves the work, not the accountability. The enterprise still answers to its customers and regulators for the outcome, which is why audit rights and exit terms belong in the selection stage, while there is still room to negotiate.',
+    example: 'An insurer weights its criteria before the bids are opened: business fit 40%, risk and compliance 30%, cost 30%. Each is scored out of 10. Vendor A scores 6, 5 and 10, which gives 2.4 + 1.5 + 3.0 = 6.9. Vendor B scores 9, 8 and 6, which gives 3.6 + 2.4 + 1.8 = 7.8. Vendor A is cheaper, but Vendor B is the better match for what the insurer said mattered. Because the weights were approved in advance, the steering committee can defend paying more.',
+    tips: [
+      'If the scenario has no agreed requirements, defining them comes before contacting vendors, issuing an RFP or discussing price.',
+      'When one bid is much cheaper, look for the answer that applies the agreed criteria and assesses the risk, not the one that accepts or rejects it on price alone.',
+      'An evaluator with a personal interest in a bidder should declare it and step back from the scoring.'
+    ],
+    links: [{ href: 'sourcing-strategies.html', label: 'Sourcing strategies' }, { href: 'third-party-and-supplier-oversight-and-performance-monitoring.html', label: 'Supplier oversight and performance' }]
+  },
+
+  'cisa/data-classification': {
+    title: 'How an IS auditor tests data classification',
+    intro: [
+      'Data classification sorts information by how much harm its loss, change or exposure would cause, so that protection matches value. CISA questions ask you to think as the auditor. You do not label the data or choose the controls. You check that a scheme exists, that owners have applied it and that the handling people actually do matches the label.'
+    ],
+    table: {
+      head: ['Role', 'Responsible for', 'What the auditor checks'],
+      rows: [
+        ['Data owner (business)', 'Setting the classification and approving access', 'Owners are named, and their decisions are recorded and reviewed'],
+        ['Data custodian (often IT)', 'Applying the storage, backup and access controls the owner requires', 'Settings match the handling rules for that level'],
+        ['Data user', 'Following the handling rules', 'Samples of real files, emails and shares'],
+        ['IS auditor', 'Independent assurance', 'Findings are based on evidence, and the auditor did not design the scheme']
+      ]
+    },
+    extra: 'An organisation chooses its own levels. A common commercial set is public, internal, confidential and restricted. The number of levels matters less than clear handling rules for each one: who may see it, how it is sent, where it is stored, how long it is kept and how it is destroyed.',
+    example: 'A policy says confidential files must be encrypted when they leave the company. The auditor picks 25 confidential files sent to outside parties last quarter and finds that 6 went out unencrypted. All 25 were labelled correctly, so the scheme and the labels work. The weakness is in handling. The auditor finds out why it happened, for example because the approved transfer tool rejects large files, and reports the exposure, the cause and a recommendation. Reclassifying the files would not fix anything.',
+    tips: [
+      'If there is no inventory of information assets or no named owner, that gap usually comes before any question about labels or tools.',
+      'The owner decides the classification. Answers that give this decision to IT, the custodian or the auditor are usually traps.',
+      'Classification does not set the retention period by itself. Legal, regulatory and business requirements do.'
+    ],
+    links: [{ href: 'information-security-policies.html', label: 'Information security policies' }, { href: 'identity-and-access-management.html', label: 'Identity and access management' }]
   }
 };
