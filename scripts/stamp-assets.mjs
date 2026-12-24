@@ -6,6 +6,7 @@
 // fresh URLs. Run in CI after build-pages.mjs; the repo sources stay unstamped.
 //
 //   node scripts/stamp-assets.mjs [version]   (default: GITHUB_SHA, short)
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,16 @@ export function stampJs(code, version) {
   return code.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"?]+\.js)\2/g, `$1$2$3?v=${version}$2`);
 }
 
+// A scheduled release can change the private player without changing GITHUB_SHA.
+export function assetVersion(commit, stage) {
+  if (!stage) return commit.slice(0, 10);
+  const hash = createHash('sha256').update(commit);
+  for (const file of ['scenes.js', 'scene-worlds.js', 'scenes.css']) {
+    hash.update(file).update(fs.readFileSync(path.join(stage, 'scenes', file)));
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') && entry.name !== '.') continue;
@@ -34,7 +45,8 @@ function walk(dir, out = []) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const version = (process.argv[2] || process.env.GITHUB_SHA || String(Date.now())).slice(0, 10);
+  const version = process.argv[2] ? process.argv[2].slice(0, 10)
+    : assetVersion(process.env.GITHUB_SHA || String(Date.now()), process.env.SCENES_ROOT);
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   let changed = 0;
   for (const file of walk(root)) {

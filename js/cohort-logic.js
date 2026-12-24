@@ -95,3 +95,16 @@ export function compareSnapshot(snapshot, after, domains) {
     return { domain: id, before: b, after: a, change: b.avg == null || a.avg == null ? null : a.avg - b.avg };
   });
 }
+
+/** Weekly RPC returns group totals only. Compare the same rounded values trainers see. */
+export function weeklyProgress(week, domains) {
+  if (!Array.isArray(week?.domains) || week.total < MIN_GROUP) return null;
+  return { ...week, domains: domains.map(({ id }) => {
+    const group = week.domains.find(g => g.domain === id);
+    const { before = 0, after = 0, paired = 0 } = group || {};
+    const show = paired >= MIN_GROUP && Number.isFinite(group.from) && Number.isFinite(group.to);
+    return { domain: id, before, after, paired, joined: after - paired, lost: before - paired,
+      from: show ? group.from : null, to: show ? group.to : null,
+      change: show ? Math.round((group.to - group.from) * 10) / 10 : null };
+  }) };
+}

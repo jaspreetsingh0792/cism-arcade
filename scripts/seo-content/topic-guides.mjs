@@ -623,5 +623,200 @@ export const TOPIC_GUIDES = {
       'Single sign-on and provisioning are separate. Disabling sign-in does not always end sessions or API keys in the application.'
     ],
     links: [{ href: 'authentication-and-authorization-models.html', label: 'Access models and phishing-resistant sign-in' }, { href: 'cryptographic-implementation.html', label: 'Cryptographic implementation' }]
+  },
+
+  // Pages that ranked near the top 10 before impressions fell (Search Console, 24 December 2026).
+  'cc/cia-triad': {
+    title: 'How to tell which part of the CIA triad is affected',
+    intro: [
+      'Most CIA triad questions describe an event and ask which goal it broke. Start with what happened to the data or the system, not with who did it or how. If someone saw data they should not have seen, confidentiality failed. If data or a system was changed without approval, integrity failed. If people who needed it could not use it, availability failed.'
+    ],
+    table: {
+      head: ['Goal', 'Typical failures', 'Controls that support it'],
+      rows: [
+        ['Confidentiality', 'Stolen laptop, misdirected email, shoulder surfing', 'Encryption, access control, data classification'],
+        ['Integrity', 'Altered records, a corrupted file, a tampered download', 'Hashing, digital signatures, change control'],
+        ['Availability', 'Power loss, denial of service, failed disk', 'Redundancy, backups, spare capacity']
+      ]
+    },
+    extra: 'One event can break more than one goal. Ransomware that encrypts files stops people using them, so availability is the usual answer. If the attackers also copied the files first, confidentiality is lost too. The three goals can also pull against each other: every extra approval step protects confidentiality but can slow down people who need the data quickly.',
+    example: 'A college publishes exam results on a web portal. On Monday the site is down for three hours, so students cannot see their results: availability. On Tuesday a fault shows some students another person’s results: confidentiality. On Wednesday staff find that a grade was changed from 58 to 85 with no approval on record: integrity. It is the same system and the same data, but each day needs a different control: a second server, a fix to the access check, and an approval step with an audit log.',
+    tips: [
+      'Encryption mainly protects confidentiality. A plain hash can reveal a change, but it does not hide the data.',
+      'Backups restore availability, and they can also bring back a correct copy after data is altered. Read what the question says was lost.',
+      'Authentication and non-repudiation are related ideas, but they are not letters in the triad. Here the A stands for availability.'
+    ],
+    links: [{ href: 'non-repudiation-and-digital-signatures.html', label: 'Non-repudiation and digital signatures' }, { href: 'defense-in-depth-and-layered-security.html', label: 'Defense in depth' }]
+  },
+
+  'cgeit/vendor-selection': {
+    title: 'What a well-governed vendor selection looks like',
+    intro: [
+      'CGEIT looks at vendor selection from the governance side. The question is rarely which product is best. It is whether the enterprise decided what it needed, agreed how to judge the offers, involved the right people and can show why it chose the winner. The order of the steps matters, because criteria written after the proposals arrive can be shaped to fit a favourite.'
+    ],
+    table: {
+      head: ['Step', 'What governance expects', 'Warning sign'],
+      rows: [
+        ['Business case', 'A defined need, an accountable sponsor and a decision to buy rather than build', 'A product was chosen before the need was written down'],
+        ['Requirements and criteria', 'Weighted criteria agreed before proposals are opened', 'Weights change after the scores are known'],
+        ['Request to the market', 'An RFI to learn what exists, an RFP to compare solutions, an RFQ to compare prices for a known specification', 'An RFQ is sent while the solution is still unclear'],
+        ['Due diligence', 'Checks on finances, references, security, compliance and key subcontractors', 'The lowest bidder is accepted without checks'],
+        ['Contract', 'Service levels, audit rights, data ownership and exit terms agreed before signing', 'Exit terms are left for later'],
+        ['Handover to oversight', 'A named owner who tracks performance, risk and benefits', 'Nobody owns the relationship after signature']
+      ]
+    },
+    extra: 'Outsourcing moves the work, not the accountability. The enterprise still answers to its customers and regulators for the outcome, which is why audit rights and exit terms belong in the selection stage, while there is still room to negotiate.',
+    example: 'An insurer weights its criteria before the bids are opened: business fit 40%, risk and compliance 30%, cost 30%. Each is scored out of 10. Vendor A scores 6, 5 and 10, which gives 2.4 + 1.5 + 3.0 = 6.9. Vendor B scores 9, 8 and 6, which gives 3.6 + 2.4 + 1.8 = 7.8. Vendor A is cheaper, but Vendor B is the better match for what the insurer said mattered. Because the weights were approved in advance, the steering committee can defend paying more.',
+    tips: [
+      'If the scenario has no agreed requirements, defining them comes before contacting vendors, issuing an RFP or discussing price.',
+      'When one bid is much cheaper, look for the answer that applies the agreed criteria and assesses the risk, not the one that accepts or rejects it on price alone.',
+      'An evaluator with a personal interest in a bidder should declare it and step back from the scoring.'
+    ],
+    links: [{ href: 'sourcing-strategies.html', label: 'Sourcing strategies' }, { href: 'third-party-and-supplier-oversight-and-performance-monitoring.html', label: 'Supplier oversight and performance' }]
+  },
+
+  'cisa/data-classification': {
+    title: 'How an IS auditor tests data classification',
+    intro: [
+      'Data classification sorts information by how much harm its loss, change or exposure would cause, so that protection matches value. CISA questions ask you to think as the auditor. You do not label the data or choose the controls. You check that a scheme exists, that owners have applied it and that the handling people actually do matches the label.'
+    ],
+    table: {
+      head: ['Role', 'Responsible for', 'What the auditor checks'],
+      rows: [
+        ['Data owner (business)', 'Setting the classification and approving access', 'Owners are named, and their decisions are recorded and reviewed'],
+        ['Data custodian (often IT)', 'Applying the storage, backup and access controls the owner requires', 'Settings match the handling rules for that level'],
+        ['Data user', 'Following the handling rules', 'Samples of real files, emails and shares'],
+        ['IS auditor', 'Independent assurance', 'Findings are based on evidence, and the auditor did not design the scheme']
+      ]
+    },
+    extra: 'An organisation chooses its own levels. A common commercial set is public, internal, confidential and restricted. The number of levels matters less than clear handling rules for each one: who may see it, how it is sent, where it is stored, how long it is kept and how it is destroyed.',
+    example: 'A policy says confidential files must be encrypted when they leave the company. The auditor picks 25 confidential files sent to outside parties last quarter and finds that 6 went out unencrypted. All 25 were labelled correctly, so the scheme and the labels work. The weakness is in handling. The auditor finds out why it happened, for example because the approved transfer tool rejects large files, and reports the exposure, the cause and a recommendation. Reclassifying the files would not fix anything.',
+    tips: [
+      'If there is no inventory of information assets or no named owner, that gap usually comes before any question about labels or tools.',
+      'The owner decides the classification. Answers that give this decision to IT, the custodian or the auditor are usually traps.',
+      'Classification does not set the retention period by itself. Legal, regulatory and business requirements do.'
+    ],
+    links: [{ href: 'information-security-policies.html', label: 'Information security policies' }, { href: 'identity-and-access-management.html', label: 'Identity and access management' }]
+  },
+
+  'ccsp/cloud-computing-characteristics-and-service-capabilities': {
+    title: 'Telling the cloud characteristics apart',
+    intro: [
+      'NIST SP 800-145 lists five essential characteristics of cloud computing. ISO/IEC cloud vocabulary adds a sixth, multitenancy, and CCSP uses both sources. The names are easy to memorise. The hard part is that one scenario can hint at several of them, so look for the detail the question stresses.'
+    ],
+    table: {
+      head: ['Characteristic', 'What it means', 'Often confused with'],
+      rows: [
+        ['On-demand self-service', 'Customers provision resources without talking to provider staff', 'Rapid elasticity'],
+        ['Broad network access', 'Reached over a network by standard methods from many device types', 'Being open to everyone on the internet'],
+        ['Resource pooling', 'The provider serves many customers from shared capacity and assigns it as needed', 'Multitenancy'],
+        ['Rapid elasticity', 'Capacity grows and shrinks quickly with demand', 'Scalability, which may only mean the ability to grow'],
+        ['Measured service', 'Usage is metered, controlled and reported', 'A fixed monthly fee'],
+        ['Multitenancy', 'Tenants share resources but are isolated from each other', 'Resource pooling']
+      ]
+    },
+    extra: 'A service capability type describes what the customer gets to use: infrastructure (processing, storage and networks), platform (somewhere to deploy and run code) or application (finished software). As you move from infrastructure to application, the provider runs more of the stack. The customer still answers for its data and for who is given access in all three.',
+    example: 'A ticket shop runs 4 servers on a normal day. When a concert goes on sale, the platform adds servers until 40 are running, then removes them an hour later: rapid elasticity. The bill shows the server hours used: measured service. The shop never learns which physical machines it ran on, because they came from capacity shared with other customers: resource pooling. If another customer on the same hardware could read the shop’s orders, that would be a failure of tenant isolation.',
+    tips: [
+      'Automatic shrinking is the best clue for elasticity. Growth alone may only be scalability.',
+      'If the concern is one customer reaching another customer’s data, think about multitenancy and isolation, not pooling.',
+      'Private clouds can have these characteristics too. Sharing hardware with other companies is not required for something to be a cloud.'
+    ],
+    links: [{ href: 'cloud-service-models.html', label: 'Cloud service models' }, { href: 'cloud-deployment-models.html', label: 'Cloud deployment models' }]
+  },
+
+  'csslp/secure-coding-standards-and-guidelines': {
+    title: 'Which secure coding source does which job?',
+    intro: [
+      'Several well-known documents are loosely called secure coding standards, but they do different jobs. Some give rules for writing code, some list common weaknesses and some give requirements you can verify. CSSLP questions often turn on using the right one for the task, and on making a standard something the team can check rather than a document nobody opens.'
+    ],
+    table: {
+      head: ['Source', 'What it is', 'Use it to'],
+      rows: [
+        ['SEI CERT coding standards', 'Rules and recommendations for languages such as C, C++ and Java', 'Set language-specific coding rules'],
+        ['MISRA C and C++', 'Guidelines that restrict risky language features', 'Write safety-critical and embedded software'],
+        ['OWASP ASVS', 'Verifiable security requirements grouped by level', 'Set and test requirements for a web application'],
+        ['OWASP Top 10', 'An awareness list of major web application risks', 'Start training and discussion'],
+        ['CWE', 'A catalogue of weakness types with ID numbers', 'Name and track the root cause of a flaw']
+      ]
+    },
+    extra: 'CWE and CVE are easy to swap. A CWE describes a type of weakness, such as CWE-89 for SQL injection. A CVE identifies one specific vulnerability in a specific product.',
+    example: 'A team’s standard says “handle input safely”. Reviewers disagree about what that means, and injection flaws keep appearing. The team rewrites it as “database queries must use parameters; building a query by joining strings is not allowed”. A static analysis rule now checks it on each merge request, and exceptions need a recorded reason and an expiry date. The new version works better because a person or a tool can decide whether a piece of code meets it.',
+    tips: [
+      'Prefer the answer where a rule is specific, taught to developers and enforced in the build over the one that only publishes a document.',
+      'Validating input checks what comes in. Encoding output makes data safe for the place it is shown. Cross-site scripting mainly calls for output encoding.',
+      'Passing a scan does not prove the code follows the standard. Tools find patterns, while design and business logic flaws still need review.'
+    ],
+    links: [{ href: 'injection-prevention.html', label: 'Injection prevention' }, { href: 'code-review-and-peer-review-practices.html', label: 'Code review practices' }]
+  },
+
+  'cgeit/investment-portfolio-management-and-prioritization': {
+    title: 'How to rank IT investments when the budget runs out',
+    intro: [
+      'Portfolio management asks whether the enterprise is making the right investments as a set. Project management asks whether one piece of work is being delivered well. A project can finish on time and on budget and still be a poor use of money, so CGEIT expects you to judge the whole mix against strategy, value, risk and capacity, and to keep judging it after approval.'
+    ],
+    table: {
+      head: ['Level', 'Main question', 'Typical decision'],
+      rows: [
+        ['Portfolio', 'Are these the right investments together?', 'Fund, delay, rebalance or stop'],
+        ['Programme', 'Will this group of related projects deliver the outcome?', 'Coordinate dependencies and benefits'],
+        ['Project', 'Will this output arrive on time, on budget and to the agreed quality?', 'Manage scope, schedule and cost']
+      ]
+    },
+    extra: 'Not every investment competes on return. Work required by law, or needed to keep critical services running, is usually funded first at the lowest cost that meets the need. The rest is then compared using the same criteria. Spreading funds between running, growing and changing the business also stops one urgent area from taking everything.',
+    example: 'A company has €1.0 million. A new legal reporting duty costs €0.2 million and must be done, which leaves €0.8 million. Three optional projects remain. A costs €0.8 million and is expected to return €1.2 million, B costs €0.5 million and returns €0.9 million, and C costs €0.3 million and returns €0.6 million. A has the largest single return. B and C together cost the same €0.8 million and return €1.5 million. If strategic fit and risk are similar, funding B and C creates more value, which only shows when the options are compared as a set.',
+    tips: [
+      'Money already spent is not a reason to continue. Compare the remaining cost with the remaining benefit.',
+      'When strategy changes, reviewing the portfolio comes before speeding up the projects already in it.',
+      'Business sponsors own the benefits. IT delivers the capability but cannot realise the value alone.'
+    ],
+    links: [{ href: 'stage-gate-reviews-and-investment-funding-decisions.html', label: 'Stage-gate reviews' }, { href: 'business-case-development-and-cost-benefit-analysis.html', label: 'Business cases and cost-benefit analysis' }]
+  },
+
+  'aaia/ai-risk-treatment': {
+    title: 'How an auditor judges the treatment of an AI risk',
+    intro: [
+      'The four treatment options are the same for AI as for any other risk. What changes is how long a decision stays valid. A model’s behaviour can shift when its input data, its users or a supplier’s version changes, so a treatment that was adequate at launch may not be adequate six months later. An auditor therefore checks the decision, the evidence that it works and the trigger for looking again.'
+    ],
+    table: {
+      head: ['Option', 'AI example', 'Evidence to ask for'],
+      rows: [
+        ['Mitigate', 'Human review of high-impact outputs, tighter input limits, drift monitoring', 'Test results, review records, alerts that were acted on'],
+        ['Transfer or share', 'Insurance, or contract terms with a model supplier', 'The signed terms and what they exclude'],
+        ['Avoid', 'Not using AI for this decision, or retiring the model', 'Proof that it is really switched off'],
+        ['Accept', 'Living with rare errors in a low-impact internal tool', 'Approval by an owner with authority, and a review date']
+      ]
+    },
+    extra: 'Transferring risk moves some of the financial loss. It does not move accountability to customers or regulators, and it does not make the model’s output any better.',
+    example: 'A bank uses a model to sort customer complaints. Testing shows it misses 8% of urgent cases, and the approved limit is 2%. The team adds a rule that sends any message mentioning fraud or hardship to a person, and the miss rate falls to 3%. The auditor’s conclusion is not that the control failed or that the risk is closed. Residual risk is lower but still above the limit, so it needs further treatment, or a decision from someone with the authority to approve an exception. The auditor reports the gap and does not accept the risk for management.',
+    tips: [
+      'Compare residual risk, not the original risk, with the appetite or tolerance.',
+      'A human in the loop is only a control if that person has the time, information and authority to overrule the model.',
+      'If the model, its data or its purpose has changed since approval, reassessing the risk usually comes before adding controls.'
+    ],
+    links: [{ href: 'ai-risk-identification-and-assessment-methodologies.html', label: 'Identifying and assessing AI risk' }, { href: 'third-party-and-vendor-ai-risk.html', label: 'Third-party AI risk' }]
+  },
+
+  'cc/backup-types-and-restoration-strategies': {
+    title: 'Full, incremental or differential: what do you restore?',
+    intro: [
+      'Backup questions usually test one trade-off. Copying less each night makes backups quicker and smaller, but it can make the restore longer because more sets are needed. To find the answer, ask what each backup is measured against: the last backup of any kind, or the last full one.'
+    ],
+    table: {
+      head: ['Type', 'What it copies', 'What a restore needs'],
+      rows: [
+        ['Full', 'All selected data', 'The latest full backup'],
+        ['Incremental', 'Changes since the last backup of any type', 'The last full, then every incremental after it, in order'],
+        ['Differential', 'Changes since the last full backup', 'The last full, then the latest differential']
+      ]
+    },
+    extra: 'Two targets shape the schedule. The recovery point objective (RPO) is how much recent data the business can afford to lose, so it sets how often you back up. The recovery time objective (RTO) is how quickly the service must return, so it affects which type you choose and where the copies are kept. A widely used rule of thumb is 3-2-1: three copies, on two kinds of media, with one kept off site.',
+    example: 'A clinic has 500 GB of data and changes a different 10 GB each day. It takes a full backup on Saturday, then a smaller one each night from Sunday. With incrementals, each night copies 10 GB. If the server fails on Friday morning, staff restore the full backup and five incrementals, 550 GB from six sets. With differentials, the nightly copy grows from 10 GB to 50 GB by Thursday, but the restore needs only two sets: the full and Thursday’s differential. The restored data is the same. The clinic is choosing between shorter nights and a simpler recovery.',
+    tips: [
+      'A backup that has never been restored is unproven. Look for the answer that tests recovery.',
+      'Replication and RAID keep a service running, but they copy a deletion or corruption too. They do not replace backups.',
+      'To protect against ransomware, look for a copy that attackers cannot change: offline or immutable.'
+    ],
+    links: [{ href: 'disaster-recovery-strategies-and-site-types.html', label: 'Disaster recovery and site types' }, { href: 'business-impact-analysis.html', label: 'Business impact analysis' }]
   }
 };

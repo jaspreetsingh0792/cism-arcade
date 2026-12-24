@@ -1,6 +1,6 @@
 import { MIN_ANSWERS } from './analytics.js';
 import { CURRENCIES, PASS_MONTHS, passPrice } from './premium.js';
-import { mockAvailability, QUICK_MOCK } from './queue.js';
+import { mockAvailability, QUICK_MOCK, reviewShare } from './queue.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
 import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
@@ -8,6 +8,33 @@ import { columns, hbars, lineChart } from './charts.js';
 import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
+import { SCENE_EXAMS } from './scene-exams.js';
+
+export function sceneGate(status) {
+  if (status === 'hidden') return '';
+  if (status === 'loading') {
+    return '<p>Try the free sample scene.</p><a class="btn" href="#/scenes">Play the sample scene</a><p class="meta" role="status">Checking your exam pass…</p>';
+  }
+  if (status === 'error') {
+    return '<p>Try the free sample scene.</p><a class="btn" href="#/scenes">Play the sample scene</a><p class="meta">Couldn’t check your exam pass.</p><button class="btn" data-act="retry-pass">Try again</button>';
+  }
+  if (status === 'guest' || status === 'none') {
+    return `<p>Try one free sample scene. The full set requires an active ${esc(EXAM.name)} exam pass.</p>
+      <a class="btn" href="#/scenes">Play the sample scene</a>
+      <a class="btn locked" href="#/pass" data-track="paywall-click" data-feature="scenes" data-exam="${EXAM.id}">See the exam pass</a>`;
+  }
+  return '<a class="btn" href="#/scenes">Play a scene</a>';
+}
+
+export function sceneRoute(path) {
+  if (path === 'scenes') return '';
+  if (!path.startsWith('scenes/')) return null;
+  return /^scenes\/[a-z0-9]+-s-\d{3}$/.test(path) ? path.slice(7) : 'invalid';
+}
+
+export function matchingScene(rows, question, hasPass = true) {
+  return rows.find(s => (hasPass || s.free === true) && s.domain === question.domain && s.topic === question.topic);
+}
 
 const NAV = [
   ['home', 'Home'],
@@ -101,12 +128,8 @@ function examPicker(locked) {
   return `<label class="exam-pick"><span class="sr-only">Exam</span><select id="exam-select" ${locked ? 'disabled title="Finish or leave this session to switch exams"' : ''}>${options}</select></label>`;
 }
 
-function quietLink(href, title, meta = '') {
-  return `<a class="row-link" href="${href}"><span>${title}</span>${meta ? `<span class="meta">${meta}</span>` : ''}</a>`;
-}
-
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
-  const current = route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
+  const current = route === 'scenes' || route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label, short]) => {
     const href = `#/${id}`;
@@ -428,119 +451,128 @@ export function resumeBanner(resume) {
   return `<div class="banner"><p>You have an unfinished ${label}.</p><button class="btn small primary" type="button" data-act="resume">Resume</button>${discard}</div>`;
 }
 
-/** Share of the selected questions answered at least once. */
-function coverageOf(byDomain) {
+/** Seen, available and accuracy in one short line. */
+function progressLine(model) {
+  const { overall, byDomain, readiness, streak } = model.stats;
   const seen = byDomain.reduce((sum, d) => sum + (d.seen || 0), 0);
   const available = byDomain.reduce((sum, d) => sum + (d.available || 0), 0);
-  return { seen, available, ratio: available ? seen / available : null };
+  if (!overall.n) return `${available} questions, with an explanation for every answer.`;
+  const parts = [`${seen} of ${available} questions seen`, `${pctLabel(overall.accuracy)} correct`];
+  if (streak.current > 1) parts.push(`${streak.current}-day streak`);
+  if (gate(model) === 'open' && readiness.overall != null) parts.push(`Study readiness ${readiness.overall}`);
+  return `${parts.join(' · ')} <a href="#/dashboard">See your stats</a>`;
 }
 
-/** Practice: the chosen exam's start page (actions, readiness, domains, topics). */
-export function viewPractice(model) {
-  const stats = model.stats;
-  const last = stats.mocks[0];
-  const open = gate(model) === 'open';
-  const cover = coverageOf(stats.byDomain);
-  const kpis = [
-    open
-      ? ['Study readiness', stats.readiness.overall == null ? '—' : String(stats.readiness.overall), stats.readiness.overall == null ? `Answer ${MIN_ANSWERS} different questions per domain` : 'Estimate, not an exam score']
-      : ['Coverage', pctLabel(cover.ratio), cover.available ? `${cover.seen} of ${cover.available} questions seen` : 'No questions yet'],
-    ['Accuracy', pctLabel(stats.overall.accuracy), stats.overall.n ? `${stats.overall.correct} of ${stats.overall.n} correct` : 'No attempts yet'],
-    ['Answered', String(stats.overall.n), `${stats.todayCount} today`],
-    ['Streak', `${stats.streak.current} day${stats.streak.current === 1 ? '' : 's'}`, `Longest ${stats.streak.longest}`],
-    ['Time per question', humanTime(stats.timing.medianMs), `Median · exam pace ${humanTime(SEC_PER_QUESTION * 1000)}`],
-    ['Last mock', last ? `${last.correct}/${last.questionCount}` : '—', last ? `${pctLabel(last.accuracy)} · ${esc((last.finishedAt || '').slice(0, 10))}` : 'No mock yet']
-  ].map(([label, value, sub]) => `<div class="kpi"><span class="kpi-label">${label}</span><b class="kpi-value">${value}</b><span class="kpi-sub">${sub}</span></div>`).join('');
-  const mix = DOMAINS.map((domain) => `<span class="mix-seg" style="${dstyle(domain)};--t:${textOn(domain.color)};--td:${textOn(domain.deep || domain.color)};flex-basis:${domain.weight * 100}%"><span>${Math.round(domain.weight * 100)}%</span></span>`).join('');
-  const mixLabel = DOMAINS.map((domain) => `${domain.short} ${Math.round(domain.weight * 100)}%`).join(', ');
-  const cards = stats.byDomain.map((domain) => {
-    const available = model.domainCounts[domain.id] || 0;
-    const coverage = available ? Math.round(((domain.seen || 0) / available) * 100) : 0;
-    return `<article class="domain-card" style="${dstyle(domain)}">
-      <div class="dc-top">
-        <span class="dc-num">Domain ${domain.id}</span>
-        <span class="dc-weight">${Math.round(domain.weight * 100)}%<small>of the exam</small></span>
+/** What a session of this size holds. app.js calls it again while the slider moves. */
+export function sessionText(size, review, fresh) {
+  const old = reviewShare(size, review, fresh);
+  const added = Math.min(size - old, fresh);
+  const known = size - old - added;
+  const minutes = Math.max(1, Math.round((size * SEC_PER_QUESTION) / 60));
+  const time = minutes < 90 ? `${minutes} minute${minutes === 1 ? '' : 's'}` : `${Math.round(minutes / 30) / 2} hours`;
+  const parts = [[old, 'to review'], [added, 'new'], [known, 'you got right before']].filter(([n]) => n);
+  return {
+    start: `Start ${size} question${size === 1 ? '' : 's'}`,
+    about: `About ${time}: ${parts.length === 1 ? `all ${parts[0][1]}` : parts.map(([n, text]) => `${n} ${text}`).join(', ')}.`
+  };
+}
+
+/** One start button: a session from the chosen domains, as long as the learner likes. */
+function sessionCard(model) {
+  const { sessionTotal: total, sessionDomains: picked } = model;
+  if (!model.questionCount) return '';
+  const size = model.plan.questions.length;
+  const { review, fresh } = model.plan.pool;
+  const text = sessionText(size, review, fresh);
+  // A banner above already offers the main action (resume, or a domain or topic link).
+  const busy = model.resume?.decision === 'resume' || model.entryDomain || model.entryTopic;
+  const chip = (id, value, name, on, off = false) => `<label class="chip"><input type="checkbox" name="session-domain" id="${id}" value="${value}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''}/><span>${esc(name)}</span></label>`;
+  const counts = new Map();
+  for (const topic of model.topics) counts.set(topic.domain, (counts.get(topic.domain) || 0) + topic.n);
+  // The slider moves in fives; its end may pass the total, and the count box then shows the total.
+  const step = total > 10 ? 5 : 1;
+  return `<section class="panel session-card" aria-labelledby="session-title">
+      <h2 id="session-title">Today’s session</h2>
+      <fieldset class="chips"><legend>Domains</legend><div>
+        ${chip('session-domain-all', '', 'All', !picked.length)}
+        ${DOMAINS.map((d) => chip(`session-domain-${d.id}`, d.id, d.short, picked.includes(d.id), !counts.get(d.id))).join('')}
+      </div></fieldset>
+      <div class="amount">
+        <label for="session-count">Questions</label>
+        <input type="number" id="session-count" inputmode="numeric" min="1" max="${total}" value="${size}"/>
+        <input type="range" id="session-size" aria-label="Number of questions" min="${step}" max="${Math.ceil(total / step) * step}" step="${step}" value="${size}" data-total="${total}" data-review="${review}" data-fresh="${fresh}" aria-valuetext="${size} of ${total} questions"/>
+        <span class="meta">${total} available</span>
       </div>
-      <h3>${esc(domain.name)}</h3>
-      <dl class="dc-stats">
-        <div><dt>Accuracy</dt><dd>${pctLabel(domain.accuracy)}</dd></div>
-        ${open
-          ? `<div><dt>Estimate</dt><dd>${domain.estimate == null ? '—' : domain.estimate}</dd></div>`
-          : `<div><dt>Coverage</dt><dd>${available ? `${coverage}%` : '—'}</dd></div>`}
-        <div><dt>Attempts</dt><dd>${domain.n}</dd></div>
-      </dl>
-      <div class="dc-cover">
-        <span class="meta">${available ? `${domain.seen || 0} of ${available} questions seen` : 'No questions yet — import a bank you have the rights to use'}</span>
-        <span class="meter" aria-hidden="true"><i style="width:${coverage}%"></i></span>
+      <div class="session-go">
+        <button class="${busy ? 'btn' : 'btn primary'}" type="button" data-act="study-plan">${text.start}</button>
+        <p class="meta" id="session-about">${text.about}</p>
       </div>
-      <button class="btn small" type="button" data-act="start" data-mode="drill" data-domain="${domain.id}" ${available ? '' : 'disabled'}>Drill ${esc(domain.short)}</button>
-    </article>`;
+    </section>`;
+}
+
+/** Practise by topic: one closed row per domain, its topics inside. */
+function domainRows(model) {
+  const known = new Set(DOMAINS.map((domain) => domain.id));
+  const groups = model.stats.byDomain.map((domain) => ({ ...domain, topics: model.topics.filter((t) => t.domain === domain.id) }));
+  const other = model.topics.filter((t) => !known.has(t.domain));
+  if (other.length) groups.push({ id: 'other', name: 'Other topics', topics: other });
+  return groups.map((group) => {
+    const total = group.topics.reduce((sum, t) => sum + t.n, 0);
+    const isDomain = known.has(group.id);
+    const seen = group.seen || 0;
+    const facts = !total ? 'No questions yet' : !isDomain ? `${total} questions` :
+      `${seen} of ${group.available} seen${group.n ? ` · ${pctLabel(group.accuracy)} correct` : ''}`;
+    const topics = group.topics.map((topic) => `
+        <div class="list-row">
+          <strong class="list-main">${esc(topic.topic)}</strong>
+          <div class="row">
+            ${topic.n > 10 ? `<button class="btn small ghost" type="button" data-act="start" data-mode="practice" data-topic="${esc(topic.topic)}" aria-label="All ${topic.n} questions: ${esc(topic.topic)}">All ${topic.n}</button>` : ''}
+            <button class="btn small" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}" aria-label="Practise ${Math.min(10, topic.n)}: ${esc(topic.topic)}">Practise ${Math.min(10, topic.n)}</button>
+          </div>
+        </div>`).join('');
+    return `<details class="domain-row" id="domain-${group.id}" ${isDomain ? `style="${dstyle(group)}"` : ''}>
+      <summary>
+        <span class="domain-name">${isDomain ? `${group.id}. ` : ''}${esc(group.name)}</span>
+        <span class="meta">${isDomain ? `${Math.round(group.weight * 100)}% of the exam · ` : ''}${facts}</span>
+        ${isDomain ? `<span class="meter" aria-hidden="true"><i style="width:${group.available ? Math.round((seen / group.available) * 100) : 0}%"></i></span>` : ''}
+      </summary>
+      ${isDomain && total ? `<div class="list-row"><strong class="list-main">All topics, mixed</strong><button class="btn small" type="button" data-act="start" data-mode="drill" data-domain="${group.id}" aria-label="Practise ${Math.min(10, total)}: ${esc(group.name)}">Practise ${Math.min(10, total)}</button></div>` : ''}
+      ${topics || '<p class="meta">Import a bank you have the rights to use to add questions here. <a href="#/banks">Import a bank</a></p>'}
+    </details>`;
   }).join('');
-  const topicRows = model.topics.map((topic) => `
-    <div class="list-row">
-      <div class="list-main">
-        <strong>${esc(topic.topic)}</strong>
-        <span class="meta">${topic.n} · ${esc(domainById(topic.domain)?.short || 'Untagged')}</span>
-      </div>
-      <div class="row">
-        <button class="btn small" type="button" data-act="start" data-mode="drill" data-topic="${esc(topic.topic)}">Drill 10</button>
-        <button class="btn small ghost" type="button" data-act="start" data-mode="practice" data-topic="${esc(topic.topic)}">All</button>
-      </div>
-    </div>`).join('');
-  const builtIn = new Map();
-  for (const topic of model.publicTopics) builtIn.set(topic.domain, (builtIn.get(topic.domain) || 0) + topic.total);
-  const missing = DOMAINS.filter((domain) => !builtIn.get(domain.id)).map((domain) => domain.id);
-  const bankLine = !model.publicCount
-    ? `There are no built-in ${EXAM.name} questions yet. Import a bank you have the rights to use, and it stays private to you.`
-    : `The built-in bank has ${model.publicCount} original questions${missing.length ? `. Domain${missing.length === 1 ? '' : 's'} ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} yours to add, privately, if you have the rights` : ''}.`;
+}
+
+/** Practice: one session to start, a few other ways to study, then topics by domain. */
+export function viewPractice(model) {
+  const other = (href, title, text) => `<a class="row-link" href="${href}"><span>${title}</span><span class="meta">${text}</span></a>`;
+  const scenes = SCENE_EXAMS.includes(EXAM.id)
+    ? other('#/scenes', 'Workplace scenes', gate(model) === 'open' ? 'Play a short decision game' : 'A short decision game, one free') : '';
   return `
-    <section class="home-head">
-      <div>
-        <h1>${esc(EXAM.name)} practice</h1>
-        <p class="lede">${esc(EXAM.title)}: original questions, instant explanations, and a record of every attempt. ${bankLine}</p>
-        <label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks <span class="meta">(${model.questionCount} questions available)</span></label>
-      </div>
-      <div class="home-actions">
-        <button class="btn primary" type="button" data-act="start" data-mode="practice">Start practice</button>
-        <a class="btn" href="#/mock">Mock exam</a>
-        <a class="btn" href="daily/${EXAM.id}/">Today’s ${DAILY_COUNT}</a>
-        <a class="btn ghost" href="#/home">Switch certification</a>
-      </div>
+    <section class="practice-head">
+      <h1>${esc(EXAM.name)} practice</h1>
+      <p class="lede">${progressLine(model)}</p>
     </section>
     ${resumeBanner(model.resume)}
     ${entryBanner(model.entryDomain, { confirming: Boolean(model.replace), resume: model.replace, topic: model.entryTopic })}
     ${model.questionCount ? '' : `<div class="banner"><p>No ${EXAM.name} questions to practise yet. Import a bank of original questions you have the rights to use.</p><a class="btn small primary" href="#/banks">Import a bank</a></div>`}
-    ${model.plan?.questions.length ? `<div class="banner">
-      <p><strong>Your study plan</strong><br>${model.plan.review} to revisit · ${model.plan.questions.length - model.plan.review} new. ${model.plan.review ? 'Review misses, guesses and due cards first. ' : ''}${model.plan.focus ? esc(model.plan.focus) + '.' : ''}</p>
-      <button class="btn primary" type="button" data-act="study-plan">Start my plan</button>
-    </div>` : ''}
+    ${sessionCard(model)}
     ${examDatePanel(model)}
-    <section class="kpis" aria-label="Key metrics">${kpis}</section>
-    <section class="section">
-      <div class="head-row"><h2>Exam domains</h2><span class="meta">Share of the ${EXAM.name} exam · ${esc(EXAM.outlineNote)}</span></div>
-      <div class="mix" role="img" aria-label="Exam mix: ${mixLabel}">${mix}</div>
-      <div class="domain-cards">${cards}</div>
-      ${passNote(model, 'Readiness estimates for each domain come with the exam pass.', 'practice-domains')}
+    <section class="section" aria-labelledby="other-ways">
+      <h2 id="other-ways">Other ways to study</h2>
+      <div class="ways">
+        <button class="row-link" type="button" data-act="scroll" data-to="topics"><span>Practise by topic</span><span class="meta">Pick a domain or topic</span></button>
+        ${other('#/mock', 'Mock exam', `Timed, ${QUICK_MOCK} questions or more`)}
+        ${other('#/review', 'Review mistakes', model.missed ? `${model.missed} to revisit` : 'None to revisit')}
+        ${scenes}
+      </div>
+      <p class="meta more-ways">Also: <a href="daily/${EXAM.id}/">Daily quiz</a>${model.daily?.streak ? ` (${model.daily.streak}-day streak)` : ''} · <a href="#/srs">Spaced repetition</a></p>
     </section>
-    <div class="section split-2">
-      <section class="panel">
-        <h2>Keep going</h2>
-        <div class="menu">
-          ${quietLink('#/mock', 'Timed mock exam', `${pace()} a question`)}
-          ${quietLink('#/review', 'Mistake notebook', String(model.missed))}
-          ${quietLink('#/srs', 'Spaced repetition', `${model.srsReady} ready`)}
-          ${quietLink('#/daily', 'Quick practice', 'five from your banks')}
-          ${quietLink('#/drill', 'Filter a drill by domain')}
-          ${quietLink('#/dashboard', 'Full stats', 'topics, time, mistakes')}
-          ${gate(model) === 'locked' ? `<a class="row-link" href="#/pass" data-track="pass-discovery" data-source="practice" data-exam="${EXAM.id}"><span>${esc(EXAM.name)} exam pass</span><span class="meta">full mocks and readiness, coming soon</span></a>` : ''}
-        </div>
-        ${model.daily ? `<p class="meta">Published daily quiz: ${model.daily.streak} day streak · ${model.daily.points} pts · ${model.daily.completed} days logged here.</p>` : ''}
-      </section>
-      <section class="panel">
-        <div class="head-row"><h2>By topic</h2><span class="meta">10-question drill or the whole topic</span></div>
-        <div class="list">${topicRows || '<p class="meta">No topics yet.</p>'}</div>
-      </section>
-    </div>`;
+    <section class="section" id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Practise by topic</h2>
+      ${domainRows(model)}
+      ${model.banks?.length ? `<label class="check"><input type="checkbox" id="include-private" ${model.includePrivate ? 'checked' : ''}/> Include my private banks</label>` : ''}
+      ${passNote(model, 'Full-length mocks and readiness estimates come with the exam pass.', 'practice')}
+    </section>`;
 }
 
 export function viewMock(model) {
@@ -649,11 +681,28 @@ function choiceReason(question, attempt) {
   return reason ? `<p class="explain"><strong>Why ${letter(attempt.choice)} falls short</strong> · ${esc(reason)}</p>` : '';
 }
 
-export function viewSession(session, now, report = null) {
+export function dailyOfferPanel(status, exam) {
+  if (!status) return '';
+  const name = esc(exam.name);
+  if (status === 'saved') return `<p class="panel" role="status">Daily ${name} email is on. You can turn it off in <a href="#/account">Account</a>.</p>`;
+  if (status === 'busy') return '<p class="panel" role="status">Saving your email preference…</p>';
+  return `<aside class="panel daily-offer" data-daily-offer aria-label="Daily practice by email">
+    <h2>One ${name} question each morning?</h2>
+    <p>We’ll send a free question to your sign-in email every day at 07:00 Amsterdam time. Unsubscribe anytime.</p>
+    ${status === 'error' ? '<p role="alert">Couldn’t confirm your subscription. Please try again.</p>' : ''}
+    <div class="daily-offer-actions">
+      <button class="btn" type="button" data-act="daily-enroll">Send me daily questions</button>
+      <button class="btn ghost" type="button" data-act="daily-later">Maybe later</button>
+    </div>
+  </aside>`;
+}
+
+export function viewSession(session, now, report = null, offer = '', scenes = []) {
   if (session.phase === 'summary') return viewSummary(session);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
+  const scene = locked && !ok && session.mode === 'practice' && matchingScene(scenes, question);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
     let cls = 'opt';
@@ -722,6 +771,7 @@ export function viewSession(session, now, report = null) {
       <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
       ${note ? `<p class="meta"><strong>${note}</strong> · ${ok ? 'Scheduled for another look in 10 minutes.' : 'Revisit this in your study plan.'}</p>` : ''}
       ${reason}
+      ${scene ? `<a class="btn" href="#/scenes/${esc(scene.id)}">Play this topic · ${esc(scene.title)}</a>` : ''}
       <p class="explain">${esc(question.explanation)}</p>
       ${question.hook || question.trap ? `<div class="notes">
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
@@ -731,6 +781,7 @@ export function viewSession(session, now, report = null) {
     </section>` : ''}
     <div class="actions">${actions}</div>
     ${reportPanel(report, question)}
+    ${dailyOfferPanel(offer, EXAM)}
     </div>
     </div>`;
 }
@@ -1161,6 +1212,9 @@ function expiryTime(iso) {
 
 /** The exam pass page: what is free, what the planned pass adds, its price, and the waitlist. */
 export function viewPass(model) {
+  const hasScenes = SCENE_EXAMS.includes(EXAM.id);
+  const sceneNames = SCENE_EXAMS.map(id => esc(examById(id).name)).join(', ');
+  const sceneLink = hasScenes ? '<a class="btn" href="#/scenes">Play workplace scenes</a>' : '';
   const exam = esc(EXAM.name);
   const access = model.access || (model.pass ? { status: 'active', pass: model.pass } : { status: model.user ? 'none' : 'guest' });
   const notice = `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${esc(EXAM.org)}. ${esc(EXAM.mark)} Readiness figures are study estimates, not a prediction of ${esc(EXAM.scale)}.</p>`;
@@ -1170,7 +1224,7 @@ export function viewPass(model) {
       <h1>${exam} exam pass</h1>
       <p class="pass-active"><span class="badge">✓ Active</span> Your ${exam} exam pass is active until ${expiryTime(access.pass.expires_at)} (your time zone).</p>
       <p class="meta">Full-length mocks, unseen mocks and full analytics are unlocked for ${exam}. Access ends at the time shown.</p>
-      <div class="stack"><a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
+      <div class="stack">${sceneLink}<a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
       ${notice}
     </section>`;
   }
@@ -1178,6 +1232,7 @@ export function viewPass(model) {
     return `
     <section>
       <h1>${exam} exam pass</h1>
+      ${sceneLink}
       <p class="pass-active"><span class="badge">Development override</span> Paid features are unlocked on this computer for testing.</p>
       <p class="meta">This is the localhost-only <code>cism.premium.dev</code> switch, not a purchase. It has no expiry and does nothing on the live site.</p>
       ${notice}
@@ -1237,6 +1292,7 @@ export function viewPass(model) {
             <li>Study plan and daily coverage goals</li>
             <li>Accuracy, answer counts, coverage, streaks and timing</li>
             <li>Accuracy by domain and by topic, and your weakest domain</li>
+            ${SCENE_EXAMS.includes('cism') ? '<li>One sample CISM workplace scene</li>' : ''}
           </ul>
         </div>
         <div class="panel pass-panel">
@@ -1251,6 +1307,7 @@ export function viewPass(model) {
             <li>Readiness score with estimates and labels for each domain</li>
             <li>Accuracy trend, your weakest topics ranked, and most-missed topics</li>
             <li>A personalised focus drill on your weakest areas</li>
+            ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
           ${action}
           <div class="currency-pick">

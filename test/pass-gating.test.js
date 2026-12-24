@@ -17,23 +17,17 @@ test('fixture is big enough for every paid metric', () => {
   assert.ok(free.progress.focusCount > 0, 'focus drill has questions');
 });
 
-test('free Practice hides readiness and domain estimates but keeps basic stats', () => {
+test('free Practice hides readiness and links to the pass', () => {
   const html = viewPractice({ ...free, route: 'practice' });
   assert.doesNotMatch(html, /Study readiness/);
-  assert.doesNotMatch(html, /<dt>Estimate<\/dt>/);
-  assert.doesNotMatch(html, />Readiness</);
-  for (const label of ['Accuracy', 'Answered', 'Streak', 'Time per question', 'Last mock', 'Coverage']) {
-    assert.match(html, new RegExp(`kpi-label">${label}<`), label);
-  }
-  assert.match(html, /<dt>Accuracy<\/dt>/);
+  assert.match(html, /32 of 48 questions seen · \d+% correct/);
+  assert.match(html, /href="#\/dashboard"/, 'full stats are one tap away');
   assert.match(html, /href="#\/pass"/, 'pass discovery link');
 });
 
-test('paid Practice shows the readiness score and domain estimates', () => {
+test('paid Practice shows the readiness score and no upsell', () => {
   const html = viewPractice({ ...paid, route: 'practice' });
-  assert.match(html, /kpi-label">Study readiness</);
-  assert.match(html, new RegExp(`kpi-value">${paid.stats.readiness.overall}<`));
-  assert.match(html, /<dt>Estimate<\/dt>/);
+  assert.match(html, new RegExp(`Study readiness ${paid.stats.readiness.overall}`));
   assert.doesNotMatch(html, /href="#\/pass"/);
 });
 

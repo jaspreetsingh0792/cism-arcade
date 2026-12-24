@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
+import { weeklyProgress, cellLevel, cohortTracker, compareSnapshot, MIN_ATTEMPTS, MIN_GROUP } from '../js/cohort-logic.js';
 import { examById } from '../js/domains.js';
 
 const domains = examById('cism').domains;
@@ -106,4 +106,17 @@ test('snapshot values are coerced to numbers, so nothing else reaches the page',
   assert.deepEqual(d1.before, { counted: 4, avg: null, below: 2 });
   assert.equal(compareSnapshot(null, null, domains).length, domains.length);
   assert.equal(compareSnapshot({ domains: 'nope' }, null, domains)[0].before.counted, 0);
+});
+
+test('weekly totals detect turnover and changes match displayed values', () => {
+  const group = {domain:1, before:4, after:4, paired:3, from:60, to:70.1};
+  const week = {total:5, active:4, paused:1, domains:[group]};
+  const result = weeklyProgress(week, domains);
+  assert.deepEqual(result.domains[0], {...group, joined:1, lost:1, change:10.1});
+  assert.equal(result.domains[1].change, null);
+  assert.equal(weeklyProgress({...week,domains:[{...group,to:Infinity}]},domains).domains[0].change,null);
+  group.paired = 2;
+  const hidden = weeklyProgress(week, domains).domains[0];
+  assert.deepEqual([hidden.from, hidden.to, hidden.change], [null,null,null]);
+  for (const bad of [null, [], {...week,total:2}]) assert.equal(weeklyProgress(bad,domains),null);
 });
