@@ -32,6 +32,22 @@ test('the sitemap has unique URLs and a lastmod on every one', () => {
   }
 });
 
+test('the CISSP and CISM hubs carry a free study plan with internal links and the disclaimer', () => {
+  const files = build();
+  for (const id of ['cissp', 'cism']) {
+    const html = files.get(`${id}/index.html`);
+    const plan = html.slice(html.indexOf('id="study-plan"'));
+    assert.ok(plan.includes(`Free ${id.toUpperCase()} study plan`), id);
+    const list = plan.split('<ol class="study-plan">')[1].split('</ol>')[0];
+    assert.equal((list.match(/<li>/g) || []).length, 5, id);
+    for (const link of [`../daily/${id}/`, `?exam=${id}#/practice`, `?exam=${id}#/srs`, `?exam=${id}#/mock`]) {
+      assert.ok(plan.includes(link), `${id} ${link}`);
+    }
+    assert.match(plan, /not affiliated with or endorsed by/, id);
+    assert.doesNotMatch(plan, /pass rate|guarantee/i, id);
+  }
+});
+
 test('topic pages link to related topics, breadcrumbs and BreadcrumbList JSON-LD', () => {
   const files = build();
   const page = files.get('cism/culture.html');

@@ -1057,6 +1057,30 @@ function deeper(q, prefix) {
 const sourcesList = () => `<ul class="sources">${CISM.SOURCES.map((s) => `<li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>`;
 const reviewedLine = () => `<p class="reviewed">Exam facts last checked against ISACA’s pages on <time datetime="${CISM.REVIEWED}">${CISM.REVIEWED_LABEL}</time>. Applies to the CISM exam outline in use from ${CISM.EXAM_FACTS.outlineDate}.</p>`;
 
+/**
+ * A short study path on the CISSP and CISM hubs, built only from features the site already has.
+ * `topicLinks` is already-escaped anchor HTML; `guideHtml` is optional trusted HTML appended to step 3.
+ */
+export function freeStudyPlan(exam, { topicLinks = '', guideHtml = '' } = {}) {
+  const e = encodeURIComponent(exam.id);
+  const where = { exam: exam.id, page: 'hub', cta: 'study-plan' };
+  return `<h2 id="study-plan">Free ${esc(exam.name)} study plan</h2>
+      <p>A simple path through the free tools on this site. Adjust the pace to your own exam date.</p>
+      <ol class="study-plan">
+        <li><strong>Start with today’s quiz.</strong> Answer the <a href="../daily/${e}/" ${track('seo-daily-click', where)}>daily 10-question quiz</a> and read every explanation, including those for options you rejected.</li>
+        <li><strong>Practise one domain at a time.</strong> Pick the domain you know least from the list on this page and open <a href="../?exam=${e}#/practice" ${track('seo-practice-click', where)}>domain practice</a>.</li>
+        <li><strong>Read a topic page when you miss a concept.</strong> ${topicLinks ? `Good places to begin: ${topicLinks}.` : 'Each domain above lists its topic pages.'}${guideHtml}</li>
+        <li><strong>Retry misses with spaced repetition.</strong> Questions you get wrong come back through <a href="../?exam=${e}#/srs" ${track('seo-practice-click', where)}>spaced repetition</a> and the mistake notebook.</li>
+        <li><strong>Check progress with a timed mock.</strong> After each week, take the <a href="../?exam=${e}#/mock" ${track('seo-mock-click', where)}>free 25-question mock</a> and choose the next domain to work on.</li>
+      </ol>
+      <p>This is a self-study routine, not official training, and a practice score does not predict your exam result. SecurityCertPrep is unofficial and not affiliated with or endorsed by ${esc(exam.org)}.</p>
+      `;
+}
+
+const topTopicLinks = (groups) => groups.filter((g) => !g.redirectTo && !g.noindex)
+  .sort((a, b) => b.items.length - a.items.length).slice(0, 3)
+  .map((g) => `<a href="${g.slug}.html">${esc(g.topic)}</a>`).join(', ');
+
 export function cismLanding(exam, questions, groups, pub) {
   const count = questions.length;
   const counts = new Map(exam.domains.map((d) => [d.id, questions.filter((q) => q.domain === d.id).length]));
@@ -1105,7 +1129,7 @@ export function cismLanding(exam, questions, groups, pub) {
           <li>Independent and unofficial</li>
         </ul>
       </section>
-      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#study-plan">Free study plan</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
 
       <h2 id="samples">Ten CISM sample questions with explanations</h2>
       <p>Pick an answer in your head, then open it. Each explanation shows why the other options lose and which management principle the question tests.</p>
@@ -1140,6 +1164,7 @@ export function cismLanding(exam, questions, groups, pub) {
         <li><strong>Start without signing up.</strong> Open the practice app, pick a domain and answer. Your progress stays in this browser.</li>
       </ul>
 
+      ${freeStudyPlan(exam, { topicLinks: topTopicLinks(groups), guideHtml: ' The <a href="guides/30-day-study-plan.html">30-day study plan</a> shows one way to pace it.' })}
       <h2 id="free">What is free and what is planned</h2>
       <p>Free: every practice question with its explanation, the daily quiz, 25-question quick mocks, the mistake notebook and spaced repetition. Planned for an optional paid exam pass: full-length 150-question mocks, unseen-question mocks and readiness analytics. The exam pass is not on sale yet.</p>
 
@@ -1470,6 +1495,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <ul class="domains">
         ${domainRows}
       </ul>
+      ${exam.id === 'cissp' ? freeStudyPlan(exam, { topicLinks: topTopicLinks(groups) }) : ''}
     </main>`;
     const pub = publicSamples(exam, groups);
     if (exam.id === 'cism') {
