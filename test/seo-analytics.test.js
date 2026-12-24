@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build, track } from '../scripts/build-pages.mjs';
-import { startAnalytics, trackEvent, trackView, viewUrl } from '../js/umami.js';
+import { startAnalytics, trackEvent, trackView, viewUrl } from '../js/visits.js';
 
 const files = build({ previous: null, today: '2026-12-16' });
 const htmlFiles = [...files].filter(([name]) => name.endsWith('.html'));
@@ -43,7 +43,7 @@ test('static pages load Umami once, limited to the production domain', () => {
   }
 });
 
-// A fake page for js/umami.js, as in pass-analytics.test.js.
+// A fake page for js/visits.js, as in pass-analytics.test.js.
 const sent = [];
 let script = null;
 globalThis.window = {};

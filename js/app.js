@@ -1,7 +1,7 @@
+import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
-import { CONFIG } from './config.js';
+import * as config from './config.js';
 import { cardLines, shareWithCard } from './score-card.js';
-import { answerMilestones, startAnalytics, trackEvent, trackView } from './umami.js';
 import { connect, configured, redirectTo, exchangeReturn, authReturn, authReturnMessage, takeWaitlistReturn } from './auth.js';
 import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
@@ -37,7 +37,7 @@ import {
 } from './store.js';
 import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
-  shell,
+  shell, sceneRoute, sceneGate, sessionText,
   viewAccount,
   viewBanks,
   viewDaily,
@@ -54,6 +54,14 @@ import {
   viewSrs,
   viewChooseExam
 } from './views.js';
+
+const { CONFIG = {} } = config;
+
+// Some browsers throw even when reading the storage object.
+let localStorage;
+try { localStorage = window.localStorage; } catch {
+  localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+}
 
 const EXAM_KEY = 'cism.exam';
 let LIVE = 'cism.liveSession';
@@ -166,6 +174,9 @@ const state = {
   user: null,
   syncing: false,
   includePrivate: true,
+  /** The next session on the practice page: how many questions, and which domains (none = all). */
+  sessionSize: 10,
+  sessionDomains: [],
   drillDomain: '',
   drillTopic: '',
   hideMigration: false,
@@ -191,7 +202,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
+const APP_ROUTES = new Set(['scenes', 'session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 
@@ -201,6 +212,15 @@ function persist() {
 }
 
 let returnToPass = false;
+
+// Ad blockers may refuse this file. Never import it statically: that would blank the whole site.
+const visits = import('./visits.js').catch(() => null);
+const startAnalytics = (config) => visits.then((v) => v?.startAnalytics(config));
+const trackView = (exam, route) => visits.then((v) => v?.trackView(exam, route));
+const trackEvent = (name, data) => visits.then((v) => v?.trackEvent(name, data));
+const trackMilestones = (previous, attempt, exam) => visits.then((v) => {
+  for (const event of v?.answerMilestones(previous, attempt) || []) v.trackEvent(event, { exam });
+});
 
 function trackWaitlist(name, data) {
   trackEvent(name, data);
@@ -263,7 +283,7 @@ const dailyOffer = createDailyOffer(state, localStorage, account, (name, data) =
 
 /** This exam's pass status: guest, loading, error, none, active or dev (see premium.js). */
 function access() {
-  return passStatus(EXAM.id, state.entitlements);
+  return passStatus(EXAM.id, state.entitlements, { storage: localStorage });
 }
 
 /** One restore policy for saved sessions (Resume, #/session, start-up, reload). Identity must be known first. */
@@ -340,10 +360,13 @@ function migrationDelta() {
   return deltaCount(delta) ? delta : null;
 }
 
+function routePath() {
+  return location.hash.replace(/^#\/?/, '').split('?')[0];
+}
+
 function currentRoute() {
-  const raw = (location.hash || '#/').replace(/^#\/?/, '');
-  const name = raw.split('?')[0];
-  return name || 'home';
+  const name = routePath();
+  return sceneRoute(name) !== null ? 'scenes' : name || 'home';
 }
 
 function mockLive() {
@@ -403,15 +426,7 @@ function passModel() {
 function model() {
   const all = catalog(true);
   const active = catalog(state.includePrivate);
-  const seen = new Set(state.store.attempts.filter((attempt) => attempt.bank === EXAM.publicBank).map((attempt) => attempt.questionId));
-  const publicTopics = topicSummary(state.publicQuestions).map((topic) => {
-    const rows = state.publicQuestions.filter((question) => question.topic === topic.topic);
-    return { ...topic, total: rows.length, seen: rows.filter((question) => seen.has(question.id)).length };
-  });
-  const domainCounts = Object.fromEntries(DOMAINS.map((domain) => [domain.id, 0]));
-  for (const question of all) {
-    if (domainCounts[question.domain] != null) domainCounts[question.domain] += 1;
-  }
+  const sessionPool = state.sessionDomains.length ? active.filter((question) => state.sessionDomains.includes(question.domain)) : active;
   let drillPool = active.slice();
   if (state.drillDomain) drillPool = drillPool.filter((question) => String(question.domain) === String(state.drillDomain));
   const drillTopics = topicSummary(drillPool);
@@ -428,19 +443,18 @@ function model() {
       questions: all,
       now: new Date()
     }),
-    publicTopics,
-    domainCounts,
     topics: topicSummary(active),
     questionCount: active.length,
     includePrivate: state.includePrivate,
     missed: notebook.length,
     notebook,
-    plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(active, { ...state.store, attempts }, dayKey(new Date())) : null,
+    plan: state.route === 'practice' || state.route === 'exam' ? studyPlan(sessionPool, { ...state.store, attempts }, dayKey(new Date()), Date.now(), state.sessionSize) : null,
+    sessionDomains: state.sessionDomains,
+    sessionTotal: sessionPool.length,
     examDate,
     goal: examDate && ['practice','exam'].includes(state.route) ? coverageGoal(active, attempts, today, examDate) : null,
     unseen: ['practice', 'exam', 'mock'].includes(state.route) ? unseenPool(active, attempts).length : 0,
     due: srsQueue(all, state.store, Date.now(), 0).length,
-    srsReady: srsQueue(all, state.store, Date.now(), 10).length,
     ready: srsQueue(all, state.store, Date.now(), 10).length,
     daily: readDailyStreak(localStorage, EXAM.id),
     resume: state.savedSession && !state.session ? { label: state.savedSession.label, decision: savedDecision() } : null,
@@ -530,10 +544,148 @@ function cohortRoute(route) {
   else if (route === 'account' && state.cohort.mine.status === 'idle') void cohorts.loadMine();
 }
 
+function sceneUrl(path) {
+  const url = new URL(path, import.meta.url);
+  const version = new URL(import.meta.url).searchParams.get('v');
+  if (version) url.searchParams.set('v', version);
+  return url;
+}
+
+let styles, sceneSession, sceneTimer;
+function currentSceneStatus() {
+  return sceneStatus(EXAM.id, access(), state.ready);
+}
+
+function stillAllowed(session) {
+  return session === sceneSession && session.owner === state.entitlements && session.status === currentSceneStatus();
+}
+
+function sceneError(session, error) {
+  if (!stillAllowed(session)) return;
+  if (error.message === 'pass_required' && state.user) {
+    state.entitlements = { status: 'ready', rows: state.entitlements.rows.filter(row =>
+      row.exam !== EXAM.id && row.exam !== 'all'), userId: state.user.id };
+    render();
+  }
+}
+
+// Expiry is local. Recheck early revocation while private material is visible.
+async function recheckScenes() {
+  const session = sceneSession;
+  if (!session) return;
+  if (!stillAllowed(session)) return render();
+  if (session.status !== 'active') return;
+  // Do not defer the expiry timer while the server is slow or unreachable.
+  watchScenePass();
+  if (session.checking) return;
+  session.checking = true;
+  try {
+    const { data, error } = await remote.supabase.rpc('my_entitlements');
+    if (error || !Array.isArray(data)) throw Error();
+    if (stillAllowed(session) && !passStatus(EXAM.id, data, { storage: localStorage }).pass) {
+      sceneError(session, Error('pass_required'));
+    }
+  } catch {
+    if (stillAllowed(session)) void account.loadEntitlements();
+  } finally {
+    session.checking = false;
+  }
+}
+
+function watchScenePass() {
+  clearTimeout(sceneTimer);
+  if (sceneSession?.status !== 'active') return;
+  const expires = Date.parse(access().pass?.expires_at);
+  sceneTimer = setTimeout(recheckScenes, Math.min(60000, Math.max(0, expires - Date.now())));
+}
+
+function loadStyles() {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = sceneUrl('../css/scenes.css');
+  return new Promise((resolve, reject) => {
+    link.onload = resolve;
+    link.onerror = () => { link.remove(); styles = null; reject(); };
+    document.head.append(link);
+  });
+}
+
+async function openScenes(node, id, session) {
+  const current = () => node.isConnected && stillAllowed(session);
+  if (session.status !== 'dev' && !state.ready && !remote?.supabase) {
+    node.textContent = 'Loading scenes…';
+    return;
+  }
+  try {
+    const { rows, scene } = await readScenes(remote?.supabase, EXAM.id, session.status, id);
+    if (!current()) return;
+    if (!rows.length && !id) {
+      if (session.status === 'loading') node.innerHTML = '<p role="status">Checking your exam pass…</p>';
+      else if (session.status === 'error') node.innerHTML = '<p>Couldn’t check your exam pass.</p><button class="btn" type="button" data-act="retry-pass">Try again</button>';
+      else node.textContent = 'No scenes available.';
+      return;
+    }
+    const [player] = await Promise.all([import('./scenes.js'), styles ??= loadStyles()]);
+    if (current()) {
+      session.rows = rows;
+      session.scene = scene || null;
+      session.control = player.mount(node, rows, DOMAINS, scene, trackEvent, { status: session.status, exam: EXAM.id }) || null;
+    }
+  } catch (error) {
+    if (!current()) return;
+    if (error.message === 'pass_required') {
+      sceneError(session, error);
+      if (stillAllowed(session)) {
+        node.innerHTML = `<p>This scene requires an active ${esc(EXAM.name)} exam pass.</p><a class="btn locked" href="#/pass" data-track="paywall-click" data-feature="scenes" data-exam="${EXAM.id}">See the exam pass</a>`;
+      }
+      return;
+    }
+    node.innerHTML = `<p>${error.message === 'rate_limited'
+      ? 'You have opened a lot of scenes in a short time. Wait a minute, then try again.'
+      : 'Scenes aren’t available right now. Please try again.'}</p><button class="btn" type="button" data-act="retry-scenes">Try again</button>`;
+  }
+}
+
+async function practiceLinks(session) {
+  if (session.status !== 'dev' && !state.ready && !remote?.supabase) return;
+  session.rows = [];
+  try {
+    const { rows } = await readScenes(remote?.supabase, EXAM.id, session.status);
+    if (!stillAllowed(session)) return;
+    session.rows = rows;
+    render();
+  } catch (error) {
+    sceneError(session, error);
+  }
+}
+
+// Keep the live player connected while account state and notices change.
+function updateSceneShell(root, html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  for (const selector of ['.top', '#notice', '.app > .banner', '.dialog-back']) {
+    const old = root.querySelector(selector);
+    const next = template.content.querySelector(selector);
+    if (old && next) old.replaceWith(next);
+    else if (old) old.remove();
+    else if (next && selector === '.dialog-back') root.append(next);
+    else if (next) root.querySelector('#main').before(next);
+  }
+}
+
 function render() {
   const root = document.getElementById('app');
   if (!root) return;
-  if (state.loadError) {
+  const scenes = state.route === 'scenes';
+  const id = scenes ? sceneRoute(routePath()) : null;
+  const feedback = state.route === 'session' && state.session?.mode === 'practice' &&
+    state.session.phase === 'feedback' && state.session.selected !== currentQuestion(state.session).answer;
+  const status = scenes || feedback ? currentSceneStatus() : 'hidden';
+  const hasPass = status === 'active' || status === 'dev';
+  const previous = sceneSession;
+  sceneSession = sceneSessionFor(previous, state.entitlements, status, id);
+  if (previous !== sceneSession) watchScenePass();
+  if (!scenes && state.loadError) {
     root.innerHTML = `<div class="app"><h1>The question bank didn’t load.</h1><p>${esc(state.loadError)}</p></div>`;
     return;
   }
@@ -548,16 +700,21 @@ function render() {
       state.route = 'join';
     }
   }
-  const data = model();
+  const data = scenes ? { migration: migrationDelta() } : model();
   const route = state.route;
   cohortRoute(route);
   let body;
   let landing = '';
-  if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
+  if (scenes) body = `${state.session?.mode === 'practice' ? '<a class="btn" href="#/session">Return to practice</a>' : ''}
+    ${sceneSession ? `<div id="scenes" data-id="${esc(id)}">Loading scenes…</div>` :
+      status === 'hidden' ? '<p>Page unavailable.</p>' : `<h1>Workplace scenes</h1>${sceneGate(status)}`}`;
+  else if (route === 'session' && state.session && needsBody(currentQuestion(state.session))) {
     body = viewQuestionLoading(state.questionError);
     if (!state.questionError) void fillCurrent();
   } else if (route === 'session' && state.session) {
-    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status());
+    if (feedback && sceneSession && !sceneSession.rows) void practiceLinks(sceneSession);
+    const sceneRows = hasPass ? (sceneSession?.rows || []) : (sceneSession?.rows || []).filter(s => s.free === true);
+    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status(), sceneRows);
     void fillCurrent();
   }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
@@ -577,8 +734,11 @@ function render() {
     body = viewChooseExam(EXAM.id, CHOOSE, state.examCounts, state.demoSample);
     landing = CHOOSE ? 'first' : 'again';
   }
-  // Until the bank and sign-in have loaded, only the landing page (which needs neither) is drawn.
-  if (!state.ready && (!landing || route === 'session')) return;
+  // The scene gate renders while sign-in settles.
+  if (!scenes && !state.ready && (!landing || route === 'session')) {
+    root.querySelector('#scenes')?.remove();
+    return;
+  }
   const html = shell({
     route,
     body,
@@ -595,9 +755,21 @@ function render() {
   if (landing && html === lastLanding) return;
   lastLanding = landing ? html : '';
   const focus = focusKey(root);
-  root.innerHTML = html;
+  const active = root.querySelector('#scenes');
+  if (scenes && sceneSession && active?.dataset.id === id &&
+      (previous === sceneSession || sceneSession.control)) {
+    updateSceneShell(root, html);
+    if (previous !== sceneSession) sceneSession.control.setStatus(status, sceneSession.rows);
+  } else {
+    // A redraw (sync, size choice) keeps the domains the learner opened.
+    const open = [...root.querySelectorAll('.domain-row[open]')].map((el) => el.id);
+    root.innerHTML = html;
+    for (const id of open) root.querySelector(`#${id}`)?.setAttribute('open', '');
+    if (scenes && sceneSession) void openScenes(root.querySelector('#scenes'), id, sceneSession);
+  }
   dailyOffer.observe(root.querySelector('[data-daily-offer]'));
-  restoreFocus(root, focus);
+  if (scenes && state.dialog) root.querySelector('.dialog button')?.focus();
+  else if (!scenes || !active?.contains(document.activeElement)) restoreFocus(root, focus);
   announce(root);
   if (landing) armReveal();
   // Loading the bank after the first tap redraws the landing; keep a sample answer already given.
@@ -821,9 +993,7 @@ function remember(attempt, grade) {
   state.store = scheduleAttempt(state.store, attempt, grade);
   persist();
   if (!attempt.skipped) dailyOffer.answered(EXAM.id);
-  for (const event of answerMilestones(previous.attempts.filter(mine), attempt)) {
-    trackEvent(event, { exam: EXAM.id });
-  }
+  trackMilestones(previous.attempts.filter(mine), attempt, EXAM.id);
   const card = state.store.srs[key];
   cloud(async (supabase, userId) => {
     await pushAttempt(supabase, attempt, userId);
@@ -1023,7 +1193,7 @@ function showDemoAnswer(demo, picked) {
 function onClick(event) {
   const link = event.target.closest('a[href]');
   if (link?.dataset.track && !(mockLive() && !state.dialog)) {
-    // Only fixed attributes from our own markup; umami.js drops anything else.
+    // Only fixed attributes from our own markup; visits.js drops anything else.
     const { exam, feature, source } = link.dataset;
     trackEvent(link.dataset.track, { exam, feature, source });
   }
@@ -1072,6 +1242,12 @@ function onClick(event) {
     }
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
+  } else if (act === 'retry-scenes') {
+    const node = document.getElementById('scenes');
+    if (node && sceneSession) {
+      node.textContent = 'Loading scenes…';
+      void openScenes(node, sceneRoute(routePath()), sceneSession);
+    } else render();
   } else if (act === 'share-score') {
     void shareScore(button);
   } else if (act === 'pick-exam') {
@@ -1104,6 +1280,10 @@ function onClick(event) {
     state.confirmReplace = false;
     render();
   } else if (act === 'start') {
+    if (state.route === 'scenes' && (!state.ready || state.loadError)) {
+      button.textContent = 'Practice unavailable until questions load. Try again';
+      return;
+    }
     const mode = button.dataset.mode || 'practice';
     const topicStart = Boolean(ENTRY_TOPIC) && button.dataset.entryTopic === ENTRY_TOPIC;
     const entryStart = topicStart || (Boolean(ENTRY_DOMAIN) && Number(button.dataset.domain) === ENTRY_DOMAIN);
@@ -1142,7 +1322,7 @@ function onClick(event) {
     const { questions } = model().plan;
     if (!questions.length) return render();
     trackEvent('study-plan-start', { exam: EXAM.id });
-    startSession(createSession({ mode: 'drill', questions, label: 'My study plan' }), 'study-plan');
+    startSession(createSession({ mode: 'practice', questions, label: 'Practice session' }), 'study-plan');
   } else if (act === 'start-mock') {
     // The pass and the pool size are checked here too, in case the page is stale.
     readInclude();
@@ -1354,6 +1534,27 @@ async function signInWith(provider) {
   }
 }
 
+/** A whole number between 1 and what is available; an empty box goes back to 10. */
+function sessionSize(input) {
+  const total = Number(document.getElementById('session-size').dataset.total);
+  return Math.min(total, Math.max(1, Math.round(Number(input.value)) || 10));
+}
+
+/** While the slider moves or a number is typed, only the numbers on the card change. A redraw would drop the drag. */
+function previewSession(input) {
+  if (!input.value) return;
+  const slider = document.getElementById('session-size');
+  const count = document.getElementById('session-count');
+  const size = sessionSize(input);
+  const { total, review, fresh } = slider.dataset;
+  const text = sessionText(size, Number(review), Number(fresh));
+  if (input === slider) count.value = size;
+  else slider.value = size;
+  slider.setAttribute('aria-valuetext', `${size} of ${total} questions`);
+  document.querySelector('[data-act="study-plan"]').textContent = text.start;
+  document.getElementById('session-about').textContent = text.about;
+}
+
 function onChange(event) {
   const target = event.target;
   if (target.dataset?.act === 'cohort-select') {
@@ -1376,7 +1577,17 @@ function onChange(event) {
     render();
     return;
   }
-  if (target.id === 'include-private') {
+  if (target.id === 'session-size' || target.id === 'session-count') {
+    state.sessionSize = sessionSize(target);
+    render();
+  } else if (target.name === 'session-domain') {
+    const id = Number(target.value);
+    if (!id) state.sessionDomains = [];
+    else state.sessionDomains = target.checked ? [...state.sessionDomains, id] : state.sessionDomains.filter((d) => d !== id);
+    // Every domain ticked is the same as "All".
+    if (state.sessionDomains.length === DOMAINS.length) state.sessionDomains = [];
+    render();
+  } else if (target.id === 'include-private') {
     state.includePrivate = target.checked;
     render();
   } else if (target.id === 'drill-domain') {
@@ -1465,6 +1676,7 @@ async function joinByEmail(fields) {
 }
 
 function onKey(event) {
+  if (state.route === 'scenes') return;
   if (event.target.closest('input, textarea, select')) return;
   if (!state.session || state.session.phase !== 'ask') return;
   const index = '1234'.indexOf(event.key);
@@ -1567,10 +1779,18 @@ async function boot() {
   document.addEventListener('submit', onSubmit);
   // Keep a half-typed report when the session redraws (picking an option, sync).
   document.addEventListener('input', (event) => {
+    if (event.target.id === 'session-size' || event.target.id === 'session-count') previewSession(event.target);
     if (state.report && event.target.matches?.('.report-form textarea')) state.report.detail = event.target.value;
   });
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', onHash);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) void recheckScenes();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'cism.premium.dev' && (sceneSession || state.route === 'scenes')) render();
+  });
+  if (state.route === 'scenes') render();
   void loadCounts();
   // The landing needs neither the question bank nor sign-in: load them on the
   // visitor's first interaction (or after 10 s), and at once if they head into
@@ -1648,7 +1868,7 @@ async function loadRest() {
   const route = currentRoute();
   state.ready = true;
   if (route === 'session' && !state.session) tryResume();
-  state.route = state.session ? 'session' : (route === 'session' ? 'practice' : route);
+  state.route = state.session && route !== 'scenes' ? 'session' : (route === 'session' ? 'practice' : route);
   render();
 }
 

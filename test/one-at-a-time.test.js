@@ -30,7 +30,7 @@ test('sync rows carry the exam, a string id and the whole question', () => {
 test('deploy syncs to Supabase first and never uploads the banks', () => {
   const deploy = read('.github/workflows/deploy.yml');
   const sync = deploy.indexOf('sync-questions.mjs');
-  const drop = deploy.indexOf('rm -f data/questions.json data/exams/*.json');
+  const drop = deploy.indexOf('mv data/questions.json data/exams "$SCENES_ROOT/data/"');
   const upload = deploy.indexOf('upload-pages-artifact');
   assert.ok(sync > 0 && drop > sync && upload > drop);
   assert.match(deploy, /SUPABASE_SERVICE_ROLE_KEY: \$\{\{ secrets\.SUPABASE_SERVICE_ROLE_KEY \}\}/);

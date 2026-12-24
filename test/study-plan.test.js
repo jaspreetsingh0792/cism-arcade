@@ -40,13 +40,15 @@ test('confidence is optional and resets when changing the answer or moving on', 
   assert.equal(store.attempts[0].confidence,'guess');
 });
 
-test('mixed plans reserve five new items and exclude mastered items until due', () => {
+test('mixed plans reserve five new items and use mastered items only to fill up', () => {
   const prior = questions.slice(0,10).map(q => ({bank:q.bank,questionId:q.id,correct:false}));
   const mixed = studyPlan(questions, {attempts:prior,srs:{}}, 'today');
   assert.equal(mixed.review,5);
   assert.ok(mixed.questions.slice(5).every(q => Number(q.id) >= 10));
   const mastered = questions.map(q => ({bank:q.bank,questionId:q.id,correct:true}));
-  assert.deepEqual(studyPlan(questions,{attempts:mastered,srs:{}},'today').questions,[]);
+  const all = studyPlan(questions,{attempts:mastered,srs:{}},'today');
+  assert.equal(all.questions.length,10,'known questions fill a session when nothing else is left');
+  assert.deepEqual([all.review,all.pool.fresh],[0,0]);
 });
 
 test('unseen mocks exclude skipped items and disable short pools', async () => {

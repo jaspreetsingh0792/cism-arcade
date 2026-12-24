@@ -168,7 +168,7 @@ test('existing CISM topic URLs are unchanged and link back to their domain page'
 
 test('the page CSS keeps narrow screens usable', () => {
   const css = fs.readFileSync(new URL('../css/pages.css', import.meta.url), 'utf8');
-  assert.match(css, /@media \(max-width: 640px\) \{[\s\S]*\.actions \.btn \{ flex: 1 1 100%/);
+  assert.match(css, /\.actions \{[^}]*flex-wrap: wrap/);
   assert.match(css, /overflow-wrap: anywhere/);
 });
 
