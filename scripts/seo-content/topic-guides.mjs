@@ -4,6 +4,29 @@
  * `label` replaces a bank topic name that means little on its own in the page title and heading.
  */
 export const TOPIC_GUIDES = {
+  'cc/authentication-methods-and-factors': {
+    title: 'Know, have or are: comparing the three authentication factors',
+    intro: [
+      'Authentication proves that a person is who they claim to be. Every method belongs to one of three types of factor, and CC questions often ask you to name the type or to say whether a sign-in counts as multifactor.'
+    ],
+    table: {
+      head: ['Factor type', 'Two examples', 'A weakness'],
+      rows: [
+        ['Something you know', 'Password, PIN', 'Can be guessed, reused or handed to a phishing page'],
+        ['Something you have', 'Hardware security key, authenticator app on a phone', 'Can be lost or stolen'],
+        ['Something you are', 'Fingerprint, face scan', 'Cannot be changed if it is copied, and matching is never perfectly exact']
+      ]
+    },
+    extra: 'Multifactor authentication (MFA) means using two or more different types of factor. Two-step verification only means the sign-in has two steps, and both steps can be the same type. A password followed by a security question is two steps, but both are something you know, so it is not MFA. A password followed by a code from an authenticator app is MFA, because it combines know and have.',
+    example: 'A finance clerk signs in with a password and a PIN, and the system calls this strong authentication. Both are something you know, so one successful phishing page collects both. Replacing the PIN with an approval prompt on the clerk’s registered phone adds something they have, which is a real second factor. Adding a fingerprint scan as well would make three types, and the extra type would add cost and friction that a question about the minimum for MFA does not ask for.',
+    tips: [
+      'Count the types, not the steps. Two items from the same type are still single-factor.',
+      'A fingerprint is something you are. A badge or a security key is something you have.',
+      'Authentication supports confidentiality by limiting who can read data. How much to spend on stronger sign-in is a risk treatment decision, weighed against the harm it prevents.'
+    ],
+    links: [{ href: 'cia-triad.html', label: 'CIA triad' }, { href: 'risk-treatment-options.html', label: 'Risk treatment options' }]
+  },
+
   'csslp/threat-modeling-methodologies': {
     title: 'Which threat modelling method fits which question?',
     intro: [
