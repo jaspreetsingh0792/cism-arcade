@@ -1682,6 +1682,10 @@ function showCheck() {
   const button = document.querySelector('[data-act="check"], [data-act="mock-next"]');
   const picked = document.querySelector('.opt.selected');
   if (!button || !picked) return;
+  if (getComputedStyle(button.parentElement).position === 'sticky') {
+    picked.scrollIntoView({ block: 'nearest' });
+    return;
+  }
   const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(document.documentElement);
   const hidden = button.getBoundingClientRect().bottom - (window.innerHeight - (parseFloat(scrollPaddingBottom) || 0));
   const room = picked.getBoundingClientRect().top - (parseFloat(scrollPaddingTop) || 0) - 8;
