@@ -580,6 +580,12 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .paper.pinned .stem { font-size: 1rem; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   html:has(.paper.pinned) { scroll-padding-top: 128px; }
 }
+/* Before Check, the button stays in view above the bottom bar, so long options cannot push it off the screen. */
+@media (max-width: 1023px) and (min-height: 600px) {
+  .q-side:has([data-act="check"]) { display: contents; }
+  .actions:has([data-act="check"]) { position: sticky; bottom: calc(var(--tab-h) + var(--safe)); z-index: 2; margin: 16px -16px 0; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--line); }
+  html:has([data-act="check"]) { scroll-padding-bottom: calc(var(--tab-h) + var(--safe) + 76px); }
+}
 @media (max-width: 500px) {
   .top { flex-wrap: wrap; gap: 4px 8px; }
   .top-brand { white-space: normal; line-height: 1.15; font-size: 0.9375rem; }
