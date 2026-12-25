@@ -40,3 +40,5 @@ When the issue is about search, indexing, metadata, structured data, sitemaps, i
 - `.claude/skills/seo-schema/SKILL.md`
 
 Read the reference files those skills name, including `.claude/skills/seo/references/schema-types.md` and `.claude/skills/seo/references/quality-gates.md`. Do not run plugin scripts that are not in this repository. The factory still only opens a pull request. It never merges.
+
+For text on a topic page, add an entry to `scripts/seo-content/topic-guides.mjs` or another file in `scripts/seo-content/`, without changing `scripts/build-pages.mjs`. A pull request that stays inside `scripts/seo-content/` and `test/`, under 250 changed lines, can go live after an independent review; anything else waits for the owner.

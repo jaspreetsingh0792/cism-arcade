@@ -57,3 +57,6 @@ test-results/
 /ui-shots/
 /ui-after/
 /ui-notes.md
+/pr.diff
+/pr.json
+/verdict.md

@@ -1,0 +1,112 @@
+name: "Agent: release"
+
+# Releases one small agent pull request at a time without the owner (owner decision, 25 December 2026).
+# A script checks the author, files, wording and test results. A second agent with read-only access reviews it.
+# The last job merges only the exact commit that was reviewed, then deploys.
+# To stop it, set the repository variable AGENT_RELEASE_PAUSED to true.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: agent-release
+
+jobs:
+  pick:
+    if: github.ref == 'refs/heads/main' && vars.AGENT_RELEASE_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+    outputs:
+      number: ${{ steps.pick.outputs.number }}
+      head: ${{ steps.pick.outputs.head }}
+      kind: ${{ steps.pick.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: pick
+        run: python3 -B scripts/factory/agent_release.py pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  review:
+    needs: pick
+    if: needs.pick.outputs.number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      verdict: ${{ steps.verdict.outputs.verdict }}
+    env:
+      NUMBER: ${{ needs.pick.outputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.pick.outputs.head }}
+          persist-credentials: false
+      - name: Collect the change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr diff "$NUMBER" > pr.diff
+          gh pr view "$NUMBER" --json title,body > pr.json
+          echo VERDICT_PENDING > verdict.md
+      - uses: ./.github/actions/banks
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Photograph the site with the change
+        if: needs.pick.outputs.kind == 'ui'
+        run: |
+          set -o pipefail
+          npm install --no-save --no-package-lock playwright-core@1
+          mkdir ui-shots
+          node scripts/ui-shots.mjs ui-shots | tee ui-shots/results.txt
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            You are the SecurityCertPrep release reviewer. Follow agents/release.md exactly.
+            The change is pull request ${{ needs.pick.outputs.number }}, a ${{ needs.pick.outputs.kind }} change.
+          claude_args: |
+            --model claude-opus-5-6
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Edit(./verdict.md)"
+      - id: verdict
+        run: |
+          test -f verdict.md && test ! -L verdict.md || exit 1
+          mark="end-$(openssl rand -hex 16)"
+          { echo "verdict<<$mark"; head -c 3000 verdict.md; echo; echo "$mark"; } >> "$GITHUB_OUTPUT"
+          head -c 3000 verdict.md >> "$GITHUB_STEP_SUMMARY"
+
+  finish:
+    needs: [pick, review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/factory/agent_release.py finish "$NUMBER" "$HEAD"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ needs.pick.outputs.number }}
+          HEAD: ${{ needs.pick.outputs.head }}
+          VERDICT: ${{ needs.review.outputs.verdict }}
