@@ -6,7 +6,7 @@ export const TOPIC_OVERVIEWS = {
   'cc/privacy-regulations-such-as-gdpr': {
     description: 'What is GDPR? A short plain-English overview of its principles and data-subject rights, how HIPAA and PCI DSS differ, and free CC practice questions.',
     title: 'GDPR, HIPAA and PCI DSS in brief',
-    intro: 'The General Data Protection Regulation (GDPR) is the European Union law on personal data. It applies to any organization that handles the personal data of people in the EU, wherever the organization is based.',
+    intro: 'The General Data Protection Regulation (GDPR) is the European Union law on personal data. It applies to organizations established in the EU, and to organizations elsewhere that offer goods or services to people in the EU or monitor their behavior there.',
     principlesTitle: 'Core principles',
     principles: [
       'Lawfulness, fairness and transparency',
@@ -28,7 +28,7 @@ export const TOPIC_OVERVIEWS = {
     othersTitle: 'How HIPAA and PCI DSS differ',
     others: [
       'HIPAA is a US law. It covers health information held by healthcare providers, health plans and their business associates.',
-      'PCI DSS is an industry standard set by the payment card brands, not a law. It covers anyone who stores, processes or transmits payment card data.'
+      'PCI DSS is an industry standard, not a law. It is maintained by the PCI Security Standards Council, which the major card brands founded, and enforced through contracts. It covers anyone who stores, processes or transmits payment card data.'
     ],
     closing: 'GDPR protects the person whose data it is, whatever the sector. HIPAA is limited to health data and PCI DSS to card data.'
   }
