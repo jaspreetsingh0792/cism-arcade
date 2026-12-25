@@ -740,6 +740,14 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
           </div>`
         : `<button class="btn primary" type="button" data-act="next">${last ? 'See results' : 'Next question'}</button>`)
       : `<button class="btn primary" type="button" data-act="check" ${session.selected == null ? 'disabled' : ''}>Check answer</button>`);
+  // Beside the button, so on a phone both stay in view together (css: .actions).
+  const rating = !locked && session.selected != null && !['mock','srs'].includes(session.mode) ? `
+      <label class="confidence-picker">How confident are you?
+        <select name="confidence" aria-describedby="confidence-note">
+          ${[['','Skip rating'],['guess','Guessing'],['unsure','Somewhat sure'],['sure','Very confident']].map(([value,label]) =>
+            `<option value="${value}" ${session.confidence === value ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+      </label>` : '';
   return `
     <div class="progress">
       <div class="progress-text">
@@ -759,14 +767,6 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
     <div class="q-side">
     ${session.selections.length > 1 && !locked ? '<p class="meta">Answer changed. The first choice and the one you submit are both recorded.</p>' : ''}
     ${!locked && session.mode !== 'mock' ? '<p class="meta q-hint">Pick the best answer, then check it.</p>' : ''}
-    ${!locked && session.selected != null && !['mock','srs'].includes(session.mode) ? `
-      <label class="confidence-picker">How confident are you?
-        <select name="confidence">
-          ${[['','Skip rating'],['guess','Guessing'],['unsure','Somewhat sure'],['sure','Very confident']].map(([value,label]) =>
-            `<option value="${value}" ${session.confidence === value ? 'selected' : ''}>${label}</option>`).join('')}
-        </select>
-        <span class="meta">Optional · Saved in this browser. Guesses return sooner for review.</span>
-      </label>` : ''}
     ${locked ? `<section class="feedback" aria-live="polite">
       <p class="verdict ${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${ok ? 'That’s the best call.' : `Not this one. The best answer is ${letter(question.answer)}.`}</p>
       ${note ? `<p class="meta"><strong>${note}</strong> · ${ok ? 'Scheduled for another look in 10 minutes.' : 'Revisit this in your study plan.'}</p>` : ''}
@@ -779,7 +779,8 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
       </div>` : ''}
       ${rationales ? `<details class="why"><summary>${reason ? 'Other options' : 'Why each option'}</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
-    <div class="actions">${actions}</div>
+    <div class="actions">${rating}${actions}</div>
+    ${rating ? '<p class="meta" id="confidence-note">The rating is optional and saved in this browser. Guesses return sooner for review.</p>' : ''}
     ${reportPanel(report, question)}
     ${dailyOfferPanel(offer, EXAM)}
     </div>
