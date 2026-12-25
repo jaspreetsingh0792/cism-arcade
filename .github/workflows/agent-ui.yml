@@ -44,6 +44,7 @@ jobs:
           git config user.name "securitycertprep-agent" && git config user.email "agent@securitycertprep.com"
           npm install --no-save --no-package-lock playwright-core@1
           mkdir ui-shots
+          echo UI_NOTES_PENDING > ui-notes.md
           node scripts/ui-shots.mjs ui-shots | tee ui-shots/results.txt
       - uses: anthropics/claude-code-action@v1
         if: steps.queue.outputs.open == '0'
@@ -53,5 +54,15 @@ jobs:
             You are the SecurityCertPrep UI agent. Read agents/README.md, then follow agents/ui.md exactly.
             The screenshots are in ui-shots/. Your branch is ${{ env.BRANCH }}.
           claude_args: |
+            --model claude-opus-5-6
             --permission-mode default
             --allowedTools "Read,Edit,Glob,Grep,Bash(node scripts/ui-shots.mjs ui-after),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*)"
+      - name: Show what it saw
+        if: steps.queue.outputs.open == '0'
+        run: |
+          test -f ui-notes.md && test ! -L ui-notes.md || exit 1
+          cat ui-notes.md >> "$GITHUB_STEP_SUMMARY"
+          for shot in ui-shots/*.png; do
+            name=$(basename "$shot" .png)
+            grep -Fq "$name" ui-notes.md || { echo "::error::No note on $name"; exit 1; }
+          done

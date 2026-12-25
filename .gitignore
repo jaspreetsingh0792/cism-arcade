@@ -56,3 +56,4 @@ test-results/
 # Screenshots from scripts/ui-shots.mjs
 /ui-shots/
 /ui-after/
+/ui-notes.md

@@ -1,6 +1,7 @@
 // Screenshots of the main pages at phone and desktop width, for the weekly UI check (agents/ui.md).
 // Usage: node scripts/ui-shots.mjs <folder>. Needs the banks in data/, playwright-core and Google Chrome.
-// Builds the site in a temporary copy, so the checkout stays clean, serves it on this machine, and prints page errors and sideways overflow.
+// Builds the site in a temporary copy, so the checkout stays clean, serves it on this machine, and prints
+// page errors, sideways overflow and text that spills out of its box.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -38,6 +39,30 @@ const PAGES = [
 const SIZES = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1440, height: 900 }]];
 
 fs.cpSync(REPO, ROOT, { recursive: true, filter: (from) => !['node_modules', '.git'].includes(path.basename(from)) });
+/** Runs in the page: text that ends to the right of a box around it, unless that box scrolls. */
+function spills() {
+  const found = [];
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const node = texts.currentNode;
+    if (!node.data.trim() || !node.parentElement.checkVisibility()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const { right, width } = range.getBoundingClientRect();
+    if (width < 2) continue;
+    for (let box = node.parentElement; box && box !== document.body; box = box.parentElement) {
+      const style = getComputedStyle(box);
+      if (/auto|scroll/.test(style.overflowX) || style.position === 'absolute' || style.position === 'fixed') break;
+      const edge = box.getBoundingClientRect();
+      if (style.display !== 'inline' && edge.width > 2 && right > edge.right + 2) {
+        found.push(`"${node.data.trim().slice(0, 30)}" by ${Math.round(right - edge.right)}px in <${box.tagName.toLowerCase()} class="${box.className}">`);
+        break;
+      }
+    }
+  }
+  return found.slice(0, 6);
+}
+
 execFileSync('node', ['scripts/build-pages.mjs'], { cwd: ROOT, stdio: 'ignore' });
 fs.mkdirSync(out, { recursive: true });
 
@@ -65,9 +90,10 @@ await Promise.all(SIZES.map(async ([size, viewport]) => {
       await page.waitForTimeout(1500);
       if (act) await act(page);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      const spilled = await page.evaluate(spills);
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       await page.screenshot({ path: path.join(out, `${name}-${size}.png`), fullPage: true, clip: { x: 0, y: 0, width: viewport.width, height: Math.min(height, 2400) } });
-      console.log(`${name} ${size}: ${over > 0 ? `${over}px sideways overflow` : 'fits'}${errors.length ? `; page errors: ${errors.join(' | ')}` : ''}`);
+      console.log(`${name} ${size}: ${over > 0 ? `${over}px sideways overflow` : 'fits'}${spilled.length ? `; text spills out: ${spilled.join(', ')}` : ''}${errors.length ? `; page errors: ${errors.join(' | ')}` : ''}`);
     } catch (error) {
       failed += 1;
       console.log(`${name} ${size}: no screenshot (${error.message.split('\n')[0]})`);
