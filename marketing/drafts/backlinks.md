@@ -52,3 +52,19 @@ Subject: `Free practice questions for your CISM/CISA/CISSP study group`
 > It's unofficial and not affiliated with ISACA or ISC2.
 >
 > SecurityCertPrep
+
+## 4. Study blogs and small training sites (the embeddable question)
+
+For sites that already write about one of the 21 exams and have no practice questions of their own. Name the actual page you read. One site at a time, one follow-up at most. The code is at https://securitycertprep.com/trainers/#embed.
+
+Subject: `A free daily [CISSP] question for your [page name] page`
+
+> Hi [name],
+>
+> I read your [CISSP study plan] page and thought a practice question might suit it. I run SecurityCertPrep, and we have a free box you can paste into a page. It shows one new [CISSP] question a day, with the answer and why the tempting wrong option is wrong. Your readers don't need to sign up.
+>
+> The code and a preview are here: https://securitycertprep.com/trainers/#embed
+>
+> It's unofficial and the questions are our own writing. If it's not a fit, no problem at all.
+>
+> SecurityCertPrep

@@ -1075,6 +1075,30 @@ function deeper(q, prefix) {
 const sourcesList = () => `<ul class="sources">${CISM.SOURCES.map((s) => `<li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>`;
 const reviewedLine = () => `<p class="reviewed">Exam facts last checked against ISACA’s pages on <time datetime="${CISM.REVIEWED}">${CISM.REVIEWED_LABEL}</time>. Applies to the CISM exam outline in use from ${CISM.EXAM_FACTS.outlineDate}.</p>`;
 
+/**
+ * A short study path on the CISSP and CISM hubs, built only from features the site already has.
+ * `topicLinks` is already-escaped anchor HTML; `guideHtml` is optional trusted HTML appended to step 3.
+ */
+export function freeStudyPlan(exam, { topicLinks = '', guideHtml = '' } = {}) {
+  const e = encodeURIComponent(exam.id);
+  const where = { exam: exam.id, page: 'hub', cta: 'study-plan' };
+  return `<h2 id="study-plan">Free ${esc(exam.name)} study plan</h2>
+      <p>A simple path through the free tools on this site. Adjust the pace to your own exam date.</p>
+      <ol class="study-plan">
+        <li><strong>Start with today’s quiz.</strong> Answer the <a href="../daily/${e}/" ${track('seo-daily-click', where)}>daily 10-question quiz</a> and read every explanation, including those for options you rejected.</li>
+        <li><strong>Practise one domain at a time.</strong> Pick the domain you know least from the list on this page and open <a href="../?exam=${e}#/practice" ${track('seo-practice-click', where)}>domain practice</a>.</li>
+        <li><strong>Read a topic page when you miss a concept.</strong> ${topicLinks ? `Good places to begin: ${topicLinks}.` : 'Each domain above lists its topic pages.'}${guideHtml}</li>
+        <li><strong>Retry misses with spaced repetition.</strong> Questions you get wrong come back through <a href="../?exam=${e}#/srs" ${track('seo-practice-click', where)}>spaced repetition</a> and the mistake notebook.</li>
+        <li><strong>Check progress with a timed mock.</strong> After each week, take the <a href="../?exam=${e}#/mock" ${track('seo-mock-click', where)}>free 25-question mock</a> and choose the next domain to work on.</li>
+      </ol>
+      <p>This is a self-study routine, not official training, and a practice score does not predict your exam result. SecurityCertPrep is unofficial and not affiliated with or endorsed by ${esc(exam.org)}.</p>
+      `;
+}
+
+const topTopicLinks = (groups) => groups.filter((g) => !g.redirectTo && !g.noindex)
+  .sort((a, b) => b.items.length - a.items.length).slice(0, 3)
+  .map((g) => `<a href="${g.slug}.html">${esc(g.topic)}</a>`).join(', ');
+
 export function cismLanding(exam, questions, groups, pub) {
   const count = questions.length;
   const counts = new Map(exam.domains.map((d) => [d.id, questions.filter((q) => q.domain === d.id).length]));
@@ -1123,7 +1147,7 @@ export function cismLanding(exam, questions, groups, pub) {
           <li>Independent and unofficial</li>
         </ul>
       </section>
-      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#study-plan">Free study plan</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
 
       <h2 id="samples">Ten CISM sample questions with explanations</h2>
       <p>Pick an answer in your head, then open it. Each explanation shows why the other options lose and which management principle the question tests.</p>
@@ -1158,6 +1182,7 @@ export function cismLanding(exam, questions, groups, pub) {
         <li><strong>Start without signing up.</strong> Open the practice app, pick a domain and answer. Your progress stays in this browser.</li>
       </ul>
 
+      ${freeStudyPlan(exam, { topicLinks: topTopicLinks(groups), guideHtml: ' The <a href="guides/30-day-study-plan.html">30-day study plan</a> shows one way to pace it.' })}
       <h2 id="free">What is free and what is planned</h2>
       <p>Free: every practice question with its explanation, the daily quiz, 25-question quick mocks, the mistake notebook and spaced repetition. Planned for an optional paid exam pass: full-length 150-question mocks, unseen-question mocks and readiness analytics. The exam pass is not on sale yet.</p>
 
@@ -1366,13 +1391,14 @@ export function trainersPage(totals) {
       <h2>What you get</h2>
       <ul>
         <li><strong>A join link for your batch.</strong> Students sign in, open your link and agree to share their progress with you. No setup on your side.</li>
-        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%).</li>
+        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%). A student’s domain only counts once they have answered at least 20 questions in it, so a few lucky or unlucky answers don’t decide it.</li>
+        <li><strong>Before and after.</strong> Save a snapshot of the batch, for example at the end of week one, and compare it with the answers given since.</li>
         <li><strong>Practice that explains the trap.</strong> Every question has the answer, an explanation and why the tempting wrong option is wrong. Students also get the daily quiz, timed mocks and a mistake notebook.</li>
         <li><strong>Your name on it.</strong> Students see your batch name when they join.</li>
       </ul>
       ${table}
       <h2>The free pilot</h2>
-      <p>We are running free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
+      <p>The batch tracker is new, and we are now starting free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
       <h2>What students share, and what they don’t</h2>
       <p>Students join only by ticking a consent box. You see the display name they choose and their accuracy per domain for your batch’s exam. You do not see their email address or their individual answers, and they can leave the batch at any time from their account. See <a href="../privacy.html">Privacy</a>.</p>
       <h2>Good to know</h2>
@@ -1487,6 +1513,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <ul class="domains">
         ${domainRows}
       </ul>
+      ${exam.id === 'cissp' ? freeStudyPlan(exam, { topicLinks: topTopicLinks(groups) }) : ''}
     </main>`;
     const pub = publicSamples(exam, groups);
     if (exam.id === 'cism') {

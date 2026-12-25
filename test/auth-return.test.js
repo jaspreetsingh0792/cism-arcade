@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { authReturn, authReturnMessage, takeWaitlistReturn } from '../js/auth.js';
+import { exchangeReturn, authReturn, authReturnMessage, takeWaitlistReturn } from '../js/auth.js';
 
 test('a plain visit is not an auth return', () => {
   assert.equal(authReturn('https://securitycertprep.com/?exam=cism#/practice'), null);
@@ -49,4 +49,18 @@ test('waitlist return is single-use, exam specific and expires', () => {
   assert.deepEqual(takeWaitlistReturn(storage, 'cism', 99), { join: true }, 'consent given in the email form');
   saved = JSON.stringify({ exam: 'cism', until: 100, join: 'yes' });
   assert.deepEqual(takeWaitlistReturn(storage, 'cism', 99), { join: false }, 'only a literal true counts');
+});
+
+test('only a successful recovery exchange opens password replacement', async () => {
+  const exchange = (data, error = null) => exchangeReturn({
+    async exchangeCodeForSession(code) {
+      assert.equal(code, 'one-use');
+      return { data, error };
+    }
+  }, 'one-use');
+  const data = { session: {}, redirectType: 'PASSWORD_RECOVERY' };
+  assert.equal((await exchange(data)).recovery, true);
+  assert.equal((await exchange({ session: {}, redirectType: null })).recovery, false);
+  assert.equal((await exchange({ ...data, session: null })).recovery, false);
+  assert.deepEqual(await exchange(data, { message: 'expired' }), { failure: 'expired', recovery: false });
 });

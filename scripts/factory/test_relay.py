@@ -58,3 +58,22 @@ class Relay(unittest.TestCase):
             relay.relay(state,dt.datetime(2026,12,23))
         clean.assert_called_once_with(relay.api,relay.SITE,'agent/factory-9',head,merged=True)
         dispatch.assert_not_called()
+
+    @patch('relay.check')
+    @patch('relay.api')
+    def test_existing_pull_needs_no_creation_checks(self,api,check):
+        state=dict(week='2026-W52',daily_task=84,task_day='2026-12-23')
+        api.side_effect=[[dict(ref='refs/heads/agent/factory-84')],[dict(number=121)]]
+        relay.relay(state,dt.datetime(2026,12,23))
+        check.assert_not_called()
+        self.assertEqual(api.call_count,2)
+
+    @patch('relay.check',side_effect=RuntimeError('out of scope'))
+    @patch('relay.api')
+    def test_new_pull_still_requires_scope_check(self,api,check):
+        state=dict(week='2026-W52',daily_task=84,task_day='2026-12-23')
+        api.side_effect=[[dict(ref='refs/heads/agent/factory-84')],[]]
+        with self.assertRaises(RuntimeError):
+            relay.relay(state,dt.datetime(2026,12,23))
+        check.assert_called_once_with('agent/factory-84','main')
+        self.assertEqual(api.call_count,2)

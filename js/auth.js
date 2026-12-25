@@ -82,3 +82,13 @@ export function takeWaitlistReturn(storage, exam, now = Date.now()) {
     return null;
   }
 }
+
+// The automatic code exchange can emit SIGNED_IN without the password recovery event.
+// Only trust the flow type returned by the browser's successful PKCE exchange.
+export async function exchangeReturn(auth, code) {
+  const { data, error } = await auth.exchangeCodeForSession(code);
+  return {
+    failure: error?.message || '',
+    recovery: Boolean(!error && data?.session && data.redirectType === 'PASSWORD_RECOVERY')
+  };
+}

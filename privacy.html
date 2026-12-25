@@ -19,6 +19,8 @@
       <h1>Privacy</h1>
       <p class="lede">SecurityCertPrep works without an account. Unless you sign in, your answers stay in your own browser.</p>
 
+      <h2 id="who">Who runs SecurityCertPrep</h2>
+      <p>SecurityCertPrep is run by the SecurityCertPrep team in the Netherlands. We decide how the data described on this page is used (under the GDPR we are its controller). For any privacy question or request, email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>.</p>
       <h2>Without an account</h2>
       <p>Your answers, scores, mock results and any question banks you import are saved in your browser's local storage on this device. They are not sent to us. Clearing your browser data deletes them, and <em>Delete my progress data</em> on the Account screen deletes the answers for the exam you have open. You can download a copy at any time from the Account screen.</p>
 
@@ -33,10 +35,11 @@
       <p>To delete them, open <a href="./#/account">Account</a> (or My progress on the Stats screen) and choose <strong>Delete my progress data</strong>. That removes answer history for the exam you currently have selected, on this browser and in your account. Other exams, private question banks, and your sign-in stay. You can also email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a> from the address you signed in with.</p>
 
       <h2>Trainer cohorts</h2>
-      <p>If a trainer gives you a join link and you join, after ticking a consent box, your trainer sees the display name you chose and your accuracy per domain (number of answers and number correct) for that cohort’s exam over the last 14 days. They do not see your email address, your user id or any individual question or answer, and they cannot read your answer history directly. You can leave at any time from <a href="./#/account">Account</a>; from then on your trainer no longer sees your results. Your membership record (display name, consent and join and leave times) stays until you delete your account.</p>
+      <p>If a trainer gives you a join link and you join, after ticking a consent box, your trainer sees the display name you chose and your accuracy per domain (number of answers and number correct) for that cohort’s exam over the last 14 days. After at least three students accept weekly sharing via the join link, the tracker also compares participation and scores across the two seven-day periods. The weekly panel includes only those who accepted weekly sharing. It shows a count when at least three students paused, without listing their names. Small groups may still allow inferences about individuals. They do not see your email address, your user id or any individual question or answer, and they cannot read your answer history directly. You can leave at any time from <a href="./#/account">Account</a>; from then on your trainer no longer sees your results. Your membership record (display name, consent and join and leave times) stays until you delete your account.</p>
+      <p>Your trainer can also save a snapshot of the cohort, for example at the end of the first week, to compare progress later. A snapshot holds only figures for the whole group per domain over the 14 days before it: how many students had at least 20 answers and, when there are at least three of them, their average and how many were below the trainer’s threshold. With fewer than three students no average is kept, so a snapshot cannot show one student’s score. It contains no names, account identifiers or answers. Because these are group totals, leaving the cohort or deleting your account does not change snapshots already saved. They are deleted with the trainer’s account, or sooner if the trainer asks us at hello@securitycertprep.com.</p>
 
       <h2>Feedback</h2>
-      <p>If you send feedback from the Feedback page, we store your message, the kind of feedback you picked, the exam you had open, the page, and the email address if you give one. If you are signed in, it is also linked to your account. It is held in Supabase, in the European Union, and only we can read it. A copy is emailed to our own inbox through Brevo (Sendinblue SAS, France) so we see it quickly. To stop abuse, we count messages per network address for up to a day, then delete the count. To have your feedback deleted, email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>.</p>
+      <p>If you send feedback from the Feedback page or report a question, we store your message, the kind of feedback you picked, the exam you had open, the page, and the email address if you give one. If you are signed in, it is also linked to your account. It is held in Supabase, in the European Union, and only we can read it. A copy is emailed to our own inbox through Brevo (Sendinblue SAS, France) so we see it quickly. To stop abuse, we count messages per network address for up to a day, then delete the count. To have your feedback deleted, email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>.</p>
       <h2>Emails</h2>
       <p>We send the sign-in link you ask for. Reminders, weekly reports and the question of the day are sent only if you switch them on, and every one of those emails has a one-click unsubscribe link.</p>
       <h3>Daily question by email</h3>
@@ -49,15 +52,21 @@
       <p>If you are not signed in and choose <strong>Sign in to join</strong> instead, that button does not register you: it only adds an anonymous count to our visit statistics (below), so we cannot email you. To have your registration removed, email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a> from the address you signed in with. Deleting your account deletes your registrations too. We delete registrations for an exam within 30 days after sending its launch notification, or 12 months after you joined if that pass has not launched by then, whichever comes first, and sooner if you ask or delete your account.</p>
 
       <h2>Visit counts</h2>
-      <p>We count visits with Umami Cloud, hosted in the European Union. It sets no cookies, does not track you across sites, and does not store your IP address. We count actions such as choosing an exam, answering on a second study day, starting a study plan, and opening or joining the exam pass waitlist (with the exam and whether you were signed in). These events omit names, email addresses, account identifiers, answers and exam dates. Email confirmation, unsubscribe and email answer pages do not load Umami.</p>
+      <p>We count visits with Umami Cloud, hosted in the European Union. It sets no cookies, does not track you across sites, and does not store your IP address. We count actions such as choosing an exam, answering on a second study day, starting a study plan, seeing or dismissing a daily email offer, subscribing and returning to practise, and opening or joining the exam pass waitlist (with the exam and whether you were signed in). These events omit names, email addresses, account identifiers, answers and exam dates. For signed-in practice, we also keep daily totals in Supabase for offer views, dismissals, confirmed signups, failed saves and returns to practice. Each counter contains only the date, action and count. Your browser remembers “Maybe later” for seven days on this account and device. After signup through the offer, it remembers the date until you next answer a question for that exam on a later day. Email confirmation, unsubscribe and email answer pages do not load Umami.</p>
 
       <h2>Advertising</h2>
       <p>SecurityCertPrep shows no ads today. If we add ads to the guide pages later, we will ask for your consent first where the law requires it, and update this page before they start.</p>
 
+      <h2 id="legal-basis">Why we may use your data (legal basis)</h2>
+      <ul>
+        <li><strong>Running the service you ask for</strong> (GDPR article 6(1)(b), contract): your account, your answers and progress, synced banks, and sign-in emails.</li>
+        <li><strong>Your consent</strong> (article 6(1)(a)): sharing your results with a trainer’s cohort, optional reminders, weekly reports and the daily question email, and the exam pass waitlist. You can withdraw it at any time by leaving the cohort, unsubscribing or asking us, without affecting what happened before.</li>
+        <li><strong>Our legitimate interests</strong> (article 6(1)(f)): answering feedback and question reports, limiting abuse with short-lived request counts, and cookie-free visit counts that tell us which pages help. You can object by emailing us.</li>
+      </ul>
       <h2>Your rights</h2>
       <p>Under the GDPR you can ask to see, correct, export or delete your data, and you can complain to your data protection authority. Write to <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>.</p>
 
-      <p class="crumbs">Last updated 16 December 2026.</p>
+      <p class="crumbs">Last updated 25 December 2026.</p>
     </main>
     <footer class="fine"><p>SecurityCertPrep is unofficial practice. Not affiliated with or endorsed by ISACA or ISC2. CISM® and CISA® are ISACA trademarks. CISSP® is a registered mark of ISC2, Inc.</p></footer>
   </div>

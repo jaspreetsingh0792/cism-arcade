@@ -38,10 +38,18 @@ jobs:
       - uses: ./.github/actions/banks
         with:
           token: ${{ secrets.BANKS_REPO_TOKEN }}
+          scenes: required
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
+      - name: Validate staged scenes without publishing private test output
+        if: env.SCENES_ROOT != ''
+        run: |
+          if ! node --test "$SCENES_ROOT"/scenes/*.test.js >/dev/null 2>&1; then
+            echo "::error::Private scene tests failed. Inspect in the banks repository."
+            exit 1
+          fi
       # Sitemap lastmod follows page content: start from the dates the live site already publishes, so
       # unchanged pages keep their date. Timeouts, retries and validation are in scripts/lastmod.mjs;
       # a 404 seeds dates from git, any other failure leaves <lastmod> out with a warning.
@@ -59,8 +67,12 @@ jobs:
       - run: node scripts/stamp-assets.mjs
       # The full banks are never published; the app has data/index/ (ids and topics only).
       - name: Leave the question banks out of the site
-        run: rm -f data/questions.json data/exams/*.json && rmdir data/exams
+        run: mv data/questions.json data/exams "$SCENES_ROOT/data/"
       - uses: actions/configure-pages@v5
+      - run: node scripts/check-scene-leaks.mjs
+      - run: node scripts/sync-scenes.mjs
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
