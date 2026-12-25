@@ -798,16 +798,19 @@ function reportPanel(report, question) {
   if (!report || report.id !== question.id) {
     return '<button class="report-link" type="button" data-act="report-open">Report this question</button>';
   }
-  if (report.sent) return '<p class="meta report-done" role="status">Thanks. We’ll check this question.</p>';
+  if (report.sent) return `<p class="meta report-done" role="status">Thanks. We’ll check this question.${report.replyTo ? ` We’ll reply to ${esc(report.replyTo)}.` : ''}</p>`;
   const busy = report.busy ? 'disabled' : '';
   return `<form class="report-form stack" data-act="report">
       <p class="report-title">Report this question</p>
       ${report.error ? `<p class="toast">${esc(report.error)}</p>` : ''}
       <label class="field">What’s wrong?
-        <select name="reason" ${busy}>${Object.entries(REPORT_REASONS).map(([id, label]) => `<option value="${id}"${id === (report.reason || 'answer') ? ' selected' : ''}>${label}</option>`).join('')}</select>
+        <select name="reason" required ${busy}><option value="">Choose a reason</option>${Object.entries(REPORT_REASONS).map(([id, label]) => `<option value="${id}"${id === report.reason ? ' selected' : ''}>${label}</option>`).join('')}</select>
       </label>
       <label class="field">Details (optional)
         <textarea name="detail" rows="3" maxlength="2000" placeholder="What should it say?" ${busy}>${esc(report.detail || '')}</textarea>
+      </label>
+      <label class="field">Your email (optional, so we can reply)
+        <input type="email" name="email" autocomplete="email" maxlength="254" value="${esc(report.email || '')}" ${busy}/>
       </label>
       <div class="report-actions">
         <button class="btn small primary" type="submit" ${busy}>${report.busy ? 'Sending…' : 'Send report'}</button>

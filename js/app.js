@@ -161,7 +161,7 @@ const state = {
   cohort: freshCohortState(),
   /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
   feedback: {},
-  /** Inline report on a session question: { id, reason, detail, busy, error, sent }. */
+  /** Inline report on a session question: { id, reason, detail, email, busy, error, sent, replyTo }. */
   report: null,
   dailyEmail: null,
   importErrors: [],
@@ -1123,16 +1123,17 @@ async function sendReport(fields) {
   if (!question || !state.report || state.report.id !== question.id) return;
   const reason = String(fields.get('reason') || '');
   const detail = String(fields.get('detail') || '').trim();
-  state.report = { ...state.report, reason, detail, busy: true, error: '' };
+  const email = String(fields.get('email') || '').trim();
+  state.report = { ...state.report, reason, detail, email, busy: true, error: '' };
   render();
   const error = await postFeedback({
     kind: 'question',
     message: `${REPORT_REASONS[reason] || 'Something else'}${detail ? `: ${detail}` : ''}\n\nQuestion ${question.id} (${EXAM.name}): ${String(question.stem || '').slice(0, 300)}`,
-    email: state.user?.email || '',
+    email,
     page: `question ${question.id}`
   });
   if (state.report?.id !== question.id) return;
-  state.report = error ? { ...state.report, busy: false, error } : { id: question.id, sent: true };
+  state.report = error ? { ...state.report, busy: false, error } : { id: question.id, sent: true, replyTo: email };
   if (!error) trackEvent('question-reported', { exam: EXAM.id, reason });
   render();
 }
@@ -1500,7 +1501,7 @@ function onClick(event) {
   } else if (act === 'report-open') {
     const question = state.session && currentQuestion(state.session);
     if (!question) return;
-    state.report = { id: question.id };
+    state.report = { id: question.id, email: state.user?.email || '' };
     render();
     document.querySelector('.report-form select')?.focus({ preventScroll: true });
   } else if (act === 'report-cancel') {
@@ -1780,7 +1781,7 @@ async function boot() {
   // Keep a half-typed report when the session redraws (picking an option, sync).
   document.addEventListener('input', (event) => {
     if (event.target.id === 'session-size' || event.target.id === 'session-count') previewSession(event.target);
-    if (state.report && event.target.matches?.('.report-form textarea')) state.report.detail = event.target.value;
+    if (state.report && event.target.matches?.('.report-form [name]')) state.report[event.target.name] = event.target.value;
   });
   document.addEventListener('keydown', onKey);
   window.addEventListener('hashchange', onHash);

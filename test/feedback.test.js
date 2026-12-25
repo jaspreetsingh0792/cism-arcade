@@ -65,7 +65,13 @@ test('each session question has a report link that opens a form in place', async
   assert.doesNotMatch(closed, /data-act="report"/);
   const open = viewSession(session, Date.now(), { id: 'cism-x-1', detail: 'Should be <C>' });
   assert.match(open, /<form class="report-form stack" data-act="report">/);
-  assert.match(open, /value="answer" selected>The marked answer is wrong/);
+  assert.match(open, /<select name="reason" required ><option value="">Choose a reason<\/option>/, 'no reason is preselected');
+  assert.doesNotMatch(open, /<option value="\w+" selected>/);
+  assert.match(open, /type="email" name="email"[^>]*value=""/, 'guests can leave an email for a reply');
+  const typed = viewSession(session, Date.now(), { id: 'cism-x-1', reason: 'typo', email: 'a@example.com' });
+  assert.match(typed, /value="typo" selected/);
+  assert.match(typed, /name="email"[^>]*value="a@example\.com"/, 'keeps the email across redraws');
+  assert.match(viewSession(session, Date.now(), { id: 'cism-x-1', sent: true, replyTo: 'a@example.com' }), /We’ll reply to a@example\.com\./);
   assert.match(open, /Should be &lt;C&gt;<\/textarea>/, 'keeps the typed detail across redraws');
   assert.match(open, /data-act="report-cancel"/);
   assert.match(viewSession(session, Date.now(), { id: 'cism-x-1', sent: true }), /Thanks\. We’ll check this question\./);
