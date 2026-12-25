@@ -6,7 +6,7 @@ Goal: look at the main pages as a visitor would, on a phone and on a desktop, an
 
 1. Read `ui-shots/results.txt` and open every screenshot in `ui-shots/`. Files are named `<page>-<phone|desktop>.png`. These come from the camera, not the site: long pages cut off at 2400 pixels, a fixed bar in the middle of a long page, and blank sections on the home page that fill in on scroll.
 2. Look for things a visitor would trip over: text cut off or overlapping, sideways scrolling, a main button that is hard to find or below the fold, text too small or faint to read, controls too close together to tap, uneven spacing, a wide screen left mostly empty, wording that is unclear. `results.txt` lists text that spills out of its box: look at each one in the screenshot first.
-   Replace the placeholder in `ui-notes.md` with one line for each of the 20 screenshots: its name and the worst thing you see in it, or `ok`. Do this before you choose. Name labels and controls, not question text.
+   Replace the placeholder in `ui-notes.md` with one line for each screenshot: its name and the worst thing you see in it, or `ok`. Do this before you choose. Name labels and controls, not question text.
 3. Read the code behind the problem and confirm it is real before you change anything.
 4. Pick one fix. Prefer the pages most people see: home, practice, question and answer. Keep it small: a few lines in `css/` or `js/views.js`, in the existing style. A change to any other file, except a test, has to wait for the owner. No redesigns, new features, new libraries or new colours.
 5. Run `node scripts/ui-shots.mjs ui-after` and open the changed page at both sizes. Check that the fix works and that no other page got worse.

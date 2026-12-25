@@ -26,6 +26,10 @@ const PAGES = [
   ['daily', '/daily/cism/'],
   ['practice', '/?exam=cism#/practice'],
   ['question', '/?exam=cism#/practice', start],
+  ['question-picked', '/?exam=cism#/practice', async (page) => {
+    await start(page);
+    await page.locator('[data-act="pick"]').first().click();
+  }],
   ['answer', '/?exam=cism#/practice', async (page) => {
     await start(page);
     await page.locator('[data-act="pick"]').first().click();

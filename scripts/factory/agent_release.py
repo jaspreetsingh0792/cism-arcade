@@ -1,7 +1,8 @@
 """Release small agent pull requests without the owner. Deterministic part: scope, checks, exact commit.
 
 pick              choose one pull request and write number, head and kind to $GITHUB_OUTPUT
-finish N SHA      read the reviewer's verdict from $VERDICT, then merge and deploy, or hand over to the owner
+finish N SHA      read the reviewer's verdict from $VERDICT, then merge and deploy, or send it back to its agent.
+                  After MAX_HOLDS rejections the pull request is closed
 """
 import json
 import os
@@ -19,6 +20,8 @@ KINDS = {
 BLOCKED = re.compile(r'payment|checkout|stripe|billing|pricing|€|\bprice|password|secret|token|supabase|sitemap|noindex|canonical'
                      r'|\bimport\b|\brequire\(|\beval\b|\bfetch\(|\bprocess\.|child_process|innerHTML|<script|javascript:|https?:|@import|url\(', re.I)
 MAX_LINES = 250
+MAX_HOLDS = 3
+HELD = 'Not released automatically: the reviewer did not approve it.'
 
 
 def gh(*args):
@@ -97,10 +100,21 @@ def pick():
     return None
 
 
+def send_back(number, notes):
+    """Post the reviewer's notes. True when the agent should try again; the last rejection closes the pull request."""
+    before = sum(c['body'].startswith(HELD) and c['user']['login'] == 'github-actions[bot]'
+                 for c in api(f'issues/{number}/comments?per_page=100'))
+    gh('pr', 'comment', str(number), '-R', SITE, '--body', HELD + '\n\n' + notes.replace('@', '')[:1500])
+    if before + 1 < MAX_HOLDS:
+        return True
+    gh('pr', 'close', str(number), '-R', SITE, '--comment', f'Dropped after {MAX_HOLDS} rejected reviews. The branch is kept.')
+    return False
+
+
 def finish(number, sha, verdict):
     lines = verdict.strip().splitlines()
     if not lines or lines[0].strip() != 'APPROVE':
-        return hand_over(number, 'the reviewer did not approve it.\n\n' + '\n'.join(lines[1:]))
+        return send_back(number, '\n'.join(lines[1:]))
     pr = api(f'pulls/{number}')
     if pr['state'] != 'open' or pr['head']['sha'] != sha or verify(pr)[1] != 'pass':
         raise RuntimeError('The pull request changed after the review')
@@ -117,4 +131,6 @@ if __name__ == '__main__':
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
             out.writelines(f'{k}={v}\n' for k, v in (found or {'number': ''}).items())
     else:
-        finish(int(sys.argv[2]), sys.argv[3], os.environ['VERDICT'])
+        again = finish(int(sys.argv[2]), sys.argv[3], os.environ['VERDICT'])
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            out.write(f"revise={'yes' if again else 'no'}\n")
