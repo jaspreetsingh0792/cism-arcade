@@ -1598,7 +1598,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>${snippet ? `
       <p class="definition">${esc(snippet.definition)}</p>` : ''}
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}${topicNote?.section || ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
       ${moreBlock(exam, n, samples.length, practiceTopics)}
