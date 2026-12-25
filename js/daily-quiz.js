@@ -1,9 +1,9 @@
 // Daily quiz. Data comes from #daily-data (built by scripts/build-pages.mjs).
-// /daily/day-N.html (the first CISM sets) has its questions inline and keeps the old store, so
+// /daily/day-N.html (the first CISM sets) has a fixed list of question ids and keeps the old store, so
 // existing streaks carry on. /daily/<exam>/ has the exam's id order instead: today's ids come from
-// js/daily-pick.js and each question loads with get_question(), so the bank stays private.
+// js/daily-pick.js. Each question loads with get_question(), so the bank stays private.
 import { CONFIG } from './config.js';
-import { DAILY_COUNT, dailyPick, dayNumber } from './daily-pick.js';
+import { dailyPick, dayNumber } from './daily-pick.js';
 import { cardLines, shareWithCard } from './score-card.js';
 
 const data = JSON.parse(document.getElementById('daily-data').textContent);
@@ -11,7 +11,7 @@ const LIVE = Array.isArray(data.order);
 const EXAM = data.exam || 'cism';
 const EXAM_NAME = data.examName || 'CISM';
 const UP = LIVE ? '../../' : '../';
-let QS = LIVE ? [] : data.questions;
+let QS = [];
 const DAY = LIVE ? dayNumber() : data.day;
 const KEY = LIVE ? `daily.${EXAM}.v1` : 'cismDaily_v1';
 const PKEY = LIVE ? `daily.${EXAM}.progress` : `cismDay${DAY}_progress`;
@@ -53,7 +53,7 @@ function setIds() {
 function resume() {
   try {
     const p = JSON.parse(localStorage.getItem(PKEY) || 'null');
-    if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length && (!LIVE || (p.day === DAY && p.ids === setIds()))) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
+    if (p && Array.isArray(p.answers) && p.mode === 'ask' && p.answers.length < QS.length && p.day === DAY && p.ids === setIds()) Object.assign(state, { mode: 'paused', ix: p.answers.length, answers: p.answers });
   } catch { /* ignore */ }
 }
 
@@ -78,7 +78,7 @@ function paintHero() {
   }
   const start = $('[data-act="start"]', hero);
   const done = s.completedDays[String(DAY)];
-  if (LIVE) start.textContent = `Start today’s ${QS.length}`;
+  start.textContent = LIVE ? `Start today’s ${QS.length}` : `Start day ${DAY}`;
   if (state.mode === 'paused') start.textContent = `Resume at question ${state.ix + 1}`;
   else if (done) start.textContent = `Play again (best so far ${done.score}/${QS.length})`;
 }
@@ -123,7 +123,7 @@ function renderQuestion() {
         ${q.x ? `<div class="d-box d-trap"><span>The trap</span>${esc(q.x)}</div>` : ''}
         ${q.m ? `<div class="d-box d-hook"><span>Memory hook</span>${esc(q.m)}</div>` : ''}
         <button class="btn d-next" type="button" data-act="next">${last ? 'See my score' : 'Next question'} <kbd>Enter</kbd></button>
-        <p class="d-report"><a href="${UP}?exam=${EXAM}#/feedback?report=${encodeURIComponent(LIVE ? q.bankId : `daily-day-${DAY}-q${state.ix + 1}`)}">Report this question</a></p>
+        <p class="d-report"><a href="${UP}?exam=${EXAM}#/feedback?report=${encodeURIComponent(q.bankId)}">Report this question</a></p>
       </div>` : '<p class="d-hint">Pick the best answer. Keys <kbd>A</kbd>–<kbd>D</kbd> work too.</p>';
   stage.innerHTML = `
     ${progressBar()}
@@ -376,7 +376,7 @@ document.addEventListener('keydown', (event) => {
   else if (event.key === 'Enter' && state.picked != null && !event.target.closest?.('button,a')) { event.preventDefault(); next(); }
 });
 
-/* ---------- today's questions (/daily/<exam>/) ---------- */
+/* ---------- load the questions ---------- */
 async function getQuestion(id) {
   const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/get_question`, {
     method: 'POST',
@@ -390,18 +390,19 @@ async function getQuestion(id) {
   return { q: q.stem, choices: q.options, answer: LETTERS[q.answer], t: q.topic || EXAM_NAME, b: q.explanation, x: q.trap, m: q.hook, bankId: q.id, domain: Number(q.domain) || null };
 }
 
-async function loadToday() {
+async function loadQuestions() {
   const button = $('[data-act="start"]', hero);
   const label = $('[data-today]', hero);
   if (label) label.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' }).format(new Date());
   try {
-    QS = (await Promise.all(dailyPick(data.order, DAY).map(getQuestion))).filter(Boolean);
-    if (QS.length !== DAILY_COUNT) throw new Error('empty');
+    const ids = LIVE ? dailyPick(data.order, DAY) : data.questions.map((q) => q.id);
+    QS = (await Promise.all(ids.map(getQuestion))).filter(Boolean);
+    if (QS.length !== ids.length || !ids.length) throw new Error('empty');
   } catch (error) {
     const note = $('[data-load-error]', hero);
     note.textContent = error.message === 'rate_limited'
       ? 'Too many questions from this connection today. Try again later.'
-      : 'Today’s questions didn’t load. Check your connection and reload the page.';
+      : 'The questions didn’t load. Check your connection and reload the page.';
     note.hidden = false;
     button.textContent = 'Not loaded';
     return;
@@ -411,14 +412,4 @@ async function loadToday() {
   paintHero();
 }
 
-if (LIVE) loadToday();
-else { resume(); paintHero(); }
-
-// From the daily email: ?pick=B answers question 1 straight away.
-const fromEmail = new URLSearchParams(location.search).get('pick');
-if (!LIVE && fromEmail && LETTERS.includes(fromEmail.toUpperCase())) {
-  state.mode = 'intro';
-  start();
-  pick(fromEmail.toUpperCase());
-  history.replaceState(null, '', location.pathname);
-}
+loadQuestions();

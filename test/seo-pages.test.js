@@ -109,14 +109,15 @@ test('daily pages are static HTML with absolute canonicals', () => {
   const day = files.get('daily/day-1.html');
   assert.match(day, /<link rel="canonical" href="https:\/\/securitycertprep\.com\/daily\/day-1\.html" \/>/);
   assert.match(day, /<h1>Day 1: 5 manager-level questions<\/h1>/);
-  assert.match(day, /A newly appointed CISO finds that business units do not follow security policies consistently/, 'questions readable without JS');
+  assert.match(day, /"questions":\[\{"id":"d1-017","t":"Culture"\}/, 'question ids only');
+  for (const [name, html] of files) if (/^daily\/day-/.test(name)) assert.doesNotMatch(html, /"choices"|"answer"|Module 1/, `${name} keeps the bank private`);
   assert.match(day, /<script type="application\/json" id="daily-data">/);
   assert.match(day, /src="\.\.\/js\/daily-quiz\.js"/);
   assert.match(day, /href="\.\.\/css\/daily\.css"/);
   assert.doesNotMatch(day, /Back to the Arcade|#12081F/, 'old arcade page is gone');
   const data = JSON.parse(day.match(/id="daily-data">([\s\S]*?)<\/script>/)[1]);
   assert.equal(data.day, 1);
-  assert.ok(data.questions.every((q) => q.bankId === null || /^d1-\d{3}$/.test(q.bankId)));
+  assert.ok(data.questions.every((q) => /^d1-\d{3}$/.test(q.id)));
   assert.match(day, /Not affiliated with or endorsed by ISACA/);
   const dayNames = [...files.keys()]
     .filter((name) => /^daily\/day-\d+\.html$/.test(name))

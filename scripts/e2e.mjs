@@ -128,7 +128,7 @@ if (!/this browser/i.test(account)) throw new Error('Guest account copy missing:
 
 const before = await page.evaluate(() => JSON.parse(localStorage.getItem('cism.practice.v1')).attempts.length);
 await page.goto(base + '/daily/day-1.html', { waitUntil: 'networkidle0' });
-await page.waitForSelector('[data-act="start"]');
+await page.waitForSelector('[data-act="start"]:not([disabled])');
 await page.click('[data-act="start"]');
 await page.waitForSelector('[data-act="pick"]');
 await page.click('[data-act="pick"]');
