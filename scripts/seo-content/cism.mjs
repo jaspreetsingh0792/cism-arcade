@@ -371,7 +371,28 @@ export const GUIDES = [
 export const TOPIC_NOTES = {
   'cc/non-repudiation-and-digital-signatures': {
     note: 'A digital signature supports non-repudiation by providing evidence of who signed a document and whether it has changed. Suppose a buyer signs a purchase order with a private key. If someone changes the quantity from 10 to 100, verification with the corresponding public key fails. A shared signing key weakens the evidence about who signed. To keep the order confidential, the buyer also needs encryption.',
-    guide: { href: 'logging-and-monitoring-of-identity-and-access-activity.html', label: 'How access logs help trace a disputed action' }
+    guide: { href: 'logging-and-monitoring-of-identity-and-access-activity.html', label: 'How access logs help trace a disputed action' },
+    section: `
+      <h2>Hash, MAC and digital signature compared</h2>
+      <p>All three help show that data has not changed. Only a digital signature also gives evidence of who produced it that the sender cannot easily deny.</p>
+      <div class="table-wrap">
+      <table class="facts compare">
+        <caption>What each technique provides</caption>
+        <tr><th scope="col">Technique</th><th scope="col">Key used</th><th scope="col">Integrity</th><th scope="col">Authentication of the sender</th><th scope="col">Non-repudiation</th></tr>
+        <tr><th scope="row">Hash</th><td>None</td><td>Yes, if the hash itself is protected</td><td>No. Anyone can compute it.</td><td>No</td></tr>
+        <tr><th scope="row">MAC</th><td>One shared secret key</td><td>Yes</td><td>Yes, but only to the other holder of the key</td><td>No. Either key holder could have produced the tag.</td></tr>
+        <tr><th scope="row">Digital signature</th><td>Sender’s private key to sign, matching public key to verify</td><td>Yes</td><td>Yes, to anyone with the public key</td><td>Yes, if only the sender controls the private key</td></tr>
+      </table>
+      </div>
+      <h3>Worked example: who signs, who verifies</h3>
+      <ol>
+        <li>Priya, a buyer, finishes a purchase order for 10 units. Her software hashes the order to produce a short digest.</li>
+        <li>Her software signs that digest with <strong>her private key</strong>. Only she holds this key. She sends the order and the signature to Sam, a supplier.</li>
+        <li>Sam verifies with <strong>Priya’s public key</strong>, taken from a certificate that a trusted authority issued to her. He hashes the order he received and checks the result against the signature.</li>
+        <li>If the digests match, the order has not changed and Priya’s key signed it. If someone had changed the quantity to 100, they would not match and the check would fail.</li>
+      </ol>
+      <p>If Priya later claims she never sent the order, Sam can point to a signature that only her private key could have produced. That is non-repudiation, and it holds only while she kept the key private. The order itself was readable in transit. Keeping it confidential would take encryption as well.</p>
+      <p>A MAC could not settle that dispute. Sam holds the same secret key, so he could have created the tag himself.</p>`
   },
   'aaia/use-of-generative-ai-by-auditors': {
     note: 'Auditors can use generative AI to flag gaps in evidence. Suppose an AI summary says a supplier contract lacks a right-to-audit clause. Before reporting a gap, check the signed contract, its schedules and any amendments. The clause may appear under “inspection rights”. Use an approved tool and remove confidential details the task does not require. The auditor remains responsible for the finding.',
