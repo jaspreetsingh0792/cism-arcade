@@ -14,6 +14,7 @@ import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
 import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
+import { TOPIC_OVERVIEWS } from './seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from './seo-content/snippets.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
 import { SITEMAP_BATCH_URLS } from './seo-content/sitemap-batches.mjs';
@@ -331,6 +332,23 @@ function topicGuideBlock(guide) {
         <h3>Choosing between close answers</h3>
         <ul class="checklist">${guide.tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>
         <p>Read next: ${guide.links.map((link) => `<a href="${link.href}">${esc(link.label)}</a>`).join(' · ')}</p>
+      </section>`;
+}
+
+function overviewBlock(overview) {
+  if (!overview) return '';
+  const list = (items) => `<ul class="checklist">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+  return `
+      <section class="guide topic-overview">
+        <h2>${esc(overview.title)}</h2>
+        <p>${esc(overview.intro)}</p>
+        <h3>${esc(overview.principlesTitle)}</h3>
+        ${list(overview.principles)}
+        <h3>${esc(overview.rightsTitle)}</h3>
+        ${list(overview.rights)}
+        <h3>${esc(overview.othersTitle)}</h3>
+        ${list(overview.others)}
+        <p>${esc(overview.closing)}</p>
       </section>`;
 }
 
@@ -1557,6 +1575,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const guide = TOPIC_GUIDES[`${exam.id}/${group.slug}`];
       const label = guide?.label || group.topic;
       const snippet = TOPIC_SNIPPETS[`${exam.id}/${group.slug}`];
+      const overview = TOPIC_OVERVIEWS[`${exam.id}/${group.slug}`];
       const topicCrumbs = [
         { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
         { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
@@ -1579,14 +1598,14 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>${snippet ? `
       <p class="definition">${esc(snippet.definition)}</p>` : ''}
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${topicNote?.section || ''}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}${topicNote?.section || ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
       ${moreBlock(exam, n, samples.length, practiceTopics)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
         title: snippet?.title || `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
-        description: snippet?.description || (guide
+        description: snippet?.description || overview?.description || (guide
           ? `${guide.title}${/[?]$/.test(guide.title) ? '' : '.'} Study guide with a worked example, plus ${n} free ${exam.name} practice ${word} on ${label}.`
           : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`),
         url: `/${exam.id}/${group.slug}.html`,
