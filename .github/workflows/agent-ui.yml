@@ -25,7 +25,7 @@ jobs:
       - name: Check for an open UI pull request
         id: queue
         run: |
-          open=$(gh pr list --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("agent/ui-"))] | length')
+          open=$(gh pr list --state open --limit 100 --json headRefName,labels --jq '[.[] | select((.headRefName | startswith("agent/ui-")) and all(.labels[]; .name != "needs-owner"))] | length')
           echo "open=$open" >> "$GITHUB_OUTPUT"
           echo "BRANCH=agent/ui-$(date -u +%F)-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
           [ "$open" = 0 ] || echo "Skipped: an earlier UI pull request is still open." >> "$GITHUB_STEP_SUMMARY"
