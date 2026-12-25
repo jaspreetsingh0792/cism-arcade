@@ -471,7 +471,8 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .dash .panel h2 + .statline { margin-top: 4px; }
 .ready-main h1 { font-size: 3rem; line-height: 1; margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
 .caption { color: var(--ink); font-weight: 500; max-width: 52ch; }
-.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-top: 16px; }
+/* 260px fits a card's three figures on one line; 34% stops at two columns. */
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, 34%)), 1fr)); gap: 8px; margin-top: 16px; }
 .dcard {
   background: var(--surface-2);
   border-radius: var(--r);
