@@ -1,0 +1,57 @@
+name: "Agent: UI check"
+
+# Weekly: photograph the main pages at phone and desktop width, fix one problem, open a pull request.
+# It skips the week while an earlier UI pull request is still open. It does not merge.
+on:
+  schedule:
+    - cron: "0 5 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency: ui-check
+
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for an open UI pull request
+        id: queue
+        run: |
+          open=$(gh pr list --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("agent/ui-"))] | length')
+          echo "open=$open" >> "$GITHUB_OUTPUT"
+          echo "BRANCH=agent/ui-$(date -u +%F)-$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          [ "$open" = 0 ] || echo "Skipped: an earlier UI pull request is still open." >> "$GITHUB_STEP_SUMMARY"
+      - uses: ./.github/actions/banks
+        if: steps.queue.outputs.open == '0'
+        with:
+          token: ${{ secrets.BANKS_REPO_TOKEN }}
+      - uses: actions/setup-node@v4
+        if: steps.queue.outputs.open == '0'
+        with:
+          node-version: 22
+      - name: Take the screenshots
+        if: steps.queue.outputs.open == '0'
+        run: |
+          set -o pipefail
+          git config user.name "securitycertprep-agent" && git config user.email "agent@securitycertprep.com"
+          npm install --no-save --no-package-lock playwright-core@1
+          mkdir ui-shots
+          node scripts/ui-shots.mjs ui-shots | tee ui-shots/results.txt
+      - uses: anthropics/claude-code-action@v1
+        if: steps.queue.outputs.open == '0'
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are the SecurityCertPrep UI agent. Read agents/README.md, then follow agents/ui.md exactly.
+            The screenshots are in ui-shots/. Your branch is ${{ env.BRANCH }}.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Read,Edit,Glob,Grep,Bash(node scripts/ui-shots.mjs ui-after),Bash(npm test),Bash(git status),Bash(git diff:*),Bash(git log:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*)"
