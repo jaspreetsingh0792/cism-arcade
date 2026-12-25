@@ -10,11 +10,19 @@
 // umamiSrc:        script URL of your Umami server, e.g. https://stats.securitycertprep.com/script.js
 // umamiWebsiteId:  the website id Umami shows for securitycertprep.com
 // umamiDomains:    only count visits on these hosts, e.g. securitycertprep.com (keeps local testing out)
+//
+// passExams:       exams whose pass is on sale. Empty = payments off, waitlist only.
+//                  Turn on only after every step in docs/PAYMENT-READINESS.md.
+// paddleToken:     Paddle client-side token (public by design); empty when using Stripe
+// paddleSandbox:   true only while testing with a sandbox token
 
 export const CONFIG = {
   supabaseUrl: 'https://azwjvvshyammvxoumamq.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6d2p2dnNoeWFtbXZ4b3VtYW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk0NDEsImV4cCI6MjExMjE2NTQ0MX0.cbmorXcAgmE0QSIz7x-sbKV5j6l6zgM66zbFd1UNphw',
   umamiSrc: 'https://cloud.umami.is/script.js',
   umamiWebsiteId: '6ac5912b-a916-4871-b7c6-631ad2aeedac',
-  umamiDomains: 'securitycertprep.com'
+  umamiDomains: 'securitycertprep.com',
+  passExams: [],
+  paddleToken: '',
+  paddleSandbox: false
 };

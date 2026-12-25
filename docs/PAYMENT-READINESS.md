@@ -1,6 +1,38 @@
 # Payment readiness checklist (exam pass)
 
-Payments are **off** and no payment provider is integrated. This lists what must be true before the exam pass takes real money. It is a requirements list, not an implementation. Every item needs the owner's decision or sign-off.
+Payments are **off**. The connection for either Paddle or Stripe is built and tested with stand-ins, but no provider account, key or price exists yet and nothing has been run against a real sandbox. The numbered list is what must be true before the exam pass takes real money. Every item needs the owner's decision or sign-off.
+
+## What is built (items 6–11, 13 and 16)
+
+- `supabase/migrations/019_payments.sql`: orders, processed event ids, and the functions that give or take back access. **Not applied to production yet.**
+- `supabase/functions/checkout` and `supabase/functions/payment-webhook`, sharing `_shared/payments.js`. **Not deployed yet.**
+- `js/checkout.js` and the pass page. Off while `passExams` in `js/config.js` is empty.
+- A pass is given only by a signed webhook. The price comes from server settings and is checked again after a Paddle payment. A full refund or a dispute takes back the unused time; a won dispute returns it. Partial refunds keep the pass.
+- A second purchase of the same exam adds six months to the current end date.
+
+## Switching on, once a provider is chosen
+
+Do all of this in the provider's sandbox first, then again with live keys. The owner enters the keys; agents never handle them.
+
+1. Apply `019_payments.sql` in the Supabase SQL editor.
+2. In the provider dashboard, create six one-time prices: pro and entry, in USD, INR and EUR.
+3. Paddle only: get the domain approved, set the default payment link to `https://securitycertprep.com/`, and confirm that `currency_code` with these prices charges the intended currency.
+4. Set the Edge Function secrets listed at the top of `_shared/payments.js`: `PAYMENT_PROVIDER`, `PASS_EXAMS` (one exam first), `PASS_PRICE_IDS`, and that provider's API key and webhook secret.
+5. Deploy: `supabase functions deploy checkout payment-webhook --project-ref azwjvvshyammvxoumamq`.
+6. Point a webhook at `https://azwjvvshyammvxoumamq.supabase.co/functions/v1/payment-webhook` with these events:
+   - Paddle: `transaction.completed`, `adjustment.created`, `adjustment.updated`
+   - Stripe: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.funds_withdrawn`, `charge.dispute.funds_reinstated`
+7. In `js/config.js`, set `passExams` to the same exam. For Paddle also set `paddleToken`, and `paddleSandbox: true` only on a test copy.
+8. Buy, refund and dispute in the sandbox. Check `pass_orders`, `payment_events` and `entitlements` each time.
+
+To stop sales: empty `passExams`, then clear `PAYMENT_PROVIDER`. Keep the webhook and its secret, so refunds still work.
+
+Orders with status `review` were paid but gave no pass (changed price or deleted account). Handle them by hand:
+`select * from public.pass_orders where status = 'review';`
+
+Stripe does not calculate VAT here. If Stripe is chosen, settle tax (item 3) before launch. The checkbox about the 14-day right to cancel is a draft and needs the same review as the terms.
+
+## Before taking real money
 
 1. **Seller identity.** Decide who legally sells the pass and receives payouts. Publish their legal name, address and contact details on the site.
 2. **Policies.** Write terms of sale, an updated privacy policy (payments, provider, retention), and refund and cancellation terms, including the EU 14-day withdrawal right for digital content and the customer's explicit consent to waive it on immediate access. Have them reviewed.

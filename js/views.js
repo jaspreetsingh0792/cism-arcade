@@ -1255,12 +1255,27 @@ export function viewPass(model) {
     sent: `Check ${esc(waitlist.email || 'your email')} and open the link we sent, in this browser. You’re on the waitlist once you do; until then nothing is saved.`,
     'send-error': `We couldn’t send the email, so you’re not on the waitlist yet${waitlist.message ? ` (${esc(waitlist.message)})` : ''}. Check the address and try again in a minute.`
   };
+  const open = model.onSale === true;
+  const checkout = model.checkout || '';
   let action;
-  if (access.status === 'loading') {
+  if (open && (checkout === 'confirming' || checkout === 'slow')) {
+    action = `<p id="checkout-status" data-announce>${checkout === 'confirming' ? 'Thanks. We’re confirming your payment…' : 'Your payment isn’t confirmed yet. This can take a few minutes. Don’t pay again: refresh the pass status, or write to <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a>.'}</p>
+          ${checkout === 'slow' ? '<button class="btn" type="button" data-act="refresh-pass">Refresh pass status</button>' : ''}`;
+  } else if (access.status === 'loading') {
     action = '<p class="meta">Checking your exam pass…</p>';
   } else if (access.status === 'error') {
     action = `<p class="meta">We couldn’t check whether you have an exam pass. Free practice still works.</p>
           <button class="btn" type="button" data-act="retry-pass">Try again</button>`;
+  } else if (open) {
+    const busy = checkout === 'busy';
+    action = access.status === 'guest'
+      ? '<button class="btn primary" type="button" data-act="sign-in-to-buy">Sign in to buy</button>'
+      : `<form class="stack" data-act="buy-pass">
+          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> Give me access right away. I understand that I then lose my 14-day right to cancel.</label>
+          <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : `Buy for ${passPrice(EXAM, currency)}`}</button>
+          <p class="meta" id="checkout-status" data-announce>${{ error: 'Checkout didn’t open and you have not been charged. Try again in a minute.', limited: 'Too many tries in the last hour. You have not been charged. Try again later.' }[checkout] || ''}</p>
+        </form>
+        <p class="meta">Bought a pass already? <button class="linkish" type="button" data-act="refresh-pass">Refresh pass status</button></p>`;
   } else if (access.status === 'guest' && model.authEnabled && note !== 'guest') {
     // Guests join with an email only: the ticked box is their consent, the emailed link confirms the address.
     const busy = note === 'busy';
@@ -1282,9 +1297,9 @@ export function viewPass(model) {
   const options = CURRENCIES.map((code) => `<option value="${code}"${code === currency ? ' selected' : ''}>${CURRENCY_NAMES[code]}</option>`).join('');
   return `
     <section>
-      <p class="eyebrow">Coming soon</p>
+      ${open ? '' : '<p class="eyebrow">Coming soon</p>'}
       <h1>${exam} exam pass</h1>
-      <p class="lede">Practice stays free. The planned exam pass adds full-length mocks and deeper analytics for one exam. Payments aren’t open yet: join the waitlist and we’ll tell you when they are.</p>
+      <p class="lede">${open ? 'Practice stays free. The exam pass adds full-length mocks and deeper analytics for one exam.' : 'Practice stays free. The planned exam pass adds full-length mocks and deeper analytics for one exam. Payments aren’t open yet: join the waitlist and we’ll tell you when they are.'}</p>
       <div class="split-2 pass-compare">
         <div class="panel">
           <h2>Free, always</h2>
@@ -1302,9 +1317,9 @@ export function viewPass(model) {
         <div class="panel pass-panel">
           <h2>Exam pass</h2>
           <p class="pass-price"><b>${passPrice(EXAM, currency)}</b> for six months</p>
-          <p class="meta">${currency === 'EUR' ? 'Planned one-time price, including VAT. No automatic renewal.' : 'Planned one-time price. No automatic renewal. Any tax will be confirmed before payments open.'}</p>
+          <p class="meta">${open ? 'One-time price. No automatic renewal. The checkout shows the final total, including any tax, before you pay.' : currency === 'EUR' ? 'Planned one-time price, including VAT. No automatic renewal.' : 'Planned one-time price. No automatic renewal. Any tax will be confirmed before payments open.'}</p>
           <p class="meta">One exam (${exam}), ${PASS_MONTHS} calendar months of access from purchase.</p>
-          <p class="meta">Payments are not open yet. Joining the waitlist is free.</p>
+          ${open ? '' : '<p class="meta">Payments are not open yet. Joining the waitlist is free.</p>'}
           <ul class="ticks">
             <li>Full-length timed mocks at real exam length (${EXAM.questions} questions)</li>
             <li>Unseen quick and full-length mocks that skip questions you’ve answered</li>
@@ -1318,7 +1333,7 @@ export function viewPass(model) {
             <label for="pass-currency">Currency</label>
             <select id="pass-currency">${options}</select>
           </div>
-          <p class="fineprint">Suggested from your time zone. Changing it only changes how the price is shown here.</p>
+          <p class="fineprint">Suggested from your time zone. ${open ? 'This is the currency you pay in.' : 'Changing it only changes how the price is shown here.'}</p>
         </div>
       </div>
       ${notice}

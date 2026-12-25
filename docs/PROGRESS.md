@@ -26,7 +26,7 @@ Readiness stays hidden until every domain qualifies. Each domain combines accura
 
 ## Free and paid (exam pass, payments off)
 
-Payments are **off**. No payment provider is integrated. The waitlist is the only commercial call to action. The pre-launch checklist is in `docs/PAYMENT-READINESS.md`.
+Payments are **off**. The Paddle and Stripe connection is built but not switched on or deployed. The waitlist is the only commercial call to action. The pre-launch checklist is in `docs/PAYMENT-READINESS.md`.
 
 | Free forever | Exam pass (per exam) |
 | --- | --- |

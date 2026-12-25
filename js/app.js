@@ -7,6 +7,7 @@ import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
+import { onSale, openCheckout } from './checkout.js';
 import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, rememberJoin, takeJoin, viewJoin, viewTrainer } from './cohorts.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
@@ -70,6 +71,7 @@ let CHOOSE = false;
 
 /** Set when this page was opened with ?exam= (a link or an exam switch): the account then follows it. */
 let URL_EXAM = null;
+let CHECKOUT_DONE = false;
 
 /** Domain offered on Practice after a public domain page linked here (?exam=<id>&domain=<n>). Kept for this tab only. */
 let ENTRY_DOMAIN = null;
@@ -116,11 +118,13 @@ function pickExam() {
     ENTRY_TOPIC = entryTopic(sessionStorage.getItem(topicKey(exam.id)));
   } catch { ENTRY_TOPIC = fromTopic; }
   // The choice is remembered, so keep ?exam=, ?domain= and ?topic= out of the address bar, bookmarks and autocomplete.
-  if (fromUrl !== null || params.has('domain') || params.has('topic')) {
+  CHECKOUT_DONE = params.get('checkout') === 'done';
+  if (fromUrl !== null || params.has('domain') || params.has('topic') || params.has('checkout')) {
     const url = new URL(location.href);
     url.searchParams.delete('exam');
     url.searchParams.delete('domain');
     url.searchParams.delete('topic');
+    url.searchParams.delete('checkout');
     history.replaceState(history.state, '', url.toString());
   }
 }
@@ -189,6 +193,8 @@ const state = {
   entitlements: { status: 'guest', rows: [], userId: null },
   /** Exam pass waitlist button for one exam and account: status '', 'busy', 'joined', 'already', 'guest' or 'error'. */
   waitlist: { status: '', exam: '', userId: null },
+  /** Buying a pass: '', 'busy', 'confirming', 'slow', 'limited' or 'error'. */
+  checkout: '',
   /** localStorage key of the current identity's progress (guest or the signed-in user). */
   memoryKey: GUEST_KEY,
   /** #/session was opened while a paid session waited for the pass check: open it once the check passes. */
@@ -492,6 +498,8 @@ function model() {
     }),
     ...passModel(),
     waitlist: state.waitlist,
+    onSale: onSale(CONFIG, EXAM.id),
+    checkout: state.checkout,
     userEmail: state.user?.email || '',
     currency: chosenCurrency(timeZone())
   };
@@ -1241,6 +1249,10 @@ function onClick(event) {
       state.accountMessage = 'Sign in or create a free account, then confirm on the exam pass page. You have not joined yet.';
       location.hash = '#/account';
     }
+  } else if (act === 'sign-in-to-buy') {
+    try { localStorage.setItem('pass.return', JSON.stringify({ exam: EXAM.id, until: Date.now() + 3600000 })); } catch {}
+    state.accountMessage = 'Sign in or create a free account first. Your pass is saved to that account.';
+    location.hash = '#/account';
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
   } else if (act === 'retry-scenes') {
@@ -1621,6 +1633,7 @@ async function onSubmit(event) {
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;
+  if (form.dataset.act === 'buy-pass') return buyPass(new FormData(form));
   if (form.dataset.act === 'waitlist-email') return joinByEmail(new FormData(form));
   const fields = new FormData(form);
   const email = String(fields.get('email') || '').trim();
@@ -1674,6 +1687,31 @@ async function joinByEmail(fields) {
     try { localStorage.removeItem('pass.return'); } catch {}
     trackEvent('pass-waitlist-error', { exam, reason: 'email-not-sent' });
   } else trackEvent('pass-waitlist-email-sent', { exam });
+  render();
+}
+
+async function buyPass(fields) {
+  if (!onSale(CONFIG, EXAM.id) || fields.get('consent') !== 'yes' || !state.user || state.checkout === 'busy') return;
+  state.checkout = 'busy';
+  render();
+  trackEvent('checkout-start', { exam: EXAM.id });
+  state.checkout = await openCheckout({ supabase: remote.supabase, config: CONFIG, exam: EXAM.id, currency: chosenCurrency(timeZone()) });
+  render();
+}
+
+/** Back from a payment: the pass appears once the provider's webhook lands, usually within seconds. */
+async function confirmPurchase() {
+  state.checkout = 'confirming';
+  for (let i = 0; i < 10; i += 1) {
+    await account.loadEntitlements();
+    if (passModel().premium) {
+      state.checkout = '';
+      render();
+      return;
+    }
+    await new Promise((done) => setTimeout(done, 3000));
+  }
+  state.checkout = 'slow';
   render();
 }
 
@@ -1886,6 +1924,7 @@ async function loadRest() {
   if (returnToPass && state.user && !state.recovery) location.hash = '#/pass';
   const route = currentRoute();
   state.ready = true;
+  if (CHECKOUT_DONE && state.user) void confirmPurchase();
   if (route === 'session' && !state.session) tryResume();
   state.route = state.session && route !== 'scenes' ? 'session' : (route === 'session' ? 'practice' : route);
   render();

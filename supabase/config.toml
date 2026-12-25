@@ -1,0 +1,7 @@
+# Both functions check the caller themselves: checkout asks Supabase Auth who the user is,
+# payment-webhook verifies the provider's signature.
+[functions.checkout]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false
