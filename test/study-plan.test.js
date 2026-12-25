@@ -27,6 +27,7 @@ test('plan prioritises confident mistakes, includes guesses and due cards and st
 test('confidence is optional and resets when changing the answer or moving on', () => {
   const session = selectOption(createSession({ mode: 'practice', questions, label: 'Practice' }), 0);
   assert.match(viewSession(session), /How confident/);
+  assert.match(viewSession(session), /<div class="actions">\s*<label class="confidence-picker">Picked A\. How confident\?[\s\S]*?<\/label><button[^>]*data-act="check"/, 'the rating stays beside Check answer');
   assert.doesNotMatch(viewSession({...session,mode:'mock'}), /How confident/);
   assert.doesNotMatch(viewSession({...session,mode:'srs'}), /How confident/);
   session.confidence = 'guess';

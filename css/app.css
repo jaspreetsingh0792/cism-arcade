@@ -580,11 +580,13 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .paper.pinned .stem { font-size: 1rem; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   html:has(.paper.pinned) { scroll-padding-top: 128px; }
 }
-/* Before Check, the button stays in view above the bottom bar, so long options cannot push it off the screen. */
+/* Once an option is picked, the confidence rating and Check answer stay in view together above the bottom bar.
+   The scroll padding is there before the pick too, so an option reached by keyboard is already clear of the strip. */
 @media (max-width: 1023px) and (min-height: 600px) {
-  .q-side:has([data-act="check"]) { display: contents; }
-  .actions:has([data-act="check"]) { position: sticky; bottom: calc(var(--tab-h) + var(--safe)); z-index: 2; margin: 16px -16px 0; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--line); }
-  html:has([data-act="check"]) { scroll-padding-bottom: calc(var(--tab-h) + var(--safe) + 76px); }
+  .q-side:has([data-act="check"]:enabled) { display: contents; }
+  .actions:has([data-act="check"]:enabled) { position: sticky; bottom: calc(var(--tab-h) + var(--safe)); z-index: 2; flex-direction: row; align-items: flex-end; gap: 12px; margin: 16px -16px 0; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--line); }
+  .actions:has([data-act="check"]:enabled) .confidence-picker { flex: 1; min-width: 0; margin: 0; font-size: 0.875rem; }
+  html:has([data-act="check"]) { scroll-padding-bottom: calc(var(--tab-h) + var(--safe) + 124px); }
 }
 @media (max-width: 500px) {
   .top { flex-wrap: wrap; gap: 4px 8px; }
@@ -944,7 +946,7 @@ html.js #app > .crawl { display: none; }
 .daily-offer-actions { display: grid; gap: 8px; margin-top: 14px; }
 .report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .report-done { margin-top: 14px; }
-.confidence-picker { display: grid; gap: 6px; margin-block: 12px; }
+.confidence-picker { display: grid; gap: 6px; align-self: stretch; margin-bottom: 8px; }
 
 .exam-date { margin-top: 16px; }
 .exam-date > div { padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: var(--r); }
