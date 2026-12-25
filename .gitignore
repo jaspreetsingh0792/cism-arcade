@@ -52,3 +52,7 @@ test-results/
 /css/scenes.css
 /scenes/
 /data/scenes/
+
+# Screenshots from scripts/ui-shots.mjs
+/ui-shots/
+/ui-after/

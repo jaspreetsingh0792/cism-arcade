@@ -22,9 +22,10 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 | Thread scout | [scout.md](scout.md) | Daily, 05:30 UTC | A `Thread drafts YYYY-MM-DD` issue (label `marketing-queue`) with up to 5 reply drafts; the owner posts by hand |
 | Social posts (script, not an agent) | `scripts/social-post.mjs` | Daily, 06:45 UTC | A `social-post` issue with today's question post; posted to Bluesky and X when the owner adds `approved` |
 | Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Mondays, 07:00 UTC | A "Weekly brief" issue listing what needs a decision |
+| UI check | [ui.md](ui.md) | Wednesdays, 05:00 UTC | A pull request that fixes one visible problem on phone or desktop; skipped while an earlier one is open. The owner merges. |
 | Factory | [factory.md](factory.md) | When the owner opens an issue, adds the `factory` label, or runs the workflow with an issue number | A pull request that does the requested work. The owner merges. |
 
-Planned, not scheduled yet: design, email, analytics, revenue, legal check, support. Their roles are in the plan doc; each gets a brief when its work starts.
+Planned, not scheduled yet: email, analytics, revenue, legal check, support. Their roles are in the plan doc; each gets a brief when its work starts.
 
 ## Turning them on
 
