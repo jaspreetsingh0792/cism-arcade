@@ -449,24 +449,13 @@ export function extractQuestions(html) {
 
 
 
-// Daily pages: each daily/day-N.html is the source of that day's QUESTIONS; the build
-// replaces its old one-off markup with the site's daily quiz (css/daily.css, js/daily-quiz.js).
-let cismBankById = null;
-function bankIdFor(card) {
-  if (!cismBankById) {
-    const cism = EXAMS.find((exam) => exam.id === 'cism');
-    cismBankById = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, cism.data), 'utf8')).questions.map((q) => [q.id, q]));
-  }
-  const id = `d1-${String(card.id).padStart(3, '0')}`;
-  const norm = (text) => String(text).toLowerCase().replace(/[^a-z]/g, '');
-  const match = cismBankById.get(id);
-  return match && norm(match.stem) === norm(card.q) ? id : null;
-}
-
+// Daily pages: each daily/day-N.html is the source of that day's question ids; the build writes
+// the site's daily quiz (css/daily.css, js/daily-quiz.js) over it. js/daily-quiz.js loads each question
+// with get_question(), so the bank stays private and an edited question is up to date here too.
 // A source file has `const QUESTIONS = [...]`; a page this build already wrote has #daily-data.
 export function dailyCards(html) {
   const built = html.match(/<script type="application\/json" id="daily-data">([\s\S]*?)<\/script>/);
-  return built ? JSON.parse(built[1]).questions.map(({ bankId, ...card }) => card) : extractQuestions(html);
+  return built ? JSON.parse(built[1]).questions : extractQuestions(html);
 }
 
 export function subscribeForm(source) {
@@ -553,10 +542,8 @@ export function dailyPage(filename, html, dayNumbers) {
     latest,
     prev,
     next,
-    questions: cards.map((c) => ({ ...c, bankId: bankIdFor(c) }))
+    questions: cards
   };
-  const preview = cards.map((c) => `
-          <li><p>${esc(c.q)}</p><ol type="A">${c.choices.map((o) => `<li>${esc(o)}</li>`).join('')}</ol></li>`).join('');
   const trail = [
     { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
     { name: 'CISM', href: '../cism/', absolute: `${SITE}/cism/` },
@@ -575,21 +562,17 @@ export function dailyPage(filename, html, dayNumbers) {
           <li><strong data-stat="done">0</strong><span>days done</span></li>
         </ul>
         <div class="actions">
-          <button class="btn d-start" type="button" data-act="start">Start day ${day}</button>
+          <button class="btn d-start" type="button" data-act="start" disabled>Loading day ${day}…</button>
           ${prev ? `<a class="btn quiet" href="day-${prev}.html">← Day ${prev}</a>` : ''}
           ${next ? `<a class="btn quiet" href="day-${next}.html">Day ${next} →</a>` : ''}
         </div>
         ${subscribeForm('hero')}
         <ul class="d-topics" aria-label="Topics today">${topics.map(([t, n]) => `<li data-topic="${esc(t)}">${esc(t)} <span>${n}</span></li>`).join('')}</ul>
-        <noscript><p class="d-note">The quiz needs JavaScript. The questions are listed below.</p></noscript>
+        <p class="d-note" data-load-error hidden></p>
+        <noscript><p class="d-note">The quiz needs JavaScript.</p></noscript>
       </section>
       <section class="d-stage" id="d-stage" hidden aria-live="polite"></section>
       <section class="d-more" id="d-more">
-        <details class="d-preview">
-          <summary>Preview all ${cards.length} questions</summary>
-          <ol class="d-preview-list">${preview}
-          </ol>
-        </details>
         <h2>Every daily set</h2>
         <ol class="d-days" id="d-days">${dayNumbers.map((n) => `<li><a href="day-${n}.html"${n === day ? ' aria-current="page"' : ''} data-day="${n}">Day ${n}</a></li>`).join('')}</ol>
         <p>New every day: <a href="cism/">today’s 10 CISM questions from every domain</a>. <a href="./">Daily quizzes for other exams</a>.</p>

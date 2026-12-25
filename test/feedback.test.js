@@ -89,7 +89,7 @@ test('daily and answer pages link to a report for their question', async () => {
   const { answerView } = await import('../js/daily-answer.js');
   const q = { id: 'cisa-d1-001', stem: 'Which risk?', topic: 'Audit risk', options: ['A1', 'B1', 'C1', 'D1'], answer: 2, explanation: 'Because.' };
   assert.match(answerView(cisa, q, 'C', 'https://x/daily/answer.html?exam=cisa&id=cisa-d1-001'), /href="\.\.\/\?exam=cisa#\/feedback\?report=cisa-d1-001">Report this question/);
-  assert.match(read('js/daily-quiz.js'), /#\/feedback\?report=\$\{encodeURIComponent\(LIVE \? q\.bankId : `daily-day-\$\{DAY\}-q\$\{state\.ix \+ 1\}`\)\}/);
+  assert.match(read('js/daily-quiz.js'), /#\/feedback\?report=\$\{encodeURIComponent\(q\.bankId\)\}/);
 });
 
 test('brand posts fit X and Bluesky, carry a link facet, and only post after owner approval', async () => {
