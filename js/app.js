@@ -1365,6 +1365,7 @@ function onClick(event) {
     state.session = selectOption(state.session, button.dataset.i);
     saveLive();
     render();
+    showCheck();
   } else if (act === 'check') {
     const result = checkAnswer(state.session);
     if (!result.attempt) return;
@@ -1676,6 +1677,18 @@ async function joinByEmail(fields) {
   render();
 }
 
+/** On a phone the options fill the screen, so after a pick scroll just enough to show the button, keeping the picked option in view. */
+function showCheck() {
+  const button = document.querySelector('[data-act="check"], [data-act="mock-next"]');
+  const picked = document.querySelector('.opt.selected');
+  if (!button || !picked) return;
+  const { scrollPaddingTop, scrollPaddingBottom } = getComputedStyle(document.documentElement);
+  const hidden = button.getBoundingClientRect().bottom - (window.innerHeight - (parseFloat(scrollPaddingBottom) || 0));
+  const room = picked.getBoundingClientRect().top - (parseFloat(scrollPaddingTop) || 0) - 8;
+  const by = Math.min(hidden, room);
+  if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
 function onKey(event) {
   if (state.route === 'scenes') return;
   if (event.target.closest('input, textarea, select')) return;
@@ -1686,6 +1699,7 @@ function onKey(event) {
     state.session = selectOption(state.session, index);
     saveLive();
     render();
+    showCheck();
   } else if (event.key === 'Enter') {
     event.preventDefault();
     if (state.session.mode === 'mock') {
