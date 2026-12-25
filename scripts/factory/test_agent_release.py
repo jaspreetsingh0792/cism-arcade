@@ -48,8 +48,13 @@ class AgentRelease(unittest.TestCase):
         self.assertIn(('pr', 'merge', '7', '-R', release.SITE, '--merge', '--match-head-commit', SHA), [c.args for c in gh.call_args_list])
         for verdict in ('', 'HOLD\nWrong.', 'I would APPROVE', 'APPROVED'):
             gh.reset_mock()
-            release.finish(7, SHA, verdict)
+            api.return_value = []
+            self.assertTrue(release.finish(7, SHA, verdict))
             self.assertNotIn('merge', [c.args[1] for c in gh.call_args_list])
+        api.return_value = [{'body': release.HELD, 'user': {'login': 'github-actions[bot]'}}] * 2
+        self.assertFalse(release.finish(7, SHA, 'HOLD\nStill wrong.'))
+        self.assertIn('close', [c.args[1] for c in gh.call_args_list])
+        api.return_value = pull()
         gh.reset_mock()
         with self.assertRaises(RuntimeError):
             release.finish(7, 'b' * 40, 'APPROVE')
