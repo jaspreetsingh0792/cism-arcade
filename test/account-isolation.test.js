@@ -233,3 +233,14 @@ test('a daily-email change still works, and a thrown error restores the previous
   assert.match(h.state.accountMessage, /Could not change the daily email/);
   assert.notDeepEqual(before, 'busy');
 });
+
+test('daily enrollment requires confirmation of the selected exam', async () => {
+  const h = harness();
+  await signIn(h, A);
+  await tick();
+  const result = h.account.setDailyEmail(true);
+  h.pending('set_my_daily_email')[0].resolve({ data: ['cisa'], error: null });
+  assert.equal(await result, false);
+  assert.deepEqual(h.state.dailyEmail, []);
+  assert.match(h.state.accountMessage, /Could not change/);
+});

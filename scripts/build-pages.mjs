@@ -14,6 +14,7 @@ import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
 import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
+import { TOPIC_OVERVIEWS } from './seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from './seo-content/snippets.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
 import { SITEMAP_BATCH_URLS } from './seo-content/sitemap-batches.mjs';
@@ -334,6 +335,23 @@ function topicGuideBlock(guide) {
       </section>`;
 }
 
+function overviewBlock(overview) {
+  if (!overview) return '';
+  const list = (items) => `<ul class="checklist">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+  return `
+      <section class="guide topic-overview">
+        <h2>${esc(overview.title)}</h2>
+        <p>${esc(overview.intro)}</p>
+        <h3>${esc(overview.principlesTitle)}</h3>
+        ${list(overview.principles)}
+        <h3>${esc(overview.rightsTitle)}</h3>
+        ${list(overview.rights)}
+        <h3>${esc(overview.othersTitle)}</h3>
+        ${list(overview.others)}
+        <p>${esc(overview.closing)}</p>
+      </section>`;
+}
+
 function relatedBlock(related) {
   if (!related.length) return '';
   const items = related.map((page) => `<li><a href="${page.slug}.html">${esc(page.topic)}</a> <span class="count">${page.items.length} ${questionWord(page.items.length)}</span></li>`).join('\n        ');
@@ -636,7 +654,7 @@ export function dailyExamPage(exam, questions) {
         <p>The exam: ${esc(exam.format)}. Today’s set comes from ${order.length.toLocaleString('en-US')} original practice questions across ${exam.domains.length} domains:</p>
         <ul>${exam.domains.map((d) => `<li>Domain ${d.id}: ${esc(d.name)} (${pct(d.weight)})</li>`).join('')}</ul>
         <p>Want more than ${DAILY_COUNT}? <a href="../../?exam=${exam.id}#/practice">Practise all ${esc(exam.name)} domains in the app</a>, free with a dashboard and spaced repetition. <a href="../../${exam.id}/">${esc(exam.name)} topics and study guide</a>.</p>
-        <p><a href="../">Daily quizzes for other exams</a></p>
+        <p><a href="../">Daily quizzes for other exams</a> · <a href="../../trainers/#embed">Put today’s question on your site</a></p>
       </section>
     </main>`;
   return page({
@@ -650,6 +668,64 @@ export function dailyExamPage(exam, questions) {
     linkedData: jsonLdScript(breadcrumbLd(trail)),
     scripts: `\n  <script type="application/json" id="daily-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  <script src="../../js/daily-bridge.js"></script>\n  <script type="module" src="../../js/daily-quiz.js"></script>`
   });
+}
+
+/** The embed code a site owner pastes: the iframe plus a plain link, so the host page links to us. */
+export function embedCode(exam) {
+  return `<iframe src="${SITE}/embed/${exam.id}.html" title="${exam.name} question of the day" width="100%" height="520" style="border:0;max-width:600px" loading="lazy"></iframe>
+<p><a href="${SITE}/daily/${exam.id}/">Free ${exam.name} practice questions</a> from SecurityCertPrep</p>`;
+}
+
+// embed/<exam>.html: today's question 1 in a small box other sites show in an iframe. Not indexed.
+export function embedPage(exam, questions) {
+  const link = `${SITE}/daily/${exam.id}/`;
+  const data = { exam: exam.id, examName: exam.name, order: dailyOrder(questions), link };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>${esc(exam.name)} question of the day | SecurityCertPrep</title>
+  <link rel="canonical" href="${link}" />
+  <style>
+    :root { --bg: #fff; --ink: #14213d; --muted: #52607a; --line: #d6dcea; --accent: #2457d6; --ok: #12733f; --okbg: #e3f6ea; --no: #b42318; --nobg: #fdecea; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111a2e; --ink: #e8edf7; --muted: #a3afc6; --line: #2b3954; --accent: #8db1ff; --ok: #5fd497; --okbg: #12341f; --no: #ff8a80; --nobg: #3a1717; } }
+    :root[data-theme="dark"] { --bg: #111a2e; --ink: #e8edf7; --muted: #a3afc6; --line: #2b3954; --accent: #8db1ff; --ok: #5fd497; --okbg: #12341f; --no: #ff8a80; --nobg: #3a1717; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: transparent; }
+    .e-box { display: flex; flex-direction: column; height: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; max-width: 600px; }
+    .e-q { flex: 1; min-height: 0; overflow-y: auto; }
+    .e-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .e-head strong { color: var(--accent); }
+    .e-stem { font-weight: 600; margin: 0 0 12px; }
+    .e-opts { display: grid; gap: 8px; }
+    .e-opts button { display: flex; gap: 10px; align-items: flex-start; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+    .e-opts button:hover:not(:disabled), .e-opts button:focus-visible { border-color: var(--accent); }
+    .e-opts button:disabled { cursor: default; }
+    .e-opts button b { color: var(--accent); }
+    .e-opts .ok { border-color: var(--ok); background: var(--okbg); }
+    .e-opts .no { border-color: var(--no); background: var(--nobg); }
+    .e-why p { margin: 10px 0 0; }
+    .e-verdict { font-weight: 700; }
+    .e-verdict.ok { color: var(--ok); } .e-verdict.no { color: var(--no); }
+    .e-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+    .e-foot a { color: var(--accent); font-weight: 600; }
+    .e-foot span { color: var(--muted); }
+  </style>${UMAMI}
+</head>
+<body>
+  <div class="e-box" id="box">
+    <div class="e-head"><strong>${esc(exam.name)} question of the day</strong><span>SecurityCertPrep</span></div>
+    <div class="e-q"><p class="e-stem">Loading today’s question…</p></div>
+    <div class="e-foot"><a href="${link}" target="_blank" rel="noopener" ${track('embed-click', { exam: exam.id })}>Try today’s ${DAILY_COUNT} ${esc(exam.name)} questions →</a><span>Free, original practice questions. Unofficial.</span></div>
+  </div>
+  <script type="application/json" id="embed-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  <script type="module" src="../js/embed-daily.js"></script>
+</body>
+</html>
+`;
 }
 
 // daily/: one link per exam's daily quiz.
@@ -999,6 +1075,30 @@ function deeper(q, prefix) {
 const sourcesList = () => `<ul class="sources">${CISM.SOURCES.map((s) => `<li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>`;
 const reviewedLine = () => `<p class="reviewed">Exam facts last checked against ISACA’s pages on <time datetime="${CISM.REVIEWED}">${CISM.REVIEWED_LABEL}</time>. Applies to the CISM exam outline in use from ${CISM.EXAM_FACTS.outlineDate}.</p>`;
 
+/**
+ * A short study path on the CISSP and CISM hubs, built only from features the site already has.
+ * `topicLinks` is already-escaped anchor HTML; `guideHtml` is optional trusted HTML appended to step 3.
+ */
+export function freeStudyPlan(exam, { topicLinks = '', guideHtml = '' } = {}) {
+  const e = encodeURIComponent(exam.id);
+  const where = { exam: exam.id, page: 'hub', cta: 'study-plan' };
+  return `<h2 id="study-plan">Free ${esc(exam.name)} study plan</h2>
+      <p>A simple path through the free tools on this site. Adjust the pace to your own exam date.</p>
+      <ol class="study-plan">
+        <li><strong>Start with today’s quiz.</strong> Answer the <a href="../daily/${e}/" ${track('seo-daily-click', where)}>daily 10-question quiz</a> and read every explanation, including those for options you rejected.</li>
+        <li><strong>Practise one domain at a time.</strong> Pick the domain you know least from the list on this page and open <a href="../?exam=${e}#/practice" ${track('seo-practice-click', where)}>domain practice</a>.</li>
+        <li><strong>Read a topic page when you miss a concept.</strong> ${topicLinks ? `Good places to begin: ${topicLinks}.` : 'Each domain above lists its topic pages.'}${guideHtml}</li>
+        <li><strong>Retry misses with spaced repetition.</strong> Questions you get wrong come back through <a href="../?exam=${e}#/srs" ${track('seo-practice-click', where)}>spaced repetition</a> and the mistake notebook.</li>
+        <li><strong>Check progress with a timed mock.</strong> After each week, take the <a href="../?exam=${e}#/mock" ${track('seo-mock-click', where)}>free 25-question mock</a> and choose the next domain to work on.</li>
+      </ol>
+      <p>This is a self-study routine, not official training, and a practice score does not predict your exam result. SecurityCertPrep is unofficial and not affiliated with or endorsed by ${esc(exam.org)}.</p>
+      `;
+}
+
+const topTopicLinks = (groups) => groups.filter((g) => !g.redirectTo && !g.noindex)
+  .sort((a, b) => b.items.length - a.items.length).slice(0, 3)
+  .map((g) => `<a href="${g.slug}.html">${esc(g.topic)}</a>`).join(', ');
+
 export function cismLanding(exam, questions, groups, pub) {
   const count = questions.length;
   const counts = new Map(exam.domains.map((d) => [d.id, questions.filter((q) => q.domain === d.id).length]));
@@ -1047,7 +1147,7 @@ export function cismLanding(exam, questions, groups, pub) {
           <li>Independent and unofficial</li>
         </ul>
       </section>
-      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#study-plan">Free study plan</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
 
       <h2 id="samples">Ten CISM sample questions with explanations</h2>
       <p>Pick an answer in your head, then open it. Each explanation shows why the other options lose and which management principle the question tests.</p>
@@ -1082,6 +1182,7 @@ export function cismLanding(exam, questions, groups, pub) {
         <li><strong>Start without signing up.</strong> Open the practice app, pick a domain and answer. Your progress stays in this browser.</li>
       </ul>
 
+      ${freeStudyPlan(exam, { topicLinks: topTopicLinks(groups), guideHtml: ' The <a href="guides/30-day-study-plan.html">30-day study plan</a> shows one way to pace it.' })}
       <h2 id="free">What is free and what is planned</h2>
       <p>Free: every practice question with its explanation, the daily quiz, 25-question quick mocks, the mistake notebook and spaced repetition. Planned for an optional paid exam pass: full-length 150-question mocks, unseen-question mocks and readiness analytics. The exam pass is not on sale yet.</p>
 
@@ -1290,13 +1391,14 @@ export function trainersPage(totals) {
       <h2>What you get</h2>
       <ul>
         <li><strong>A join link for your batch.</strong> Students sign in, open your link and agree to share their progress with you. No setup on your side.</li>
-        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%).</li>
+        <li><strong>A domain heatmap.</strong> Accuracy per student and per exam domain over the last 14 days, with a line that tells you where most of the batch is below your threshold (60, 65 or 70%). A student’s domain only counts once they have answered at least 20 questions in it, so a few lucky or unlucky answers don’t decide it.</li>
+        <li><strong>Before and after.</strong> Save a snapshot of the batch, for example at the end of week one, and compare it with the answers given since.</li>
         <li><strong>Practice that explains the trap.</strong> Every question has the answer, an explanation and why the tempting wrong option is wrong. Students also get the daily quiz, timed mocks and a mistake notebook.</li>
         <li><strong>Your name on it.</strong> Students see your batch name when they join.</li>
       </ul>
       ${table}
       <h2>The free pilot</h2>
-      <p>We are running free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
+      <p>The batch tracker is new, and we are now starting free pilots with a few trainers, for one batch each. In return we ask for a short feedback call after the batch, and, if you are happy with it, a testimonial we may publish with your name.</p>
       <h2>What students share, and what they don’t</h2>
       <p>Students join only by ticking a consent box. You see the display name they choose and their accuracy per domain for your batch’s exam. You do not see their email address or their individual answers, and they can leave the batch at any time from their account. See <a href="../privacy.html">Privacy</a>.</p>
       <h2>Good to know</h2>
@@ -1305,6 +1407,11 @@ export function trainersPage(totals) {
         <li>SecurityCertPrep is not affiliated with ISACA, ISC2 or CompTIA, and it is not official training material. Please don’t present it as such.</li>
         <li>The question bank is not exported or licensed for other platforms; students practise on SecurityCertPrep.</li>
       </ul>
+      <h2 id="embed">Put today’s question on your own site</h2>
+      <p>A free box with one new practice question a day, with the answer and the trap explained. It suits a training site, a blog or a study-group page. Paste this code where you want it:</p>
+      <pre class="embed-code"><code>${esc(embedCode(exam))}</code></pre>
+      <p>For another exam, replace both <code>cissp</code> in the code with one of these, and the exam name in the link text: ${EXAMS.filter((e) => e.id !== 'cissp').map((e) => `<code>${e.id}</code> (${esc(e.name)})`).join(', ')}. Add <code>?theme=dark</code> or <code>?theme=light</code> after <code>.html</code> to fix the colours; otherwise it follows the visitor’s setting.</p>
+      <iframe src="../embed/cissp.html" title="Preview: ${esc(exam.name)} question of the day" width="100%" height="520" style="border:0;max-width:600px" loading="lazy"></iframe>
       <h2>Start a pilot</h2>
       <p>Email <a href="${mail}">hello@securitycertprep.com</a> with your batch’s exam, its size and start date. We will set up your batch and send you the join link.</p>
     </main>`;
@@ -1406,6 +1513,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <ul class="domains">
         ${domainRows}
       </ul>
+      ${exam.id === 'cissp' ? freeStudyPlan(exam, { topicLinks: topTopicLinks(groups) }) : ''}
     </main>`;
     const pub = publicSamples(exam, groups);
     if (exam.id === 'cism') {
@@ -1467,6 +1575,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const guide = TOPIC_GUIDES[`${exam.id}/${group.slug}`];
       const label = guide?.label || group.topic;
       const snippet = TOPIC_SNIPPETS[`${exam.id}/${group.slug}`];
+      const overview = TOPIC_OVERVIEWS[`${exam.id}/${group.slug}`];
       const topicCrumbs = [
         { name: 'SecurityCertPrep', href: '../', absolute: `${SITE}/` },
         { name: exam.name, href: './', absolute: `${SITE}/${exam.id}/` },
@@ -1489,14 +1598,14 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>${snippet ? `
       <p class="definition">${esc(snippet.definition)}</p>` : ''}
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}${topicNote?.section || ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
       ${moreBlock(exam, n, samples.length, practiceTopics)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
         title: snippet?.title || `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
-        description: snippet?.description || (guide
+        description: snippet?.description || overview?.description || (guide
           ? `${guide.title}${/[?]$/.test(guide.title) ? '' : '.'} Study guide with a worked example, plus ${n} free ${exam.name} practice ${word} on ${label}.`
           : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`),
         url: `/${exam.id}/${group.slug}.html`,
@@ -1549,8 +1658,10 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     files.set('daily/index.html', dailyHub(dayNumbers[dayNumbers.length - 1]));
     urls.push({ url: '/daily/', source: 'scripts/build-pages.mjs' });
     for (const exam of EXAMS) {
-      files.set(`daily/${exam.id}/index.html`, dailyExamPage(exam, JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || []));
+      const questions = JSON.parse(fs.readFileSync(path.join(ROOT, exam.data), 'utf8')).questions || [];
+      files.set(`daily/${exam.id}/index.html`, dailyExamPage(exam, questions));
       urls.push({ url: `/daily/${exam.id}/`, source: 'scripts/build-pages.mjs' });
+      files.set(`embed/${exam.id}.html`, embedPage(exam, questions));
     }
     files.set('daily/confirm.html', emailPage('confirm'));
     files.set('daily/unsubscribe.html', emailPage('unsubscribe'));

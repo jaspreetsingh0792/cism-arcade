@@ -5,6 +5,7 @@ import { EXAMS } from '../js/domains.js';
 import { build, SITEMAP_MIN_QUESTIONS, slug } from '../scripts/build-pages.mjs';
 import { RANKING_URLS } from '../scripts/seo-content/cism.mjs';
 import { TOPIC_GUIDES } from '../scripts/seo-content/topic-guides.mjs';
+import { TOPIC_OVERVIEWS } from '../scripts/seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from '../scripts/seo-content/snippets.mjs';
 import { SITEMAP_BATCH_URLS } from '../scripts/seo-content/sitemap-batches.mjs';
 
@@ -32,6 +33,22 @@ test('the sitemap has unique URLs and a lastmod on every one', () => {
   }
 });
 
+test('the CISSP and CISM hubs carry a free study plan with internal links and the disclaimer', () => {
+  const files = build();
+  for (const id of ['cissp', 'cism']) {
+    const html = files.get(`${id}/index.html`);
+    const plan = html.slice(html.indexOf('id="study-plan"'));
+    assert.ok(plan.includes(`Free ${id.toUpperCase()} study plan`), id);
+    const list = plan.split('<ol class="study-plan">')[1].split('</ol>')[0];
+    assert.equal((list.match(/<li>/g) || []).length, 5, id);
+    for (const link of [`../daily/${id}/`, `?exam=${id}#/practice`, `?exam=${id}#/srs`, `?exam=${id}#/mock`]) {
+      assert.ok(plan.includes(link), `${id} ${link}`);
+    }
+    assert.match(plan, /not affiliated with or endorsed by/, id);
+    assert.doesNotMatch(plan, /pass rate|guarantee/i, id);
+  }
+});
+
 test('topic pages link to related topics, breadcrumbs and BreadcrumbList JSON-LD', () => {
   const files = build();
   const page = files.get('cism/culture.html');
@@ -56,7 +73,7 @@ test('one-question topics are merged or noindexed, and slug collisions keep ever
   const urls = new Set(locs(sitemap));
   for (const [name, html] of files) {
     if (!/^[a-z0-9]+\/(?!index\.html$)[a-z0-9-]+\.html$/.test(name)) continue;
-    if (name.startsWith('daily/') || name.startsWith('tools/')) continue;
+    if (name.startsWith('daily/') || name.startsWith('tools/') || name.startsWith('embed/')) continue;
     const articles = (html.match(/<article class="q"/g) || []).length;
     const url = `${SITE}/${name}`;
     if (html.includes('http-equiv="refresh"')) {
@@ -270,4 +287,37 @@ test('topic pages with question-led snippets use them and stay within display li
     assert.ok(html.indexOf('class="definition"') < html.indexOf('<article class="q"'), `${key} definition is above the questions`);
     assert.match(html, /Not affiliated with or endorsed by/);
   }
+});
+
+test('topic overviews render above the questions with a short meta description', () => {
+  const files = build();
+  for (const [key, overview] of Object.entries(TOPIC_OVERVIEWS)) {
+    const html = files.get(`${key}.html`);
+    assert.ok(html, `${key} exists`);
+    assert.ok(overview.description.length <= 160, `${key} description length ${overview.description.length}`);
+    assert.ok(html.includes(`<meta name="description" content="${overview.description}" />`), `${key} meta description`);
+    assert.ok(html.includes(`<h2>${overview.title}</h2>`), `${key} overview heading`);
+    assert.ok(html.indexOf('class="guide topic-overview"') < html.indexOf('<article class="q"'), `${key} overview is above the questions`);
+    assert.match(html, /Not affiliated with or endorsed by/);
+  }
+});
+
+test('every exam has an embeddable question box: noindex, out of the sitemap, no bank in the page, code links back', async () => {
+  const { embedCode } = await import('../scripts/build-pages.mjs');
+  const files = build();
+  const sitemap = files.get('sitemap.xml');
+  for (const exam of EXAMS) {
+    const html = files.get(`embed/${exam.id}.html`);
+    assert.ok(html, exam.id);
+    assert.match(html, /<meta name="robots" content="noindex, follow" \/>/);
+    assert.ok(!sitemap.includes(`/embed/${exam.id}.html`));
+    assert.match(html, /src="\.\.\/js\/embed-daily\.js"/);
+    assert.doesNotMatch(html, /"stem"|"explanation"/, 'only question ids, never question text, are in the page');
+    assert.match(html, new RegExp(`href="https://securitycertprep\\.com/daily/${exam.id}/" target="_blank" rel="noopener"`));
+  }
+  const code = embedCode(EXAMS.find((e) => e.id === 'cissp'));
+  assert.match(code, /<iframe src="https:\/\/securitycertprep\.com\/embed\/cissp\.html"[^>]* loading="lazy"><\/iframe>/);
+  assert.match(code, /<p><a href="https:\/\/securitycertprep\.com\/daily\/cissp\/">Free CISSP practice questions<\/a>/, 'a plain link outside the iframe');
+  assert.match(files.get('trainers/index.html'), /id="embed"[\s\S]*&lt;iframe src=&quot;https:\/\/securitycertprep\.com\/embed\/cissp\.html/);
+  assert.match(files.get('daily/cissp/index.html'), /href="\.\.\/\.\.\/trainers\/#embed"/);
 });
