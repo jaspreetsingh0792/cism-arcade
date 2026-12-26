@@ -42,6 +42,7 @@ export function identityFields(user) {
  * @param deps.pushDelta (supabase, delta, userId) => void
  * @param deps.persist   () => void, saves state.store under state.memoryKey
  * @param deps.render    () => void
+ * @param deps.billing   true when subscriptions exist (CONFIG.passBilling)
  * @param deps.exam      () => current exam id
  * @param deps.track     (event, data) => void; failures are ignored
  * @param deps.onIdentity (user, generation) => void, after the switch and before any await
@@ -119,8 +120,13 @@ export function createAccount(deps) {
     render();
     let next;
     try {
-      const { data, error } = await supabase.rpc('my_entitlements');
-      next = error || !Array.isArray(data) ? { status: 'error', rows: [] } : { status: 'ready', rows: cleanEntitlements(data) };
+      const [{ data, error }, subs] = await Promise.all([
+        supabase.rpc('my_entitlements'),
+        deps.billing ? supabase.rpc('my_pass_subscriptions') : { data: [] }
+      ]);
+      next = error || !Array.isArray(data)
+        ? { status: 'error', rows: [] }
+        : { status: 'ready', rows: cleanEntitlements(data), subscriptions: subs.data || [], billingError: Boolean(subs.error) };
     } catch {
       next = { status: 'error', rows: [] };
     }

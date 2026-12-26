@@ -1222,13 +1222,33 @@ export function viewPass(model) {
   const exam = esc(EXAM.name);
   const access = model.access || (model.pass ? { status: 'active', pass: model.pass } : { status: model.user ? 'none' : 'guest' });
   const notice = `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${esc(EXAM.org)}. ${esc(EXAM.mark)} Readiness figures are study estimates, not a prediction of ${esc(EXAM.scale)}.</p>`;
+  const ending = {
+    ending: 'Cancelling…',
+    cancelled: 'Your renewal is cancelled. You won’t be charged again.',
+    withdrawn: 'Your pass is cancelled and your refund is on its way.',
+    failed: 'We couldn’t cancel just now. Try again, or email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a> and we’ll do it for you. Your request counts from the moment you send it.'
+  }[model.checkout] || '';
+  const endingNote = ending ? `<p class="meta" id="checkout-status" data-announce>${ending}</p>` : '';
   if (access.status === 'active' && access.pass) {
+    const sub = model.subscription;
+    const busy = model.checkout === 'ending' ? ' disabled aria-disabled="true"' : '';
+    const manage = sub ? `
+      <h2>Your subscription</h2>
+      <p>${sub.will_end ? 'Your subscription is cancelled and won’t renew.' : 'Your pass renews every month until you cancel.'}</p>
+      <div class="stack">
+        ${sub.will_end ? '' : `<button class="btn" type="button" data-act="end-pass" data-how="cancel"${busy}>Cancel renewal</button>`}
+        ${sub.can_withdraw ? `<button class="btn" type="button" data-act="end-pass" data-how="withdraw"${busy}>Cancel and refund</button>` : ''}
+      </div>
+      ${sub.can_withdraw ? '<p class="meta">You can get a full refund within 14 days of buying, for any reason.</p>' : ''}`
+      : model.billingError ? '<p class="meta">We couldn’t load your subscription. Refresh the pass status, or email <a href="mailto:hello@securitycertprep.com">hello@securitycertprep.com</a> to cancel.</p>' : '';
     return `
     <section>
       <h1>${exam} exam pass</h1>
-      <p class="pass-active"><span class="badge">✓ Active</span> Your ${exam} exam pass is active until ${expiryTime(access.pass.expires_at)} (your time zone).</p>
-      <p class="meta">Full-length mocks, unseen mocks and full analytics are unlocked for ${exam}. Access ends at the time shown.</p>
+      <p class="pass-active"><span class="badge">✓ Active</span> Your ${exam} exam pass is active${sub && !sub.will_end ? '' : ` until ${expiryTime(access.pass.expires_at)} (your time zone)`}.</p>
+      <p class="meta">Full-length mocks, unseen mocks and full analytics are unlocked for ${exam}.${sub && !sub.will_end ? '' : ' Access ends at the time shown.'}</p>
       <div class="stack">${sceneLink}<a class="btn primary" href="#/mock">Take a full mock</a><a class="btn" href="#/dashboard">See my readiness</a><button class="btn ghost" type="button" data-act="refresh-pass">Refresh pass status</button></div>
+      ${manage}
+      ${endingNote}
       ${notice}
     </section>`;
   }
@@ -1255,7 +1275,8 @@ export function viewPass(model) {
     sent: `Check ${esc(waitlist.email || 'your email')} and open the link we sent, in this browser. You’re on the waitlist once you do; until then nothing is saved.`,
     'send-error': `We couldn’t send the email, so you’re not on the waitlist yet${waitlist.message ? ` (${esc(waitlist.message)})` : ''}. Check the address and try again in a minute.`
   };
-  const open = model.onSale === true;
+  const price = esc(model.passPrice || '');
+  const open = Boolean(price);
   const checkout = model.checkout || '';
   let action;
   if (open && (checkout === 'confirming' || checkout === 'slow')) {
@@ -1271,9 +1292,9 @@ export function viewPass(model) {
     action = access.status === 'guest'
       ? '<button class="btn primary" type="button" data-act="sign-in-to-buy">Sign in to buy</button>'
       : `<form class="stack" data-act="buy-pass">
-          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> Give me access right away. I understand that I then lose my 14-day right to cancel.</label>
-          <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : 'Go to checkout'}</button>
-          <p class="meta" id="checkout-status" data-announce>${{ error: 'Checkout didn’t open and you have not been charged. Try again in a minute.', limited: 'Too many tries in the last hour. You have not been charged. Try again later.' }[checkout] || ''}</p>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> <span>I agree to the <a href="terms.html">terms of sale</a> and want my pass to start right away. I can still withdraw within 14 days and get a full refund.</span></label>
+          <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : `Subscribe and pay ${price} per month`}</button>
+          <p class="meta" id="checkout-status" data-announce>${{ already: 'You already have a subscription for this exam. Refresh the pass status.', error: 'Checkout didn’t open and you have not been charged. Try again in a minute.', limited: 'Too many tries in the last hour. You have not been charged. Try again later.' }[checkout] || ''}</p>
         </form>
         <p class="meta">Bought a pass already? <button class="linkish" type="button" data-act="refresh-pass">Refresh pass status</button></p>`;
   } else if (access.status === 'guest' && model.authEnabled && note !== 'guest') {
@@ -1316,6 +1337,8 @@ export function viewPass(model) {
         </div>
         <div class="panel pass-panel">
           <h2>Exam pass</h2>
+          ${open ? `<p class="pass-price"><b>${price}</b> per month, including any VAT</p>
+          <p class="meta">Renews every month until you cancel. Cancel online at any time. <a href="refunds.html">Full refund within 14 days</a>.</p>` : ''}
           <p class="meta">For one exam (${exam}).</p>
           ${open ? '' : '<p class="meta">Payments are not open yet. Joining the waitlist is free.</p>'}
           <ul class="ticks">
@@ -1326,6 +1349,7 @@ export function viewPass(model) {
             <li>A personalised focus drill on your weakest areas</li>
             ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
+          ${endingNote}
           ${action}
           ${open ? `<div class="currency-pick">
             <label for="pass-currency">Currency</label>

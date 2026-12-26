@@ -7,7 +7,7 @@ import { summarize } from './analytics.js';
 import { focusQuestions, summarizeProgress } from './mastery.js';
 import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision, saveCurrency, sessionKind } from './premium.js';
 import { createAccount } from './account.js';
-import { onSale, openCheckout } from './checkout.js';
+import { managePass, monthlyPrice, openCheckout } from './checkout.js';
 import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, rememberJoin, takeJoin, viewJoin, viewTrainer } from './cohorts.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
@@ -193,7 +193,7 @@ const state = {
   entitlements: { status: 'guest', rows: [], userId: null },
   /** Exam pass waitlist button for one exam and account: status '', 'busy', 'joined', 'already', 'guest' or 'error'. */
   waitlist: { status: '', exam: '', userId: null },
-  /** Buying a pass: '', 'busy', 'confirming', 'slow', 'limited' or 'error'. */
+  /** Buying or ending a pass: '', 'busy', 'confirming', 'slow', 'already', 'limited', 'error', 'ending', 'cancelled', 'withdrawn' or 'failed'. */
   checkout: '',
   /** localStorage key of the current identity's progress (guest or the signed-in user). */
   memoryKey: GUEST_KEY,
@@ -252,6 +252,7 @@ const account = createAccount({
   persist,
   render: () => render(),
   exam: () => EXAM.id,
+  billing: CONFIG.passBilling === true,
   examName: () => EXAM.name,
   remote: { deleteAttemptsRemote, deleteAllRemote, pushBank },
   cloud,
@@ -498,7 +499,9 @@ function model() {
     }),
     ...passModel(),
     waitlist: state.waitlist,
-    onSale: onSale(CONFIG, EXAM.id),
+    passPrice: monthlyPrice(CONFIG, EXAM, chosenCurrency(timeZone())),
+    subscription: state.entitlements.subscriptions?.find((s) => s.exam === EXAM.id) || null,
+    billingError: state.entitlements.billingError === true,
     checkout: state.checkout,
     userEmail: state.user?.email || '',
     currency: chosenCurrency(timeZone())
@@ -1249,6 +1252,20 @@ function onClick(event) {
       state.accountMessage = 'Sign in or create a free account, then confirm on the exam pass page. You have not joined yet.';
       location.hash = '#/account';
     }
+  } else if (act === 'end-pass') {
+    const refund = button.dataset.how === 'withdraw';
+    ask({
+      type: 'end-pass',
+      action: button.dataset.how,
+      title: refund ? `Cancel your ${EXAM.name} pass and get a refund?` : `Cancel the renewal of your ${EXAM.name} pass?`,
+      body: refund
+        ? 'Your pass stops now and the full amount goes back to the payment method you used. Your account and answers stay.'
+        : 'You won’t be charged again. You keep your pass until the end of the month you paid for.',
+      actions: [
+        { id: 'yes', label: refund ? 'Confirm: cancel and refund' : 'Confirm: cancel renewal', kind: 'primary' },
+        { id: 'stay', label: 'Keep my pass' }
+      ]
+    });
   } else if (act === 'sign-in-to-buy') {
     try { localStorage.setItem('pass.return', JSON.stringify({ exam: EXAM.id, until: Date.now() + 3600000 })); } catch {}
     state.accountMessage = 'Sign in or create a free account first. Your pass is saved to that account.';
@@ -1456,6 +1473,8 @@ function onClick(event) {
       render();
     } else if (dialog.type === 'delete-cloud' && choice === 'yes') {
       void account.wipeCloud();
+    } else if (dialog.type === 'end-pass' && choice === 'yes') {
+      void endPass(dialog.action);
     } else if (dialog.type === 'delete-progress' && choice === 'yes') {
       void account.deleteProgress();
     } else render();
@@ -1691,12 +1710,21 @@ async function joinByEmail(fields) {
 }
 
 async function buyPass(fields) {
-  if (!onSale(CONFIG, EXAM.id) || fields.get('consent') !== 'yes' || !state.user || state.checkout === 'busy') return;
+  if (!monthlyPrice(CONFIG, EXAM, chosenCurrency(timeZone())) || fields.get('consent') !== 'yes' || !state.user || state.checkout === 'busy') return;
   state.checkout = 'busy';
   render();
   trackEvent('checkout-start', { exam: EXAM.id });
   state.checkout = await openCheckout({ supabase: remote.supabase, config: CONFIG, exam: EXAM.id, currency: chosenCurrency(timeZone()) });
   render();
+}
+
+async function endPass(action) {
+  state.checkout = 'ending';
+  render();
+  const result = await managePass({ supabase: remote.supabase, exam: EXAM.id, action });
+  state.checkout = result;
+  if (result !== 'failed') trackEvent('pass-ended', { exam: EXAM.id, action });
+  await account.loadEntitlements();
 }
 
 /** Back from a payment: the pass appears once the provider's webhook lands, usually within seconds. */
