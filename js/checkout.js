@@ -1,10 +1,14 @@
+import { passTier } from './premium.js';
+
 /**
- * Buying an exam pass with Paddle or Stripe. OFF while CONFIG.passExams is empty.
+ * Buying and cancelling a monthly exam pass with Paddle or Stripe. OFF while CONFIG.passExams is empty.
  * The server (supabase/functions/checkout) picks the provider and the price; this file only opens what it returns.
  * A pass appears only after the provider's signed webhook, never because of anything the browser says.
  */
-export function onSale(config, exam) {
-  return Array.isArray(config?.passExams) && config.passExams.includes(exam);
+
+/** The monthly price to show for this exam ({ id, passTier }) and currency, or '' when it can't be bought. */
+export function monthlyPrice(config, exam, currency) {
+  return config?.passExams?.includes(exam.id) ? config.passPrices?.[passTier(exam)]?.[currency] || '' : '';
 }
 
 let paddle = null;
@@ -23,11 +27,11 @@ function loadPaddle(config) {
   return paddle;
 }
 
-/** Opens the provider's checkout. Returns '' once it is open, else 'limited' or 'error'. */
+/** Opens the provider's checkout. Returns '' once it is open, else 'already', 'limited' or 'error'. */
 export async function openCheckout({ supabase, config, exam, currency, go = (url) => location.assign(url), paddleJs = loadPaddle }) {
   try {
     const { data, error } = await supabase.functions.invoke('checkout', { body: { exam, currency, consent: true } });
-    if (error) return error.context?.status === 429 ? 'limited' : 'error';
+    if (error) return { 409: 'already', 429: 'limited' }[error.context?.status] || 'error';
     if (data?.provider === 'stripe' && String(data.url).startsWith('https://checkout.stripe.com/')) {
       go(data.url);
       return '';
@@ -42,4 +46,14 @@ export async function openCheckout({ supabase, config, exam, currency, go = (url
     }
   } catch { /* offline, blocked script or function not deployed */ }
   return 'error';
+}
+
+/** Ends the signed-in user's subscription: action 'cancel' (no renewal) or 'withdraw' (stop now, full refund). */
+export async function managePass({ supabase, exam, action }) {
+  try {
+    const { data, error } = await supabase.functions.invoke('manage-pass', { body: { exam, action } });
+    return error ? 'failed' : data?.result || 'failed';
+  } catch {
+    return 'failed';
+  }
 }
