@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { isPremium, passCurrency, passFor, passPrice, PREMIUM_DEV_KEY } from '../js/premium.js';
+import { isPremium, passCurrency, passFor, PREMIUM_DEV_KEY } from '../js/premium.js';
 import { examById } from '../js/domains.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
@@ -42,8 +42,6 @@ test('free visitors keep the quick mock; full and unseen mocks link to the pass 
   const page = viewPass({ waitlist: { status: '' }, currency: 'EUR' });
   assert.match(page, /data-act="join-waitlist">Sign in to join the waitlist</);
   assert.match(viewPass({ access: { status: 'none' } }), /data-act="join-waitlist">Join the waitlist</);
-  assert.match(page, /€27<\/b> for six months/);
-  assert.match(viewPass({ waitlist: { status: '' }, currency: 'INR' }), /₹799<\/b> for six months/);
   assert.match(page, /Payments are not open yet/);
   assert.match(viewPass({ waitlist: { status: 'joined', exam: 'cism' }, userEmail: 'a@b.c', user: { id: 'u' } }), /You’re on the waitlist for the CISM exam pass\. We’ll email a@b\.c/);
   assert.match(viewPass({ waitlist: { status: 'guest', exam: 'cism' } }), /href="#\/account">sign in<\/a> and join the waitlist/);
@@ -60,19 +58,13 @@ test('migration 011: browsers read only their own passes and cannot write entitl
   assert.match(sql, /revoke all on function public\.join_pass_waitlist\(text\) from public, anon;/);
 });
 
-test('prices: two tiers in USD, INR and EUR by time zone', () => {
+test('suggested currency by time zone', () => {
   assert.equal(passCurrency('Asia/Kolkata'), 'INR');
   assert.equal(passCurrency('Asia/Calcutta'), 'INR');
   assert.equal(passCurrency('America/New_York'), 'USD');
   assert.equal(passCurrency('America/Sao_Paulo'), 'USD');
   assert.equal(passCurrency('Europe/Amsterdam'), 'EUR');
   assert.equal(passCurrency(''), 'USD', 'unknown time zone: USD (product decision 2026-12-16)');
-  assert.equal(passPrice(examById('cissp'), 'America/Chicago'), 'US$29');
-  assert.equal(passPrice(examById('secplus'), 'America/Chicago'), 'US$19');
-  assert.equal(passPrice(examById('cism'), 'Asia/Kolkata'), '₹799');
-  assert.equal(passPrice(examById('cc'), 'Asia/Kolkata'), '₹499');
-  assert.equal(passPrice(examById('sscp'), 'Europe/Berlin'), '€18');
-  assert.equal(passPrice(examById('cisa'), 'Europe/Berlin'), '€27');
 });
 
 test('the Stats panel links to the exam pass even before any answers', async () => {

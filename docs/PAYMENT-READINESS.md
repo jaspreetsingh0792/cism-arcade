@@ -30,7 +30,7 @@ To stop sales: empty `passExams`, then clear `PAYMENT_PROVIDER`. Keep the webhoo
 Orders with status `review` were paid but gave no pass (changed price or deleted account). Handle them by hand:
 `select * from public.pass_orders where status = 'review';`
 
-Stripe does not calculate VAT here. If Stripe is chosen, settle tax (item 3) before launch. The checkbox about the 14-day right to cancel is a draft and needs the same review as the terms.
+Stripe does not calculate VAT here. If Stripe is chosen, settle tax (item 3) before launch. The checkbox about the 14-day right to cancel must be replaced: the pass is probably a digital service, where that right can't be waived this way (CJEU C-234/25). Plan a 14-day refund and an online cancel function.
 
 ## Before taking real money
 
@@ -38,13 +38,13 @@ Stripe does not calculate VAT here. If Stripe is chosen, settle tax (item 3) bef
 2. **Policies.** Write terms of sale, an updated privacy policy (payments, provider, retention), and refund and cancellation terms, including the EU 14-day withdrawal right for digital content and the customer's explicit consent to waive it on immediate access. Have them reviewed.
 3. **Tax.** Decide between a merchant of record (for example Paddle or Lemon Squeezy) and selling directly (for example Stripe). Confirm VAT/GST/sales-tax duties for EU (OSS), UK, India and US customers. Aim for tax-inclusive advertised prices in all three currencies; confirm with the provider that this is feasible before promising it on the site (today only the EUR price says it includes VAT).
 4. **Provider.** Choose the payment provider. Fixed INR prices favour Paddle or Stripe. Check that it supports one-time payments in USD, INR and EUR.
-5. **Prices.** Create six provider price IDs, for two tiers (pro, entry) × three currencies (USD, INR, EUR), matching `PASS_PRICES` in `js/premium.js`.
+5. **Prices and length.** Not decided (a monthly pass is likely; the earlier six-month prices were withdrawn on 26 December 2026). Before selling, show the price and length on the pass page and make migration 019 grant that length: it still gives six months. A renewing subscription also needs renewal and cancellation handling, which is not built. Then create a provider price ID per tier (pro, entry) and currency (USD, INR, EUR).
 6. **Checkout creation.** An authenticated user starts checkout through a trusted backend (for example a Supabase Edge Function), never with a price or exam taken from the browser alone.
 7. **Server-side validation.** The backend maps (exam, currency) to the price ID itself and checks the exam id against the registry.
 8. **Webhook signatures.** Verify every provider webhook signature and reject unsigned or stale events.
 9. **Idempotency.** Handle each provider event id exactly once.
 10. **Records.** Store payment history and raw event history separately from `entitlements`.
-11. **Entitlements.** Create, or extend from the later of now and the current expiry, a 6-calendar-month row per paid exam via service_role. Decide how a second purchase of the same exam extends it.
+11. **Entitlements.** Create, or extend from the later of now and the current expiry, a row of the decided length per paid exam via service_role. Decide how a second purchase of the same exam extends it.
 12. **Refunds and disputes.** Define what happens to access on a refund, dispute or chargeback, and implement it.
 13. **Event ordering.** Handle delayed, duplicated and out-of-order events (for example a refund arriving before completion).
 14. **Expiry.** Confirm `expires_at` handling and whether to remind people before expiry (no automatic renewal).

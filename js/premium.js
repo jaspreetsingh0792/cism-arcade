@@ -15,21 +15,8 @@
  */
 export const PREMIUM_DEV_KEY = 'cism.premium.dev';
 
-/** Six calendar months from purchase, one exam, one-time, no renewal. */
-export const PASS_MONTHS = 6;
-
-/**
- * Planned exam pass prices, shown while payments are off (competitor analysis, 2026-12-16).
- * "entry" exams are marked passTier: 'entry' in js/domains.js; every other exam is "pro".
- * The EUR prices are meant to include VAT.
- */
-export const PASS_PRICES = {
-  USD: { pro: 29, entry: 19 },
-  INR: { pro: 799, entry: 499 },
-  EUR: { pro: 27, entry: 18 }
-};
+/** Prices and pass length are not decided yet, so nothing here or on the site states them. */
 export const CURRENCIES = ['USD', 'INR', 'EUR'];
-const SYMBOL = { USD: 'US$', INR: '₹', EUR: '€' };
 /** Where an explicit choice on the pass page is remembered (a display preference only). */
 export const CURRENCY_KEY = 'cism.pass.currency';
 
@@ -86,12 +73,6 @@ export function saveCurrency(value, storage = globalThis.localStorage) {
 
 export function passTier(exam) {
   return exam?.passTier === 'entry' ? 'entry' : 'pro';
-}
-
-/** "US$29", "₹799" or "€27". The second argument is a currency code or, as before, a time zone. */
-export function passPrice(exam, currencyOrZone = '') {
-  const code = CURRENCIES.includes(currencyOrZone) ? currencyOrZone : passCurrency(currencyOrZone);
-  return `${SYMBOL[code]}${PASS_PRICES[code][passTier(exam)]}`;
 }
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
