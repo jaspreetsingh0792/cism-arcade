@@ -1292,7 +1292,7 @@ export function viewPass(model) {
     action = access.status === 'guest'
       ? '<button class="btn primary" type="button" data-act="sign-in-to-buy">Sign in to buy</button>'
       : `<form class="stack" data-act="buy-pass">
-          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> I agree to the <a href="terms.html">terms of sale</a> and want my pass to start right away. I can still withdraw within 14 days and get a full refund.</label>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> <span>I agree to the <a href="terms.html">terms of sale</a> and want my pass to start right away. I can still withdraw within 14 days and get a full refund.</span></label>
           <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : `Subscribe and pay ${price} per month`}</button>
           <p class="meta" id="checkout-status" data-announce>${{ already: 'You already have a subscription for this exam. Refresh the pass status.', error: 'Checkout didn’t open and you have not been charged. Try again in a minute.', limited: 'Too many tries in the last hour. You have not been charged. Try again later.' }[checkout] || ''}</p>
         </form>
