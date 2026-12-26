@@ -42,14 +42,7 @@ Readiness appears once: the readiness panel at the top of Stats (and the Practic
 
 ### Prices and currency
 
-`PASS_PRICES` in `js/premium.js` (amounts) and `passTier()` (from `passTier: 'entry'` in `js/domains.js`). Shown everywhere by `passPrice(exam, currency)`.
-
-| Tier | USD | INR | EUR (incl. VAT) |
-| --- | --- | --- | --- |
-| Professional (18 exams) | US$29 | ₹799 | €27 |
-| Entry: CC, SSCP, Security+ | US$19 | ₹499 | €18 |
-
-One-time, `PASS_MONTHS` = 6 calendar months, one exam, no automatic renewal (all planned; nothing is sold).
+No price or pass length is decided or shown (owner, 26 December 2026; a monthly pass is likely). `passTier()` (from `passTier: 'entry'` in `js/domains.js`) still splits exams into professional and entry. The currency selector appears only when an exam is on sale.
 
 Currency: a choice made in the selector on `#/pass` is saved in `localStorage['cism.pass.currency']` (validated against USD/INR/EUR) and wins. Otherwise `passCurrency(timeZone)`: `Asia/Kolkata` or `Asia/Calcutta` → INR; euro-area zones (listed in `EURO_ZONES`, including Bulgaria and Croatia and euro-using territories) → EUR; everything else, including the UK, Switzerland, Canada, Australia, New Zealand, Singapore, the Gulf, Hawaii, UTC and unknown zones → USD. No geolocation or IP lookup. A time zone is a guess about display preference only: travellers, VPNs and shared devices get the wrong default, and it says nothing about residence or tax status.
 

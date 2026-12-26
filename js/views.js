@@ -1,5 +1,5 @@
 import { MIN_ANSWERS } from './analytics.js';
-import { CURRENCIES, PASS_MONTHS, passPrice } from './premium.js';
+import { CURRENCIES } from './premium.js';
 import { mockAvailability, QUICK_MOCK, reviewShare } from './queue.js';
 import { DAILY_COUNT } from './daily-pick.js';
 import { domainById, DOMAINS, EXAM, examById, EXAMS, SEC_PER_QUESTION } from './domains.js';
@@ -1214,7 +1214,7 @@ function expiryTime(iso) {
   return `<time datetime="${date.toISOString()}">${esc(text)}</time>`;
 }
 
-/** The exam pass page: what is free, what the planned pass adds, its price, and the waitlist. */
+/** The exam pass page: what is free, what the planned pass adds, and the waitlist. */
 export function viewPass(model) {
   const hasScenes = SCENE_EXAMS.includes(EXAM.id);
   const sceneNames = SCENE_EXAMS.map(id => esc(examById(id).name)).join(', ');
@@ -1272,7 +1272,7 @@ export function viewPass(model) {
       ? '<button class="btn primary" type="button" data-act="sign-in-to-buy">Sign in to buy</button>'
       : `<form class="stack" data-act="buy-pass">
           <label class="check"><input type="checkbox" name="consent" value="yes" required${busy ? ' disabled' : ''}/> Give me access right away. I understand that I then lose my 14-day right to cancel.</label>
-          <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : `Buy for ${passPrice(EXAM, currency)}`}</button>
+          <button class="btn primary" type="submit" id="buy-pass"${busy ? ' disabled aria-disabled="true"' : ''}>${busy ? 'Opening checkout…' : 'Go to checkout'}</button>
           <p class="meta" id="checkout-status" data-announce>${{ error: 'Checkout didn’t open and you have not been charged. Try again in a minute.', limited: 'Too many tries in the last hour. You have not been charged. Try again later.' }[checkout] || ''}</p>
         </form>
         <p class="meta">Bought a pass already? <button class="linkish" type="button" data-act="refresh-pass">Refresh pass status</button></p>`;
@@ -1316,9 +1316,7 @@ export function viewPass(model) {
         </div>
         <div class="panel pass-panel">
           <h2>Exam pass</h2>
-          <p class="pass-price"><b>${passPrice(EXAM, currency)}</b> for six months</p>
-          <p class="meta">${open ? 'One-time price. No automatic renewal. The checkout shows the final total, including any tax, before you pay.' : currency === 'EUR' ? 'Planned one-time price, including VAT. No automatic renewal.' : 'Planned one-time price. No automatic renewal. Any tax will be confirmed before payments open.'}</p>
-          <p class="meta">One exam (${exam}), ${PASS_MONTHS} calendar months of access from purchase.</p>
+          <p class="meta">For one exam (${exam}).</p>
           ${open ? '' : '<p class="meta">Payments are not open yet. Joining the waitlist is free.</p>'}
           <ul class="ticks">
             <li>Full-length timed mocks at real exam length (${EXAM.questions} questions)</li>
@@ -1329,11 +1327,10 @@ export function viewPass(model) {
             ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
           ${action}
-          <div class="currency-pick">
+          ${open ? `<div class="currency-pick">
             <label for="pass-currency">Currency</label>
             <select id="pass-currency">${options}</select>
-          </div>
-          <p class="fineprint">Suggested from your time zone. ${open ? 'This is the currency you pay in.' : 'Changing it only changes how the price is shown here.'}</p>
+          </div>` : ''}
         </div>
       </div>
       ${notice}

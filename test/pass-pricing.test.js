@@ -1,8 +1,8 @@
-// Phase 3.1 / 3.2: currency suggestion, manual choice, the six planned prices and honest wording.
+// Phase 3.1 / 3.2: currency suggestion, manual choice, tiers, and no price while undecided.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EXAMS, examById } from '../js/domains.js';
-import { chosenCurrency, CURRENCY_KEY, PASS_MONTHS, PASS_PRICES, passCurrency, passPrice, passTier, saveCurrency } from '../js/premium.js';
+import { EXAMS } from '../js/domains.js';
+import { chosenCurrency, CURRENCY_KEY, passCurrency, passTier, saveCurrency } from '../js/premium.js';
 import { createMemoryStorage } from '../js/store.js';
 
 test('time zone suggestions: India INR, euro area EUR, everything else USD', () => {
@@ -35,20 +35,6 @@ test('an explicit choice wins, is validated, and survives blocked storage', () =
   assert.equal(chosenCurrency('Asia/Tokyo', undefined), 'USD');
 });
 
-test('the six planned prices, with an unambiguous US$', () => {
-  assert.deepEqual(PASS_PRICES, { USD: { pro: 29, entry: 19 }, INR: { pro: 799, entry: 499 }, EUR: { pro: 27, entry: 18 } });
-  assert.equal(PASS_MONTHS, 6);
-  const pro = examById('cism');
-  const entry = examById('secplus');
-  assert.equal(passPrice(pro, 'USD'), 'US$29');
-  assert.equal(passPrice(entry, 'USD'), 'US$19');
-  assert.equal(passPrice(pro, 'INR'), '₹799');
-  assert.equal(passPrice(entry, 'INR'), '₹499');
-  assert.equal(passPrice(pro, 'EUR'), '€27');
-  assert.equal(passPrice(entry, 'EUR'), '€18');
-  assert.equal(passPrice(pro, 'America/Chicago'), 'US$29', 'time zone still accepted');
-});
-
 test('all 21 exams have the right tier: CC, SSCP and Security+ are entry', () => {
   assert.equal(EXAMS.length, 21);
   const entry = EXAMS.filter((e) => passTier(e) === 'entry').map((e) => e.id).sort();
@@ -56,20 +42,14 @@ test('all 21 exams have the right tier: CC, SSCP and Security+ are entry', () =>
   for (const exam of EXAMS) assert.ok(['pro', 'entry'].includes(passTier(exam)), exam.id);
 });
 
-test('the pass page says planned, one-time, six months, one exam, no renewal, payments not open, waitlist free', async () => {
+test('no price, currency or pass length appears while prices are undecided', async () => {
   const { viewPass } = await import('../js/views.js');
-  const base = { waitlist: { status: '' }, access: { status: 'none' }, user: { id: 'u' } };
-  const eur = viewPass({ ...base, currency: 'EUR' });
-  assert.match(eur, /€27<\/b> for six months/);
-  assert.match(eur, /Planned one-time price, including VAT\. No automatic renewal\./);
-  assert.match(eur, /Payments are not open yet\. Joining the waitlist is free\./);
-  assert.match(eur, /one exam/i);
-  const usd = viewPass({ ...base, currency: 'USD' });
-  assert.match(usd, /US\$29<\/b> for six months/);
-  assert.doesNotMatch(usd, /including VAT/);
-  assert.match(viewPass({ ...base, currency: 'INR' }), /₹799<\/b>/);
-  // Accessible manual selector with the current choice selected.
-  assert.match(usd, /<label[^>]*for="pass-currency"[^>]*>[^<]*Currency/);
-  assert.match(usd, /<select id="pass-currency"[^>]*>.*<option value="USD" selected>/s);
-  for (const word of [/guarantee/i, /was €/i, /discount/i, /offer ends/i]) assert.doesNotMatch(eur, word);
+  for (const currency of ['USD', 'INR', 'EUR']) {
+    for (const access of [{ status: 'none' }, { status: 'guest' }]) {
+      const page = viewPass({ waitlist: { status: '' }, access, currency, authEnabled: true });
+      assert.doesNotMatch(page, /[€₹$]\s?\d|six months|calendar month|one-time|renewal|pass-currency/i);
+      assert.match(page, /Payments are not open yet\. Joining the waitlist is free\./);
+      assert.match(page, /For one exam \(/);
+    }
+  }
 });

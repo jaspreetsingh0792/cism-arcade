@@ -166,9 +166,9 @@ test('the browser opens only a Stripe page or a Paddle transaction', async () =>
 test('the pass page sells only when the exam is on sale', async () => {
   const { viewPass } = await import('../js/views.js');
   const base = { access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' };
-  assert.doesNotMatch(viewPass(base), /buy-pass|Buy for/);
+  assert.doesNotMatch(viewPass(base), /buy-pass|Go to checkout/);
   const open = viewPass({ ...base, onSale: true });
-  assert.match(open, /Buy for €27/);
+  assert.match(open, /Go to checkout/);
   assert.match(open, /name="consent" value="yes" required/);
   assert.doesNotMatch(open, /Coming soon|waitlist|not open yet|Planned/i);
   assert.match(viewPass({ access: { status: 'guest' }, currency: 'EUR', onSale: true, authEnabled: true }), /Sign in to buy/);
