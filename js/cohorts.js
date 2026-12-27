@@ -284,7 +284,7 @@ export function createCohorts(deps) {
       const cohort = trainer.list.find((c) => c.id === trainer.selected);
       if (!cohort) return;
       const link = joinLink(cohort.join_code, loc);
-      Promise.resolve(navigator.clipboard?.writeText(link)).then(() => { trainer.copied = true; render(); }).catch(() => {});
+      Promise.resolve(navigator.clipboard?.writeText(link)).then(() => { trainer.copied = cohort.id; render(); }).catch(() => {});
     } else if (name === 'cohort-leave') {
       void leave(el.dataset.id);
     }
@@ -390,7 +390,7 @@ function trackerBody(model, t, cohort) {
   const link = model.joinLink;
   const head = `<div class="panel">
       <p>Join link: <code class="invite-url">${esc(link)}</code>
-      <button class="btn small" type="button" data-act="cohort-copy">${t.copied ? 'Copied' : 'Copy link'}</button></p>
+      <button class="btn small" type="button" data-act="cohort-copy">${t.copied === cohort.id ? 'Copied' : 'Copy link'}</button></p>
       <button class="btn small ghost" type="button" data-act="cohort-refresh">Refresh</button>
       <button class="btn small ghost danger" type="button" data-act="cohort-archive">Archive cohort</button>
     </div>`;

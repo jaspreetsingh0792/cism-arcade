@@ -264,3 +264,15 @@ test('weekly consent falls back only when the new join RPC is missing', async ()
     assert.equal(state.cohort.join.status,code === '42501' ? 'ready' : 'done');
   }
 });
+
+test('copy confirmation belongs only to the cohort whose link was copied', () => {
+  const m = model();
+  const t = m.cohort.trainer;
+  Object.assign(t, { status: 'ready', selected: 'c1', copied: 'c1', list: [
+    { id: 'c1', name: 'Practice', exam: 'cissp', join_code: 'abc123abc123' },
+    { id: 'c2', name: 'January', exam: 'cissp', join_code: 'def456def456' }
+  ] });
+  assert.match(viewTrainer(m), /data-act="cohort-copy">Copied<\/button>/);
+  t.selected = 'c2';
+  assert.match(viewTrainer(m), /data-act="cohort-copy">Copy link<\/button>/);
+});
