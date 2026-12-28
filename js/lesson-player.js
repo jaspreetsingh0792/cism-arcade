@@ -228,18 +228,48 @@ export function viewPlay(lesson, play, { castLine, topic, exam, fullscreen = '' 
 const KEY = 'scp.lessons.v1';
 const read = (storage) => { try { return JSON.parse(storage.getItem(KEY)) || {}; } catch { return {}; } };
 
-/** { lessonId: { i, done, known, of } } for one learner and exam, kept in this browser only. */
+/** { lessonId: { i, done, known, of, at } } for one learner and exam. sync.js copies it to the account. */
 export function lessonProgress(storage, owner, exam) {
   return read(storage)[`${owner}/${exam}`] || {};
 }
 
-export function saveLesson(storage, owner, lesson, play) {
+export function saveLesson(storage, owner, lesson, play, now = Date.now()) {
   const all = read(storage);
   const mine = all[`${owner}/${lesson.exam}`] ||= {};
   const finished = play.i === lessonSteps(lesson).length - 1;
-  const row = { ...mine[lesson.id], i: finished ? 0 : play.i };
+  const row = { ...mine[lesson.id], i: finished ? 0 : play.i, at: now };
   if (finished) row.done = true;
   if (finished && play.marks.length) Object.assign(row, { known: play.marks.filter(Boolean).length, of: lesson.check.length });
   mine[lesson.id] = row;
-  try { storage.setItem(KEY, JSON.stringify(all)); } catch {}
+  write(storage, all);
+}
+
+const write = (storage, all) => { try { storage.setItem(KEY, JSON.stringify(all)); } catch {} };
+
+/**
+ * Joins the account's rows with this browser's. The newest place wins and a finished lesson stays finished,
+ * as in save_lesson_progress(). Returns what changed here ("exam/id") and the rows the account still lacks.
+ */
+export function mergeLessons(storage, owner, rows) {
+  const all = read(storage);
+  const changed = [];
+  const known = new Map(rows.map((row) => [`${row.exam}/${row.id}`, row]));
+  for (const { exam, id, ...theirs } of rows) {
+    const mine = (all[`${owner}/${exam}`] ||= {})[id];
+    if (mine && (mine.at || 1) >= theirs.at && (mine.done || !theirs.done)) continue;
+    const [newer, older] = mine && (mine.at || 1) >= theirs.at ? [mine, theirs] : [theirs, mine || {}];
+    all[`${owner}/${exam}`][id] = { ...older, ...newer, ...(older.done || newer.done ? { done: true } : {}) };
+    changed.push(`${exam}/${id}`);
+  }
+  if (changed.length) write(storage, all);
+  const missing = Object.entries(all).filter(([key]) => key.startsWith(`${owner}/`)).flatMap(([key, lessons]) => {
+    const exam = key.slice(owner.length + 1);
+    return Object.entries(lessons).map(([id, row]) => ({ exam, id, ...row, at: row.at || 1 }))
+      .filter((row) => { const theirs = known.get(`${exam}/${row.id}`); return !theirs || row.at > theirs.at || (row.done && !theirs.done); });
+  });
+  return { changed, missing };
+}
+
+export function clearLessons(storage, owner) {
+  write(storage, Object.fromEntries(Object.entries(read(storage)).filter(([key]) => !key.startsWith(`${owner}/`))));
 }

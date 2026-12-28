@@ -1,4 +1,4 @@
-import { act as lessonAct, lessonProgress, lessonSteps, newPlay, saveLesson } from './lesson-player.js';
+import { act as lessonAct, clearLessons, lessonProgress, lessonSteps, mergeLessons, newPlay, saveLesson } from './lesson-player.js';
 import { lessonFor, lessonRoute, readLesson, viewLessons } from './lessons.js';
 import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
@@ -38,7 +38,7 @@ import {
   withoutBank,
   withSession
 } from './store.js';
-import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
+import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pullLessons, pushLessons, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
   gate, shell, sceneRoute, sceneGate, sessionText,
   viewAccount,
@@ -256,7 +256,11 @@ const account = createAccount({
   exam: () => EXAM.id,
   billing: CONFIG.passBilling === true,
   examName: () => EXAM.name,
-  remote: { deleteAttemptsRemote, deleteAllRemote, pushBank },
+  remote: {
+    deleteAttemptsRemote,
+    deleteAllRemote: async (supabase, userId) => { await deleteAllRemote(supabase, userId); clearLessons(localStorage, userId); },
+    pushBank
+  },
   cloud,
   track: trackWaitlist,
   onIdentity: (user, token) => {
@@ -277,6 +281,7 @@ const account = createAccount({
       if (back.join) queueMicrotask(() => void account.joinWaitlist({ count: false }));
     }
     if (user && !state.recovery) void syncExamChoice(user, token);
+    if (user) void syncLessons();
   },
   onEntitlements: () => {
     if (!state.pendingResume || currentRoute() !== 'session' || state.session) return;
@@ -573,6 +578,29 @@ function lessonModel() {
 
 const lessonOwner = () => state.user?.id || 'guest';
 
+let lessonSync = null;
+/** Brings lesson progress from the account and sends what it lacks. A failure is retried at the next sync. */
+function syncLessons() {
+  const owner = state.user?.id;
+  const supabase = remote?.supabase;
+  if (!owner || !supabase) return Promise.resolve();
+  if (lessonSync?.owner === owner) return lessonSync.work;
+  const work = (async () => {
+    const { changed, missing } = mergeLessons(localStorage, owner, await pullLessons(supabase));
+    if (state.user?.id !== owner) return;
+    // Another device went further in the lesson that is open here: go to that screen.
+    const id = lesson?.status === 'ready' ? lesson.body.id : null;
+    if (id && changed.includes(`${EXAM.id}/${id}`)) {
+      const saved = lessonProgress(localStorage, owner, EXAM.id)[id];
+      if (saved.i !== lesson.play.i) lesson.play = newPlay(saved, lesson.body);
+    }
+    if (changed.length && state.route === 'lessons' && state.ready) render();
+    await pushLessons(supabase, missing, owner);
+  })().catch(() => {}).finally(() => { if (lessonSync?.work === work) lessonSync = null; });
+  lessonSync = { owner, work };
+  return work;
+}
+
 let lessonStyles;
 /** The lesson pages have their own styles, so the first page stays light. A failed load never blocks the text. */
 function loadLessonStyles() {
@@ -625,7 +653,12 @@ function playLesson(action, value) {
       el.querySelector('.swap-on').setAttribute('aria-hidden', String(!on));
     }
   }
-  if (play.i !== before.i) saveLesson(localStorage, lessonOwner(), lesson.body, play);
+  if (play.i !== before.i) {
+    const owner = lessonOwner();
+    const { exam, id } = lesson.body;
+    saveLesson(localStorage, owner, lesson.body, play);
+    if (state.user && remote?.supabase) void pushLessons(remote.supabase, [{ exam, id, ...lessonProgress(localStorage, owner, exam)[id] }], owner).catch(() => {});
+  }
   const finished = play.i !== before.i && play.i === lessonSteps(lesson.body).length - 1;
   if (finished) trackEvent('lesson-done', { exam: EXAM.id });
   if (finished || (action === 'pick' && value === lesson.body.decision.answer)) void celebrate(finished);
@@ -641,7 +674,9 @@ async function celebrate(big) {
 async function loadLesson(current, id, status) {
   current.status = 'loading';
   try {
-    const [body] = await Promise.all([readLesson(remote?.supabase, EXAM.id, id, status), loadLessonStyles()]);
+    const [body] = await Promise.all([readLesson(remote?.supabase, EXAM.id, id, status), loadLessonStyles(),
+      // Open at the place reached on another device, but never wait long for it.
+      Promise.race([syncLessons(), new Promise((resolve) => setTimeout(resolve, 2500))])]);
     if (!body) throw Error('missing');
     Object.assign(current, { status: 'ready', body, play: newPlay(lessonProgress(localStorage, lessonOwner(), EXAM.id)[id], body) });
     trackEvent('lesson-open', { exam: EXAM.id });
@@ -1638,7 +1673,7 @@ function onClick(event) {
     ask({
       type: 'delete-cloud',
       title: 'Delete cloud data?',
-      body: 'This removes your attempts, mocks, private banks, and spaced-repetition rows from the connected project. The copy in this browser is cleared too.',
+      body: 'This removes your attempts, mocks, private banks, spaced-repetition rows and lesson progress from the connected project. The copy in this browser is cleared too.',
       actions: [
         { id: 'no', label: 'Cancel', kind: 'primary' },
         { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
@@ -1918,6 +1953,7 @@ function onKey(event) {
 function onHash() {
   if (!state.ready) void ensureLoaded();
   const route = currentRoute();
+  if (route === 'lessons') void syncLessons();
   if (mockLive() && route !== 'session' && !state.allowLeave) {
     const href = location.hash || '#/';
     history.pushState(null, '', '#/session');
@@ -1996,6 +2032,7 @@ async function boot() {
   window.addEventListener('hashchange', onHash);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) void recheckScenes();
+    if (!document.hidden && state.route === 'lessons') void syncLessons();
   });
   window.addEventListener('storage', event => {
     if (event.key === 'cism.premium.dev' && (sceneSession || state.route === 'scenes')) render();

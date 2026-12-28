@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { setExam, topicSlug } from '../js/domains.js';
 import { LESSON_INDEX, lessonFor, lessonRoute, lessonsForMisses, lessonsForScores, readLesson, viewLessons } from '../js/lessons.js';
-import { act, lessonProgress, lessonSteps, newPlay, saveLesson, viewPlay } from '../js/lesson-player.js';
+import { act, clearLessons, lessonProgress, lessonSteps, mergeLessons, newPlay, saveLesson, viewPlay } from '../js/lesson-player.js';
 import { viewPass, viewSession } from '../js/views.js';
 import { checkSite } from '../scripts/check-scene-leaks.mjs';
 import { lessonIndex } from '../scripts/build-lesson-index.mjs';
@@ -186,8 +186,8 @@ test('cards: the answer shows on request, missed ones come back at the end, and 
   const storage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } };
   saveLesson(storage, 'u1', body, at('decide'));
   assert.equal(newPlay(lessonProgress(storage, 'u1', 'cism').containment, body).i, at('decide').i, 'carries on where it stopped');
-  saveLesson(storage, 'u1', body, end);
-  assert.deepEqual(lessonProgress(storage, 'u1', 'cism'), { containment: { i: 0, done: true, known: 2, of: 3 } });
+  saveLesson(storage, 'u1', body, end, 5);
+  assert.deepEqual(lessonProgress(storage, 'u1', 'cism'), { containment: { i: 0, at: 5, done: true, known: 2, of: 3 } });
   assert.deepEqual(lessonProgress(storage, 'u2', 'cism'), {});
   const list = viewLessons({ id: '', gate: 'open', progress: lessonProgress(storage, 'u1', 'cism') });
   assert.match(list, /1\/32[^]*Done, knew 2 of 3/);
@@ -198,4 +198,32 @@ test('cards: the answer shows on request, missed ones come back at the end, and 
 test('a new main character gets a badge without a drawing', () => {
   const noor = { ...body, example: ['Noor visits Mira.', 'e', 'e'] };
   assert.match(viewPlay(noor, newPlay(null, noor), { ...context, castLine: 'Tarnholt is a shop. Noor audits it.' }), /<b>N<\/b>[^]*assets\/cast\/mira\.svg/);
+});
+
+test('two devices share lesson progress: newest place wins, finished stays finished', () => {
+  const device = () => { const kept = {}; return { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } }; };
+  const [laptop, phone] = [device(), device()];
+  const row = (storage) => lessonProgress(storage, 'u1', 'cism').containment;
+  saveLesson(laptop, 'u1', body, at('table'), 1000);
+  const first = mergeLessons(laptop, 'u1', []);
+  assert.deepEqual(first, { changed: [], missing: [{ exam: 'cism', id: 'containment', i: at('table').i, at: 1000 }] });
+  assert.deepEqual(mergeLessons(phone, 'u1', first.missing), { changed: ['cism/containment'], missing: [] });
+  assert.equal(row(phone).i, at('table').i);
+  saveLesson(phone, 'u1', body, at('finish'), 2000);
+  saveLesson(laptop, 'u1', body, at('story'), 3000);
+  const merged = mergeLessons(laptop, 'u1', mergeLessons(phone, 'u1', first.missing).missing);
+  assert.deepEqual(row(laptop), { i: at('story').i, at: 3000, done: true }, 'newer place, still finished');
+  assert.equal(merged.missing.length, 1, 'the account is told');
+  assert.deepEqual(mergeLessons(laptop, 'u1', merged.missing), { changed: [], missing: [] }, 'then nothing is left to do');
+  assert.deepEqual(mergeLessons(laptop, 'u2', []).missing, [], 'another learner on this browser sends nothing');
+  clearLessons(laptop, 'u1');
+  assert.equal(row(laptop), undefined);
+});
+
+test('migration 021 keeps rows private to their owner', () => {
+  const sql = fs.readFileSync(new URL('../supabase/migrations/021_lesson_progress.sql', import.meta.url), 'utf8');
+  assert.match(sql, /force row level security/);
+  assert.match(sql, /for all to authenticated using \(auth\.uid\(\) = user_id\) with check \(auth\.uid\(\) = user_id\)/);
+  assert.match(sql, /security invoker/);
+  assert.doesNotMatch(sql, /to anon/);
 });
