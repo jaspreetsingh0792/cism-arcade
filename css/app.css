@@ -499,7 +499,10 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .lesson h2 { margin: 28px 0 8px; }
 .lesson h3 { margin: 16px 0 4px; }
 .lesson p { margin: 0 0 14px; }
-.lesson ul { margin: 0 0 14px; padding-left: 1.2em; }
+.lesson ul, .lesson ol { margin: 0 0 14px; padding-left: 1.4em; }
+.lesson-options { list-style: upper-alpha; }
+.lesson-traps span { color: var(--ink-2); }
+.lesson details[open] summary { margin-bottom: 10px; }
 .lesson li { margin: 6px 0; }
 .lesson .panel { margin: 24px 0; }
 .lesson .panel h2 { margin-top: 0; }

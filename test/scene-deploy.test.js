@@ -18,7 +18,7 @@ const sample = { exam:'cism', id:'cism-s-999', free:false, topic:'Public topic n
 
 // Stand-in lessons with the ids of the public list; the real text never enters this repository.
 const lessonRows = Object.keys(LESSON_INDEX.cism).map((id) => ({ exam:'cism', id, title:`Lesson ${id} with a private title`, goal:'g', checked:'today',
-  sections:Array(4).fill({h:'h',p:['A private lesson sentence, long enough']}), table:{head:['a','b'],rows:Array(3).fill(['a','b'])}, example:['e'], tips:['t','t','t'],
+  sections:Array(4).fill({h:'h',p:['A private lesson sentence, long enough']}), table:{head:['a','b'],rows:Array(3).fill(['a','b'])}, example:['e','e','e'], chapter:'Chapter', decision:{how:'h',q:'q',options:['a','b','c','d'],answer:1,steps:['Stage','Owner','Lever','Evidence'].map((name)=>({name,text:'s'}))}, traps:Array(3).fill({pull:'p',why:'w',instead:'i'}), tool:{title:'t',intro:'i',lines:['1','2','3','4']}, tips:['t','t','t'],
   incident:{title:'i',what:['w','w'],lessons:['l','l'],sources:[{href:'https://example.com/public-report',label:'A public report that anyone may name'}]},
   check:Array(3).fill({q:'q',a:'a'}), links:[] }));
 
