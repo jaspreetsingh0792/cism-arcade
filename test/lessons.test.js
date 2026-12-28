@@ -13,7 +13,7 @@ setExam('cism');
 const body = {
   exam: 'cism', id: 'containment', checked: 'today', title: 'Private <title>', goal: 'Private goal',
   sections: Array(4).fill({ h: 'Heading', p: ['Private paragraph of the lesson'] }), table: { head: ['A', 'B'], rows: Array(3).fill(['a', 'b']) },
-  example: ['Private example'], tips: ['t', 't', 't'], check: Array(3).fill({ q: 'q', a: 'a' }),
+  example: ['Private example', 'e', 'e'], chapter:'Chapter', decision:{how:'h',q:'q',options:['a','b','c','d'],answer:1,steps:['Stage','Owner','Lever','Evidence'].map((name)=>({name,text:'s'}))}, traps:Array(3).fill({pull:'p',why:'w',instead:'i'}), tool:{title:'t',intro:'i <b>',lines:['1','2','3','4']}, tips: ['t', 't', 't'], check: Array(3).fill({ q: 'q', a: 'a' }),
   incident: { title: 'Case', what: ['w', 'w'], lessons: ['l', 'l'], sources: [{ href: 'https://example.com/r', label: 'Report' }] },
   links: [{ id: 'roles', label: 'Roles' }, { id: 'not-written', label: 'Missing' }]
 };
@@ -23,6 +23,7 @@ test('lesson text is shown to pass holders only', () => {
   const open = viewLessons({ id: 'containment', gate: 'open', lesson });
   assert.match(open, /Private &lt;title&gt;[\s\S]*Real incident: Case[\s\S]*href="https:\/\/example\.com\/r" target="_blank" rel="noopener"/);
   assert.match(open, /href="#\/lessons\/roles"/);
+  assert.match(open, /<details><summary>Show the answer[\s\S]*<strong>B\. b<\/strong>[\s\S]*“p”[\s\S]*i &lt;b&gt;/, 'decision, traps and checklist');
   assert.doesNotMatch(open, /not-written/, 'no link to a lesson that does not exist');
   for (const gate of ['locked', 'checking', 'error']) assert.doesNotMatch(viewLessons({ id: 'containment', gate, lesson }), /Private/, gate);
   assert.match(viewLessons({ id: 'containment', gate: 'locked' }), /comes with the CISM exam pass[\s\S]*#\/pass/);
@@ -97,9 +98,9 @@ test('low scores and misses lead to the right lesson', () => {
 test('results list lessons for missed topics; free learners also see how to get them', () => {
   const q = (id, topic) => ({ id, topic, stem: 's', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e', domain: 4 });
   const run = (correct, pass) => viewSession({ phase: 'summary', mode: 'practice', label: 'x', questions: [q(1, 'Containment'), q(2, 'Roles')], log: [{ correct }, { correct: true }], startedAt: 1, finishedAt: 2, selections: [] }, 3, null, '', [], pass);
-  assert.match(run(false, 'locked'), /Read this next[\s\S]*See the CISM exam pass[\s\S]*#\/lessons\/containment[\s\S]*1 missed · 6 min read/);
+  assert.match(run(false, 'locked'), /Read this next[\s\S]*See the CISM exam pass[\s\S]*#\/lessons\/containment[\s\S]*1 missed · 7 min read/);
   assert.doesNotMatch(run(false, 'open'), /#\/pass" data-track="pass-discovery" data-source="results-lessons"/);
   assert.doesNotMatch(run(false, 'open'), /lessons\/roles/);
   assert.doesNotMatch(run(true, 'open'), /Read this next/);
-  assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with worked examples and real incidents \(8 topics so far\)/);
+  assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with a running company case, real incidents and checklists \(8 topics so far\)/);
 });

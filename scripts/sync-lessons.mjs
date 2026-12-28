@@ -11,7 +11,12 @@ function complete(row) {
   return text(row.title) && text(row.goal) && text(row.checked)
     && row.sections?.length >= 4 && row.sections.every((s) => text(s.h) && texts(s.p, 1))
     && row.table?.rows?.length >= 3 && row.table.rows.every((r) => texts(r, 2) && r.length === row.table.head.length)
-    && texts(row.example, 1) && texts(row.tips, 3) && row.check?.length >= 3 && row.check.every((c) => text(c.q) && text(c.a))
+    && texts(row.example, 3) && text(row.chapter)
+    && row.decision?.options?.length === 4 && texts(row.decision.options, 4) && row.decision.options[row.decision.answer] && text(row.decision.q) && text(row.decision.how)
+    && row.decision.steps?.map((s) => s.name).join() === 'Stage,Owner,Lever,Evidence' && row.decision.steps.every((s) => text(s.text))
+    && row.traps?.length >= 3 && row.traps.every((t) => text(t.pull) && text(t.why) && text(t.instead))
+    && text(row.tool?.title) && text(row.tool.intro) && texts(row.tool.lines, 4)
+    && texts(row.tips, 3) && row.check?.length >= 3 && row.check.every((c) => text(c.q) && text(c.a))
     && text(row.incident?.title) && texts(row.incident.what, 2) && texts(row.incident.lessons, 2)
     && row.incident.sources?.length && row.incident.sources.every((s) => /^https:\/\//.test(s.href) && text(s.label))
     && Array.isArray(row.links) && row.links.every((l) => /^[a-z0-9-]+$/.test(l.id) && text(l.label));

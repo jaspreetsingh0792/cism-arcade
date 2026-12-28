@@ -8,14 +8,14 @@ import { esc } from './format.js';
  */
 export const LESSON_INDEX = {
   cism: {
-    'roles': { title: 'Security roles and responsibilities', domain: 1, minutes: 5, also: ['roles-and-responsibilities-of-the-board', 'organizational-structure'] },
-    'risk-treatment-options': { title: 'Risk treatment', domain: 2, minutes: 5, also: ['calculating-risk-values', 'control-selection'] },
-    'third-party-and-vendor-risk-assessment-and-due-diligence': { title: 'Third-party risk', domain: 2, minutes: 5, also: ['third-party', 'third-party-and-nth-party-risk'] },
-    'identity-and-access-management': { title: 'Identity and access management', domain: 3, minutes: 5, also: [] },
-    'cloud-security-and-shared-responsibility': { title: 'Cloud security and shared responsibility', domain: 3, minutes: 5, also: [] },
-    'business-impact-analysis': { title: 'Business impact analysis', domain: 4, minutes: 5, also: [] },
-    'containment': { title: 'Containment', domain: 4, minutes: 6, also: ['containment-and-response'] },
-    'post-incident-review': { title: 'Post-incident review', domain: 4, minutes: 5, also: ['post-incident-and-hunting'] }
+    'roles': { title: 'Security roles and responsibilities', domain: 1, minutes: 7, also: ['roles-and-responsibilities-of-the-board', 'organizational-structure'] },
+    'risk-treatment-options': { title: 'Risk treatment', domain: 2, minutes: 7, also: ['calculating-risk-values', 'control-selection'] },
+    'third-party-and-vendor-risk-assessment-and-due-diligence': { title: 'Third-party risk', domain: 2, minutes: 7, also: ['third-party', 'third-party-and-nth-party-risk'] },
+    'cloud-security-and-shared-responsibility': { title: 'Cloud security and shared responsibility', domain: 3, minutes: 7, also: [] },
+    'identity-and-access-management': { title: 'Identity and access management', domain: 3, minutes: 7, also: [] },
+    'business-impact-analysis': { title: 'Business impact analysis', domain: 4, minutes: 7, also: [] },
+    'containment': { title: 'Containment', domain: 4, minutes: 7, also: ['containment-and-response'] },
+    'post-incident-review': { title: 'Post-incident review', domain: 4, minutes: 7, also: ['post-incident-and-hunting'] }
   }
 };
 
@@ -76,7 +76,7 @@ const paras = (list) => list.map((text) => `<p>${esc(text)}</p>`).join('');
 const bullets = (list) => `<ul>${list.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`;
 
 function lessonBody(lesson) {
-  const { incident, table } = lesson;
+  const { incident, table, decision, tool } = lesson;
   const next = lesson.links.filter((link) => LESSON_INDEX[lesson.exam]?.[link.id]);
   return `<article class="lesson">
     <h1>${esc(lesson.title)}</h1>
@@ -87,16 +87,34 @@ function lessonBody(lesson) {
       <thead><tr>${table.head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead>
       <tbody>${table.rows.map(([name, ...cells]) => `<tr><th scope="row">${esc(name)}</th>${cells.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
-    <h2>Worked example</h2>${paras(lesson.example)}
+    <h2>The Tarnholt case</h2>
+    <p class="meta">${esc(lesson.chapter)}. Tarnholt is an invented shop for camping gear. Mira runs security, Tom runs IT operations, Dana runs the warehouse and Jonas runs online sales.</p>${paras(lesson.example)}
+    <section class="panel">
+      <h2>Find the SOLE best answer</h2>
+      <p class="meta">${esc(decision.how)}</p>
+      <p><strong>${esc(decision.q)}</strong></p>
+      <ol class="lesson-options">${decision.options.map((text) => `<li>${esc(text)}</li>`).join('')}</ol>
+      <details><summary>Show the answer and the four checks</summary>
+        <p><strong>${'ABCD'[decision.answer]}. ${esc(decision.options[decision.answer])}</strong></p>
+        <ul>${decision.steps.map((step) => `<li><strong>${esc(step.name)}.</strong> ${esc(step.text)}</li>`).join('')}</ul>
+      </details>
+    </section>
     <section class="panel">
       <h2>Real incident: ${esc(incident.title)}</h2>${paras(incident.what)}
       <h3>What a security manager can learn from it</h3>${bullets(incident.lessons)}
       ${incident.note ? `<p>${esc(incident.note)}</p>` : ''}
       <p class="meta">Sources, read on ${esc(lesson.checked)}: ${incident.sources.map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}. The lessons drawn are ours.</p>
     </section>
+    <h2>Traps in our questions</h2>
+    <ul class="lesson-traps">${lesson.traps.map((trap) => `<li><strong>“${esc(trap.pull)}”</strong> ${esc(trap.why)}<br><span>Better: ${esc(trap.instead)}</span></li>`).join('')}</ul>
     <h2>How the exam asks about it</h2>${bullets(lesson.tips)}
+    <section class="panel">
+      <h2>Use it at work: ${esc(tool.title)}</h2><p>${esc(tool.intro)}</p>
+      <ol>${tool.lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ol>
+    </section>
     <h2>Check yourself</h2>
     ${lesson.check.map((c) => `<details><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('')}
+    <p class="meta">© SecurityCertPrep. An original lesson for pass holders. Please don’t copy or share it. Tarnholt and its people are invented.</p>
     ${next.length ? `<p>Read next: ${next.map((link) => `<a href="#/lessons/${link.id}">${esc(link.label)}</a>`).join(' · ')}</p>` : ''}
   </article>`;
 }
@@ -114,13 +132,13 @@ export function viewLessons({ id, gate, lesson }) {
     return `${back}<h1>${esc(known.title)}</h1>${
       gate === 'checking' ? '<p class="meta" role="status">Checking your exam pass…</p>'
       : gate === 'error' ? '<p>We couldn’t check your exam pass.</p><button class="btn" type="button" data-act="retry-pass">Try again</button>'
-      : gate === 'locked' || lesson?.status === 'locked' ? `<p>This ${known.minutes}-minute lesson comes with the ${esc(EXAM.name)} exam pass. It explains the topic with a worked example, a real incident and a short self-check.</p>${pass}`
+      : gate === 'locked' || lesson?.status === 'locked' ? `<p>This ${known.minutes}-minute lesson comes with the ${esc(EXAM.name)} exam pass. It has a chapter of our running company case, a real incident, the traps in our questions and a checklist for work.</p>${pass}`
       : lesson?.status === 'error' ? `<p>The lesson didn’t load. Check your connection.</p>${failed}`
       : '<p class="meta" role="status">Loading the lesson…</p>'}`;
   }
   if (!all.length) return `<h1>Lessons</h1><p>There are no ${esc(EXAM.name)} lessons yet.</p>`;
   return `<h1>${esc(EXAM.name)} lessons</h1>
-    <p>Read a topic before you practise it. Each lesson has a worked example, a real incident and a short self-check. More topics are being written.</p>
+    <p>Read a topic before you practise it. Each lesson has a chapter of our running company case, a real incident, the traps in our questions and a checklist for work. More topics are being written.</p>
     ${gate === 'open' ? '' : `<p class="meta">Lessons come with the ${esc(EXAM.name)} exam pass.</p>${pass}`}
     ${DOMAINS.map((domain) => {
       const rows = all.filter((lesson) => lesson.domain === domain.id);
