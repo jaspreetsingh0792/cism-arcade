@@ -122,3 +122,14 @@ test('asset version follows both the public commit and every private browser fil
     assert.notEqual(assetVersion(commit,stage),before);
   }
 });
+
+test('a lesson title that is also its public list title is no leak; the same title on its own is', (t) => {
+  const { stage, site } = fixture(t);
+  const title = 'Security governance: who decides and who answers';
+  const write = (index) => fs.writeFileSync(path.join(stage, 'data/lessons/cism.json'), JSON.stringify(lessonRows.map((r, i) => (i ? r : { ...r, title, index }))));
+  fs.writeFileSync(path.join(site, 'lesson-index.js'), JSON.stringify({ title }));
+  write({ title });
+  checkSite(site, stage);
+  write(undefined);
+  assert.throws(() => checkSite(site, stage), /Private scene content or lesson text/);
+});
