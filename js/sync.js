@@ -188,6 +188,23 @@ export async function deleteBankRemote(supabase, bankId) {
   unwrap(result, 'Deleting bank');
 }
 
+/** This account's place in every lesson, in the shape lesson-player.js keeps. */
+export async function pullLessons(supabase) {
+  const rows = unwrap(await supabase.from('lesson_progress').select('exam,lesson,step,done,known,total,updated_at'), 'Loading lesson progress') || [];
+  return rows.map((row) => ({
+    exam: row.exam, id: row.lesson, i: row.step, at: Date.parse(row.updated_at),
+    ...(row.done ? { done: true } : {}), ...(row.known === null ? {} : { known: row.known, of: row.total })
+  }));
+}
+
+export async function pushLessons(supabase, rows, userId) {
+  if (!rows.length) return;
+  unwrap(await supabase.rpc('save_lesson_progress', {
+    p_user: userId,
+    p_rows: rows.map((row) => ({ exam: row.exam, lesson: row.id, step: row.i, done: Boolean(row.done), known: row.known ?? null, total: row.of ?? null, at: row.at }))
+  }), 'Saving lesson progress');
+}
+
 /** True when PostgREST or Postgres says the attempts table (or a later RPC) is not there yet. */
 export function isMissingRelation(error) {
   const code = String(error?.code || '');
@@ -202,7 +219,7 @@ export async function deleteAttemptsRemote(supabase, userId, examId) {
 }
 
 export async function deleteAllRemote(supabase, userId) {
-  const tables = ['attempts', 'sessions', 'banks', 'srs_states'];
+  const tables = ['attempts', 'sessions', 'banks', 'srs_states', 'lesson_progress'];
   for (const table of tables) {
     const result = await supabase.from(table).delete().eq('user_id', userId);
     unwrap(result, `Deleting ${table}`);
