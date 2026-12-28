@@ -1,6 +1,7 @@
 import { DOMAINS, EXAM, topicSlug } from './domains.js';
 import { esc } from './format.js';
 import { LESSON_INDEX } from './lesson-index.js';
+import { newPlay, viewPlay } from './lesson-player.js';
 
 export { LESSON_INDEX };
 
@@ -110,14 +111,17 @@ function lessonBody(lesson) {
 }
 
 /** The list of lessons, or one lesson. `gate` is open, checking, error or locked (views.js gate). */
-export function viewLessons({ id, gate, lesson }) {
+export function viewLessons({ id, gate, lesson, progress = {}, topic }) {
   const all = lessonsOf(EXAM.id);
   const known = all.find((row) => row.id === id);
   const back = id ? '<p><a href="#/lessons">All lessons</a></p>' : '';
   const pass = `<a class="btn primary" href="#/pass" data-track="paywall-click" data-feature="lessons" data-exam="${EXAM.id}">See the ${esc(EXAM.name)} exam pass</a>`;
   if (id && !known) return `${back}<h1>Lesson not found</h1><p>There is no ${esc(EXAM.name)} lesson at this address.</p>`;
   if (id) {
-    if (gate === 'open' && lesson?.status === 'ready') return `<div class="lesson-top">${back}${FULLSCREEN}</div>${lessonBody(lesson.body)}`;
+    if (gate === 'open' && lesson?.status === 'ready') {
+      if (!lesson.page) return viewPlay(lesson.body, lesson.play || newPlay(null, lesson.body), { castLine: lesson.body.cast || CAST, topic, exam: EXAM.name, fullscreen: FULLSCREEN });
+      return `<div class="lesson-top">${back}<button class="btn ghost" type="button" data-act="lesson-page">Back to the short screens</button>${FULLSCREEN}</div>${lessonBody(lesson.body)}`;
+    }
     const failed = '<button class="btn" type="button" data-act="retry-lesson">Try again</button>';
     return `${back}<h1>${esc(known.title)}</h1>${
       gate === 'checking' ? '<p class="meta" role="status">Checking your exam pass…</p>'
@@ -127,11 +131,21 @@ export function viewLessons({ id, gate, lesson }) {
       : '<p class="meta" role="status">Loading the lesson…</p>'}`;
   }
   if (!all.length) return `<h1>Lessons</h1><p>There are no ${esc(EXAM.name)} lessons yet.</p>`;
-  return `<h1>${esc(EXAM.name)} lessons</h1>
-    <p>Read a topic before you practise it. Each lesson has a chapter of our running company case, a real incident, the traps in our questions and a checklist for work.</p>
+  const done = all.filter((row) => progress[row.id]?.done).length;
+  // Carry on with a started lesson, else the first one not done yet.
+  const up = gate === 'open' && (all.find((row) => progress[row.id]?.i) || all.find((row) => !progress[row.id]?.done));
+  return `<div class="ll-head"><div><h1>${esc(EXAM.name)} lessons</h1>
+      <p>Short screens instead of long pages: a running company case, a real incident, a decision to make and cards to test yourself.</p></div>
+      ${gate === 'open' ? `<div class="radial-progress" style="--value:${Math.round((100 * done) / all.length)}" role="img" aria-label="${done} of ${all.length} lessons done">${done}/${all.length}</div>` : ''}</div>
     ${gate === 'open' ? '' : `<p class="meta">Lessons come with the ${esc(EXAM.name)} exam pass.</p>${pass}`}
+    ${up ? `<a class="ll-up" href="${up.href}" style="${tint(up.domain)}"><span>${progress[up.id]?.i ? 'Carry on' : done ? 'Up next' : 'Start here'}</span><b>${esc(up.title)}</b><span>${up.minutes} minutes</span></a>` : ''}
     ${DOMAINS.map((domain) => {
       const rows = all.filter((lesson) => lesson.domain === domain.id);
-      return rows.length ? `<section class="panel lesson-list"><h2>${esc(domain.name)}</h2><ul>${rows.map((lesson) => `<li><a class="lesson-link" href="${lesson.href}">${esc(lesson.title)}</a><span class="meta">${lesson.minutes} min read</span></li>`).join('')}</ul></section>` : '';
+      return rows.length ? `<section class="ll-domain" style="${tint(domain.id)}"><h2>${esc(domain.name)}</h2><ul class="ll-cards">${rows.map((lesson) => {
+        const mine = progress[lesson.id];
+        return `<li><a class="lesson-link ll-card${mine?.done ? ' done' : ''}" href="${lesson.href}"><i aria-hidden="true">${mine?.done ? '✓' : ''}</i><span>${esc(lesson.title)}</span><span class="meta">${mine?.done ? `Done${mine.of ? `, knew ${mine.known} of ${mine.of}` : ''}` : mine?.i ? 'Started' : `${lesson.minutes} min`}</span></a></li>`;
+      }).join('')}</ul></section>` : '';
     }).join('')}`;
 }
+
+const tint = (id) => { const domain = DOMAINS.find((d) => d.id === id); return domain ? `--c:${domain.color};--cd:${domain.deep}` : ''; };

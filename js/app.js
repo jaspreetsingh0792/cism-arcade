@@ -1,4 +1,5 @@
-import { lessonRoute, readLesson, viewLessons } from './lessons.js';
+import { act as lessonAct, lessonProgress, lessonSteps, newPlay, saveLesson } from './lesson-player.js';
+import { lessonFor, lessonRoute, readLesson, viewLessons } from './lessons.js';
 import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
 import * as config from './config.js';
@@ -566,15 +567,83 @@ function lessonModel() {
   const key = id && open ? `${state.user?.id || 'dev'}:${EXAM.id}:${id}` : '';
   if (lesson?.key !== key) lesson = key ? { key, status: 'new' } : null;
   if (lesson?.status === 'new') void loadLesson(lesson, id, pass.status);
-  return { id, gate: gate({ access: pass }), lesson };
+  const topic = id && state.publicQuestions?.find((q) => lessonFor(EXAM.id, q.topic)?.id === id)?.topic;
+  return { id, gate: gate({ access: pass }), lesson, topic, progress: lessonProgress(localStorage, lessonOwner(), EXAM.id) };
+}
+
+const lessonOwner = () => state.user?.id || 'guest';
+
+let lessonStyles;
+/** The lesson pages have their own styles, so the first page stays light. A failed load never blocks the text. */
+function loadLessonStyles() {
+  return lessonStyles ??= Promise.all(['../css/vendor/daisyui.css', '../css/lesson.css'].map((path) => new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = sceneUrl(path);
+    link.onload = link.onerror = resolve;
+    document.head.append(link);
+  }))).then(() => { lessonStyles.done = true; });
+}
+
+/** One tap or key in a lesson: change the state, then redraw only the lesson. */
+function playLesson(action, value) {
+  if (state.route !== 'lessons' || lesson?.status !== 'ready') return;
+  if (action === 'page') {
+    lesson.page = !lesson.page;
+    render();
+    scrollTo(0, 0);
+    return;
+  }
+  const before = lesson.play;
+  lesson.play = lessonAct(before, lesson.body, action, value);
+  if (lesson.play === before) return;
+  const { play } = lesson;
+  const root = document.querySelector('.play');
+  if (!root) return;
+  if (play.move) {
+    root.outerHTML = viewLessons(lessonModel());
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const [selector, block] = { beat: ['[data-fresh]', 'nearest'], pick: ['.lp-verdict', 'center'], show: ['.lp-answer', 'nearest'] }[play.move] || ['.lp-stage h1', ''];
+    const target = document.querySelector(`.play ${selector}`);
+    target?.focus({ preventScroll: true });
+    if (block) target?.scrollIntoView({ block, behavior: calm ? 'auto' : 'smooth' });
+    else scrollTo(0, 0);
+    play.move = '';
+  } else {
+    // Turning a card or ticking a line changes that control in place, so it can move.
+    const el = root.querySelector(`[data-act="lesson-${action}"][data-i="${value}"]`);
+    if (action === 'tick') el.setAttribute('aria-checked', String(play.ticks.includes(value)));
+    if (action === 'open') {
+      const open = play.open.includes(value);
+      el.setAttribute('aria-expanded', String(open));
+      document.getElementById(`lp-row-${value}`).hidden = !open;
+    }
+    if (action === 'flip') {
+      const on = play.flips.includes(value);
+      el.classList.toggle('swap-active', on);
+      el.querySelector('.swap-off').setAttribute('aria-hidden', String(on));
+      el.querySelector('.swap-on').setAttribute('aria-hidden', String(!on));
+    }
+  }
+  if (play.i !== before.i) saveLesson(localStorage, lessonOwner(), lesson.body, play);
+  const finished = play.i !== before.i && play.i === lessonSteps(lesson.body).length - 1;
+  if (finished) trackEvent('lesson-done', { exam: EXAM.id });
+  if (finished || (action === 'pick' && value === lesson.body.decision.answer)) void celebrate(finished);
+}
+
+async function celebrate(big) {
+  try {
+    const { default: confetti } = await import('./vendor/confetti.js');
+    void confetti({ particleCount: big ? 140 : 50, spread: big ? 100 : 60, origin: { y: big ? 0.5 : 0.7 }, disableForReducedMotion: true });
+  } catch {}
 }
 
 async function loadLesson(current, id, status) {
   current.status = 'loading';
   try {
-    const body = await readLesson(remote?.supabase, EXAM.id, id, status);
+    const [body] = await Promise.all([readLesson(remote?.supabase, EXAM.id, id, status), loadLessonStyles()]);
     if (!body) throw Error('missing');
-    Object.assign(current, { status: 'ready', body });
+    Object.assign(current, { status: 'ready', body, play: newPlay(lessonProgress(localStorage, lessonOwner(), EXAM.id)[id], body) });
     trackEvent('lesson-open', { exam: EXAM.id });
   } catch (error) {
     current.status = /pass_required/.test(error?.message) ? 'locked' : 'error';
@@ -769,7 +838,10 @@ function render() {
   else if (route === 'srs') body = viewSrs(data);
   else if (route === 'daily') body = viewDaily(data);
   else if (route === 'dashboard') body = viewDashboard(data);
-  else if (route === 'lessons') body = viewLessons(lessonModel());
+  else if (route === 'lessons') {
+    if (!lessonStyles?.done) void loadLessonStyles().then(() => { if (state.route === 'lessons') render(); });
+    body = lessonStyles?.done ? viewLessons(lessonModel()) : '<p class="meta" role="status">Loading the lessons…</p>';
+  }
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
   else if (route === 'feedback') body = viewFeedback(data);
@@ -810,6 +882,8 @@ function render() {
     // A redraw (sync, size choice) keeps the domains the learner opened.
     const open = [...root.querySelectorAll('.domain-row[open]')].map((el) => el.id);
     root.innerHTML = html;
+    // A later redraw (sync, sign-in) must not play the lesson's entrance again.
+    if (lesson?.play) lesson.play.move = '';
     for (const id of open) root.querySelector(`#${id}`)?.setAttribute('open', '');
     if (scenes && sceneSession) void openScenes(root.querySelector('#scenes'), id, sceneSession);
   }
@@ -1311,6 +1385,8 @@ function onClick(event) {
     location.hash = '#/account';
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
+  } else if (act.startsWith('lesson-')) {
+    playLesson(act.slice(7), button.dataset.i === undefined ? undefined : Number(button.dataset.i));
   } else if (act === 'retry-lesson') {
     lesson = null;
     render();
@@ -1636,6 +1712,7 @@ function onChange(event) {
     cohorts.act('cohort-select', target, location);
     return;
   }
+  if ('lessonJump' in target.dataset) return playLesson('jump', Number(target.value));
   if (target.name === 'confidence' && state.session?.phase === 'ask') {
     state.session.confidence = target.value || null;
     saveLive();
@@ -1804,6 +1881,11 @@ function showCheck() {
 function onKey(event) {
   if (state.route === 'scenes' || event.target.closest('.fs-btn')) return;
   if (event.target.closest('input, textarea, select')) return;
+  if (state.route === 'lessons' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    if (event.key === 'ArrowRight') playLesson('next');
+    else if (event.key === 'ArrowLeft') playLesson('back');
+    return;
+  }
   if (!state.session || state.session.phase !== 'ask') return;
   const index = '1234'.indexOf(event.key);
   if (index >= 0) {
