@@ -158,7 +158,3 @@ Policies on `attempts` are `attempts_select_own`, `attempts_insert_own`, `attemp
 ## Delete
 
 **Delete my progress data** (Account, and My progress) deletes answer rows for the selected exam from this browser and, when signed in, from `attempts`. Other exams, private banks, mock summaries, and spaced repetition stay. The privacy page describes the same control.
-
-### Lessons (28 December 2026)
-
-Full lessons live on the public topic pages: `scripts/seo-content/lessons.mjs` (text) and `js/lessons.js` (which topics they cover). They are free. The app links to them after a wrong answer, in results and on Stats for topics under 70%. Incident facts must come from an original report that was actually read; list it under `sources`. 8 CISM lessons are written; the other CISM topics are still to do.
