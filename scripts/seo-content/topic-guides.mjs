@@ -105,6 +105,31 @@ export const TOPIC_GUIDES = {
     links: [{ href: 'disaster-recovery-strategies-and-site-types.html', label: 'Disaster recovery strategies and site types' }, { href: 'backup-types-and-restoration-strategies.html', label: 'Backup types and restoration strategies' }]
   },
 
+  'pentest/authorization-letters-and-permission-to-test-documentation': {
+    label: 'Authorization, scope and rules of engagement',
+    title: 'Penetration test authorization: scope, rules of engagement and the permission letter',
+    intro: [
+      'A penetration test is only legal and safe when the right person has agreed to it in writing. Three documents do different jobs, and PenTest+ questions often ask which one answers a given problem. Written authorization should name the scope (which systems and networks may be tested), the testing windows, the techniques allowed or banned, who to call in an emergency, and how the client’s data is handled and later destroyed.'
+    ],
+    table: {
+      head: ['Document', 'Who signs', 'What it controls', 'If it is missing'],
+      rows: [
+        ['Statement of work (SOW)', 'Client and testing firm', 'The commercial deal: deliverables, schedule, price and acceptance', 'No agreed deliverables, so disputes over what was bought'],
+        ['Rules of engagement (ROE)', 'Client and testing firm, often with the system owners', 'How the test runs: targets, windows, allowed techniques, contacts, data handling, stop conditions', 'Testers guess at limits and can disrupt production or touch the wrong systems'],
+        ['Authorization letter', 'A person with authority over the systems, such as an executive or the asset owner', 'Permission to test, in a form the tester can show if challenged', 'The tester has no proof of permission, and the work may be treated as unauthorised access']
+      ]
+    },
+    extra: 'The signer matters. An IT contact who runs a system cannot always grant permission for systems owned by someone else, such as a cloud provider or an outsourced hosting company. Where a third party owns the target, that party’s permission or policy is needed as well. Changes to scope should be agreed in writing before the work starts, not afterwards.',
+    example: 'The ROE list two subnets for an internal test. While enumerating, the tester finds a live host on a third subnet that looks like a payment system. It is not on the target list, so it is out of scope, however easy it would be to reach. The tester stops, records only what is needed to describe the discovery (address and how it was found), and tells the client contact named in the ROE. The client decides whether to add it. If it is added, the scope change is written down and signed first, and only then does testing of that host begin. Carrying on quietly would risk a legal problem and could break production.',
+    tips: [
+      'If a target is not on the approved list, the answer is to stop and ask the named contact. It is never to test it now and explain later.',
+      'The SOW covers the commercial deal and the ROE covers how testing is done. If the stem is about techniques, windows or contacts, think ROE.',
+      'Permission has to come from someone with authority over the asset. For cloud or hosted targets, check whether the provider’s own rules also apply.',
+      'Scope changes need a written, signed update. A verbal “go ahead” during the test is the weaker answer.'
+    ],
+    links: [{ href: 'rules-of-engagement-and-statement-of-work.html', label: 'Rules of engagement and statement of work practice questions' }, { href: 'scope-types-and-target-selection.html', label: 'Scope types and target selection' }, { href: 'shared-responsibility-model-and-third-party-or-cloud-provider-testing-authorization.html', label: 'Third-party and cloud provider testing authorization' }, { href: 'password-attacks.html', label: 'Staying inside agreed limits when spraying passwords' }, { href: 'defense-evasion-and-anti-forensics.html', label: 'Why destroying client logs is normally out of scope' }]
+  },
+
   'pentest/password-attacks': {
     title: 'Choosing a password attack during a test',
     intro: [
