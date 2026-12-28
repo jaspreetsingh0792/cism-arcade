@@ -18,8 +18,8 @@ export function checkSite(site, stage) {
     if (!s.id || !s.title || !found.length) throw Error('Incomplete staged scene text.');
     privateText.push(s.id, s.title, ...found);
   }
-  // Every full sentence of a lesson is private; short headings can equal a topic name. Its sources are public pages, so their names and links may appear anywhere.
-  for (const { exam, id, incident: { sources, ...incident }, links, ...lesson } of stagedLessons(stage)) {
+  // Every full sentence of a lesson is private; short headings can equal a topic name. Its sources are public pages, so their names and links may appear anywhere. `index` is the public list entry.
+  for (const { exam, id, incident: { sources, ...incident }, links, index, ...lesson } of stagedLessons(stage)) {
     privateText.push(...sentences({ ...lesson, incident }).filter((s) => s.length >= 45));
   }
   // The same words can be wrapped over lines or written with HTML or JS escapes.

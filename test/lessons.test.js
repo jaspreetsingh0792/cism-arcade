@@ -7,6 +7,7 @@ import { setExam, topicSlug } from '../js/domains.js';
 import { LESSON_INDEX, lessonFor, lessonRoute, lessonsForMisses, lessonsForScores, readLesson, viewLessons } from '../js/lessons.js';
 import { viewPass, viewSession } from '../js/views.js';
 import { checkSite } from '../scripts/check-scene-leaks.mjs';
+import { lessonIndex } from '../scripts/build-lesson-index.mjs';
 import { stagedLessons, syncLessons } from '../scripts/sync-lessons.mjs';
 
 setExam('cism');
@@ -104,4 +105,28 @@ test('results list lessons for missed topics; free learners also see how to get 
   assert.doesNotMatch(run(false, 'open'), /lessons\/roles/);
   assert.doesNotMatch(run(true, 'open'), /Read this next/);
   assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with a running company case, real incidents and checklists \(32 lessons\)/);
+});
+
+test('a deploy builds the public list from the private lessons', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lesson-index-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'data/lessons'), { recursive: true });
+  const index = { title: 'Containment', domain: 4, minutes: 8, also: ['containment-and-response'] };
+  const write = (exam, rows) => fs.writeFileSync(path.join(root, 'data/lessons', `${exam}.json`), JSON.stringify(rows));
+  assert.throws(() => lessonIndex(root), /CISM lessons missing/);
+  write('cism', [{ ...body, index }]);
+  write('cissp', [{ ...body, exam: 'cissp', index }]);
+  assert.deepEqual(lessonIndex(root), { cism: { containment: index }, cissp: { containment: index } });
+  for (const [bad, why] of [[{ index: undefined }, /bad list entry/], [{ index: { ...index, domain: 9 } }, /bad list entry/], [{ index: { ...index, also: ['containment'] } }, /claimed twice/], [{ tips: [] }, /incomplete/]]) {
+    write('cissp', [{ ...body, exam: 'cissp', index, ...bad }]);
+    assert.throws(() => lessonIndex(root), why);
+  }
+  const deploy = fs.readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(deploy, /npm test[^]*build-lesson-index\.mjs[^]*stamp-assets\.mjs[^]*sync-lessons\.mjs/);
+});
+
+test('a lesson may name its own characters', () => {
+  const show = (extra) => viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'ready', body: { ...body, ...extra } } });
+  assert.match(show({}), /Mira runs security/);
+  assert.match(show({ cast: 'Noor audits Tarnholt.' }), /Noor audits Tarnholt\./);
 });
