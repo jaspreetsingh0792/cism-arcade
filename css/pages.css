@@ -73,12 +73,6 @@ h2 { font-size: 1.25rem; margin: 40px 0 12px; }
 .guide table.facts th { width: auto; }
 .topic-guide .facts th, .topic-guide .facts td { padding-right: 16px; }
 .topic-guide .facts tbody th { color: inherit; font-weight: 650; }
-.lesson { scroll-margin-top: 16px; }
-.lesson .facts th, .lesson .facts td { padding-right: 16px; }
-.lesson .facts tbody th { color: inherit; font-weight: 650; }
-.lesson .incident { margin: 28px 0; padding: 4px 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.lesson details { border-bottom: 1px solid var(--line); padding: 10px 0; }
-.lesson summary { cursor: pointer; font-weight: 600; min-height: 28px; }
 h1, h2, h3, .q h3 { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .wrap { padding: 16px 16px 48px; }
