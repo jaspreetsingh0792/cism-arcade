@@ -20,9 +20,9 @@ export function lessonIndex(root) {
       const { title, domain, minutes, also } = row.index || {};
       const fail = (why) => { throw Error(`Private ${exam} lesson ${i + 1}: ${why}.`); };
       if (row.exam !== exam || !complete(row)) fail('incomplete');
-      if (!title || title.length > 60 || !domains.some((d) => d.id === domain) || !(minutes > 0) || !Array.isArray(also)) fail('bad list entry');
+      if (!title || title.length > 60 || !domains.some((d) => d.id === domain) || !(minutes > 0) || !Array.isArray(also) || row.id.length > 80) fail('bad list entry');
       for (const slug of [row.id, ...also]) {
-        if (!/^[a-z0-9-]{1,80}$/.test(slug) || seen.has(slug)) fail('a topic is not a slug or is claimed twice');
+        if (!/^[a-z0-9-]+$/.test(slug) || seen.has(slug)) fail('a topic is not a slug or is claimed twice');
         if (topics && !topics.has(slug)) fail('a topic is not in the bank');
         seen.add(slug);
       }
