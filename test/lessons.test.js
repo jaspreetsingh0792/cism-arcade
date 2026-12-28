@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { setExam, topicSlug } from '../js/domains.js';
+import { LESSON_INDEX, lessonFor, lessonRoute, lessonsForMisses, lessonsForScores, readLesson, viewLessons } from '../js/lessons.js';
+import { viewPass, viewSession } from '../js/views.js';
+import { checkSite } from '../scripts/check-scene-leaks.mjs';
+import { stagedLessons, syncLessons } from '../scripts/sync-lessons.mjs';
+
+setExam('cism');
+const body = {
+  exam: 'cism', id: 'containment', checked: 'today', title: 'Private <title>', goal: 'Private goal',
+  sections: Array(4).fill({ h: 'Heading', p: ['Private paragraph of the lesson'] }), table: { head: ['A', 'B'], rows: Array(3).fill(['a', 'b']) },
+  example: ['Private example'], tips: ['t', 't', 't'], check: Array(3).fill({ q: 'q', a: 'a' }),
+  incident: { title: 'Case', what: ['w', 'w'], lessons: ['l', 'l'], sources: [{ href: 'https://example.com/r', label: 'Report' }] },
+  links: [{ id: 'roles', label: 'Roles' }, { id: 'not-written', label: 'Missing' }]
+};
+
+test('lesson text is shown to pass holders only', () => {
+  const lesson = { status: 'ready', body };
+  const open = viewLessons({ id: 'containment', gate: 'open', lesson });
+  assert.match(open, /Private &lt;title&gt;[\s\S]*Real incident: Case[\s\S]*href="https:\/\/example\.com\/r" target="_blank" rel="noopener"/);
+  assert.match(open, /href="#\/lessons\/roles"/);
+  assert.doesNotMatch(open, /not-written/, 'no link to a lesson that does not exist');
+  for (const gate of ['locked', 'checking', 'error']) assert.doesNotMatch(viewLessons({ id: 'containment', gate, lesson }), /Private/, gate);
+  assert.match(viewLessons({ id: 'containment', gate: 'locked' }), /comes with the CISM exam pass[\s\S]*#\/pass/);
+  assert.match(viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'locked' } }), /exam pass/, 'the server refused');
+  assert.match(viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'error' } }), /retry-lesson/);
+  assert.match(viewLessons({ id: 'nope', gate: 'open' }), /not found/);
+  assert.match(viewLessons({ id: '', gate: 'locked' }), /Lessons come with the CISM exam pass[\s\S]*#\/lessons\/containment/);
+});
+
+test('the server is asked for one lesson; a refusal is passed on', async () => {
+  const calls = [];
+  const client = (reply) => ({ rpc: async (...args) => { calls.push(args); return reply; } });
+  assert.equal(await readLesson(client({ data: body }), 'cism', 'containment', 'active'), body);
+  assert.deepEqual(calls, [['get_lesson', { p_exam: 'cism', p_id: 'containment' }]]);
+  await assert.rejects(readLesson(client({ error: Error('pass_required') }), 'cism', 'containment', 'active'), /pass_required/);
+  await assert.rejects(readLesson(null, 'cism', 'containment', 'active'), /unavailable/);
+});
+
+test('routes', () => {
+  assert.deepEqual(['lessons', 'lessons/containment', 'lessons/a/b', 'lessons/A', 'scenes'].map(lessonRoute), ['', 'containment', null, null, null]);
+});
+
+test('no lesson text in this public repository', () => {
+  assert.ok(!fs.existsSync(new URL('../scripts/seo-content/lessons.mjs', import.meta.url)));
+  assert.match(fs.readFileSync(new URL('../.gitignore', import.meta.url), 'utf8'), /^\/data\/lessons\/$/m);
+  const sql = fs.readFileSync(new URL('../supabase/migrations/020_lessons.sql', import.meta.url), 'utf8');
+  assert.match(sql, /enable row level security/);
+  assert.match(sql, /revoke all on public\.lessons from public, anon, authenticated;/);
+  assert.deepEqual(sql.match(/grant execute.*/g), ['grant execute on function public.get_lesson(text, text) to authenticated;']);
+});
+
+test('sync and publish need every listed lesson, complete; the site must not contain their text', async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lessons-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const rows = Object.keys(LESSON_INDEX.cism).map((id) => ({ ...body, id }));
+  const write = (list) => fs.writeFileSync(path.join(root, 'data/lessons/cism.json'), JSON.stringify(list));
+  assert.throws(() => stagedLessons(undefined), /staging missing/);
+  assert.throws(() => stagedLessons(root), /missing or unreadable/);
+  fs.mkdirSync(path.join(root, 'data/lessons'), { recursive: true });
+  write(rows.slice(1));
+  assert.throws(() => stagedLessons(root), /don't match/);
+  write(rows.map((r, i) => (i ? r : { ...r, incident: { ...r.incident, sources: [] } })));
+  assert.throws(() => stagedLessons(root), /lesson 1 is incomplete/);
+  write(rows);
+  const calls = [];
+  await syncLessons(root, 'service', async (url, init) => { calls.push([init.method, url, init.body]); return { ok: true }; });
+  assert.deepEqual(calls.map((c) => c[0]), ['POST', 'DELETE']);
+  assert.equal(JSON.parse(calls[0][2]).length, rows.length);
+  await assert.rejects(syncLessons(root, 'service', async () => ({ ok: false, status: 404 })), /migration 020/);
+  const deploy = fs.readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(deploy, /check-scene-leaks\.mjs[^]*sync-lessons\.mjs[^]*upload-pages-artifact/);
+  assert.equal(typeof checkSite, 'function');
+});
+
+test('every topic a lesson claims to cover exists in the full bank, once', () => {
+  const bank = JSON.parse(fs.readFileSync(new URL('../data/questions.json', import.meta.url), 'utf8')).questions;
+  const topics = new Set(bank.map((q) => topicSlug(q.topic)));
+  const claimed = Object.entries(LESSON_INDEX.cism).flatMap(([id, l]) => [id, ...l.also]);
+  assert.equal(new Set(claimed).size, claimed.length);
+  if (bank.length > 500) for (const slug of claimed) assert.ok(topics.has(slug), slug);
+});
+
+test('low scores and misses lead to the right lesson', () => {
+  assert.equal(lessonFor('cism', 'Containment & Response').id, 'containment');
+  assert.equal(lessonFor('cism', 'Culture'), null);
+  assert.equal(lessonFor('cissp', 'Containment'), null);
+  assert.deepEqual(lessonsForMisses('cism', ['Roles', 'Containment', 'Containment & Response', 'Culture']).map((l) => [l.id, l.misses]), [['containment', 2], ['roles', 1]]);
+  const scores = [{ topic: 'Roles', n: 3, accuracy: 0.6 }, { topic: 'Containment', n: 4, accuracy: 0.2 }, { topic: 'Business impact analysis', n: 5, accuracy: 0.7 }, { topic: 'Risk treatment options', n: 0, accuracy: null }];
+  assert.deepEqual(lessonsForScores('cism', scores).map((l) => l.id), ['containment', 'roles'], 'A–Z, not worst first');
+});
+
+test('results list lessons for missed topics; free learners also see how to get them', () => {
+  const q = (id, topic) => ({ id, topic, stem: 's', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e', domain: 4 });
+  const run = (correct, pass) => viewSession({ phase: 'summary', mode: 'practice', label: 'x', questions: [q(1, 'Containment'), q(2, 'Roles')], log: [{ correct }, { correct: true }], startedAt: 1, finishedAt: 2, selections: [] }, 3, null, '', [], pass);
+  assert.match(run(false, 'locked'), /Read this next[\s\S]*See the CISM exam pass[\s\S]*#\/lessons\/containment[\s\S]*1 missed · 6 min read/);
+  assert.doesNotMatch(run(false, 'open'), /#\/pass" data-track="pass-discovery" data-source="results-lessons"/);
+  assert.doesNotMatch(run(false, 'open'), /lessons\/roles/);
+  assert.doesNotMatch(run(true, 'open'), /Read this next/);
+  assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with worked examples and real incidents \(8 topics so far\)/);
+});

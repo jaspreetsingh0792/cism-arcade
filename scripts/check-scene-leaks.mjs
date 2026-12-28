@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stagedLessons } from './sync-lessons.mjs';
 import { stagedScenes } from './sync-scenes.mjs';
 
 export function checkSite(site, stage) {
@@ -16,6 +17,10 @@ export function checkSite(site, stage) {
     const found = sentences(s);
     if (!s.id || !s.title || !found.length) throw Error('Incomplete staged scene text.');
     privateText.push(s.id, s.title, ...found);
+  }
+  // Every full sentence of a lesson is private; short headings can equal a topic name. Its sources are public pages, so their names and links may appear anywhere.
+  for (const { exam, id, incident: { sources, ...incident }, links, ...lesson } of stagedLessons(stage)) {
+    privateText.push(...sentences({ ...lesson, incident }).filter((s) => s.length >= 45));
   }
   // The same words can be wrapped over lines or written with HTML or JS escapes.
   const flat = s => s.replace(/\s+/g,' ');
@@ -34,7 +39,7 @@ export function checkSite(site, stage) {
       if (entry.isDirectory()) scan(file);
       else {
         const text = flat(fs.readFileSync(file, 'utf8'));
-        if (needles.some(value => text.includes(value))) throw Error('Private scene content in Pages tree.');
+        if (needles.some(value => text.includes(value))) throw Error('Private scene content or lesson text in Pages tree.');
       }
     }
   }

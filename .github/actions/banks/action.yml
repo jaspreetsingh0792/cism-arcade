@@ -36,6 +36,7 @@ runs:
             mkdir "$stage/data"
             mv .banks/data/scenes "$stage/data/"
             mv .banks/scenes "$stage/"
+            if [[ -d .banks/data/lessons ]]; then mv .banks/data/lessons "$stage/data/"; fi
             cp "$stage"/scenes/{scenes.js,scene-worlds.js} js/
             cp "$stage/scenes/scenes.css" css/
             echo "SCENES_ROOT=$stage" >> "$GITHUB_ENV"
