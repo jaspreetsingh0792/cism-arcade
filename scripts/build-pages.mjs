@@ -14,6 +14,7 @@ import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
 import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
+import { CHECKED as LESSONS_CHECKED, LESSONS } from './seo-content/lessons.mjs';
 import { TOPIC_OVERVIEWS } from './seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from './seo-content/snippets.mjs';
 import { lastmodManifest, parseManifest } from './lastmod.mjs';
@@ -332,6 +333,40 @@ function topicGuideBlock(guide) {
         <h3>Choosing between close answers</h3>
         <ul class="checklist">${guide.tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>
         <p>Read next: ${guide.links.map((link) => `<a href="${link.href}">${esc(link.label)}</a>`).join(' · ')}</p>
+      </section>`;
+}
+
+function lessonBlock(lesson) {
+  const paras = (list) => list.map((text) => `<p>${esc(text)}</p>`).join('\n        ');
+  const bullets = (list) => `<ul class="checklist">${list.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`;
+  const { incident, table } = lesson;
+  return `
+      <section class="guide lesson" id="lesson">
+        <h2>${esc(lesson.title)}</h2>
+        <p class="topic-note">${esc(lesson.goal)}</p>
+        ${lesson.sections.map((part) => `<h3>${esc(part.h)}</h3>\n        ${paras(part.p)}`).join('\n        ')}
+        <h3>At a glance</h3>
+        <table class="facts">
+          <thead><tr>${table.head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead>
+          <tbody>
+          ${table.rows.map(([name, ...cells]) => `<tr><th scope="row">${esc(name)}</th>${cells.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('\n          ')}
+          </tbody>
+        </table>
+        <h3>Worked example</h3>
+        ${paras(lesson.example)}
+        <div class="incident">
+          <h3>Real incident: ${esc(incident.title)}</h3>
+          ${paras(incident.what)}
+          <p><strong>What a security manager can learn from it</strong></p>
+          ${bullets(incident.lessons)}${incident.note ? `
+          <p>${esc(incident.note)}</p>` : ''}
+          <p class="reviewed">Sources, read on ${LESSONS_CHECKED}: ${incident.sources.map((s) => `<a href="${s.href}" rel="noopener">${esc(s.label)}</a>`).join(' · ')}. The lessons drawn are ours.</p>
+        </div>
+        <h3>How the exam asks about it</h3>
+        ${bullets(lesson.exam)}
+        <h3>Check yourself</h3>
+        ${lesson.check.map((c) => `<details><summary>${esc(c.q)}</summary><p>${esc(c.a)}</p></details>`).join('\n        ')}
+        <p>Read next: ${lesson.links.map((link) => `<a href="${link.href}">${esc(link.label)}</a>`).join(' · ')}</p>
       </section>`;
 }
 
@@ -1130,7 +1165,7 @@ export function cismLanding(exam, questions, groups, pub) {
           <li>Independent and unofficial</li>
         </ul>
       </section>
-      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#study-plan">Free study plan</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#samples">Sample questions</a> · <a href="#exam">The exam</a> · <a href="#domains">Domains</a> · <a href="#lessons">Lessons</a> · <a href="#approach">How to answer</a> · <a href="#study">How to study</a> · <a href="#study-plan">Free study plan</a> · <a href="#free">Free and paid</a> · <a href="#faq">FAQ</a></nav>
 
       <h2 id="samples">Ten CISM sample questions with explanations</h2>
       <p>Pick an answer in your head, then open it. Each explanation shows why the other options lose and which management principle the question tests.</p>
@@ -1152,6 +1187,9 @@ export function cismLanding(exam, questions, groups, pub) {
         ${domainCards}
       </ul>
 
+      <h2 id="lessons">CISM lessons with real incidents</h2>
+      <p>Read a topic before you practise it. Each free lesson has a worked example, a real incident with its sources, and a short self-check.</p>
+      <ul>${Object.entries(LESSONS).filter(([key]) => key.startsWith('cism/')).map(([key, lesson]) => `<li><a href="${key.slice(5)}.html#lesson">${esc(lesson.title)}</a></li>`).join('')}</ul>
       <h2 id="approach">How to answer management scenarios</h2>
       <p>CISM rewards the answer an information security manager would give: start from the business objective, put the decision with its owner, get the sequence right and fix causes rather than symptoms. Read <a href="guides/think-like-a-cism-manager.html">how to think like a CISM manager</a>.</p>
       <p>The qualifier word tells you which kind of right answer is wanted. FIRST asks for sequence, BEST for the strongest overall option, MOST for degree and PRIMARY for the main purpose. The method and examples are in <a href="guides/first-best-most-questions.html">FIRST, BEST, MOST and PRIMARY questions</a>.</p>
@@ -1556,6 +1594,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       const primary = domainById(exam, group.primaryDomain);
       const hasDomainPage = exam.id === 'cism';
       const guide = TOPIC_GUIDES[`${exam.id}/${group.slug}`];
+      const lesson = LESSONS[`${exam.id}/${group.slug}`];
       const label = guide?.label || group.topic;
       const snippet = TOPIC_SNIPPETS[`${exam.id}/${group.slug}`];
       const overview = TOPIC_OVERVIEWS[`${exam.id}/${group.slug}`];
@@ -1581,14 +1620,14 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       <h1>${esc(exam.name)} practice questions: ${esc(label)}</h1>${snippet ? `
       <p class="definition">${esc(snippet.definition)}</p>` : ''}
       <p class="lede">${n} original ${word} from ${esc(ledeWhere(exam, group))}. ${sampleLine(n, samples.length)}</p>${note ? `<p class="topic-note">${esc(note)}</p>` : ''}${noteHtml}${domainLink}
-      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}${topicNote?.section || ''}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}&amp;topic=${practiceTopics}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'topic', cta: 'hero' })}>Practise ${n === 1 ? 'this question' : `these ${n} ${word}`} with a score</a></div>${lesson ? lessonBlock(lesson) : ''}${guide ? topicGuideBlock(guide) : ''}${overviewBlock(overview)}${topicNote?.section || ''}
       ${relatedBlock(related)}
       ${renderQuestionList(samples)}
       ${moreBlock(exam, n, samples.length, practiceTopics)}
     </main>`;
       files.set(`${exam.id}/${group.slug}.html`, page({
-        title: snippet?.title || `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
-        description: snippet?.description || overview?.description || (guide
+        title: snippet?.title || (lesson && `${exam.name} ${label}: free lesson and practice questions | SecurityCertPrep`) || `${exam.name} ${label} practice questions (free) | SecurityCertPrep`,
+        description: snippet?.description || overview?.description || (lesson ? `${lesson.title}. A free ${exam.name} lesson with a worked example and a real incident, plus ${n} practice ${word}.` : guide
           ? `${guide.title}${/[?]$/.test(guide.title) ? '' : '.'} Study guide with a worked example, plus ${n} free ${exam.name} practice ${word} on ${label}.`
           : `${n} free ${exam.name} practice ${word} on ${label}, ${domainPhrase(exam, group)}, with explanations and the trap behind each wrong answer.`),
         url: `/${exam.id}/${group.slug}.html`,

@@ -9,6 +9,21 @@ import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 import { SCENE_EXAMS } from './scene-exams.js';
+import { lessonFor, lessonsForMisses, lessonsForScores } from './lessons.js';
+
+/** Opens in a new tab, so the session or results stay where they are. */
+function lessonLink(lesson, source, label, cls = 'btn') {
+  return `<a class="${cls}" href="${lesson.href}" target="_blank" rel="noopener" data-track="lesson-open" data-source="${source}" data-exam="${EXAM.id}">${esc(label)}</a>`;
+}
+
+function lessonList(lessons, source, title, intro) {
+  if (!lessons.length) return '';
+  return `<section class="panel span2 lesson-list">
+    <h2>${title}</h2>
+    <p class="meta">${intro}</p>
+    <ul>${lessons.map((lesson) => `<li>${lessonLink(lesson, source, lesson.title, 'lesson-link')}<span class="meta">${lesson.misses ? `${lesson.misses} missed · ` : ''}${lesson.minutes} min read</span></li>`).join('')}</ul>
+  </section>`;
+}
 
 export function sceneGate(status) {
   if (status === 'hidden') return '';
@@ -702,6 +717,7 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
+  const lesson = locked && !ok && session.mode !== 'mock' ? lessonFor(EXAM.id, question.topic) : null;
   const scene = locked && !ok && session.mode === 'practice' && matchingScene(scenes, question);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
@@ -777,6 +793,7 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
         ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
       </div>` : ''}
+      ${lesson ? lessonLink(lesson, 'answer', `Read the lesson · ${lesson.title}`) : ''}
       ${rationales ? `<details class="why"><summary>${reason ? 'Other options' : 'Why each option'}</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
     <div class="actions">${rating}${actions}</div>
@@ -833,6 +850,7 @@ function viewSummary(session) {
   const used = session.finishedAt && session.startedAt ? session.finishedAt - session.startedAt : 0;
   const perQ = score.total ? (used / 1000) / score.total : null;
   const within = perQ != null && perQ <= SEC_PER_QUESTION + 0.05;
+  const missed = lessonsForMisses(EXAM.id, session.questions.filter((q, i) => session.log[i] && !session.log[i].correct && !session.log[i].skipped).map((q) => q.topic));
   const review = session.questions.map((question, index) => {
     const attempt = session.log[index];
     const correct = Boolean(attempt?.correct);
@@ -875,6 +893,7 @@ function viewSummary(session) {
         <a class="btn" href="#/pass" data-track="pass-discovery" data-source="mock-summary" data-exam="${EXAM.id}">See the exam pass</a>
       </div>` : ''}
     </section>
+    ${lessonList(missed, 'results', 'Read this next', 'Lessons on the topics you missed, with a worked example and a real incident.')}
     <section class="section"><h2>Review</h2><div class="list">${review}</div></section>`;
 }
 
@@ -977,6 +996,7 @@ export function viewDashboard(model) {
       </div>
       <div class="dgrid">${freeDomains}</div>
     </section>`}
+    ${lessonList(lessonsForScores(EXAM.id, stats.byTopic), 'stats', 'What to read next', 'Lessons for the topics where you score under 70%.')}
     ${confidencePanel(stats.ratings)}
     <section class="panel">
       <h2>Time per question</h2>

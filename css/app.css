@@ -488,6 +488,13 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .dcard p.meta { margin-top: 4px; font-size: 0.8125rem; }
 .dcard-stats { display: flex; gap: 16px; margin: auto 0 0; padding-top: 8px; }
 
+.lesson-list { margin-top: 16px; }
+.dash .lesson-list { margin-top: 0; }
+.feedback .notes + .btn { margin-top: 12px; }
+.lesson-list ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.lesson-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; border-bottom: 1px solid var(--line); }
+.lesson-list li:last-child { border-bottom: 0; }
+.lesson-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .statline { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .statline strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .panel h2:not(:first-child) { margin-top: 20px; }
