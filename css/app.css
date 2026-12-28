@@ -495,6 +495,9 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 .lesson-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; border-bottom: 1px solid var(--line); }
 .lesson-list li:last-child { border-bottom: 0; }
 .lesson-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.nudge { margin-top: 16px; padding: 12px; background: var(--accent-soft); border-radius: var(--r); }
+.nudge .btn { margin-top: 8px; }
+.lesson-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 720px; }
 .lesson { max-width: 720px; line-height: 1.65; }
 .lesson h2 { margin: 28px 0 8px; }
 .lesson h3 { margin: 16px 0 4px; }
@@ -627,6 +630,17 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
   .stem { font-size: 1.3125rem; }
   .notes { grid-template-columns: 1fr 1fr; }
 }
+
+/* Full screen: the question or lesson without the menus */
+.fs-btn { font-size: 0.875rem; white-space: nowrap; }
+.progress .fs-btn { margin-left: auto; }
+.fs-off, .no-fullscreen .fs-btn { display: none; }
+:fullscreen .fs-on { display: none; }
+:fullscreen .fs-off { display: inline; }
+.focus-view:fullscreen { --side-w: 0px; --tab-h: 0px; }
+.focus-view:fullscreen :is(.tabbar, .top, .foot, .guide-foot) { display: none; }
+.focus-view:fullscreen #main { margin: 0 auto; }
+.focus-view:fullscreen :is(.lesson, .lesson-top) { margin-inline: auto; }
 
 /* Laptops: sidebar nav, full-width content */
 @media (min-width: 1024px) {

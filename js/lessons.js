@@ -17,6 +17,9 @@ export function lessonRoute(path) {
   return /^lessons\/([a-z0-9-]{1,80})$/.exec(path)?.[1] ?? null;
 }
 
+/** Hidden by css where the browser has no full screen (iPhones). The label follows the state in css too. */
+export const FULLSCREEN = '<button class="btn ghost fs-btn" type="button" data-act="fullscreen"><span class="fs-on">Full screen</span><span class="fs-off">Exit full screen</span></button>';
+
 /** The lesson for a question topic, or null while none is written. */
 export function lessonFor(exam, topic) {
   if (!topic) return null;
@@ -114,7 +117,7 @@ export function viewLessons({ id, gate, lesson }) {
   const pass = `<a class="btn primary" href="#/pass" data-track="paywall-click" data-feature="lessons" data-exam="${EXAM.id}">See the ${esc(EXAM.name)} exam pass</a>`;
   if (id && !known) return `${back}<h1>Lesson not found</h1><p>There is no ${esc(EXAM.name)} lesson at this address.</p>`;
   if (id) {
-    if (gate === 'open' && lesson?.status === 'ready') return back + lessonBody(lesson.body);
+    if (gate === 'open' && lesson?.status === 'ready') return `<div class="lesson-top">${back}${FULLSCREEN}</div>${lessonBody(lesson.body)}`;
     const failed = '<button class="btn" type="button" data-act="retry-lesson">Try again</button>';
     return `${back}<h1>${esc(known.title)}</h1>${
       gate === 'checking' ? '<p class="meta" role="status">Checking your exam pass…</p>'

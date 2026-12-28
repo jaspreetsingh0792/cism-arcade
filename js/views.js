@@ -9,7 +9,7 @@ import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 import { SCENE_EXAMS } from './scene-exams.js';
-import { lessonFor, lessonsForMisses, lessonsForScores, lessonsOf } from './lessons.js';
+import { FULLSCREEN, lessonFor, lessonsForMisses, lessonsForScores, lessonsOf } from './lessons.js';
 
 function lessonList(lessons, open, source, title, intro) {
   if (!lessons.length) return '';
@@ -712,8 +712,8 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
-  // Pass holders only: a locked link after every wrong answer would get in the way.
-  const lesson = locked && !ok && session.mode !== 'mock' && pass === 'open' ? lessonFor(EXAM.id, question.topic) : null;
+  // Pass holders get the lesson. Others see, below the full explanation, that it comes with the pass (owner, 28 December 2026).
+  const lesson = locked && !ok && session.mode !== 'mock' && ['open', 'locked'].includes(pass) ? lessonFor(EXAM.id, question.topic) : null;
   const scene = locked && !ok && session.mode === 'practice' && matchingScene(scenes, question);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
@@ -767,6 +767,7 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
         <strong>Question ${session.index + 1} of ${session.questions.length}</strong>
       </div>
       ${left == null ? '' : `<div class="clock" id="clock" role="timer" aria-label="Time left">${clock(left)}</div>`}
+      ${FULLSCREEN}
     </div>
     <div class="session${locked ? ' is-locked' : ''}">
     <div class="q-main">
@@ -789,8 +790,10 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
         ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
       </div>` : ''}
-      ${lesson ? `<a class="btn" href="${lesson.href}">Read the lesson · ${esc(lesson.title)}</a>` : ''}
+      ${lesson && pass === 'open' ? `<a class="btn" href="${lesson.href}">Read the lesson · ${esc(lesson.title)}</a>` : ''}
       ${rationales ? `<details class="why"><summary>${reason ? 'Other options' : 'Why each option'}</summary><ul class="rationales">${rationales}</ul></details>` : ''}
+      ${lesson && pass === 'locked' ? `<aside class="nudge"><p><strong>Clear up this concept.</strong> The ${lesson.minutes}-minute lesson “${esc(lesson.title)}” explains it with a real incident. It comes with the ${esc(EXAM.name)} exam pass.</p>
+        <a class="btn" href="#/pass" data-track="paywall-click" data-feature="wrong-answer-lesson" data-exam="${EXAM.id}">See the exam pass</a></aside>` : ''}
     </section>` : ''}
     <div class="actions">${rating}${actions}</div>
     ${rating ? '<p class="meta" id="confidence-note">The rating is optional and saved in this browser. Guesses return sooner for review.</p>' : ''}

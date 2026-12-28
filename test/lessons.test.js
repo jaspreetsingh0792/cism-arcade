@@ -130,3 +130,13 @@ test('a lesson may name its own characters', () => {
   assert.match(show({}), /Mira runs security/);
   assert.match(show({ cast: 'Noor audits Tarnholt.' }), /Noor audits Tarnholt\./);
 });
+
+test('a wrong answer points pass holders to the lesson and others to the pass, never in an exam or after a right answer', () => {
+  const show = (selected, pass, mode = 'practice', topic = 'Containment') => viewSession({ phase: 'feedback', mode, label: 'x', index: 0, selected,
+    questions: [{ id: 1, topic, stem: 's', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e', domain: 4 }], log: [{ correct: selected === 0, choice: selected }], startedAt: 1, selections: [selected] }, 3, null, '', [], pass);
+  assert.match(show(1, 'locked'), /class="explain"[^]*Clear up this concept[^]*8-minute lesson “Containment”[^]*href="#\/pass"/);
+  assert.doesNotMatch(show(1, 'locked'), /#\/lessons\//);
+  assert.match(show(1, 'open'), /#\/lessons\/containment/);
+  for (const html of [show(0, 'locked'), show(1, 'open'), show(1, 'checking'), show(1, 'error'), show(1, 'locked', 'mock'), show(1, 'locked', 'practice', 'No such topic')]) assert.doesNotMatch(html, /Clear up this concept/);
+  assert.match(show(1, 'locked'), /data-act="fullscreen"/);
+});
