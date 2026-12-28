@@ -56,6 +56,8 @@ jobs:
       - name: Fetch the published lastmod dates
         run: node scripts/fetch-lastmod.mjs
       - run: node scripts/build-pages.mjs
+      # The public lesson list follows the private lessons, so new lessons need no change in this repository.
+      - run: node scripts/build-lesson-index.mjs "$SCENES_ROOT"
       # Copy the banks into Supabase; the app fetches one question at a time (issue #7).
       # Fails without the secret, so a site that can't serve questions is never deployed.
       - run: node scripts/sync-questions.mjs

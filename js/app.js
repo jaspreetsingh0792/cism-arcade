@@ -711,6 +711,13 @@ function updateSceneShell(root, html) {
   }
 }
 
+/** Full screen hides the menus while a question or lesson is open, and ends on any other page. */
+function focusView(route) {
+  const on = route === 'session' ? Boolean(state.session) && state.session.phase !== 'summary' : route === 'lessons' && Boolean(lessonRoute(routePath()));
+  document.documentElement.classList.toggle('focus-view', on);
+  if (!on && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+}
+
 function render() {
   const root = document.getElementById('app');
   if (!root) return;
@@ -806,6 +813,7 @@ function render() {
     for (const id of open) root.querySelector(`#${id}`)?.setAttribute('open', '');
     if (scenes && sceneSession) void openScenes(root.querySelector('#scenes'), id, sceneSession);
   }
+  focusView(route);
   dailyOffer.observe(root.querySelector('[data-daily-offer]'));
   if (scenes && state.dialog) root.querySelector('.dialog button')?.focus();
   else if (!scenes || !active?.contains(document.activeElement)) restoreFocus(root, focus);
@@ -1264,7 +1272,10 @@ function onClick(event) {
     cohorts.act(act, button, location);
     return;
   }
-  if (act === 'scroll') {
+  if (act === 'fullscreen') {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+  } else if (act === 'scroll') {
     const target = document.getElementById(button.dataset.to);
     if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   } else if (act === 'demo-pick') {
@@ -1791,7 +1802,7 @@ function showCheck() {
 }
 
 function onKey(event) {
-  if (state.route === 'scenes') return;
+  if (state.route === 'scenes' || event.target.closest('.fs-btn')) return;
   if (event.target.closest('input, textarea, select')) return;
   if (!state.session || state.session.phase !== 'ask') return;
   const index = '1234'.indexOf(event.key);
@@ -1899,6 +1910,7 @@ async function boot() {
     if (state.report && event.target.matches?.('.report-form [name]')) state.report[event.target.name] = event.target.value;
   });
   document.addEventListener('keydown', onKey);
+  document.documentElement.classList.toggle('no-fullscreen', !document.fullscreenEnabled);
   window.addEventListener('hashchange', onHash);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) void recheckScenes();

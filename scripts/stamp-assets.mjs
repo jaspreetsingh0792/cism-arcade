@@ -23,10 +23,10 @@ export function stampJs(code, version) {
   return code.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"?]+\.js)\2/g, `$1$2$3?v=${version}$2`);
 }
 
-// A scheduled release can change the private player without changing GITHUB_SHA.
-export function assetVersion(commit, stage) {
+// A scheduled release can change the private player or the lesson list without changing GITHUB_SHA.
+export function assetVersion(commit, stage, index = new URL('../js/lesson-index.js', import.meta.url)) {
   if (!stage) return commit.slice(0, 10);
-  const hash = createHash('sha256').update(commit);
+  const hash = createHash('sha256').update(commit).update(fs.readFileSync(index));
   for (const file of ['scenes.js', 'scene-worlds.js', 'scenes.css']) {
     hash.update(file).update(fs.readFileSync(path.join(stage, 'scenes', file)));
   }

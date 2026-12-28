@@ -1,47 +1,8 @@
 import { DOMAINS, EXAM, topicSlug } from './domains.js';
 import { esc } from './format.js';
+import { LESSON_INDEX } from './lesson-index.js';
 
-/**
- * Lessons come with the exam pass. This list is public: titles, reading time and the bank topics each lesson covers.
- * The text is private (cism-arcade-banks, data/lessons) and served by get_lesson to pass holders only.
- * scripts/sync-lessons.mjs stops a deploy when this list and the private text don't match.
- */
-export const LESSON_INDEX = {
-  cism: {
-    'strategy': { title: 'Security strategy', domain: 1, minutes: 6, also: ['defining-information-security-strategy', 'alignment-of-information-security-strategy-with-organizational-goals-and-objectives', 'governance-and-strategy'] },
-    'governance': { title: 'Security governance', domain: 1, minutes: 5, also: ['information-security-governance-frameworks-and-standards'] },
-    'roles': { title: 'Security roles and responsibilities', domain: 1, minutes: 7, also: ['roles-and-responsibilities-of-the-board', 'organizational-structure'] },
-    'information-security-policy-hierarchy': { title: 'Policies, standards and procedures', domain: 1, minutes: 6, also: ['policy'] },
-    'culture': { title: 'Security culture', domain: 1, minutes: 6, also: ['organizational-culture', 'digital-trust-and-culture'] },
-    'metrics': { title: 'Metrics and indicators', domain: 1, minutes: 6, also: ['metrics-and-kris', 'security-metrics', 'security-program-metrics'] },
-    'business-case-development-and-justification-for-security-investments': { title: 'The business case', domain: 1, minutes: 6, also: [] },
-    'legal': { title: 'Laws, contracts and notification', domain: 1, minutes: 7, also: ['legal-and-regulatory'] },
-    'information-asset-identification': { title: 'Assets and classification', domain: 2, minutes: 6, also: ['information-asset-classification'] },
-    'threat-and-threat-actor-identification': { title: 'Threats and threat intelligence', domain: 2, minutes: 6, also: ['threat-intelligence', 'threat-modelling', 'threat-assessment'] },
-    'vulnerability-identification-and-assessment': { title: 'Vulnerabilities and patching', domain: 2, minutes: 6, also: ['vulnerability-management', 'vulnerability-and-patch-management-operations-and-configuration-management'] },
-    'risk-assessment-methodologies': { title: 'Risk assessment', domain: 2, minutes: 6, also: ['risk-analysis-and-evaluation-to-determine-impact-and-likelihood', 'risk-management'] },
-    'risk-treatment-options': { title: 'Risk treatment', domain: 2, minutes: 7, also: ['calculating-risk-values', 'control-selection'] },
-    'risk-appetite': { title: 'Risk appetite, register and monitoring', domain: 2, minutes: 6, also: ['risk-register-development', 'risk-monitoring'] },
-    'third-party-and-vendor-risk-assessment-and-due-diligence': { title: 'Third-party risk', domain: 2, minutes: 7, also: ['third-party', 'third-party-and-nth-party-risk'] },
-    'information-security-program-development': { title: 'Building the security programme', domain: 3, minutes: 6, also: [] },
-    'security-control-design': { title: 'Control design and testing', domain: 3, minutes: 6, also: ['controls-and-assurance'] },
-    'security-architecture-and-defense-in-depth': { title: 'Security architecture', domain: 3, minutes: 6, also: ['zero-trust', 'ea', 'security-architecture'] },
-    'identity-and-access-management': { title: 'Identity and access management', domain: 3, minutes: 7, also: ['iam-and-api-security'] },
-    'network': { title: 'Networks, encryption and industrial systems', domain: 3, minutes: 6, also: ['ot-security'] },
-    'cloud-security-and-shared-responsibility': { title: 'Cloud security and shared responsibility', domain: 3, minutes: 6, also: ['cloud-architecture'] },
-    'security-in-the-system-and-software-development-life-cycle': { title: 'Secure development', domain: 3, minutes: 6, also: ['policy-as-code-and-devsecops'] },
-    'security-awareness-and-training-program-design-and-measurement': { title: 'Awareness and training', domain: 3, minutes: 6, also: ['awareness-and-training'] },
-    'emerging-technology-security': { title: 'AI and new technology', domain: 3, minutes: 6, also: ['ai-governance', 'ai-supply-chain', 'ai-security', 'quantum-computing'] },
-    'incident-management-program-objectives': { title: 'Incident programme and team roles', domain: 4, minutes: 6, also: ['incident-response-team-roles', 'incident-communication'] },
-    'business-impact-analysis': { title: 'Business impact analysis', domain: 4, minutes: 7, also: [] },
-    'business-continuity-plan-development-and-alternate-recovery-site-strategies': { title: 'Continuity and disaster recovery', domain: 4, minutes: 7, also: ['disaster-recovery-planning', 'bc-dr'] },
-    'testing-incident-response': { title: 'Testing and exercises', domain: 4, minutes: 6, also: [] },
-    'incident-detection': { title: 'Detecting and classifying incidents', domain: 4, minutes: 7, also: ['incident-classification', 'apt', 'ai-enabled-threats'] },
-    'containment': { title: 'Containment', domain: 4, minutes: 8, also: ['containment-and-response'] },
-    'digital-forensics': { title: 'Digital forensics', domain: 4, minutes: 7, also: ['forensics', 'insider-threat'] },
-    'post-incident-review': { title: 'Post-incident review', domain: 4, minutes: 7, also: ['post-incident-and-hunting'] }
-  }
-};
+export { LESSON_INDEX };
 
 const LOW_SCORE = 0.7;
 const entry = (exam, id) => ({ id, ...LESSON_INDEX[exam][id], href: `#/lessons/${id}` });
@@ -55,6 +16,9 @@ export function lessonRoute(path) {
   if (path === 'lessons') return '';
   return /^lessons\/([a-z0-9-]{1,80})$/.exec(path)?.[1] ?? null;
 }
+
+/** Hidden by css where the browser has no full screen (iPhones). The label follows the state in css too. */
+export const FULLSCREEN = '<button class="btn ghost fs-btn" type="button" data-act="fullscreen"><span class="fs-on">Full screen</span><span class="fs-off">Exit full screen</span></button>';
 
 /** The lesson for a question topic, or null while none is written. */
 export function lessonFor(exam, topic) {
@@ -99,6 +63,8 @@ export async function readLesson(client, exam, id, status) {
 const paras = (list) => list.map((text) => `<p>${esc(text)}</p>`).join('');
 const bullets = (list) => `<ul>${list.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`;
 
+const CAST = 'Tarnholt is an invented shop for camping gear. Elin is the managing director, Mira runs security, Tom runs IT operations, Dana runs the warehouse and Jonas runs online sales.';
+
 function lessonBody(lesson) {
   const { incident, table, decision, tool } = lesson;
   const next = lesson.links.filter((link) => LESSON_INDEX[lesson.exam]?.[link.id]);
@@ -112,7 +78,7 @@ function lessonBody(lesson) {
       <tbody>${table.rows.map(([name, ...cells]) => `<tr><th scope="row">${esc(name)}</th>${cells.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
     <h2>The Tarnholt case</h2>
-    <p class="meta">${esc(lesson.chapter)}. Tarnholt is an invented shop for camping gear. Elin is the managing director, Mira runs security, Tom runs IT operations, Dana runs the warehouse and Jonas runs online sales.</p>${paras(lesson.example)}
+    <p class="meta">${esc(lesson.chapter)}. ${esc(lesson.cast || CAST)}</p>${paras(lesson.example)}
     <section class="panel">
       <h2>Find the SOLE best answer</h2>
       <p class="meta">${esc(decision.how)}</p>
@@ -125,7 +91,7 @@ function lessonBody(lesson) {
     </section>
     <section class="panel">
       <h2>Real incident: ${esc(incident.title)}</h2>${paras(incident.what)}
-      <h3>What a security manager can learn from it</h3>${bullets(incident.lessons)}
+      <h3>What you can learn from it</h3>${bullets(incident.lessons)}
       ${incident.note ? `<p>${esc(incident.note)}</p>` : ''}
       <p class="meta">Sources, read on ${esc(lesson.checked)}: ${incident.sources.map((s) => `<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}. The lessons drawn are ours.</p>
     </section>
@@ -151,7 +117,7 @@ export function viewLessons({ id, gate, lesson }) {
   const pass = `<a class="btn primary" href="#/pass" data-track="paywall-click" data-feature="lessons" data-exam="${EXAM.id}">See the ${esc(EXAM.name)} exam pass</a>`;
   if (id && !known) return `${back}<h1>Lesson not found</h1><p>There is no ${esc(EXAM.name)} lesson at this address.</p>`;
   if (id) {
-    if (gate === 'open' && lesson?.status === 'ready') return back + lessonBody(lesson.body);
+    if (gate === 'open' && lesson?.status === 'ready') return `<div class="lesson-top">${back}${FULLSCREEN}</div>${lessonBody(lesson.body)}`;
     const failed = '<button class="btn" type="button" data-act="retry-lesson">Try again</button>';
     return `${back}<h1>${esc(known.title)}</h1>${
       gate === 'checking' ? '<p class="meta" role="status">Checking your exam pass…</p>'

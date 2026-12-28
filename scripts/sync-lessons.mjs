@@ -7,7 +7,7 @@ import { LESSON_INDEX } from '../js/lessons.js';
 const text = (v, min = 1) => typeof v === 'string' && v.trim().length >= min;
 const texts = (v, n) => Array.isArray(v) && v.length >= n && v.every((x) => text(x));
 
-function complete(row) {
+export function complete(row) {
   return text(row.title) && text(row.goal) && text(row.checked)
     && row.sections?.length >= 4 && row.sections.every((s) => text(s.h) && texts(s.p, 1))
     && row.table?.rows?.length >= 3 && row.table.rows.every((r) => texts(r, 2) && r.length === row.table.head.length)
@@ -46,7 +46,9 @@ export async function syncLessons(root, key, request = fetch) {
     }).catch(() => { throw Error('Lesson sync request failed.'); });
     if (!res.ok) throw Error(`Lesson ${method} failed (HTTP ${res.status}). Is migration 020 applied?`);
   };
-  await send('POST', 'on_conflict=exam,id', rows.map((body) => ({ exam: body.exam, id: body.id, body, updated_at: stamp })));
+  for (let i = 0; i < rows.length; i += 50) {
+    await send('POST', 'on_conflict=exam,id', rows.slice(i, i + 50).map((body) => ({ exam: body.exam, id: body.id, body, updated_at: stamp })));
+  }
   await send('DELETE', `updated_at=lt.${encodeURIComponent(stamp)}`);
 }
 
