@@ -83,14 +83,15 @@ test('every topic a lesson claims to cover exists in the full bank, once', () =>
   const topics = new Set(bank.map((q) => topicSlug(q.topic)));
   const claimed = Object.entries(LESSON_INDEX.cism).flatMap(([id, l]) => [id, ...l.also]);
   assert.equal(new Set(claimed).size, claimed.length);
-  if (bank.length > 500) for (const slug of claimed) assert.ok(topics.has(slug), slug);
+  if (bank.length > 500) assert.deepEqual([...topics].sort(), claimed.sort(), 'every bank topic has a lesson');
 });
 
 test('low scores and misses lead to the right lesson', () => {
   assert.equal(lessonFor('cism', 'Containment & Response').id, 'containment');
-  assert.equal(lessonFor('cism', 'Culture'), null);
+  assert.equal(lessonFor('cism', 'Digital Trust & Culture').id, 'culture');
+  assert.equal(lessonFor('cism', 'No such topic'), null);
   assert.equal(lessonFor('cissp', 'Containment'), null);
-  assert.deepEqual(lessonsForMisses('cism', ['Roles', 'Containment', 'Containment & Response', 'Culture']).map((l) => [l.id, l.misses]), [['containment', 2], ['roles', 1]]);
+  assert.deepEqual(lessonsForMisses('cism', ['Roles', 'Containment', 'Containment & Response', 'No such topic']).map((l) => [l.id, l.misses]), [['containment', 2], ['roles', 1]]);
   const scores = [{ topic: 'Roles', n: 3, accuracy: 0.6 }, { topic: 'Containment', n: 4, accuracy: 0.2 }, { topic: 'Business impact analysis', n: 5, accuracy: 0.7 }, { topic: 'Risk treatment options', n: 0, accuracy: null }];
   assert.deepEqual(lessonsForScores('cism', scores).map((l) => l.id), ['containment', 'roles'], 'A–Z, not worst first');
 });
@@ -98,9 +99,9 @@ test('low scores and misses lead to the right lesson', () => {
 test('results list lessons for missed topics; free learners also see how to get them', () => {
   const q = (id, topic) => ({ id, topic, stem: 's', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e', domain: 4 });
   const run = (correct, pass) => viewSession({ phase: 'summary', mode: 'practice', label: 'x', questions: [q(1, 'Containment'), q(2, 'Roles')], log: [{ correct }, { correct: true }], startedAt: 1, finishedAt: 2, selections: [] }, 3, null, '', [], pass);
-  assert.match(run(false, 'locked'), /Read this next[\s\S]*See the CISM exam pass[\s\S]*#\/lessons\/containment[\s\S]*1 missed · 7 min read/);
+  assert.match(run(false, 'locked'), /Read this next[\s\S]*See the CISM exam pass[\s\S]*#\/lessons\/containment[\s\S]*1 missed · 8 min read/);
   assert.doesNotMatch(run(false, 'open'), /#\/pass" data-track="pass-discovery" data-source="results-lessons"/);
   assert.doesNotMatch(run(false, 'open'), /lessons\/roles/);
   assert.doesNotMatch(run(true, 'open'), /Read this next/);
-  assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with a running company case, real incidents and checklists \(8 topics so far\)/);
+  assert.match(viewPass({ access: { status: 'none' }, user: { id: 'u' }, currency: 'EUR' }), /Lessons<\/a> with a running company case, real incidents and checklists \(32 lessons\)/);
 });

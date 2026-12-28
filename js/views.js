@@ -1363,7 +1363,7 @@ export function viewPass(model) {
             <li>Readiness score with estimates and labels for each domain</li>
             <li>Accuracy trend, your weakest topics ranked, and most-missed topics</li>
             <li>A personalised focus drill on your weakest areas</li>
-            ${lessonsOf(EXAM.id).length ? `<li><a href="#/lessons">Lessons</a> with a running company case, real incidents and checklists (${lessonsOf(EXAM.id).length} topics so far)</li>` : ''}
+            ${lessonsOf(EXAM.id).length ? `<li><a href="#/lessons">Lessons</a> with a running company case, real incidents and checklists (${lessonsOf(EXAM.id).length} lessons)</li>` : ''}
             ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
           ${endingNote}
