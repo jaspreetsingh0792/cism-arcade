@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { setExam, topicSlug } from '../js/domains.js';
 import { LESSON_INDEX, lessonFor, lessonRoute, lessonsForMisses, lessonsForScores, readLesson, viewLessons } from '../js/lessons.js';
+import { act, lessonProgress, lessonSteps, newPlay, saveLesson, viewPlay } from '../js/lesson-player.js';
 import { viewPass, viewSession } from '../js/views.js';
 import { checkSite } from '../scripts/check-scene-leaks.mjs';
 import { lessonIndex } from '../scripts/build-lesson-index.mjs';
@@ -20,7 +21,7 @@ const body = {
 };
 
 test('lesson text is shown to pass holders only', () => {
-  const lesson = { status: 'ready', body };
+  const lesson = { status: 'ready', body, page: true };
   const open = viewLessons({ id: 'containment', gate: 'open', lesson });
   assert.match(open, /Private &lt;title&gt;[\s\S]*Real incident: Case[\s\S]*href="https:\/\/example\.com\/r" target="_blank" rel="noopener"/);
   assert.match(open, /href="#\/lessons\/roles"/);
@@ -126,7 +127,7 @@ test('a deploy builds the public list from the private lessons', (t) => {
 });
 
 test('a lesson may name its own characters', () => {
-  const show = (extra) => viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'ready', body: { ...body, ...extra } } });
+  const show = (extra) => viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'ready', page: true, body: { ...body, ...extra } } });
   assert.match(show({}), /Mira runs security/);
   assert.match(show({ cast: 'Noor audits Tarnholt.' }), /Noor audits Tarnholt\./);
 });
@@ -139,4 +140,62 @@ test('a wrong answer points pass holders to the lesson and others to the pass, n
   assert.match(show(1, 'open'), /#\/lessons\/containment/);
   for (const html of [show(0, 'locked'), show(1, 'open'), show(1, 'checking'), show(1, 'error'), show(1, 'locked', 'mock'), show(1, 'locked', 'practice', 'No such topic')]) assert.doesNotMatch(html, /Clear up this concept/);
   assert.match(show(1, 'locked'), /data-act="fullscreen"/);
+});
+
+const context = { castLine: 'Mira runs security.', topic: 'Containment', exam: 'CISM' };
+const run = (play, ...actions) => actions.reduce((p, [name, value]) => act(p, body, name, value), play);
+const at = (kind, play = newPlay(null, body)) => run(play, ['jump', lessonSteps(body).findIndex((s) => s.kind === kind)]);
+
+test('the short screens contain every part of the lesson, one bit at a time', () => {
+  const full = { ...body, sections: Array.from({ length: 4 }, (_, n) => ({ h: `H${n}`, p: [`first ${n}`, `second <${n}>`] })), incident: { ...body.incident, what: ['what 0', 'what 1'], lessons: ['learn 0'], note: 'the note' } };
+  let play = newPlay(null, full);
+  const seen = [viewPlay(full, play, context)];
+  for (let guard = 0; guard < 80; guard++) {
+    const next = act(play, full, 'next');
+    if (next === play) break;
+    seen.push(viewPlay(full, play = next, context));
+  }
+  const all = seen.join('');
+  for (const text of ['Private &lt;title&gt;', 'Private goal', 'second &lt;3&gt;', 'Private example', 'what 1', 'learn 0', 'the note', 'i &lt;b&gt;', 'Lesson complete', '#/lessons/roles', 'https://example.com/r']) assert.ok(all.includes(text), text);
+  assert.doesNotMatch(all, /not-written|<title>/);
+  assert.match(seen[1], /first 0/);
+  assert.doesNotMatch(seen[1], /second/, 'the second paragraph waits for Continue');
+  assert.match(viewLessons({ id: 'containment', gate: 'open', lesson: { status: 'ready', body } }), /data-kind="cover"/);
+  assert.doesNotMatch(viewLessons({ id: 'containment', gate: 'locked', lesson: { status: 'ready', body } }), /Private/);
+});
+
+test('a decision counts once and hides the answer until then', () => {
+  const ask = at('decide');
+  assert.doesNotMatch(viewPlay(body, ask, context), /Best answer|class="right"/);
+  const wrong = run(ask, ['pick', 0], ['pick', 1]);
+  assert.equal(wrong.pick, 0);
+  assert.match(viewPlay(body, wrong, context), /Not this one\. B is the sole best answer[^]*Evidence/);
+  assert.match(viewPlay(body, run(ask, ['pick', 1]), context), /Yes\. That is the sole best answer/);
+});
+
+test('cards: the answer shows on request, missed ones come back at the end, and progress is kept per learner', () => {
+  const start = at('recall');
+  assert.doesNotMatch(viewPlay(body, start, context), /lp-answer/);
+  assert.equal(act(start, body, 'mark', 1), start, 'no mark before the answer');
+  const done = run(start, ['show'], ['mark', 1], ['show'], ['mark', 0], ['show'], ['mark', 1], ['show'], ['mark', 1]);
+  assert.deepEqual(done.marks, [true, false, true]);
+  const end = at('finish', done);
+  assert.match(viewPlay(body, end, context), /2\/3[^]*Look at these once more[^]*data-topic="Containment"/);
+
+  const kept = {};
+  const storage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } };
+  saveLesson(storage, 'u1', body, at('decide'));
+  assert.equal(newPlay(lessonProgress(storage, 'u1', 'cism').containment, body).i, at('decide').i, 'carries on where it stopped');
+  saveLesson(storage, 'u1', body, end);
+  assert.deepEqual(lessonProgress(storage, 'u1', 'cism'), { containment: { i: 0, done: true, known: 2, of: 3 } });
+  assert.deepEqual(lessonProgress(storage, 'u2', 'cism'), {});
+  const list = viewLessons({ id: '', gate: 'open', progress: lessonProgress(storage, 'u1', 'cism') });
+  assert.match(list, /1\/32[^]*Done, knew 2 of 3/);
+  storage.setItem('scp.lessons.v1', '{broken');
+  assert.deepEqual(lessonProgress(storage, 'u1', 'cism'), {});
+});
+
+test('a new main character gets a badge without a drawing', () => {
+  const noor = { ...body, example: ['Noor visits Mira.', 'e', 'e'] };
+  assert.match(viewPlay(noor, newPlay(null, noor), { ...context, castLine: 'Tarnholt is a shop. Noor audits it.' }), /<b>N<\/b>[^]*assets\/cast\/mira\.svg/);
 });
