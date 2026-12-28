@@ -171,7 +171,7 @@ export function createCohorts(deps) {
     next.week = recent?.error ? null : recent?.data ?? null;
     next.stats = error ? null : data || [];
     next.statsStatus = error ? 'error' : 'ready';
-    if (error) next.error = friendly(error);
+    next.error = error ? friendly(error) : '';
     // Without migration 015 the snapshot table is missing: hide snapshots, keep the tracker.
     next.snapStatus = snap.error ? 'off' : 'ready';
     next.snapshot = snap.error ? null : snap.data?.[0] || null;

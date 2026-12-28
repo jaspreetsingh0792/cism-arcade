@@ -276,3 +276,21 @@ test('copy confirmation belongs only to the cohort whose link was copied', () =>
   t.selected = 'c2';
   assert.match(viewTrainer(m), /data-act="cohort-copy">Copy link<\/button>/);
 });
+
+test('successful tracker refresh clears a previous results error', async () => {
+  const state = model();
+  const t = state.cohort.trainer;
+  Object.assign(t, { status: 'ready', selected: 'c1', list: [{ id: 'c1', name: 'Batch', exam: 'cism', join_code: 'abc123abc123' }] });
+  let failed = true;
+  const rpc = async name => name === 'cohort_domain_stats' && failed ? { error: { message: 'temporary failure' } } : { data: [] };
+  const query = { select() { return this; }, eq() { return this; }, order() { return this; }, async limit() { return { data: [] }; } };
+  const controller = createCohorts({ state, client: () => ({ rpc, from: () => query }), render() {} });
+  controller.act('cohort-refresh');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(viewTrainer(state), /Something went wrong/);
+  failed = false;
+  controller.act('cohort-refresh');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(viewTrainer(state), /No students have joined yet/);
+  assert.doesNotMatch(viewTrainer(state), /Something went wrong/);
+});
