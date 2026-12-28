@@ -26,7 +26,7 @@ export const CONFIG = {
   umamiWebsiteId: '6ac5912b-a916-4871-b7c6-631ad2aeedac',
   umamiDomains: 'securitycertprep.com',
   passExams: [],
-  passPrices: {},
+  passPrices: { pro: { EUR: '€4.99' }, entry: { EUR: '€4.99' } },
   passBilling: false,
   paddleToken: '',
   paddleSandbox: false

@@ -1,6 +1,6 @@
 # Payment readiness checklist (exam pass)
 
-Payments are **off**. The connection for either Paddle or Stripe is built and tested with stand-ins, but no provider account, key or price exists yet and nothing has been run against a real sandbox. The numbered list is what must be true before the exam pass takes real money. Every item needs the owner's decision or sign-off.
+Payments are **off**. The connection for either Paddle or Stripe is built and tested with stand-ins, but no provider account or key exists yet and nothing has been run against a real sandbox. The numbered list is what must be true before the exam pass takes real money. Every item needs the owner's decision or sign-off.
 
 ## What is built (items 6–13, 16 and parts of 15 and 17)
 
@@ -43,7 +43,7 @@ Stripe does not calculate VAT here. If Stripe is chosen, settle tax (item 3) bef
 2. **Policies.** Write terms of sale, an updated privacy policy (payments, provider, retention), and refund and cancellation terms, including the EU 14-day withdrawal right for digital content and the customer's explicit consent to waive it on immediate access. Have them reviewed.
 3. **Tax.** Decide between a merchant of record (for example Paddle or Lemon Squeezy) and selling directly (for example Stripe). Confirm VAT/GST/sales-tax duties for EU (OSS), UK, India and US customers. Aim for tax-inclusive advertised prices in all three currencies; confirm with the provider that this is feasible before promising it on the site (today only the EUR price says it includes VAT).
 4. **Provider.** Choose the payment provider. Fixed INR prices favour Paddle or Stripe. Check that it supports monthly renewals in USD, INR and EUR; Indian cards have extra rules for recurring charges.
-5. **Prices.** Not decided. One monthly price per tier (pro, entry) and currency (USD, INR, EUR).
+5. **Prices.** €4.99 per month including VAT, the same for every exam (owner, 28 December 2026). USD and INR prices are not decided.
 6. **Checkout creation.** An authenticated user starts checkout through a trusted backend (for example a Supabase Edge Function), never with a price or exam taken from the browser alone.
 7. **Server-side validation.** The backend maps (exam, currency) to the price ID itself and checks the exam id against the registry.
 8. **Webhook signatures.** Verify every provider webhook signature and reject unsigned or stale events.
