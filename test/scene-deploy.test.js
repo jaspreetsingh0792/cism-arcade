@@ -6,6 +6,7 @@ import { assetVersion } from '../scripts/stamp-assets.mjs';
 import { syncScenes } from '../scripts/sync-scenes.mjs';
 import { checkSite } from '../scripts/check-scene-leaks.mjs';
 import { CONFIG } from '../js/config.js';
+import { LESSON_INDEX } from '../js/lessons.js';
 import { SCENE_EXAMS } from '../js/scene-exams.js';
 
 const story = kind => ({ options:[{at:'legal',text:kind+' option with enough words',why:kind+' reason with enough words'}],
@@ -14,6 +15,12 @@ const story = kind => ({ options:[{at:'legal',text:kind+' option with enough wor
     rule:kind+' “rule” & words <enough>'} });
 const freeSample = { exam:'cism', id:'cism-s-998', free:true, topic:'Public topic name with many words', title:'Sample title', ...story('Sample') };
 const sample = { exam:'cism', id:'cism-s-999', free:false, topic:'Public topic name with many words', title:'Example title', ...story('Example') };
+
+// Stand-in lessons with the ids of the public list; the real text never enters this repository.
+const lessonRows = Object.keys(LESSON_INDEX.cism).map((id) => ({ exam:'cism', id, title:`Lesson ${id} with a private title`, goal:'g', checked:'today',
+  sections:Array(4).fill({h:'h',p:['A private lesson sentence, long enough']}), table:{head:['a','b'],rows:Array(3).fill(['a','b'])}, example:['e'], tips:['t','t','t'],
+  incident:{title:'i',what:['w','w'],lessons:['l','l'],sources:[{href:'https://example.com/public-report',label:'A public report that anyone may name'}]},
+  check:Array(3).fill({q:'q',a:'a'}), links:[] }));
 
 function fixture(t) {
   const stage = fs.mkdtempSync(path.resolve('.scene-test-'));
@@ -28,6 +35,8 @@ function fixture(t) {
     'export function validateScenes(rows) { if (!rows[0].title) throw Error(rows[0].id); }');
   const write = rows => fs.writeFileSync(path.join(stage,'data/scenes/cism.json'), JSON.stringify(rows));
   write([freeSample, sample]);
+  fs.mkdirSync(path.join(stage,'data/lessons'));
+  fs.writeFileSync(path.join(stage,'data/lessons/cism.json'), JSON.stringify(lessonRows));
   return {stage,site,write};
 }
 

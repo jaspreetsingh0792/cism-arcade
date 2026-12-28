@@ -158,3 +158,7 @@ Policies on `attempts` are `attempts_select_own`, `attempts_insert_own`, `attemp
 ## Delete
 
 **Delete my progress data** (Account, and My progress) deletes answer rows for the selected exam from this browser and, when signed in, from `attempts`. Other exams, private banks, mock summaries, and spaced repetition stay. The privacy page describes the same control.
+
+### Lessons (28 December 2026)
+
+Lessons come with the exam pass (owner). The text is private: `data/lessons/<exam>.json` in the banks repository, table `lessons` (migration 020), read through `get_lesson`, which checks the pass. `js/lessons.js` is the public list of titles and topics covered. A deploy stops when the list and the private text differ, or when lesson text is found in the site. Release order: private repository, then this one. Incident facts must come from an original report that was actually read; list it under `sources`. 8 CISM lessons are written; the other topics are still to do.

@@ -9,6 +9,16 @@ import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 import { SCENE_EXAMS } from './scene-exams.js';
+import { lessonFor, lessonsForMisses, lessonsForScores, lessonsOf } from './lessons.js';
+
+function lessonList(lessons, open, source, title, intro) {
+  if (!lessons.length) return '';
+  return `<section class="panel span2 lesson-list">
+    <h2>${title}</h2>
+    <p class="meta">${intro}${open ? '' : ` Lessons come with the exam pass. <a href="#/pass" data-track="pass-discovery" data-source="${source}" data-exam="${EXAM.id}">See the ${esc(EXAM.name)} exam pass</a>`}</p>
+    <ul>${lessons.map((lesson) => `<li><a class="lesson-link" href="${lesson.href}">${esc(lesson.title)}</a><span class="meta">${lesson.misses ? `${lesson.misses} missed · ` : ''}${lesson.minutes} min read</span></li>`).join('')}</ul>
+  </section>`;
+}
 
 export function sceneGate(status) {
   if (status === 'hidden') return '';
@@ -129,7 +139,7 @@ function examPicker(locked) {
 }
 
 export function shell({ route, body, user, authEnabled, syncing, notice, migration, dialog, landing }) {
-  const current = route === 'scenes' || route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
+  const current = route === 'scenes' || route === 'lessons' || route === 'session' || route === 'exam' || route === 'mock' ? 'practice' : (NAV.some(([id]) => id === route) ? route : 'home');
   const who = user ? (user.email || 'Signed in') : (authEnabled ? 'Sign in' : 'This browser');
   const nav = NAV.map(([id, label, short]) => {
     const href = `#/${id}`;
@@ -697,11 +707,13 @@ export function dailyOfferPanel(status, exam) {
   </aside>`;
 }
 
-export function viewSession(session, now, report = null, offer = '', scenes = []) {
-  if (session.phase === 'summary') return viewSummary(session);
+export function viewSession(session, now, report = null, offer = '', scenes = [], pass = 'locked') {
+  if (session.phase === 'summary') return viewSummary(session, pass);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
   const ok = locked && session.selected === question.answer;
+  // Pass holders only: a locked link after every wrong answer would get in the way.
+  const lesson = locked && !ok && session.mode !== 'mock' && pass === 'open' ? lessonFor(EXAM.id, question.topic) : null;
   const scene = locked && !ok && session.mode === 'practice' && matchingScene(scenes, question);
   const domain = domainById(question.domain);
   const options = question.options.map((option, index) => {
@@ -777,6 +789,7 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
         ${question.hook ? `<div class="hook"><span>Memory hook</span>${esc(question.hook)}</div>` : ''}
         ${question.trap ? `<div class="trap"><span>Trap</span>${esc(question.trap)}</div>` : ''}
       </div>` : ''}
+      ${lesson ? `<a class="btn" href="${lesson.href}">Read the lesson · ${esc(lesson.title)}</a>` : ''}
       ${rationales ? `<details class="why"><summary>${reason ? 'Other options' : 'Why each option'}</summary><ul class="rationales">${rationales}</ul></details>` : ''}
     </section>` : ''}
     <div class="actions">${rating}${actions}</div>
@@ -828,11 +841,12 @@ export function viewQuestionLoading(error) {
     : '<div class="app-state" aria-busy="true"><p class="meta">Loading the question…</p></div>';
 }
 
-function viewSummary(session) {
+function viewSummary(session, pass) {
   const score = sessionScore(session);
   const used = session.finishedAt && session.startedAt ? session.finishedAt - session.startedAt : 0;
   const perQ = score.total ? (used / 1000) / score.total : null;
   const within = perQ != null && perQ <= SEC_PER_QUESTION + 0.05;
+  const missed = lessonsForMisses(EXAM.id, session.questions.filter((q, i) => session.log[i] && !session.log[i].correct && !session.log[i].skipped).map((q) => q.topic));
   const review = session.questions.map((question, index) => {
     const attempt = session.log[index];
     const correct = Boolean(attempt?.correct);
@@ -875,6 +889,7 @@ function viewSummary(session) {
         <a class="btn" href="#/pass" data-track="pass-discovery" data-source="mock-summary" data-exam="${EXAM.id}">See the exam pass</a>
       </div>` : ''}
     </section>
+    ${lessonList(missed, pass === 'open', 'results-lessons', 'Read this next', 'Lessons on the topics you missed.')}
     <section class="section"><h2>Review</h2><div class="list">${review}</div></section>`;
 }
 
@@ -977,6 +992,7 @@ export function viewDashboard(model) {
       </div>
       <div class="dgrid">${freeDomains}</div>
     </section>`}
+    ${lessonList(lessonsForScores(EXAM.id, stats.byTopic), open, 'stats-lessons', 'What to read next', 'Lessons for the topics where you score under 70%.')}
     ${confidencePanel(stats.ratings)}
     <section class="panel">
       <h2>Time per question</h2>
@@ -1218,7 +1234,7 @@ function expiryTime(iso) {
 export function viewPass(model) {
   const hasScenes = SCENE_EXAMS.includes(EXAM.id);
   const sceneNames = SCENE_EXAMS.map(id => esc(examById(id).name)).join(', ');
-  const sceneLink = hasScenes ? '<a class="btn" href="#/scenes">Play workplace scenes</a>' : '';
+  const sceneLink = `${lessonsOf(EXAM.id).length ? '<a class="btn" href="#/lessons">Read lessons</a>' : ''}${hasScenes ? '<a class="btn" href="#/scenes">Play workplace scenes</a>' : ''}`;
   const exam = esc(EXAM.name);
   const access = model.access || (model.pass ? { status: 'active', pass: model.pass } : { status: model.user ? 'none' : 'guest' });
   const notice = `<p class="fineprint">Unofficial practice. Not affiliated with or endorsed by ${esc(EXAM.org)}. ${esc(EXAM.mark)} Readiness figures are study estimates, not a prediction of ${esc(EXAM.scale)}.</p>`;
@@ -1347,6 +1363,7 @@ export function viewPass(model) {
             <li>Readiness score with estimates and labels for each domain</li>
             <li>Accuracy trend, your weakest topics ranked, and most-missed topics</li>
             <li>A personalised focus drill on your weakest areas</li>
+            ${lessonsOf(EXAM.id).length ? `<li><a href="#/lessons">Lessons</a> with worked examples and real incidents (${lessonsOf(EXAM.id).length} topics so far)</li>` : ''}
             ${SCENE_EXAMS.length ? `<li>The full set of interactive workplace scenes (${hasScenes ? `currently available for ${sceneNames} only` : `currently available for ${sceneNames} only — not yet for ${exam}`})</li>` : ''}
           </ul>
           ${endingNote}

@@ -1,3 +1,4 @@
+import { lessonRoute, readLesson, viewLessons } from './lessons.js';
 import { readScenes, sceneStatus, sceneSessionFor } from './scene-access.js';
 import { createDailyOffer, countDailyOffer } from './daily-offer.js';
 import * as config from './config.js';
@@ -38,7 +39,7 @@ import {
 } from './store.js';
 import { deleteAllRemote, deleteAttemptsRemote, deleteBankRemote, isMissingRelation, pullAll, pushAttempt, pushBank, pushDelta, pushSession, pushSrs } from './sync.js';
 import {
-  shell, sceneRoute, sceneGate, sessionText,
+  gate, shell, sceneRoute, sceneGate, sessionText,
   viewAccount,
   viewBanks,
   viewDaily,
@@ -208,7 +209,7 @@ const LANDING_TITLE = 'Free CISM, CISSP, CISA & Security+ practice questions | S
 /** Routes that are part of the app (need the bank); anything else shows the landing. */
 // Set when an emailed confirmation, sign-in or reset link brought the visitor here.
 const AUTH_BACK = authReturn(location.href);
-const APP_ROUTES = new Set(['scenes', 'session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
+const APP_ROUTES = new Set(['scenes', 'lessons', 'session', 'practice', 'exam', 'mock', 'drill', 'review', 'srs', 'daily', 'dashboard', 'banks', 'account', 'feedback', 'pass', 'trainer', 'join']);
 /** Last landing HTML, so a re-render with no change doesn't restart its animations. */
 let lastLanding = '';
 
@@ -373,6 +374,7 @@ function routePath() {
 
 function currentRoute() {
   const name = routePath();
+  if (lessonRoute(name) !== null) return 'lessons';
   return sceneRoute(name) !== null ? 'scenes' : name || 'home';
 }
 
@@ -555,6 +557,31 @@ function cohortRoute(route) {
   else if (route === 'account' && state.cohort.mine.status === 'idle') void cohorts.loadMine();
 }
 
+/** The open lesson. A new account, pass state or exam starts over, so one person's text never shows for another. */
+let lesson = null;
+function lessonModel() {
+  const id = lessonRoute(routePath());
+  const pass = access();
+  const open = pass.premium || pass.status === 'active' || pass.status === 'dev';
+  const key = id && open ? `${state.user?.id || 'dev'}:${EXAM.id}:${id}` : '';
+  if (lesson?.key !== key) lesson = key ? { key, status: 'new' } : null;
+  if (lesson?.status === 'new') void loadLesson(lesson, id, pass.status);
+  return { id, gate: gate({ access: pass }), lesson };
+}
+
+async function loadLesson(current, id, status) {
+  current.status = 'loading';
+  try {
+    const body = await readLesson(remote?.supabase, EXAM.id, id, status);
+    if (!body) throw Error('missing');
+    Object.assign(current, { status: 'ready', body });
+    trackEvent('lesson-open', { exam: EXAM.id });
+  } catch (error) {
+    current.status = /pass_required/.test(error?.message) ? 'locked' : 'error';
+  }
+  if (current === lesson && state.route === 'lessons') render();
+}
+
 function sceneUrl(path) {
   const url = new URL(path, import.meta.url);
   const version = new URL(import.meta.url).searchParams.get('v');
@@ -725,7 +752,7 @@ function render() {
   } else if (route === 'session' && state.session) {
     if (feedback && sceneSession && !sceneSession.rows) void practiceLinks(sceneSession);
     const sceneRows = hasPass ? (sceneSession?.rows || []) : (sceneSession?.rows || []).filter(s => s.free === true);
-    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status(), sceneRows);
+    body = viewSession(state.session, Date.now(), state.report, dailyOffer.status(), sceneRows, gate({ access: access() }));
     void fillCurrent();
   }
   else if ((route === 'practice' || route === 'exam') && !CHOOSE) body = viewPractice(data);
@@ -735,6 +762,7 @@ function render() {
   else if (route === 'srs') body = viewSrs(data);
   else if (route === 'daily') body = viewDaily(data);
   else if (route === 'dashboard') body = viewDashboard(data);
+  else if (route === 'lessons') body = viewLessons(lessonModel());
   else if (route === 'banks') body = viewBanks(data);
   else if (route === 'account') body = viewAccount(data);
   else if (route === 'feedback') body = viewFeedback(data);
@@ -1272,6 +1300,9 @@ function onClick(event) {
     location.hash = '#/account';
   } else if (act === 'retry-pass' || act === 'refresh-pass') {
     void account.loadEntitlements();
+  } else if (act === 'retry-lesson') {
+    lesson = null;
+    render();
   } else if (act === 'retry-scenes') {
     const node = document.getElementById('scenes');
     if (node && sceneSession) {
@@ -1954,7 +1985,7 @@ async function loadRest() {
   state.ready = true;
   if (CHECKOUT_DONE && state.user) void confirmPurchase();
   if (route === 'session' && !state.session) tryResume();
-  state.route = state.session && route !== 'scenes' ? 'session' : (route === 'session' ? 'practice' : route);
+  state.route = state.session && route !== 'scenes' && route !== 'lessons' ? 'session' : (route === 'session' ? 'practice' : route);
   render();
 }
 
