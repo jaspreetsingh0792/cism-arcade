@@ -2,6 +2,7 @@ import { lineChart } from './charts.js';
 import { EXAM } from './domains.js';
 import { esc, pctLabel } from './format.js';
 import { LABEL_TEXT, MIN_ANSWERS } from './mastery.js';
+import { AREA_KIND, AREA_TEXT } from './study-areas.js';
 
 /** 'open', 'checking', 'error' or 'locked'; the same rule as gate() in views.js. */
 function gateOf(model) {
@@ -18,10 +19,12 @@ function tick(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
 
-function domainRows(domains) {
+/** The study model's labels replace the simple ones when they are there, so a domain never has two. */
+function domainRows(domains, areas) {
   return domains.map((domain) => {
-    const text = domain.label ? LABEL_TEXT[domain.label] : `Need ${MIN_ANSWERS - domain.n} more`;
-    const kind = domain.label || 'pending';
+    const area = areas?.find((a) => a.id === domain.id)?.label;
+    const text = AREA_TEXT[area] || (domain.label ? LABEL_TEXT[domain.label] : `Need ${MIN_ANSWERS - domain.n} more`);
+    const kind = AREA_KIND[area] || domain.label || 'pending';
     return `<li style="${dstyle(domain)}">
       <span class="dot" aria-hidden="true"></span>
       <span class="mastery-name">${esc(domain.short)}</span>
@@ -32,7 +35,7 @@ function domainRows(domains) {
   }).join('');
 }
 
-function detail(progress) {
+function detail(progress, areas) {
   const first = progress.trend.findIndex((row) => row.accuracy != null);
   const trendRows = first < 0 ? [] : progress.trend.slice(first);
   const trend = lineChart(trendRows.map((row) => ({
@@ -48,7 +51,7 @@ function detail(progress) {
     : `<button class="btn" type="button" disabled>Practice my focus areas</button><p class="meta">Miss a question, or answer ${MIN_ANSWERS} in a domain, and this draws a set from the weakest ones.</p>`;
   return `<div class="progress-detail">
     <h3>Domains</h3>
-    <ul class="mastery">${domainRows(progress.domains)}</ul>
+    <ul class="mastery">${domainRows(progress.domains, areas)}</ul>
     <h3>Accuracy trend</h3>
     ${trend || `<p class="meta">A line appears after answers on three different days. Each point is your accuracy up to that day, with newer answers counting more.</p>`}
     <h3>Most-missed topics</h3>
@@ -113,11 +116,12 @@ export function progressSection(model) {
       <span class="kpi-sub">${weak ? `${pctLabel(weak.accuracy)} · ${weak.n} answer${weak.n === 1 ? '' : 's'}` : 'Answer a domain to see it'}</span>
     </div>`;
   if (g === 'open') {
+    const areas = model.studyOn ? model.study?.areas?.areas : null;
     return `<section class="panel span2 progress-panel" id="my-progress" aria-labelledby="my-progress-title">
       <div class="head-row"><h2 id="my-progress-title">My progress</h2><span class="meta">${exam} · your answers only</span></div>
-      <p class="meta">Recent first attempts count more than older ones. A domain needs ${MIN_ANSWERS} distinct answers before it is labelled Strong, On track, or Focus area.</p>
+      <p class="meta">Recent first attempts count more than older ones. A domain needs ${MIN_ANSWERS} distinct answers before it is labelled ${areas ? 'Strong, Borderline or Weak' : 'Strong, On track, or Focus area'}.</p>
       <div class="progress-kpis">${overall}${weakest}</div>
-      ${detail(progress)}
+      ${detail(progress, areas)}
       ${remove}
     </section>`;
   }

@@ -7,6 +7,7 @@ import { clock, esc, examCountdown, humanTime, pctLabel } from './format.js';
 import { columns, hbars, lineChart } from './charts.js';
 import { cohortsPanel } from './cohorts.js';
 import { progressSection } from './progress-panel.js';
+import { studySections } from './study-areas.js';
 import { currentQuestion, remainingMs, sessionScore } from './session.js';
 import { SCENE_EXAMS } from './scene-exams.js';
 import { FULLSCREEN, lessonFor, lessonsForMisses, lessonsForScores, lessonsOf } from './lessons.js';
@@ -1067,6 +1068,7 @@ export function viewDashboard(model) {
       ${mocks ? `<table class="mocks"><thead><tr><th>Mock</th><th class="num">Score</th><th class="num">Pace</th></tr></thead><tbody>${mocks}</tbody></table>` : '<p class="meta">No finished mocks yet. A quick mock is 25 questions and 40 minutes.</p>'}
     </section>
     ${progressSection(model)}
+    ${studySections(model, open)}
     </div>`;
 }
 

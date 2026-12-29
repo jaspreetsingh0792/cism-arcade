@@ -218,8 +218,8 @@ export async function deleteAttemptsRemote(supabase, userId, examId) {
   unwrap(result, 'Deleting answer history');
 }
 
-export async function deleteAllRemote(supabase, userId) {
-  const tables = ['attempts', 'sessions', 'banks', 'srs_states', 'lesson_progress'];
+export async function deleteAllRemote(supabase, userId, more = []) {
+  const tables = ['attempts', 'sessions', 'banks', 'srs_states', 'lesson_progress', ...more];
   for (const table of tables) {
     const result = await supabase.from(table).delete().eq('user_id', userId);
     unwrap(result, `Deleting ${table}`);
