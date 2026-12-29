@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CONFIG } from '../js/config.js';
-import { createStudy, freshStudy, studyFree, studySections } from '../js/study-areas.js';
+import { createStudy, freshStudy, studySections } from '../js/study-areas.js';
 import { progressSection } from '../js/progress-panel.js';
 import { summarizeProgress } from '../js/mastery.js';
 import { DOMAINS } from '../js/domains.js';
@@ -28,16 +28,7 @@ test('study next: most useful first, strong domains left out, text escaped', () 
   assert.match(html, /not a prediction/);
 });
 
-test('free for signed-in learners until this exam is on sale', () => {
-  assert.equal(studyFree({ passExams: [] }), true);
-  assert.equal(studyFree({ passExams: ['cisa'] }), true);
-  assert.equal(studyFree({ passExams: ['cism'] }), false);
-  assert.match(studySections({ studyOn: true, studyFree: true, user, study: ready() }, false), /study-next[\s\S]*Free until the exam pass launches/);
-  assert.doesNotMatch(studySections({ studyOn: true, studyFree: true, user: null, study: freshStudy() }, false), /study-next/);
-  assert.doesNotMatch(studySections({ studyOn: true, studyFree: false, user, study: ready() }, true), /Free until/);
-});
-
-test('once the pass is on sale, without it only the result form shows; guests are asked to sign in', () => {
+test('without the pass only the result form shows; guests are asked to sign in', () => {
   const locked = studySections({ studyOn: true, user, study: ready({ areas: null }) }, false);
   assert.doesNotMatch(locked, /study-next/);
   assert.match(locked, /name="consent" required {2}\/>/, 'consent is never ticked in advance');

@@ -171,4 +171,4 @@ Lessons open as short screens, not one long page (owner, 28 December 2026: "make
 
 ## Study areas and exam results (off)
 
-`CONFIG.studyAreas` is `false`, so nothing shows. The Stats page then gets "What to study next" (anyone signed in until that exam is in `passExams`, then exam pass) and "Already taken the exam?" (anyone signed in). The model is private: it lives in the banks repository (`pass-model/`) and runs in the `study-areas` Edge Function. It never returns a pass chance, because it has not been checked against real results. To switch on, in this order: apply migration 022, deploy the function (steps in `pass-model/README.md`), then set `studyAreas: true`.
+`CONFIG.studyAreas` is `false`, so nothing shows. The Stats page then gets "What to study next" (exam pass) and "Already taken the exam?" (anyone signed in). The model is private: it lives in the banks repository (`pass-model/`) and runs in the `study-areas` Edge Function. It never returns a pass chance, because it has not been checked against real results. To switch on, in this order: apply migration 022, deploy the function (steps in `pass-model/README.md`), then set `studyAreas: true`.

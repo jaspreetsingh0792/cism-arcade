@@ -11,7 +11,7 @@ import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision
 import { createAccount } from './account.js';
 import { managePass, monthlyPrice, openCheckout } from './checkout.js';
 import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, rememberJoin, takeJoin, viewJoin, viewTrainer } from './cohorts.js';
-import { createStudy, freshStudy, studyFree } from './study-areas.js';
+import { createStudy, freshStudy } from './study-areas.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
@@ -252,7 +252,7 @@ const study = createStudy({
   state,
   client: () => remote?.supabase || null,
   render: () => render(),
-  open: () => studyFree(CONFIG) || gate({ access: access() }) === 'open',
+  open: () => gate({ access: access() }) === 'open',
   track: (name, data) => trackEvent(name, data)
 });
 
@@ -506,7 +506,6 @@ function model() {
     cohort: state.cohort,
     study: state.study,
     studyOn: CONFIG.studyAreas === true,
-    studyFree: studyFree(CONFIG),
     joinCode: joinCodeFromHash(location.hash),
     joinLink: selectedJoinLink(),
     reportRef: reportRef(),

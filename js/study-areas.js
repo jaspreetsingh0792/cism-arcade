@@ -20,10 +20,7 @@ const ERRORS = {
   429: 'You have saved ten results, which is the most we keep. Remove one first.'
 };
 
-/** Free for everyone signed in until this exam's pass is on sale; the server decides the same way from PASS_EXAMS. */
-export const studyFree = (config) => !config.passExams.includes(EXAM.id);
-
-/** @param deps { state, client, render, open: () => may see the areas, track }. state.study is replaced on every identity change. */
+/** @param deps { state, client, render, open: () => pass is open, track }. state.study is replaced on every identity change. */
 export function createStudy({ state, client, render, open, track }) {
   async function load() {
     const slice = state.study;
@@ -90,7 +87,7 @@ export function createStudy({ state, client, render, open, track }) {
 const nameOf = (id) => esc(EXAM.domains.find((d) => d.id === id)?.short || '');
 const when = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-function areasPanel(study, free) {
+function areasPanel(study) {
   const head = '<h2 id="study-next-title">What to study next</h2>';
   const wrap = (body) => `<section class="panel span2" id="study-next" aria-labelledby="study-next-title">${head}${body}</section>`;
   if (study.areasError) return wrap('<p>We couldn’t work out your areas just now. <button class="btn small" type="button" data-act="study-retry">Try again</button></p>');
@@ -101,7 +98,7 @@ function areasPanel(study, free) {
   const next = studyNext.filter((id) => label.get(id) !== 'strong').slice(0, 3);
   const rows = next.map((id, i) => `<li><span>${i + 1}. ${nameOf(id)}</span><span class="tag tag-${AREA_KIND[label.get(id)] || 'pending'}">${AREA_TEXT[label.get(id)] || `Need ${need.get(id)} more`}</span></li>`).join('');
   return wrap(`
-    <p class="meta">In this order, study should help your ${esc(EXAM.name)} result most. It weighs your answers, how recent they are and how much of the exam each domain is. It is a study guide, not a prediction of your result.${free ? ' Free until the exam pass launches.' : ''}</p>
+    <p class="meta">In this order, study should help your ${esc(EXAM.name)} result most. It weighs your answers, how recent they are and how much of the exam each domain is. It is a study guide, not a prediction of your result.</p>
     ${rows ? `<ol class="missed-topics">${rows}</ol>` : '<p>Every domain looks strong. Keep them fresh with a mixed practice set.</p>'}
     ${weakTopics.length ? `<h3>Topics to go over</h3><ul class="missed-topics">${weakTopics.map((t) => `<li><span>${esc(t.topic)}</span><span class="meta">${nameOf(t.domain)}</span></li>`).join('')}</ul>` : ''}`);
 }
@@ -133,5 +130,5 @@ function resultPanel(model) {
 /** Both panels, or '' while the feature is off. */
 export function studySections(model, open) {
   if (!model.studyOn) return '';
-  return `${(open || model.studyFree) && model.user ? areasPanel(model.study, model.studyFree) : ''}${resultPanel(model)}`;
+  return `${open && model.user ? areasPanel(model.study) : ''}${resultPanel(model)}`;
 }
