@@ -1036,3 +1036,57 @@ form[data-act^="cohort-"] .btn.primary:hover,
   .weekly-progress .cohort-compare th:first-child { position: sticky; left: 0; background: var(--surface); }
 }
 .participation-note { padding: 10px 14px; border-inline-start: 3px solid var(--accent-ink); background: var(--surface-2); }
+
+/* Session lighting. One pass over the question screen, in the order the night-street-ui skill sets out
+   (.claude/skills/night-street-ui): build from parts, texture, lit states, baked domain light, depth,
+   sheen, glow, motion, grade. Every effect is quiet: text contrast, focus outlines and sizes are unchanged. */
+/* Parts: the rail, one mark per question (sessionRail in views.js). A miss is also shorter, so it
+   does not rest on colour alone. */
+.progress { flex-wrap: wrap; }
+.rail { flex: 0 0 100%; order: 9; display: flex; align-items: center; gap: 3px; height: 6px; }
+.rail i { flex: 1 1 0; min-width: 0; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.rail .done { background: var(--muted); }
+.rail .ok { background: var(--good); }
+.rail .no { background: var(--bad); height: 2px; }
+.rail .skip { background: var(--warn); height: 2px; }
+.rail .now { background: var(--accent-ink); height: 6px; box-shadow: 0 0 8px var(--accent-ink); }
+.rail-bar { gap: 0; background: var(--line-strong); height: 4px; border-radius: 2px; overflow: hidden; }
+.rail-bar i { flex: none; background: var(--accent-ink); border-radius: 0; }
+
+/* Texture: paper grain drawn in code (an inline SVG filter, no image file) under a soft light from above. */
+.paper {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Baked light: the question's domain colour, set once per question on .session, lights the top
+   edge of the paper and the air behind it. */
+.session { background: radial-gradient(90% 320px at 0% 0%, color-mix(in srgb, var(--dc) 9%, transparent), transparent 70%); }
+.session .paper { box-shadow: inset 0 3px 0 var(--dc); }
+
+/* Lit states: what you chose, and what was right, look switched on. Sheen is a faint top edge on
+   dark surfaces; glow is kept for the one or two things that matter on screen. */
+.opt { --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.04); --glow: 0 0 transparent; box-shadow: var(--sheen), var(--glow); transition: background-color 120ms ease, border-color 120ms ease, box-shadow 160ms ease, transform 80ms ease; }
+html[data-theme="light"] .opt { --sheen: 0 1px 2px rgba(20, 28, 36, 0.05); }
+.opt:active:not(:disabled) { transform: scale(0.995); }
+.opt.selected { --glow: 0 0 22px -8px var(--accent-ink); }
+.opt.right { --glow: 0 0 22px -8px var(--good); background: color-mix(in srgb, var(--good) 9%, var(--surface)); }
+.opt.wrong { background: color-mix(in srgb, var(--bad) 6%, var(--surface)); }
+.session .btn.primary:not(:disabled) { background: var(--accent); color: #fff; box-shadow: 0 8px 22px -12px var(--accent); }
+.session .btn.primary:not(:disabled):hover { background: var(--accent-hover); border-color: transparent; }
+.verdict { padding: 8px 12px; border-radius: var(--r); }
+.verdict.ok { background: color-mix(in srgb, var(--good) 11%, transparent); }
+.verdict.no { background: color-mix(in srgb, var(--bad) 9%, transparent); }
+
+/* Depth: once checked, the options that were neither picked nor right step back. Their text keeps its colour. */
+.opts.locked .opt.other { background: transparent; border-color: var(--line); --sheen: 0 0 transparent; }
+.opts.locked .opt.other .letter { border-color: var(--line); }
+
+/* Motion follows the action: a new question or its feedback settles in once (the "enter" class is
+   added only on the first draw of that step). Still when nothing happens; off with reduced motion (above). */
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+@keyframes arrive { from { opacity: 0.35; } }
+.session.enter .feedback { animation: settle 200ms ease-out; }
+/* The question only fades: its options are tapped at once, so they must not move under the finger. */
+.session.enter:not(.is-locked) .q-main { animation: arrive 160ms ease-out; }
