@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stampHtml, stampJs } from '../scripts/stamp-assets.mjs';
+import { stampHtml, stampJs, stampRelease } from '../scripts/stamp-assets.mjs';
 
 test('stampHtml versions local css/js only', () => {
   const html = '<link rel="stylesheet" href="css/app.css" /><script type="module" src="js/app.js"></script>'
@@ -24,4 +24,10 @@ test('stampJs versions every relative module import the same way', () => {
   assert.match(out, /import\('\.\/lazy\.js\?v=v1'\)/);
   assert.match(out, /import\('https:\/\/esm\.sh\/x@1'\)/);
   assert.match(out, /from\('banks'\)/);
+});
+
+test('the home page names the commit that was deployed', () => {
+  const out = stampRelease('<html><head><title>x</title></head><body></head></body></html>', '0279fbfc98aa28fb842b366114e2320bd8ad1c92');
+  assert.equal(out.match(/<meta name="release" content="0279fbfc98" \/>/g).length, 1);
+  assert.ok(out.indexOf('name="release"') < out.indexOf('<body>'));
 });
