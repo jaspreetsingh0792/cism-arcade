@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CONFIG } from '../js/config.js';
 import { createStudy, freshStudy, studySections } from '../js/study-areas.js';
+import { deleteAllRemote } from '../js/sync.js';
 import { progressSection } from '../js/progress-panel.js';
 import { summarizeProgress } from '../js/mastery.js';
 import { DOMAINS } from '../js/domains.js';
@@ -85,6 +86,34 @@ test('a result is sent with consent, shown, and can be removed', async () => {
   await h.study.remove('2026-12-01');
   assert.deepEqual(h.state.study.results, []);
   assert.ok(h.calls.some((c) => c[0] === 'delete' && c[1] === 'exam_date' && c[2] === '2026-12-01'));
+});
+
+test('results that did not load are not shown as none', () => {
+  const html = studySections({ studyOn: true, user, study: ready({ results: null }) }, false);
+  assert.match(html, /couldn’t load your saved results/);
+  assert.doesNotMatch(html, /<form/);
+});
+
+test('a result can not be removed while a save is on its way', async () => {
+  let release;
+  const h = harness({ open: false, rows: [{ exam_date: '2026-12-01', passed: true }], invoke: () => new Promise((r) => { release = r; }) });
+  h.study.ensure(); await tick();
+  const saving = h.study.submit(fields({ date: '2026-12-01', passed: 'no', consent: 'on' })); await tick();
+  await h.study.remove('2026-12-01');
+  assert.ok(!h.calls.some((c) => c[0] === 'delete'));
+  assert.match(studySections({ studyOn: true, user, study: h.state.study }, false), /data-act="result-remove"[^>]*disabled/);
+  release({ data: { result: 'saved' } }); await saving;
+});
+
+test('deleting cloud data always takes shared results along', async () => {
+  const run = async (error) => {
+    const seen = [];
+    await deleteAllRemote({ from: (table) => ({ delete: () => ({ eq: async () => { seen.push(table); return { error: table === 'exam_results' ? error : null }; } }) }) }, 'u1');
+    return seen;
+  };
+  assert.ok((await run(null)).includes('exam_results'));
+  assert.equal((await run({ code: 'PGRST205', message: 'schema cache' })).length, 6, 'fine before migration 022');
+  await assert.rejects(run({ code: '500', message: 'down' }));
 });
 
 test('a failed save keeps what was typed', async () => {

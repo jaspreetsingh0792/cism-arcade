@@ -218,8 +218,11 @@ export async function deleteAttemptsRemote(supabase, userId, examId) {
   unwrap(result, 'Deleting answer history');
 }
 
-export async function deleteAllRemote(supabase, userId, more = []) {
-  const tables = ['attempts', 'sessions', 'banks', 'srs_states', 'lesson_progress', ...more];
+export async function deleteAllRemote(supabase, userId) {
+  // Shared exam results go too, also while study areas are switched off. Before migration 022 there is no table.
+  const shared = await supabase.from('exam_results').delete().eq('user_id', userId);
+  if (shared.error && !isMissingRelation(shared.error)) unwrap(shared, 'Deleting exam_results');
+  const tables = ['attempts', 'sessions', 'banks', 'srs_states', 'lesson_progress'];
   for (const table of tables) {
     const result = await supabase.from(table).delete().eq('user_id', userId);
     unwrap(result, `Deleting ${table}`);

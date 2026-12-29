@@ -75,9 +75,13 @@ export function createStudy({ state, client, render, open, track }) {
     },
     async remove(date) {
       const slice = state.study;
+      // A save on its way could put the removed result back.
+      if (slice.form.busy) return;
+      slice.form = { ...slice.form, busy: true };
+      render();
       const { error } = await Promise.resolve(client().from('exam_results').delete().eq('user_id', state.user.id).eq('exam', EXAM.id).eq('exam_date', date)).catch((e) => ({ error: e }));
       if (state.study !== slice) return;
-      if (error) slice.form = { ...slice.form, error: 'Could not remove it. Try again in a minute.' };
+      if (error) slice.form = { ...slice.form, busy: false, error: 'Could not remove it. Try again in a minute.' };
       else { slice.results = (slice.results || []).filter((r) => r.exam_date !== date); slice.form = {}; }
       render();
     }
@@ -110,7 +114,9 @@ function resultPanel(model) {
   if (!model.user) return wrap('<p>Tell us how it went and help us make the study advice better. <a href="#/account">Sign in to add your result</a></p>');
   if (status !== 'ready') return wrap('<p class="meta" role="status">Loading…</p>');
   const busy = form.busy ? 'disabled' : '';
-  const saved = (results || []).map((r) => `<li><span>${r.passed ? 'Passed' : 'Did not pass'}, ${when(r.exam_date)}</span><button class="btn small ghost danger" type="button" data-act="result-remove" data-date="${esc(r.exam_date)}" aria-label="Remove the result of ${when(r.exam_date)}">Remove</button></li>`).join('');
+  const saved = results?.map((r) => `<li><span>${r.passed ? 'Passed' : 'Did not pass'}, ${when(r.exam_date)}</span><button class="btn small ghost danger" type="button" data-act="result-remove" data-date="${esc(r.exam_date)}" ${busy} aria-label="Remove the result of ${when(r.exam_date)}">Remove</button></li>`).join('');
+  // Never look empty when a shared result may exist: people must be able to find and remove it.
+  if (!results) return wrap('<p>We couldn’t load your saved results. <button class="btn small" type="button" data-act="study-retry">Try again</button></p>');
   const radio = (value, text) => `<label class="check"><input type="radio" name="passed" value="${value}" required ${form.passed === value ? 'checked' : ''} ${busy}/> ${text}</label>`;
   return wrap(`
     ${form.saved ? '<p role="status">Thank you. Your result is saved.</p>' : '<p>Pass or fail, your result helps us check and improve the study advice for everyone.</p>'}

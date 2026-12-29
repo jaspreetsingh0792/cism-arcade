@@ -269,7 +269,7 @@ const account = createAccount({
   examName: () => EXAM.name,
   remote: {
     deleteAttemptsRemote,
-    deleteAllRemote: async (supabase, userId) => { await deleteAllRemote(supabase, userId, CONFIG.studyAreas ? ['exam_results'] : []); clearLessons(localStorage, userId); },
+    deleteAllRemote: async (supabase, userId) => { await deleteAllRemote(supabase, userId); clearLessons(localStorage, userId); },
     pushBank
   },
   cloud,
@@ -1687,7 +1687,7 @@ function onClick(event) {
     ask({
       type: 'delete-cloud',
       title: 'Delete cloud data?',
-      body: 'This removes your attempts, mocks, private banks, spaced-repetition rows and lesson progress from the connected project. The copy in this browser is cleared too.',
+      body: 'This removes your attempts, mocks, private banks, spaced-repetition rows, lesson progress and shared exam results from the connected project. The copy in this browser is cleared too.',
       actions: [
         { id: 'no', label: 'Cancel', kind: 'primary' },
         { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
