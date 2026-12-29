@@ -23,6 +23,11 @@ export function stampJs(code, version) {
   return code.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"?]+\.js)\2/g, `$1$2$3?v=${version}$2`);
 }
 
+/** The weekly release (banks repo, factory/weekly.py) looks for this commit on the home page. */
+export function stampRelease(html, commit) {
+  return html.replace('</head>', `  <meta name="release" content="${commit.slice(0, 10)}" />\n</head>`);
+}
+
 // A scheduled release can change the private player or the lesson list without changing GITHUB_SHA.
 export function assetVersion(commit, stage, index = new URL('../js/lesson-index.js', import.meta.url)) {
   if (!stage) return commit.slice(0, 10);
@@ -51,7 +56,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let changed = 0;
   for (const file of walk(root)) {
     const before = fs.readFileSync(file, 'utf8');
-    const after = file.endsWith('.html') ? stampHtml(before, version) : stampJs(before, version);
+    let after = file.endsWith('.html') ? stampHtml(before, version) : stampJs(before, version);
+    if (process.env.GITHUB_SHA && file === path.join(root, 'index.html')) after = stampRelease(after, process.env.GITHUB_SHA);
     if (after !== before) { fs.writeFileSync(file, after); changed++; }
   }
   console.log(`stamped ${changed} files with v=${version}`);
