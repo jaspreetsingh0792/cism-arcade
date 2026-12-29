@@ -778,6 +778,8 @@ html:has(.progress .clock) { scroll-padding-top: 72px; }
 }
 .missed-topics span { min-width: 0; }
 .missed-topics strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.result-choice { border: 0; margin: 0; padding: 0; }
+#exam-result .check input { flex: none; }
 .progress-locked {
   filter: blur(7px);
   max-height: 240px;

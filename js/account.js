@@ -14,6 +14,7 @@ import { parseBankFile } from './import-bank.js';
 import { uid } from './format.js';
 import { isMissingRelation } from './sync.js';
 import { freshCohortState } from './cohorts.js';
+import { freshStudy } from './study-areas.js';
 
 /** Fresh account-scoped fields for an identity (null = guest). */
 export function identityFields(user) {
@@ -24,6 +25,7 @@ export function identityFields(user) {
     waitlist: { status: '', exam: '', userId: user?.id || null },
     dailyEmail: null,
     cohort: freshCohortState(),
+    study: freshStudy(),
     hideMigration: false,
     // A confirmation such as "Delete my cloud data" belongs to the identity that opened it, and so do
     // status lines such as "Cloud data deleted."

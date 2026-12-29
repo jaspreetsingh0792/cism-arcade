@@ -11,6 +11,7 @@ import { chosenCurrency, paidActionGate, passStatus, PAID_KINDS, restoreDecision
 import { createAccount } from './account.js';
 import { managePass, monthlyPrice, openCheckout } from './checkout.js';
 import { createCohorts, freshCohortState, joinCodeFromHash, joinLink, rememberJoin, takeJoin, viewJoin, viewTrainer } from './cohorts.js';
+import { createStudy, freshStudy } from './study-areas.js';
 import { dayKey, esc } from './format.js';
 import { DOMAINS, EXAM, EXAM_QUESTIONS, domainById, entryDomain, entryTopic, examById, examOf, setExam, topicSlug } from './domains.js';
 import { coverageGoal, buildQueue, mistakeNotebook, mockAvailability, studyPlan, unseenPool, mockAllottedMs, srsQueue } from './queue.js';
@@ -165,6 +166,8 @@ const state = {
   accountMessage: '',
   /** Trainer cohorts (js/cohorts.js); replaced on every identity change. */
   cohort: freshCohortState(),
+  /** Study areas and shared exam results (js/study-areas.js); replaced on every identity change. */
+  study: freshStudy(),
   /** Feedback page: { kind, message, email, busy, error, sent, replyTo }. */
   feedback: {},
   /** Inline report on a session question: { id, reason, detail, email, busy, error, sent, replyTo }. */
@@ -242,6 +245,14 @@ const cohorts = createCohorts({
   state,
   client: () => remote?.supabase || null,
   render: () => render(),
+  track: (name, data) => trackEvent(name, data)
+});
+
+const study = createStudy({
+  state,
+  client: () => remote?.supabase || null,
+  render: () => render(),
+  open: () => gate({ access: access() }) === 'open',
   track: (name, data) => trackEvent(name, data)
 });
 
@@ -493,6 +504,8 @@ function model() {
     dailyEmail: state.dailyEmail,
     feedback: state.feedback,
     cohort: state.cohort,
+    study: state.study,
+    studyOn: CONFIG.studyAreas === true,
     joinCode: joinCodeFromHash(location.hash),
     joinLink: selectedJoinLink(),
     reportRef: reportRef(),
@@ -852,6 +865,7 @@ function render() {
   const data = scenes ? { migration: migrationDelta() } : model();
   const route = state.route;
   cohortRoute(route);
+  if (CONFIG.studyAreas && route === 'dashboard') study.ensure();
   let body;
   let landing = '';
   if (scenes) body = `${state.session?.mode === 'practice' ? '<a class="btn" href="#/session">Return to practice</a>' : ''}
@@ -1673,7 +1687,7 @@ function onClick(event) {
     ask({
       type: 'delete-cloud',
       title: 'Delete cloud data?',
-      body: 'This removes your attempts, mocks, private banks, spaced-repetition rows and lesson progress from the connected project. The copy in this browser is cleared too.',
+      body: 'This removes your attempts, mocks, private banks, spaced-repetition rows, lesson progress and shared exam results from the connected project. The copy in this browser is cleared too.',
       actions: [
         { id: 'no', label: 'Cancel', kind: 'primary' },
         { id: 'yes', label: 'Delete cloud data', kind: 'bad' }
@@ -1692,6 +1706,10 @@ function onClick(event) {
   } else if (act === 'report-cancel') {
     state.report = null;
     render();
+  } else if (act === 'study-retry') {
+    study.retry();
+  } else if (act === 'result-remove') {
+    void study.remove(button.dataset.date);
   } else if (act === 'feedback-again') {
     state.feedback = {};
     render();
@@ -1806,6 +1824,7 @@ async function onSubmit(event) {
   if (form.dataset.act === 'feedback') return sendFeedback(new FormData(form));
   if (form.dataset.act === 'report') return sendReport(new FormData(form));
   if (!remote?.supabase) return;
+  if (form.dataset.act === 'exam-result') return study.submit(new FormData(form));
   if (form.dataset.act === 'buy-pass') return buyPass(new FormData(form));
   if (form.dataset.act === 'waitlist-email') return joinByEmail(new FormData(form));
   const fields = new FormData(form);

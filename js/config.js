@@ -18,6 +18,7 @@
 // passBilling:     true once subscriptions exist. Keep it true after sales stop, so people can still cancel.
 // paddleToken:     Paddle client-side token (public by design); empty when using Stripe
 // paddleSandbox:   true only while testing with a sandbox token
+// studyAreas:      true once migration 022 is applied and the study-areas Edge Function (private repo) is deployed
 
 export const CONFIG = {
   supabaseUrl: 'https://azwjvvshyammvxoumamq.supabase.co',
@@ -29,5 +30,6 @@ export const CONFIG = {
   passPrices: { pro: { EUR: '€4.99' }, entry: { EUR: '€4.99' } },
   passBilling: false,
   paddleToken: '',
-  paddleSandbox: false
+  paddleSandbox: false,
+  studyAreas: false
 };
