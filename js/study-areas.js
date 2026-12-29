@@ -77,11 +77,11 @@ export function createStudy({ state, client, render, open, track }) {
       const slice = state.study;
       // A save on its way could put the removed result back.
       if (slice.form.busy) return;
-      slice.form = { ...slice.form, busy: true };
+      slice.form = { ...slice.form, busy: true, removing: true };
       render();
       const { error } = await Promise.resolve(client().from('exam_results').delete().eq('user_id', state.user.id).eq('exam', EXAM.id).eq('exam_date', date)).catch((e) => ({ error: e }));
       if (state.study !== slice) return;
-      if (error) slice.form = { ...slice.form, busy: false, error: 'Could not remove it. Try again in a minute.' };
+      if (error) slice.form = { ...slice.form, busy: false, removing: false, error: 'Could not remove it. Try again in a minute.' };
       else { slice.results = (slice.results || []).filter((r) => r.exam_date !== date); slice.form = {}; }
       render();
     }
@@ -129,7 +129,7 @@ function resultPanel(model) {
       <fieldset class="result-choice"><legend>Did you pass?</legend>${radio('yes', 'Yes')}${radio('no', 'No')}</fieldset>
       <label class="check"><input type="checkbox" name="consent" required ${form.consent ? 'checked' : ''} ${busy}/> I agree that SecurityCertPrep uses this result, with my practice answers from before the exam, to check and improve its study advice.</label>
       <p class="fineprint">Saved in your account and never shown to other users or trainers. You can remove it here at any time. <a href="privacy.html#exam-results">Privacy</a></p>
-      <button class="btn primary" type="submit" ${busy}>${form.busy ? 'Saving…' : 'Save my result'}</button>
+      <button class="btn primary" type="submit" ${busy}>${form.busy && !form.removing ? 'Saving…' : 'Save my result'}</button>
     </form>`}`);
 }
 
