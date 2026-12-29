@@ -1,0 +1,4 @@
+Written for SecurityCertPrep. The idea of naming ten 3D scene techniques and applying them one at a
+time comes from the guide "10 words that make AI build a better street" by Made at Night
+(@itsmadeatnight). The text here is original and maps those techniques to 2D web UI; none of the
+guide's prompts are reproduced.

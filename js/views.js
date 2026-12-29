@@ -707,10 +707,42 @@ export function dailyOfferPanel(status, exam) {
   </aside>`;
 }
 
+/** Past this many questions the rail is one bar, not a mark per question. */
+export const RAIL_MARKS = 40;
+
+/**
+ * The strip under the session header, built from the log: one mark per question (right, missed,
+ * skipped, current, to come). A mock shows only "answered", since it gives no feedback until the end.
+ * Decorative: "Question 3 of 10" beside it says the same in words.
+ */
+export function sessionRail(session) {
+  const total = session.questions.length;
+  if (!total) return '';
+  const feedback = session.phase === 'feedback';
+  if (total > RAIL_MARKS) {
+    const done = session.index + (feedback ? 1 : 0);
+    return `<div class="rail rail-bar" aria-hidden="true"><i style="width:${Math.round((done / total) * 1000) / 10}%"></i></div>`;
+  }
+  const marks = session.questions.map((_, index) => {
+    const attempt = session.log?.[index];
+    let cls = '';
+    if (attempt) cls = session.mode === 'mock' ? 'done' : (attempt.skipped ? 'skip' : (attempt.correct ? 'ok' : 'no'));
+    if (index === session.index) cls += ' now';
+    return `<i${cls.trim() ? ` class="${cls.trim()}"` : ''}></i>`;
+  }).join('');
+  return `<div class="rail" aria-hidden="true">${marks}</div>`;
+}
+
+// The question and phase last drawn, so the entry motion plays once and not on every redraw.
+let lastFrame = '';
+
 export function viewSession(session, now, report = null, offer = '', scenes = [], pass = 'locked') {
   if (session.phase === 'summary') return viewSummary(session, pass);
   const question = currentQuestion(session);
   const locked = session.phase === 'feedback';
+  const frame = `${session.id}:${session.index}:${session.phase}`;
+  const enter = frame === lastFrame ? '' : ' enter';
+  lastFrame = frame;
   const ok = locked && session.selected === question.answer;
   // Pass holders get the lesson. Others see, below the full explanation, that it comes with the pass (owner, 28 December 2026).
   const lesson = locked && !ok && session.mode !== 'mock' && ['open', 'locked'].includes(pass) ? lessonFor(EXAM.id, question.topic) : null;
@@ -768,8 +800,9 @@ export function viewSession(session, now, report = null, offer = '', scenes = []
       </div>
       ${left == null ? '' : `<div class="clock" id="clock" role="timer" aria-label="Time left">${clock(left)}</div>`}
       ${FULLSCREEN}
+      ${sessionRail(session)}
     </div>
-    <div class="session${locked ? ' is-locked' : ''}">
+    <div class="session${locked ? ' is-locked' : ''}${enter}" style="${dstyle(domain)}">
     <div class="q-main">
     <article class="paper${locked ? ' pinned' : ''}">
       <p class="paper-meta"><span class="dot" style="${dstyle(domain)}" aria-hidden="true"></span>${domain ? esc(domain.short) : 'Untagged'}${question.topic ? ` · ${esc(question.topic)}` : ''}${question.style ? ` · ${esc(question.style)}` : ''}</p>
