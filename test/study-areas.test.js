@@ -135,7 +135,9 @@ test('migration 022 hides the estimate and lets browsers only read and delete th
   assert.match(read('privacy.html'), /id="exam-results"/);
 });
 
-test('the private model stays out of this public repository', () => {
+// The private banks repo runs these tests with the model beside them; only that repo has factory/weekly.py.
+const inBanksRepo = fs.existsSync(new URL('../factory/weekly.py', import.meta.url));
+test('the private model stays out of this public repository', { skip: inBanksRepo }, () => {
   assert.ok(!fs.existsSync(new URL('../supabase/functions/study-areas', import.meta.url)));
   assert.ok(!fs.existsSync(new URL('../pass-model', import.meta.url)));
 });
