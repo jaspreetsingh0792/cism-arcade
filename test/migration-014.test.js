@@ -294,3 +294,20 @@ test('successful tracker refresh clears a previous results error', async () => {
   assert.match(viewTrainer(state), /No students have joined yet/);
   assert.doesNotMatch(viewTrainer(state), /Something went wrong/);
 });
+
+test('a late invitation preview cannot replace the current cohort consent form', async () => {
+  const state = model();
+  let finishFirst;
+  const rpc = (name, args) => args.p_code === 'abc123abc123'
+    ? new Promise(resolve => { finishFirst = resolve; })
+    : Promise.resolve({ data: [{ name: 'January', exam: 'cissp' }] });
+  const controller = createCohorts({ state, client: () => ({ rpc }), render() {} });
+  const first = controller.ensureJoin(state.joinCode);
+  state.joinCode = 'def456def456';
+  await controller.ensureJoin(state.joinCode);
+  finishFirst({ data: [{ name: 'Practice', exam: 'cism' }] });
+  await first;
+  assert.equal(state.cohort.join.code, state.joinCode);
+  assert.match(viewJoin(state), /Join January/);
+  assert.doesNotMatch(viewJoin(state), /Join Practice/);
+});

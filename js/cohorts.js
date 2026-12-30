@@ -97,7 +97,7 @@ export function createCohorts(deps) {
     const ok = guard();
     slice().join = { code, status: 'loading', preview: null, error: '', name: join.name };
     const { data, error } = await supabase.rpc('cohort_preview', { p_code: code });
-    if (!ok()) return;
+    if (!ok() || slice().join.code !== code) return;
     const found = Array.isArray(data) ? data[0] : null;
     const name = state.user.user_metadata?.full_name || state.user.user_metadata?.name || '';
     slice().join = error || !found
