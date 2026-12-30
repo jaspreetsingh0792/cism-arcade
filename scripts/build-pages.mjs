@@ -1044,6 +1044,35 @@ function publicSamples(exam, groups) {
   return out;
 }
 
+/** Sample questions for an exam hub: at least one per domain, six or more in all, each from a different topic, biggest topics first. */
+export function hubSamples(exam, groups) {
+  const size = new Map(groups.map((g) => [`${g.slug}.html`, g.items.length]));
+  const left = [...publicSamples(exam, groups).values()].sort((a, b) => size.get(b.topicHref) - size.get(a.topicHref));
+  const out = [];
+  const used = new Set();
+  const want = Math.max(6, exam.domains.length);
+  for (let before = -1; out.length < want && out.length > before;) {
+    before = out.length;
+    for (const domain of exam.domains) {
+      const q = out.length < want && left.find((x) => x.domain === domain.id && !used.has(x.topicHref));
+      if (!q) continue;
+      used.add(q.topicHref);
+      out.push(q);
+    }
+  }
+  return out.sort((a, b) => a.domain - b.domain);
+}
+
+function hubSampleBlock(exam, groups, count) {
+  const samples = hubSamples(exam, groups);
+  if (!samples.length) return '';
+  return `<h2 id="samples">Try ${samples.length} ${esc(exam.name)} questions</h2>
+      <p>They cover every domain. Pick your answer before you open the explanation.</p>${samples.map((q, i) => `${questionHtml(q, i + 1)}
+      <p class="meta">Domain ${q.domain}: ${esc(domainById(exam, q.domain).name)} · <a href="${q.topicHref}">More on ${esc(q.topic)}</a></p>`).join('')}
+      <div class="actions"><a class="btn" href="../?exam=${exam.id}#/practice" ${track('seo-practice-click', { exam: exam.id, page: 'hub', cta: 'samples' })}>Practise all ${count.toLocaleString('en-US')} questions</a></div>
+      `;
+}
+
 function pickSample(pub, id) {
   const q = pub.get(id);
   if (!q) throw new Error(`${id} is not a public topic-page sample, so it cannot be shown here`);
@@ -1490,7 +1519,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
         <tr><th>Outline</th><td>${esc(exam.outlineNote)}</td></tr>
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
       </table>
-      ${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
+      ${hubSampleBlock(exam, groups, count)}${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
       ` : ''}${['cism', 'cisa', 'cissp'].includes(exam.id) ? `<p class="compare-link"><a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP: which exam fits you?</a></p>
       ` : ''}      <h2>Domains and their share of the exam</h2>
       <ul class="domains">
@@ -1518,7 +1547,8 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
       }
     } else {
       files.set(`${exam.id}/index.html`, page({
-        title: `Free ${exam.name} practice questions with explanations | SecurityCertPrep`,
+        // People search for CompTIA exams by code, such as SY0-801.
+        title: `Free ${[exam.name, exam.title.match(/\((\w+-\d+)\)/)?.[1]].filter(Boolean).join(' ')} practice questions with explanations | SecurityCertPrep`,
         description: `${count.toLocaleString('en-US')} free ${exam.name} practice questions by domain, each with an explanation, the trap in the wrong answers and a memory hook. Free timed mocks, no sign-up.`,
         url: `/${exam.id}/`, depth: 1, exam, body: indexBody, pageType: 'hub',
         linkedData: jsonLdScript(breadcrumbLd(hubCrumbs))

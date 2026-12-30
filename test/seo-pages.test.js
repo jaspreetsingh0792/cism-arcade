@@ -49,6 +49,21 @@ test('the CISSP and CISM hubs carry a free study plan with internal links and th
   }
 });
 
+test('every other exam hub shows sample questions from all its domains, all already public on topic pages', () => {
+  const files = build();
+  for (const exam of EXAMS.filter((e) => e.id !== 'cism')) {
+    const html = files.get(`${exam.id}/index.html`);
+    const shown = [...html.matchAll(/<article class="q" id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(shown.length, Math.max(6, exam.domains.length), exam.id);
+    const links = [...html.matchAll(/<p class="meta">Domain (\d+): [^<]* · <a href="([^"]+)">/g)];
+    assert.equal(new Set(links.map((m) => m[1])).size, exam.domains.length, `${exam.id} covers every domain`);
+    assert.equal(new Set(links.map((m) => m[2])).size, shown.length, `${exam.id} uses different topics`);
+    links.forEach((m, i) => assert.ok(files.get(`${exam.id}/${m[2]}`).includes(`id="${shown[i]}"`), `${shown[i]} is already public`));
+  }
+  assert.match(files.get('secplus/index.html'), /<title>Free Security\+ SY0-801 practice questions/);
+  assert.match(files.get('cissp/index.html'), /<title>Free CISSP practice questions/);
+});
+
 test('topic pages link to related topics, breadcrumbs and BreadcrumbList JSON-LD', () => {
   const files = build();
   const page = files.get('cism/culture.html');
