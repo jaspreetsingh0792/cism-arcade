@@ -1046,6 +1046,7 @@ async function fillCurrent() {
     state.questionError = error.message;
   }
   render();
+  if (showWhenLoaded) showQuestion();
 }
 
 function readInclude() {
@@ -1574,6 +1575,7 @@ function onClick(event) {
     state.session = continueSession(state.session);
     saveLive();
     render();
+    showQuestion();
   } else if (act === 'mock-next') {
     const result = nextMock(state.session);
     if (!result.attempt) return;
@@ -1582,6 +1584,7 @@ function onClick(event) {
     if (state.session.phase === 'summary') finishMock(state.session);
     saveLive();
     render();
+    showQuestion();
   } else if (act === 'rate') {
     const last = state.session?.log.at(-1);
     if (last) {
@@ -1594,6 +1597,7 @@ function onClick(event) {
     state.session = continueSession(state.session);
     saveLive();
     render();
+    showQuestion();
   } else if (act === 'end-mock') {
     ask({
       type: 'end-mock',
@@ -1914,6 +1918,18 @@ async function confirmPurchase() {
   }
   state.checkout = 'slow';
   render();
+}
+
+/** After Next the page is still scrolled down at the old explanation, so bring the new question (or the results) to the top (owner, 30 December 2026). */
+let showWhenLoaded = false;
+function showQuestion() {
+  const progress = document.querySelector('.progress');
+  // No question on screen yet: it is still loading (fillCurrent shows it), or these are the results.
+  showWhenLoaded = !progress && state.session?.phase !== 'summary';
+  if (!progress) return scrollTo(0, 0);
+  // A timed exam keeps the progress bar stuck to the top, so aim at the question under it; scroll-padding-top clears the bar.
+  const stuck = getComputedStyle(progress).position === 'sticky';
+  (stuck ? document.querySelector('.session') || progress : progress).scrollIntoView({ block: 'start' });
 }
 
 /** On a phone the options fill the screen, so after a pick scroll just enough to show the button, keeping the picked option in view. */
