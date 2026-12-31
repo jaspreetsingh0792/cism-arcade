@@ -13,6 +13,7 @@ const CVSS_DEFAULT = parseCvss('AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H');
 import { CONFIG } from '../js/config.js';
 import { DAILY_COUNT, dailyOrder } from '../js/daily-pick.js';
 import * as CISM from './seo-content/cism.mjs';
+import { AI_HUB_START } from './seo-content/ai-hubs.mjs';
 import { TOPIC_GUIDES } from './seo-content/topic-guides.mjs';
 import { TOPIC_OVERVIEWS } from './seo-content/overviews.mjs';
 import { TOPIC_SNIPPETS } from './seo-content/snippets.mjs';
@@ -1044,6 +1045,21 @@ function publicSamples(exam, groups) {
   return out;
 }
 
+/** "Start here" links on the AAIA and AAISM hubs: topic pages that already get impressions. */
+function aiStartBlock(exam, groups) {
+  const config = AI_HUB_START[exam.id];
+  if (!config) return '';
+  const live = new Map(groups.filter((group) => !group.redirectTo && !group.noindex).map((group) => [group.slug, group]));
+  const items = config.start.filter(([key]) => live.has(key)).map(([key, line]) =>
+    `<li><a href="${key}.html">${esc(live.get(key).topic)}</a>: ${esc(line)}</li>`);
+  if (!items.length) return '';
+  return `<h2>Start here: ${esc(config.covers)} topics</h2>
+      <ul class="start-here">
+        ${items.join('\n        ')}
+      </ul>
+      `;
+}
+
 /** Sample questions for an exam hub: at least one per domain, six or more in all, each from a different topic, biggest topics first. */
 export function hubSamples(exam, groups) {
   const size = new Map(groups.map((g) => [`${g.slug}.html`, g.items.length]));
@@ -1519,7 +1535,7 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
         <tr><th>Outline</th><td>${esc(exam.outlineNote)}</td></tr>
         <tr><th>Domains</th><td>${exam.domains.length}</td></tr>
       </table>
-      ${hubSampleBlock(exam, groups, count)}${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
+      ${aiStartBlock(exam, groups)}${hubSampleBlock(exam, groups, count)}${PATH_IDS.includes(exam.id) ? `<p class="compare-link"><a href="../compare/comptia-security-path.html">Security+ vs CySA+ vs PenTest+ vs SecurityX: which one first?</a></p>
       ` : ''}${['cism', 'cisa', 'cissp'].includes(exam.id) ? `<p class="compare-link"><a href="../compare/cism-vs-cisa-vs-cissp.html">CISM vs CISA vs CISSP: which exam fits you?</a></p>
       ` : ''}      <h2>Domains and their share of the exam</h2>
       <ul class="domains">
@@ -1548,8 +1564,12 @@ export function build({ previous = null, status = previous ? 'ok' : 'absent', to
     } else {
       files.set(`${exam.id}/index.html`, page({
         // People search for CompTIA exams by code, such as SY0-801.
-        title: `Free ${[exam.name, exam.title.match(/\((\w+-\d+)\)/)?.[1]].filter(Boolean).join(' ')} practice questions with explanations | SecurityCertPrep`,
-        description: `${count.toLocaleString('en-US')} free ${exam.name} practice questions by domain, each with an explanation, the trap in the wrong answers and a memory hook. Free timed mocks, no sign-up.`,
+        title: AI_HUB_START[exam.id]
+          ? `Free ${exam.name} (${exam.title}) practice questions | SecurityCertPrep`
+          : `Free ${[exam.name, exam.title.match(/\((\w+-\d+)\)/)?.[1]].filter(Boolean).join(' ')} practice questions with explanations | SecurityCertPrep`,
+        description: AI_HUB_START[exam.id]
+          ? `${count.toLocaleString('en-US')} ${AI_HUB_START[exam.id].description}`
+          : `${count.toLocaleString('en-US')} free ${exam.name} practice questions by domain, each with an explanation, the trap in the wrong answers and a memory hook. Free timed mocks, no sign-up.`,
         url: `/${exam.id}/`, depth: 1, exam, body: indexBody, pageType: 'hub',
         linkedData: jsonLdScript(breadcrumbLd(hubCrumbs))
       }));
