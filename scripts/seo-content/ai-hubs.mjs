@@ -8,7 +8,7 @@ export const AI_HUB_START = {
     covers: 'AI audit',
     description: 'free AAIA (Advanced in AI Audit) practice questions on AI governance and risk, AI operations, and AI auditing tools and techniques, each with an explanation, the trap in the wrong answers and a memory hook. Free timed mocks, no sign-up.',
     start: [
-      ['human-oversight', 'when an AI-assisted decision needs a person to review it'],
+      ['third-party-and-vendor-ai-risk', 'checking an AI vendor before the contract and after it'],
       ['ai-risk-treatment', 'how an auditor checks the treatment chosen for an AI risk'],
       ['generative-ai-and-llm-risks', 'prompt injection, data leakage and inaccurate output, and the controls for them'],
       ['use-of-generative-ai-by-auditors', 'using AI tools on an audit while the auditor stays responsible'],
@@ -24,8 +24,8 @@ export const AI_HUB_START = {
       ['ethical-ai-principles', 'transparency, explainability and fairness in AI decisions'],
       ['training', 'role-based AI training and how to tell whether it worked'],
       ['generative-ai-and-llm-specific-risks', 'the risks that are particular to generative AI and LLMs'],
-      ['ai-policies', 'turning AI risk decisions into rules people follow'],
-      ['human-oversight', 'when an AI-assisted decision needs a person to review it']
+      ['ai-ml-lifecycle-security', 'security work at each stage of an AI system, from the use case onwards'],
+      ['secure-data-pipelines', 'protecting the data that feeds an AI model, and checking it may be used']
     ]
   }
 };
