@@ -114,7 +114,8 @@ export function createCohorts(deps) {
     const consent = fields.get('consent') === 'on';
     if (!consent) { slice().join = { ...join, name, error: friendly('consent required') }; render(); return; }
     const ok = guard();
-    slice().join = { ...join, name, status: 'busy', error: '' };
+    const pending = { ...join, name, status: 'busy', error: '' };
+    slice().join = pending;
     render();
     const args = { p_code: join.code, p_display_name: name, p_consent: true };
     let { data, error } = await supabase.rpc('join_cohort_weekly', args);
@@ -122,8 +123,10 @@ export function createCohorts(deps) {
       ({ data, error } = await supabase.rpc('join_cohort', args));
     }
     if (!ok()) return;
-    slice().join = error ? { ...slice().join, status: 'ready', error: friendly(error) } : { ...slice().join, status: 'done', result: data };
+    // The join counts even if another invitation is on screen by now.
     if (!error) { deps.track?.('cohort-joined', { exam: join.preview?.exam }); void loadMine(); }
+    if (slice().join !== pending) return;
+    slice().join = error ? { ...slice().join, status: 'ready', error: friendly(error) } : { ...slice().join, status: 'done', result: data };
     render();
   }
 

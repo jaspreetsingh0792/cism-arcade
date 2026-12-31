@@ -311,3 +311,24 @@ test('a late invitation preview cannot replace the current cohort consent form',
   assert.match(viewJoin(state), /Join January/);
   assert.doesNotMatch(viewJoin(state), /Join Practice/);
 });
+
+test('a late join response cannot mark a different invitation as joined', async () => {
+  const state = model();
+  state.cohort.join = { status: 'ready', code: state.joinCode, preview: { name: 'Practice', exam: 'cism' }, name: 'Sam', error: '' };
+  let finishJoin;
+  const rpc = name => name === 'join_cohort_weekly'
+    ? new Promise(resolve => { finishJoin = resolve; })
+    : Promise.resolve({ data: [name === 'my_cohorts' ? { name: 'Practice', exam: 'cism' } : { name: 'January', exam: 'cissp' }] });
+  const controller = createCohorts({ state, client: () => ({ rpc }), render() {} });
+  const first = controller.submit('cohort-join', new URLSearchParams({ name: 'Sam', consent: 'on' }));
+  state.joinCode = 'def456def456';
+  await controller.ensureJoin(state.joinCode);
+  finishJoin({ data: 'joined' });
+  await first;
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(state.cohort.join.status, 'ready');
+  assert.match(viewJoin(state), /Join January/);
+  assert.match(viewJoin(state), /data-act="cohort-join"/);
+  assert.doesNotMatch(viewJoin(state), /You joined/);
+  assert.deepEqual(state.cohort.mine.rows.map((c) => c.name), ['Practice'], 'the joined group is listed without a refresh');
+});
