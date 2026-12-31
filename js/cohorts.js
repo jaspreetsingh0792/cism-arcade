@@ -122,9 +122,11 @@ export function createCohorts(deps) {
     if (ok() && error?.code === 'PGRST202') {
       ({ data, error } = await supabase.rpc('join_cohort', args));
     }
-    if (!ok() || slice().join !== pending) return;
-    slice().join = error ? { ...slice().join, status: 'ready', error: friendly(error) } : { ...slice().join, status: 'done', result: data };
+    if (!ok()) return;
+    // The join counts even if another invitation is on screen by now.
     if (!error) { deps.track?.('cohort-joined', { exam: join.preview?.exam }); void loadMine(); }
+    if (slice().join !== pending) return;
+    slice().join = error ? { ...slice().join, status: 'ready', error: friendly(error) } : { ...slice().join, status: 'done', result: data };
     render();
   }
 
