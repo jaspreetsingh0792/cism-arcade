@@ -337,3 +337,22 @@ test('every exam has an embeddable question box: noindex, out of the sitemap, no
   assert.match(files.get('trainers/index.html'), /id="embed"[\s\S]*&lt;iframe src=&quot;https:\/\/securitycertprep\.com\/embed\/cissp\.html/);
   assert.match(files.get('daily/cissp/index.html'), /href="\.\.\/\.\.\/trainers\/#embed"/);
 });
+
+test('the AAIA and AAISM hubs open with a Start here block of working topic links and name the exam in full', () => {
+  const files = build();
+  for (const [id, full, covers] of [['aaia', 'Advanced in AI Audit', 'AI audit'], ['aaism', 'Advanced in AI Security Management', 'AI security management']]) {
+    const hub = files.get(`${id}/index.html`);
+    const title = hub.match(/<title>([^<]+)<\/title>/)[1];
+    const description = hub.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(title.includes(full), `${id} title names the exam in full`);
+    assert.ok(description.includes(full), `${id} description names the exam in full`);
+    const block = hub.match(/<ul class="start-here">([\s\S]*?)<\/ul>/);
+    assert.ok(block, `${id} hub has a Start here list`);
+    assert.match(hub, new RegExp(`Start here: ${covers} topics`));
+    const links = [...block[1].matchAll(/href="([^"]+\.html)"/g)].map((m) => m[1]);
+    assert.ok(links.length >= 3 && links.length <= 6, `${id} links 3 to 6 topics`);
+    for (const link of links) assert.ok(files.has(`${id}/${link}`), `${id}/${link} exists`);
+    assert.ok(hub.indexOf('start-here') < hub.indexOf('class="domains"'), 'block sits above the domain list');
+    assert.match(hub, /not affiliated/i);
+  }
+});
