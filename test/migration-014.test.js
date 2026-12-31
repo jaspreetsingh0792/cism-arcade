@@ -332,3 +332,16 @@ test('a late join response cannot mark a different invitation as joined', async 
   assert.doesNotMatch(viewJoin(state), /You joined/);
   assert.deepEqual(state.cohort.mine.rows.map((c) => c.name), ['Practice'], 'the joined group is listed without a refresh');
 });
+
+test('a failed cohort list load does not claim the trainer has no cohorts', async () => {
+  const state = model();
+  const query = { select() { return this; }, is() { return this; }, async order() { return { error: { message: 'temporary failure' } }; } };
+  const controller = createCohorts({ state, client: () => ({ from: () => query }), render() {} });
+  await controller.loadTrainer();
+  const html = viewTrainer(state);
+  assert.match(html, /Something went wrong/);
+  assert.doesNotMatch(html, /No cohort yet/);
+  state.cohort.trainer.status = 'ready';
+  state.cohort.trainer.error = '';
+  assert.match(viewTrainer(state), /No cohort yet/);
+});
