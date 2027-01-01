@@ -376,7 +376,7 @@ export function viewTrainer(model) {
   let body = '';
   if (t.status === 'loading' || t.status === 'idle') body = '<p class="lede">Loading your cohorts…</p>';
   else if (cohort) body = trackerBody(model, t, cohort);
-  else body = '<p class="lede">No cohort yet. Create one and share its join link.</p>';
+  else if (t.status !== 'error') body = '<p class="lede">No cohort yet. Create one and share its join link.</p>';
   return `<section>
     <p class="meta">Trainer</p>
     <h1>${cohort ? esc(cohort.exam.toUpperCase() + ' · ' + cohort.name) : 'Where does your batch need focus?'}</h1>
