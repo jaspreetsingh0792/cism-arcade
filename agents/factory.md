@@ -41,4 +41,11 @@ When the issue is about search, indexing, metadata, structured data, sitemaps, i
 
 Read the reference files those skills name, including `.claude/skills/seo/references/schema-types.md` and `.claude/skills/seo/references/quality-gates.md`. Do not run plugin scripts that are not in this repository. The factory still only opens a pull request. It never merges.
 
-For text on a topic page, add an entry to `scripts/seo-content/topic-guides.mjs` or another file in `scripts/seo-content/`, without changing `scripts/build-pages.mjs`. A pull request that stays inside `scripts/seo-content/` and `test/`, under 250 changed lines, can go live after an independent review; anything else waits for the owner.
+## Experiments
+
+Read `docs/experiments.md` before a growth change.
+
+- A pull request for a `growth` proposal adds an entry under "Running" in `docs/experiments.md`, in the format the file sets, using the numbers and review date from the issue.
+- An issue titled "Record result: …" changes only `docs/experiments.md`: fill in the result and the lesson from the issue, and move the entry to "Finished".
+
+For text on a topic page, add an entry to `scripts/seo-content/topic-guides.mjs` or another file in `scripts/seo-content/`, without changing `scripts/build-pages.mjs`. A pull request that stays inside `scripts/seo-content/`, `docs/experiments.md` and `test/`, under 250 changed lines, can go live after an independent review; anything else waits for the owner.

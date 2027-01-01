@@ -68,3 +68,8 @@ jobs:
             ((.body | gsub("\r"; "") | rtrimstr("\n")) == ($draft | gsub("\r"; "") | rtrimstr("\n")))
           ' "$RUNNER_TEMP/published.json" > /dev/null
           echo "Verified report $url" >> "$GITHUB_STEP_SUMMARY"
+          # Only the newest report stays open. Older ones remain readable as closed issues.
+          gh issue list --label growth-report --state open --limit 100 --json number,title \
+            --jq ".[] | select(.title != \"$title\") | .number" | while read -r n; do
+            gh issue close "$n" --reason "not planned" > /dev/null
+          done

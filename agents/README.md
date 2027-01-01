@@ -19,9 +19,9 @@ The owner is the CEO. Agents do the work and bring decisions up. Every agent wor
 | Question writer (CISSP, CISA, CISM) | [question-writer.md](question-writer.md) | Tuesdays, 05:00 UTC | One pull request per exam with 10 new questions |
 | Question reviewer | [reviewer.md](reviewer.md) | Same run, after the writer | A review table in the pull request description |
 | Community | [community.md](community.md) | Mondays, 06:00 UTC | `marketing/drafts/YYYY-Www.md` in a pull request; the owner posts by hand |
-| Thread scout | [scout.md](scout.md) | Daily, 05:30 UTC | A `Thread drafts YYYY-MM-DD` issue (label `marketing-queue`) with up to 5 reply drafts; the owner posts by hand |
+| Thread scout | [scout.md](scout.md) | Daily, 05:30 UTC | A `Thread drafts YYYY-MM-DD` issue (label `marketing-queue`) with up to 5 reply drafts; the owner posts by hand. Older draft issues close when a new one opens |
 | Social posts (script, not an agent) | `scripts/social-post.mjs` | Daily, 06:45 UTC | A `social-post` issue with today's question post; posted to Bluesky and X when the owner adds `approved` |
-| Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Mondays, 07:00 UTC | A "Weekly brief" issue listing what needs a decision |
+| Chief of staff | [chief-of-staff.md](chief-of-staff.md) | Mondays, 07:00 UTC | A "Weekly brief" issue: at most three decisions, plus experiment results and overdue reviews from [`docs/experiments.md`](../docs/experiments.md) |
 | UI check | [ui.md](ui.md) | Wednesdays, 05:00 UTC | A pull request that fixes one visible problem on phone or desktop; skipped while an earlier one is open. |
 | Release | [release.md](release.md) | Every 3 hours | Merges and deploys one small agent pull request that passed its checks and an independent review. A rejected one goes back to an agent ([revise.md](revise.md)) and is closed after three rejections. One outside the allowed scope is labelled `needs-owner` |
 | Factory | [factory.md](factory.md) | When the owner opens an issue, adds the `factory` label, or runs the workflow with an issue number | A pull request that does the requested work. The owner merges. |
