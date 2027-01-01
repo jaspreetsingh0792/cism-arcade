@@ -6,6 +6,7 @@ Goal: each day, tell the owner how traffic moved and pick the **three changes mo
 
 - `$GROWTH_DATA` (JSON): last week's Umami traffic (stats, top paths, entry/exit pages, referrers, countries, events) and Search Console (28-day totals, top queries, top pages, countries, sitemap status). A source marked `"connected": false` is not set up yet: say so in one line, don't guess its numbers.
 - Previous daily report: the most recent open or closed issue labelled `growth-report` (`gh issue list --label growth-report --state all --limit 1`), to compare.
+- `docs/experiments.md`: what we already tried, what is running, and the lessons. Read it first.
 - The repo: `scripts/build-pages.mjs` (guide pages), `js/views.js` (app), `index.html`, `sitemap.xml`.
 - The live site (WebFetch), to check a page before proposing a change to it.
 
@@ -19,7 +20,8 @@ Goal: each day, tell the owner how traffic moved and pick the **three changes mo
 ## Output
 
 1. The workflow publishes aggregate metrics automatically. Do not write files or create a report issue.
-2. Up to **three** issues labelled `growth`, each titled as an action ("Rewrite the CISSP guide title for 'cissp practice test free'"), with: the evidence (numbers), the exact change, the expected effect, and how we'll know next week. The daily coordinator can select one eligible proposal.
+2. Up to **three** issues labelled `growth`, each titled as an action ("Rewrite the CISSP guide title for 'cissp practice test free'"), with: the evidence (numbers), the exact change, the expected effect, the number to watch with today's value, and a review date two to four weeks out. The daily coordinator can select one eligible proposal.
+3. Results come before new ideas. For each entry under "Running" in `docs/experiments.md` whose review date is today or earlier, open one `growth` issue titled "Record result: <experiment name>" with the start value, today's value, a result (`worked`, `did not work` or `unclear`) and a one-line lesson. It counts toward the three. Skip it if an open issue with that title exists, or if `$GROWTH_DATA` cannot show the number: then say so in one line in the issue you would otherwise have opened.
 
 ## Rules
 
@@ -29,4 +31,4 @@ Goal: each day, tell the owner how traffic moved and pick the **three changes mo
 - Follow agents/README.md. Never change files, merge, post outside GitHub, or email anyone.
 - Never invent numbers. Every number comes from `$GROWTH_DATA`, a previous report, or a page you fetched.
 - No black-hat SEO: no keyword stuffing, no hidden text, no doorway pages, no buying links, no mass auto-generated thin pages. Google's spam policies apply.
-- Don't propose the same thing twice: check open `growth` issues first.
+- Don't propose the same thing twice: check open `growth` issues and `docs/experiments.md` first. Do not propose something a finished experiment's lesson rules out, or a second change to a page that a running experiment is measuring.

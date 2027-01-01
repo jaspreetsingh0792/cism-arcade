@@ -25,6 +25,8 @@ class AgentRelease(unittest.TestCase):
     def test_scope(self):
         self.assertEqual(release.out_of_scope('ui', [file()]), '')
         self.assertEqual(release.out_of_scope('factory', [file('scripts/seo-content/topic-guides.mjs', "+title: 'Phases'")]), '')
+        self.assertEqual(release.out_of_scope('factory', [file('docs/experiments.md', '+- **Result:** unclear')]), '')
+        self.assertNotEqual(release.out_of_scope('ui', [file('docs/experiments.md', '+- **Result:** unclear')]), '')
         for kind, bad in (('ui', file('js/app.js')), ('ui', file('privacy.html')), ('ui', file('.github/workflows/deploy.yml')),
                           ('ui', file(patch='-<p>Price: 27</p>')), ('ui', file(patch='+a { background: url(//x) }')),
                           ('factory', file('scripts/build-pages.mjs')), ('factory', file('scripts/seo-content/x.mjs', "+import fs from 'node:fs'")),

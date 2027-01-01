@@ -14,7 +14,7 @@ SITE = 'jaspreetsingh0792/cism-arcade'
 HOLD = 'needs-owner'
 KINDS = {
     'ui': (r'agent/ui-[\d-]+', r'css/[\w-]+\.css|js/views\.js|test/[\w-]+\.test\.js'),
-    'factory': (r'agent/factory-\d+', r'scripts/seo-content/[\w-]+\.mjs|scripts/factory/topics\.json|test/[\w-]+\.test\.js'),
+    'factory': (r'agent/factory-\d+', r'scripts/seo-content/[\w-]+\.mjs|scripts/factory/topics\.json|docs/experiments\.md|test/[\w-]+\.test\.js'),
 }
 # Money, accounts, data and code that can reach outside the page stay with the owner.
 BLOCKED = re.compile(r'payment|checkout|stripe|billing|pricing|€|\bprice|password|secret|token|supabase|sitemap|noindex|canonical'

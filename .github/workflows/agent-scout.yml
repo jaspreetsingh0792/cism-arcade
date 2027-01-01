@@ -66,3 +66,8 @@ jobs:
             (.body | rtrimstr("\n")) == ($draft | rtrimstr("\n"))
           ' "$RUNNER_TEMP/created.json" >/dev/null
           echo "Review drafts at $url" >> "$GITHUB_STEP_SUMMARY"
+          # Only today's drafts stay open: replies to older threads are no longer timely.
+          gh issue list --label marketing-queue --state open --limit 100 --json number,title \
+            --jq ".[] | select(.title != \"$TITLE\") | .number" | while read -r n; do
+            gh issue close "$n" --reason "not planned" > /dev/null
+          done
