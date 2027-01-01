@@ -31,6 +31,31 @@ export const TOPIC_GUIDES = {
     links: [{ href: 'incident-response-team-roles-and-communication-plans.html', label: 'Incident response team roles and communication plans' }, { href: '../cism/incident-management-program-objectives.html', label: 'CISM: incident management program objectives' }, { href: '../cissp/incident-management-lifecycle.html', label: 'CISSP: incident management lifecycle' }]
   },
 
+  'cc/privacy-and-data-protection-principles': {
+    title: 'What is a privacy incident? A plain definition',
+    intro: [
+      'A privacy incident is an event that compromises the confidentiality, integrity or availability of personal data, or that breaks the rules for how personal data may be handled. Personal data means information about an identifiable person, such as a name, an email address, a health record or an account number.',
+      'Every privacy incident involves personal data. A general security incident may not. Malware on a server that holds only product designs is a security incident but not a privacy incident. Both kinds follow the same response steps, and a privacy incident often adds duties on top, such as telling the people affected or a regulator.'
+    ],
+    table: {
+      head: ['Kind of event', 'Personal data involved?', 'Why it counts'],
+      rows: [
+        ['Privacy incident only', 'Yes, and no attacker is needed', 'Data was used or shared against the rules, for example for a purpose people never agreed to'],
+        ['Privacy and security incident', 'Yes', 'An attack or failure exposed, changed or blocked access to personal data'],
+        ['Security incident only', 'No', 'Systems were harmed but no information about people was affected']
+      ]
+    },
+    extra: 'The name matters less than the question behind it: was personal data exposed, altered, lost or misused? If so, the privacy rules apply as well as the security ones.',
+    example: 'Three events in one week. First, a clinic emails a spreadsheet of appointments to the wrong recipient, so patient names reach a stranger: confidentiality of personal data is compromised. Second, a support agent browses the account of a neighbour out of curiosity, with no attack at all: the access breaks the rule that data is used only for the job, so it is a privacy incident. Third, ransomware locks a customer database so nobody can look up an account: availability of personal data is lost. In each case the first steps are the familiar ones, which are to confirm what happened, contain it and record it. While that work is under way, the privacy officer works out from the laws and contracts that apply who must be told and by when.',
+    tips: [
+      'If the scenario involves personal data being exposed, misused or lost, think privacy incident first. If it involves only systems or business information, it is a general security incident.',
+      'A privacy incident does not need an outside attacker. Sending data to the wrong person or using it for an unapproved purpose counts.',
+      'Start containment at once, but do not hold back a required notice until containment is finished. The two run in parallel. Under GDPR, a breach that must be reported goes to the regulator without undue delay and, where feasible, within 72 hours of becoming aware of it, so record when you became aware. Details not yet known can follow in phases.',
+      'Confidentiality, integrity and availability all apply to personal data. Losing access to it is as much an incident as leaking it.'
+    ],
+    links: [{ href: 'incident-response-lifecycle-phases.html', label: 'Incident response lifecycle phases' }, { href: 'privacy-regulations-such-as-gdpr.html', label: 'Privacy regulations such as GDPR' }]
+  },
+
   'cc/authentication-methods-and-factors': {
     title: 'Know, have or are: comparing the three authentication factors',
     intro: [
