@@ -165,8 +165,8 @@ export const TOPIC_GUIDES = {
       rows: [
         ['Many usernames, no passwords', 'Password spraying: one likely password across all accounts', 'Lockout threshold and observation window'],
         ['Username and password pairs from another breach', 'Credential stuffing', 'Only works where people reuse passwords; MFA stops most of it'],
-        ['NTLM hashes', 'Offline cracking (hashcat mode 1000), or pass the hash without cracking', 'Password strength'],
-        ['A captured NetNTLMv2 exchange', 'Offline cracking (mode 5600) or relay', 'Cannot be passed like an NTLM hash'],
+        ['NTLM hashes', 'Offline cracking (hashcat mode 1000), or pass the hash without cracking', 'Password strength limits cracking only; pass the hash works whatever the password'],
+        ['A NetNTLMv2 exchange', 'Offline cracking once captured (mode 5600), or relay while the sign-in is happening', 'Cannot be passed like an NTLM hash, and cannot be relayed later'],
         ['Kerberos service tickets', 'Kerberoasting: crack the service account password offline', 'Long managed passwords defeat it']
       ]
     },
@@ -245,7 +245,7 @@ export const TOPIC_GUIDES = {
         ['Impact (C, I, A)', 'High, Low, None', 'What is lost?']
       ]
     },
-    extra: 'Severity bands in v3.1 are Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9 and Critical 9.0–10.0. Temporal metrics cover exploit maturity, available fixes and confidence in the report. Environmental metrics cover your own asset. CVSS v4.0 renames the temporal group to Threat, drops Scope in favour of separate impact on subsequent systems, and adds Attack Requirements.',
+    extra: 'Severity bands in v3.1 are None 0.0, Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9 and Critical 9.0–10.0. Temporal metrics cover exploit maturity, available fixes and confidence in the report. Environmental metrics cover your own asset. CVSS v4.0 renames the temporal group to Threat, drops Scope in favour of separate impact on subsequent systems, and adds Attack Requirements.',
     example: 'AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N scores 7.5: anyone on the network can read everything the component holds, but cannot change or stop it. AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H scores 7.8, slightly higher, yet the attacker already needs an account on the machine. If the first sits on an internet-facing customer database and the second on an isolated lab host, the lower score comes first.',
     tips: [
       'New exploit code changes the temporal (threat) metrics. It never changes the base score.',
@@ -269,7 +269,7 @@ export const TOPIC_GUIDES = {
         ['Your own test result', 'Whether it works here, with these controls', 'How widely it is exploited elsewhere']
       ]
     },
-    extra: 'Include the vector and the CVSS version with every score. A 9.8 under v3.1 and a score under v4.0 come from different formulas and should not be compared as if they were the same scale.',
+    extra: 'Include the vector and the CVSS version with every score. A 9.8 under v3.1 and a score under v4.0 come from different metrics and scoring methods and should not be compared directly.',
     example: 'Finding A is AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, a 9.8, on a host that only two administrators can reach. Finding B is reflected cross-site scripting, AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N, a 6.1, on the public login page, and your test used it to capture a working session. Report both, but B may be the more urgent story because you showed it leads to account takeover. Explain that reasoning in the report and leave the base score unchanged.',
     tips: [
       'If one option is confirmed as exploited and exposed to the internet, it usually outranks a higher score on an isolated system.',
@@ -293,7 +293,7 @@ export const TOPIC_GUIDES = {
       ]
     },
     extra: 'NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM) for key establishment, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures.',
-    example: 'A hospital group must keep research records confidential for 25 years. An attacker can record encrypted traffic now and decrypt it later. If migration takes five years and a capable machine appears in 15, data sent today is already at risk, because 5 + 25 is more than 15. A session token that expires in ten minutes carries no such risk. The first action is an inventory of where public-key cryptography protects long-lived data.',
+    example: 'A hospital group must keep research records confidential for 25 years. An attacker can record encrypted traffic now and decrypt it later. If migration takes five years and a capable machine appears in 15, data sent today is already at risk, because it must stay secret for 25 years and the machine arrives in 15. The migration is also late: 5 + 25 is more than 15, so even data sent on the last day before migration ends would be exposed. A session token that expires in ten minutes carries no such risk. The first action is an inventory of where public-key cryptography protects long-lived data.',
     tips: [
       'Look for data with a long confidentiality life. That is where “harvest now, decrypt later” matters.',
       'Inventory and risk assessment come before buying a product.',
@@ -329,13 +329,13 @@ export const TOPIC_GUIDES = {
   'cysa/attack-identification-and-root-cause-analysis': {
     title: 'From the alert to the root cause',
     intro: [
-      'An alert shows a symptom. Root cause analysis works backwards from it until you reach the condition that let the attacker in, and forwards until you know how far they got. Fixing only the symptom invites the same attacker back through the same door.'
+      'An alert shows a symptom. Root cause analysis works backwards from it until you reach the condition that let the attacker in. Scoping then works forwards until you know how far they got. Fixing only the symptom invites the same attacker back through the same door.'
     ],
     table: {
       head: ['Evidence', 'What it suggests', 'Next question'],
       rows: [
         ['Web server process starts a command shell', 'Web shell or code execution in the application', 'Which upload or request came just before?'],
-        ['Zone.Identifier stream on a file', 'The file arrived from the internet', 'Which site or email delivered it?'],
+        ['Zone.Identifier stream on a file', 'The file came from another zone, usually the internet (ZoneId 3)', 'Which site or email delivered it?'],
         ['Many failures, then one success', 'A guessed or sprayed password', 'Why was one factor enough?'],
         ['Office application starts a script host', 'Malicious document', 'Who else received it?'],
         ['Same file hash on several hosts', 'Spread, or a shared source', 'Which host had it first?']
@@ -366,7 +366,7 @@ export const TOPIC_GUIDES = {
       ]
     },
     extra: 'Just-in-time limits how long a right exists. Just-enough administration limits what the right allows. A strong design uses both.',
-    example: 'Six engineers hold permanent domain administrator rights that they use about four hours a month. In the new design their daily accounts have no privileges. An approved request grants a role for two hours, through a broker that records the session, from a hardened workstation. Two break-glass accounts stay outside the broker, with sealed credentials and an alert on any use. Standing exposure for the six drops from about 730 hours a month each to the hours actually worked.',
+    example: 'Six engineers hold permanent domain administrator rights that they use about four hours a month. In the new design their daily accounts have no privileges. An approved request grants a role for two hours, through a broker that records the session, from a hardened workstation. Two break-glass accounts stay outside the broker, with sealed credentials and an alert on any use. Standing privilege for the six drops from about 730 hours a month each to none. What remains is the two-hour windows they request.',
     tips: [
       'If the organisation does not know which privileged accounts exist, discovery comes first.',
       'Service accounts need rotation and scope limits too. They cannot answer an MFA prompt.',
@@ -412,7 +412,7 @@ export const TOPIC_GUIDES = {
         ['ABAC', 'Attributes of user, resource, action and context', 'Department and device and location together'],
         ['MAC', 'Labels and clearances set centrally', 'Classified data; owners cannot change access'],
         ['DAC', 'The resource owner', 'Users share their own files'],
-        ['Rule-based', 'Conditions that apply to everyone', 'Firewall rules, time-of-day limits']
+        ['Rule-based', 'Conditions an administrator sets, whoever the user is', 'Firewall rules, time-of-day limits']
       ]
     },
     extra: 'Sign-in methods differ in how they resist phishing. A one-time code or a push prompt can be relayed or approved by mistake. A FIDO2/WebAuthn credential is tied to the genuine site’s origin, so a look-alike site gets nothing it can use. Number matching makes push fatigue harder to exploit, but it does not make push phishing-resistant.',
@@ -458,7 +458,7 @@ export const TOPIC_GUIDES = {
     table: {
       head: ['Indicator', 'Often points to', 'An innocent explanation to rule out'],
       rows: [
-        ['Account lockouts across many users', 'Password guessing or spraying', 'An expired password saved in a service'],
+        ['Account lockouts across many users', 'Password guessing against many accounts (careful spraying stays under the lockout limit)', 'A password change that left old passwords saved on devices'],
         ['Impossible travel', 'Stolen credentials', 'A VPN or mobile gateway in another country'],
         ['Concurrent sessions', 'A shared or stolen account', 'A phone and a laptop in use together'],
         ['High processor or network use', 'Cryptomining, a botnet or data theft', 'A backup or update'],
@@ -587,13 +587,13 @@ export const TOPIC_GUIDES = {
         ['Kerberoasting', 'Many 4769 requests from one user, often with RC4 (0x17)', 'Group managed service accounts, AES only'],
         ['Golden Ticket', '4769 activity without a matching 4768', 'Reset the KRBTGT password twice'],
         ['Silver Ticket', 'Service access with no 4769 on the domain controller', 'Rotate the service account’s key'],
-        ['DCSync', '4662 replication rights used by a host that is not a domain controller', 'Remove replication rights from ordinary accounts']
+        ['DCSync', '4662 replication rights used by an account that is not a domain controller', 'Remove replication rights from ordinary accounts']
       ]
     },
-    example: 'At 14:02 one user account requests tickets for 35 services in 20 seconds, all with encryption type 0x17. Nobody uses 35 services in 20 seconds. The requests are legitimate Kerberos traffic, so blocking them would break sign-in. The attacker wants to crack the service passwords offline. Disabling the user removes the symptom. Moving the services to managed accounts with long random passwords makes the stolen tickets worthless.',
+    example: 'At 14:02 one user account requests tickets for 35 services in 20 seconds, all with encryption type 0x17. Nobody uses 35 services in 20 seconds. The requests are legitimate Kerberos traffic, so blocking them would break sign-in. The attacker wants to crack the service passwords offline. Disabling the user removes the symptom. Moving the services to managed accounts with new long random passwords retires the old passwords and makes later tickets impractical to crack. The old passwords may still be cracked from the tickets already taken, so check they are not reused anywhere.',
     tips: [
       'A Golden Ticket forges the ticket-granting ticket with the KRBTGT key. A Silver Ticket forges one service’s ticket with that service’s key.',
-      'KRBTGT is reset twice because the domain keeps the previous password valid.',
+      'KRBTGT is reset twice because the domain keeps the previous password valid. Leave time between the two resets for replication and for existing tickets to expire.',
       'Prefer fixes that remove the weakness over answers that block one address or one user.'
     ],
     links: [{ href: 'log-analysis-and-artifact-interpretation.html', label: 'Log analysis and artifact interpretation' }, { href: 'security-orchestration-and-detection-engineering.html', label: 'Detection engineering' }]
@@ -716,7 +716,7 @@ export const TOPIC_GUIDES = {
       ]
     },
     extra: 'Mobile and single-page apps cannot keep a client secret. They should use the authorisation code flow with PKCE, which ties the code to the app that requested it.',
-    example: 'Users sign in at the identity provider but the application rejects them with “NotOnOrAfter” two minutes in the past. The password, the signature and the user mapping are all fine, because the check that failed is about time. One server’s clock is wrong. Pointing both at the same time source fixes it. Extending the assertion’s lifetime to an hour would also make the error go away, and would give a stolen assertion an hour of use.',
+    example: 'Users sign in at the identity provider but the application rejects them with “NotOnOrAfter” two minutes in the past. The password is fine, and nothing points to the signature or the user mapping, because the check that failed is about time. One server’s clock is wrong. Pointing both at the same time source fixes it. Extending the assertion’s lifetime to an hour would also make the error go away, and would give a stolen assertion an hour of use.',
     tips: [
       'A leaked key is rotated or revoked first. Deleting it from the repository leaves it in the history, and possibly in someone’s copy.',
       'Prefer short-lived credentials issued at run time over keys stored in files.',
@@ -739,7 +739,7 @@ export const TOPIC_GUIDES = {
         ['Availability', 'Power loss, denial of service, failed disk', 'Redundancy, backups, spare capacity']
       ]
     },
-    extra: 'One event can break more than one goal. Ransomware that encrypts files stops people using them, so availability is the usual answer. If the attackers also copied the files first, confidentiality is lost too. The three goals can also pull against each other: every extra approval step protects confidentiality but can slow down people who need the data quickly.',
+    extra: 'One event can break more than one goal. Ransomware that encrypts files stops people using them, so availability is the usual answer. If the attackers also copied the files first, confidentiality is lost too. The three goals can also pull against each other: every extra approval step protects confidentiality or integrity but can slow down people who need the data quickly.',
     example: 'A college publishes exam results on a web portal. On Monday the site is down for three hours, so students cannot see their results: availability. On Tuesday a fault shows some students another person’s results: confidentiality. On Wednesday staff find that a grade was changed from 58 to 85 with no approval on record: integrity. It is the same system and the same data, but each day needs a different control: a second server, a fix to the access check, and an approval step with an audit log.',
     tips: [
       'Encryption mainly protects confidentiality. A plain hash can reveal a change, but it does not hide the data.',
@@ -789,8 +789,8 @@ export const TOPIC_GUIDES = {
         ['IS auditor', 'Independent assurance', 'Findings are based on evidence, and the auditor did not design the scheme']
       ]
     },
-    extra: 'An organisation chooses its own levels. A common commercial set is public, internal, confidential and restricted. The number of levels matters less than clear handling rules for each one: who may see it, how it is sent, where it is stored, how long it is kept and how it is destroyed.',
-    example: 'A policy says confidential files must be encrypted when they leave the company. The auditor picks 25 confidential files sent to outside parties last quarter and finds that 6 went out unencrypted. All 25 were labelled correctly, so the scheme and the labels work. The weakness is in handling. The auditor finds out why it happened, for example because the approved transfer tool rejects large files, and reports the exposure, the cause and a recommendation. Reclassifying the files would not fix anything.',
+    extra: 'An organisation chooses its own levels. A common commercial set is public, internal, confidential and restricted. The number of levels matters less than clear handling rules for each one: who may see it, how it is sent, where it is stored and how it is destroyed.',
+    example: 'A policy says confidential files must be encrypted when they leave the company. The auditor picks 25 confidential files sent to outside parties last quarter and finds that 6 went out unencrypted. All 25 were labelled correctly, so in this sample the labels are not the problem. The weakness is in handling. The auditor finds out why it happened, for example because the approved transfer tool rejects large files, and reports the exposure, the cause and a recommendation. Reclassifying the files would not fix anything.',
     tips: [
       'If there is no inventory of information assets or no named owner, that gap usually comes before any question about labels or tools.',
       'The owner decides the classification. Answers that give this decision to IT, the custodian or the auditor are usually traps.',
