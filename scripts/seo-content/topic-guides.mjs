@@ -987,7 +987,7 @@ export const TOPIC_GUIDES = {
       ]
     },
     extra: 'Handling requirements cover the whole life of the data: collection, display, storage, transfer, logs, backups, test environments and disposal. Logs and test databases are where sensitive data most often ends up without anyone deciding it should.',
-    example: 'A team is specifying a clinic booking app. The business owner classifies three items. The appointment time is internal. The patient’s name and phone number are personal data. The reason for the visit is health data, the most sensitive level in the organisation’s policy. From that, the team writes requirements for the reason field: it is encrypted in storage, it is left out of application logs and reminder messages, only the treating staff role can read it, and test environments use made-up records. Each requirement gets an entry in the traceability matrix with the test that proves it. Nobody has chosen an encryption algorithm yet, and that is the right order.',
+    example: 'A team is specifying a clinic booking app. The business owner classifies three items. The list of open appointment slots is internal. A booked appointment, with the patient’s name and phone number, is personal data. The reason for the visit is health data, the most sensitive level in the organisation’s policy. From that, the team writes requirements for the reason field: it is encrypted in storage, it is left out of application logs and reminder messages, only the treating staff role can read it, and test environments use made-up records. Each requirement gets an entry in the traceability matrix with the test that proves it. Nobody has chosen an encryption algorithm yet, and that is the right order.',
     tips: [
       'The business data owner decides the classification. The development team applies it and should not set it alone.',
       'If an answer selects a control such as an algorithm or an access matrix before the data is classified, it is usually out of order.',
@@ -1042,8 +1042,8 @@ export const TOPIC_GUIDES = {
     extra: 'Classification labels are separate. Common ones are public, private, sensitive, confidential, restricted and critical. A patient record is regulated data (the type) and is usually classified confidential or restricted (the level). If the question asks how carefully to handle something, it wants the classification. If it asks what the data is or which rule governs it, it wants the type.',
     example: 'A hospital holds five items. Patient test results are regulated data, because health privacy law sets the handling rules. Its method for scheduling operating theatres, shared only under a non-disclosure agreement, is a trade secret. Its published patent for a monitoring device is intellectual property, and anyone can read it. A supplier contract that is now in dispute is legal information. Staff bank details for payroll are financial information, and personal data as well. One item can carry two labels, so answer with the one the question points to.',
     tips: [
-      'A patent is published in exchange for protection. A trade secret is never registered and loses its protection once it is disclosed.',
-      'Payment card data is regulated by PCI DSS, an industry standard enforced through contracts with the card brands. It is not a law.',
+      'A patent is published in exchange for protection. A trade secret is never registered and loses its protection once it becomes public. Sharing it under a non-disclosure agreement keeps it protected.',
+      'Payment card data is regulated by PCI DSS, an industry standard that the card brands and acquiring banks enforce through contracts. It is not a law.',
       'Non-human-readable data still needs protection, because software can decode it.',
       'When two labels fit, look for the word in the question that narrows it: the governing standard, the owner, or the harm if it leaks.'
     ],
@@ -1063,7 +1063,7 @@ export const TOPIC_GUIDES = {
         ['Where is the data stored, and who can reach it?', 'The customer picks regions; the provider discloses its locations and sub-processors', 'Region settings, the sub-processor list and the basis for any transfer abroad'],
         ['Who holds the encryption keys?', 'Either party, depending on the service and the options chosen', 'Whether provider staff can read the data, and who can use the keys'],
         ['What happens when the contract ends?', 'The contract', 'Return and deletion terms, including backups'],
-        ['Who reports a breach?', 'The provider tells the customer; the customer tells regulators and the people affected', 'The provider’s notice period leaves time to meet the legal deadline']
+        ['Who reports a breach?', 'The provider tells the customer; the customer tells regulators and, where the law requires it, the people affected', 'The provider’s notice period leaves time to meet the legal deadline']
       ]
     },
     extra: 'The same thinking applies to third-party code inside your own product, such as an analytics kit in a mobile app or marketing tags on a website. Each one can send personal data to another company. Before it ships, find out what it collects, where it sends the data and what the vendor may do with it.',
@@ -1085,9 +1085,9 @@ export const TOPIC_GUIDES = {
     table: {
       head: ['Build level', 'What it requires', 'What a consumer can conclude'],
       rows: [
-        ['Level 1', 'A consistent, scripted build that produces provenance', 'How the artifact was built is documented, but the record could be incomplete or forged'],
+        ['Level 1', 'A consistent build process that produces provenance', 'How the artifact was built is documented, but the record could be incomplete or forged'],
         ['Level 2', 'A hosted build platform that generates and signs the provenance', 'The provenance came from the platform, not from one person’s machine, and changes to it are detectable'],
-        ['Level 3', 'A hardened platform: builds are isolated from each other, and signing keys are out of reach of the build steps', 'Tampering during the build is prevented, even by someone who controls the build instructions']
+        ['Level 3', 'A hardened platform: builds are isolated from each other, and signing keys are out of reach of the build steps', 'One build cannot alter another or forge the provenance, so the record can be trusted even if a build job is hostile']
       ]
     },
     extra: 'Provenance is different from a software bill of materials. A bill of materials lists what is inside an artifact. Provenance says how the artifact came to exist: which builder, which source repository and commit, and which build instructions. Provenance only helps when someone verifies it before use and compares it with what they expect.',
@@ -1095,7 +1095,7 @@ export const TOPIC_GUIDES = {
     tips: [
       'A signature shows who signed. Provenance shows how and where the artifact was built. A developer signing on a laptop does not raise the build level.',
       'The build levels do not require reproducible builds or two-person review of source changes. Those are useful, but they answer a different question.',
-      'A higher level says the build was not tampered with. It does not say the code is free of vulnerabilities.',
+      'A higher level gives more assurance that the build platform and its record were not tampered with. It does not say the source or the build instructions are safe, or that the code is free of vulnerabilities.',
       'If the scenario asks whether known vulnerabilities are exploitable in a product, it is describing a VEX statement, not provenance.'
     ],
     links: [{ href: 'code-and-artifact-provenance.html', label: 'Code and artifact provenance' }, { href: 'supply-chain-risk-management-for-software.html', label: 'Supply chain risk management for software' }]
@@ -1104,7 +1104,7 @@ export const TOPIC_GUIDES = {
   'crisc/endpoint': {
     title: 'Endpoint risk: controls and the indicators that show they work',
     intro: [
-      'Laptops, phones and servers are where users, data and attackers meet. CRISC does not ask you to run the endpoint tools. It asks whether the risk is identified, whether the control fits the risk, whether someone owns what is left over, and how you would know early that the control is failing. That last part is the key risk indicator (KRI).'
+      'Laptops, phones and servers are where users, data and attackers meet. CRISC does not ask you to run the endpoint tools. It asks whether the risk is identified, whether the control fits the risk, whether someone owns what is left over, and how you would know early that the risk is rising. A measure that warns of rising risk is a key risk indicator (KRI). A measure of whether a control is working is a key control indicator (KCI), and the two are usually reported together.'
     ],
     table: {
       head: ['Endpoint risk', 'Typical control', 'Indicator to track'],
@@ -1122,7 +1122,7 @@ export const TOPIC_GUIDES = {
       'Check what the policy and the baseline require before choosing a tool. A gap is measured against a stated requirement.',
       'When configurations drift because of undocumented changes, the root cause is usually weak change management. Resetting the machines treats the symptom.',
       'The business owner of the risk accepts it. IT operates the control and the risk practitioner advises and reports.',
-      'A good indicator warns before the loss. The share of unpatched devices is an indicator. The number of infections last month is a record of what already happened.'
+      'A leading indicator warns before the loss, such as the share of unpatched devices. A lagging indicator counts what already happened, such as infections last month. A good set has both, and the leading ones are what let the owner act in time.'
     ],
     links: [{ href: 'network-security-architecture-and-segmentation.html', label: 'Network security architecture and segmentation' }, { href: 'identity-and-access-management-and-privileged-access-controls.html', label: 'Identity and access management and privileged access' }]
   },
@@ -1187,11 +1187,11 @@ export const TOPIC_GUIDES = {
     table: {
       head: ['Framework', 'What kind of thing it is', 'Clue in the question'],
       rows: [
-        ['ISO/IEC 27001', 'Requirements for an information security management system; organisations can be certified against it', 'Certification, Statement of Applicability, Plan-Do-Check-Act'],
+        ['ISO/IEC 27001', 'Requirements for an information security management system; organisations can be certified against it', 'Certification, Statement of Applicability, continual improvement (often described as Plan-Do-Check-Act)'],
         ['ISO/IEC 27002', 'Guidance on controls; the 2022 edition groups them into four themes', 'Organizational, people, physical and technological controls'],
         ['NIST Cybersecurity Framework 2.0', 'Outcomes grouped under six functions', 'Govern, Identify, Protect, Detect, Respond, Recover'],
-        ['NIST SP 800-53', 'A detailed catalogue of security and privacy controls in families', 'Control families, baselines, United States federal systems'],
-        ['NIST Risk Management Framework', 'A process of steps for managing risk to a system', 'Categorize, Select, Implement, Assess, Authorize, Monitor'],
+        ['NIST SP 800-53', 'A detailed catalogue of security and privacy controls in families', 'Control families such as access control and incident response, United States federal systems'],
+        ['NIST Risk Management Framework', 'A process of steps for managing risk to a system', 'Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor'],
         ['COBIT 2019', 'Governance and management of enterprise IT as a whole', 'Governance versus management objectives, alignment with business goals'],
         ['CIS Controls', 'A prioritised list of 18 controls', 'Implementation Groups 1, 2 and 3']
       ]
