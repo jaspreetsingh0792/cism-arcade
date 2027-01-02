@@ -95,9 +95,10 @@ export function createCohorts(deps) {
     const join = slice().join;
     if (!state.user || !supabase || !code || join.code === code) return;
     const ok = guard();
-    slice().join = { code, status: 'loading', preview: null, error: '', name: join.name };
+    const pending = { code, status: 'loading', preview: null, error: '', name: join.name };
+    slice().join = pending;
     const { data, error } = await supabase.rpc('cohort_preview', { p_code: code });
-    if (!ok() || slice().join.code !== code) return;
+    if (!ok() || slice().join !== pending) return;
     const found = Array.isArray(data) ? data[0] : null;
     const name = state.user.user_metadata?.full_name || state.user.user_metadata?.name || '';
     slice().join = error || !found
