@@ -12,6 +12,15 @@ One entry per change we made to move a number. Agents read this before proposing
 
 ## Running
 
+### Worked examples and new titles on six CC and AAIA pages
+- **Started:** 2027-01-02 (#240) · **Review:** 2027-01-30
+- **Expect:** a comparison table and a title that names the example raise clicks and position for these pages.
+- **Watch:** Search Console clicks, impressions and position for the six pages; unique visitors with the new `practice-start` event.
+- **Start value:** CC risk treatment page had 3 impressions, 0 clicks, position 8.3 (#147). The other five are not in the public reports. No `practice-start` data before 2027-01-02.
+- **Change:** tables on CC risk treatment and AAIA generative AI risks; new titles and descriptions on CC CIA triad, authentication factors, backups, risk treatment and AAIA AI risk treatment. Shipped by the owner during the title freeze.
+- **Result:** open. Some of these pages are also in the study notes experiment (#87), so a move on them after 2027-01-02 cannot be credited to either change alone.
+- **Lesson:** –
+
 ### Genuine links to the site
 - **Started:** 2027-01-02 · **Review:** 2027-01-20
 - **Expect:** five to ten relevant sites linking to us bring Google impressions back.
