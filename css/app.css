@@ -1015,7 +1015,7 @@ html.js #app > .crawl { display: none; }
 .tracker-results .table-wrap { position: relative; margin: 0; }
 .cohort-heat thead button { white-space: normal; padding: 4px 6px; font-size: 0.8rem; line-height: 1.2; min-width: 4.5rem; }
 .cohort-thresholds { display: flex; gap: 8px; margin-top: 16px; }
-.cohort-thresholds .btn.primary:hover,
+.cohort-thresholds .btn.primary,
 form[data-act^="cohort-"] .btn.primary:hover,
 .cohort-auth .btn.primary:hover,
 .cohort-heat button.btn[aria-pressed="true"] { background: #174880; color: white; }

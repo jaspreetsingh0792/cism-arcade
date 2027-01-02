@@ -1105,6 +1105,7 @@ function startSession(session, kind, domain = null, replace = false) {
     return;
   }
   trackEvent('session-start', { exam: EXAM.id, kind, ...(domain ? { domain } : {}) });
+  if (session.mode === 'practice') trackEvent('practice-start', { exam: EXAM.id });
   openSession(session);
 }
 

@@ -68,3 +68,11 @@ test('every start passes a fixed kind; the domain goes only to domain practice',
   assert.match(act('coverage-goal'), /startSession\(createSession\([^)]*\), 'coverage'\);/);
   assert.match(act('study-plan'), /startSession\(createSession\([^)]*\), 'study-plan'\);/);
 });
+
+test('practice starts are counted only after the replacement guard for new practice sessions', () => {
+  const start = body('startSession');
+  const event = "if (session.mode === 'practice') trackEvent('practice-start', { exam: EXAM.id });";
+  assert.equal(app.split("trackEvent('practice-start'").length, 2);
+  assert.ok(start.indexOf(event) > start.indexOf("trackEvent('session-start'"));
+  assert.ok(start.indexOf(event) < start.indexOf('openSession(session)'));
+});

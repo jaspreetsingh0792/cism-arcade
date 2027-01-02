@@ -399,8 +399,18 @@ export const TOPIC_NOTES = {
     guide: { href: 'human-oversight.html', label: 'When an AI-assisted decision needs human oversight' }
   },
   'cc/risk-treatment-options': {
-    note: 'The four risk treatment options are avoidance, mitigation, transfer and acceptance. Consider the risk of a supplier losing customer records. Keeping those records out of the service avoids that exposure. Restricting access reduces its likelihood. Insurance transfers some financial loss. The risk owner can formally accept the remaining risk within agreed limits. Buying insurance still leaves the organisation responsible for protecting the records.',
-    guide: { href: 'third-party-and-vendor-risk-management.html', label: 'How to assess risk when using a supplier' }
+    note: 'A supplier stores customer records. If those records leak, the business could face recovery costs. Compare four decisions about that same exposure.',
+    guide: { href: 'third-party-and-vendor-risk-management.html', label: 'How to assess risk when using a supplier' },
+    section: `
+      <h2>Which risk treatment did the owner choose?</h2>
+      <table class="facts">
+        <caption>Four responses to a supplier data leak risk</caption>
+        <tr><th scope="col">Choice</th><th scope="col">Action</th><th scope="col">What changes</th></tr>
+        <tr><th scope="row">Avoid</th><td>Keep customer records out of the service.</td><td>The supplier no longer holds those records.</td></tr>
+        <tr><th scope="row">Mitigate</th><td>Restrict access to staff who need it.</td><td>Fewer people can disclose the records.</td></tr>
+        <tr><th scope="row">Transfer</th><td>Buy insurance covering specified recovery costs.</td><td>The insurer bears part of the loss. The business still has to protect the records.</td></tr>
+        <tr><th scope="row">Accept</th><td>The authorised owner approves the remaining risk within agreed limits.</td><td>The owner retains the exposure and sets a review date.</td></tr>
+      </table>`
   },
   'aaism/training': {
     note: 'Role-based AI literacy training starts with the decisions people make at work. Give a support agent a sample customer complaint to summarise safely. Ask a developer to spot sensitive data in a test log. To measure learning, repeat the exercise with unfamiliar examples and compare the percentage handled correctly. Attendance tells you who took the course. The follow-up shows who can apply it.',
@@ -440,7 +450,18 @@ export const TOPIC_NOTES = {
     note: 'For AAIA, AI risk treatment questions are seen from the auditor’s side: whether the organisation chose a treatment that fits its risk appetite, whether the controls address AI-specific risks such as model drift or harmful output, and whether residual risk was accepted by the right owner.'
   },
   'aaia/generative-ai-and-llm-risks': {
-    note: 'These AAIA questions cover the risks specific to generative AI and large language models, such as prompt injection, data leakage through prompts, inaccurate output and misuse, and how an auditor checks that controls for them exist and work.'
+    note: 'A support assistant drafts replies from customer tickets. To audit it, match each potential failure to evidence that would reveal it.',
+    guide: { href: 'ai-risk-treatment.html', label: 'How to assess residual AI risk' },
+    section: `
+      <h2>Three generative AI risks and the evidence to check</h2>
+      <table class="facts">
+        <caption>Audit examples for a support assistant</caption>
+        <tr><th scope="col">Risk</th><th scope="col">What went wrong</th><th scope="col">Evidence to review</th></tr>
+        <tr><th scope="row">Hallucination</th><td>The draft promises a refund outside the published policy.</td><td>Compare sampled replies with the policy version in force on that date.</td></tr>
+        <tr><th scope="row">Data leakage</th><td>A reply includes details from another customer’s ticket.</td><td>Review permission tests with synthetic accounts and the records each could retrieve.</td></tr>
+        <tr><th scope="row">Prompt injection</th><td>The assistant treats a quoted instruction in an attachment as an authorised request.</td><td>Check whether tests confirm that retrieved content cannot authorise an action.</td></tr>
+      </table>
+      <p>A reviewer catches an invented refund policy before sending the reply. That shows the review helped in one case. To assess the control across the service, include a sample of replies that reviewers approved unchanged.</p>`
   },
   'ccsp/cloud-computing-characteristics-and-service-capabilities': {
     note: 'CCSP expects you to know the essential characteristics of cloud computing, such as on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service, and how responsibilities shift between IaaS, PaaS and SaaS.'
