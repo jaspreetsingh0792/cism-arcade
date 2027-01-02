@@ -918,5 +918,135 @@ export const TOPIC_GUIDES = {
       'To protect against ransomware, look for a copy that attackers cannot change: offline or immutable.'
     ],
     links: [{ href: 'disaster-recovery-strategies-and-site-types.html', label: 'Disaster recovery and site types' }, { href: 'business-impact-analysis.html', label: 'Business impact analysis' }]
+  },
+
+  // The pages with most impressions at positions 10 to 20 (Search Console, 2 to 29 December 2026).
+  'ccoa/intrusion-detection-and-prevention-systems-and-signature-versus-anomaly-detection': {
+    title: 'Signature or anomaly detection, IDS or IPS: what each choice costs',
+    intro: [
+      'Two separate choices sit behind most questions on this topic. The first is how the sensor decides that traffic is suspicious: by matching known patterns (signatures) or by comparing activity with a learned baseline (anomaly detection). The second is what the sensor does next: an intrusion detection system (IDS) raises an alert, while an intrusion prevention system (IPS) sits in the traffic path and can block. Each choice buys something and costs something, and the scenario usually tells you which cost the organisation cannot afford.'
+    ],
+    table: {
+      head: ['Choice', 'What it gives you', 'What it costs'],
+      rows: [
+        ['Signature detection', 'Precise alerts for known attacks, with few false positives', 'Misses new or altered attacks until a signature exists, so updates matter'],
+        ['Anomaly detection', 'A chance to catch attacks nobody has described yet', 'More false positives, and a baseline that must be relearned when the business changes'],
+        ['IDS (out of the traffic path)', 'Visibility with no risk to legitimate traffic', 'The attack reaches its target before anyone responds'],
+        ['IPS (inline)', 'Blocking in real time', 'A false positive stops real business, and the sensor becomes a point of failure']
+      ]
+    },
+    extra: 'A false positive is an alert on harmless activity. A false negative is an attack that raised no alert. Tuning trades one for the other: loosening a rule cuts noise and raises the chance of a miss. An inline device also needs a failure decision. Fail open keeps traffic flowing without inspection. Fail closed stops traffic until the device recovers.',
+    example: 'A new anomaly rule on outbound traffic raises 400 alerts a day. The analyst finds that 390 come from one backup server that started sending nightly copies to a new cloud storage service. Switching the rule off would hide the other 10. Instead the analyst adds an exception for that server, that destination and that time window. The next day there are 10 alerts, and one is a workstation sending data to an unknown address at 03:00. The rule now covers less traffic, but the part it still covers is the part worth reading.',
+    tips: [
+      'Before an IPS starts blocking, run it in monitor mode and review what it would have stopped. Questions that ask what to do first before enabling blocking usually want this step.',
+      'A sensor only sees traffic that passes it. One at the internet edge says nothing about movement between internal servers.',
+      'A network sensor cannot read encrypted content unless the traffic is decrypted for it. Otherwise, look for an answer that uses a host-based sensor or traffic metadata.',
+      'If the scenario stresses an unknown or zero-day attack, a signature-only answer is usually wrong. If it stresses analyst overload, look for tuning, not for more sensors.'
+    ],
+    links: [{ href: 'endpoint-detection-and-response.html', label: 'Endpoint detection and response' }, { href: 'log-analysis-and-event-triage.html', label: 'Log analysis and event triage' }]
+  },
+
+  'cism/network': {
+    title: 'Network security decisions an information security manager owns',
+    intro: [
+      'CISM does not ask you to configure a firewall. It asks what the information security manager should decide, recommend or check when a network choice affects business risk. In most questions the technical answers are all plausible, and the right one is the step that ties the control to a business need, a risk owner and a way of knowing that it works.'
+    ],
+    table: {
+      head: ['Network decision', 'Risk it reduces', 'What the manager settles'],
+      rows: [
+        ['Segmentation', 'An attacker moving from one compromised system to the rest', 'Which systems are critical enough to separate, and who approves the rules between zones'],
+        ['Zero trust access', 'Trusting a device because of where it is connected', 'Which applications go first, and what identity and device checks are required'],
+        ['Remote access', 'Internal services exposed to unmanaged devices and stolen passwords', 'Who may connect, from which devices, and with what authentication'],
+        ['Third-party connections', 'A supplier’s compromise reaching your network', 'Contract terms, the least access that works, and how often it is reviewed'],
+        ['Monitoring', 'An intrusion that nobody notices', 'What is watched, who responds, and what is reported to management']
+      ]
+    },
+    extra: 'The network team designs and operates these controls. The manager makes sure they follow from risk assessment and data classification, that exceptions are approved by the risk owner for a limited time, and that results are measured.',
+    example: 'A manufacturer runs office computers and plant controllers on one flat network. A risk assessment shows that malware from a phishing email on an office computer could reach the controllers, and the plant director estimates that a stopped line costs 40,000 an hour. The manager does not start by choosing a firewall. The manager presents the risk and the cost of separating the two networks to the plant director, who owns the risk and approves the spending. The network team builds the separation. The manager then reports one figure each quarter: the number of connections still allowed between the office and the plant, each with a named owner.',
+    tips: [
+      'When the question asks what to do first, understanding the business requirement or assessing the risk usually comes before selecting a technology.',
+      'Protection should follow the value of what is on each part of the network. An answer that applies the strongest control everywhere ignores cost and is rarely the best one.',
+      'An exception to a network standard is a risk acceptance. The business owner of the risk approves it, not the network administrator.',
+      'If two answers are both technical, prefer the one that limits how far a compromise can spread.'
+    ],
+    links: [{ href: 'security-architecture-and-defense-in-depth.html', label: 'Security architecture and defense in depth' }, { href: 'cloud-security-and-shared-responsibility.html', label: 'Cloud security and shared responsibility' }]
+  },
+
+  'csslp/data-classification-and-handling-requirements': {
+    title: 'Turning data classification into software requirements',
+    intro: [
+      'In the requirements phase, classification answers two questions for each piece of data the software will touch: how sensitive is it, and which rules apply to it? The answers become handling requirements that a developer can build and a tester can check. CSSLP questions on this topic usually test the order of the work. You classify first, and the controls follow from the classification.'
+    ],
+    table: {
+      head: ['What classification finds', 'Requirement it produces', 'How it is verified'],
+      rows: [
+        ['Payment card data', 'Do not keep the card security code after authorisation, and make the stored card number unreadable', 'Review the data model and inspect what is actually stored'],
+        ['Personal data', 'Collect only the fields the purpose needs, set a retention period and provide deletion', 'Test that deletion removes the record when the period ends'],
+        ['Internal business data', 'Limit access to authenticated staff in defined roles', 'Authorisation tests for each role'],
+        ['Public data', 'Allow only approved publishers to change it', 'Test that an ordinary user cannot alter published content']
+      ]
+    },
+    extra: 'Handling requirements cover the whole life of the data: collection, display, storage, transfer, logs, backups, test environments and disposal. Logs and test databases are where sensitive data most often ends up without anyone deciding it should.',
+    example: 'A team is specifying a clinic booking app. The business owner classifies three items. The appointment time is internal. The patient’s name and phone number are personal data. The reason for the visit is health data, the most sensitive level in the organisation’s policy. From that, the team writes requirements for the reason field: it is encrypted in storage, it is left out of application logs and reminder messages, only the treating staff role can read it, and test environments use made-up records. Each requirement gets an entry in the traceability matrix with the test that proves it. Nobody has chosen an encryption algorithm yet, and that is the right order.',
+    tips: [
+      'The business data owner decides the classification. The development team applies it and should not set it alone.',
+      'If an answer selects a control such as an algorithm or an access matrix before the data is classified, it is usually out of order.',
+      'Several harmless fields can become sensitive when combined. Classify the combined record as well as each field.',
+      'Public data still has a requirement. Its confidentiality does not matter, but its integrity does.'
+    ],
+    links: [{ href: 'privacy-requirements-and-data-retention.html', label: 'Privacy requirements and data retention' }, { href: 'cryptographic-and-key-management-requirements.html', label: 'Cryptographic and key management requirements' }]
+  },
+
+  'cisa/hardware': {
+    title: 'What an IS auditor checks across the life of hardware',
+    intro: [
+      'CISA treats hardware as an asset with a life: it is bought, run, maintained, replaced and disposed of. The auditor does not choose the equipment or fix it. The auditor checks that management controls each stage and can show evidence. Most questions describe a weakness at one stage and ask what the auditor should do or what the greatest concern is.'
+    ],
+    table: {
+      head: ['Stage', 'Control the auditor expects', 'Evidence to look for'],
+      rows: [
+        ['Acquisition', 'A business need, written requirements and an approved selection', 'Business case, evaluation criteria and sign-off'],
+        ['Operation and maintenance', 'Preventive maintenance to the vendor’s schedule and a current support contract', 'Maintenance logs, contract dates, availability and error reports'],
+        ['Capacity', 'Use is monitored and future need is forecast', 'Utilisation reports and a capacity plan'],
+        ['End of support', 'Known dates, with a replacement plan or an accepted risk and compensating controls', 'Inventory with support dates, risk register entries and approvals'],
+        ['Disposal', 'Data is sanitised before equipment leaves, and the disposal is recorded', 'Sanitisation certificates matched to the inventory']
+      ]
+    },
+    extra: 'An accurate inventory supports every stage. Without one, management cannot show which equipment is supported, maintained or disposed of, so a missing or unreliable inventory is often the more basic finding.',
+    example: 'An auditor samples 30 servers from the inventory and finds 4 that the vendor no longer supports. Three are in the risk register: the business owner accepted the risk, the servers sit on an isolated network segment and replacement is funded for next year. The fourth appears nowhere. The finding is the fourth server, because nobody has assessed or accepted that risk. The auditor also walks the data centre, picks 5 machines from the racks and looks for them in the inventory. One is missing from the list. Testing from the list to the floor and from the floor to the list finds different errors.',
+    tips: [
+      'Unsupported hardware is not automatically a finding. First establish whether the risk was assessed, accepted at the right level and reduced by other controls.',
+      'The auditor evaluates before recommending. An answer that tells management to replace or disconnect equipment straight away usually skips a step.',
+      'Deleting files or formatting a disk does not sanitise it. The method should match the sensitivity of the data the equipment held.',
+      'Preventive maintenance is judged against the vendor’s recommendations. Look at the maintenance record, then at the downtime it was meant to prevent.'
+    ],
+    links: [{ href: 'it-asset-management.html', label: 'IT asset management' }, { href: 'capacity-and-performance-management.html', label: 'Capacity and performance management' }]
+  },
+
+  'secplus/data-types': {
+    title: 'Security+ data types: which label fits the data?',
+    intro: [
+      'Security+ expects you to recognise a data type from a short description. The type says what the data is and which rules come with it. That is a different question from its classification, which says how sensitive it is. Most questions give a scenario and four labels, and more than one label can look right until you read what the question actually asks for.'
+    ],
+    table: {
+      head: ['Data type', 'What marks it out', 'Example'],
+      rows: [
+        ['Regulated', 'A law or a binding standard says how it must be handled', 'Patient records, payment card numbers'],
+        ['Trade secret', 'Its value depends on staying secret, and it is protected by secrecy and agreements', 'A recipe, a pricing model'],
+        ['Intellectual property', 'Creative or inventive work the organisation owns, often registered', 'Patented designs, copyrighted code, trademarks'],
+        ['Legal information', 'Contracts, case material and advice from lawyers', 'Documents held for a court case'],
+        ['Financial information', 'Accounts, banking and payment details', 'Unreleased results, payroll bank details'],
+        ['Human-readable and non-human-readable', 'Whether a person can read it directly or a program is needed', 'A printed report; a binary file or a barcode']
+      ]
+    },
+    extra: 'Classification labels are separate. Common ones are public, private, sensitive, confidential, restricted and critical. A patient record is regulated data (the type) and is usually classified confidential or restricted (the level). If the question asks how carefully to handle something, it wants the classification. If it asks what the data is or which rule governs it, it wants the type.',
+    example: 'A hospital holds five items. Patient test results are regulated data, because health privacy law sets the handling rules. Its method for scheduling operating theatres, shared only under a non-disclosure agreement, is a trade secret. Its published patent for a monitoring device is intellectual property, and anyone can read it. A supplier contract that is now in dispute is legal information. Staff bank details for payroll are financial information, and personal data as well. One item can carry two labels, so answer with the one the question points to.',
+    tips: [
+      'A patent is published in exchange for protection. A trade secret is never registered and loses its protection once it is disclosed.',
+      'Payment card data is regulated by PCI DSS, an industry standard enforced through contracts with the card brands. It is not a law.',
+      'Non-human-readable data still needs protection, because software can decode it.',
+      'When two labels fit, look for the word in the question that narrows it: the governing standard, the owner, or the harm if it leaks.'
+    ],
+    links: [{ href: 'data-protection-methods.html', label: 'Data protection methods' }, { href: 'asset-management.html', label: 'Asset management' }]
   }
 };

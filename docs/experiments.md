@@ -12,6 +12,15 @@ One entry per change we made to move a number. Agents read this before proposing
 
 ## Running
 
+### Study guides on the five pages with most impressions at positions 10 to 20
+- **Started:** 2027-01-02 · **Review:** 2027-01-30
+- **Expect:** a written guide with a table and a worked example moves these pages onto the first results page.
+- **Watch:** Search Console position, impressions and clicks for the five pages.
+- **Start value (2 to 29 December):** CCOA intrusion detection 6 impressions at 13.8; CISM network 5 at 11.6; CSSLP data classification and handling 5 at 18.0; CISA hardware 4 at 10.2; Security+ data types 4 at 10.8. No clicks.
+- **Change:** study guides added. Addresses, titles and questions unchanged; the description now mentions the guide. The sixth page on the list, CC CIA triad (17 at 10.3), already has a guide and got a new title in #240.
+- **Result:** open
+- **Lesson:** –
+
 ### Worked examples and new titles on six CC and AAIA pages
 - **Started:** 2027-01-02 (#240) · **Review:** 2027-01-30
 - **Expect:** a comparison table and a title that names the example raise clicks and position for these pages.
