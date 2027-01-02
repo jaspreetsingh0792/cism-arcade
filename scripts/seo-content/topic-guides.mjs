@@ -1048,5 +1048,162 @@ export const TOPIC_GUIDES = {
       'When two labels fit, look for the word in the question that narrows it: the governing standard, the owner, or the harm if it leaks.'
     ],
     links: [{ href: 'data-protection-methods.html', label: 'Data protection methods' }, { href: 'asset-management.html', label: 'Asset management' }]
+  },
+
+  // The next six by impressions at positions 10 to 20 in the same report, leaving out pages in a running experiment.
+  'cdpse/privacy-in-cloud': {
+    title: 'Who answers for personal data once it is in the cloud',
+    intro: [
+      'Moving personal data to a cloud service changes who operates the systems. It does not change who is accountable for the data. The customer normally remains the controller, which decides why and how the data is used, and the provider acts as a processor that follows the customer’s instructions. CDPSE questions on this topic test whether you can tell the two sets of duties apart and whether you find out where the data goes before you configure anything.'
+    ],
+    table: {
+      head: ['Question', 'Who settles it', 'What the privacy engineer checks'],
+      rows: [
+        ['Why is the data processed, and for how long?', 'The customer, as controller', 'Purpose and retention are recorded before any data is loaded'],
+        ['Where is the data stored, and who can reach it?', 'The customer picks regions; the provider discloses its locations and sub-processors', 'Region settings, the sub-processor list and the basis for any transfer abroad'],
+        ['Who holds the encryption keys?', 'Either party, depending on the service and the options chosen', 'Whether provider staff can read the data, and who can use the keys'],
+        ['What happens when the contract ends?', 'The contract', 'Return and deletion terms, including backups'],
+        ['Who reports a breach?', 'The provider tells the customer; the customer tells regulators and the people affected', 'The provider’s notice period leaves time to meet the legal deadline']
+      ]
+    },
+    extra: 'The same thinking applies to third-party code inside your own product, such as an analytics kit in a mobile app or marketing tags on a website. Each one can send personal data to another company. Before it ships, find out what it collects, where it sends the data and what the vendor may do with it.',
+    example: 'A retailer moves a loyalty database with 2 million members to a hosted customer system. The privacy engineer reviews the setup before migration and finds three things. The default storage region is in another country. The provider’s support staff can open customer records while troubleshooting. Deleted records stay in backups for 90 days. The engineer selects the in-country region, turns on the option that makes support access need the retailer’s approval and leaves a log, and records the 90-day backup period in the retention schedule and the privacy notice. The impact assessment and the record of processing are updated. None of these steps could be left to the provider, because the provider does not know what the retailer promised its members.',
+    tips: [
+      'Accountability stays with the controller. An answer that says the provider is now responsible for compliance is usually a trap.',
+      'When the question asks what to do first, mapping what data is involved and where it flows usually comes before choosing a control.',
+      'Encryption with keys the provider manages protects against outsiders and lost disks. It does not stop the provider from reading the data.',
+      'Storing data in a chosen region does not settle by itself which countries’ laws can reach it. Check who operates the service and from where.'
+    ],
+    links: [{ href: 'privacy-enhancing-technologies.html', label: 'Privacy-enhancing technologies' }, { href: 'encryption-of-data-at-rest.html', label: 'Encryption of data at rest' }]
+  },
+
+  'csslp/build-integrity-and-frameworks-such-as-slsa': {
+    title: 'SLSA build levels and what each one proves',
+    intro: [
+      'Build integrity means that the artifact you ship was produced from the source you intended, by the process you intended, with nothing added on the way. SLSA (Supply-chain Levels for Software Artifacts) describes how much evidence of this a build gives. Its central idea is provenance: verifiable information about where, when and how an artifact was built. CSSLP questions usually ask what a given level requires or what a piece of evidence does and does not show.'
+    ],
+    table: {
+      head: ['Build level', 'What it requires', 'What a consumer can conclude'],
+      rows: [
+        ['Level 1', 'A consistent, scripted build that produces provenance', 'How the artifact was built is documented, but the record could be incomplete or forged'],
+        ['Level 2', 'A hosted build platform that generates and signs the provenance', 'The provenance came from the platform, not from one person’s machine, and changes to it are detectable'],
+        ['Level 3', 'A hardened platform: builds are isolated from each other, and signing keys are out of reach of the build steps', 'Tampering during the build is prevented, even by someone who controls the build instructions']
+      ]
+    },
+    extra: 'Provenance is different from a software bill of materials. A bill of materials lists what is inside an artifact. Provenance says how the artifact came to exist: which builder, which source repository and commit, and which build instructions. Provenance only helps when someone verifies it before use and compares it with what they expect.',
+    example: 'A team releases a library that one maintainer builds on her laptop and signs with her own key. If the laptop is compromised, users get a correctly signed but altered artifact. The team moves the build to a hosted pipeline that signs provenance for every release, which is Level 2. A review then finds that a build job started from an outside contribution could read the signing secret. The team moves signing into the platform, outside any job, and isolates each build, which is Level 3. Their deployment check now rejects any artifact whose provenance names a different builder or repository. Months later someone uploads a package using stolen publishing credentials. It has no provenance from the expected builder, so the check refuses it.',
+    tips: [
+      'A signature shows who signed. Provenance shows how and where the artifact was built. A developer signing on a laptop does not raise the build level.',
+      'The build levels do not require reproducible builds or two-person review of source changes. Those are useful, but they answer a different question.',
+      'A higher level says the build was not tampered with. It does not say the code is free of vulnerabilities.',
+      'If the scenario asks whether known vulnerabilities are exploitable in a product, it is describing a VEX statement, not provenance.'
+    ],
+    links: [{ href: 'code-and-artifact-provenance.html', label: 'Code and artifact provenance' }, { href: 'supply-chain-risk-management-for-software.html', label: 'Supply chain risk management for software' }]
+  },
+
+  'crisc/endpoint': {
+    title: 'Endpoint risk: controls and the indicators that show they work',
+    intro: [
+      'Laptops, phones and servers are where users, data and attackers meet. CRISC does not ask you to run the endpoint tools. It asks whether the risk is identified, whether the control fits the risk, whether someone owns what is left over, and how you would know early that the control is failing. That last part is the key risk indicator (KRI).'
+    ],
+    table: {
+      head: ['Endpoint risk', 'Typical control', 'Indicator to track'],
+      rows: [
+        ['Unpatched software', 'Patching with deadlines set by severity', 'Share of endpoints missing a critical patch past its deadline'],
+        ['Configuration drift', 'An approved secure baseline and automated checks against it', 'Share of endpoints that deviate from the baseline'],
+        ['Lost or stolen device', 'Full-disk encryption and remote wipe', 'Share of laptops encrypted; lost devices that were not'],
+        ['Malware', 'Endpoint detection and response, and no routine administrator rights', 'Endpoints without a working agent; users with local administrator rights'],
+        ['Personal devices', 'A policy with minimum requirements, enforced by device management', 'Unmanaged devices that reach corporate data']
+      ]
+    },
+    extra: 'An exception to the baseline is a risk decision. It should be documented, approved by the risk owner, limited in time and supported by a compensating control. The administrator who needs the exception should not be the person who approves it.',
+    example: 'A monthly report shows that 94% of 2,000 laptops met the patch deadline, against a threshold of 95%. The risk practitioner asks which 120 did not. Eighty belong to field engineers who rarely connect to the office network. Forty run a laboratory application that breaks with the update. These are two causes and they need two responses. For the first group the control itself is weak, so patches are delivered over the internet. For the second, the head of the laboratory accepts the risk for 90 days while the vendor fixes the application, and those machines are moved to a separate network segment. The risk register records both, and the breach of the threshold is reported to the risk owner.',
+    tips: [
+      'Check what the policy and the baseline require before choosing a tool. A gap is measured against a stated requirement.',
+      'When configurations drift because of undocumented changes, the root cause is usually weak change management. Resetting the machines treats the symptom.',
+      'The business owner of the risk accepts it. IT operates the control and the risk practitioner advises and reports.',
+      'A good indicator warns before the loss. The share of unpatched devices is an indicator. The number of infections last month is a record of what already happened.'
+    ],
+    links: [{ href: 'network-security-architecture-and-segmentation.html', label: 'Network security architecture and segmentation' }, { href: 'identity-and-access-management-and-privileged-access-controls.html', label: 'Identity and access management and privileged access' }]
+  },
+
+  'ccsp/capacity': {
+    title: 'Capacity, availability targets and SLAs in cloud operations',
+    intro: [
+      'Capacity management in the cloud is about having enough resources when demand arrives without paying for idle ones. The provider manages the physical capacity. The customer still has to set targets, configure scaling, watch its own limits and read what the contract actually promises. CCSP questions mix these together, so it helps to keep the terms apart.'
+    ],
+    table: {
+      head: ['Term', 'What it is', 'Example'],
+      rows: [
+        ['Service level indicator (SLI)', 'The thing that is measured', 'Share of requests answered successfully'],
+        ['Service level objective (SLO)', 'The target for that measure', '99.95% of requests succeed over 30 days'],
+        ['Service level agreement (SLA)', 'A commitment to a customer, with consequences if it is missed', '99.9% monthly availability, with service credits below that'],
+        ['Quota', 'A ceiling the provider sets on what one account may use', '20 instances in a region'],
+        ['Autoscaling', 'A rule that adds or removes capacity as load changes', 'Add an instance when average processor use passes 70%']
+      ]
+    },
+    extra: 'Availability targets are easier to judge as minutes. A 30-day month has 43,200 minutes. At 99% the service may be down for 432 minutes, about 7 hours. At 99.9% it is about 43 minutes, and at 99.99% about 4 minutes. When a request has to pass through two components that each offer 99.9%, the combined figure is lower, about 99.8%.',
+    example: 'A payroll service runs on 6 instances for most of the month and needs about 30 on the last two days. The team sets an autoscaling rule and considers the job done. At month end the service scales to 20 instances and stops, because the account’s quota for that region is 20. Response times climb and the team misses its own objective. The provider has not broken its agreement: the platform was available, and the customer reached a limit on its own account. The team asks for a higher quota well before the next month end, runs a load test up to the expected peak, and adds an alert when use reaches 80% of any quota. It also sets a maximum for autoscaling so that a flood of bogus requests cannot run up an unlimited bill.',
+    tips: [
+      'The business impact analysis sets the availability target. The provider’s standard commitment only tells you what is on offer.',
+      'Service credits are a small refund. They do not cover the business loss, so the risk of downtime stays with the customer.',
+      'Elasticity has limits: account quotas, the provider’s capacity in a region, and your own budget.',
+      'Watching usage and configuring scaling are the customer’s jobs in every service model that lets the customer set them.'
+    ],
+    links: [{ href: 'business-continuity-and-disaster-recovery-operations-and-testing.html', label: 'Business continuity and disaster recovery operations' }, { href: 'operational-controls-and-standards.html', label: 'Operational controls and standards' }]
+  },
+
+  'issap/vulnerability': {
+    title: 'Vulnerability management from the architect’s seat',
+    intro: [
+      'An architect rarely applies a patch. The architect decides how findings are ranked, what happens when a fix is not possible, and how the design keeps the number of exposed weaknesses low in the first place. ISSAP questions on vulnerabilities usually hinge on one of those three decisions, and often on the fact that a severity score is not the same thing as risk.'
+    ],
+    table: {
+      head: ['Signal', 'What it tells you', 'What it leaves out'],
+      rows: [
+        ['CVSS Base score', 'How severe the flaw is in itself', 'Whether anyone is exploiting it and whether your system can be reached'],
+        ['Evidence of exploitation', 'Attackers are using the flaw now', 'Whether you are exposed to them'],
+        ['EPSS score', 'An estimate of how likely exploitation is in the next 30 days', 'What a successful attack would cost you'],
+        ['Asset criticality', 'What the business loses if the system fails or leaks', 'How likely that is'],
+        ['Exposure', 'Whether the flaw can be reached: from the internet, across a segment, only after sign-in', 'How bad the flaw is']
+      ]
+    },
+    extra: 'Some systems cannot be patched on demand: a certified medical device, an industrial controller, an appliance the vendor maintains. The architect then designs compensating controls, such as placing the system in its own segment, allowing only the connections it needs, filtering the vulnerable protocol and adding monitoring. The arrangement is recorded as an exception with an owner and a review date.',
+    example: 'Three findings arrive in the same week. The first scores 9.8 and sits on an internal test server that holds no sensitive data and can only be reached from the administrators’ network. Nobody is known to be exploiting it. The second scores 7.5 and sits on the internet-facing remote access gateway, and it is on a public list of flaws under active attack. The gateway goes first, although its score is lower. The third is a laboratory analyser whose controller runs an operating system that no longer gets fixes, and the vendor will not support any change. The architect puts it in a separate segment with two permitted connections, adds monitoring and sets a review in six months.',
+    tips: [
+      'Ranking by CVSS Base score alone is the usual wrong answer. Combine severity with exploitation, exposure and the value of the asset.',
+      'Where lives or physical processes depend on a system, safety and continued operation come before removing the weakness. Isolate and monitor; do not switch it off.',
+      'Design reduces the workload: fewer exposed services, standard builds and segmentation mean fewer urgent patches.',
+      'A scanner reports only on what it can see. Assets missing from the inventory, and scans without credentials, hide findings.'
+    ],
+    links: [{ href: 'network-segmentation-and-microsegmentation-design.html', label: 'Network segmentation and microsegmentation design' }, { href: 'operational-technology.html', label: 'Operational technology' }]
+  },
+
+  'securityx/governance-frameworks': {
+    title: 'Security governance frameworks: how to tell them apart',
+    intro: [
+      'Framework questions on SecurityX are recognition questions. The scenario gives a few details, such as a certificate, a list of functions or a family of controls, and you name the document. It helps to sort the frameworks by what kind of thing each one is: a set of requirements, a catalogue of controls, a list of outcomes or a process.'
+    ],
+    table: {
+      head: ['Framework', 'What kind of thing it is', 'Clue in the question'],
+      rows: [
+        ['ISO/IEC 27001', 'Requirements for an information security management system; organisations can be certified against it', 'Certification, Statement of Applicability, Plan-Do-Check-Act'],
+        ['ISO/IEC 27002', 'Guidance on controls; the 2022 edition groups them into four themes', 'Organizational, people, physical and technological controls'],
+        ['NIST Cybersecurity Framework 2.0', 'Outcomes grouped under six functions', 'Govern, Identify, Protect, Detect, Respond, Recover'],
+        ['NIST SP 800-53', 'A detailed catalogue of security and privacy controls in families', 'Control families, baselines, United States federal systems'],
+        ['NIST Risk Management Framework', 'A process of steps for managing risk to a system', 'Categorize, Select, Implement, Assess, Authorize, Monitor'],
+        ['COBIT 2019', 'Governance and management of enterprise IT as a whole', 'Governance versus management objectives, alignment with business goals'],
+        ['CIS Controls', 'A prioritised list of 18 controls', 'Implementation Groups 1, 2 and 3']
+      ]
+    },
+    extra: 'Organisations combine these. A common pattern is to describe the programme to executives with the Cybersecurity Framework, choose detailed controls from ISO/IEC 27002 or SP 800-53, and certify the management system against ISO/IEC 27001. Published mappings show how the controls in one correspond to another.',
+    example: 'A software company gets four requests in one quarter. Its largest customer wants independent proof that security is managed, so the company plans ISO/IEC 27001 certification. The board wants one page that shows where the programme stands, so the security lead reports current and target states under the six Cybersecurity Framework functions. The engineers want to know which safeguards to build first, so they start with Implementation Group 1 of the CIS Controls. A bid for a United States federal contract asks for controls from SP 800-53, selected and authorised through the Risk Management Framework. These are four different needs and each gets a different document. None of the four replaces the others.',
+    tips: [
+      'You certify against 27001 and consult 27002. An answer that certifies against 27002 is wrong.',
+      'The Cybersecurity Framework describes outcomes and is voluntary for most organisations. It is not a control catalogue.',
+      'The Risk Management Framework is a sequence of steps that ends in an authorisation decision and continues with monitoring. The Cybersecurity Framework has functions, not steps.',
+      'The choice of framework follows the requirement: a law, a contract or a business goal. Popularity is not a reason.'
+    ],
+    links: [{ href: 'security-program-governance.html', label: 'Security program governance' }, { href: 'regulatory-and-legal-compliance.html', label: 'Regulatory and legal compliance' }]
   }
 };
