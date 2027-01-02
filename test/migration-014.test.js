@@ -345,3 +345,25 @@ test('a failed cohort list load does not claim the trainer has no cohorts', asyn
   state.cohort.trainer.error = '';
   assert.match(viewTrainer(state), /No cohort yet/);
 });
+
+test('reopening an invitation ignores a stale preview for the same code', async () => {
+  const state = model();
+  const original = state.joinCode;
+  let finishFirst;
+  let calls = 0;
+  const rpc = () => ++calls === 1
+    ? new Promise(resolve => { finishFirst = resolve; })
+    : Promise.resolve({ data: [{ name: calls === 2 ? 'January' : 'Current batch', exam: 'cissp' }] });
+  const controller = createCohorts({ state, client: () => ({ rpc }), render() {} });
+  const first = controller.ensureJoin(original);
+  state.joinCode = 'def456def456';
+  await controller.ensureJoin(state.joinCode);
+  state.joinCode = original;
+  await controller.ensureJoin(original);
+  assert.match(viewJoin(state), /Join Current batch/);
+  finishFirst({ error: { message: 'temporary failure' } });
+  await first;
+  assert.match(viewJoin(state), /Join Current batch/);
+  assert.match(viewJoin(state), /data-act="cohort-join"/);
+  assert.doesNotMatch(viewJoin(state), /Something went wrong/);
+});
