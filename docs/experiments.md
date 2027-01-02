@@ -12,6 +12,15 @@ One entry per change we made to move a number. Agents read this before proposing
 
 ## Running
 
+### Study guides on six more pages at positions 10 to 20 (second batch)
+- **Started:** 2027-01-02 · **Review:** 2027-01-30
+- **Expect:** the same as the first batch: a guide with a table and a worked example moves the page onto the first results page.
+- **Watch:** Search Console position, impressions and clicks for the six pages, read together with the first batch.
+- **Start value (2 to 29 December):** CDPSE privacy in cloud 4 impressions at 18.8; CSSLP build integrity and SLSA 4 at 18.8; CRISC endpoint 3 at 11.0; CCSP capacity 3 at 16.3; ISSAP vulnerability 3 at 17.7; SecurityX governance frameworks 3 at 18.7. No clicks.
+- **Change:** study guides added. Addresses, titles and questions unchanged. AAISM training (3 at 15.3) and AAIA use of generative AI by auditors (3 at 16.7) were skipped because they are in the study notes experiment (#87) until 2027-01-14.
+- **Result:** open
+- **Lesson:** –
+
 ### Study guides on the five pages with most impressions at positions 10 to 20
 - **Started:** 2027-01-02 · **Review:** 2027-01-30
 - **Expect:** a written guide with a table and a worked example moves these pages onto the first results page.
